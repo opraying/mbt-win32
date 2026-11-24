@@ -172,3 +172,72 @@ test "WIN-09 typed delegate IIDs and EventRegistration lifecycle" {
   assert_eq(live_event_delegates(), base_d)
   assert_eq(@Win32Runtime.live_com_ptrs(), base_com)
 }
+
+///|
+#cfg(not(platform="windows"))
+fn run_winrt_stage3_platform() -> Unit {
+  if false {
+    let f = fn(
+      v : @Windows_Foundation_Collections.IVector_String,
+    ) -> Unit raise @Win32Runtime.Win32Failure {
+      let _ = v[0U]
+      v[0U] = "x"
+      let q : @Windows_Foundation_Collections.IVector_String = v.query_as()
+      q.release()
+      let c : @Windows_Foundation_Collections.IVector_String? = v.cast_as()
+      ignore(c)
+    }
+    ignore(f)
+  }
+}
+
+///|
+#cfg(platform="windows")
+fn run_winrt_stage3_platform() -> Unit raise {
+  let did_init = try {
+    @Win32Runtime.co_initialize_apartment(multithreaded=true)
+    true
+  } catch {
+    @Win32Runtime.HResultError(hr) if hr.reinterpret_as_uint() == 0x80010106U =>
+      false
+    e => raise e
+  }
+  defer (if did_init {
+    @Win32Runtime.co_uninitialize()
+  })
+  let sv = StringVector::new_file_type_filter()
+  defer sv.release()
+  sv.append(".txt")
+  let iv = @Windows_Foundation_Collections.IVector_String::from_com(sv.com())
+  defer iv.release()
+  assert_eq(iv[0U], ".txt")
+  iv[0U] = ".md"
+  assert_eq(iv[0U], ".md")
+  let q : @Windows_Foundation_Collections.IVector_String = iv.query_as()
+  q.release()
+  let c : @Windows_Foundation_Collections.IVector_String? = iv.cast_as()
+  assert_true(c is Some(_))
+  match c {
+    Some(x) => x.release()
+    None => ()
+  }
+}
+
+///|
+test "WinRT Stage 3 FileAttributes BitXOr/without and IVector_String query_as/_[_]" {
+  let empty = @Windows_Storage.FileAttributes::from_bits(0U)
+  assert_true(empty.is_empty())
+  let attrs = @Windows_Storage.FileAttributes::read_only() |
+    @Windows_Storage.FileAttributes::archive()
+  assert_true(!attrs.is_empty())
+  assert_true(attrs.contains(@Windows_Storage.FileAttributes::read_only()))
+  assert_eq(
+    attrs ^ @Windows_Storage.FileAttributes::archive(),
+    @Windows_Storage.FileAttributes::read_only(),
+  )
+  assert_eq(
+    attrs.without(@Windows_Storage.FileAttributes::read_only()),
+    @Windows_Storage.FileAttributes::archive(),
+  )
+  run_winrt_stage3_platform()
+}

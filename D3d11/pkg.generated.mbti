@@ -554,6 +554,7 @@ pub struct ID3D11Buffer {
 pub fn ID3D11Buffer::add_ref(Self) -> UInt32
 pub fn ID3D11Buffer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Buffer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Buffer::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11Buffer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -568,6 +569,7 @@ pub fn ID3D11Buffer::get_private_data_checked(Self, UInt64, UInt64, p_data? : UI
 pub fn ID3D11Buffer::get_type(Self, UInt64) -> Unit
 pub fn ID3D11Buffer::iid() -> @Win32Runtime.Guid
 pub fn ID3D11Buffer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Buffer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11Buffer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11Buffer::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Buffer::raw_ptr(Self) -> UInt64
@@ -588,6 +590,7 @@ pub struct ID3D11Device {
 pub fn ID3D11Device::add_ref(Self) -> UInt32
 pub fn ID3D11Device::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Device::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Device::cast_as(Self) -> T?
 pub fn ID3D11Device::check_counter(Self, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID3D11Device::check_counter_checked(Self, UInt64, sz_name? : UInt64, p_name_length? : UInt64, sz_units? : UInt64, p_units_length? : UInt64, sz_description? : UInt64, p_description_length? : UInt64) -> (Int32, UInt32) raise @Win32Runtime.Win32Failure
 pub fn ID3D11Device::check_counter_info(Self, UInt64) -> Unit
@@ -665,6 +668,7 @@ pub fn ID3D11Device::iid() -> @Win32Runtime.Guid
 pub fn ID3D11Device::open_shared_resource(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID3D11Device::open_shared_resource_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11Device::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Device::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11Device::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11Device::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Device::raw_ptr(Self) -> UInt64
@@ -686,6 +690,7 @@ pub fn ID3D11DeviceContext::add_ref(Self) -> UInt32
 pub fn ID3D11DeviceContext::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID3D11DeviceContext::begin(Self, UInt64) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID3D11DeviceContext::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11DeviceContext::cast_as(Self) -> T?
 pub fn ID3D11DeviceContext::clear_depth_stencil_view(Self, UInt64, UInt32, Float, Byte) -> Unit
 pub fn ID3D11DeviceContext::clear_render_target_view(Self, UInt64, UInt64) -> Unit
 pub fn ID3D11DeviceContext::clear_state(Self) -> Unit
@@ -786,6 +791,7 @@ pub fn ID3D11DeviceContext::ps_set_samplers(Self, UInt32, UInt32, UInt64) -> Uni
 pub fn ID3D11DeviceContext::ps_set_shader(Self, UInt64, UInt64, UInt32) -> Unit
 pub fn ID3D11DeviceContext::ps_set_shader_resources(Self, UInt32, UInt32, UInt64) -> Unit
 pub fn ID3D11DeviceContext::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11DeviceContext::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11DeviceContext::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11DeviceContext::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11DeviceContext::raw_ptr(Self) -> UInt64
@@ -825,6 +831,7 @@ pub struct ID3D11Multithread {
 pub fn ID3D11Multithread::add_ref(Self) -> UInt32
 pub fn ID3D11Multithread::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Multithread::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Multithread::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11Multithread::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -836,6 +843,7 @@ pub fn ID3D11Multithread::get_multithread_protected(Self) -> Int32
 pub fn ID3D11Multithread::iid() -> @Win32Runtime.Guid
 pub fn ID3D11Multithread::leave(Self) -> Unit
 pub fn ID3D11Multithread::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Multithread::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11Multithread::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11Multithread::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Multithread::raw_ptr(Self) -> UInt64
@@ -851,6 +859,7 @@ pub struct ID3D11RenderTargetView {
 pub fn ID3D11RenderTargetView::add_ref(Self) -> UInt32
 pub fn ID3D11RenderTargetView::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11RenderTargetView::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11RenderTargetView::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11RenderTargetView::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -864,6 +873,7 @@ pub fn ID3D11RenderTargetView::get_private_data_checked(Self, UInt64, UInt64, p_
 pub fn ID3D11RenderTargetView::get_resource(Self, UInt64) -> Unit
 pub fn ID3D11RenderTargetView::iid() -> @Win32Runtime.Guid
 pub fn ID3D11RenderTargetView::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11RenderTargetView::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11RenderTargetView::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11RenderTargetView::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11RenderTargetView::raw_ptr(Self) -> UInt64
@@ -883,6 +893,7 @@ pub struct ID3D11Resource {
 pub fn ID3D11Resource::add_ref(Self) -> UInt32
 pub fn ID3D11Resource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Resource::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Resource::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11Resource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -896,6 +907,7 @@ pub fn ID3D11Resource::get_private_data_checked(Self, UInt64, UInt64, p_data? : 
 pub fn ID3D11Resource::get_type(Self, UInt64) -> Unit
 pub fn ID3D11Resource::iid() -> @Win32Runtime.Guid
 pub fn ID3D11Resource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Resource::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11Resource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11Resource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Resource::raw_ptr(Self) -> UInt64
@@ -915,6 +927,7 @@ pub struct ID3D11ShaderResourceView {
 pub fn ID3D11ShaderResourceView::add_ref(Self) -> UInt32
 pub fn ID3D11ShaderResourceView::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11ShaderResourceView::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11ShaderResourceView::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11ShaderResourceView::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -928,6 +941,7 @@ pub fn ID3D11ShaderResourceView::get_private_data_checked(Self, UInt64, UInt64, 
 pub fn ID3D11ShaderResourceView::get_resource(Self, UInt64) -> Unit
 pub fn ID3D11ShaderResourceView::iid() -> @Win32Runtime.Guid
 pub fn ID3D11ShaderResourceView::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11ShaderResourceView::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11ShaderResourceView::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11ShaderResourceView::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11ShaderResourceView::raw_ptr(Self) -> UInt64
@@ -947,6 +961,7 @@ pub struct ID3D11Texture2D {
 pub fn ID3D11Texture2D::add_ref(Self) -> UInt32
 pub fn ID3D11Texture2D::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Texture2D::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Texture2D::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11Texture2D::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -961,6 +976,7 @@ pub fn ID3D11Texture2D::get_private_data_checked(Self, UInt64, UInt64, p_data? :
 pub fn ID3D11Texture2D::get_type(Self, UInt64) -> Unit
 pub fn ID3D11Texture2D::iid() -> @Win32Runtime.Guid
 pub fn ID3D11Texture2D::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Texture2D::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11Texture2D::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11Texture2D::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Texture2D::raw_ptr(Self) -> UInt64
@@ -981,6 +997,7 @@ pub struct ID3D11View {
 pub fn ID3D11View::add_ref(Self) -> UInt32
 pub fn ID3D11View::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11View::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11View::cast_as(Self) -> T?
 #deprecated
 pub fn ID3D11View::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -993,6 +1010,7 @@ pub fn ID3D11View::get_private_data_checked(Self, UInt64, UInt64, p_data? : UInt
 pub fn ID3D11View::get_resource(Self, UInt64) -> Unit
 pub fn ID3D11View::iid() -> @Win32Runtime.Guid
 pub fn ID3D11View::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11View::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D11View::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID3D11View::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11View::raw_ptr(Self) -> UInt64

@@ -231,6 +231,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ICryptographicBufferStatics::cast(x : T) -> I
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ICryptographicBufferStatics::query_as(self : ICryptographicBufferStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ICryptographicBufferStatics::cast_as(self : ICryptographicBufferStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ICryptographicBufferStatics::release(self : ICryptographicBufferStatics) -> Unit {
   ignore(self.ptr.release())

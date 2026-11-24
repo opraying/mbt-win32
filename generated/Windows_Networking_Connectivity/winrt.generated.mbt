@@ -137,6 +137,20 @@ pub impl BitAnd for RoamingStates with land(a, b) {
 pub extend RoamingStates with BitAnd::{land}
 
 ///|
+pub impl BitXOr for RoamingStates with lxor(a, b) {
+  RoamingStates(a.0 ^ b.0)
+}
+
+///|
+pub extend RoamingStates with BitXOr::{lxor}
+
+///|
+/// Clear every bit set in `other` from `self` (`self & ~other`).
+pub fn RoamingStates::without(self : RoamingStates, other : RoamingStates) -> RoamingStates {
+  RoamingStates(self.0 & (other.0 ^ 0xFFFFFFFFU))
+}
+
+///|
 /// Member names joined with ` | ` (unknown bits as `0x...`).
 pub impl Show for RoamingStates with output(self, logger) {
   if self.0 == 0U {
@@ -448,6 +462,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IConnectionCost::cast(x : T) -> IConnectionCo
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::query_as(self : IConnectionCost) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::cast_as(self : IConnectionCost) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IConnectionCost::release(self : IConnectionCost) -> Unit {
   ignore(self.ptr.release())
@@ -585,6 +613,20 @@ pub impl @Win32Runtime.IsComInterface for IConnectionProfile with as_com_ptr(sel
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IConnectionProfile::cast(x : T) -> IConnectionProfile? {
   try Some(IConnectionProfile::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::query_as(self : IConnectionProfile) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::cast_as(self : IConnectionProfile) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -802,6 +844,20 @@ pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics with as_com
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics::cast(x : T) -> INetworkInformationStatics? {
   try Some(INetworkInformationStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::query_as(self : INetworkInformationStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::cast_as(self : INetworkInformationStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1047,6 +1103,20 @@ pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics2::cast(x : T) -> I
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::query_as(self : INetworkInformationStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::cast_as(self : INetworkInformationStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn INetworkInformationStatics2::release(self : INetworkInformationStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -1182,6 +1252,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IVectorView_HostName::cast(x : T) -> IVectorV
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::query_as(self : IVectorView_HostName) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::cast_as(self : IVectorView_HostName) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IVectorView_HostName::release(self : IVectorView_HostName) -> Unit {
   ignore(self.ptr.release())
@@ -1191,6 +1275,7 @@ pub fn IVectorView_HostName::release(self : IVectorView_HostName) -> Unit {
 /// `IVectorView`1::GetAt` (vtable slot 6).
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
+#alias("_[_]")
 pub fn IVectorView_HostName::get_at(self : IVectorView_HostName, index : UInt) -> @Windows_Networking.IHostName raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))

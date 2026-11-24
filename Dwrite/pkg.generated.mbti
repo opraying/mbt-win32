@@ -635,6 +635,7 @@ pub struct IDWriteFactory {
 pub fn IDWriteFactory::add_ref(Self) -> UInt32
 pub fn IDWriteFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -686,6 +687,7 @@ pub fn IDWriteFactory::measure_text_batch_parallel_flat(Self, TextMeasureBatch, 
 pub fn IDWriteFactory::measure_text_batch_parallel_metrics(Self, TextMeasureBatch, max_threads? : Int32) -> Array[TextMeasureMetrics] raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::measure_text_metrics(Self, IDWriteTextFormat, String, max_width? : Float, max_height? : Float) -> TextMeasureMetrics raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory::raw_ptr(Self) -> UInt64
@@ -709,6 +711,7 @@ pub struct IDWriteFactory1 {
 pub fn IDWriteFactory1::add_ref(Self) -> UInt32
 pub fn IDWriteFactory1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory1::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFactory1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -755,6 +758,7 @@ pub fn IDWriteFactory1::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory1::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory1::raw_ptr(Self) -> UInt64
@@ -778,6 +782,7 @@ pub struct IDWriteFactory2 {
 pub fn IDWriteFactory2::add_ref(Self) -> UInt32
 pub fn IDWriteFactory2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory2::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFactory2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -832,6 +837,7 @@ pub fn IDWriteFactory2::get_system_font_fallback(Self, UInt64) -> Int32
 pub fn IDWriteFactory2::get_system_font_fallback_checked(Self) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory2::raw_ptr(Self) -> UInt64
@@ -857,6 +863,7 @@ pub struct IDWriteFactory3 {
 pub fn IDWriteFactory3::add_ref(Self) -> UInt32
 pub fn IDWriteFactory3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory3::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory3::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFactory3::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -929,6 +936,7 @@ pub fn IDWriteFactory3::get_system_font_set(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::get_system_font_set_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory3::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory3::raw_ptr(Self) -> UInt64
@@ -954,6 +962,7 @@ pub struct IDWriteFactory4 {
 pub fn IDWriteFactory4::add_ref(Self) -> UInt32
 pub fn IDWriteFactory4::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory4::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory4::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFactory4::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1030,6 +1039,7 @@ pub fn IDWriteFactory4::get_system_font_set(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::get_system_font_set_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory4::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory4::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory4::raw_ptr(Self) -> UInt64
@@ -1058,6 +1068,7 @@ pub fn IDWriteFactory5::add_ref(Self) -> UInt32
 pub fn IDWriteFactory5::analyze_container_type(Self, UInt64, UInt32) -> Int32
 pub fn IDWriteFactory5::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory5::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory5::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFactory5::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1140,6 +1151,7 @@ pub fn IDWriteFactory5::get_system_font_set(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::get_system_font_set_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory5::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory5::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory5::raw_ptr(Self) -> UInt64
@@ -1169,6 +1181,7 @@ pub struct IDWriteFontCollection {
 pub fn IDWriteFontCollection::add_ref(Self) -> UInt32
 pub fn IDWriteFontCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontCollection::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontCollection::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFontCollection::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1184,6 +1197,7 @@ pub fn IDWriteFontCollection::get_font_from_font_face(Self, UInt64, UInt64) -> I
 pub fn IDWriteFontCollection::get_font_from_font_face_checked(Self, IDWriteFontFace) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontCollection::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFontCollection::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontCollection::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontCollection::raw_ptr(Self) -> UInt64
@@ -1198,6 +1212,7 @@ pub struct IDWriteFontFace {
 pub fn IDWriteFontFace::add_ref(Self) -> UInt32
 pub fn IDWriteFontFace::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFace::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFontFace::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1226,6 +1241,7 @@ pub fn IDWriteFontFace::get_type(Self) -> Int32
 pub fn IDWriteFontFace::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFontFace::is_symbol_font(Self) -> Int32
 pub fn IDWriteFontFace::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace::raw_ptr(Self) -> UInt64
@@ -1247,6 +1263,7 @@ pub fn IDWriteFontFace3::are_glyphs_local(Self, UInt64, UInt32, Int32, UInt64) -
 pub fn IDWriteFontFace3::are_glyphs_local_checked(Self, UInt64, UInt32, Bool) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFace3::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace3::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFontFace3::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1318,6 +1335,7 @@ pub fn IDWriteFontFace3::is_glyph_local(Self, UInt16) -> Int32
 pub fn IDWriteFontFace3::is_monospaced_font(Self) -> Int32
 pub fn IDWriteFontFace3::is_symbol_font(Self) -> Int32
 pub fn IDWriteFontFace3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace3::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace3::raw_ptr(Self) -> UInt64
@@ -1335,6 +1353,7 @@ pub struct IDWriteFontFallback {
 pub fn IDWriteFontFallback::add_ref(Self) -> UInt32
 pub fn IDWriteFontFallback::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFallback::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFallback::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteFontFallback::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1345,6 +1364,7 @@ pub fn IDWriteFontFallback::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFontFallback::map_characters(Self, UInt64, UInt32, UInt32, UInt64, UInt64, Int32, Int32, Int32, UInt64, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFallback::map_characters_checked(Self, UInt64, UInt32, UInt32, IDWriteFontCollection, Int32, Int32, Int32, UInt64, base_family_name? : String) -> (@Win32Runtime.ComPtr, Float) raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFallback::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFallback::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFallback::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFallback::raw_ptr(Self) -> UInt64
@@ -1359,6 +1379,7 @@ pub struct IDWriteInMemoryFontFileLoader {
 pub fn IDWriteInMemoryFontFileLoader::add_ref(Self) -> UInt32
 pub fn IDWriteInMemoryFontFileLoader::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteInMemoryFontFileLoader::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInMemoryFontFileLoader::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteInMemoryFontFileLoader::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1372,6 +1393,7 @@ pub fn IDWriteInMemoryFontFileLoader::from_raw(UInt64) -> Self?
 pub fn IDWriteInMemoryFontFileLoader::get_file_count(Self) -> UInt32
 pub fn IDWriteInMemoryFontFileLoader::iid() -> @Win32Runtime.Guid
 pub fn IDWriteInMemoryFontFileLoader::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInMemoryFontFileLoader::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteInMemoryFontFileLoader::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteInMemoryFontFileLoader::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteInMemoryFontFileLoader::raw_ptr(Self) -> UInt64
@@ -1386,6 +1408,7 @@ pub struct IDWriteInlineObject {
 pub fn IDWriteInlineObject::add_ref(Self) -> UInt32
 pub fn IDWriteInlineObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteInlineObject::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInlineObject::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteInlineObject::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1403,6 +1426,7 @@ pub fn IDWriteInlineObject::get_overhang_metrics_checked(Self, UInt64) -> Unit r
 pub fn IDWriteInlineObject::iid() -> @Win32Runtime.Guid
 pub fn IDWriteInlineObject::implement(IDWriteInlineObjectImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteInlineObject::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInlineObject::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteInlineObject::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteInlineObject::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteInlineObject::raw_ptr(Self) -> UInt64
@@ -1426,6 +1450,7 @@ pub struct IDWriteLocalizedStrings {
 pub fn IDWriteLocalizedStrings::add_ref(Self) -> UInt32
 pub fn IDWriteLocalizedStrings::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteLocalizedStrings::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteLocalizedStrings::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteLocalizedStrings::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1445,6 +1470,7 @@ pub fn IDWriteLocalizedStrings::get_string_length(Self, UInt32, UInt64) -> Int32
 pub fn IDWriteLocalizedStrings::get_string_length_checked(Self, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDWriteLocalizedStrings::iid() -> @Win32Runtime.Guid
 pub fn IDWriteLocalizedStrings::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteLocalizedStrings::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteLocalizedStrings::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteLocalizedStrings::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteLocalizedStrings::raw_ptr(Self) -> UInt64
@@ -1459,6 +1485,7 @@ pub struct IDWritePixelSnapping {
 pub fn IDWritePixelSnapping::add_ref(Self) -> UInt32
 pub fn IDWritePixelSnapping::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWritePixelSnapping::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWritePixelSnapping::cast_as(Self) -> T?
 #deprecated
 pub fn IDWritePixelSnapping::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1473,6 +1500,7 @@ pub fn IDWritePixelSnapping::iid() -> @Win32Runtime.Guid
 pub fn IDWritePixelSnapping::is_pixel_snapping_disabled(Self, UInt64, UInt64) -> Int32
 pub fn IDWritePixelSnapping::is_pixel_snapping_disabled_checked(Self, UInt64) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IDWritePixelSnapping::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWritePixelSnapping::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWritePixelSnapping::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWritePixelSnapping::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWritePixelSnapping::raw_ptr(Self) -> UInt64
@@ -1487,6 +1515,7 @@ pub struct IDWriteTextFormat {
 pub fn IDWriteTextFormat::add_ref(Self) -> UInt32
 pub fn IDWriteTextFormat::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextFormat::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextFormat::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteTextFormat::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1517,6 +1546,7 @@ pub fn IDWriteTextFormat::get_trimming_checked(Self, UInt64) -> IDWriteInlineObj
 pub fn IDWriteTextFormat::get_word_wrapping(Self) -> Int32
 pub fn IDWriteTextFormat::iid() -> @Win32Runtime.Guid
 pub fn IDWriteTextFormat::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextFormat::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextFormat::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextFormat::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextFormat::raw_ptr(Self) -> UInt64
@@ -1547,6 +1577,7 @@ pub struct IDWriteTextLayout {
 pub fn IDWriteTextLayout::add_ref(Self) -> UInt32
 pub fn IDWriteTextLayout::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextLayout::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteTextLayout::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1625,6 +1656,7 @@ pub fn IDWriteTextLayout::hit_test_text_range(Self, UInt32, UInt32, Float, Float
 pub fn IDWriteTextLayout::hit_test_text_range_checked(Self, UInt32, UInt32, Float, Float, UInt32, hit_test_metrics? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::iid() -> @Win32Runtime.Guid
 pub fn IDWriteTextLayout::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout::raw_ptr(Self) -> UInt64
@@ -1684,6 +1716,7 @@ pub struct IDWriteTextLayout1 {
 pub fn IDWriteTextLayout1::add_ref(Self) -> UInt32
 pub fn IDWriteTextLayout1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextLayout1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout1::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteTextLayout1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1766,6 +1799,7 @@ pub fn IDWriteTextLayout1::hit_test_text_range(Self, UInt32, UInt32, Float, Floa
 pub fn IDWriteTextLayout1::hit_test_text_range_checked(Self, UInt32, UInt32, Float, Float, UInt32, hit_test_metrics? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::iid() -> @Win32Runtime.Guid
 pub fn IDWriteTextLayout1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout1::raw_ptr(Self) -> UInt64
@@ -1829,6 +1863,7 @@ pub struct IDWriteTextRenderer {
 pub fn IDWriteTextRenderer::add_ref(Self) -> UInt32
 pub fn IDWriteTextRenderer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextRenderer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextRenderer::cast_as(Self) -> T?
 #deprecated
 pub fn IDWriteTextRenderer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1852,6 +1887,7 @@ pub fn IDWriteTextRenderer::implement(IDWriteTextRendererImpl) -> @Win32Runtime.
 pub fn IDWriteTextRenderer::is_pixel_snapping_disabled(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextRenderer::is_pixel_snapping_disabled_checked(Self, UInt64) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextRenderer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextRenderer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextRenderer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextRenderer::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextRenderer::raw_ptr(Self) -> UInt64

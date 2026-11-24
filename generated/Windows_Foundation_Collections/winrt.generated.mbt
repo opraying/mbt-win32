@@ -241,6 +241,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IPropertySet::cast(x : T) -> IPropertySet? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::query_as(self : IPropertySet) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::cast_as(self : IPropertySet) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IPropertySet::release(self : IPropertySet) -> Unit {
   ignore(self.ptr.release())
@@ -346,6 +360,20 @@ pub impl @Win32Runtime.IsComInterface for IIterable_String with as_com_ptr(self)
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IIterable_String::cast(x : T) -> IIterable_String? {
   try Some(IIterable_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::query_as(self : IIterable_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::cast_as(self : IIterable_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -488,6 +516,20 @@ pub impl @Win32Runtime.IsComInterface for IIterator_String with as_com_ptr(self)
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IIterator_String::cast(x : T) -> IIterator_String? {
   try Some(IIterator_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::query_as(self : IIterator_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::cast_as(self : IIterator_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -676,6 +718,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(x : T) -> IVector_String
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(self : IVector_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(self : IVector_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IVector_String::release(self : IVector_String) -> Unit {
   ignore(self.ptr.release())
@@ -685,6 +741,7 @@ pub fn IVector_String::release(self : IVector_String) -> Unit {
 /// `IVector`1::GetAt` (vtable slot 6).
 /// Returns the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat>
+#alias("_[_]")
 pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -740,6 +797,7 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? 
 /// `IVector`1::SetAt` (vtable slot 10).
 /// Sets the value at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat>
+#alias("_[_]=_")
 pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
@@ -939,6 +997,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IVectorView_String::cast(x : T) -> IVectorVie
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::query_as(self : IVectorView_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::cast_as(self : IVectorView_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IVectorView_String::release(self : IVectorView_String) -> Unit {
   ignore(self.ptr.release())
@@ -948,6 +1020,7 @@ pub fn IVectorView_String::release(self : IVectorView_String) -> Unit {
 /// `IVectorView`1::GetAt` (vtable slot 6).
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
+#alias("_[_]")
 pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1101,6 +1174,20 @@ pub impl @Win32Runtime.IsComInterface for IMap_String_String with as_com_ptr(sel
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IMap_String_String::cast(x : T) -> IMap_String_String? {
   try Some(IMap_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::query_as(self : IMap_String_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::cast_as(self : IMap_String_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1294,6 +1381,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_String::cast(x : T) -> IMapVi
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::query_as(self : IMapView_String_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::cast_as(self : IMapView_String_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IMapView_String_String::release(self : IMapView_String_String) -> Unit {
   ignore(self.ptr.release())
@@ -1448,6 +1549,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_String::cast(x : T) -> I
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::query_as(self : IKeyValuePair_String_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::cast_as(self : IKeyValuePair_String_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IKeyValuePair_String_String::release(self : IKeyValuePair_String_String) -> Unit {
   ignore(self.ptr.release())
@@ -1568,6 +1683,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_String::cast(x
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::query_as(self : IIterable_IKeyValuePair_String_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::cast_as(self : IIterable_IKeyValuePair_String_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IIterable_IKeyValuePair_String_String::release(self : IIterable_IKeyValuePair_String_String) -> Unit {
   ignore(self.ptr.release())
@@ -1679,6 +1808,20 @@ pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_String 
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_String::cast(x : T) -> IIterator_IKeyValuePair_String_String? {
   try Some(IIterator_IKeyValuePair_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::query_as(self : IIterator_IKeyValuePair_String_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::cast_as(self : IIterator_IKeyValuePair_String_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1832,6 +1975,20 @@ pub impl @Win32Runtime.IsComInterface for IMap_String_Object with as_com_ptr(sel
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IMap_String_Object::cast(x : T) -> IMap_String_Object? {
   try Some(IMap_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::query_as(self : IMap_String_Object) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::cast_as(self : IMap_String_Object) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2024,6 +2181,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_Object::cast(x : T) -> IMapVi
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::query_as(self : IMapView_String_Object) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::cast_as(self : IMapView_String_Object) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IMapView_String_Object::release(self : IMapView_String_Object) -> Unit {
   ignore(self.ptr.release())
@@ -2178,6 +2349,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IObservableMap_String_Object::cast(x : T) -> 
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::query_as(self : IObservableMap_String_Object) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::cast_as(self : IObservableMap_String_Object) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IObservableMap_String_Object::release(self : IObservableMap_String_Object) -> Unit {
   ignore(self.ptr.release())
@@ -2292,6 +2477,20 @@ pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_Object with as_co
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_Object::cast(x : T) -> IKeyValuePair_String_Object? {
   try Some(IKeyValuePair_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::query_as(self : IKeyValuePair_String_Object) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::cast_as(self : IKeyValuePair_String_Object) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2417,6 +2616,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_Object::cast(x
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::query_as(self : IIterable_IKeyValuePair_String_Object) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::cast_as(self : IIterable_IKeyValuePair_String_Object) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IIterable_IKeyValuePair_String_Object::release(self : IIterable_IKeyValuePair_String_Object) -> Unit {
   ignore(self.ptr.release())
@@ -2528,6 +2741,20 @@ pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_Object 
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_Object::cast(x : T) -> IIterator_IKeyValuePair_String_Object? {
   try Some(IIterator_IKeyValuePair_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::query_as(self : IIterator_IKeyValuePair_String_Object) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::cast_as(self : IIterator_IKeyValuePair_String_Object) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2681,6 +2908,20 @@ pub impl @Win32Runtime.IsComInterface for IMapChangedEventArgs_String with as_co
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IMapChangedEventArgs_String::cast(x : T) -> IMapChangedEventArgs_String? {
   try Some(IMapChangedEventArgs_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::query_as(self : IMapChangedEventArgs_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::cast_as(self : IMapChangedEventArgs_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

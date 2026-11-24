@@ -152,6 +152,7 @@ pub fn FileAttributes::is_empty(Self) -> Bool
 pub fn FileAttributes::land(Self, Self) -> Self
 pub fn FileAttributes::locally_incomplete() -> Self
 pub fn FileAttributes::lor(Self, Self) -> Self
+pub fn FileAttributes::lxor(Self, Self) -> Self
 pub fn FileAttributes::normal() -> Self
 pub fn FileAttributes::not_equal(Self, Self) -> Bool
 pub fn FileAttributes::output(Self, &Logger) -> Unit
@@ -159,8 +160,10 @@ pub fn FileAttributes::read_only() -> Self
 pub fn FileAttributes::temporary() -> Self
 pub fn FileAttributes::to_repr(Self) -> @debug.Repr
 pub fn FileAttributes::to_string(Self) -> String
+pub fn FileAttributes::without(Self, Self) -> Self
 pub impl BitAnd for FileAttributes
 pub impl BitOr for FileAttributes
+pub impl BitXOr for FileAttributes
 pub impl Show for FileAttributes
 
 pub struct IAsyncOperation_StorageFolder {
@@ -169,6 +172,7 @@ pub struct IAsyncOperation_StorageFolder {
 pub fn IAsyncOperation_StorageFolder::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncOperation_StorageFolder::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAsyncOperation_StorageFolder::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::cast_as(Self) -> T?
 #deprecated
 pub fn IAsyncOperation_StorageFolder::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -181,6 +185,7 @@ pub fn IAsyncOperation_StorageFolder::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAsyncOperation_StorageFolder::get_results(Self) -> IStorageFolder raise @Win32Runtime.Win32Failure
 pub fn IAsyncOperation_StorageFolder::iid() -> @Win32Runtime.Guid
 pub fn IAsyncOperation_StorageFolder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAsyncOperation_StorageFolder::release(Self) -> Unit
 pub fn IAsyncOperation_StorageFolder::set_completed(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAsyncOperation_StorageFolder
@@ -199,6 +204,7 @@ pub fn IFileIOStatics::append_text_op(Self, IStorageFile, String, encoding? : @W
 pub fn IFileIOStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IFileIOStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IFileIOStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IFileIOStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -207,6 +213,7 @@ pub fn IFileIOStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IFileIOStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IFileIOStatics::iid() -> @Win32Runtime.Guid
 pub fn IFileIOStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub async fn IFileIOStatics::read_buffer_async(Self, IStorageFile) -> @Windows_Storage_Streams.IBuffer
 pub fn IFileIOStatics::read_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IFileIOStatics::read_buffer_async_result_iid() -> @Win32Runtime.Guid
@@ -248,6 +255,7 @@ pub fn IPathIOStatics::append_text_op(Self, String, String, encoding? : @Windows
 pub fn IPathIOStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPathIOStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IPathIOStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IPathIOStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -256,6 +264,7 @@ pub fn IPathIOStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IPathIOStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IPathIOStatics::iid() -> @Win32Runtime.Guid
 pub fn IPathIOStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub async fn IPathIOStatics::read_buffer_async(Self, String) -> @Windows_Storage_Streams.IBuffer
 pub fn IPathIOStatics::read_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IPathIOStatics::read_buffer_async_result_iid() -> @Win32Runtime.Guid
@@ -292,6 +301,7 @@ pub fn IQueryOptions::application_search_filter(Self) -> String raise @Win32Runt
 pub fn IQueryOptions::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IQueryOptions::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IQueryOptions::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::cast_as(Self) -> T?
 #deprecated
 pub fn IQueryOptions::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -308,6 +318,7 @@ pub fn IQueryOptions::indexer_option(Self) -> Int32 raise @Win32Runtime.Win32Fai
 pub fn IQueryOptions::language(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IQueryOptions::load_from_string(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IQueryOptions::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IQueryOptions::release(Self) -> Unit
 pub fn IQueryOptions::save_to_string(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IQueryOptions::set_application_search_filter(Self, String) -> Unit raise @Win32Runtime.Win32Failure
@@ -330,6 +341,7 @@ pub struct IQueryOptionsFactory {
 pub fn IQueryOptionsFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IQueryOptionsFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IQueryOptionsFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::cast_as(Self) -> T?
 #deprecated
 pub fn IQueryOptionsFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -340,6 +352,7 @@ pub fn IQueryOptionsFactory::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IQueryOptionsFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IQueryOptionsFactory::iid() -> @Win32Runtime.Guid
 pub fn IQueryOptionsFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IQueryOptionsFactory::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IQueryOptionsFactory
 pub impl @Win32Runtime.ComInterface for IQueryOptionsFactory
@@ -351,6 +364,7 @@ pub struct IStorageFile {
 pub fn IStorageFile::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFile::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageFile::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -382,6 +396,7 @@ pub fn IStorageFile::open_transacted_write_async_completed_handler_iid() -> @Win
 pub fn IStorageFile::open_transacted_write_async_result_iid() -> @Win32Runtime.Guid
 pub fn IStorageFile::open_transacted_write_op(Self) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn IStorageFile::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageFile::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IStorageFile
 pub impl @Win32Runtime.ComInterface for IStorageFile
@@ -393,6 +408,7 @@ pub struct IStorageFileStatics {
 pub fn IStorageFileStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFileStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageFileStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -417,6 +433,7 @@ pub fn IStorageFileStatics::get_file_from_path_async_result_iid() -> @Win32Runti
 pub fn IStorageFileStatics::get_file_from_path_op(Self, String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure
 pub fn IStorageFileStatics::iid() -> @Win32Runtime.Guid
 pub fn IStorageFileStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageFileStatics::release(Self) -> Unit
 pub async fn IStorageFileStatics::replace_with_streamed_file_async(Self, IStorageFile, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> IStorageFile
 pub fn IStorageFileStatics::replace_with_streamed_file_async_completed_handler_iid() -> @Win32Runtime.Guid
@@ -436,6 +453,7 @@ pub struct IStorageFileStatics2 {
 pub fn IStorageFileStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFileStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageFileStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -448,6 +466,7 @@ pub fn IStorageFileStatics2::get_file_from_path_for_user_async_result_iid() -> @
 pub fn IStorageFileStatics2::get_file_from_path_for_user_op(Self, @Win32Runtime.ComPtr, String) -> @Win32Runtime.AsyncOperation[IStorageFile] raise @Win32Runtime.Win32Failure
 pub fn IStorageFileStatics2::iid() -> @Win32Runtime.Guid
 pub fn IStorageFileStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageFileStatics2::query_available() -> Bool
 pub fn IStorageFileStatics2::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IStorageFileStatics2
@@ -460,6 +479,7 @@ pub struct IStorageFolder {
 pub fn IStorageFolder::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFolder::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFolder::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageFolder::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -500,6 +520,7 @@ pub fn IStorageFolder::get_items_async_result_iid() -> @Win32Runtime.Guid
 pub fn IStorageFolder::get_items_op(Self) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn IStorageFolder::iid() -> @Win32Runtime.Guid
 pub fn IStorageFolder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageFolder::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IStorageFolder
 pub impl @Win32Runtime.ComInterface for IStorageFolder
@@ -511,6 +532,7 @@ pub struct IStorageFolderStatics {
 pub fn IStorageFolderStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFolderStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageFolderStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -523,6 +545,7 @@ pub fn IStorageFolderStatics::get_folder_from_path_async_result_iid() -> @Win32R
 pub fn IStorageFolderStatics::get_folder_from_path_op(Self, String) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure
 pub fn IStorageFolderStatics::iid() -> @Win32Runtime.Guid
 pub fn IStorageFolderStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageFolderStatics::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IStorageFolderStatics
 pub impl @Win32Runtime.ComInterface for IStorageFolderStatics
@@ -534,6 +557,7 @@ pub struct IStorageFolderStatics2 {
 pub fn IStorageFolderStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageFolderStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageFolderStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -546,6 +570,7 @@ pub fn IStorageFolderStatics2::get_folder_from_path_for_user_async_result_iid() 
 pub fn IStorageFolderStatics2::get_folder_from_path_for_user_op(Self, @Win32Runtime.ComPtr, String) -> @Win32Runtime.AsyncOperation[IStorageFolder] raise @Win32Runtime.Win32Failure
 pub fn IStorageFolderStatics2::iid() -> @Win32Runtime.Guid
 pub fn IStorageFolderStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageFolderStatics2::query_available() -> Bool
 pub fn IStorageFolderStatics2::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IStorageFolderStatics2
@@ -559,6 +584,7 @@ pub fn IStorageItem::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageItem::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IStorageItem::attributes(Self) -> FileAttributes raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.AsComPtr] IStorageItem::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::cast_as(Self) -> T?
 #deprecated
 pub fn IStorageItem::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -578,6 +604,7 @@ pub fn IStorageItem::is_of_type(Self, StorageItemTypes) -> Bool raise @Win32Runt
 pub fn IStorageItem::name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IStorageItem::path(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IStorageItem::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStorageItem::release(Self) -> Unit
 pub async fn IStorageItem::rename_async(Self, String, option? : NameCollisionOption) -> Unit
 pub fn IStorageItem::rename_async_completed_handler_iid() -> @Win32Runtime.Guid
@@ -592,18 +619,21 @@ pub struct IVectorView_StorageFile {
 pub fn IVectorView_StorageFile::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVectorView_StorageFile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IVectorView_StorageFile::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::cast_as(Self) -> T?
 #deprecated
 pub fn IVectorView_StorageFile::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
 pub fn IVectorView_StorageFile::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IVectorView_StorageFile::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IVectorView_StorageFile::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+#alias("_[_]")
 pub fn IVectorView_StorageFile::get_at(Self, UInt32) -> IStorageFile raise @Win32Runtime.Win32Failure
 pub fn IVectorView_StorageFile::get_many(Self, UInt32, Array[IStorageFile?]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_StorageFile::iid() -> @Win32Runtime.Guid
 pub fn IVectorView_StorageFile::index_of(Self, IStorageFile) -> UInt32? raise @Win32Runtime.Win32Failure
 pub fn IVectorView_StorageFile::iter(Self) -> Iter[IStorageFile] raise @Win32Runtime.Win32Failure
 pub fn IVectorView_StorageFile::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IVectorView_StorageFile::release(Self) -> Unit
 pub fn IVectorView_StorageFile::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_StorageFile::to_array(Self) -> Array[IStorageFile] raise @Win32Runtime.Win32Failure
@@ -618,6 +648,7 @@ pub fn IVector_String::append(Self, String) -> Unit raise @Win32Runtime.Win32Fai
 pub fn IVector_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVector_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(Self) -> T?
 pub fn IVector_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IVector_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -625,6 +656,7 @@ pub fn IVector_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IVector_String::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IVector_String::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IVector_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+#alias("_[_]")
 pub fn IVector_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
 pub fn IVector_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVector_String::get_view(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -634,10 +666,12 @@ pub fn IVector_String::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win
 pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IVector_String::release(Self) -> Unit
 pub fn IVector_String::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::replace_all(Self, ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure
+#alias("_[_]=_")
 pub fn IVector_String::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVector_String::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
@@ -695,13 +729,16 @@ pub fn StorageItemTypes::hash_combine(Self, Hasher) -> Unit
 pub fn StorageItemTypes::is_empty(Self) -> Bool
 pub fn StorageItemTypes::land(Self, Self) -> Self
 pub fn StorageItemTypes::lor(Self, Self) -> Self
+pub fn StorageItemTypes::lxor(Self, Self) -> Self
 pub fn StorageItemTypes::none() -> Self
 pub fn StorageItemTypes::not_equal(Self, Self) -> Bool
 pub fn StorageItemTypes::output(Self, &Logger) -> Unit
 pub fn StorageItemTypes::to_repr(Self) -> @debug.Repr
 pub fn StorageItemTypes::to_string(Self) -> String
+pub fn StorageItemTypes::without(Self, Self) -> Self
 pub impl BitAnd for StorageItemTypes
 pub impl BitOr for StorageItemTypes
+pub impl BitXOr for StorageItemTypes
 pub impl Show for StorageItemTypes
 
 // Type aliases

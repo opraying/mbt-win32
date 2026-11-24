@@ -144,6 +144,7 @@ pub struct IAsyncAction {
 pub fn IAsyncAction::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncAction::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAsyncAction::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::cast_as(Self) -> T?
 #deprecated
 pub fn IAsyncAction::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -154,6 +155,7 @@ pub fn IAsyncAction::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAsyncAction::get_results(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAsyncAction::iid() -> @Win32Runtime.Guid
 pub fn IAsyncAction::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAsyncAction::release(Self) -> Unit
 pub fn IAsyncAction::set_completed(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAsyncAction
@@ -167,6 +169,7 @@ pub fn IAsyncInfo::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncInfo::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncInfo::cancel(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.AsComPtr] IAsyncInfo::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::cast_as(Self) -> T?
 pub fn IAsyncInfo::close(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IAsyncInfo::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -178,6 +181,7 @@ pub fn IAsyncInfo::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAsyncInfo::id(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::iid() -> @Win32Runtime.Guid
 pub fn IAsyncInfo::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::release(Self) -> Unit
 pub fn IAsyncInfo::status(Self) -> AsyncStatus raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAsyncInfo
@@ -190,6 +194,7 @@ pub struct IClosable {
 pub fn IClosable::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IClosable::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IClosable::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IClosable::cast_as(Self) -> T?
 pub fn IClosable::close(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IClosable::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -200,6 +205,7 @@ pub fn IClosable::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IClosable::iid() -> @Win32Runtime.Guid
 pub fn IClosable::implement(IClosableImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IClosable::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IClosable::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IClosable::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IClosable
 pub impl @Win32Runtime.ComInterface for IClosable
@@ -215,6 +221,7 @@ pub struct IPropertyValue {
 pub fn IPropertyValue::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPropertyValue::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IPropertyValue::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::cast_as(Self) -> T?
 #deprecated
 pub fn IPropertyValue::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -261,6 +268,7 @@ pub fn IPropertyValue::get_u_int8_array(Self) -> Bytes raise @Win32Runtime.Win32
 pub fn IPropertyValue::iid() -> @Win32Runtime.Guid
 pub fn IPropertyValue::is_numeric_scalar(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::release(Self) -> Unit
 pub fn IPropertyValue::type_(Self) -> PropertyType raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IPropertyValue
@@ -273,6 +281,7 @@ pub struct IPropertyValueStatics {
 pub fn IPropertyValueStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPropertyValueStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IPropertyValueStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IPropertyValueStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -320,6 +329,7 @@ pub fn IPropertyValueStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertyValueStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertyValueStatics::iid() -> @Win32Runtime.Guid
 pub fn IPropertyValueStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IPropertyValueStatics
 pub impl @Win32Runtime.ComInterface for IPropertyValueStatics
@@ -331,6 +341,7 @@ pub struct IStringable {
 pub fn IStringable::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IStringable::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IStringable::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStringable::cast_as(Self) -> T?
 #deprecated
 pub fn IStringable::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -340,6 +351,7 @@ pub fn IStringable::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IStringable::iid() -> @Win32Runtime.Guid
 pub fn IStringable::implement(IStringableImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IStringable::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStringable::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStringable::release(Self) -> Unit
 pub fn IStringable::to_string(Self) -> String raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IStringable
@@ -356,6 +368,7 @@ pub struct IUriEscapeStatics {
 pub fn IUriEscapeStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IUriEscapeStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IUriEscapeStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IUriEscapeStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -365,6 +378,7 @@ pub fn IUriEscapeStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IUriEscapeStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IUriEscapeStatics::iid() -> @Win32Runtime.Guid
 pub fn IUriEscapeStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUriEscapeStatics::release(Self) -> Unit
 pub fn IUriEscapeStatics::unescape_component(Self, String) -> String raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IUriEscapeStatics
@@ -378,6 +392,7 @@ pub fn IUriRuntimeClass::absolute_uri(Self) -> String raise @Win32Runtime.Win32F
 pub fn IUriRuntimeClass::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IUriRuntimeClass::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClass::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::cast_as(Self) -> T?
 #deprecated
 pub fn IUriRuntimeClass::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -397,6 +412,7 @@ pub fn IUriRuntimeClass::path(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::port(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::query_(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::query_parsed(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::raw_uri(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::release(Self) -> Unit
@@ -413,6 +429,7 @@ pub struct IUriRuntimeClassFactory {
 pub fn IUriRuntimeClassFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IUriRuntimeClassFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClassFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::cast_as(Self) -> T?
 #deprecated
 pub fn IUriRuntimeClassFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -423,6 +440,7 @@ pub fn IUriRuntimeClassFactory::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IUriRuntimeClassFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IUriRuntimeClassFactory::iid() -> @Win32Runtime.Guid
 pub fn IUriRuntimeClassFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClassFactory::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IUriRuntimeClassFactory
 pub impl @Win32Runtime.ComInterface for IUriRuntimeClassFactory

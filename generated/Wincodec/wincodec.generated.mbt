@@ -710,6 +710,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICBitmap::cast(self : IWICBitmap) -> T 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmap::query_as(self : IWICBitmap) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmap::cast_as(self : IWICBitmap) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IWICBitmap` to its base interface `IWICBitmapSource` (increments refcount).
 pub fn IWICBitmap::to_iwic_bitmap_source(self : IWICBitmap) -> IWICBitmapSource {
   IWICBitmapSource::from_com_ptr(self.ptr.clone())
@@ -963,6 +977,20 @@ pub fn IWICBitmapDecoder::query_interface(self : IWICBitmapDecoder, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWICBitmapDecoder::cast(self : IWICBitmapDecoder) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapDecoder::query_as(self : IWICBitmapDecoder) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapDecoder::cast_as(self : IWICBitmapDecoder) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1275,6 +1303,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICBitmapEncoder::cast(self : IWICBitmap
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapEncoder::query_as(self : IWICBitmapEncoder) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapEncoder::cast_as(self : IWICBitmapEncoder) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IWICBitmapEncoder::QueryInterface`
 pub fn IWICBitmapEncoder::query_interface_v0(self : IWICBitmapEncoder, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1557,6 +1599,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICBitmapFrameDecode::cast(self : IWICBi
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapFrameDecode::query_as(self : IWICBitmapFrameDecode) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapFrameDecode::cast_as(self : IWICBitmapFrameDecode) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IWICBitmapFrameDecode` to its base interface `IWICBitmapSource` (increments refcount).
 pub fn IWICBitmapFrameDecode::to_iwic_bitmap_source(self : IWICBitmapFrameDecode) -> IWICBitmapSource {
   IWICBitmapSource::from_com_ptr(self.ptr.clone())
@@ -1814,6 +1870,20 @@ pub fn IWICBitmapFrameEncode::query_interface(self : IWICBitmapFrameEncode, iid 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWICBitmapFrameEncode::cast(self : IWICBitmapFrameEncode) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapFrameEncode::query_as(self : IWICBitmapFrameEncode) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapFrameEncode::cast_as(self : IWICBitmapFrameEncode) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2109,6 +2179,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICBitmapLock::cast(self : IWICBitmapLoc
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapLock::query_as(self : IWICBitmapLock) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapLock::cast_as(self : IWICBitmapLock) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IWICBitmapLock::QueryInterface`
 pub fn IWICBitmapLock::query_interface_v0(self : IWICBitmapLock, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2304,6 +2388,20 @@ pub fn IWICBitmapScaler::query_interface(self : IWICBitmapScaler, iid : @Win32Ru
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWICBitmapScaler::cast(self : IWICBitmapScaler) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapScaler::query_as(self : IWICBitmapScaler) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapScaler::cast_as(self : IWICBitmapScaler) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2531,6 +2629,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICBitmapSource::cast(self : IWICBitmapS
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapSource::query_as(self : IWICBitmapSource) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICBitmapSource::cast_as(self : IWICBitmapSource) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IWICBitmapSource::QueryInterface`
 pub fn IWICBitmapSource::query_interface_v0(self : IWICBitmapSource, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2741,6 +2853,20 @@ pub fn IWICFormatConverter::query_interface(self : IWICFormatConverter, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWICFormatConverter::cast(self : IWICFormatConverter) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICFormatConverter::query_as(self : IWICFormatConverter) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICFormatConverter::cast_as(self : IWICFormatConverter) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2982,6 +3108,20 @@ pub fn IWICImagingFactory::query_interface(self : IWICImagingFactory, iid : @Win
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWICImagingFactory::cast(self : IWICImagingFactory) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICImagingFactory::query_as(self : IWICImagingFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICImagingFactory::cast_as(self : IWICImagingFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3548,6 +3688,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICImagingFactory2::cast(self : IWICImag
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICImagingFactory2::query_as(self : IWICImagingFactory2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICImagingFactory2::cast_as(self : IWICImagingFactory2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IWICImagingFactory2` to its base interface `IWICImagingFactory` (increments refcount).
 pub fn IWICImagingFactory2::to_iwic_imaging_factory(self : IWICImagingFactory2) -> IWICImagingFactory {
   IWICImagingFactory::from_com_ptr(self.ptr.clone())
@@ -4084,6 +4238,20 @@ pub fn[T : @Win32Runtime.ComInterface] IWICMetadataQueryReader::cast(self : IWIC
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICMetadataQueryReader::query_as(self : IWICMetadataQueryReader) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICMetadataQueryReader::cast_as(self : IWICMetadataQueryReader) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IWICMetadataQueryReader::QueryInterface`
 pub fn IWICMetadataQueryReader::query_interface_v0(self : IWICMetadataQueryReader, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4276,6 +4444,20 @@ pub fn IWICStream::query_interface(self : IWICStream, iid : @Win32Runtime.Guid) 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWICStream::cast(self : IWICStream) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWICStream::query_as(self : IWICStream) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWICStream::cast_as(self : IWICStream) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

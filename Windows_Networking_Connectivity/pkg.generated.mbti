@@ -63,6 +63,7 @@ pub fn IConnectionCost::approaching_data_limit(Self) -> Bool raise @Win32Runtime
 pub fn IConnectionCost::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IConnectionCost::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IConnectionCost::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::cast_as(Self) -> T?
 #deprecated
 pub fn IConnectionCost::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -73,6 +74,7 @@ pub fn IConnectionCost::iid() -> @Win32Runtime.Guid
 pub fn IConnectionCost::network_cost_type(Self) -> NetworkCostType raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::over_data_limit(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::release(Self) -> Unit
 pub fn IConnectionCost::roaming(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IConnectionCost
@@ -85,6 +87,7 @@ pub struct IConnectionProfile {
 pub fn IConnectionProfile::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IConnectionProfile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IConnectionProfile::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::cast_as(Self) -> T?
 #deprecated
 pub fn IConnectionProfile::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -102,6 +105,7 @@ pub fn IConnectionProfile::network_adapter(Self) -> @Win32Runtime.ComPtr? raise 
 pub fn IConnectionProfile::network_security_settings(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::profile_name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IConnectionProfile
 pub impl @Win32Runtime.ComInterface for IConnectionProfile
@@ -114,6 +118,7 @@ pub fn INetworkInformationStatics::add_network_status_changed(Self, @Win32Runtim
 pub fn INetworkInformationStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn INetworkInformationStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::cast_as(Self) -> T?
 #deprecated
 pub fn INetworkInformationStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -135,6 +140,7 @@ pub fn INetworkInformationStatics::get_sorted_endpoint_pairs(Self, @Win32Runtime
 pub fn INetworkInformationStatics::get_sorted_endpoint_pairs_result_iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::release(Self) -> Unit
 pub fn INetworkInformationStatics::remove_network_status_changed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics
@@ -147,6 +153,7 @@ pub struct INetworkInformationStatics2 {
 pub fn INetworkInformationStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn INetworkInformationStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::cast_as(Self) -> T?
 #deprecated
 pub fn INetworkInformationStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -159,6 +166,7 @@ pub fn INetworkInformationStatics2::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn INetworkInformationStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn INetworkInformationStatics2::iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics2::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics2
 pub impl @Win32Runtime.ComInterface for INetworkInformationStatics2
@@ -170,18 +178,21 @@ pub struct IVectorView_HostName {
 pub fn IVectorView_HostName::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVectorView_HostName::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IVectorView_HostName::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::cast_as(Self) -> T?
 #deprecated
 pub fn IVectorView_HostName::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
 pub fn IVectorView_HostName::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IVectorView_HostName::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IVectorView_HostName::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+#alias("_[_]")
 pub fn IVectorView_HostName::get_at(Self, UInt32) -> @Windows_Networking.IHostName raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::get_many(Self, UInt32, Array[@Windows_Networking.IHostName?]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::iid() -> @Win32Runtime.Guid
 pub fn IVectorView_HostName::index_of(Self, @Windows_Networking.IHostName) -> UInt32? raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::iter(Self) -> Iter[@Windows_Networking.IHostName] raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::release(Self) -> Unit
 pub fn IVectorView_HostName::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::to_array(Self) -> Array[@Windows_Networking.IHostName] raise @Win32Runtime.Win32Failure
@@ -240,6 +251,7 @@ pub fn RoamingStates::hash_combine(Self, Hasher) -> Unit
 pub fn RoamingStates::is_empty(Self) -> Bool
 pub fn RoamingStates::land(Self, Self) -> Self
 pub fn RoamingStates::lor(Self, Self) -> Self
+pub fn RoamingStates::lxor(Self, Self) -> Self
 pub fn RoamingStates::none() -> Self
 pub fn RoamingStates::not_equal(Self, Self) -> Bool
 pub fn RoamingStates::not_roaming() -> Self
@@ -247,8 +259,10 @@ pub fn RoamingStates::output(Self, &Logger) -> Unit
 pub fn RoamingStates::roaming() -> Self
 pub fn RoamingStates::to_repr(Self) -> @debug.Repr
 pub fn RoamingStates::to_string(Self) -> String
+pub fn RoamingStates::without(Self, Self) -> Self
 pub impl BitAnd for RoamingStates
 pub impl BitOr for RoamingStates
+pub impl BitXOr for RoamingStates
 pub impl Show for RoamingStates
 
 // Type aliases

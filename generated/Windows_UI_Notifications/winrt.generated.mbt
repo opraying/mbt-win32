@@ -506,6 +506,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IToastNotifier::cast(x : T) -> IToastNotifier
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotifier::query_as(self : IToastNotifier) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotifier::cast_as(self : IToastNotifier) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IToastNotifier::release(self : IToastNotifier) -> Unit {
   ignore(self.ptr.release())
@@ -673,6 +687,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IToastNotifier2::cast(x : T) -> IToastNotifie
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotifier2::query_as(self : IToastNotifier2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotifier2::cast_as(self : IToastNotifier2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IToastNotifier2::release(self : IToastNotifier2) -> Unit {
   ignore(self.ptr.release())
@@ -809,6 +837,20 @@ pub impl @Win32Runtime.IsComInterface for IToastNotification with as_com_ptr(sel
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IToastNotification::cast(x : T) -> IToastNotification? {
   try Some(IToastNotification::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotification::query_as(self : IToastNotification) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotification::cast_as(self : IToastNotification) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1014,6 +1056,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationFactory::cast(x : T) -> ITo
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationFactory::query_as(self : IToastNotificationFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationFactory::cast_as(self : IToastNotificationFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IToastNotificationFactory::release(self : IToastNotificationFactory) -> Unit {
   ignore(self.ptr.release())
@@ -1131,6 +1187,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationStatics::cast(x : T) -> ITo
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationStatics::query_as(self : IToastNotificationStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationStatics::cast_as(self : IToastNotificationStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IToastNotificationStatics::release(self : IToastNotificationStatics) -> Unit {
   ignore(self.ptr.release())
@@ -1234,6 +1304,20 @@ pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics with 
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics::cast(x : T) -> IToastNotificationManagerStatics? {
   try Some(IToastNotificationManagerStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics::query_as(self : IToastNotificationManagerStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics::cast_as(self : IToastNotificationManagerStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1385,6 +1469,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics2::cast(x : T
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics2::query_as(self : IToastNotificationManagerStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics2::cast_as(self : IToastNotificationManagerStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IToastNotificationManagerStatics2::release(self : IToastNotificationManagerStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -1489,6 +1587,20 @@ pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics4 with
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics4::cast(x : T) -> IToastNotificationManagerStatics4? {
   try Some(IToastNotificationManagerStatics4::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics4::query_as(self : IToastNotificationManagerStatics4) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics4::cast_as(self : IToastNotificationManagerStatics4) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1608,6 +1720,20 @@ pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics5 with
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics5::cast(x : T) -> IToastNotificationManagerStatics5? {
   try Some(IToastNotificationManagerStatics5::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics5::query_as(self : IToastNotificationManagerStatics5) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToastNotificationManagerStatics5::cast_as(self : IToastNotificationManagerStatics5) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

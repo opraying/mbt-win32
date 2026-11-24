@@ -136,6 +136,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics::cast(x : T) -> IAnalyt
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::query_as(self : IAnalyticsInfoStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::cast_as(self : IAnalyticsInfoStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IAnalyticsInfoStatics::release(self : IAnalyticsInfoStatics) -> Unit {
   ignore(self.ptr.release())
@@ -256,6 +270,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsVersionInfo::cast(x : T) -> IAnalyt
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::query_as(self : IAnalyticsVersionInfo) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::cast_as(self : IAnalyticsVersionInfo) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IAnalyticsVersionInfo::release(self : IAnalyticsVersionInfo) -> Unit {
   ignore(self.ptr.release())
@@ -371,6 +399,20 @@ pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics2 with as_com_ptr
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics2::cast(x : T) -> IAnalyticsInfoStatics2? {
   try Some(IAnalyticsInfoStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::query_as(self : IAnalyticsInfoStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::cast_as(self : IAnalyticsInfoStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

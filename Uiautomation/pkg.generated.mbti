@@ -887,6 +887,7 @@ pub struct IExpandCollapseProvider {
 pub fn IExpandCollapseProvider::add_ref(Self) -> UInt32
 pub fn IExpandCollapseProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IExpandCollapseProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::cast_as(Self) -> T?
 pub fn IExpandCollapseProvider::collapse(Self) -> Int32
 pub fn IExpandCollapseProvider::collapse_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
@@ -901,6 +902,7 @@ pub fn IExpandCollapseProvider::get_expand_collapse_state(Self, UInt64) -> Int32
 pub fn IExpandCollapseProvider::get_expand_collapse_state_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IExpandCollapseProvider::iid() -> @Win32Runtime.Guid
 pub fn IExpandCollapseProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IExpandCollapseProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IExpandCollapseProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IExpandCollapseProvider::raw_ptr(Self) -> UInt64
@@ -915,6 +917,7 @@ pub struct IGridItemProvider {
 pub fn IGridItemProvider::add_ref(Self) -> UInt32
 pub fn IGridItemProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IGridItemProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IGridItemProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -933,6 +936,7 @@ pub fn IGridItemProvider::get_row_span(Self, UInt64) -> Int32
 pub fn IGridItemProvider::get_row_span_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IGridItemProvider::iid() -> @Win32Runtime.Guid
 pub fn IGridItemProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IGridItemProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IGridItemProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IGridItemProvider::raw_ptr(Self) -> UInt64
@@ -947,6 +951,7 @@ pub struct IGridProvider {
 pub fn IGridProvider::add_ref(Self) -> UInt32
 pub fn IGridProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IGridProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IGridProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -961,6 +966,7 @@ pub fn IGridProvider::get_row_count(Self, UInt64) -> Int32
 pub fn IGridProvider::get_row_count_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IGridProvider::iid() -> @Win32Runtime.Guid
 pub fn IGridProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IGridProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IGridProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IGridProvider::raw_ptr(Self) -> UInt64
@@ -975,6 +981,7 @@ pub struct IInvokeProvider {
 pub fn IInvokeProvider::add_ref(Self) -> UInt32
 pub fn IInvokeProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IInvokeProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IInvokeProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -986,6 +993,7 @@ pub fn IInvokeProvider::implement(IInvokeProviderImpl) -> @Win32Runtime.ComObjec
 pub fn IInvokeProvider::invoke(Self) -> Int32
 pub fn IInvokeProvider::invoke_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IInvokeProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IInvokeProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IInvokeProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IInvokeProvider::raw_ptr(Self) -> UInt64
@@ -1006,6 +1014,7 @@ pub struct IRangeValueProvider {
 pub fn IRangeValueProvider::add_ref(Self) -> UInt32
 pub fn IRangeValueProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IRangeValueProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IRangeValueProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1026,6 +1035,7 @@ pub fn IRangeValueProvider::get_value(Self, UInt64) -> Int32
 pub fn IRangeValueProvider::get_value_checked(Self) -> Double raise @Win32Runtime.Win32Failure
 pub fn IRangeValueProvider::iid() -> @Win32Runtime.Guid
 pub fn IRangeValueProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRangeValueProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IRangeValueProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IRangeValueProvider::raw_ptr(Self) -> UInt64
@@ -1046,6 +1056,7 @@ pub fn IRawElementProviderAdviseEvents::advise_event_removed(Self, Int32, UInt64
 pub fn IRawElementProviderAdviseEvents::advise_event_removed_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderAdviseEvents::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderAdviseEvents::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::cast_as(Self) -> T?
 #deprecated
 pub fn IRawElementProviderAdviseEvents::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1054,6 +1065,7 @@ pub fn IRawElementProviderAdviseEvents::from_com_ptr(@Win32Runtime.ComPtr) -> Se
 pub fn IRawElementProviderAdviseEvents::from_raw(UInt64) -> Self?
 pub fn IRawElementProviderAdviseEvents::iid() -> @Win32Runtime.Guid
 pub fn IRawElementProviderAdviseEvents::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderAdviseEvents::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderAdviseEvents::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IRawElementProviderAdviseEvents::raw_ptr(Self) -> UInt64
@@ -1068,6 +1080,7 @@ pub struct IRawElementProviderFragment {
 pub fn IRawElementProviderFragment::add_ref(Self) -> UInt32
 pub fn IRawElementProviderFragment::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragment::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::cast_as(Self) -> T?
 #deprecated
 pub fn IRawElementProviderFragment::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1087,6 +1100,7 @@ pub fn IRawElementProviderFragment::implement(IRawElementProviderFragmentImpl) -
 pub fn IRawElementProviderFragment::navigate(Self, Int32, UInt64) -> Int32
 pub fn IRawElementProviderFragment::navigate_checked(Self, Int32) -> Self raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderFragment::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderFragment::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderFragment::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IRawElementProviderFragment::raw_ptr(Self) -> UInt64
@@ -1114,6 +1128,7 @@ pub struct IRawElementProviderFragmentRoot {
 pub fn IRawElementProviderFragmentRoot::add_ref(Self) -> UInt32
 pub fn IRawElementProviderFragmentRoot::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragmentRoot::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::cast_as(Self) -> T?
 #deprecated
 pub fn IRawElementProviderFragmentRoot::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1127,6 +1142,7 @@ pub fn IRawElementProviderFragmentRoot::get_focus_checked(Self) -> IRawElementPr
 pub fn IRawElementProviderFragmentRoot::iid() -> @Win32Runtime.Guid
 pub fn IRawElementProviderFragmentRoot::implement(IRawElementProviderFragmentRootImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderFragmentRoot::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderFragmentRoot::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderFragmentRoot::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IRawElementProviderFragmentRoot::raw_ptr(Self) -> UInt64
@@ -1148,6 +1164,7 @@ pub struct IRawElementProviderSimple {
 pub fn IRawElementProviderSimple::add_ref(Self) -> UInt32
 pub fn IRawElementProviderSimple::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::cast_as(Self) -> T?
 #deprecated
 pub fn IRawElementProviderSimple::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1165,6 +1182,7 @@ pub fn IRawElementProviderSimple::get_provider_options_checked(Self) -> Int32 ra
 pub fn IRawElementProviderSimple::iid() -> @Win32Runtime.Guid
 pub fn IRawElementProviderSimple::implement(IRawElementProviderSimpleImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderSimple::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderSimple::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderSimple::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IRawElementProviderSimple::raw_ptr(Self) -> UInt64
@@ -1180,6 +1198,7 @@ pub struct IRawElementProviderSimple2 {
 pub fn IRawElementProviderSimple2::add_ref(Self) -> UInt32
 pub fn IRawElementProviderSimple2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::cast_as(Self) -> T?
 #deprecated
 pub fn IRawElementProviderSimple2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1196,6 +1215,7 @@ pub fn IRawElementProviderSimple2::get_provider_options(Self, UInt64) -> Int32
 pub fn IRawElementProviderSimple2::get_provider_options_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderSimple2::iid() -> @Win32Runtime.Guid
 pub fn IRawElementProviderSimple2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderSimple2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IRawElementProviderSimple2::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IRawElementProviderSimple2::raw_ptr(Self) -> UInt64
@@ -1221,6 +1241,7 @@ pub struct IScrollItemProvider {
 pub fn IScrollItemProvider::add_ref(Self) -> UInt32
 pub fn IScrollItemProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IScrollItemProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IScrollItemProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1229,6 +1250,7 @@ pub fn IScrollItemProvider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IScrollItemProvider::from_raw(UInt64) -> Self?
 pub fn IScrollItemProvider::iid() -> @Win32Runtime.Guid
 pub fn IScrollItemProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IScrollItemProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IScrollItemProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IScrollItemProvider::raw_ptr(Self) -> UInt64
@@ -1245,6 +1267,7 @@ pub struct IScrollProvider {
 pub fn IScrollProvider::add_ref(Self) -> UInt32
 pub fn IScrollProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IScrollProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IScrollProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1265,6 +1288,7 @@ pub fn IScrollProvider::get_vertically_scrollable(Self, UInt64) -> Int32
 pub fn IScrollProvider::get_vertically_scrollable_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IScrollProvider::iid() -> @Win32Runtime.Guid
 pub fn IScrollProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IScrollProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IScrollProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IScrollProvider::raw_ptr(Self) -> UInt64
@@ -1285,6 +1309,7 @@ pub fn ISelectionItemProvider::add_to_selection(Self) -> Int32
 pub fn ISelectionItemProvider::add_to_selection_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ISelectionItemProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ISelectionItemProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::cast_as(Self) -> T?
 #deprecated
 pub fn ISelectionItemProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1297,6 +1322,7 @@ pub fn ISelectionItemProvider::get_selection_container(Self, UInt64) -> Int32
 pub fn ISelectionItemProvider::get_selection_container_checked(Self) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure
 pub fn ISelectionItemProvider::iid() -> @Win32Runtime.Guid
 pub fn ISelectionItemProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ISelectionItemProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ISelectionItemProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ISelectionItemProvider::raw_ptr(Self) -> UInt64
@@ -1315,6 +1341,7 @@ pub struct ISelectionProvider {
 pub fn ISelectionProvider::add_ref(Self) -> UInt32
 pub fn ISelectionProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ISelectionProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::cast_as(Self) -> T?
 #deprecated
 pub fn ISelectionProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1329,6 +1356,7 @@ pub fn ISelectionProvider::get_selection(Self, UInt64) -> Int32
 pub fn ISelectionProvider::get_selection_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ISelectionProvider::iid() -> @Win32Runtime.Guid
 pub fn ISelectionProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ISelectionProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ISelectionProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ISelectionProvider::raw_ptr(Self) -> UInt64
@@ -1343,6 +1371,7 @@ pub struct IToggleProvider {
 pub fn IToggleProvider::add_ref(Self) -> UInt32
 pub fn IToggleProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IToggleProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IToggleProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1354,6 +1383,7 @@ pub fn IToggleProvider::get_toggle_state_checked(Self) -> Int32 raise @Win32Runt
 pub fn IToggleProvider::iid() -> @Win32Runtime.Guid
 pub fn IToggleProvider::implement(IToggleProviderImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IToggleProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IToggleProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IToggleProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IToggleProvider::raw_ptr(Self) -> UInt64
@@ -1377,6 +1407,7 @@ pub struct ITransformProvider {
 pub fn ITransformProvider::add_ref(Self) -> UInt32
 pub fn ITransformProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ITransformProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::cast_as(Self) -> T?
 #deprecated
 pub fn ITransformProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1393,6 +1424,7 @@ pub fn ITransformProvider::iid() -> @Win32Runtime.Guid
 pub fn ITransformProvider::move_(Self, Double, Double) -> Int32
 pub fn ITransformProvider::move__checked(Self, Double, Double) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ITransformProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ITransformProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ITransformProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ITransformProvider::raw_ptr(Self) -> UInt64
@@ -1421,6 +1453,7 @@ pub fn IUIAutomation::add_structure_changed_event_handler(Self, UInt64, Int32, U
 pub fn IUIAutomation::add_structure_changed_event_handler_checked(Self, IUIAutomationElement, Int32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IUIAutomation::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomation::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::cast_as(Self) -> T?
 pub fn IUIAutomation::check_not_supported(Self, Bytes, UInt64) -> Int32
 pub fn IUIAutomation::check_not_supported_checked(Self, Bytes) -> Bool raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1513,6 +1546,7 @@ pub fn IUIAutomation::poll_for_potential_supported_patterns_checked(Self, IUIAut
 pub fn IUIAutomation::poll_for_potential_supported_properties(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IUIAutomation::poll_for_potential_supported_properties_checked(Self, IUIAutomationElement, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IUIAutomation::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUIAutomation::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IUIAutomation::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IUIAutomation::raw_ptr(Self) -> UInt64
@@ -1543,6 +1577,7 @@ pub struct IUIAutomationCondition {
 pub fn IUIAutomationCondition::add_ref(Self) -> UInt32
 pub fn IUIAutomationCondition::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationCondition::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::cast_as(Self) -> T?
 #deprecated
 pub fn IUIAutomationCondition::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1551,6 +1586,7 @@ pub fn IUIAutomationCondition::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IUIAutomationCondition::from_raw(UInt64) -> Self?
 pub fn IUIAutomationCondition::iid() -> @Win32Runtime.Guid
 pub fn IUIAutomationCondition::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationCondition::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationCondition::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IUIAutomationCondition::raw_ptr(Self) -> UInt64
@@ -1567,6 +1603,7 @@ pub fn IUIAutomationElement::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IUIAutomationElement::build_updated_cache(Self, UInt64, UInt64) -> Int32
 pub fn IUIAutomationElement::build_updated_cache_checked(Self, UInt64) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationElement::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::cast_as(Self) -> T?
 #deprecated
 pub fn IUIAutomationElement::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1735,6 +1772,7 @@ pub fn IUIAutomationElement::get_runtime_id(Self, UInt64) -> Int32
 pub fn IUIAutomationElement::get_runtime_id_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::iid() -> @Win32Runtime.Guid
 pub fn IUIAutomationElement::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IUIAutomationElement::raw_ptr(Self) -> UInt64
@@ -1751,6 +1789,7 @@ pub struct IUIAutomationTreeWalker {
 pub fn IUIAutomationTreeWalker::add_ref(Self) -> UInt32
 pub fn IUIAutomationTreeWalker::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationTreeWalker::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::cast_as(Self) -> T?
 #deprecated
 pub fn IUIAutomationTreeWalker::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1785,6 +1824,7 @@ pub fn IUIAutomationTreeWalker::normalize_element_build_cache(Self, UInt64, UInt
 pub fn IUIAutomationTreeWalker::normalize_element_build_cache_checked(Self, IUIAutomationElement, UInt64) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationTreeWalker::normalize_element_checked(Self, IUIAutomationElement) -> IUIAutomationElement raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationTreeWalker::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationTreeWalker::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationTreeWalker::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IUIAutomationTreeWalker::raw_ptr(Self) -> UInt64
@@ -1799,6 +1839,7 @@ pub struct IValueProvider {
 pub fn IValueProvider::add_ref(Self) -> UInt32
 pub fn IValueProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IValueProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::cast_as(Self) -> T?
 #deprecated
 pub fn IValueProvider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1812,6 +1853,7 @@ pub fn IValueProvider::get_value_checked(Self, UInt64) -> Unit raise @Win32Runti
 pub fn IValueProvider::iid() -> @Win32Runtime.Guid
 pub fn IValueProvider::implement(IValueProviderImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IValueProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IValueProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IValueProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IValueProvider::raw_ptr(Self) -> UInt64
@@ -1836,6 +1878,7 @@ pub struct IWindowProvider {
 pub fn IWindowProvider::add_ref(Self) -> UInt32
 pub fn IWindowProvider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IWindowProvider::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::cast_as(Self) -> T?
 pub fn IWindowProvider::close(Self) -> Int32
 pub fn IWindowProvider::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1858,6 +1901,7 @@ pub fn IWindowProvider::get_window_visual_state(Self, UInt64) -> Int32
 pub fn IWindowProvider::get_window_visual_state_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IWindowProvider::iid() -> @Win32Runtime.Guid
 pub fn IWindowProvider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IWindowProvider::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IWindowProvider::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IWindowProvider::raw_ptr(Self) -> UInt64

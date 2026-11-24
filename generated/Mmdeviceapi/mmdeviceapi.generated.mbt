@@ -427,6 +427,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMMDevice::cast(self : IMMDevice) -> T ra
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMMDevice::query_as(self : IMMDevice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMMDevice::cast_as(self : IMMDevice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMMDevice::QueryInterface`
 pub fn IMMDevice::query_interface_v0(self : IMMDevice, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -623,6 +637,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMMDeviceCollection::cast(self : IMMDevic
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceCollection::query_as(self : IMMDeviceCollection) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceCollection::cast_as(self : IMMDeviceCollection) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMMDeviceCollection::QueryInterface`
 pub fn IMMDeviceCollection::query_interface_v0(self : IMMDeviceCollection, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -785,6 +813,20 @@ pub fn IMMDeviceEnumerator::query_interface(self : IMMDeviceEnumerator, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMMDeviceEnumerator::cast(self : IMMDeviceEnumerator) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceEnumerator::query_as(self : IMMDeviceEnumerator) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceEnumerator::cast_as(self : IMMDeviceEnumerator) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1000,6 +1042,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMMEndpoint::cast(self : IMMEndpoint) -> 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMMEndpoint::query_as(self : IMMEndpoint) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMMEndpoint::cast_as(self : IMMEndpoint) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMMEndpoint::QueryInterface`
 pub fn IMMEndpoint::query_interface_v0(self : IMMEndpoint, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1145,6 +1201,20 @@ pub fn IPropertyStore::query_interface(self : IPropertyStore, iid : @Win32Runtim
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IPropertyStore::cast(self : IPropertyStore) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyStore::query_as(self : IPropertyStore) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyStore::cast_as(self : IPropertyStore) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

@@ -416,6 +416,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueue::cast(x : T) -> IDispatcherQ
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueue::query_as(self : IDispatcherQueue) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueue::cast_as(self : IDispatcherQueue) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IDispatcherQueue::release(self : IDispatcherQueue) -> Unit {
   ignore(self.ptr.release())
@@ -586,6 +600,20 @@ pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with as_com_ptr(
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics::cast(x : T) -> IMemoryManagerStatics? {
   try Some(IMemoryManagerStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics::query_as(self : IMemoryManagerStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics::cast_as(self : IMemoryManagerStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -785,6 +813,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics2::cast(x : T) -> IMemor
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics2::query_as(self : IMemoryManagerStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics2::cast_as(self : IMemoryManagerStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IMemoryManagerStatics2::release(self : IMemoryManagerStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -905,6 +947,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics3::cast(x : T) -> IMemor
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics3::query_as(self : IMemoryManagerStatics3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics3::cast_as(self : IMemoryManagerStatics3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IMemoryManagerStatics3::release(self : IMemoryManagerStatics3) -> Unit {
   ignore(self.ptr.release())
@@ -1009,6 +1065,20 @@ pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with as_com_ptr
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics4::cast(x : T) -> IMemoryManagerStatics4? {
   try Some(IMemoryManagerStatics4::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics4::query_as(self : IMemoryManagerStatics4) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMemoryManagerStatics4::cast_as(self : IMemoryManagerStatics4) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1123,6 +1193,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueStatics::cast(x : T) -> IDisp
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueStatics::query_as(self : IDispatcherQueueStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueStatics::cast_as(self : IDispatcherQueueStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IDispatcherQueueStatics::release(self : IDispatcherQueueStatics) -> Unit {
   ignore(self.ptr.release())
@@ -1227,6 +1311,20 @@ pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with as_com
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueController::cast(x : T) -> IDispatcherQueueController? {
   try Some(IDispatcherQueueController::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueController::query_as(self : IDispatcherQueueController) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueController::cast_as(self : IDispatcherQueueController) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1365,6 +1463,20 @@ pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueControllerStatics::cast(x : T) -> IDispatcherQueueControllerStatics? {
   try Some(IDispatcherQueueControllerStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueControllerStatics::query_as(self : IDispatcherQueueControllerStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDispatcherQueueControllerStatics::cast_as(self : IDispatcherQueueControllerStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

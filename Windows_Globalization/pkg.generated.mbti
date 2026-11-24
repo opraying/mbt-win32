@@ -97,6 +97,7 @@ pub struct IApplicationLanguagesStatics {
 pub fn IApplicationLanguagesStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IApplicationLanguagesStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IApplicationLanguagesStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -110,6 +111,7 @@ pub fn IApplicationLanguagesStatics::manifest_languages(Self) -> @Win32Runtime.C
 pub fn IApplicationLanguagesStatics::manifest_languages_result_iid() -> @Win32Runtime.Guid
 pub fn IApplicationLanguagesStatics::primary_language_override(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IApplicationLanguagesStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IApplicationLanguagesStatics::release(Self) -> Unit
 pub fn IApplicationLanguagesStatics::set_primary_language_override(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IApplicationLanguagesStatics
@@ -122,6 +124,7 @@ pub struct IApplicationLanguagesStatics2 {
 pub fn IApplicationLanguagesStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IApplicationLanguagesStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::cast_as(Self) -> T?
 #deprecated
 pub fn IApplicationLanguagesStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -132,6 +135,7 @@ pub fn IApplicationLanguagesStatics2::get_languages_for_user(Self, @Win32Runtime
 pub fn IApplicationLanguagesStatics2::get_languages_for_user_result_iid() -> @Win32Runtime.Guid
 pub fn IApplicationLanguagesStatics2::iid() -> @Win32Runtime.Guid
 pub fn IApplicationLanguagesStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IApplicationLanguagesStatics2::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IApplicationLanguagesStatics2
 pub impl @Win32Runtime.ComInterface for IApplicationLanguagesStatics2
@@ -153,6 +157,7 @@ pub fn ICalendar::add_years(Self, Int32) -> Unit raise @Win32Runtime.Win32Failur
 pub fn ICalendar::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICalendar::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ICalendar::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ICalendar::cast_as(Self) -> T?
 pub fn ICalendar::change_calendar_system(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ICalendar::change_clock(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ICalendar::clone(Self) -> Self raise @Win32Runtime.Win32Failure
@@ -222,6 +227,7 @@ pub fn ICalendar::numeral_system(Self) -> String raise @Win32Runtime.Win32Failur
 pub fn ICalendar::period(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn ICalendar::period_as_string(Self, ideal_length? : Int32) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ICalendar::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ICalendar::release(Self) -> Unit
 pub fn ICalendar::resolved_language(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ICalendar::second(Self) -> Int32 raise @Win32Runtime.Win32Failure
@@ -255,6 +261,7 @@ pub struct ICalendarFactory {
 pub fn ICalendarFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICalendarFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::cast_as(Self) -> T?
 #deprecated
 pub fn ICalendarFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -265,6 +272,7 @@ pub fn ICalendarFactory::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn ICalendarFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ICalendarFactory::iid() -> @Win32Runtime.Guid
 pub fn ICalendarFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ICalendarFactory::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for ICalendarFactory
 pub impl @Win32Runtime.ComInterface for ICalendarFactory
@@ -276,6 +284,7 @@ pub struct ICalendarFactory2 {
 pub fn ICalendarFactory2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICalendarFactory2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::cast_as(Self) -> T?
 #deprecated
 pub fn ICalendarFactory2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -285,6 +294,7 @@ pub fn ICalendarFactory2::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn ICalendarFactory2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ICalendarFactory2::iid() -> @Win32Runtime.Guid
 pub fn ICalendarFactory2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ICalendarFactory2::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for ICalendarFactory2
 pub impl @Win32Runtime.ComInterface for ICalendarFactory2
@@ -296,6 +306,7 @@ pub struct ILanguage {
 pub fn ILanguage::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguage::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ILanguage::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ILanguage::cast_as(Self) -> T?
 #deprecated
 pub fn ILanguage::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -307,6 +318,7 @@ pub fn ILanguage::iid() -> @Win32Runtime.Guid
 pub fn ILanguage::language_tag(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ILanguage::native_name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn ILanguage::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ILanguage::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ILanguage::release(Self) -> Unit
 pub fn ILanguage::script(Self) -> String raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ILanguage
@@ -319,6 +331,7 @@ pub struct ILanguageFactory {
 pub fn ILanguageFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ILanguageFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::cast_as(Self) -> T?
 #deprecated
 pub fn ILanguageFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -328,6 +341,7 @@ pub fn ILanguageFactory::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn ILanguageFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ILanguageFactory::iid() -> @Win32Runtime.Guid
 pub fn ILanguageFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ILanguageFactory::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for ILanguageFactory
 pub impl @Win32Runtime.ComInterface for ILanguageFactory
@@ -339,6 +353,7 @@ pub struct ILanguageStatics {
 pub fn ILanguageStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::cast_as(Self) -> T?
 #deprecated
 pub fn ILanguageStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -349,6 +364,7 @@ pub fn ILanguageStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ILanguageStatics::iid() -> @Win32Runtime.Guid
 pub fn ILanguageStatics::is_well_formed(Self, String) -> Bool raise @Win32Runtime.Win32Failure
 pub fn ILanguageStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ILanguageStatics::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for ILanguageStatics
 pub impl @Win32Runtime.ComInterface for ILanguageStatics
@@ -360,6 +376,7 @@ pub struct ILanguageStatics2 {
 pub fn ILanguageStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::cast_as(Self) -> T?
 #deprecated
 pub fn ILanguageStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -368,6 +385,7 @@ pub fn ILanguageStatics2::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn ILanguageStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ILanguageStatics2::iid() -> @Win32Runtime.Guid
 pub fn ILanguageStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ILanguageStatics2::release(Self) -> Unit
 pub fn ILanguageStatics2::try_set_input_method_language_tag(Self, String) -> Bool raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ILanguageStatics2
@@ -380,6 +398,7 @@ pub struct ILanguageStatics3 {
 pub fn ILanguageStatics3::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ILanguageStatics3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics3::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::cast_as(Self) -> T?
 #deprecated
 pub fn ILanguageStatics3::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -390,6 +409,7 @@ pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags(Se
 pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags_result_iid() -> @Win32Runtime.Guid
 pub fn ILanguageStatics3::iid() -> @Win32Runtime.Guid
 pub fn ILanguageStatics3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ILanguageStatics3::query_available() -> Bool
 pub fn ILanguageStatics3::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for ILanguageStatics3

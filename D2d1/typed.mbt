@@ -557,3 +557,595 @@ pub fn ID2D1DeviceContext::push_layer_rect(
 }
 
 // `ID2D1RenderTarget::end_draw_checked(self, tag1?=0UL, tag2?=0UL)` is auto-generated in `d2d1.generated.mbt`.
+
+///|
+/// `D2D1_MATRIX_3X2_F` (24-byte layout: 6 x IEEE 754 `Float` LE).
+#derive(Eq, Debug)
+pub(all) struct D2d1Matrix3x2F {
+  m11 : Float
+  m12 : Float
+  m21 : Float
+  m22 : Float
+  dx : Float
+  dy : Float
+}
+
+///|
+pub extend D2d1Matrix3x2F with Eq::{equal, not_equal}
+
+///|
+pub extend D2d1Matrix3x2F with @debug.Debug::{to_repr}
+
+///|
+pub fn D2d1Matrix3x2F::new(
+  m11 : Float,
+  m12 : Float,
+  m21 : Float,
+  m22 : Float,
+  dx : Float,
+  dy : Float,
+) -> D2d1Matrix3x2F {
+  { m11, m12, m21, m22, dx, dy }
+}
+
+///|
+pub fn D2d1Matrix3x2F::identity() -> D2d1Matrix3x2F {
+  { m11: 1.0, m12: 0.0, m21: 0.0, m22: 1.0, dx: 0.0, dy: 0.0 }
+}
+
+///|
+pub fn D2d1Matrix3x2F::translation(x : Float, y : Float) -> D2d1Matrix3x2F {
+  { m11: 1.0, m12: 0.0, m21: 0.0, m22: 1.0, dx: x, dy: y }
+}
+
+///|
+pub fn D2d1Matrix3x2F::scale(
+  sx : Float,
+  sy : Float,
+  center_x? : Float = 0.0,
+  center_y? : Float = 0.0,
+) -> D2d1Matrix3x2F {
+  {
+    m11: sx,
+    m12: 0.0,
+    m21: 0.0,
+    m22: sy,
+    dx: center_x - sx * center_x,
+    dy: center_y - sy * center_y,
+  }
+}
+
+///|
+pub fn D2d1Matrix3x2F::to_bytes(self : D2d1Matrix3x2F) -> Bytes {
+  let buf = FixedArray::make(24, b'\x00')
+  @Win32Runtime.write_f32_le(buf, 0, self.m11)
+  @Win32Runtime.write_f32_le(buf, 4, self.m12)
+  @Win32Runtime.write_f32_le(buf, 8, self.m21)
+  @Win32Runtime.write_f32_le(buf, 12, self.m22)
+  @Win32Runtime.write_f32_le(buf, 16, self.dx)
+  @Win32Runtime.write_f32_le(buf, 20, self.dy)
+  Bytes::from_array(buf)
+}
+
+///|
+/// Typed bitflags for `D2D1_DRAW_TEXT_OPTIONS`.
+#derive(Eq, Hash, Debug)
+pub(all) struct D2d1DrawTextOptions(Int32)
+
+///|
+pub extend D2d1DrawTextOptions with Eq::{equal, not_equal}
+
+///|
+pub extend D2d1DrawTextOptions with Hash::{hash_combine, hash}
+
+///|
+pub extend D2d1DrawTextOptions with @debug.Debug::{to_repr}
+
+///|
+pub fn D2d1DrawTextOptions::empty() -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(0)
+}
+
+///|
+pub fn D2d1DrawTextOptions::no_snap() -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(D2D1_DRAW_TEXT_OPTIONS_NO_SNAP)
+}
+
+///|
+pub fn D2d1DrawTextOptions::clip() -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(D2D1_DRAW_TEXT_OPTIONS_CLIP)
+}
+
+///|
+pub fn D2d1DrawTextOptions::enable_color_font() -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT)
+}
+
+///|
+pub fn D2d1DrawTextOptions::disable_color_bitmap_snapping() -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(D2D1_DRAW_TEXT_OPTIONS_DISABLE_COLOR_BITMAP_SNAPPING)
+}
+
+///|
+pub fn D2d1DrawTextOptions::from_bits(bits : Int32) -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(bits)
+}
+
+///|
+pub fn D2d1DrawTextOptions::bits(self : D2d1DrawTextOptions) -> Int32 {
+  self.0
+}
+
+///|
+pub fn D2d1DrawTextOptions::is_empty(self : D2d1DrawTextOptions) -> Bool {
+  self.0 == 0
+}
+
+///|
+pub fn D2d1DrawTextOptions::contains(
+  self : D2d1DrawTextOptions,
+  other : D2d1DrawTextOptions,
+) -> Bool {
+  (self.0 & other.0) == other.0
+}
+
+///|
+pub fn D2d1DrawTextOptions::without(
+  self : D2d1DrawTextOptions,
+  other : D2d1DrawTextOptions,
+) -> D2d1DrawTextOptions {
+  D2d1DrawTextOptions(self.0 & (other.0 ^ -1))
+}
+
+///|
+pub impl BitOr for D2d1DrawTextOptions with lor(a, b) {
+  D2d1DrawTextOptions(a.0 | b.0)
+}
+
+///|
+pub extend D2d1DrawTextOptions with BitOr::{lor}
+
+///|
+pub impl BitAnd for D2d1DrawTextOptions with land(a, b) {
+  D2d1DrawTextOptions(a.0 & b.0)
+}
+
+///|
+pub extend D2d1DrawTextOptions with BitAnd::{land}
+
+///|
+pub impl BitXOr for D2d1DrawTextOptions with lxor(a, b) {
+  D2d1DrawTextOptions(a.0 ^ b.0)
+}
+
+///|
+pub extend D2d1DrawTextOptions with BitXOr::{lxor}
+
+///|
+/// Typed bitflags for `D2D1_BITMAP_OPTIONS`.
+#derive(Eq, Hash, Debug)
+pub(all) struct D2d1BitmapOptions(Int32)
+
+///|
+pub extend D2d1BitmapOptions with Eq::{equal, not_equal}
+
+///|
+pub extend D2d1BitmapOptions with Hash::{hash_combine, hash}
+
+///|
+pub extend D2d1BitmapOptions with @debug.Debug::{to_repr}
+
+///|
+pub fn D2d1BitmapOptions::empty() -> D2d1BitmapOptions {
+  D2d1BitmapOptions(0)
+}
+
+///|
+pub fn D2d1BitmapOptions::target() -> D2d1BitmapOptions {
+  D2d1BitmapOptions(D2D1_BITMAP_OPTIONS_TARGET)
+}
+
+///|
+pub fn D2d1BitmapOptions::cannot_draw() -> D2d1BitmapOptions {
+  D2d1BitmapOptions(D2D1_BITMAP_OPTIONS_CANNOT_DRAW)
+}
+
+///|
+pub fn D2d1BitmapOptions::cpu_read() -> D2d1BitmapOptions {
+  D2d1BitmapOptions(D2D1_BITMAP_OPTIONS_CPU_READ)
+}
+
+///|
+pub fn D2d1BitmapOptions::gdi_compatible() -> D2d1BitmapOptions {
+  D2d1BitmapOptions(D2D1_BITMAP_OPTIONS_GDI_COMPATIBLE)
+}
+
+///|
+pub fn D2d1BitmapOptions::from_bits(bits : Int32) -> D2d1BitmapOptions {
+  D2d1BitmapOptions(bits)
+}
+
+///|
+pub fn D2d1BitmapOptions::bits(self : D2d1BitmapOptions) -> Int32 {
+  self.0
+}
+
+///|
+pub fn D2d1BitmapOptions::is_empty(self : D2d1BitmapOptions) -> Bool {
+  self.0 == 0
+}
+
+///|
+pub fn D2d1BitmapOptions::contains(
+  self : D2d1BitmapOptions,
+  other : D2d1BitmapOptions,
+) -> Bool {
+  (self.0 & other.0) == other.0
+}
+
+///|
+pub fn D2d1BitmapOptions::without(
+  self : D2d1BitmapOptions,
+  other : D2d1BitmapOptions,
+) -> D2d1BitmapOptions {
+  D2d1BitmapOptions(self.0 & (other.0 ^ -1))
+}
+
+///|
+pub impl BitOr for D2d1BitmapOptions with lor(a, b) {
+  D2d1BitmapOptions(a.0 | b.0)
+}
+
+///|
+pub extend D2d1BitmapOptions with BitOr::{lor}
+
+///|
+pub impl BitAnd for D2d1BitmapOptions with land(a, b) {
+  D2d1BitmapOptions(a.0 & b.0)
+}
+
+///|
+pub extend D2d1BitmapOptions with BitAnd::{land}
+
+///|
+pub impl BitXOr for D2d1BitmapOptions with lxor(a, b) {
+  D2d1BitmapOptions(a.0 ^ b.0)
+}
+
+///|
+pub extend D2d1BitmapOptions with BitXOr::{lxor}
+
+///|
+/// Typed bitflags for `D2D1_DEVICE_CONTEXT_OPTIONS`.
+#derive(Eq, Hash, Debug)
+pub(all) struct D2d1DeviceContextOptions(Int32)
+
+///|
+pub extend D2d1DeviceContextOptions with Eq::{equal, not_equal}
+
+///|
+pub extend D2d1DeviceContextOptions with Hash::{hash_combine, hash}
+
+///|
+pub extend D2d1DeviceContextOptions with @debug.Debug::{to_repr}
+
+///|
+pub fn D2d1DeviceContextOptions::empty() -> D2d1DeviceContextOptions {
+  D2d1DeviceContextOptions(0)
+}
+
+///|
+pub fn D2d1DeviceContextOptions::enable_multithreaded_optimizations() -> D2d1DeviceContextOptions {
+  D2d1DeviceContextOptions(
+    D2D1_DEVICE_CONTEXT_OPTIONS_ENABLE_MULTITHREADED_OPTIMIZATIONS,
+  )
+}
+
+///|
+pub fn D2d1DeviceContextOptions::from_bits(
+  bits : Int32,
+) -> D2d1DeviceContextOptions {
+  D2d1DeviceContextOptions(bits)
+}
+
+///|
+pub fn D2d1DeviceContextOptions::bits(
+  self : D2d1DeviceContextOptions,
+) -> Int32 {
+  self.0
+}
+
+///|
+pub fn D2d1DeviceContextOptions::is_empty(
+  self : D2d1DeviceContextOptions,
+) -> Bool {
+  self.0 == 0
+}
+
+///|
+pub fn D2d1DeviceContextOptions::contains(
+  self : D2d1DeviceContextOptions,
+  other : D2d1DeviceContextOptions,
+) -> Bool {
+  (self.0 & other.0) == other.0
+}
+
+///|
+pub fn D2d1DeviceContextOptions::without(
+  self : D2d1DeviceContextOptions,
+  other : D2d1DeviceContextOptions,
+) -> D2d1DeviceContextOptions {
+  D2d1DeviceContextOptions(self.0 & (other.0 ^ -1))
+}
+
+///|
+pub impl BitOr for D2d1DeviceContextOptions with lor(a, b) {
+  D2d1DeviceContextOptions(a.0 | b.0)
+}
+
+///|
+pub extend D2d1DeviceContextOptions with BitOr::{lor}
+
+///|
+pub impl BitAnd for D2d1DeviceContextOptions with land(a, b) {
+  D2d1DeviceContextOptions(a.0 & b.0)
+}
+
+///|
+pub extend D2d1DeviceContextOptions with BitAnd::{land}
+
+///|
+pub impl BitXOr for D2d1DeviceContextOptions with lxor(a, b) {
+  D2d1DeviceContextOptions(a.0 ^ b.0)
+}
+
+///|
+pub extend D2d1DeviceContextOptions with BitXOr::{lxor}
+
+///|
+fn d2d_draw_bitmap_with(
+  draw_fn : (UInt64, UInt64, Float, Int32, UInt64) -> Unit,
+  bitmap : ID2D1Bitmap,
+  dst : D2d1RectF,
+  opacity : Float,
+  interpolation_mode : Int32,
+  src : D2d1RectF?,
+) -> Unit {
+  let dst_b = dst.to_bytes()
+  let src_b = match src {
+    Some(r) => Some(r.to_bytes())
+    None => None
+  }
+  defer @Win32Runtime.keep_alive(dst_b)
+  defer @Win32Runtime.keep_alive_opt(src_b)
+  defer @Win32Runtime.keep_alive_com(bitmap.as_com_ptr())
+  draw_fn(
+    bitmap.raw_ptr(),
+    @Win32Runtime.bytes_ptr(dst_b),
+    opacity,
+    interpolation_mode,
+    @Win32Runtime.bytes_ptr_opt(src_b),
+  )
+}
+
+///|
+fn d2d_bitmap_props_bgra8(dpi_x : Float, dpi_y : Float) -> Bytes {
+  let props = FixedArray::make(SIZEOF_D2D1_BITMAP_PROPERTIES, b'\x00')
+  let pf = OFF_D2D1_BITMAP_PROPERTIES_pixelFormat
+  // DXGI_FORMAT_B8G8R8A8_UNORM = 87, D2D1_ALPHA_MODE_PREMULTIPLIED = 1
+  @Win32Runtime.write_u32_le(
+    props,
+    pf + OFF_D2D1_PIXEL_FORMAT_format,
+    87U,
+  )
+  @Win32Runtime.write_u32_le(
+    props,
+    pf + OFF_D2D1_PIXEL_FORMAT_alphaMode,
+    1U,
+  )
+  @Win32Runtime.write_f32_le(
+    props,
+    OFF_D2D1_BITMAP_PROPERTIES_dpiX,
+    dpi_x,
+  )
+  @Win32Runtime.write_f32_le(
+    props,
+    OFF_D2D1_BITMAP_PROPERTIES_dpiY,
+    dpi_y,
+  )
+  Bytes::from_array(props)
+}
+
+///|
+fn d2d_create_bitmap_bgra8_with(
+  create_fn : (D2D_SIZE_U, UInt64, UInt32, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure,
+  width : UInt32,
+  height : UInt32,
+  pixels : BytesView,
+  stride : UInt32?,
+  dpi_x : Float,
+  dpi_y : Float,
+) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
+  if width == 0U || height == 0U {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let pitch = match stride {
+    Some(s) => s
+    None => width * 4U
+  }
+  let min_pitch = width * 4U
+  if pitch < min_pitch ||
+    pixels.length().to_uint64() < pitch.to_uint64() * height.to_uint64() {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let props = d2d_bitmap_props_bgra8(dpi_x, dpi_y)
+  let backing = pixels.data()
+  defer @Win32Runtime.keep_alive(props)
+  defer @Win32Runtime.keep_alive(backing)
+  let src_ptr = @Win32Runtime.ptr_offset(
+    @Win32Runtime.bytes_ptr(backing),
+    pixels.start_offset(),
+  )
+  create_fn(
+    D2D_SIZE_U::{ width, height },
+    src_ptr,
+    pitch,
+    @Win32Runtime.bytes_ptr(props),
+  )
+}
+
+///|
+/// Execute `f()` inside `BeginDraw()` / `EndDraw()`, always calling `EndDraw`
+/// before returning or propagating an error, and checking the `EndDraw` `HRESULT`.
+pub fn[R] ID2D1DeviceContext::with_draw(
+  self : ID2D1DeviceContext,
+  f : () -> R raise @Win32Runtime.Win32Failure,
+) -> R raise @Win32Runtime.Win32Failure {
+  self.begin_draw()
+  errdefer ignore(self.end_draw(0UL, 0UL))
+  let res = f()
+  self.end_draw_checked()
+  res
+}
+
+///|
+/// `ID2D1DeviceContext::DrawBitmap` with typed `D2d1RectF` buffers kept alive.
+pub fn ID2D1DeviceContext::draw_bitmap_rect(
+  self : ID2D1DeviceContext,
+  bitmap : ID2D1Bitmap,
+  dst : D2d1RectF,
+  opacity? : Float = 1.0,
+  interpolation_mode? : Int32 = 1,
+  src? : D2d1RectF,
+) -> Unit {
+  d2d_draw_bitmap_with(
+    fn(b, d, o, m, s) { self.draw_bitmap(b, d, o, m, s) },
+    bitmap,
+    dst,
+    opacity,
+    interpolation_mode,
+    src,
+  )
+}
+
+///|
+/// `ID2D1DeviceContext::SetTransform` with a `D2d1Matrix3x2F` buffer kept alive.
+pub fn ID2D1DeviceContext::set_transform_matrix(
+  self : ID2D1DeviceContext,
+  matrix : D2d1Matrix3x2F,
+) -> Unit {
+  let buf = matrix.to_bytes()
+  defer @Win32Runtime.keep_alive(buf)
+  self.set_transform(@Win32Runtime.bytes_ptr(buf))
+}
+
+///|
+/// Reset `ID2D1DeviceContext` transform to `D2d1Matrix3x2F::identity()`.
+pub fn ID2D1DeviceContext::set_identity_transform(
+  self : ID2D1DeviceContext,
+) -> Unit {
+  self.set_transform_matrix(D2d1Matrix3x2F::identity())
+}
+
+///|
+/// Create a premultiplied BGRA8 (`DXGI_FORMAT_B8G8R8A8_UNORM`) `ID2D1Bitmap`
+/// directly from `pixels : BytesView` without an intermediate `Bytes` copy.
+pub fn ID2D1DeviceContext::create_bitmap_bgra8(
+  self : ID2D1DeviceContext,
+  width : UInt32,
+  height : UInt32,
+  pixels : BytesView,
+  stride? : UInt32,
+  dpi_x? : Float = 96.0,
+  dpi_y? : Float = 96.0,
+) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
+  d2d_create_bitmap_bgra8_with(
+    fn(sz, p, pitch, props) raise @Win32Runtime.Win32Failure {
+      self.create_bitmap_checked(sz, p, pitch, props)
+    },
+    width,
+    height,
+    pixels,
+    stride,
+    dpi_x,
+    dpi_y,
+  )
+}
+
+///|
+/// Execute `f()` inside `BeginDraw()` / `EndDraw()`, always calling `EndDraw`
+/// before returning or propagating an error, and checking the `EndDraw` `HRESULT`.
+pub fn[R] ID2D1HwndRenderTarget::with_draw(
+  self : ID2D1HwndRenderTarget,
+  f : () -> R raise @Win32Runtime.Win32Failure,
+) -> R raise @Win32Runtime.Win32Failure {
+  self.begin_draw()
+  errdefer ignore(self.end_draw(0UL, 0UL))
+  let res = f()
+  self.end_draw_checked()
+  res
+}
+
+///|
+/// `ID2D1HwndRenderTarget::DrawBitmap` with typed `D2d1RectF` buffers kept alive.
+pub fn ID2D1HwndRenderTarget::draw_bitmap_rect(
+  self : ID2D1HwndRenderTarget,
+  bitmap : ID2D1Bitmap,
+  dst : D2d1RectF,
+  opacity? : Float = 1.0,
+  interpolation_mode? : Int32 = 1,
+  src? : D2d1RectF,
+) -> Unit {
+  d2d_draw_bitmap_with(
+    fn(b, d, o, m, s) { self.draw_bitmap(b, d, o, m, s) },
+    bitmap,
+    dst,
+    opacity,
+    interpolation_mode,
+    src,
+  )
+}
+
+///|
+/// `ID2D1HwndRenderTarget::SetTransform` with a `D2d1Matrix3x2F` buffer kept alive.
+pub fn ID2D1HwndRenderTarget::set_transform_matrix(
+  self : ID2D1HwndRenderTarget,
+  matrix : D2d1Matrix3x2F,
+) -> Unit {
+  let buf = matrix.to_bytes()
+  defer @Win32Runtime.keep_alive(buf)
+  self.set_transform(@Win32Runtime.bytes_ptr(buf))
+}
+
+///|
+/// Reset `ID2D1HwndRenderTarget` transform to `D2d1Matrix3x2F::identity()`.
+pub fn ID2D1HwndRenderTarget::set_identity_transform(
+  self : ID2D1HwndRenderTarget,
+) -> Unit {
+  self.set_transform_matrix(D2d1Matrix3x2F::identity())
+}
+
+///|
+/// Create a premultiplied BGRA8 (`DXGI_FORMAT_B8G8R8A8_UNORM`) `ID2D1Bitmap`
+/// directly from `pixels : BytesView` without an intermediate `Bytes` copy.
+pub fn ID2D1HwndRenderTarget::create_bitmap_bgra8(
+  self : ID2D1HwndRenderTarget,
+  width : UInt32,
+  height : UInt32,
+  pixels : BytesView,
+  stride? : UInt32,
+  dpi_x? : Float = 96.0,
+  dpi_y? : Float = 96.0,
+) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
+  d2d_create_bitmap_bgra8_with(
+    fn(sz, p, pitch, props) raise @Win32Runtime.Win32Failure {
+      self.create_bitmap_checked(sz, p, pitch, props)
+    },
+    width,
+    height,
+    pixels,
+    stride,
+    dpi_x,
+    dpi_y,
+  )
+}

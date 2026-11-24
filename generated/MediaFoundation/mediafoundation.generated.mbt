@@ -747,6 +747,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMFAttributes::cast(self : IMFAttributes)
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::query_as(self : IMFAttributes) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::cast_as(self : IMFAttributes) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMFAttributes::QueryInterface`
 pub fn IMFAttributes::query_interface_v0(self : IMFAttributes, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1338,6 +1352,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMFDXGIDeviceManager::cast(self : IMFDXGI
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::query_as(self : IMFDXGIDeviceManager) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::cast_as(self : IMFDXGIDeviceManager) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMFDXGIDeviceManager::QueryInterface`
 pub fn IMFDXGIDeviceManager::query_interface_v0(self : IMFDXGIDeviceManager, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1576,6 +1604,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMFMediaBuffer::cast(self : IMFMediaBuffe
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::query_as(self : IMFMediaBuffer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::cast_as(self : IMFMediaBuffer) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMFMediaBuffer::QueryInterface`
 pub fn IMFMediaBuffer::query_interface_v0(self : IMFMediaBuffer, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1780,6 +1822,20 @@ pub fn IMFMediaEngine::query_interface(self : IMFMediaEngine, iid : @Win32Runtim
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngine::cast(self : IMFMediaEngine) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::query_as(self : IMFMediaEngine) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::cast_as(self : IMFMediaEngine) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2418,6 +2474,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineClassFactory::cast(self : I
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::query_as(self : IMFMediaEngineClassFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::cast_as(self : IMFMediaEngineClassFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMFMediaEngineClassFactory::QueryInterface`
 pub fn IMFMediaEngineClassFactory::query_interface_v0(self : IMFMediaEngineClassFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2598,6 +2668,20 @@ pub fn IMFMediaEngineEx::query_interface(self : IMFMediaEngineEx, iid : @Win32Ru
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineEx::cast(self : IMFMediaEngineEx) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::query_as(self : IMFMediaEngineEx) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::cast_as(self : IMFMediaEngineEx) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3691,6 +3775,20 @@ pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineNotify::cast(self : IMFMedi
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::query_as(self : IMFMediaEngineNotify) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::cast_as(self : IMFMediaEngineNotify) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IMFMediaEngineNotify::QueryInterface`
 pub fn IMFMediaEngineNotify::query_interface_v0(self : IMFMediaEngineNotify, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3833,6 +3931,20 @@ pub fn IMFMediaSource::query_interface(self : IMFMediaSource, iid : @Win32Runtim
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaSource::cast(self : IMFMediaSource) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::query_as(self : IMFMediaSource) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::cast_as(self : IMFMediaSource) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4108,6 +4220,20 @@ pub fn IMFMediaType::query_interface(self : IMFMediaType, iid : @Win32Runtime.Gu
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaType::cast(self : IMFMediaType) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::query_as(self : IMFMediaType) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::cast_as(self : IMFMediaType) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4733,6 +4859,20 @@ pub fn IMFSample::query_interface(self : IMFSample, iid : @Win32Runtime.Guid) ->
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFSample::cast(self : IMFSample) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFSample::query_as(self : IMFSample) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFSample::cast_as(self : IMFSample) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -5489,6 +5629,20 @@ pub fn IMFSourceReader::query_interface(self : IMFSourceReader, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFSourceReader::cast(self : IMFSourceReader) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::query_as(self : IMFSourceReader) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::cast_as(self : IMFSourceReader) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

@@ -194,6 +194,20 @@ pub fn[T : @Win32Runtime.ComInterface] IAudioCaptureClient::cast(self : IAudioCa
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioCaptureClient::query_as(self : IAudioCaptureClient) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioCaptureClient::cast_as(self : IAudioCaptureClient) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IAudioCaptureClient::QueryInterface`
 pub fn IAudioCaptureClient::query_interface_v0(self : IAudioCaptureClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -372,6 +386,20 @@ pub fn IAudioClient::query_interface(self : IAudioClient, iid : @Win32Runtime.Gu
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IAudioClient::cast(self : IAudioClient) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClient::query_as(self : IAudioClient) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClient::cast_as(self : IAudioClient) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -686,6 +714,20 @@ pub fn[T : @Win32Runtime.ComInterface] IAudioClock::cast(self : IAudioClock) -> 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClock::query_as(self : IAudioClock) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClock::cast_as(self : IAudioClock) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IAudioClock::QueryInterface`
 pub fn IAudioClock::query_interface_v0(self : IAudioClock, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -868,6 +910,20 @@ pub fn[T : @Win32Runtime.ComInterface] IAudioRenderClient::cast(self : IAudioRen
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioRenderClient::query_as(self : IAudioRenderClient) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioRenderClient::cast_as(self : IAudioRenderClient) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IAudioRenderClient::QueryInterface`
 pub fn IAudioRenderClient::query_interface_v0(self : IAudioRenderClient, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1024,6 +1080,20 @@ pub fn ISimpleAudioVolume::query_interface(self : ISimpleAudioVolume, iid : @Win
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ISimpleAudioVolume::cast(self : ISimpleAudioVolume) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ISimpleAudioVolume::query_as(self : ISimpleAudioVolume) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ISimpleAudioVolume::cast_as(self : ISimpleAudioVolume) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

@@ -292,6 +292,20 @@ pub impl BitAnd for InputStreamOptions with land(a, b) {
 pub extend InputStreamOptions with BitAnd::{land}
 
 ///|
+pub impl BitXOr for InputStreamOptions with lxor(a, b) {
+  InputStreamOptions(a.0 ^ b.0)
+}
+
+///|
+pub extend InputStreamOptions with BitXOr::{lxor}
+
+///|
+/// Clear every bit set in `other` from `self` (`self & ~other`).
+pub fn InputStreamOptions::without(self : InputStreamOptions, other : InputStreamOptions) -> InputStreamOptions {
+  InputStreamOptions(self.0 & (other.0 ^ 0xFFFFFFFFU))
+}
+
+///|
 /// Member names joined with ` | ` (unknown bits as `0x...`).
 pub impl Show for InputStreamOptions with output(self, logger) {
   if self.0 == 0U {
@@ -415,6 +429,20 @@ pub impl @Win32Runtime.IsComInterface for IBuffer with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IBuffer::cast(x : T) -> IBuffer? {
   try Some(IBuffer::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IBuffer::query_as(self : IBuffer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IBuffer::cast_as(self : IBuffer) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -544,6 +572,20 @@ pub impl @Win32Runtime.IsComInterface for IDataReader with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IDataReader::cast(x : T) -> IDataReader? {
   try Some(IDataReader::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDataReader::query_as(self : IDataReader) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDataReader::cast_as(self : IDataReader) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -924,6 +966,20 @@ pub impl @Win32Runtime.IsComInterface for IDataWriter with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IDataWriter::cast(x : T) -> IDataWriter? {
   try Some(IDataWriter::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDataWriter::query_as(self : IDataWriter) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDataWriter::cast_as(self : IDataWriter) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1336,6 +1392,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IInputStream::cast(x : T) -> IInputStream? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IInputStream::query_as(self : IInputStream) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IInputStream::cast_as(self : IInputStream) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IInputStream::release(self : IInputStream) -> Unit {
   ignore(self.ptr.release())
@@ -1469,6 +1539,20 @@ pub impl @Win32Runtime.IsComInterface for IOutputStream with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IOutputStream::cast(x : T) -> IOutputStream? {
   try Some(IOutputStream::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IOutputStream::query_as(self : IOutputStream) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IOutputStream::cast_as(self : IOutputStream) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1648,6 +1732,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IBufferFactory::cast(x : T) -> IBufferFactory
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IBufferFactory::query_as(self : IBufferFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IBufferFactory::cast_as(self : IBufferFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IBufferFactory::release(self : IBufferFactory) -> Unit {
   ignore(self.ptr.release())
@@ -1751,6 +1849,20 @@ pub impl @Win32Runtime.IsComInterface for IBufferStatics with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IBufferStatics::cast(x : T) -> IBufferStatics? {
   try Some(IBufferStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IBufferStatics::query_as(self : IBufferStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IBufferStatics::cast_as(self : IBufferStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1878,6 +1990,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataReaderFactory::cast(x : T) -> IDataReade
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDataReaderFactory::query_as(self : IDataReaderFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDataReaderFactory::cast_as(self : IDataReaderFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IDataReaderFactory::release(self : IDataReaderFactory) -> Unit {
   ignore(self.ptr.release())
@@ -1982,6 +2108,20 @@ pub impl @Win32Runtime.IsComInterface for IDataReaderStatics with as_com_ptr(sel
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IDataReaderStatics::cast(x : T) -> IDataReaderStatics? {
   try Some(IDataReaderStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDataReaderStatics::query_as(self : IDataReaderStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDataReaderStatics::cast_as(self : IDataReaderStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2097,6 +2237,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataWriterFactory::cast(x : T) -> IDataWrite
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDataWriterFactory::query_as(self : IDataWriterFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDataWriterFactory::cast_as(self : IDataWriterFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IDataWriterFactory::release(self : IDataWriterFactory) -> Unit {
   ignore(self.ptr.release())
@@ -2201,6 +2355,20 @@ pub impl @Win32Runtime.IsComInterface for IRandomAccessStream with as_com_ptr(se
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IRandomAccessStream::cast(x : T) -> IRandomAccessStream? {
   try Some(IRandomAccessStream::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStream::query_as(self : IRandomAccessStream) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStream::cast_as(self : IRandomAccessStream) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2394,6 +2562,20 @@ pub impl @Win32Runtime.IsComInterface for IRandomAccessStreamStatics with as_com
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IRandomAccessStreamStatics::cast(x : T) -> IRandomAccessStreamStatics? {
   try Some(IRandomAccessStreamStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStreamStatics::query_as(self : IRandomAccessStreamStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStreamStatics::cast_as(self : IRandomAccessStreamStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

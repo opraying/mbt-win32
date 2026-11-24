@@ -589,6 +589,20 @@ pub fn[T : @Win32Runtime.ComInterface] IFileDialog::cast(self : IFileDialog) -> 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::query_as(self : IFileDialog) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::cast_as(self : IFileDialog) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IFileDialog` to its base interface `IModalWindow` (increments refcount).
 pub fn IFileDialog::to_i_modal_window(self : IFileDialog) -> IModalWindow {
   IModalWindow::from_com_ptr(self.ptr.clone())
@@ -1091,6 +1105,20 @@ pub fn[T : @Win32Runtime.ComInterface] IFileOpenDialog::cast(self : IFileOpenDia
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::query_as(self : IFileOpenDialog) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::cast_as(self : IFileOpenDialog) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IFileOpenDialog` to its base interface `IFileDialog` (increments refcount).
 pub fn IFileOpenDialog::to_i_file_dialog(self : IFileOpenDialog) -> IFileDialog {
   IFileDialog::from_com_ptr(self.ptr.clone())
@@ -1581,6 +1609,20 @@ pub fn[T : @Win32Runtime.ComInterface] IFileOperation::cast(self : IFileOperatio
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::query_as(self : IFileOperation) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::cast_as(self : IFileOperation) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IFileOperation::QueryInterface`
 pub fn IFileOperation::query_interface_v0(self : IFileOperation, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2019,6 +2061,20 @@ pub fn IFileSaveDialog::query_interface(self : IFileSaveDialog, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IFileSaveDialog::cast(self : IFileSaveDialog) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::query_as(self : IFileSaveDialog) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::cast_as(self : IFileSaveDialog) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2553,6 +2609,20 @@ pub fn[T : @Win32Runtime.ComInterface] IModalWindow::cast(self : IModalWindow) -
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::query_as(self : IModalWindow) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::cast_as(self : IModalWindow) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IModalWindow::QueryInterface`
 pub fn IModalWindow::query_interface_v0(self : IModalWindow, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2695,6 +2765,20 @@ pub fn IShellItem::query_interface(self : IShellItem, iid : @Win32Runtime.Guid) 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellItem::cast(self : IShellItem) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem::query_as(self : IShellItem) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem::cast_as(self : IShellItem) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2909,6 +2993,20 @@ pub fn IShellItem2::query_interface(self : IShellItem2, iid : @Win32Runtime.Guid
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellItem2::cast(self : IShellItem2) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::query_as(self : IShellItem2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::cast_as(self : IShellItem2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3328,6 +3426,20 @@ pub fn[T : @Win32Runtime.ComInterface] IShellItemArray::cast(self : IShellItemAr
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::query_as(self : IShellItemArray) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::cast_as(self : IShellItemArray) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IShellItemArray::QueryInterface`
 pub fn IShellItemArray::query_interface_v0(self : IShellItemArray, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3575,6 +3687,20 @@ pub fn IShellLinkW::query_interface(self : IShellLinkW, iid : @Win32Runtime.Guid
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellLinkW::cast(self : IShellLinkW) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::query_as(self : IShellLinkW) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::cast_as(self : IShellLinkW) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

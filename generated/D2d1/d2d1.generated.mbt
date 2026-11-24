@@ -1355,6 +1355,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1Bitmap::cast(self : ID2D1Bitmap) -> 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap::query_as(self : ID2D1Bitmap) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap::cast_as(self : ID2D1Bitmap) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID2D1Bitmap` to its base interface `ID2D1Image` (increments refcount).
 pub fn ID2D1Bitmap::to_id2d1_image(self : ID2D1Bitmap) -> ID2D1Image {
   ID2D1Image::from_com_ptr(self.ptr.clone())
@@ -1583,6 +1597,20 @@ pub fn ID2D1Bitmap1::query_interface(self : ID2D1Bitmap1, iid : @Win32Runtime.Gu
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Bitmap1::cast(self : ID2D1Bitmap1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap1::query_as(self : ID2D1Bitmap1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap1::cast_as(self : ID2D1Bitmap1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1864,6 +1892,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1CommandList::cast(self : ID2D1Comman
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1CommandList::query_as(self : ID2D1CommandList) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1CommandList::cast_as(self : ID2D1CommandList) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID2D1CommandList` to its base interface `ID2D1Image` (increments refcount).
 pub fn ID2D1CommandList::to_id2d1_image(self : ID2D1CommandList) -> ID2D1Image {
   ID2D1Image::from_com_ptr(self.ptr.clone())
@@ -2032,6 +2074,20 @@ pub fn ID2D1Device::query_interface(self : ID2D1Device, iid : @Win32Runtime.Guid
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Device::cast(self : ID2D1Device) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Device::query_as(self : ID2D1Device) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Device::cast_as(self : ID2D1Device) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2233,6 +2289,20 @@ pub fn ID2D1DeviceContext::query_interface(self : ID2D1DeviceContext, iid : @Win
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1DeviceContext::cast(self : ID2D1DeviceContext) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DeviceContext::query_as(self : ID2D1DeviceContext) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DeviceContext::cast_as(self : ID2D1DeviceContext) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3302,6 +3372,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1Effect::cast(self : ID2D1Effect) -> 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Effect::query_as(self : ID2D1Effect) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Effect::cast_as(self : ID2D1Effect) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `ID2D1Effect::QueryInterface`
 pub fn ID2D1Effect::query_interface_v0(self : ID2D1Effect, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3585,6 +3669,20 @@ pub fn ID2D1Factory::query_interface(self : ID2D1Factory, iid : @Win32Runtime.Gu
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Factory::cast(self : ID2D1Factory) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory::query_as(self : ID2D1Factory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory::cast_as(self : ID2D1Factory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3945,6 +4043,20 @@ pub fn ID2D1Factory1::query_interface(self : ID2D1Factory1, iid : @Win32Runtime.
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Factory1::cast(self : ID2D1Factory1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory1::query_as(self : ID2D1Factory1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory1::cast_as(self : ID2D1Factory1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4452,6 +4564,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1Geometry::cast(self : ID2D1Geometry)
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Geometry::query_as(self : ID2D1Geometry) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Geometry::cast_as(self : ID2D1Geometry) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID2D1Geometry` to its base interface `ID2D1Resource` (increments refcount).
 pub fn ID2D1Geometry::to_id2d1_resource(self : ID2D1Geometry) -> ID2D1Resource {
   ID2D1Resource::from_com_ptr(self.ptr.clone())
@@ -4814,6 +4940,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1GeometrySink::cast(self : ID2D1Geome
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometrySink::query_as(self : ID2D1GeometrySink) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometrySink::cast_as(self : ID2D1GeometrySink) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID2D1GeometrySink` to its base interface `ID2D1SimplifiedGeometrySink` (increments refcount).
 pub fn ID2D1GeometrySink::to_id2d1_simplified_geometry_sink(self : ID2D1GeometrySink) -> ID2D1SimplifiedGeometrySink {
   ID2D1SimplifiedGeometrySink::from_com_ptr(self.ptr.clone())
@@ -5041,6 +5181,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1GradientStopCollection::cast(self : 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection::query_as(self : ID2D1GradientStopCollection) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection::cast_as(self : ID2D1GradientStopCollection) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID2D1GradientStopCollection` to its base interface `ID2D1Resource` (increments refcount).
 pub fn ID2D1GradientStopCollection::to_id2d1_resource(self : ID2D1GradientStopCollection) -> ID2D1Resource {
   ID2D1Resource::from_com_ptr(self.ptr.clone())
@@ -5213,6 +5367,20 @@ pub fn ID2D1GradientStopCollection1::query_interface(self : ID2D1GradientStopCol
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1GradientStopCollection1::cast(self : ID2D1GradientStopCollection1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection1::query_as(self : ID2D1GradientStopCollection1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection1::cast_as(self : ID2D1GradientStopCollection1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -5420,6 +5588,20 @@ pub fn ID2D1HwndRenderTarget::query_interface(self : ID2D1HwndRenderTarget, iid 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1HwndRenderTarget::cast(self : ID2D1HwndRenderTarget) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1HwndRenderTarget::query_as(self : ID2D1HwndRenderTarget) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1HwndRenderTarget::cast_as(self : ID2D1HwndRenderTarget) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -6055,6 +6237,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1Image::cast(self : ID2D1Image) -> T 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Image::query_as(self : ID2D1Image) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Image::cast_as(self : ID2D1Image) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID2D1Image` to its base interface `ID2D1Resource` (increments refcount).
 pub fn ID2D1Image::to_id2d1_resource(self : ID2D1Image) -> ID2D1Resource {
   ID2D1Resource::from_com_ptr(self.ptr.clone())
@@ -6195,6 +6391,20 @@ pub fn ID2D1Layer::query_interface(self : ID2D1Layer, iid : @Win32Runtime.Guid) 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Layer::cast(self : ID2D1Layer) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Layer::query_as(self : ID2D1Layer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Layer::cast_as(self : ID2D1Layer) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -6350,6 +6560,20 @@ pub fn ID2D1PathGeometry::query_interface(self : ID2D1PathGeometry, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1PathGeometry::cast(self : ID2D1PathGeometry) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1PathGeometry::query_as(self : ID2D1PathGeometry) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1PathGeometry::cast_as(self : ID2D1PathGeometry) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -6752,6 +6976,20 @@ pub fn ID2D1RenderTarget::query_interface(self : ID2D1RenderTarget, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1RenderTarget::cast(self : ID2D1RenderTarget) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1RenderTarget::query_as(self : ID2D1RenderTarget) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1RenderTarget::cast_as(self : ID2D1RenderTarget) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -7461,6 +7699,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1Resource::cast(self : ID2D1Resource)
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Resource::query_as(self : ID2D1Resource) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Resource::cast_as(self : ID2D1Resource) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `ID2D1Resource::QueryInterface`
 pub fn ID2D1Resource::query_interface_v0(self : ID2D1Resource, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -7597,6 +7849,20 @@ pub fn ID2D1SimplifiedGeometrySink::query_interface(self : ID2D1SimplifiedGeomet
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1SimplifiedGeometrySink::cast(self : ID2D1SimplifiedGeometrySink) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SimplifiedGeometrySink::query_as(self : ID2D1SimplifiedGeometrySink) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SimplifiedGeometrySink::cast_as(self : ID2D1SimplifiedGeometrySink) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -7794,6 +8060,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID2D1SolidColorBrush::cast(self : ID2D1So
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SolidColorBrush::query_as(self : ID2D1SolidColorBrush) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SolidColorBrush::cast_as(self : ID2D1SolidColorBrush) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `ID2D1SolidColorBrush::QueryInterface`
 pub fn ID2D1SolidColorBrush::query_interface_v0(self : ID2D1SolidColorBrush, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -7972,6 +8252,20 @@ pub fn ID2D1StrokeStyle::query_interface(self : ID2D1StrokeStyle, iid : @Win32Ru
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1StrokeStyle::cast(self : ID2D1StrokeStyle) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle::query_as(self : ID2D1StrokeStyle) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle::cast_as(self : ID2D1StrokeStyle) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -8187,6 +8481,20 @@ pub fn ID2D1StrokeStyle1::query_interface(self : ID2D1StrokeStyle1, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID2D1StrokeStyle1::cast(self : ID2D1StrokeStyle1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle1::query_as(self : ID2D1StrokeStyle1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle1::cast_as(self : ID2D1StrokeStyle1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

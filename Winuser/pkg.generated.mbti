@@ -895,6 +895,8 @@ pub fn window_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failur
 
 pub fn window_text(UInt64) -> String
 
+pub fn[R] with_clipboard(hwnd? : UInt64, () -> R raise @Win32Runtime.Win32Failure) -> R raise @Win32Runtime.Win32Failure
+
 pub fn[T] with_window_class(String, (UInt64, UInt32, UInt64, UInt64) -> Int64, (WindowClass) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
 
 // Errors

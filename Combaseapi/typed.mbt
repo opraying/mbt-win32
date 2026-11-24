@@ -177,3 +177,29 @@ pub fn create_instance(
   ignore(ctx)
   @Win32Runtime.raise_hresult(0x80004001U.reinterpret_as_int())
 }
+
+///|
+/// `CoCreateInstance(clsid, NULL, ctx, T::iid())` returning a typed COM interface
+/// `T : @Win32Runtime.IsComInterface`. `ctx` defaults to `CLSCTX_INPROC_SERVER`.
+pub fn[T : @Win32Runtime.IsComInterface] create_instance_as(
+  clsid : @Win32Runtime.Guid,
+  ctx~ : UInt32 = CLSCTX_INPROC_SERVER,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_instance(clsid, T::iid(), ctx~))
+}
+
+///|
+/// Initialize COM on the current thread (`co_init_sta` or `co_init_mta` when
+/// `multithreaded=true`), run `f()`, and always call `co_uninit()` on exit.
+pub fn[R] with_com_apartment(
+  multithreaded? : Bool = false,
+  f : () -> R raise @Win32Runtime.Win32Failure,
+) -> R raise @Win32Runtime.Win32Failure {
+  if multithreaded {
+    co_init_mta()
+  } else {
+    co_init_sta()
+  }
+  defer co_uninit()
+  f()
+}

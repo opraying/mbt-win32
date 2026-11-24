@@ -307,6 +307,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IXmlNode::cast(x : T) -> IXmlNode? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNode::query_as(self : IXmlNode) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNode::cast_as(self : IXmlNode) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IXmlNode::release(self : IXmlNode) -> Unit {
   ignore(self.ptr.release())
@@ -660,6 +674,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IXmlText::cast(x : T) -> IXmlText? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlText::query_as(self : IXmlText) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlText::cast_as(self : IXmlText) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IXmlText::release(self : IXmlText) -> Unit {
   ignore(self.ptr.release())
@@ -764,6 +792,20 @@ pub impl @Win32Runtime.IsComInterface for IXmlElement with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IXmlElement::cast(x : T) -> IXmlElement? {
   try Some(IXmlElement::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlElement::query_as(self : IXmlElement) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlElement::cast_as(self : IXmlElement) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1026,6 +1068,20 @@ pub impl @Win32Runtime.IsComInterface for IXmlDocument with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IXmlDocument::cast(x : T) -> IXmlDocument? {
   try Some(IXmlDocument::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlDocument::query_as(self : IXmlDocument) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlDocument::cast_as(self : IXmlDocument) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1343,6 +1399,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeList::cast(x : T) -> IXmlNodeList? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeList::query_as(self : IXmlNodeList) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeList::cast_as(self : IXmlNodeList) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IXmlNodeList::release(self : IXmlNodeList) -> Unit {
   ignore(self.ptr.release())
@@ -1458,6 +1528,20 @@ pub impl @Win32Runtime.IsComInterface for IXmlAttribute with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IXmlAttribute::cast(x : T) -> IXmlAttribute? {
   try Some(IXmlAttribute::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlAttribute::query_as(self : IXmlAttribute) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlAttribute::cast_as(self : IXmlAttribute) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1599,6 +1683,20 @@ pub impl @Win32Runtime.IsComInterface for IXmlDocumentIO with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IXmlDocumentIO::cast(x : T) -> IXmlDocumentIO? {
   try Some(IXmlDocumentIO::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlDocumentIO::query_as(self : IXmlDocumentIO) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlDocumentIO::cast_as(self : IXmlDocumentIO) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1758,6 +1856,20 @@ pub impl @Win32Runtime.IsComInterface for IXmlNamedNodeMap with as_com_ptr(self)
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IXmlNamedNodeMap::cast(x : T) -> IXmlNamedNodeMap? {
   try Some(IXmlNamedNodeMap::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNamedNodeMap::query_as(self : IXmlNamedNodeMap) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNamedNodeMap::cast_as(self : IXmlNamedNodeMap) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1961,6 +2073,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeSelector::cast(x : T) -> IXmlNodeSele
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeSelector::query_as(self : IXmlNodeSelector) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeSelector::cast_as(self : IXmlNodeSelector) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IXmlNodeSelector::release(self : IXmlNodeSelector) -> Unit {
   ignore(self.ptr.release())
@@ -2113,6 +2239,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeSerializer::cast(x : T) -> IXmlNodeSe
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeSerializer::query_as(self : IXmlNodeSerializer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeSerializer::cast_as(self : IXmlNodeSerializer) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IXmlNodeSerializer::release(self : IXmlNodeSerializer) -> Unit {
   ignore(self.ptr.release())
@@ -2239,6 +2379,20 @@ pub impl @Win32Runtime.IsComInterface for IXmlDocumentStatics with as_com_ptr(se
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IXmlDocumentStatics::cast(x : T) -> IXmlDocumentStatics? {
   try Some(IXmlDocumentStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlDocumentStatics::query_as(self : IXmlDocumentStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXmlDocumentStatics::cast_as(self : IXmlDocumentStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

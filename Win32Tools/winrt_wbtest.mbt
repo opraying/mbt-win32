@@ -108,6 +108,8 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
       "completed_slot=6, results_slot=8, result_size=8, w_b => ", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), [\"string\"])",
       "pub async fn IFoo::load_async(self : IFoo) -> String {",
       "pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo? {",
+      "pub fn[T : @Win32Runtime.IsComInterface] IFoo::query_as(",
+      "pub fn[T : @Win32Runtime.IsComInterface] IFoo::cast_as(",
       "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",
       // UInt8 pass-array -> Bytes (length + pointer).
        "pub fn IFoo::bytes(self : IFoo, data : Bytes) -> Unit raise", "self.ptr.call2(11, data.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(data))",
@@ -433,6 +435,8 @@ test "winrt reader: struct fields, generic defs, refs (skipped when absent)" {
     "Windows.Foundation.Collections.IVector`1<String>", "Windows.Foundation.IAsyncOperation`1<Windows.Storage.StorageFolder>",
   ])
   assert_true(out.contains("pub struct IVector_String {"))
+  assert_true(out.contains("#alias(\"_[_]\")\npub fn IVector_String::get_at("))
+  assert_true(out.contains("#alias(\"_[_]=_\")\npub fn IVector_String::set_at("))
   assert_true(out.contains("pub fn IAsyncOperation_StorageFolder::get_results("))
   // IVector<T> instances get snapshot iteration over Size + GetAt.
   assert_true(
@@ -468,7 +472,10 @@ test "winrt emitter: flags enums, overload families, async shapes" {
     s in [
       // [Flags] (UInt32) enum -> newtype struct with member constructors + BitOr.
        "pub(all) struct Attrs(UInt)", "pub fn Attrs::read_only() -> Attrs",
-      "pub impl BitOr for Attrs", "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool",
+      "pub impl BitOr for Attrs", "pub impl BitXOr for Attrs",
+      "pub extend Attrs with BitXOr::{lxor}",
+      "pub fn Attrs::without(self : Attrs, other : Attrs) -> Attrs {",
+      "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool",
       "pub fn IBar::attrs(self : IBar) -> Attrs raise", "Attrs::from_bits(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
       // Overload family -> *_op + awaitable async fn.
        "pub fn IBar::open_op(self : IBar, name : String, attrs? : Attrs) -> @Win32Runtime.AsyncOperation[Unit] raise",

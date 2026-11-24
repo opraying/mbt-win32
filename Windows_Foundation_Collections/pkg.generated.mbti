@@ -68,6 +68,7 @@ pub struct IIterable_IKeyValuePair_String_Object {
 pub fn IIterable_IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterable_IKeyValuePair_String_Object::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_Object::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::cast_as(Self) -> T?
 #deprecated
 pub fn IIterable_IKeyValuePair_String_Object::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -78,6 +79,7 @@ pub fn IIterable_IKeyValuePair_String_Object::from_com(@Win32Runtime.ComPtr) -> 
 pub fn IIterable_IKeyValuePair_String_Object::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IIterable_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid
 pub fn IIterable_IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IIterable_IKeyValuePair_String_Object::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IIterable_IKeyValuePair_String_Object
 pub impl @Win32Runtime.ComInterface for IIterable_IKeyValuePair_String_Object
@@ -89,6 +91,7 @@ pub struct IIterable_IKeyValuePair_String_String {
 pub fn IIterable_IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterable_IKeyValuePair_String_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::cast_as(Self) -> T?
 #deprecated
 pub fn IIterable_IKeyValuePair_String_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -99,6 +102,7 @@ pub fn IIterable_IKeyValuePair_String_String::from_com(@Win32Runtime.ComPtr) -> 
 pub fn IIterable_IKeyValuePair_String_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IIterable_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid
 pub fn IIterable_IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IIterable_IKeyValuePair_String_String::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IIterable_IKeyValuePair_String_String
 pub impl @Win32Runtime.ComInterface for IIterable_IKeyValuePair_String_String
@@ -110,6 +114,7 @@ pub struct IIterable_String {
 pub fn IIterable_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterable_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IIterable_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::cast_as(Self) -> T?
 #deprecated
 pub fn IIterable_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -121,6 +126,7 @@ pub fn IIterable_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IIterable_String::iid() -> @Win32Runtime.Guid
 pub fn IIterable_String::implement(IIterable_StringImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IIterable_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IIterable_String::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IIterable_String
 pub impl @Win32Runtime.ComInterface for IIterable_String
@@ -136,6 +142,7 @@ pub struct IIterator_IKeyValuePair_String_Object {
 pub fn IIterator_IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterator_IKeyValuePair_String_Object::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_Object::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::cast_as(Self) -> T?
 #deprecated
 pub fn IIterator_IKeyValuePair_String_Object::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -149,6 +156,7 @@ pub fn IIterator_IKeyValuePair_String_Object::has_current(Self) -> Bool raise @W
 pub fn IIterator_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid
 pub fn IIterator_IKeyValuePair_String_Object::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IIterator_IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IIterator_IKeyValuePair_String_Object::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IIterator_IKeyValuePair_String_Object
 pub impl @Win32Runtime.ComInterface for IIterator_IKeyValuePair_String_Object
@@ -160,6 +168,7 @@ pub struct IIterator_IKeyValuePair_String_String {
 pub fn IIterator_IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterator_IKeyValuePair_String_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::cast_as(Self) -> T?
 #deprecated
 pub fn IIterator_IKeyValuePair_String_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -173,6 +182,7 @@ pub fn IIterator_IKeyValuePair_String_String::has_current(Self) -> Bool raise @W
 pub fn IIterator_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid
 pub fn IIterator_IKeyValuePair_String_String::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IIterator_IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IIterator_IKeyValuePair_String_String::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IIterator_IKeyValuePair_String_String
 pub impl @Win32Runtime.ComInterface for IIterator_IKeyValuePair_String_String
@@ -184,6 +194,7 @@ pub struct IIterator_String {
 pub fn IIterator_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IIterator_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IIterator_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::cast_as(Self) -> T?
 #deprecated
 pub fn IIterator_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -197,6 +208,7 @@ pub fn IIterator_String::iid() -> @Win32Runtime.Guid
 pub fn IIterator_String::implement(IIterator_StringImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IIterator_String::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IIterator_String
 pub impl @Win32Runtime.ComInterface for IIterator_String
@@ -214,6 +226,7 @@ pub struct IKeyValuePair_String_Object {
 pub fn IKeyValuePair_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IKeyValuePair_String_Object::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_Object::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::cast_as(Self) -> T?
 #deprecated
 pub fn IKeyValuePair_String_Object::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -223,6 +236,7 @@ pub fn IKeyValuePair_String_Object::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid
 pub fn IKeyValuePair_String_Object::key(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IKeyValuePair_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IKeyValuePair_String_Object::release(Self) -> Unit
 pub fn IKeyValuePair_String_Object::value(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IKeyValuePair_String_Object
@@ -235,6 +249,7 @@ pub struct IKeyValuePair_String_String {
 pub fn IKeyValuePair_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IKeyValuePair_String_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::cast_as(Self) -> T?
 #deprecated
 pub fn IKeyValuePair_String_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -244,6 +259,7 @@ pub fn IKeyValuePair_String_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid
 pub fn IKeyValuePair_String_String::key(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IKeyValuePair_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IKeyValuePair_String_String::release(Self) -> Unit
 pub fn IKeyValuePair_String_String::value(Self) -> String raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IKeyValuePair_String_String
@@ -256,6 +272,7 @@ pub struct IMapChangedEventArgs_String {
 pub fn IMapChangedEventArgs_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMapChangedEventArgs_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IMapChangedEventArgs_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::cast_as(Self) -> T?
 pub fn IMapChangedEventArgs_String::collection_change(Self) -> CollectionChange raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IMapChangedEventArgs_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -266,6 +283,7 @@ pub fn IMapChangedEventArgs_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMapChangedEventArgs_String::iid() -> @Win32Runtime.Guid
 pub fn IMapChangedEventArgs_String::key(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IMapChangedEventArgs_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMapChangedEventArgs_String::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IMapChangedEventArgs_String
 pub impl @Win32Runtime.ComInterface for IMapChangedEventArgs_String
@@ -277,6 +295,7 @@ pub struct IMapView_String_Object {
 pub fn IMapView_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMapView_String_Object::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_Object::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::cast_as(Self) -> T?
 #deprecated
 pub fn IMapView_String_Object::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -287,6 +306,7 @@ pub fn IMapView_String_Object::has_key(Self, String) -> Bool raise @Win32Runtime
 pub fn IMapView_String_Object::iid() -> @Win32Runtime.Guid
 pub fn IMapView_String_Object::lookup(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMapView_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMapView_String_Object::release(Self) -> Unit
 pub fn IMapView_String_Object::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IMapView_String_Object::split(Self) -> (Self?, Self?) raise @Win32Runtime.Win32Failure
@@ -301,6 +321,7 @@ pub struct IMapView_String_String {
 pub fn IMapView_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMapView_String_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::cast_as(Self) -> T?
 #deprecated
 pub fn IMapView_String_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -311,6 +332,7 @@ pub fn IMapView_String_String::has_key(Self, String) -> Bool raise @Win32Runtime
 pub fn IMapView_String_String::iid() -> @Win32Runtime.Guid
 pub fn IMapView_String_String::lookup(Self, String) -> String raise @Win32Runtime.Win32Failure
 pub fn IMapView_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMapView_String_String::release(Self) -> Unit
 pub fn IMapView_String_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IMapView_String_String::split(Self) -> (Self?, Self?) raise @Win32Runtime.Win32Failure
@@ -325,6 +347,7 @@ pub struct IMap_String_Object {
 pub fn IMap_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMap_String_Object::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IMap_String_Object::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::cast_as(Self) -> T?
 pub fn IMap_String_Object::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IMap_String_Object::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -339,6 +362,7 @@ pub fn IMap_String_Object::iid() -> @Win32Runtime.Guid
 pub fn IMap_String_Object::insert(Self, String, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IMap_String_Object::lookup(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMap_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMap_String_Object::release(Self) -> Unit
 pub fn IMap_String_Object::remove(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMap_String_Object::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
@@ -352,6 +376,7 @@ pub struct IMap_String_String {
 pub fn IMap_String_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IMap_String_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IMap_String_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::cast_as(Self) -> T?
 pub fn IMap_String_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IMap_String_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -366,6 +391,7 @@ pub fn IMap_String_String::iid() -> @Win32Runtime.Guid
 pub fn IMap_String_String::insert(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IMap_String_String::lookup(Self, String) -> String raise @Win32Runtime.Win32Failure
 pub fn IMap_String_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMap_String_String::release(Self) -> Unit
 pub fn IMap_String_String::remove(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMap_String_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
@@ -380,6 +406,7 @@ pub fn IObservableMap_String_Object::add_map_changed(Self, @Win32Runtime.ComPtr)
 pub fn IObservableMap_String_Object::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IObservableMap_String_Object::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IObservableMap_String_Object::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::cast_as(Self) -> T?
 #deprecated
 pub fn IObservableMap_String_Object::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -388,6 +415,7 @@ pub fn IObservableMap_String_Object::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IObservableMap_String_Object::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IObservableMap_String_Object::iid() -> @Win32Runtime.Guid
 pub fn IObservableMap_String_Object::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IObservableMap_String_Object::release(Self) -> Unit
 pub fn IObservableMap_String_Object::remove_map_changed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IObservableMap_String_Object
@@ -400,6 +428,7 @@ pub struct IPropertySet {
 pub fn IPropertySet::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IPropertySet::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IPropertySet::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::cast_as(Self) -> T?
 #deprecated
 pub fn IPropertySet::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -408,6 +437,7 @@ pub fn IPropertySet::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertySet::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertySet::iid() -> @Win32Runtime.Guid
 pub fn IPropertySet::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IPropertySet::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IPropertySet
 pub impl @Win32Runtime.ComInterface for IPropertySet
@@ -419,18 +449,21 @@ pub struct IVectorView_String {
 pub fn IVectorView_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVectorView_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IVectorView_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::cast_as(Self) -> T?
 #deprecated
 pub fn IVectorView_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
 pub fn IVectorView_String::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IVectorView_String::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IVectorView_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+#alias("_[_]")
 pub fn IVectorView_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::iid() -> @Win32Runtime.Guid
 pub fn IVectorView_String::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::release(Self) -> Unit
 pub fn IVectorView_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_String::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
@@ -445,6 +478,7 @@ pub fn IVector_String::append(Self, String) -> Unit raise @Win32Runtime.Win32Fai
 pub fn IVector_String::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVector_String::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(Self) -> T?
 pub fn IVector_String::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IVector_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -452,6 +486,7 @@ pub fn IVector_String::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IVector_String::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IVector_String::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IVector_String::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+#alias("_[_]")
 pub fn IVector_String::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
 pub fn IVector_String::get_many(Self, UInt32, Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVector_String::get_view(Self) -> IVectorView_String raise @Win32Runtime.Win32Failure
@@ -461,10 +496,12 @@ pub fn IVector_String::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win
 pub fn IVector_String::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
 pub fn IVector_String::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IVector_String::release(Self) -> Unit
 pub fn IVector_String::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::replace_all(Self, ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure
+#alias("_[_]=_")
 pub fn IVector_String::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_String::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVector_String::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure

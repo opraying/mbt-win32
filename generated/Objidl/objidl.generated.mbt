@@ -123,6 +123,20 @@ pub fn[T : @Win32Runtime.ComInterface] IPersistFile::cast(self : IPersistFile) -
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IPersistFile::query_as(self : IPersistFile) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IPersistFile::cast_as(self : IPersistFile) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IPersistFile::QueryInterface`
 pub fn IPersistFile::query_interface_v0(self : IPersistFile, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)

@@ -362,6 +362,30 @@ pub fn clipboard_has_text() -> Bool {
 }
 
 ///|
+/// Open the system clipboard (`OpenClipboard(hwnd)`), run `f()`, and always
+/// `CloseClipboard()` before returning or propagating an error.
+#cfg(platform="windows")
+pub fn[R] with_clipboard(
+  hwnd? : UInt64 = 0UL,
+  f : () -> R raise @Win32Runtime.Win32Failure,
+) -> R raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(open_clipboard(hwnd))
+  defer ignore(close_clipboard())
+  f()
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn[R] with_clipboard(
+  hwnd? : UInt64 = 0UL,
+  f : () -> R raise @Win32Runtime.Win32Failure,
+) -> R raise @Win32Runtime.Win32Failure {
+  ignore(hwnd)
+  ignore(f)
+  raise @Win32Runtime.requires_windows("Winuser.with_clipboard", 17763)
+}
+
+///|
 /// Clipboard format `CF_DIBV5` (`17`).
 pub const CF_DIBV5 : UInt32 = 17U
 

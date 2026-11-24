@@ -1125,6 +1125,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D11Buffer::cast(self : ID3D11Buffer) -
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Buffer::query_as(self : ID3D11Buffer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Buffer::cast_as(self : ID3D11Buffer) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID3D11Buffer` to its base interface `ID3D11Resource` (increments refcount).
 pub fn ID3D11Buffer::to_id3d11_resource(self : ID3D11Buffer) -> ID3D11Resource {
   ID3D11Resource::from_com_ptr(self.ptr.clone())
@@ -1327,6 +1341,20 @@ pub fn ID3D11Device::query_interface(self : ID3D11Device, iid : @Win32Runtime.Gu
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Device::cast(self : ID3D11Device) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Device::query_as(self : ID3D11Device) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Device::cast_as(self : ID3D11Device) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2091,6 +2119,20 @@ pub fn ID3D11DeviceContext::query_interface(self : ID3D11DeviceContext, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID3D11DeviceContext::cast(self : ID3D11DeviceContext) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11DeviceContext::query_as(self : ID3D11DeviceContext) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11DeviceContext::cast_as(self : ID3D11DeviceContext) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3153,6 +3195,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D11Multithread::cast(self : ID3D11Mult
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Multithread::query_as(self : ID3D11Multithread) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Multithread::cast_as(self : ID3D11Multithread) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `ID3D11Multithread::QueryInterface`
 pub fn ID3D11Multithread::query_interface_v0(self : ID3D11Multithread, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3313,6 +3369,20 @@ pub fn ID3D11RenderTargetView::query_interface(self : ID3D11RenderTargetView, ii
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID3D11RenderTargetView::cast(self : ID3D11RenderTargetView) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11RenderTargetView::query_as(self : ID3D11RenderTargetView) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11RenderTargetView::cast_as(self : ID3D11RenderTargetView) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3506,6 +3576,20 @@ pub fn ID3D11Resource::query_interface(self : ID3D11Resource, iid : @Win32Runtim
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Resource::cast(self : ID3D11Resource) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Resource::query_as(self : ID3D11Resource) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Resource::cast_as(self : ID3D11Resource) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3706,6 +3790,20 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D11ShaderResourceView::cast(self : ID3
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11ShaderResourceView::query_as(self : ID3D11ShaderResourceView) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11ShaderResourceView::cast_as(self : ID3D11ShaderResourceView) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `ID3D11ShaderResourceView` to its base interface `ID3D11View` (increments refcount).
 pub fn ID3D11ShaderResourceView::to_id3d11_view(self : ID3D11ShaderResourceView) -> ID3D11View {
   ID3D11View::from_com_ptr(self.ptr.clone())
@@ -3896,6 +3994,20 @@ pub fn ID3D11Texture2D::query_interface(self : ID3D11Texture2D, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Texture2D::cast(self : ID3D11Texture2D) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Texture2D::query_as(self : ID3D11Texture2D) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11Texture2D::cast_as(self : ID3D11Texture2D) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4101,6 +4213,20 @@ pub fn ID3D11View::query_interface(self : ID3D11View, iid : @Win32Runtime.Guid) 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ID3D11View::cast(self : ID3D11View) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11View::query_as(self : ID3D11View) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ID3D11View::cast_as(self : ID3D11View) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

@@ -226,6 +226,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IHostName::cast(x : T) -> IHostName? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHostName::query_as(self : IHostName) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHostName::cast_as(self : IHostName) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IHostName::release(self : IHostName) -> Unit {
   ignore(self.ptr.release())
@@ -391,6 +405,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IHostNameFactory::cast(x : T) -> IHostNameFac
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameFactory::query_as(self : IHostNameFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameFactory::cast_as(self : IHostNameFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IHostNameFactory::release(self : IHostNameFactory) -> Unit {
   ignore(self.ptr.release())
@@ -496,6 +524,20 @@ pub impl @Win32Runtime.IsComInterface for IHostNameStatics with as_com_ptr(self)
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IHostNameStatics::cast(x : T) -> IHostNameStatics? {
   try Some(IHostNameStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameStatics::query_as(self : IHostNameStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHostNameStatics::cast_as(self : IHostNameStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

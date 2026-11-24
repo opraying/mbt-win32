@@ -219,3 +219,69 @@ test "D2d1 IsComInterface + create_factory_as" {
   assert_eq(ID2D1Factory1::iid(), iid_id2d1_factory1())
   check_d2d1_create_factory_as()
 }
+
+///|
+test "D2d1 Stage 3 matrix, bitflags, and bitmap properties" {
+  let id = D2d1Matrix3x2F::identity()
+  assert_eq(id, D2d1Matrix3x2F::new(1.0, 0.0, 0.0, 1.0, 0.0, 0.0))
+  let tr = D2d1Matrix3x2F::translation(12.5, -4.0)
+  assert_eq(tr.dx, 12.5)
+  assert_eq(tr.dy, -4.0)
+  let sc = D2d1Matrix3x2F::scale(2.0, 3.0, center_x=10.0, center_y=20.0)
+  assert_eq(sc, D2d1Matrix3x2F::new(2.0, 0.0, 0.0, 3.0, -10.0, -40.0))
+  let mb = tr.to_bytes()
+  assert_eq(mb.length(), 24)
+  assert_eq(@Win32Runtime.read_f32_le(mb, 0), 1.0)
+  assert_eq(@Win32Runtime.read_f32_le(mb, 16), 12.5)
+  assert_eq(@Win32Runtime.read_f32_le(mb, 20), -4.0)
+
+  let dt_none = D2d1DrawTextOptions::empty()
+  assert_true(dt_none.is_empty())
+  let dt = D2d1DrawTextOptions::no_snap() | D2d1DrawTextOptions::clip()
+  assert_true(!dt.is_empty())
+  assert_true(dt.contains(D2d1DrawTextOptions::no_snap()))
+  assert_true(dt.contains(D2d1DrawTextOptions::clip()))
+  assert_eq((dt ^ D2d1DrawTextOptions::clip()), D2d1DrawTextOptions::no_snap())
+  assert_eq(
+    dt.without(D2d1DrawTextOptions::no_snap()),
+    D2d1DrawTextOptions::clip(),
+  )
+  assert_eq(
+    (dt & D2d1DrawTextOptions::enable_color_font()),
+    D2d1DrawTextOptions::empty(),
+  )
+
+  let bo = D2d1BitmapOptions::target() | D2d1BitmapOptions::gdi_compatible()
+  assert_true(bo.contains(D2d1BitmapOptions::target()))
+  assert_eq(
+    bo.without(D2d1BitmapOptions::target()),
+    D2d1BitmapOptions::gdi_compatible(),
+  )
+  assert_eq(
+    (bo ^ D2d1BitmapOptions::gdi_compatible()),
+    D2d1BitmapOptions::target(),
+  )
+
+  let dco = D2d1DeviceContextOptions::enable_multithreaded_optimizations()
+  assert_true(!dco.is_empty())
+  assert_eq(dco.without(dco), D2d1DeviceContextOptions::empty())
+
+  let props = d2d_bitmap_props_bgra8(96.0, 144.0)
+  assert_eq(props.length(), SIZEOF_D2D1_BITMAP_PROPERTIES)
+  assert_eq(
+    @Win32Runtime.read_u32_le(
+      props,
+      OFF_D2D1_BITMAP_PROPERTIES_pixelFormat + OFF_D2D1_PIXEL_FORMAT_format,
+    ),
+    87U,
+  )
+  assert_eq(
+    @Win32Runtime.read_u32_le(
+      props,
+      OFF_D2D1_BITMAP_PROPERTIES_pixelFormat + OFF_D2D1_PIXEL_FORMAT_alphaMode,
+    ),
+    1U,
+  )
+  assert_eq(@Win32Runtime.read_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiX), 96.0)
+  assert_eq(@Win32Runtime.read_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiY), 144.0)
+}

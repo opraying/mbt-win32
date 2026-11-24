@@ -242,6 +242,20 @@ pub impl BitAnd for FileAttributes with land(a, b) {
 pub extend FileAttributes with BitAnd::{land}
 
 ///|
+pub impl BitXOr for FileAttributes with lxor(a, b) {
+  FileAttributes(a.0 ^ b.0)
+}
+
+///|
+pub extend FileAttributes with BitXOr::{lxor}
+
+///|
+/// Clear every bit set in `other` from `self` (`self & ~other`).
+pub fn FileAttributes::without(self : FileAttributes, other : FileAttributes) -> FileAttributes {
+  FileAttributes(self.0 & (other.0 ^ 0xFFFFFFFFU))
+}
+
+///|
 /// Member names joined with ` | ` (unknown bits as `0x...`).
 pub impl Show for FileAttributes with output(self, logger) {
   if self.0 == 0U {
@@ -393,6 +407,20 @@ pub impl BitAnd for StorageItemTypes with land(a, b) {
 
 ///|
 pub extend StorageItemTypes with BitAnd::{land}
+
+///|
+pub impl BitXOr for StorageItemTypes with lxor(a, b) {
+  StorageItemTypes(a.0 ^ b.0)
+}
+
+///|
+pub extend StorageItemTypes with BitXOr::{lxor}
+
+///|
+/// Clear every bit set in `other` from `self` (`self & ~other`).
+pub fn StorageItemTypes::without(self : StorageItemTypes, other : StorageItemTypes) -> StorageItemTypes {
+  StorageItemTypes(self.0 & (other.0 ^ 0xFFFFFFFFU))
+}
 
 ///|
 /// Member names joined with ` | ` (unknown bits as `0x...`).
@@ -761,6 +789,20 @@ pub impl @Win32Runtime.IsComInterface for IStorageFile with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IStorageFile::cast(x : T) -> IStorageFile? {
   try Some(IStorageFile::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::query_as(self : IStorageFile) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFile::cast_as(self : IStorageFile) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1171,6 +1213,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStorageItem::cast(x : T) -> IStorageItem? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::query_as(self : IStorageItem) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageItem::cast_as(self : IStorageItem) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStorageItem::release(self : IStorageItem) -> Unit {
   ignore(self.ptr.release())
@@ -1465,6 +1521,20 @@ pub impl @Win32Runtime.IsComInterface for IFileIOStatics with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IFileIOStatics::cast(x : T) -> IFileIOStatics? {
   try Some(IFileIOStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::query_as(self : IFileIOStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IFileIOStatics::cast_as(self : IFileIOStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2018,6 +2088,20 @@ pub impl @Win32Runtime.IsComInterface for IPathIOStatics with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IPathIOStatics::cast(x : T) -> IPathIOStatics? {
   try Some(IPathIOStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::query_as(self : IPathIOStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IPathIOStatics::cast_as(self : IPathIOStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2591,6 +2675,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStorageFolder::cast(x : T) -> IStorageFolder
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::query_as(self : IStorageFolder) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::cast_as(self : IStorageFolder) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStorageFolder::release(self : IStorageFolder) -> Unit {
   ignore(self.ptr.release())
@@ -3039,6 +3137,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics::cast(x : T) -> IStorageF
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::query_as(self : IStorageFileStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics::cast_as(self : IStorageFileStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStorageFileStatics::release(self : IStorageFileStatics) -> Unit {
   ignore(self.ptr.release())
@@ -3381,6 +3493,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStorageFileStatics2::cast(x : T) -> IStorage
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::query_as(self : IStorageFileStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFileStatics2::cast_as(self : IStorageFileStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStorageFileStatics2::release(self : IStorageFileStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -3511,6 +3637,20 @@ pub impl @Win32Runtime.IsComInterface for IQueryOptions with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IQueryOptions::cast(x : T) -> IQueryOptions? {
   try Some(IQueryOptions::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::query_as(self : IQueryOptions) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptions::cast_as(self : IQueryOptions) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3819,6 +3959,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics::cast(x : T) -> IStorag
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::query_as(self : IStorageFolderStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics::cast_as(self : IStorageFolderStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStorageFolderStatics::release(self : IStorageFolderStatics) -> Unit {
   ignore(self.ptr.release())
@@ -3963,6 +4117,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStorageFolderStatics2::cast(x : T) -> IStora
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::query_as(self : IStorageFolderStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStorageFolderStatics2::cast_as(self : IStorageFolderStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStorageFolderStatics2::release(self : IStorageFolderStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -4101,6 +4269,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IQueryOptionsFactory::cast(x : T) -> IQueryOp
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::query_as(self : IQueryOptionsFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IQueryOptionsFactory::cast_as(self : IQueryOptionsFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IQueryOptionsFactory::release(self : IQueryOptionsFactory) -> Unit {
   ignore(self.ptr.release())
@@ -4223,6 +4405,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IVectorView_StorageFile::cast(x : T) -> IVect
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::query_as(self : IVectorView_StorageFile) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IVectorView_StorageFile::cast_as(self : IVectorView_StorageFile) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IVectorView_StorageFile::release(self : IVectorView_StorageFile) -> Unit {
   ignore(self.ptr.release())
@@ -4232,6 +4428,7 @@ pub fn IVectorView_StorageFile::release(self : IVectorView_StorageFile) -> Unit 
 /// `IVectorView`1::GetAt` (vtable slot 6).
 /// Returns the item at the specified index in the vector view.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.getat>
+#alias("_[_]")
 pub fn IVectorView_StorageFile::get_at(self : IVectorView_StorageFile, index : UInt) -> IStorageFile raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -4395,6 +4592,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IAsyncOperation_StorageFolder::cast(x : T) ->
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::query_as(self : IAsyncOperation_StorageFolder) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncOperation_StorageFolder::cast_as(self : IAsyncOperation_StorageFolder) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IAsyncOperation_StorageFolder::release(self : IAsyncOperation_StorageFolder) -> Unit {
   ignore(self.ptr.release())
@@ -4532,6 +4743,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(x : T) -> IVector_String
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(self : IVector_String) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(self : IVector_String) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IVector_String::release(self : IVector_String) -> Unit {
   ignore(self.ptr.release())
@@ -4541,6 +4766,7 @@ pub fn IVector_String::release(self : IVector_String) -> Unit {
 /// `IVector`1::GetAt` (vtable slot 6).
 /// Returns the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat>
+#alias("_[_]")
 pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -4596,6 +4822,7 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? 
 /// `IVector`1::SetAt` (vtable slot 10).
 /// Sets the value at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat>
+#alias("_[_]=_")
 pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()

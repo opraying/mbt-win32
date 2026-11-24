@@ -548,6 +548,20 @@ pub fn[T : @Win32Runtime.ComInterface] IXAudio2::cast(self : IXAudio2) -> T rais
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::query_as(self : IXAudio2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::cast_as(self : IXAudio2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IXAudio2::QueryInterface`
 /// Queries for a given COM interface on the XAudio2 object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2-queryinterface>
@@ -753,6 +767,20 @@ pub fn[T : @Win32Runtime.ComInterface] IXAudio2EngineCallback::cast(self : IXAud
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::query_as(self : IXAudio2EngineCallback) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::cast_as(self : IXAudio2EngineCallback) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IXAudio2EngineCallback::OnProcessingPassStart`
 /// Called by XAudio2 just before an audio processing pass begins.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/xaudio2/nf-xaudio2-ixaudio2enginecallback-onprocessingpassstart>
@@ -832,6 +860,20 @@ pub fn IXAudio2MasteringVoice::query_interface(self : IXAudio2MasteringVoice, ii
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IXAudio2MasteringVoice::cast(self : IXAudio2MasteringVoice) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::query_as(self : IXAudio2MasteringVoice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::cast_as(self : IXAudio2MasteringVoice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1087,6 +1129,20 @@ pub fn IXAudio2SourceVoice::query_interface(self : IXAudio2SourceVoice, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IXAudio2SourceVoice::cast(self : IXAudio2SourceVoice) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::query_as(self : IXAudio2SourceVoice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::cast_as(self : IXAudio2SourceVoice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1458,6 +1514,20 @@ pub fn[T : @Win32Runtime.ComInterface] IXAudio2SubmixVoice::cast(self : IXAudio2
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::query_as(self : IXAudio2SubmixVoice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::cast_as(self : IXAudio2SubmixVoice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IXAudio2SubmixVoice` to its base interface `IXAudio2Voice` (increments refcount).
 pub fn IXAudio2SubmixVoice::to_ix_audio2_voice(self : IXAudio2SubmixVoice) -> IXAudio2Voice {
   IXAudio2Voice::from_com_ptr(self.ptr.clone())
@@ -1693,6 +1763,20 @@ pub fn IXAudio2Voice::query_interface(self : IXAudio2Voice, iid : @Win32Runtime.
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IXAudio2Voice::cast(self : IXAudio2Voice) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::query_as(self : IXAudio2Voice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::cast_as(self : IXAudio2Voice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1963,6 +2047,20 @@ pub fn IXAudio2VoiceCallback::query_interface(self : IXAudio2VoiceCallback, iid 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IXAudio2VoiceCallback::cast(self : IXAudio2VoiceCallback) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::query_as(self : IXAudio2VoiceCallback) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::cast_as(self : IXAudio2VoiceCallback) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

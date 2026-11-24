@@ -552,6 +552,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionClip::cast(self : IDComposit
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionClip::query_as(self : IDCompositionClip) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionClip::cast_as(self : IDCompositionClip) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDCompositionClip::QueryInterface`
 pub fn IDCompositionClip::query_interface_v0(self : IDCompositionClip, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -680,6 +694,20 @@ pub fn IDCompositionDesktopDevice::query_interface(self : IDCompositionDesktopDe
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDesktopDevice::cast(self : IDCompositionDesktopDevice) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDesktopDevice::query_as(self : IDCompositionDesktopDevice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDesktopDevice::cast_as(self : IDCompositionDesktopDevice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1174,6 +1202,20 @@ pub fn IDCompositionDevice::query_interface(self : IDCompositionDevice, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDevice::cast(self : IDCompositionDevice) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice::query_as(self : IDCompositionDevice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice::cast_as(self : IDCompositionDevice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1707,6 +1749,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionDevice2::cast(self : IDCompo
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice2::query_as(self : IDCompositionDevice2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice2::cast_as(self : IDCompositionDevice2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDCompositionDevice2::QueryInterface`
 pub fn IDCompositionDevice2::query_interface_v0(self : IDCompositionDevice2, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2183,6 +2239,20 @@ pub fn IDCompositionDevice3::query_interface(self : IDCompositionDevice3, iid : 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDevice3::cast(self : IDCompositionDevice3) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice3::query_as(self : IDCompositionDevice3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice3::cast_as(self : IDCompositionDevice3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2850,6 +2920,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionEffect::cast(self : IDCompos
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffect::query_as(self : IDCompositionEffect) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffect::cast_as(self : IDCompositionEffect) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDCompositionEffect::QueryInterface`
 pub fn IDCompositionEffect::query_interface_v0(self : IDCompositionEffect, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2978,6 +3062,20 @@ pub fn IDCompositionEffectGroup::query_interface(self : IDCompositionEffectGroup
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionEffectGroup::cast(self : IDCompositionEffectGroup) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffectGroup::query_as(self : IDCompositionEffectGroup) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffectGroup::cast_as(self : IDCompositionEffectGroup) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3158,6 +3256,20 @@ pub fn IDCompositionGaussianBlurEffect::query_interface(self : IDCompositionGaus
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionGaussianBlurEffect::cast(self : IDCompositionGaussianBlurEffect) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionGaussianBlurEffect::query_as(self : IDCompositionGaussianBlurEffect) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionGaussianBlurEffect::cast_as(self : IDCompositionGaussianBlurEffect) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3343,6 +3455,20 @@ pub fn IDCompositionRectangleClip::query_interface(self : IDCompositionRectangle
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionRectangleClip::cast(self : IDCompositionRectangleClip) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionRectangleClip::query_as(self : IDCompositionRectangleClip) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionRectangleClip::cast_as(self : IDCompositionRectangleClip) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3819,6 +3945,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionSurface::cast(self : IDCompo
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurface::query_as(self : IDCompositionSurface) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurface::cast_as(self : IDCompositionSurface) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDCompositionSurface::QueryInterface`
 pub fn IDCompositionSurface::query_interface_v0(self : IDCompositionSurface, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4023,6 +4163,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionSurfaceFactory::cast(self : 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurfaceFactory::query_as(self : IDCompositionSurfaceFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurfaceFactory::cast_as(self : IDCompositionSurfaceFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDCompositionSurfaceFactory::QueryInterface`
 pub fn IDCompositionSurfaceFactory::query_interface_v0(self : IDCompositionSurfaceFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4188,6 +4342,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionTarget::cast(self : IDCompos
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTarget::query_as(self : IDCompositionTarget) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTarget::cast_as(self : IDCompositionTarget) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDCompositionTarget::QueryInterface`
 pub fn IDCompositionTarget::query_interface_v0(self : IDCompositionTarget, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4334,6 +4502,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionTransform::cast(self : IDCom
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform::query_as(self : IDCompositionTransform) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform::cast_as(self : IDCompositionTransform) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDCompositionTransform` to its base interface `IDCompositionTransform3D` (increments refcount).
 pub fn IDCompositionTransform::to_id_composition_transform3d(self : IDCompositionTransform) -> IDCompositionTransform3D {
   IDCompositionTransform3D::from_com_ptr(self.ptr.clone())
@@ -4471,6 +4653,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionTransform3D::cast(self : IDC
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform3D::query_as(self : IDCompositionTransform3D) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform3D::cast_as(self : IDCompositionTransform3D) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDCompositionTransform3D` to its base interface `IDCompositionEffect` (increments refcount).
 pub fn IDCompositionTransform3D::to_id_composition_effect(self : IDCompositionTransform3D) -> IDCompositionEffect {
   IDCompositionEffect::from_com_ptr(self.ptr.clone())
@@ -4605,6 +4801,20 @@ pub fn IDCompositionVirtualSurface::query_interface(self : IDCompositionVirtualS
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVirtualSurface::cast(self : IDCompositionVirtualSurface) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVirtualSurface::query_as(self : IDCompositionVirtualSurface) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVirtualSurface::cast_as(self : IDCompositionVirtualSurface) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4833,6 +5043,20 @@ pub fn IDCompositionVisual::query_interface(self : IDCompositionVisual, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual::cast(self : IDCompositionVisual) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual::query_as(self : IDCompositionVisual) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual::cast_as(self : IDCompositionVisual) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -5212,6 +5436,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual2::cast(self : IDCompo
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual2::query_as(self : IDCompositionVisual2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual2::cast_as(self : IDCompositionVisual2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDCompositionVisual2` to its base interface `IDCompositionVisual` (increments refcount).
 pub fn IDCompositionVisual2::to_id_composition_visual(self : IDCompositionVisual2) -> IDCompositionVisual {
   IDCompositionVisual::from_com_ptr(self.ptr.clone())
@@ -5585,6 +5823,20 @@ pub fn IDCompositionVisual3::query_interface(self : IDCompositionVisual3, iid : 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual3::cast(self : IDCompositionVisual3) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual3::query_as(self : IDCompositionVisual3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual3::cast_as(self : IDCompositionVisual3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

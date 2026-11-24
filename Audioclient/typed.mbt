@@ -30,6 +30,17 @@ pub fn activate_audio_client(
 }
 
 ///|
+/// `IAudioClient::GetService(T::iid())` returning a typed service interface
+/// (e.g. `IAudioRenderClient`, `IAudioCaptureClient`, `ISimpleAudioVolume`).
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClient::get_service_as(
+  self : IAudioClient,
+) -> T raise @Win32Runtime.Win32Failure {
+  let iid_b = T::iid().to_bytes()
+  defer @Win32Runtime.keep_alive(iid_b)
+  T::from_com_ptr(self.get_service_checked(@Win32Runtime.bytes_ptr(iid_b)))
+}
+
+///|
 /// Decoded `WAVEFORMATEX` / `WAVEFORMATEXTENSIBLE` (see `MixFormat::from_bytes`).
 pub struct MixFormat {
   /// `wFormatTag` (`WAVE_FORMAT_PCM` / `WAVE_FORMAT_IEEE_FLOAT` / `WAVE_FORMAT_EXTENSIBLE`).

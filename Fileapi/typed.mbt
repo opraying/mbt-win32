@@ -336,14 +336,19 @@ pub fn new_overlapped(offset : UInt64) -> Bytes {
 }
 
 ///|
-/// Synchronously write all of `data` to `h` (`WriteFile`, NULL OVERLAPPED).
-/// Returns the byte count written (== `data.length()`).
+/// Synchronously write all of `data` (`BytesView`) to `h` (`WriteFile`, NULL OVERLAPPED)
+/// without an intermediate copy. Returns the byte count written (== `data.length()`).
 #cfg(platform="windows")
-pub fn write_handle(
+pub fn write_handle_view(
   h : UInt64,
-  data : Bytes,
+  data : BytesView,
 ) -> Int raise @Win32Runtime.Win32Failure {
-  let base = @Win32Runtime.bytes_ptr(data)
+  let backing = data.data()
+  defer @Win32Runtime.keep_alive(backing)
+  let base = @Win32Runtime.ptr_offset(
+    @Win32Runtime.bytes_ptr(backing),
+    data.start_offset(),
+  )
   let total = data.length()
   let mut done = 0
   while done < total {
@@ -357,7 +362,7 @@ pub fn write_handle(
       0UL,
     )
     @Win32Runtime.keep_alive(n)
-    @Win32Runtime.keep_alive(data)
+    @Win32Runtime.keep_alive(backing)
     @Win32Runtime.check_win32_bool(ok)
     let wrote = @Win32Runtime.read_u32_le(n, 0).reinterpret_as_int()
     if wrote == 0 {
@@ -370,13 +375,23 @@ pub fn write_handle(
 
 ///|
 #cfg(not(platform="windows"))
-pub fn write_handle(
+pub fn write_handle_view(
   h : UInt64,
-  data : Bytes,
+  data : BytesView,
 ) -> Int raise @Win32Runtime.Win32Failure {
   ignore(h)
   ignore(data)
   file_fail(ERROR_NOT_SUPPORTED_RAW)
+}
+
+///|
+/// Synchronously write all of `data` to `h` (`WriteFile`, NULL OVERLAPPED).
+/// Returns the byte count written (== `data.length()`).
+pub fn write_handle(
+  h : UInt64,
+  data : Bytes,
+) -> Int raise @Win32Runtime.Win32Failure {
+  write_handle_view(h, data[:])
 }
 
 ///|
@@ -510,10 +525,10 @@ pub fn open_overlapped(
 }
 
 ///|
-/// Create/truncate `path` and write `data` to it.
-pub fn write_file_bytes(
+/// Create/truncate `path` and write `data` (`BytesView`) without an intermediate copy.
+pub fn write_file_bytes_view(
   path : String,
-  data : Bytes,
+  data : BytesView,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let h = create_file_owned(
     path,
@@ -523,12 +538,21 @@ pub fn write_file_bytes(
     @Foundation.FILE_ATTRIBUTE_NORMAL,
   )
   defer ignore(h.close())
-  let wrote = write_handle(h.raw(), data)
+  let wrote = write_handle_view(h.raw(), data)
   if wrote != data.length() {
     // ERROR_WRITE_FAULT (29): short write without an error code.
     file_fail(29U)
   }
   close_checked(h)
+}
+
+///|
+/// Create/truncate `path` and write `data` to it.
+pub fn write_file_bytes(
+  path : String,
+  data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  write_file_bytes_view(path, data[:])
 }
 
 ///|
@@ -660,5 +684,127 @@ pub fn disk_free(path : String) -> DiskSpace raise @Win32Runtime.Win32Failure {
 #cfg(not(platform="windows"))
 pub fn disk_free(path : String) -> DiskSpace raise @Win32Runtime.Win32Failure {
   ignore(path)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// `FILE_ATTRIBUTE_DIRECTORY` (`0x10`).
+pub const FILE_ATTRIBUTE_DIRECTORY : UInt32 = 0x00000010U
+
+///|
+/// Entry returned by `read_dir` (`WIN32_FIND_DATAW`).
+#derive(Eq, Debug)
+pub(all) struct DirEntry {
+  name : String
+  is_dir : Bool
+  attributes : UInt32
+  size : UInt64
+}
+
+///|
+pub extend DirEntry with Eq::{equal, not_equal}
+
+///|
+pub extend DirEntry with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for DirEntry with output(self, logger) {
+  logger.write_string(
+    "DirEntry(name=\{self.name}, is_dir=\{self.is_dir}, size=\{self.size})",
+  )
+}
+
+///|
+pub extend DirEntry with Show::{output, to_string}
+
+///|
+fn decode_win32_find_entry(buf : Bytes) -> DirEntry {
+  let off = OFF_WIN32_FIND_DATAW_cFileName
+  let mut units = 0
+  let max_units = LEN_WIN32_FIND_DATAW_cFileName
+  while units < max_units && off + units * 2 + 1 < buf.length() {
+    if buf[off + units * 2] == b'\x00' && buf[off + units * 2 + 1] == b'\x00' {
+      break
+    }
+    units = units + 1
+  }
+  let name = if units == 0 {
+    ""
+  } else {
+    @Win32Runtime.from_wide_slice(buf[off:off + units * 2].to_owned(), units)
+  }
+  let attributes = @Win32Runtime.read_u32_le(
+    buf,
+    OFF_WIN32_FIND_DATAW_dwFileAttributes,
+  )
+  let hi = @Win32Runtime.read_u32_le(
+    buf,
+    OFF_WIN32_FIND_DATAW_nFileSizeHigh,
+  ).to_uint64()
+  let lo = @Win32Runtime.read_u32_le(
+    buf,
+    OFF_WIN32_FIND_DATAW_nFileSizeLow,
+  ).to_uint64()
+  {
+    name,
+    is_dir: (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0U,
+    attributes,
+    size: (hi << 32) | lo,
+  }
+}
+
+///|
+/// Enumerate directory entries under `path` (`FindFirstFileW` / `FindNextFileW`),
+/// always closing the search handle with `FindClose`. Skips `"."` and `".."`
+/// unless `include_dots=true`.
+#cfg(platform="windows")
+pub fn read_dir(
+  path : String,
+  include_dots? : Bool = false,
+) -> Array[DirEntry] raise @Win32Runtime.Win32Failure {
+  let pat = if path.has_suffix("\\") || path.has_suffix("/") {
+    path + "*"
+  } else {
+    path + "\\*"
+  }
+  let buf = Bytes::make(SIZEOF_WIN32_FIND_DATAW, b'\x00')
+  defer @Win32Runtime.keep_alive(buf)
+  let h = @Win32Runtime.with_wide_cstr(pat, p => find_first_file_w(p, buf))
+  if h == @Foundation.INVALID_HANDLE_VALUE {
+    let err = @Win32Runtime.get_last_error()
+    if err == 2U {
+      // ERROR_FILE_NOT_FOUND (empty wildcard match)
+      return []
+    }
+    @Win32Runtime.raise_win32_error(err)
+  }
+  defer (find_close(h) catch { _ => () })
+  let entries : Array[DirEntry] = []
+  while true {
+    let e = decode_win32_find_entry(buf)
+    if include_dots || (e.name != "." && e.name != "..") {
+      entries.push(e)
+    }
+    if find_next_file_w(h, buf) == 0 {
+      let err = @Win32Runtime.get_last_error()
+      if err == 18U {
+        // ERROR_NO_MORE_FILES
+        break
+      }
+      @Win32Runtime.raise_win32_error(err)
+    }
+  }
+  entries
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn read_dir(
+  path : String,
+  include_dots? : Bool = false,
+) -> Array[DirEntry] raise @Win32Runtime.Win32Failure {
+  ignore(path)
+  ignore(include_dots)
+  let _ = decode_win32_find_entry
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }

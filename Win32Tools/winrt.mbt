@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "24"
+pub const WINRT_EMIT_SCHEMA : String = "26"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1280,6 +1280,8 @@ fn rt_reserved_methods() -> Array[String] {
     "query",
     "query_available",
     "cast",
+    "query_as",
+    "cast_as",
     "as_com",
     "as_com_ptr",
     "release",
@@ -1679,6 +1681,13 @@ fn RtEmitter::emit_method(
   self.line("/// `\{td.name}::\{m.name}`\{kind} (vtable slot \{m.slot}).")
   self.out.write_string(doc_line(winrt_member_summary(td.ns, td.name, m.abi)))
   self.out.write_string(winrt_member_link(td.full_name(), m.abi))
+  if vis == "pub " &&
+    (td.name == "IVector`1" || td.name == "IVectorView`1") &&
+    op_name == "get_at" {
+    self.line("#alias(\"_[_]\")")
+  } else if vis == "pub " && td.name == "IVector`1" && op_name == "set_at" {
+    self.line("#alias(\"_[_]=_\")")
+  }
   let params_s = if sig_params.length() == 0 {
     ""
   } else {
@@ -2131,6 +2140,28 @@ fn RtEmitter::emit_wrapper(
     "pub fn[T : @Win32Runtime.AsComPtr] \{wrapper}::cast(x : T) -> \{wrapper}? {",
   )
   self.line("  try Some(\{wrapper}::query(x.as_com_ptr())) catch {")
+  self.line("    _ => None")
+  self.line("  }")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.",
+  )
+  self.line(
+    "pub fn[T : @Win32Runtime.IsComInterface] \{wrapper}::query_as(self : \{wrapper}) -> T raise @Win32Runtime.Win32Failure {",
+  )
+  self.line("  self.ptr.query_interface_as()")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.",
+  )
+  self.line(
+    "pub fn[T : @Win32Runtime.IsComInterface] \{wrapper}::cast_as(self : \{wrapper}) -> T? {",
+  )
+  self.line("  try Some(self.ptr.query_interface_as()) catch {")
   self.line("    _ => None")
   self.line("  }")
   self.line("}")
@@ -2831,7 +2862,10 @@ fn prefix_of(td : RtTypeDef) -> String {
 /// constructor function per member, `|` / `&`, `contains` and a `Show` that
 /// lists the member names.
 fn RtEmitter::emit_flags_type(self : RtEmitter, td : RtTypeDef, mbt : String) -> Unit {
-  let reserved = ["bits", "from_bits", "contains", "is_empty", "lor", "land", "output", "to_string", "hash", "hash_combine", "equal", "not_equal", "to_repr"]
+  let reserved = [
+    "bits", "from_bits", "contains", "is_empty", "without", "lor", "land", "lxor",
+    "output", "to_string", "hash", "hash_combine", "equal", "not_equal", "to_repr",
+  ]
   let fns : Array[String] = []
   for v in td.values {
     let mut f = rt_ident(winrt_snake(v.0))
@@ -2905,6 +2939,20 @@ fn RtEmitter::emit_flags_type(self : RtEmitter, td : RtTypeDef, mbt : String) ->
   self.line("")
   self.line("///|")
   self.line("pub extend \{mbt} with BitAnd::{land}")
+  self.line("")
+  self.line("///|")
+  self.line("pub impl BitXOr for \{mbt} with lxor(a, b) {")
+  self.line("  \{mbt}(a.0 ^ b.0)")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line("pub extend \{mbt} with BitXOr::{lxor}")
+  self.line("")
+  self.line("///|")
+  self.line("/// Clear every bit set in `other` from `self` (`self & ~other`).")
+  self.line("pub fn \{mbt}::without(self : \{mbt}, other : \{mbt}) -> \{mbt} {")
+  self.line("  \{mbt}(self.0 & (other.0 ^ 0xFFFFFFFFU))")
+  self.line("}")
   // Show: "ReadOnly | Archive", zero member name for 0, leftover bits as hex.
   let zero = td.values.filter(v => v.1 == 0L)
   self.line("")

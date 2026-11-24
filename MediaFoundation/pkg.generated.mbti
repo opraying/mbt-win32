@@ -371,6 +371,7 @@ pub struct IMFAttributes {
 pub fn IMFAttributes::add_ref(Self) -> UInt32
 pub fn IMFAttributes::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFAttributes::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::cast_as(Self) -> T?
 #deprecated
 pub fn IMFAttributes::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -421,6 +422,7 @@ pub fn IMFAttributes::iid() -> @Win32Runtime.Guid
 pub fn IMFAttributes::lock_store(Self) -> Int32
 pub fn IMFAttributes::lock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFAttributes::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFAttributes::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFAttributes::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFAttributes::raw_ptr(Self) -> UInt64
@@ -453,6 +455,7 @@ pub struct IMFDXGIDeviceManager {
 pub fn IMFDXGIDeviceManager::add_ref(Self) -> UInt32
 pub fn IMFDXGIDeviceManager::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFDXGIDeviceManager::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::cast_as(Self) -> T?
 pub fn IMFDXGIDeviceManager::close_device_handle(Self, UInt64) -> Int32
 pub fn IMFDXGIDeviceManager::close_device_handle_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
@@ -469,6 +472,7 @@ pub fn IMFDXGIDeviceManager::lock_device_checked(Self, UInt64, UInt64, Bool) -> 
 pub fn IMFDXGIDeviceManager::open_device_handle(Self, UInt64) -> Int32
 pub fn IMFDXGIDeviceManager::open_device_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFDXGIDeviceManager::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFDXGIDeviceManager::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFDXGIDeviceManager::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFDXGIDeviceManager::raw_ptr(Self) -> UInt64
@@ -489,6 +493,7 @@ pub struct IMFMediaBuffer {
 pub fn IMFMediaBuffer::add_ref(Self) -> UInt32
 pub fn IMFMediaBuffer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaBuffer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaBuffer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -503,6 +508,7 @@ pub fn IMFMediaBuffer::iid() -> @Win32Runtime.Guid
 pub fn IMFMediaBuffer::lock(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IMFMediaBuffer::lock_checked(Self, UInt64, pcb_max_length? : UInt64, pcb_current_length? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaBuffer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaBuffer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaBuffer::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaBuffer::raw_ptr(Self) -> UInt64
@@ -523,6 +529,7 @@ pub fn IMFMediaEngine::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IMFMediaEngine::can_play_type(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaEngine::can_play_type_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngine::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaEngine::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -570,6 +577,7 @@ pub fn IMFMediaEngine::pause_checked(Self) -> Unit raise @Win32Runtime.Win32Fail
 pub fn IMFMediaEngine::play(Self) -> Int32
 pub fn IMFMediaEngine::play_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngine::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngine::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngine::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaEngine::raw_ptr(Self) -> UInt64
@@ -610,6 +618,7 @@ pub struct IMFMediaEngineClassFactory {
 pub fn IMFMediaEngineClassFactory::add_ref(Self) -> UInt32
 pub fn IMFMediaEngineClassFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineClassFactory::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaEngineClassFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -624,6 +633,7 @@ pub fn IMFMediaEngineClassFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMFMediaEngineClassFactory::from_raw(UInt64) -> Self?
 pub fn IMFMediaEngineClassFactory::iid() -> @Win32Runtime.Guid
 pub fn IMFMediaEngineClassFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineClassFactory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineClassFactory::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaEngineClassFactory::raw_ptr(Self) -> UInt64
@@ -644,6 +654,7 @@ pub fn IMFMediaEngineEx::can_play_type_checked(Self, UInt64) -> Int32 raise @Win
 pub fn IMFMediaEngineEx::cancel_timeline_marker_timer(Self) -> Int32
 pub fn IMFMediaEngineEx::cancel_timeline_marker_timer_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineEx::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaEngineEx::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -734,6 +745,7 @@ pub fn IMFMediaEngineEx::pause_checked(Self) -> Unit raise @Win32Runtime.Win32Fa
 pub fn IMFMediaEngineEx::play(Self) -> Int32
 pub fn IMFMediaEngineEx::play_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineEx::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineEx::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineEx::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaEngineEx::raw_ptr(Self) -> UInt64
@@ -799,6 +811,7 @@ pub struct IMFMediaEngineNotify {
 pub fn IMFMediaEngineNotify::add_ref(Self) -> UInt32
 pub fn IMFMediaEngineNotify::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineNotify::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaEngineNotify::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -810,6 +823,7 @@ pub fn IMFMediaEngineNotify::from_raw(UInt64) -> Self?
 pub fn IMFMediaEngineNotify::iid() -> @Win32Runtime.Guid
 pub fn IMFMediaEngineNotify::implement(IMFMediaEngineNotifyImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineNotify::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineNotify::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineNotify::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaEngineNotify::raw_ptr(Self) -> UInt64
@@ -832,6 +846,7 @@ pub fn IMFMediaSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IMFMediaSource::begin_get_event(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaSource::begin_get_event_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaSource::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaSource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -850,6 +865,7 @@ pub fn IMFMediaSource::iid() -> @Win32Runtime.Guid
 pub fn IMFMediaSource::pause(Self) -> Int32
 pub fn IMFMediaSource::pause_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaSource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaSource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaSource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaSource::queue_event(Self, UInt32, UInt64, Int32, UInt64) -> Int32
@@ -872,6 +888,7 @@ pub struct IMFMediaType {
 pub fn IMFMediaType::add_ref(Self) -> UInt32
 pub fn IMFMediaType::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaType::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::cast_as(Self) -> T?
 #deprecated
 pub fn IMFMediaType::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -932,6 +949,7 @@ pub fn IMFMediaType::is_equal_checked(Self, Self) -> UInt32 raise @Win32Runtime.
 pub fn IMFMediaType::lock_store(Self) -> Int32
 pub fn IMFMediaType::lock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaType::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFMediaType::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFMediaType::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaType::raw_ptr(Self) -> UInt64
@@ -967,6 +985,7 @@ pub fn IMFSample::add_buffer_checked(Self, IMFMediaBuffer) -> Unit raise @Win32R
 pub fn IMFSample::add_ref(Self) -> UInt32
 pub fn IMFSample::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFSample::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSample::cast_as(Self) -> T?
 #deprecated
 pub fn IMFSample::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1033,6 +1052,7 @@ pub fn IMFSample::iid() -> @Win32Runtime.Guid
 pub fn IMFSample::lock_store(Self) -> Int32
 pub fn IMFSample::lock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFSample::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSample::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFSample::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFSample::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFSample::raw_ptr(Self) -> UInt64
@@ -1076,6 +1096,7 @@ pub struct IMFSourceReader {
 pub fn IMFSourceReader::add_ref(Self) -> UInt32
 pub fn IMFSourceReader::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMFSourceReader::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::cast_as(Self) -> T?
 #deprecated
 pub fn IMFSourceReader::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1096,6 +1117,7 @@ pub fn IMFSourceReader::get_stream_selection(Self, UInt32, UInt64) -> Int32
 pub fn IMFSourceReader::get_stream_selection_checked(Self, UInt32) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IMFSourceReader::iid() -> @Win32Runtime.Guid
 pub fn IMFSourceReader::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFSourceReader::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFSourceReader::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMFSourceReader::raw_ptr(Self) -> UInt64

@@ -454,7 +454,11 @@ pub fn file_title_w(Bytes, Bytes, UInt16) -> Int16
 
 pub fn get_file_title(String, FixedArray[Byte], UInt16) -> Int16
 
+pub fn open_file_dialog(hwnd? : UInt64, title? : String, default_dir? : String, filters? : ArrayView[(String, String)], multi_select? : Bool) -> Array[String]? raise @Win32Runtime.Win32Failure
+
 pub fn print_dlg_ex(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn save_file_dialog(hwnd? : UInt64, title? : String, default_dir? : String, default_name? : String, default_ext? : String, filters? : ArrayView[(String, String)], overwrite_prompt? : Bool) -> String? raise @Win32Runtime.Win32Failure
 
 pub fn try_choose_color_a(Bytes) -> Result[Unit, UInt32]
 

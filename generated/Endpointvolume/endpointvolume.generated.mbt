@@ -123,6 +123,20 @@ pub fn[T : @Win32Runtime.ComInterface] IAudioEndpointVolume::cast(self : IAudioE
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::query_as(self : IAudioEndpointVolume) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::cast_as(self : IAudioEndpointVolume) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IAudioEndpointVolume::QueryInterface`
 pub fn IAudioEndpointVolume::query_interface_v0(self : IAudioEndpointVolume, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)

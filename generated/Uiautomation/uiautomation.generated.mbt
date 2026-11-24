@@ -1535,6 +1535,20 @@ pub fn[T : @Win32Runtime.ComInterface] IExpandCollapseProvider::cast(self : IExp
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::query_as(self : IExpandCollapseProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::cast_as(self : IExpandCollapseProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IExpandCollapseProvider::QueryInterface`
 pub fn IExpandCollapseProvider::query_interface_v0(self : IExpandCollapseProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1708,6 +1722,20 @@ pub fn IGridItemProvider::query_interface(self : IGridItemProvider, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IGridItemProvider::cast(self : IGridItemProvider) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::query_as(self : IGridItemProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::cast_as(self : IGridItemProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1927,6 +1955,20 @@ pub fn[T : @Win32Runtime.ComInterface] IGridProvider::cast(self : IGridProvider)
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::query_as(self : IGridProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::cast_as(self : IGridProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IGridProvider::QueryInterface`
 pub fn IGridProvider::query_interface_v0(self : IGridProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2109,6 +2151,20 @@ pub fn[T : @Win32Runtime.ComInterface] IInvokeProvider::cast(self : IInvokeProvi
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::query_as(self : IInvokeProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::cast_as(self : IInvokeProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IInvokeProvider::QueryInterface`
 pub fn IInvokeProvider::query_interface_v0(self : IInvokeProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2251,6 +2307,20 @@ pub fn IRangeValueProvider::query_interface(self : IRangeValueProvider, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRangeValueProvider::cast(self : IRangeValueProvider) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::query_as(self : IRangeValueProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::cast_as(self : IRangeValueProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2501,6 +2571,20 @@ pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderAdviseEvents::cast(sel
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::query_as(self : IRawElementProviderAdviseEvents) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::cast_as(self : IRawElementProviderAdviseEvents) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IRawElementProviderAdviseEvents::QueryInterface`
 pub fn IRawElementProviderAdviseEvents::query_interface_v0(self : IRawElementProviderAdviseEvents, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -2657,6 +2741,20 @@ pub fn IRawElementProviderFragment::query_interface(self : IRawElementProviderFr
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragment::cast(self : IRawElementProviderFragment) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::query_as(self : IRawElementProviderFragment) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::cast_as(self : IRawElementProviderFragment) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2884,6 +2982,20 @@ pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragmentRoot::cast(sel
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::query_as(self : IRawElementProviderFragmentRoot) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::cast_as(self : IRawElementProviderFragmentRoot) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IRawElementProviderFragmentRoot::QueryInterface`
 pub fn IRawElementProviderFragmentRoot::query_interface_v0(self : IRawElementProviderFragmentRoot, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3046,6 +3158,20 @@ pub fn IRawElementProviderSimple::query_interface(self : IRawElementProviderSimp
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple::cast(self : IRawElementProviderSimple) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::query_as(self : IRawElementProviderSimple) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::cast_as(self : IRawElementProviderSimple) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3242,6 +3368,20 @@ pub fn IRawElementProviderSimple2::query_interface(self : IRawElementProviderSim
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple2::cast(self : IRawElementProviderSimple2) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::query_as(self : IRawElementProviderSimple2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::cast_as(self : IRawElementProviderSimple2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3453,6 +3593,20 @@ pub fn[T : @Win32Runtime.ComInterface] IScrollItemProvider::cast(self : IScrollI
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::query_as(self : IScrollItemProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::cast_as(self : IScrollItemProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IScrollItemProvider::QueryInterface`
 pub fn IScrollItemProvider::query_interface_v0(self : IScrollItemProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3595,6 +3749,20 @@ pub fn IScrollProvider::query_interface(self : IScrollProvider, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IScrollProvider::cast(self : IScrollProvider) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::query_as(self : IScrollProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::cast_as(self : IScrollProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3859,6 +4027,20 @@ pub fn[T : @Win32Runtime.ComInterface] ISelectionItemProvider::cast(self : ISele
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::query_as(self : ISelectionItemProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::cast_as(self : ISelectionItemProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `ISelectionItemProvider::QueryInterface`
 pub fn ISelectionItemProvider::query_interface_v0(self : ISelectionItemProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4066,6 +4248,20 @@ pub fn[T : @Win32Runtime.ComInterface] ISelectionProvider::cast(self : ISelectio
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::query_as(self : ISelectionProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::cast_as(self : ISelectionProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `ISelectionProvider::QueryInterface`
 pub fn ISelectionProvider::query_interface_v0(self : ISelectionProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4245,6 +4441,20 @@ pub fn[T : @Win32Runtime.ComInterface] IToggleProvider::cast(self : IToggleProvi
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::query_as(self : IToggleProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::cast_as(self : IToggleProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IToggleProvider::QueryInterface`
 pub fn IToggleProvider::query_interface_v0(self : IToggleProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4404,6 +4614,20 @@ pub fn ITransformProvider::query_interface(self : ITransformProvider, iid : @Win
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ITransformProvider::cast(self : ITransformProvider) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::query_as(self : ITransformProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::cast_as(self : ITransformProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4628,6 +4852,20 @@ pub fn IUIAutomation::query_interface(self : IUIAutomation, iid : @Win32Runtime.
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomation::cast(self : IUIAutomation) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::query_as(self : IUIAutomation) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::cast_as(self : IUIAutomation) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -5683,6 +5921,20 @@ pub fn[T : @Win32Runtime.ComInterface] IUIAutomationCondition::cast(self : IUIAu
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::query_as(self : IUIAutomationCondition) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::cast_as(self : IUIAutomationCondition) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IUIAutomationCondition::QueryInterface`
 pub fn IUIAutomationCondition::query_interface_v0(self : IUIAutomationCondition, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -5811,6 +6063,20 @@ pub fn IUIAutomationElement::query_interface(self : IUIAutomationElement, iid : 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationElement::cast(self : IUIAutomationElement) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::query_as(self : IUIAutomationElement) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::cast_as(self : IUIAutomationElement) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -7241,6 +7507,20 @@ pub fn[T : @Win32Runtime.ComInterface] IUIAutomationTreeWalker::cast(self : IUIA
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::query_as(self : IUIAutomationTreeWalker) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::cast_as(self : IUIAutomationTreeWalker) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IUIAutomationTreeWalker::QueryInterface`
 pub fn IUIAutomationTreeWalker::query_interface_v0(self : IUIAutomationTreeWalker, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -7605,6 +7885,20 @@ pub fn[T : @Win32Runtime.ComInterface] IValueProvider::cast(self : IValueProvide
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::query_as(self : IValueProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::cast_as(self : IValueProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IValueProvider::QueryInterface`
 pub fn IValueProvider::query_interface_v0(self : IValueProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -7780,6 +8074,20 @@ pub fn IWindowProvider::query_interface(self : IWindowProvider, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWindowProvider::cast(self : IWindowProvider) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::query_as(self : IWindowProvider) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::cast_as(self : IWindowProvider) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

@@ -25,6 +25,7 @@ pub struct IAnalyticsInfoStatics {
 pub fn IAnalyticsInfoStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::cast_as(Self) -> T?
 #deprecated
 pub fn IAnalyticsInfoStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -34,6 +35,7 @@ pub fn IAnalyticsInfoStatics::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IAnalyticsInfoStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAnalyticsInfoStatics::iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsInfoStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsInfoStatics::release(Self) -> Unit
 pub fn IAnalyticsInfoStatics::version_info(Self) -> IAnalyticsVersionInfo? raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics
@@ -46,6 +48,7 @@ pub struct IAnalyticsInfoStatics2 {
 pub fn IAnalyticsInfoStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::cast_as(Self) -> T?
 #deprecated
 pub fn IAnalyticsInfoStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -58,6 +61,7 @@ pub fn IAnalyticsInfoStatics2::get_system_properties_async_result_iid() -> @Win3
 pub fn IAnalyticsInfoStatics2::get_system_properties_op(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsInfoStatics2::iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsInfoStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsInfoStatics2::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics2
 pub impl @Win32Runtime.ComInterface for IAnalyticsInfoStatics2
@@ -69,6 +73,7 @@ pub struct IAnalyticsVersionInfo {
 pub fn IAnalyticsVersionInfo::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsVersionInfo::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsVersionInfo::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::cast_as(Self) -> T?
 #deprecated
 pub fn IAnalyticsVersionInfo::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -79,6 +84,7 @@ pub fn IAnalyticsVersionInfo::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IAnalyticsVersionInfo::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAnalyticsVersionInfo::iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsVersionInfo::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsVersionInfo::release(Self) -> Unit
 pub impl @Win32Runtime.AsComPtr for IAnalyticsVersionInfo
 pub impl @Win32Runtime.ComInterface for IAnalyticsVersionInfo

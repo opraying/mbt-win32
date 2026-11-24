@@ -4,19 +4,24 @@
 /// frees the system-allocated output `DATA_BLOB` with `LocalFree`.
 
 ///|
-/// `DATA_BLOB` (`CRYPT_INTEGER_BLOB`) describing `data`; caller pins `data`.
+/// `DATA_BLOB` (`CRYPT_INTEGER_BLOB`) describing `data` (`BytesView`); caller pins `data.data()`.
 #cfg(platform="windows")
-fn data_blob(data : Bytes) -> Bytes {
-  defer @Win32Runtime.keep_alive(data)
+fn data_blob_view(data : BytesView) -> Bytes {
+  defer @Win32Runtime.keep_alive(data.data())
   let blob = @Win32Runtime.struct_alloc(SIZEOF_CRYPT_INTEGER_BLOB)
   let p = @Win32Runtime.bytes_ptr(blob)
   @Win32Runtime.ptr_write_u32(
     @Win32Runtime.ptr_offset(p, OFF_CRYPT_INTEGER_BLOB_cbData),
     data.length().reinterpret_as_uint(),
   )
+  // Win32 CryptProtectData rejects pbData == NULL with ERROR_INVALID_PARAMETER (87) even when cbData == 0.
+  let data_ptr = @Win32Runtime.ptr_offset(
+    @Win32Runtime.bytes_ptr(data.data()),
+    data.start_offset(),
+  )
   @Win32Runtime.ptr_write_u64(
     @Win32Runtime.ptr_offset(p, OFF_CRYPT_INTEGER_BLOB_pbData),
-    @Win32Runtime.bytes_ptr(data),
+    data_ptr,
   )
   blob
 }
@@ -39,15 +44,15 @@ fn take_data_blob(out : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
 
 ///|
 #cfg(platform="windows")
-fn with_entropy(
-  entropy : Bytes?,
+fn with_entropy_view(
+  entropy : BytesView?,
   f : (UInt64) -> Bytes raise @Win32Runtime.Win32Failure,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   match entropy {
     None => f(0UL)
     Some(e) => {
-      let blob = data_blob(e)
-      defer @Win32Runtime.keep_alive(e)
+      let blob = data_blob_view(e)
+      defer @Win32Runtime.keep_alive(e.data())
       defer @Win32Runtime.keep_alive(blob)
       f(@Win32Runtime.bytes_ptr(blob))
     }
@@ -55,18 +60,16 @@ fn with_entropy(
 }
 
 ///|
-/// Encrypt `data` for the current user (`CryptProtectData`). `entropy` is an
-/// optional secondary secret required again by `unprotect`; `description` is
-/// stored (unencrypted) in the blob.
+/// Zero-copy `BytesView` variant of `protect` (`CryptProtectData`).
 #cfg(platform="windows")
-pub fn protect(
-  data : Bytes,
-  entropy? : Bytes,
+pub fn protect_view(
+  data : BytesView,
+  entropy? : BytesView,
   description? : String,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
-  let input = data_blob(data)
+  let input = data_blob_view(data)
   let out = @Win32Runtime.struct_alloc(SIZEOF_CRYPT_INTEGER_BLOB)
-  defer @Win32Runtime.keep_alive(data)
+  defer @Win32Runtime.keep_alive(data.data())
   defer @Win32Runtime.keep_alive(input)
   defer @Win32Runtime.keep_alive(out)
   let desc = match description {
@@ -79,7 +82,7 @@ pub fn protect(
   } else {
     0UL
   }
-  with_entropy(entropy, p_entropy => {
+  with_entropy_view(entropy, p_entropy => {
     let ok = crypt_protect_data(
       input,
       p_desc,
@@ -98,9 +101,9 @@ pub fn protect(
 
 ///|
 #cfg(not(platform="windows"))
-pub fn protect(
-  data : Bytes,
-  entropy? : Bytes,
+pub fn protect_view(
+  data : BytesView,
+  entropy? : BytesView,
   description? : String,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(data)
@@ -114,20 +117,34 @@ pub fn protect(
 }
 
 ///|
-/// Decrypt a `protect` blob (`CryptUnprotectData`). Raises (typically
-/// `ERROR_INVALID_DATA`) when the blob is corrupt, belongs to another user,
-/// or `entropy` does not match the one used to protect it.
-#cfg(platform="windows")
-pub fn unprotect(
-  blob : Bytes,
+/// Encrypt `data` for the current user (`CryptProtectData`). `entropy` is an
+/// optional secondary secret required again by `unprotect`; `description` is
+/// stored (unencrypted) in the blob.
+pub fn protect(
+  data : Bytes,
   entropy? : Bytes,
+  description? : String,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
-  let input = data_blob(blob)
+  let ent_view = match entropy {
+    Some(e) => Some(e[:])
+    None => None
+  }
+  protect_view(data[:], entropy?=ent_view, description?)
+}
+
+///|
+/// Zero-copy `BytesView` variant of `unprotect` (`CryptUnprotectData`).
+#cfg(platform="windows")
+pub fn unprotect_view(
+  blob : BytesView,
+  entropy? : BytesView,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  let input = data_blob_view(blob)
   let out = @Win32Runtime.struct_alloc(SIZEOF_CRYPT_INTEGER_BLOB)
-  defer @Win32Runtime.keep_alive(blob)
+  defer @Win32Runtime.keep_alive(blob.data())
   defer @Win32Runtime.keep_alive(input)
   defer @Win32Runtime.keep_alive(out)
-  with_entropy(entropy, p_entropy => {
+  with_entropy_view(entropy, p_entropy => {
     let ok = crypt_unprotect_data(
       input,
       0UL,
@@ -146,13 +163,28 @@ pub fn unprotect(
 
 ///|
 #cfg(not(platform="windows"))
-pub fn unprotect(
-  blob : Bytes,
-  entropy? : Bytes,
+pub fn unprotect_view(
+  blob : BytesView,
+  entropy? : BytesView,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(blob)
   ignore(entropy)
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Decrypt a `protect` blob (`CryptUnprotectData`). Raises (typically
+/// `ERROR_INVALID_DATA`) when the blob is corrupt, belongs to another user,
+/// or `entropy` does not match the one used to protect it.
+pub fn unprotect(
+  blob : Bytes,
+  entropy? : Bytes,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  let ent_view = match entropy {
+    Some(e) => Some(e[:])
+    None => None
+  }
+  unprotect_view(blob[:], entropy?=ent_view)
 }
 
 ///|

@@ -2,6 +2,7 @@
 package "opraying/win32/D2d1"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
 
@@ -709,6 +710,30 @@ pub fn D2D_SIZE_U::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
 pub fn D2D_SIZE_U::to_bytes(Self) -> Bytes
 pub fn D2D_SIZE_U::zero() -> Self
 
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct D2d1BitmapOptions(Int32)
+pub fn D2d1BitmapOptions::bits(Self) -> Int32
+pub fn D2d1BitmapOptions::cannot_draw() -> Self
+pub fn D2d1BitmapOptions::contains(Self, Self) -> Bool
+pub fn D2d1BitmapOptions::cpu_read() -> Self
+pub fn D2d1BitmapOptions::empty() -> Self
+pub fn D2d1BitmapOptions::equal(Self, Self) -> Bool
+pub fn D2d1BitmapOptions::from_bits(Int32) -> Self
+pub fn D2d1BitmapOptions::gdi_compatible() -> Self
+pub fn D2d1BitmapOptions::hash(Self) -> Int32
+pub fn D2d1BitmapOptions::hash_combine(Self, Hasher) -> Unit
+pub fn D2d1BitmapOptions::is_empty(Self) -> Bool
+pub fn D2d1BitmapOptions::land(Self, Self) -> Self
+pub fn D2d1BitmapOptions::lor(Self, Self) -> Self
+pub fn D2d1BitmapOptions::lxor(Self, Self) -> Self
+pub fn D2d1BitmapOptions::not_equal(Self, Self) -> Bool
+pub fn D2d1BitmapOptions::target() -> Self
+pub fn D2d1BitmapOptions::to_repr(Self) -> @debug.Repr
+pub fn D2d1BitmapOptions::without(Self, Self) -> Self
+pub impl BitAnd for D2d1BitmapOptions
+pub impl BitOr for D2d1BitmapOptions
+pub impl BitXOr for D2d1BitmapOptions
+
 pub struct D2d1ColorF {
   r : Float
   g : Float
@@ -717,6 +742,51 @@ pub struct D2d1ColorF {
 }
 pub fn D2d1ColorF::new(Float, Float, Float, Float) -> Self
 pub fn D2d1ColorF::to_bytes(Self) -> Bytes
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct D2d1DeviceContextOptions(Int32)
+pub fn D2d1DeviceContextOptions::bits(Self) -> Int32
+pub fn D2d1DeviceContextOptions::contains(Self, Self) -> Bool
+pub fn D2d1DeviceContextOptions::empty() -> Self
+pub fn D2d1DeviceContextOptions::enable_multithreaded_optimizations() -> Self
+pub fn D2d1DeviceContextOptions::equal(Self, Self) -> Bool
+pub fn D2d1DeviceContextOptions::from_bits(Int32) -> Self
+pub fn D2d1DeviceContextOptions::hash(Self) -> Int32
+pub fn D2d1DeviceContextOptions::hash_combine(Self, Hasher) -> Unit
+pub fn D2d1DeviceContextOptions::is_empty(Self) -> Bool
+pub fn D2d1DeviceContextOptions::land(Self, Self) -> Self
+pub fn D2d1DeviceContextOptions::lor(Self, Self) -> Self
+pub fn D2d1DeviceContextOptions::lxor(Self, Self) -> Self
+pub fn D2d1DeviceContextOptions::not_equal(Self, Self) -> Bool
+pub fn D2d1DeviceContextOptions::to_repr(Self) -> @debug.Repr
+pub fn D2d1DeviceContextOptions::without(Self, Self) -> Self
+pub impl BitAnd for D2d1DeviceContextOptions
+pub impl BitOr for D2d1DeviceContextOptions
+pub impl BitXOr for D2d1DeviceContextOptions
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct D2d1DrawTextOptions(Int32)
+pub fn D2d1DrawTextOptions::bits(Self) -> Int32
+pub fn D2d1DrawTextOptions::clip() -> Self
+pub fn D2d1DrawTextOptions::contains(Self, Self) -> Bool
+pub fn D2d1DrawTextOptions::disable_color_bitmap_snapping() -> Self
+pub fn D2d1DrawTextOptions::empty() -> Self
+pub fn D2d1DrawTextOptions::enable_color_font() -> Self
+pub fn D2d1DrawTextOptions::equal(Self, Self) -> Bool
+pub fn D2d1DrawTextOptions::from_bits(Int32) -> Self
+pub fn D2d1DrawTextOptions::hash(Self) -> Int32
+pub fn D2d1DrawTextOptions::hash_combine(Self, Hasher) -> Unit
+pub fn D2d1DrawTextOptions::is_empty(Self) -> Bool
+pub fn D2d1DrawTextOptions::land(Self, Self) -> Self
+pub fn D2d1DrawTextOptions::lor(Self, Self) -> Self
+pub fn D2d1DrawTextOptions::lxor(Self, Self) -> Self
+pub fn D2d1DrawTextOptions::no_snap() -> Self
+pub fn D2d1DrawTextOptions::not_equal(Self, Self) -> Bool
+pub fn D2d1DrawTextOptions::to_repr(Self) -> @debug.Repr
+pub fn D2d1DrawTextOptions::without(Self, Self) -> Self
+pub impl BitAnd for D2d1DrawTextOptions
+pub impl BitOr for D2d1DrawTextOptions
+pub impl BitXOr for D2d1DrawTextOptions
 
 pub struct D2d1LayerParameters {
   content_bounds : D2d1RectF
@@ -729,6 +799,24 @@ pub struct D2d1LayerParameters {
 }
 pub fn D2d1LayerParameters::new(content_bounds? : D2d1RectF, geometric_mask? : UInt64, mask_antialias_mode? : Int32, mask_transform? : (Float, Float, Float, Float, Float, Float), opacity? : Float, opacity_brush? : UInt64, layer_options? : Int32) -> Self
 pub fn D2d1LayerParameters::to_bytes(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct D2d1Matrix3x2F {
+  m11 : Float
+  m12 : Float
+  m21 : Float
+  m22 : Float
+  dx : Float
+  dy : Float
+}
+pub fn D2d1Matrix3x2F::equal(Self, Self) -> Bool
+pub fn D2d1Matrix3x2F::identity() -> Self
+pub fn D2d1Matrix3x2F::new(Float, Float, Float, Float, Float, Float) -> Self
+pub fn D2d1Matrix3x2F::not_equal(Self, Self) -> Bool
+pub fn D2d1Matrix3x2F::scale(Float, Float, center_x? : Float, center_y? : Float) -> Self
+pub fn D2d1Matrix3x2F::to_bytes(Self) -> Bytes
+pub fn D2d1Matrix3x2F::to_repr(Self) -> @debug.Repr
+pub fn D2d1Matrix3x2F::translation(Float, Float) -> Self
 
 pub struct D2d1RectF {
   left : Float
@@ -783,6 +871,7 @@ pub struct ID2D1Bitmap {
 pub fn ID2D1Bitmap::add_ref(Self) -> UInt32
 pub fn ID2D1Bitmap::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Bitmap::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Bitmap::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -802,6 +891,7 @@ pub fn ID2D1Bitmap::get_pixel_size(Self) -> Bytes
 pub fn ID2D1Bitmap::get_size(Self) -> Bytes
 pub fn ID2D1Bitmap::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Bitmap::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Bitmap::raw_ptr(Self) -> UInt64
@@ -819,6 +909,7 @@ pub struct ID2D1Bitmap1 {
 pub fn ID2D1Bitmap1::add_ref(Self) -> UInt32
 pub fn ID2D1Bitmap1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Bitmap1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap1::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Bitmap1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -844,6 +935,7 @@ pub fn ID2D1Bitmap1::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Bitmap1::map(Self, Int32, UInt64) -> Int32
 pub fn ID2D1Bitmap1::map_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Bitmap1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Bitmap1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Bitmap1::raw_ptr(Self) -> UInt64
@@ -863,6 +955,7 @@ pub struct ID2D1CommandList {
 pub fn ID2D1CommandList::add_ref(Self) -> UInt32
 pub fn ID2D1CommandList::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1CommandList::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1CommandList::cast_as(Self) -> T?
 pub fn ID2D1CommandList::close(Self) -> Int32
 pub fn ID2D1CommandList::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
@@ -874,6 +967,7 @@ pub fn ID2D1CommandList::from_raw(UInt64) -> Self?
 pub fn ID2D1CommandList::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1CommandList::iid() -> @Win32Runtime.Guid
 pub fn ID2D1CommandList::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1CommandList::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1CommandList::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1CommandList::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1CommandList::raw_ptr(Self) -> UInt64
@@ -891,6 +985,7 @@ pub struct ID2D1Device {
 pub fn ID2D1Device::add_ref(Self) -> UInt32
 pub fn ID2D1Device::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Device::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Device::cast_as(Self) -> T?
 pub fn ID2D1Device::clear_resources(Self, UInt32) -> Unit
 #deprecated
 pub fn ID2D1Device::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -906,6 +1001,7 @@ pub fn ID2D1Device::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1Device::get_maximum_texture_memory(Self) -> UInt64
 pub fn ID2D1Device::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Device::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Device::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Device::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Device::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Device::raw_ptr(Self) -> UInt64
@@ -923,6 +1019,7 @@ pub fn ID2D1DeviceContext::add_ref(Self) -> UInt32
 pub fn ID2D1DeviceContext::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1DeviceContext::begin_draw(Self) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID2D1DeviceContext::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DeviceContext::cast_as(Self) -> T?
 pub fn ID2D1DeviceContext::clear(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::clear_rgba(Self, Float, Float, Float, a? : Float) -> Unit
 #deprecated
@@ -930,6 +1027,7 @@ pub fn ID2D1DeviceContext::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
 pub fn ID2D1DeviceContext::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1DeviceContext::create_bitmap(Self, Bytes, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn ID2D1DeviceContext::create_bitmap_bgra8(Self, UInt32, UInt32, BytesView, stride? : UInt32, dpi_x? : Float, dpi_y? : Float) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_bitmap_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::create_bitmap_brush_checked(Self, ID2D1Bitmap, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_bitmap_brush_v66(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
@@ -976,6 +1074,7 @@ pub fn ID2D1DeviceContext::create_solid_color_brush(Self, UInt64, UInt64, UInt64
 pub fn ID2D1DeviceContext::create_solid_color_brush_checked(Self, UInt64, UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::create_solid_color_brush_rgba(Self, Float, Float, Float, a? : Float) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::draw_bitmap(Self, UInt64, UInt64, Float, Int32, UInt64) -> Unit
+pub fn ID2D1DeviceContext::draw_bitmap_rect(Self, ID2D1Bitmap, D2d1RectF, opacity? : Float, interpolation_mode? : Int32, src? : D2d1RectF) -> Unit
 pub fn ID2D1DeviceContext::draw_bitmap_v85(Self, UInt64, UInt64, Float, Int32, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::draw_ellipse(Self, UInt64, UInt64, Float, UInt64) -> Unit
 pub fn ID2D1DeviceContext::draw_gdi_metafile(Self, UInt64, UInt64) -> Unit
@@ -1045,6 +1144,7 @@ pub fn ID2D1DeviceContext::push_layer(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::push_layer_rect(Self, D2d1RectF, opacity? : Float, layer? : ID2D1Layer) -> Unit
 pub fn ID2D1DeviceContext::push_layer_v86(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1DeviceContext::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DeviceContext::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1DeviceContext::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1DeviceContext::raw_ptr(Self) -> UInt64
@@ -1053,6 +1153,7 @@ pub fn ID2D1DeviceContext::restore_drawing_state(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::save_drawing_state(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_antialias_mode(Self, Int32) -> Unit
 pub fn ID2D1DeviceContext::set_dpi(Self, Float, Float) -> Unit
+pub fn ID2D1DeviceContext::set_identity_transform(Self) -> Unit
 pub fn ID2D1DeviceContext::set_primitive_blend(Self, Int32) -> Unit
 pub fn ID2D1DeviceContext::set_rendering_controls(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_tags(Self, UInt64, UInt64) -> Unit
@@ -1060,9 +1161,11 @@ pub fn ID2D1DeviceContext::set_target(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_text_antialias_mode(Self, Int32) -> Unit
 pub fn ID2D1DeviceContext::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1DeviceContext::set_transform(Self, UInt64) -> Unit
+pub fn ID2D1DeviceContext::set_transform_matrix(Self, D2d1Matrix3x2F) -> Unit
 pub fn ID2D1DeviceContext::set_unit_mode(Self, Int32) -> Unit
 pub fn ID2D1DeviceContext::stroke_rounded_rect(Self, D2d1RoundedRect, ID2D1SolidColorBrush, Float) -> Unit
 pub fn ID2D1DeviceContext::to_id2d1_render_target(Self) -> ID2D1RenderTarget
+pub fn[R] ID2D1DeviceContext::with_draw(Self, () -> R raise @Win32Runtime.Win32Failure) -> R raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext
 pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext
 pub impl @Win32Runtime.IsComInterface for ID2D1DeviceContext
@@ -1073,6 +1176,7 @@ pub struct ID2D1Effect {
 pub fn ID2D1Effect::add_ref(Self) -> UInt32
 pub fn ID2D1Effect::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Effect::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Effect::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Effect::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1097,6 +1201,7 @@ pub fn ID2D1Effect::get_value_checked(Self, UInt32, Int32, UInt64, UInt32) -> Un
 pub fn ID2D1Effect::get_value_size(Self, UInt32) -> UInt32
 pub fn ID2D1Effect::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Effect::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Effect::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Effect::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Effect::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Effect::raw_ptr(Self) -> UInt64
@@ -1118,6 +1223,7 @@ pub struct ID2D1Factory {
 pub fn ID2D1Factory::add_ref(Self) -> UInt32
 pub fn ID2D1Factory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Factory::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Factory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1151,6 +1257,7 @@ pub fn ID2D1Factory::from_raw(UInt64) -> Self?
 pub fn ID2D1Factory::get_desktop_dpi(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1Factory::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Factory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory::raw_ptr(Self) -> UInt64
@@ -1168,6 +1275,7 @@ pub struct ID2D1Factory1 {
 pub fn ID2D1Factory1::add_ref(Self) -> UInt32
 pub fn ID2D1Factory1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Factory1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory1::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Factory1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1215,6 +1323,7 @@ pub fn ID2D1Factory1::get_registered_effects(Self, UInt64, UInt32, UInt64, UInt6
 pub fn ID2D1Factory1::get_registered_effects_checked(Self, UInt32, effects? : UInt64, effects_returned? : UInt64, effects_registered? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Factory1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Factory1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory1::raw_ptr(Self) -> UInt64
@@ -1238,6 +1347,7 @@ pub struct ID2D1Geometry {
 pub fn ID2D1Geometry::add_ref(Self) -> UInt32
 pub fn ID2D1Geometry::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Geometry::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Geometry::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Geometry::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1265,6 +1375,7 @@ pub fn ID2D1Geometry::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Geometry::outline(Self, UInt64, Float, UInt64) -> Int32
 pub fn ID2D1Geometry::outline_checked(Self, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1Geometry::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Geometry::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Geometry::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Geometry::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Geometry::raw_ptr(Self) -> UInt64
@@ -1296,6 +1407,7 @@ pub fn ID2D1GeometrySink::add_ref(Self) -> UInt32
 pub fn ID2D1GeometrySink::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1GeometrySink::begin_figure(Self, Bytes, Int32) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID2D1GeometrySink::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometrySink::cast_as(Self) -> T?
 pub fn ID2D1GeometrySink::close(Self) -> Int32
 pub fn ID2D1GeometrySink::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1307,6 +1419,7 @@ pub fn ID2D1GeometrySink::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID2D1GeometrySink::from_raw(UInt64) -> Self?
 pub fn ID2D1GeometrySink::iid() -> @Win32Runtime.Guid
 pub fn ID2D1GeometrySink::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometrySink::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1GeometrySink::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1GeometrySink::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1GeometrySink::raw_ptr(Self) -> UInt64
@@ -1324,6 +1437,7 @@ pub struct ID2D1GradientStopCollection {
 pub fn ID2D1GradientStopCollection::add_ref(Self) -> UInt32
 pub fn ID2D1GradientStopCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1GradientStopCollection::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1GradientStopCollection::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1337,6 +1451,7 @@ pub fn ID2D1GradientStopCollection::get_gradient_stop_count(Self) -> UInt32
 pub fn ID2D1GradientStopCollection::get_gradient_stops(Self, UInt64, UInt32) -> Unit
 pub fn ID2D1GradientStopCollection::iid() -> @Win32Runtime.Guid
 pub fn ID2D1GradientStopCollection::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1GradientStopCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1GradientStopCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1GradientStopCollection::raw_ptr(Self) -> UInt64
@@ -1352,6 +1467,7 @@ pub struct ID2D1GradientStopCollection1 {
 pub fn ID2D1GradientStopCollection1::add_ref(Self) -> UInt32
 pub fn ID2D1GradientStopCollection1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1GradientStopCollection1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection1::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1GradientStopCollection1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1370,6 +1486,7 @@ pub fn ID2D1GradientStopCollection1::get_post_interpolation_space(Self) -> Int32
 pub fn ID2D1GradientStopCollection1::get_pre_interpolation_space(Self) -> Int32
 pub fn ID2D1GradientStopCollection1::iid() -> @Win32Runtime.Guid
 pub fn ID2D1GradientStopCollection1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GradientStopCollection1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1GradientStopCollection1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1GradientStopCollection1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1GradientStopCollection1::raw_ptr(Self) -> UInt64
@@ -1386,6 +1503,7 @@ pub fn ID2D1HwndRenderTarget::add_ref(Self) -> UInt32
 pub fn ID2D1HwndRenderTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1HwndRenderTarget::begin_draw(Self) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID2D1HwndRenderTarget::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1HwndRenderTarget::cast_as(Self) -> T?
 pub fn ID2D1HwndRenderTarget::check_window_state(Self) -> Int32
 pub fn ID2D1HwndRenderTarget::clear(Self, UInt64) -> Unit
 #deprecated
@@ -1393,6 +1511,7 @@ pub fn ID2D1HwndRenderTarget::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
 pub fn ID2D1HwndRenderTarget::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1HwndRenderTarget::create_bitmap(Self, Bytes, UInt64, UInt32, UInt64, UInt64) -> Int32
+pub fn ID2D1HwndRenderTarget::create_bitmap_bgra8(Self, UInt32, UInt32, BytesView, stride? : UInt32, dpi_x? : Float, dpi_y? : Float) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
 pub fn ID2D1HwndRenderTarget::create_bitmap_brush(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1HwndRenderTarget::create_bitmap_brush_checked(Self, ID2D1Bitmap, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1HwndRenderTarget::create_bitmap_checked(Self, D2D_SIZE_U, UInt64, UInt32, UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure
@@ -1415,6 +1534,7 @@ pub fn ID2D1HwndRenderTarget::create_shared_bitmap_checked(Self, UInt64, UInt64,
 pub fn ID2D1HwndRenderTarget::create_solid_color_brush(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1HwndRenderTarget::create_solid_color_brush_checked(Self, UInt64, UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure
 pub fn ID2D1HwndRenderTarget::draw_bitmap(Self, UInt64, UInt64, Float, Int32, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::draw_bitmap_rect(Self, ID2D1Bitmap, D2d1RectF, opacity? : Float, interpolation_mode? : Int32, src? : D2d1RectF) -> Unit
 pub fn ID2D1HwndRenderTarget::draw_ellipse(Self, UInt64, UInt64, Float, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::draw_geometry(Self, UInt64, UInt64, Float, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::draw_glyph_run(Self, Bytes, UInt64, UInt64, Int32) -> Unit
@@ -1454,6 +1574,7 @@ pub fn ID2D1HwndRenderTarget::pop_layer(Self) -> Unit
 pub fn ID2D1HwndRenderTarget::push_axis_aligned_clip(Self, UInt64, Int32) -> Unit
 pub fn ID2D1HwndRenderTarget::push_layer(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1HwndRenderTarget::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1HwndRenderTarget::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1HwndRenderTarget::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1HwndRenderTarget::raw_ptr(Self) -> UInt64
@@ -1464,11 +1585,14 @@ pub fn ID2D1HwndRenderTarget::restore_drawing_state(Self, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::save_drawing_state(Self, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::set_antialias_mode(Self, Int32) -> Unit
 pub fn ID2D1HwndRenderTarget::set_dpi(Self, Float, Float) -> Unit
+pub fn ID2D1HwndRenderTarget::set_identity_transform(Self) -> Unit
 pub fn ID2D1HwndRenderTarget::set_tags(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::set_text_antialias_mode(Self, Int32) -> Unit
 pub fn ID2D1HwndRenderTarget::set_text_rendering_params(Self, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::set_transform(Self, UInt64) -> Unit
+pub fn ID2D1HwndRenderTarget::set_transform_matrix(Self, D2d1Matrix3x2F) -> Unit
 pub fn ID2D1HwndRenderTarget::to_id2d1_render_target(Self) -> ID2D1RenderTarget
+pub fn[R] ID2D1HwndRenderTarget::with_draw(Self, () -> R raise @Win32Runtime.Win32Failure) -> R raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1HwndRenderTarget
 pub impl @Win32Runtime.ComInterface for ID2D1HwndRenderTarget
 pub impl @Win32Runtime.IsComInterface for ID2D1HwndRenderTarget
@@ -1479,6 +1603,7 @@ pub struct ID2D1Image {
 pub fn ID2D1Image::add_ref(Self) -> UInt32
 pub fn ID2D1Image::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Image::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Image::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Image::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1488,6 +1613,7 @@ pub fn ID2D1Image::from_raw(UInt64) -> Self?
 pub fn ID2D1Image::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1Image::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Image::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Image::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Image::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Image::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Image::raw_ptr(Self) -> UInt64
@@ -1503,6 +1629,7 @@ pub struct ID2D1Layer {
 pub fn ID2D1Layer::add_ref(Self) -> UInt32
 pub fn ID2D1Layer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Layer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Layer::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Layer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1513,6 +1640,7 @@ pub fn ID2D1Layer::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1Layer::get_size(Self) -> Bytes
 pub fn ID2D1Layer::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Layer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Layer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Layer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Layer::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Layer::raw_ptr(Self) -> UInt64
@@ -1528,6 +1656,7 @@ pub struct ID2D1PathGeometry {
 pub fn ID2D1PathGeometry::add_ref(Self) -> UInt32
 pub fn ID2D1PathGeometry::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1PathGeometry::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1PathGeometry::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1PathGeometry::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1561,6 +1690,7 @@ pub fn ID2D1PathGeometry::open_checked(Self) -> ID2D1GeometrySink raise @Win32Ru
 pub fn ID2D1PathGeometry::outline(Self, UInt64, Float, UInt64) -> Int32
 pub fn ID2D1PathGeometry::outline_checked(Self, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID2D1PathGeometry::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1PathGeometry::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1PathGeometry::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1PathGeometry::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1PathGeometry::raw_ptr(Self) -> UInt64
@@ -1587,6 +1717,7 @@ pub fn ID2D1RenderTarget::add_ref(Self) -> UInt32
 pub fn ID2D1RenderTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1RenderTarget::begin_draw(Self) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID2D1RenderTarget::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1RenderTarget::cast_as(Self) -> T?
 pub fn ID2D1RenderTarget::clear(Self, UInt64) -> Unit
 pub fn ID2D1RenderTarget::clear_color(Self, D2d1ColorF) -> Unit
 #deprecated
@@ -1658,6 +1789,7 @@ pub fn ID2D1RenderTarget::pop_layer(Self) -> Unit
 pub fn ID2D1RenderTarget::push_axis_aligned_clip(Self, UInt64, Int32) -> Unit
 pub fn ID2D1RenderTarget::push_layer(Self, UInt64, UInt64) -> Unit
 pub fn ID2D1RenderTarget::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1RenderTarget::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1RenderTarget::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1RenderTarget::raw_ptr(Self) -> UInt64
@@ -1684,6 +1816,7 @@ pub struct ID2D1Resource {
 pub fn ID2D1Resource::add_ref(Self) -> UInt32
 pub fn ID2D1Resource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1Resource::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Resource::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1Resource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1693,6 +1826,7 @@ pub fn ID2D1Resource::from_raw(UInt64) -> Self?
 pub fn ID2D1Resource::get_factory(Self, UInt64) -> Unit
 pub fn ID2D1Resource::iid() -> @Win32Runtime.Guid
 pub fn ID2D1Resource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1Resource::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1Resource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Resource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Resource::raw_ptr(Self) -> UInt64
@@ -1710,6 +1844,7 @@ pub fn ID2D1SimplifiedGeometrySink::add_ref(Self) -> UInt32
 pub fn ID2D1SimplifiedGeometrySink::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID2D1SimplifiedGeometrySink::begin_figure(Self, Bytes, Int32) -> Unit
 pub fn[T : @Win32Runtime.ComInterface] ID2D1SimplifiedGeometrySink::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SimplifiedGeometrySink::cast_as(Self) -> T?
 pub fn ID2D1SimplifiedGeometrySink::close(Self) -> Int32
 pub fn ID2D1SimplifiedGeometrySink::close_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1722,6 +1857,7 @@ pub fn ID2D1SimplifiedGeometrySink::from_raw(UInt64) -> Self?
 pub fn ID2D1SimplifiedGeometrySink::iid() -> @Win32Runtime.Guid
 pub fn ID2D1SimplifiedGeometrySink::implement(ID2D1SimplifiedGeometrySinkImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn ID2D1SimplifiedGeometrySink::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SimplifiedGeometrySink::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1SimplifiedGeometrySink::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1SimplifiedGeometrySink::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1SimplifiedGeometrySink::raw_ptr(Self) -> UInt64
@@ -1750,6 +1886,7 @@ pub struct ID2D1SolidColorBrush {
 pub fn ID2D1SolidColorBrush::add_ref(Self) -> UInt32
 pub fn ID2D1SolidColorBrush::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1SolidColorBrush::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SolidColorBrush::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1SolidColorBrush::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1762,6 +1899,7 @@ pub fn ID2D1SolidColorBrush::get_opacity(Self) -> Float
 pub fn ID2D1SolidColorBrush::get_transform(Self, UInt64) -> Unit
 pub fn ID2D1SolidColorBrush::iid() -> @Win32Runtime.Guid
 pub fn ID2D1SolidColorBrush::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1SolidColorBrush::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1SolidColorBrush::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1SolidColorBrush::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1SolidColorBrush::raw_ptr(Self) -> UInt64
@@ -1779,6 +1917,7 @@ pub struct ID2D1StrokeStyle {
 pub fn ID2D1StrokeStyle::add_ref(Self) -> UInt32
 pub fn ID2D1StrokeStyle::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1StrokeStyle::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1StrokeStyle::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1797,6 +1936,7 @@ pub fn ID2D1StrokeStyle::get_miter_limit(Self) -> Float
 pub fn ID2D1StrokeStyle::get_start_cap(Self) -> Int32
 pub fn ID2D1StrokeStyle::iid() -> @Win32Runtime.Guid
 pub fn ID2D1StrokeStyle::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1StrokeStyle::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1StrokeStyle::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1StrokeStyle::raw_ptr(Self) -> UInt64
@@ -1812,6 +1952,7 @@ pub struct ID2D1StrokeStyle1 {
 pub fn ID2D1StrokeStyle1::add_ref(Self) -> UInt32
 pub fn ID2D1StrokeStyle1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID2D1StrokeStyle1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle1::cast_as(Self) -> T?
 #deprecated
 pub fn ID2D1StrokeStyle1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1831,6 +1972,7 @@ pub fn ID2D1StrokeStyle1::get_start_cap(Self) -> Int32
 pub fn ID2D1StrokeStyle1::get_stroke_transform_type(Self) -> Int32
 pub fn ID2D1StrokeStyle1::iid() -> @Win32Runtime.Guid
 pub fn ID2D1StrokeStyle1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1StrokeStyle1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID2D1StrokeStyle1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1StrokeStyle1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1StrokeStyle1::raw_ptr(Self) -> UInt64

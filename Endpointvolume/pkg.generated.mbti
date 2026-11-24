@@ -31,6 +31,7 @@ pub struct IAudioEndpointVolume {
 pub fn IAudioEndpointVolume::add_ref(Self) -> UInt32
 pub fn IAudioEndpointVolume::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IAudioEndpointVolume::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::cast_as(Self) -> T?
 pub fn IAudioEndpointVolume::channels(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 #deprecated
 pub fn IAudioEndpointVolume::com_from_ptr(@Win32Runtime.ComPtr) -> Self
@@ -59,6 +60,7 @@ pub fn IAudioEndpointVolume::is_muted(Self) -> Bool raise @Win32Runtime.Win32Fai
 pub fn IAudioEndpointVolume::master_db(Self) -> Float raise @Win32Runtime.Win32Failure
 pub fn IAudioEndpointVolume::master_scalar(Self) -> Float raise @Win32Runtime.Win32Failure
 pub fn IAudioEndpointVolume::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioEndpointVolume::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAudioEndpointVolume::query_hardware_support(Self, UInt64) -> Int32
 pub fn IAudioEndpointVolume::query_hardware_support_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAudioEndpointVolume::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure

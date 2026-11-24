@@ -136,6 +136,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IHttpContent::cast(x : T) -> IHttpContent? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpContent::query_as(self : IHttpContent) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpContent::cast_as(self : IHttpContent) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IHttpContent::release(self : IHttpContent) -> Unit {
   ignore(self.ptr.release())
@@ -454,6 +468,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IHttpBufferContentFactory::cast(x : T) -> IHt
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpBufferContentFactory::query_as(self : IHttpBufferContentFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpBufferContentFactory::cast_as(self : IHttpBufferContentFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IHttpBufferContentFactory::release(self : IHttpBufferContentFactory) -> Unit {
   ignore(self.ptr.release())
@@ -574,6 +602,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IHttpStreamContentFactory::cast(x : T) -> IHt
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStreamContentFactory::query_as(self : IHttpStreamContentFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStreamContentFactory::cast_as(self : IHttpStreamContentFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IHttpStreamContentFactory::release(self : IHttpStreamContentFactory) -> Unit {
   ignore(self.ptr.release())
@@ -678,6 +720,20 @@ pub impl @Win32Runtime.IsComInterface for IHttpStringContentFactory with as_com_
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IHttpStringContentFactory::cast(x : T) -> IHttpStringContentFactory? {
   try Some(IHttpStringContentFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStringContentFactory::query_as(self : IHttpStringContentFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStringContentFactory::cast_as(self : IHttpStringContentFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

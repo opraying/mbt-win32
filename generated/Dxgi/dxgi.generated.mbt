@@ -1233,6 +1233,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter::cast(self : IDXGIAdapter) -
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::query_as(self : IDXGIAdapter) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::cast_as(self : IDXGIAdapter) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDXGIAdapter` to its base interface `IDXGIObject` (increments refcount).
 pub fn IDXGIAdapter::to_idxgi_object(self : IDXGIAdapter) -> IDXGIObject {
   IDXGIObject::from_com_ptr(self.ptr.clone())
@@ -1466,6 +1480,20 @@ pub fn IDXGIAdapter1::query_interface(self : IDXGIAdapter1, iid : @Win32Runtime.
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter1::cast(self : IDXGIAdapter1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::query_as(self : IDXGIAdapter1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::cast_as(self : IDXGIAdapter1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1710,6 +1738,20 @@ pub fn IDXGIDevice::query_interface(self : IDXGIDevice, iid : @Win32Runtime.Guid
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice::cast(self : IDXGIDevice) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::query_as(self : IDXGIDevice) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::cast_as(self : IDXGIDevice) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1974,6 +2016,20 @@ pub fn IDXGIDevice1::query_interface(self : IDXGIDevice1, iid : @Win32Runtime.Gu
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice1::cast(self : IDXGIDevice1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::query_as(self : IDXGIDevice1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::cast_as(self : IDXGIDevice1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2262,6 +2318,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory::cast(self : IDXGIFactory) -
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::query_as(self : IDXGIFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::cast_as(self : IDXGIFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDXGIFactory` to its base interface `IDXGIObject` (increments refcount).
 pub fn IDXGIFactory::to_idxgi_object(self : IDXGIFactory) -> IDXGIObject {
   IDXGIObject::from_com_ptr(self.ptr.clone())
@@ -2531,6 +2601,20 @@ pub fn IDXGIFactory1::query_interface(self : IDXGIFactory1, iid : @Win32Runtime.
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory1::cast(self : IDXGIFactory1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::query_as(self : IDXGIFactory1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::cast_as(self : IDXGIFactory1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2818,6 +2902,20 @@ pub fn IDXGIFactory2::query_interface(self : IDXGIFactory2, iid : @Win32Runtime.
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory2::cast(self : IDXGIFactory2) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::query_as(self : IDXGIFactory2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::cast_as(self : IDXGIFactory2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3270,6 +3368,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDXGIObject::cast(self : IDXGIObject) -> 
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::query_as(self : IDXGIObject) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::cast_as(self : IDXGIObject) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDXGIObject::QueryInterface`
 pub fn IDXGIObject::query_interface_v0(self : IDXGIObject, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -3457,6 +3569,20 @@ pub fn IDXGIOutput::query_interface(self : IDXGIOutput, iid : @Win32Runtime.Guid
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIOutput::cast(self : IDXGIOutput) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::query_as(self : IDXGIOutput) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::cast_as(self : IDXGIOutput) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3817,6 +3943,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDXGISurface::cast(self : IDXGISurface) -
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::query_as(self : IDXGISurface) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::cast_as(self : IDXGISurface) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDXGISurface::QueryInterface`
 pub fn IDXGISurface::query_interface_v0(self : IDXGISurface, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -4053,6 +4193,20 @@ pub fn IDXGISwapChain::query_interface(self : IDXGISwapChain, iid : @Win32Runtim
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain::cast(self : IDXGISwapChain) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::query_as(self : IDXGISwapChain) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::cast_as(self : IDXGISwapChain) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4408,6 +4562,20 @@ pub fn IDXGISwapChain1::query_interface(self : IDXGISwapChain1, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain1::cast(self : IDXGISwapChain1) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::query_as(self : IDXGISwapChain1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::cast_as(self : IDXGISwapChain1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4912,6 +5080,20 @@ pub fn IDXGISwapChain3::query_interface(self : IDXGISwapChain3, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain3::cast(self : IDXGISwapChain3) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::query_as(self : IDXGISwapChain3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::cast_as(self : IDXGISwapChain3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

@@ -1263,6 +1263,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory::cast(self : IDWriteFactor
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory::query_as(self : IDWriteFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory::cast_as(self : IDWriteFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDWriteFactory::QueryInterface`
 pub fn IDWriteFactory::query_interface_v0(self : IDWriteFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -1755,6 +1769,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory1::cast(self : IDWriteFacto
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory1::query_as(self : IDWriteFactory1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory1::cast_as(self : IDWriteFactory1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDWriteFactory1` to its base interface `IDWriteFactory` (increments refcount).
 pub fn IDWriteFactory1::to_id_write_factory(self : IDWriteFactory1) -> IDWriteFactory {
   IDWriteFactory::from_com_ptr(self.ptr.clone())
@@ -2244,6 +2272,20 @@ pub fn IDWriteFactory2::query_interface(self : IDWriteFactory2, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory2::cast(self : IDWriteFactory2) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory2::query_as(self : IDWriteFactory2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory2::cast_as(self : IDWriteFactory2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2821,6 +2863,20 @@ pub fn IDWriteFactory3::query_interface(self : IDWriteFactory3, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory3::cast(self : IDWriteFactory3) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory3::query_as(self : IDWriteFactory3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory3::cast_as(self : IDWriteFactory3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -3549,6 +3605,20 @@ pub fn IDWriteFactory4::query_interface(self : IDWriteFactory4, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory4::cast(self : IDWriteFactory4) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory4::query_as(self : IDWriteFactory4) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory4::cast_as(self : IDWriteFactory4) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -4297,6 +4367,20 @@ pub fn IDWriteFactory5::query_interface(self : IDWriteFactory5, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory5::cast(self : IDWriteFactory5) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory5::query_as(self : IDWriteFactory5) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory5::cast_as(self : IDWriteFactory5) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -5122,6 +5206,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDWriteFontCollection::cast(self : IDWrit
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontCollection::query_as(self : IDWriteFontCollection) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontCollection::cast_as(self : IDWriteFontCollection) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDWriteFontCollection::QueryInterface`
 pub fn IDWriteFontCollection::query_interface_v0(self : IDWriteFontCollection, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -5314,6 +5412,20 @@ pub fn IDWriteFontFace::query_interface(self : IDWriteFontFace, iid : @Win32Runt
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFace::cast(self : IDWriteFontFace) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace::query_as(self : IDWriteFontFace) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace::cast_as(self : IDWriteFontFace) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -5628,6 +5740,20 @@ pub fn IDWriteFontFace3::query_interface(self : IDWriteFontFace3, iid : @Win32Ru
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFace3::cast(self : IDWriteFontFace3) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace3::query_as(self : IDWriteFontFace3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFace3::cast_as(self : IDWriteFontFace3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -6269,6 +6395,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFallback::cast(self : IDWriteF
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFallback::query_as(self : IDWriteFontFallback) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFallback::cast_as(self : IDWriteFontFallback) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDWriteFontFallback::QueryInterface`
 pub fn IDWriteFontFallback::query_interface_v0(self : IDWriteFontFallback, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -6419,6 +6559,20 @@ pub fn IDWriteInMemoryFontFileLoader::query_interface(self : IDWriteInMemoryFont
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteInMemoryFontFileLoader::cast(self : IDWriteInMemoryFontFileLoader) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInMemoryFontFileLoader::query_as(self : IDWriteInMemoryFontFileLoader) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInMemoryFontFileLoader::cast_as(self : IDWriteInMemoryFontFileLoader) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -6591,6 +6745,20 @@ pub fn IDWriteInlineObject::query_interface(self : IDWriteInlineObject, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteInlineObject::cast(self : IDWriteInlineObject) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInlineObject::query_as(self : IDWriteInlineObject) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteInlineObject::cast_as(self : IDWriteInlineObject) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -6784,6 +6952,20 @@ pub fn IDWriteLocalizedStrings::query_interface(self : IDWriteLocalizedStrings, 
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteLocalizedStrings::cast(self : IDWriteLocalizedStrings) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteLocalizedStrings::query_as(self : IDWriteLocalizedStrings) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteLocalizedStrings::cast_as(self : IDWriteLocalizedStrings) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -7009,6 +7191,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDWritePixelSnapping::cast(self : IDWrite
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWritePixelSnapping::query_as(self : IDWritePixelSnapping) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWritePixelSnapping::cast_as(self : IDWritePixelSnapping) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// vtable[0]: `IDWritePixelSnapping::QueryInterface`
 pub fn IDWritePixelSnapping::query_interface_v0(self : IDWritePixelSnapping, riid : UInt64, ppv_object : UInt64) -> Int32 {
   self.ptr.call2(0, riid, ppv_object)
@@ -7183,6 +7379,20 @@ pub fn IDWriteTextFormat::query_interface(self : IDWriteTextFormat, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextFormat::cast(self : IDWriteTextFormat) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextFormat::query_as(self : IDWriteTextFormat) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextFormat::cast_as(self : IDWriteTextFormat) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -7606,6 +7816,20 @@ pub fn IDWriteTextLayout::query_interface(self : IDWriteTextLayout, iid : @Win32
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextLayout::cast(self : IDWriteTextLayout) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout::query_as(self : IDWriteTextLayout) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout::cast_as(self : IDWriteTextLayout) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -8654,6 +8878,20 @@ pub fn[T : @Win32Runtime.ComInterface] IDWriteTextLayout1::cast(self : IDWriteTe
 }
 
 ///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout1::query_as(self : IDWriteTextLayout1) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextLayout1::cast_as(self : IDWriteTextLayout1) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Upcast `IDWriteTextLayout1` to its base interface `IDWriteTextLayout` (increments refcount).
 pub fn IDWriteTextLayout1::to_id_write_text_layout(self : IDWriteTextLayout1) -> IDWriteTextLayout {
   IDWriteTextLayout::from_com_ptr(self.ptr.clone())
@@ -9672,6 +9910,20 @@ pub fn IDWriteTextRenderer::query_interface(self : IDWriteTextRenderer, iid : @W
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextRenderer::cast(self : IDWriteTextRenderer) -> T raise @Win32Runtime.Win32Failure {
   self.ptr.query_as()
+}
+
+///|
+/// Query this COM object for another typed COM interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextRenderer::query_as(self : IDWriteTextRenderer) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextRenderer::cast_as(self : IDWriteTextRenderer) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
 }
 
 ///|

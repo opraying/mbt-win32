@@ -1658,6 +1658,8 @@ fn emit_interface(
     ("release", true),
     ("query_interface", true),
     ("cast", true),
+    ("query_as", true),
+    ("cast_as", true),
   ])
   if iface.guid is Some(_) {
     seen_names.set("iid", true)
@@ -1680,6 +1682,10 @@ fn emit_interface(
   out = out + "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.ptr.query_interface(iid)\n}\n"
   out = out + "\n///|\n/// Query this COM object for another typed COM interface `T`.\n"
   out = out + "pub fn[T : @Win32Runtime.ComInterface] \{iface.name}::cast(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.ptr.query_as()\n}\n"
+  out = out + "\n///|\n/// Query this COM object for another typed COM interface `T : IsComInterface`.\n"
+  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::query_as(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.ptr.query_interface_as()\n}\n"
+  out = out + "\n///|\n/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.\n"
+  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::cast_as(self : \{iface.name}) -> T? {\n  try Some(self.ptr.query_interface_as()) catch {\n    _ => None\n  }\n}\n"
   if !iface.base.is_empty() && iface_names.contains(iface.base) {
     let base_fn = "to_" + to_snake(iface.base)
     seen_names.set(base_fn, true)

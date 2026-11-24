@@ -715,6 +715,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IClosable::cast(x : T) -> IClosable? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IClosable::query_as(self : IClosable) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IClosable::cast_as(self : IClosable) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IClosable::release(self : IClosable) -> Unit {
   ignore(self.ptr.release())
@@ -842,6 +856,20 @@ pub impl @Win32Runtime.IsComInterface for IAsyncInfo with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IAsyncInfo::cast(x : T) -> IAsyncInfo? {
   try Some(IAsyncInfo::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::query_as(self : IAsyncInfo) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::cast_as(self : IAsyncInfo) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -996,6 +1024,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IStringable::cast(x : T) -> IStringable? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IStringable::query_as(self : IStringable) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IStringable::cast_as(self : IStringable) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IStringable::release(self : IStringable) -> Unit {
   ignore(self.ptr.release())
@@ -1131,6 +1173,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IAsyncAction::cast(x : T) -> IAsyncAction? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::query_as(self : IAsyncAction) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::cast_as(self : IAsyncAction) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IAsyncAction::release(self : IAsyncAction) -> Unit {
   ignore(self.ptr.release())
@@ -1254,6 +1310,20 @@ pub impl @Win32Runtime.IsComInterface for IPropertyValue with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IPropertyValue::cast(x : T) -> IPropertyValue? {
   try Some(IPropertyValue::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::query_as(self : IPropertyValue) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::cast_as(self : IPropertyValue) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1804,6 +1874,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClass::cast(x : T) -> IUriRuntimeC
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::query_as(self : IUriRuntimeClass) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::cast_as(self : IUriRuntimeClass) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IUriRuntimeClass::release(self : IUriRuntimeClass) -> Unit {
   ignore(self.ptr.release())
@@ -2074,6 +2158,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IUriEscapeStatics::cast(x : T) -> IUriEscapeS
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::query_as(self : IUriEscapeStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::cast_as(self : IUriEscapeStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IUriEscapeStatics::release(self : IUriEscapeStatics) -> Unit {
   ignore(self.ptr.release())
@@ -2191,6 +2289,20 @@ pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics with as_com_ptr(
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IPropertyValueStatics::cast(x : T) -> IPropertyValueStatics? {
   try Some(IPropertyValueStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::query_as(self : IPropertyValueStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::cast_as(self : IPropertyValueStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2837,6 +2949,20 @@ pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory with as_com_pt
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClassFactory::cast(x : T) -> IUriRuntimeClassFactory? {
   try Some(IUriRuntimeClassFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::query_as(self : IUriRuntimeClassFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::cast_as(self : IUriRuntimeClassFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

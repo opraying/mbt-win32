@@ -171,6 +171,7 @@ pub struct IDataObject {
 pub fn IDataObject::add_ref(Self) -> UInt32
 pub fn IDataObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDataObject::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDataObject::cast_as(Self) -> T?
 #deprecated
 pub fn IDataObject::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -194,6 +195,7 @@ pub fn IDataObject::get_data_here_checked(Self, FORMATETC, UInt64) -> Unit raise
 pub fn IDataObject::iid() -> @Win32Runtime.Guid
 pub fn IDataObject::implement(IDataObjectImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IDataObject::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDataObject::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDataObject::query_get_data(Self, UInt64) -> Int32
 pub fn IDataObject::query_get_data_checked(Self, FORMATETC) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDataObject::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -226,6 +228,7 @@ pub struct IDropSource {
 pub fn IDropSource::add_ref(Self) -> UInt32
 pub fn IDropSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDropSource::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDropSource::cast_as(Self) -> T?
 #deprecated
 pub fn IDropSource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -237,6 +240,7 @@ pub fn IDropSource::give_feedback_checked(Self, UInt32) -> Unit raise @Win32Runt
 pub fn IDropSource::iid() -> @Win32Runtime.Guid
 pub fn IDropSource::implement(IDropSourceImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IDropSource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDropSource::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDropSource::query_continue_drag(Self, Int32, UInt32) -> Int32
 pub fn IDropSource::query_continue_drag_checked(Self, Bool, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDropSource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -260,6 +264,7 @@ pub struct IDropTarget {
 pub fn IDropTarget::add_ref(Self) -> UInt32
 pub fn IDropTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDropTarget::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::cast_as(Self) -> T?
 #deprecated
 pub fn IDropTarget::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -277,6 +282,7 @@ pub fn IDropTarget::from_raw(UInt64) -> Self?
 pub fn IDropTarget::iid() -> @Win32Runtime.Guid
 pub fn IDropTarget::implement(IDropTargetImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IDropTarget::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDropTarget::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDropTarget::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDropTarget::raw_ptr(Self) -> UInt64
@@ -300,6 +306,7 @@ pub struct IEnumFORMATETC {
 pub fn IEnumFORMATETC::add_ref(Self) -> UInt32
 pub fn IEnumFORMATETC::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IEnumFORMATETC::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IEnumFORMATETC::cast_as(Self) -> T?
 pub fn IEnumFORMATETC::clone(Self, UInt64) -> Int32
 pub fn IEnumFORMATETC::clone_checked(Self) -> Self raise @Win32Runtime.Win32Failure
 #deprecated
@@ -312,6 +319,7 @@ pub fn IEnumFORMATETC::iid() -> @Win32Runtime.Guid
 pub fn IEnumFORMATETC::next(Self, UInt32, UInt64, UInt64) -> Int32
 pub fn IEnumFORMATETC::next_checked(Self, UInt32, UInt64, pcelt_fetched? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IEnumFORMATETC::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IEnumFORMATETC::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IEnumFORMATETC::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IEnumFORMATETC::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IEnumFORMATETC::raw_ptr(Self) -> UInt64
@@ -330,6 +338,7 @@ pub struct ISequentialStream {
 pub fn ISequentialStream::add_ref(Self) -> UInt32
 pub fn ISequentialStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ISequentialStream::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISequentialStream::cast_as(Self) -> T?
 #deprecated
 pub fn ISequentialStream::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -338,6 +347,7 @@ pub fn ISequentialStream::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ISequentialStream::from_raw(UInt64) -> Self?
 pub fn ISequentialStream::iid() -> @Win32Runtime.Guid
 pub fn ISequentialStream::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISequentialStream::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ISequentialStream::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ISequentialStream::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ISequentialStream::raw_ptr(Self) -> UInt64
@@ -356,6 +366,7 @@ pub struct IStream {
 pub fn IStream::add_ref(Self) -> UInt32
 pub fn IStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IStream::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStream::cast_as(Self) -> T?
 pub fn IStream::clone(Self, UInt64) -> Int32
 pub fn IStream::clone_checked(Self) -> Self raise @Win32Runtime.Win32Failure
 #deprecated
@@ -373,6 +384,7 @@ pub fn IStream::implement(IStreamImpl) -> @Win32Runtime.ComObject raise @Win32Ru
 pub fn IStream::lock_region(Self, UInt64, UInt64, UInt32) -> Int32
 pub fn IStream::lock_region_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IStream::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStream::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IStream::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IStream::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IStream::raw_ptr(Self) -> UInt64

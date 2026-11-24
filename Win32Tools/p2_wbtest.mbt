@@ -104,10 +104,12 @@ test "WIN-04: Win32 typed_structs, COM query/to_base/checked, and Win32 COM impl
   assert_true(mbt.contains("pub(all) struct POINTL"))
   assert_true(mbt.contains("pub fn POINTL::from_buf"))
   assert_true(mbt.contains("pub fn POINTL::to_buf"))
-  // COM ComInterface + IsComInterface impl + query + to_base + checked
+  // COM ComInterface + IsComInterface impl + query + query_as/cast_as + to_base + checked
   assert_true(mbt.contains("pub impl @Win32Runtime.ComInterface for IDropTarget"))
   assert_true(mbt.contains("pub impl @Win32Runtime.IsComInterface for IDropTarget"))
   assert_true(mbt.contains("pub fn IDropTarget::query"))
+  assert_true(mbt.contains("pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::query_as("))
+  assert_true(mbt.contains("pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::cast_as("))
   assert_true(mbt.contains("pub fn IDWriteTextRenderer::to_id_write_pixel_snapping"))
   assert_true(mbt.contains("_checked("))
   // Win32 COM [implement]

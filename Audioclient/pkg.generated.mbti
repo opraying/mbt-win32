@@ -139,6 +139,7 @@ pub struct IAudioCaptureClient {
 pub fn IAudioCaptureClient::add_ref(Self) -> UInt32
 pub fn IAudioCaptureClient::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IAudioCaptureClient::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioCaptureClient::cast_as(Self) -> T?
 #deprecated
 pub fn IAudioCaptureClient::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -152,6 +153,7 @@ pub fn IAudioCaptureClient::get_next_packet_size_checked(Self) -> UInt32 raise @
 pub fn IAudioCaptureClient::iid() -> @Win32Runtime.Guid
 pub fn IAudioCaptureClient::next_packet_frames(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAudioCaptureClient::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioCaptureClient::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAudioCaptureClient::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IAudioCaptureClient::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IAudioCaptureClient::raw_ptr(Self) -> UInt64
@@ -173,6 +175,7 @@ pub fn IAudioClient::bind_event(Self, @Win32Runtime.OwnedHandle) -> Unit raise @
 pub fn IAudioClient::buffer_frames(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::capture_client(Self) -> IAudioCaptureClient raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IAudioClient::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClient::cast_as(Self) -> T?
 #deprecated
 pub fn IAudioClient::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -189,6 +192,7 @@ pub fn IAudioClient::get_device_period_checked(Self, phns_default_device_period?
 pub fn IAudioClient::get_mix_format(Self, UInt64) -> Int32
 pub fn IAudioClient::get_mix_format_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::get_service(Self, UInt64, UInt64) -> Int32
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClient::get_service_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::get_service_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::get_stream_latency(Self, UInt64) -> Int32
 pub fn IAudioClient::get_stream_latency_checked(Self) -> Int64 raise @Win32Runtime.Win32Failure
@@ -201,6 +205,7 @@ pub fn IAudioClient::is_format_supported_checked(Self, Int32, UInt64, pp_closest
 pub fn IAudioClient::mix_format(Self) -> MixFormat raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::padding_frames(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClient::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IAudioClient::raw_ptr(Self) -> UInt64
@@ -227,6 +232,7 @@ pub struct IAudioClock {
 pub fn IAudioClock::add_ref(Self) -> UInt32
 pub fn IAudioClock::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IAudioClock::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClock::cast_as(Self) -> T?
 #deprecated
 pub fn IAudioClock::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -241,6 +247,7 @@ pub fn IAudioClock::get_position(Self, UInt64, UInt64) -> Int32
 pub fn IAudioClock::get_position_checked(Self, pu64qpc_position? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IAudioClock::iid() -> @Win32Runtime.Guid
 pub fn IAudioClock::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioClock::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAudioClock::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IAudioClock::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IAudioClock::raw_ptr(Self) -> UInt64
@@ -256,6 +263,7 @@ pub fn IAudioRenderClient::add_ref(Self) -> UInt32
 pub fn IAudioRenderClient::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IAudioRenderClient::buffer_ptr(Self, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.ComInterface] IAudioRenderClient::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioRenderClient::cast_as(Self) -> T?
 #deprecated
 pub fn IAudioRenderClient::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -267,6 +275,7 @@ pub fn IAudioRenderClient::get_buffer(Self, UInt32, UInt64) -> Int32
 pub fn IAudioRenderClient::get_buffer_checked(Self, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioRenderClient::iid() -> @Win32Runtime.Guid
 pub fn IAudioRenderClient::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAudioRenderClient::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAudioRenderClient::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IAudioRenderClient::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IAudioRenderClient::raw_ptr(Self) -> UInt64
@@ -284,6 +293,7 @@ pub struct ISimpleAudioVolume {
 pub fn ISimpleAudioVolume::add_ref(Self) -> UInt32
 pub fn ISimpleAudioVolume::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ISimpleAudioVolume::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISimpleAudioVolume::cast_as(Self) -> T?
 #deprecated
 pub fn ISimpleAudioVolume::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -298,6 +308,7 @@ pub fn ISimpleAudioVolume::iid() -> @Win32Runtime.Guid
 pub fn ISimpleAudioVolume::is_muted(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn ISimpleAudioVolume::master_volume(Self) -> Float raise @Win32Runtime.Win32Failure
 pub fn ISimpleAudioVolume::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISimpleAudioVolume::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ISimpleAudioVolume::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ISimpleAudioVolume::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ISimpleAudioVolume::raw_ptr(Self) -> UInt64

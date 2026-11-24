@@ -613,6 +613,7 @@ pub struct IDXGIAdapter {
 pub fn IDXGIAdapter::add_ref(Self) -> UInt32
 pub fn IDXGIAdapter::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::cast_as(Self) -> T?
 pub fn IDXGIAdapter::check_interface_support(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIAdapter::check_interface_support_checked(Self, UInt64) -> Int64 raise @Win32Runtime.Win32Failure
 #deprecated
@@ -631,6 +632,7 @@ pub fn IDXGIAdapter::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIAdapter::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIAdapter::iid() -> @Win32Runtime.Guid
 pub fn IDXGIAdapter::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIAdapter::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIAdapter::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIAdapter::raw_ptr(Self) -> UInt64
@@ -650,6 +652,7 @@ pub struct IDXGIAdapter1 {
 pub fn IDXGIAdapter1::add_ref(Self) -> UInt32
 pub fn IDXGIAdapter1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::cast_as(Self) -> T?
 pub fn IDXGIAdapter1::check_interface_support(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIAdapter1::check_interface_support_checked(Self, UInt64) -> Int64 raise @Win32Runtime.Win32Failure
 #deprecated
@@ -670,6 +673,7 @@ pub fn IDXGIAdapter1::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIAdapter1::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIAdapter1::iid() -> @Win32Runtime.Guid
 pub fn IDXGIAdapter1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIAdapter1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIAdapter1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIAdapter1::raw_ptr(Self) -> UInt64
@@ -689,6 +693,7 @@ pub struct IDXGIDevice {
 pub fn IDXGIDevice::add_ref(Self) -> UInt32
 pub fn IDXGIDevice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIDevice::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -707,6 +712,7 @@ pub fn IDXGIDevice::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIDevice::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIDevice::iid() -> @Win32Runtime.Guid
 pub fn IDXGIDevice::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIDevice::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIDevice::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIDevice::query_resource_residency(Self, UInt64, UInt64, UInt32) -> Int32
@@ -730,6 +736,7 @@ pub struct IDXGIDevice1 {
 pub fn IDXGIDevice1::add_ref(Self) -> UInt32
 pub fn IDXGIDevice1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIDevice1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -750,6 +757,7 @@ pub fn IDXGIDevice1::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIDevice1::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIDevice1::iid() -> @Win32Runtime.Guid
 pub fn IDXGIDevice1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIDevice1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIDevice1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIDevice1::query_resource_residency(Self, UInt64, UInt64, UInt32) -> Int32
@@ -775,6 +783,7 @@ pub struct IDXGIFactory {
 pub fn IDXGIFactory::add_ref(Self) -> UInt32
 pub fn IDXGIFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -797,6 +806,7 @@ pub fn IDXGIFactory::iid() -> @Win32Runtime.Guid
 pub fn IDXGIFactory::make_window_association(Self, UInt64, UInt32) -> Int32
 pub fn IDXGIFactory::make_window_association_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIFactory::raw_ptr(Self) -> UInt64
@@ -816,6 +826,7 @@ pub struct IDXGIFactory1 {
 pub fn IDXGIFactory1::add_ref(Self) -> UInt32
 pub fn IDXGIFactory1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIFactory1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -841,6 +852,7 @@ pub fn IDXGIFactory1::is_current(Self) -> Int32
 pub fn IDXGIFactory1::make_window_association(Self, UInt64, UInt32) -> Int32
 pub fn IDXGIFactory1::make_window_association_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIFactory1::raw_ptr(Self) -> UInt64
@@ -860,6 +872,7 @@ pub struct IDXGIFactory2 {
 pub fn IDXGIFactory2::add_ref(Self) -> UInt32
 pub fn IDXGIFactory2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIFactory2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -894,6 +907,7 @@ pub fn IDXGIFactory2::is_windowed_stereo_enabled(Self) -> Int32
 pub fn IDXGIFactory2::make_window_association(Self, UInt64, UInt32) -> Int32
 pub fn IDXGIFactory2::make_window_association_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory2::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIFactory2::raw_ptr(Self) -> UInt64
@@ -923,6 +937,7 @@ pub struct IDXGIObject {
 pub fn IDXGIObject::add_ref(Self) -> UInt32
 pub fn IDXGIObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIObject::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIObject::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -935,6 +950,7 @@ pub fn IDXGIObject::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIObject::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIObject::iid() -> @Win32Runtime.Guid
 pub fn IDXGIObject::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIObject::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIObject::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIObject::raw_ptr(Self) -> UInt64
@@ -953,6 +969,7 @@ pub struct IDXGIOutput {
 pub fn IDXGIOutput::add_ref(Self) -> UInt32
 pub fn IDXGIOutput::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGIOutput::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGIOutput::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -979,6 +996,7 @@ pub fn IDXGIOutput::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIOutput::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIOutput::iid() -> @Win32Runtime.Guid
 pub fn IDXGIOutput::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGIOutput::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGIOutput::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIOutput::raw_ptr(Self) -> UInt64
@@ -1007,6 +1025,7 @@ pub struct IDXGISurface {
 pub fn IDXGISurface::add_ref(Self) -> UInt32
 pub fn IDXGISurface::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGISurface::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGISurface::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1025,6 +1044,7 @@ pub fn IDXGISurface::iid() -> @Win32Runtime.Guid
 pub fn IDXGISurface::map(Self, UInt64, UInt32) -> Int32
 pub fn IDXGISurface::map_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGISurface::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGISurface::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGISurface::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISurface::raw_ptr(Self) -> UInt64
@@ -1045,6 +1065,7 @@ pub struct IDXGISwapChain {
 pub fn IDXGISwapChain::add_ref(Self) -> UInt32
 pub fn IDXGISwapChain::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGISwapChain::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1073,6 +1094,7 @@ pub fn IDXGISwapChain::iid() -> @Win32Runtime.Guid
 pub fn IDXGISwapChain::present(Self, UInt32, UInt32) -> Int32
 pub fn IDXGISwapChain::present_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISwapChain::raw_ptr(Self) -> UInt64
@@ -1097,6 +1119,7 @@ pub struct IDXGISwapChain1 {
 pub fn IDXGISwapChain1::add_ref(Self) -> UInt32
 pub fn IDXGISwapChain1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::cast_as(Self) -> T?
 #deprecated
 pub fn IDXGISwapChain1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
@@ -1142,6 +1165,7 @@ pub fn IDXGISwapChain1::present1(Self, UInt32, UInt32, UInt64) -> Int32
 pub fn IDXGISwapChain1::present1_checked(Self, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::present_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISwapChain1::raw_ptr(Self) -> UInt64
@@ -1171,6 +1195,7 @@ pub struct IDXGISwapChain3 {
 pub fn IDXGISwapChain3::add_ref(Self) -> UInt32
 pub fn IDXGISwapChain3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain3::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::cast_as(Self) -> T?
 pub fn IDXGISwapChain3::check_color_space_support(Self, Int32, UInt64) -> Int32
 pub fn IDXGISwapChain3::check_color_space_support_checked(Self, Int32) -> UInt32 raise @Win32Runtime.Win32Failure
 #deprecated
@@ -1226,6 +1251,7 @@ pub fn IDXGISwapChain3::present1(Self, UInt32, UInt32, UInt64) -> Int32
 pub fn IDXGISwapChain3::present1_checked(Self, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::present_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISwapChain3::raw_ptr(Self) -> UInt64

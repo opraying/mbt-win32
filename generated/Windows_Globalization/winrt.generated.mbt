@@ -253,6 +253,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ICalendar::cast(x : T) -> ICalendar? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ICalendar::query_as(self : ICalendar) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ICalendar::cast_as(self : ICalendar) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ICalendar::release(self : ICalendar) -> Unit {
   ignore(self.ptr.release())
@@ -1468,6 +1482,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguage::cast(x : T) -> ILanguage? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguage::query_as(self : ILanguage) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguage::cast_as(self : ILanguage) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ILanguage::release(self : ILanguage) -> Unit {
   ignore(self.ptr.release())
@@ -1610,6 +1638,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory::cast(x : T) -> ICalendarFac
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::query_as(self : ICalendarFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::cast_as(self : ICalendarFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ICalendarFactory::release(self : ICalendarFactory) -> Unit {
   ignore(self.ptr.release())
@@ -1734,6 +1776,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguageFactory::cast(x : T) -> ILanguageFac
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::query_as(self : ILanguageFactory) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::cast_as(self : ILanguageFactory) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ILanguageFactory::release(self : ILanguageFactory) -> Unit {
   ignore(self.ptr.release())
@@ -1839,6 +1895,20 @@ pub impl @Win32Runtime.IsComInterface for ILanguageStatics with as_com_ptr(self)
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics::cast(x : T) -> ILanguageStatics? {
   try Some(ILanguageStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::query_as(self : ILanguageStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::cast_as(self : ILanguageStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1966,6 +2036,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory2::cast(x : T) -> ICalendarFa
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::query_as(self : ICalendarFactory2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::cast_as(self : ICalendarFactory2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ICalendarFactory2::release(self : ICalendarFactory2) -> Unit {
   ignore(self.ptr.release())
@@ -2076,6 +2160,20 @@ pub impl @Win32Runtime.IsComInterface for ILanguageStatics2 with as_com_ptr(self
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics2::cast(x : T) -> ILanguageStatics2? {
   try Some(ILanguageStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::query_as(self : ILanguageStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::cast_as(self : ILanguageStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2200,6 +2298,20 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics3::cast(x : T) -> ILanguageSt
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::query_as(self : ILanguageStatics3) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::cast_as(self : ILanguageStatics3) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn ILanguageStatics3::release(self : ILanguageStatics3) -> Unit {
   ignore(self.ptr.release())
@@ -2312,6 +2424,20 @@ pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics with as_c
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics::cast(x : T) -> IApplicationLanguagesStatics? {
   try Some(IApplicationLanguagesStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::query_as(self : IApplicationLanguagesStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::cast_as(self : IApplicationLanguagesStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2468,6 +2594,20 @@ pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics2 with as_
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics2::cast(x : T) -> IApplicationLanguagesStatics2? {
   try Some(IApplicationLanguagesStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::query_as(self : IApplicationLanguagesStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::cast_as(self : IApplicationLanguagesStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }

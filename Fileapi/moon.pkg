@@ -1,6 +1,7 @@
 supported_targets = "native"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
   "opraying/win32/Foundation",
 }

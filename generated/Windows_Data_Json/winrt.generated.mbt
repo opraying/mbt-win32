@@ -244,6 +244,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonArray::cast(x : T) -> IJsonArray? {
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonArray::query_as(self : IJsonArray) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonArray::cast_as(self : IJsonArray) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IJsonArray::release(self : IJsonArray) -> Unit {
   ignore(self.ptr.release())
@@ -392,6 +406,20 @@ pub impl @Win32Runtime.IsComInterface for IJsonValue with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IJsonValue::cast(x : T) -> IJsonValue? {
   try Some(IJsonValue::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonValue::query_as(self : IJsonValue) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonValue::cast_as(self : IJsonValue) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -567,6 +595,20 @@ pub impl @Win32Runtime.IsComInterface for IJsonObject with as_com_ptr(self) {
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IJsonObject::cast(x : T) -> IJsonObject? {
   try Some(IJsonObject::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonObject::query_as(self : IJsonObject) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonObject::cast_as(self : IJsonObject) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -760,6 +802,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonArrayStatics::cast(x : T) -> IJsonArrayS
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonArrayStatics::query_as(self : IJsonArrayStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonArrayStatics::cast_as(self : IJsonArrayStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IJsonArrayStatics::release(self : IJsonArrayStatics) -> Unit {
   ignore(self.ptr.release())
@@ -881,6 +937,20 @@ pub impl @Win32Runtime.IsComInterface for IJsonValueStatics with as_com_ptr(self
 /// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
 pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics::cast(x : T) -> IJsonValueStatics? {
   try Some(IJsonValueStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics::query_as(self : IJsonValueStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics::cast_as(self : IJsonValueStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1047,6 +1117,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonObjectStatics::cast(x : T) -> IJsonObjec
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonObjectStatics::query_as(self : IJsonObjectStatics) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonObjectStatics::cast_as(self : IJsonObjectStatics) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IJsonObjectStatics::release(self : IJsonObjectStatics) -> Unit {
   ignore(self.ptr.release())
@@ -1173,6 +1257,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics2::cast(x : T) -> IJsonValue
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics2::query_as(self : IJsonValueStatics2) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics2::cast_as(self : IJsonValueStatics2) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IJsonValueStatics2::release(self : IJsonValueStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -1285,6 +1383,20 @@ pub fn[T : @Win32Runtime.AsComPtr] IVector_IJsonValue::cast(x : T) -> IVector_IJ
 }
 
 ///|
+/// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
+pub fn[T : @Win32Runtime.IsComInterface] IVector_IJsonValue::query_as(self : IVector_IJsonValue) -> T raise @Win32Runtime.Win32Failure {
+  self.ptr.query_interface_as()
+}
+
+///|
+/// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
+pub fn[T : @Win32Runtime.IsComInterface] IVector_IJsonValue::cast_as(self : IVector_IJsonValue) -> T? {
+  try Some(self.ptr.query_interface_as()) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn IVector_IJsonValue::release(self : IVector_IJsonValue) -> Unit {
   ignore(self.ptr.release())
@@ -1294,6 +1406,7 @@ pub fn IVector_IJsonValue::release(self : IVector_IJsonValue) -> Unit {
 /// `IVector`1::GetAt` (vtable slot 6).
 /// Returns the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getat>
+#alias("_[_]")
 pub fn IVector_IJsonValue::get_at(self : IVector_IJsonValue, index : UInt) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
@@ -1348,6 +1461,7 @@ pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValu
 /// `IVector`1::SetAt` (vtable slot 10).
 /// Sets the value at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.setat>
+#alias("_[_]=_")
 pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_hr = self.ptr.call2(10, index.to_uint64(), value.as_com().raw())

@@ -634,3 +634,28 @@ test "Winuser Wave 21 DPI scale, monitor rect centering, and WM_HOTKEY decoder" 
 
   check_winuser_wave21_platform()
 }
+
+///|
+#cfg(not(platform="windows"))
+fn check_with_clipboard_platform() -> Unit raise {
+  let ok = try {
+    with_clipboard(fn() { () })
+    false
+  } catch {
+    @Win32Runtime.RequiresWindows(_, _, _) => true
+    _ => false
+  }
+  assert_true(ok)
+}
+
+///|
+#cfg(platform="windows")
+fn check_with_clipboard_platform() -> Unit raise {
+  let res = with_clipboard(fn() { 42 })
+  assert_eq(res, 42)
+}
+
+///|
+test "Winuser with_clipboard scoped helper" {
+  check_with_clipboard_platform()
+}
