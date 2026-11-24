@@ -208,7 +208,7 @@ async fn run() -> Unit {
 ///|
 #cfg(not(platform="windows"))
 async fn run() -> Unit {
-  @async.sleep(1)
+  @Win32Runtime.sleep_ms(1)
   ignore(sink.val)
   ignore(measure)
   println("runtime_bench: run on Windows (MSVC + vcvars64)")

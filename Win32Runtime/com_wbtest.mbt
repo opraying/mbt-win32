@@ -206,6 +206,7 @@ test "ComPtr by-value struct ABI: hidden return pointer and struct args" {
 }
 
 ///|
+#cfg(not(platform="windows"))
 test "co_initialize_apartment and co_create_instance host fallback" {
   assert_eq(CLSCTX_INPROC_SERVER, 0x1U)
   assert_eq(CLSCTX_ALL, 0x17U)

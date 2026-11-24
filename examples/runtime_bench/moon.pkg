@@ -6,12 +6,7 @@ import {
   "opraying/win32/Synchapi",
   "opraying/win32/Handleapi",
   "opraying/win32/Windows_Storage_Streams",
-  "moonbitlang/core/async",
 }
-
-options(
-  "allow-experimental-packages": [ "moonbitlang/core/async" ],
-)
 
 supported_targets = "native"
 

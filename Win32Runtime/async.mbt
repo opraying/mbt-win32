@@ -218,23 +218,10 @@ async fn[T] wake_loop(
 extern "C" fn fd_from_bits(bits : UInt64) -> @types.Fd = "win32_async_fd_from_bits"
 
 ///|
-/// POSIX: the descriptor type of `@raw_fd` is a plain integer (`Int`; older
-/// toolchains), converted through `FdBits`.
+/// POSIX (`moonc v0.10.22+`): `@types.Fd` is `struct Fd(Int32)`, constructed in C
+/// from the nonblocking pipe read descriptor.
 #cfg(not(platform="windows"))
-fn[F : FdBits] fd_from_bits(bits : UInt64) -> F {
-  F::from_bits(bits)
-}
-
-///|
-/// Raw descriptor bits as an integer descriptor type (POSIX `@raw_fd`).
-pub trait FdBits {
-  from_bits(UInt64) -> Self
-}
-
-///|
-pub impl FdBits for Int with from_bits(bits) {
-  bits.to_int()
-}
+extern "C" fn fd_from_bits(bits : UInt64) -> @types.Fd = "win32_async_fd_from_bits"
 
 ///|
 /// Bounded or unbounded cooperative MPMC async queue backed by `moonbitlang/core/async`.
@@ -358,9 +345,4 @@ pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit noraise {
 /// Execute `f` inside a structured `AsyncScope`, waiting for child tasks before returning.
 pub async fn with_async_scope(f : async (AsyncScope) -> Unit) -> Unit {
   @async.with_task_group(async fn(tg) { f({ inner: tg }) })
-}
-
-///|
-pub impl FdBits for UInt64 with from_bits(bits) {
-  bits
 }

@@ -1042,12 +1042,6 @@ pub(open) trait ComInterface {
   fn com_from_ptr(ComPtr) -> Self
 }
 
-pub trait FdBits {
-  fn from_bits(UInt64) -> Self
-}
-pub impl FdBits for Int32
-pub impl FdBits for UInt64
-
 pub(open) trait IsComInterface {
   fn iid() -> Guid
   fn from_com_ptr(ComPtr) -> Self

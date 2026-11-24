@@ -37,7 +37,7 @@ fi
 CLOSURE=()
 while IFS= read -r line; do CLOSURE+=("${line}"); done < <(python3 - <<'PY'
 import glob, os, re
-todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "Foundation", "Winsqlite", "Dwmapi", "D2d1", "Dwrite", "Winuser", "Shellapi", "Audioclient", "D3d12"]
+todo = [os.path.dirname(p) for p in glob.glob("examples/*/moon.pkg") + glob.glob("examples/smoke/*/moon.pkg")] + ["Win32Runtime", "Winsock2", "WinRT", "Winhttp", "Win32Async", "Foundation", "Winsqlite", "Dwmapi", "D2d1", "Dwrite", "Winuser", "Shellapi", "Audioclient", "D3d12"]
 seen, pkgs = set(), set()
 while todo:
     d = todo.pop()
@@ -114,7 +114,7 @@ trap 'rm -f "${TMP_TGZ}" "${LOG}"' EXIT
 echo "==> Running MSVC test & smoke suite on ${HOST}"
 set +e
 "${SSH_CMD[@]}" "${HOST}" \
-  "rmdir /s /q ${RDIR} 2>nul & mkdir ${RDIR} && tar -xzf ${RTGZ_WIN} -C ${RDIR} && call \"${VCVARS}\" >nul && cd /d ${RDIR}${RUN_CMDS}" 2>&1 | tee "${LOG}"
+  "set \"WIN32_SMOKE=1\" && rmdir /s /q ${RDIR} 2>nul & mkdir ${RDIR} && tar -xzf ${RTGZ_WIN} -C ${RDIR} && call \"${VCVARS}\" >nul && cd /d ${RDIR}${RUN_CMDS}" 2>&1 | tee "${LOG}"
 rc=${PIPESTATUS[0]}
 set -e
 

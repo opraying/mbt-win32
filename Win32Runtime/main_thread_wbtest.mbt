@@ -92,6 +92,7 @@ test "on_timeout one-shot, repeat, and idempotent cancel" {
 }
 
 ///|
+#cfg(not(platform="windows"))
 test "user_default_locale_name and system_is_dark_mode on host" {
   assert_true(!system_is_dark_mode())
   let unavailable = try {

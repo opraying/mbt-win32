@@ -220,10 +220,14 @@ uint64_t win32_winrt_waker_new(moonbit_bytes_t read_fd_out8) {
   return (uint64_t)(uintptr_t)w;
 }
 
-/* HANDLE bits as moonbitlang/core/async's Windows `@types.Fd` (an external,
- * pointer-sized type without a public constructor). Win32Async only. */
+/* Descriptor bits as moonbitlang/core/async's `@types.Fd` (`HANDLE` pointer on
+ * Windows; `int32_t` fd on POSIX `v0.10.22+`). Win32Async only. */
 MOONBIT_FFI_EXPORT
+#ifdef _WIN32
 void *win32_async_fd_from_bits(uint64_t bits) { return (void *)(uintptr_t)bits; }
+#else
+int32_t win32_async_fd_from_bits(uint64_t bits) { return (int32_t)bits; }
+#endif
 
 /* Close a raw descriptor (a read end never handed to @raw_fd). */
 MOONBIT_FFI_EXPORT

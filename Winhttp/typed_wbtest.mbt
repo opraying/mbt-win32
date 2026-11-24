@@ -84,12 +84,12 @@ fn run_http_request_bytes_host_test() -> Unit raise {
 }
 
 ///|
-#cfg(platform="windows"))
+#cfg(platform="windows")
 fn run_http_request_bytes_host_test() -> Unit raise {
   // Invalid scheme fails cleanly with ERROR_WINHTTP_UNRECOGNIZED_SCHEME (12006)
   // without opening any handle.
   let ok = try {
-    ignore(http_request_bytes("ftp://127.0.0.1/x"))
+    ignore(http_request_bytes("foo://127.0.0.1/x"))
     false
   } catch {
     @Win32Runtime.Win32ErrorCode(12006U) => true
@@ -189,7 +189,7 @@ test "Winhttp streaming HTTP & WebSocket host stubs raise RequiresWindows" {
 #cfg(platform="windows")
 test "Winhttp streaming & WebSocket error contracts on Windows" {
   let bad_http = try {
-    ignore(open_http_stream("ftp://127.0.0.1/events"))
+    ignore(open_http_stream("foo://127.0.0.1/events"))
     false
   } catch {
     @Win32Runtime.Win32ErrorCode(12006U) => true
