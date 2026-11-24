@@ -357,7 +357,7 @@ pub fn IFileOpenDialog::options(
 
 fn file_dialog_put_file_types(
   set_fn : (UInt32, UInt64) -> Int32,
-  types : Array[(String, String)],
+  types : ArrayView[(String, String)],
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let n = types.length()
   if n == 0 {
@@ -397,7 +397,7 @@ fn file_dialog_put_file_types(
 /// array and its strings are pinned for the call (the dialog copies them).
 pub fn IFileOpenDialog::put_file_types(
   self : IFileOpenDialog,
-  types : Array[(String, String)],
+  types : ArrayView[(String, String)],
 ) -> Unit raise @Win32Runtime.Win32Failure {
   file_dialog_put_file_types(
     fn(c, p) { self.set_file_types(c, p) },
@@ -513,7 +513,7 @@ pub fn IFileSaveDialog::put_file_name(
 /// `IFileDialog::SetFileTypes` on `IFileSaveDialog` from `(display name, pattern)` pairs.
 pub fn IFileSaveDialog::put_file_types(
   self : IFileSaveDialog,
-  types : Array[(String, String)],
+  types : ArrayView[(String, String)],
 ) -> Unit raise @Win32Runtime.Win32Failure {
   file_dialog_put_file_types(
     fn(c, p) { self.set_file_types(c, p) },

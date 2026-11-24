@@ -448,7 +448,7 @@ fn storage_check() -> String raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.storage_folder_statics()
   // IAsyncOperation<StorageFolder>: the generated method returns a typed
   // `AsyncOperation[IStorageFolder]`.
-  let op = statics.get_folder_from_path_async(tmp)
+  let op = statics.get_folder_from_path_op(tmp)
   statics.release()
   let folder = op.wait(timeout_ms=timeout)
   let status = op.status()
@@ -472,10 +472,10 @@ fn storage_check() -> String raise @Win32Runtime.Win32Failure {
   @Fileapi.write_file_bytes(file, b"")
   let contents = "generated WinRT ✓ 你好 🚀"
   let pio = @Windows_Storage.path_io_statics()
-  let wop = pio.write_text_async(file, contents)
+  let wop = pio.write_text_op(file, contents)
   wop.wait(timeout_ms=timeout)
   wop.release()
-  let rop = pio.read_text_async(file)
+  let rop = pio.read_text_op(file)
   pio.release()
   let read = rop.wait(timeout_ms=timeout)
   rop.release()

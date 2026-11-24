@@ -947,11 +947,28 @@ pub(open) trait ComInterface {
 }
 
 ///|
+/// Trait implemented by typed COM / WinRT interface wrappers for generic
+/// factory creation (`create_factory_as[T : IsComInterface]`) and queries.
+pub(open) trait IsComInterface {
+  iid() -> Guid
+  from_com_ptr(ComPtr) -> Self
+  as_com_ptr(Self) -> ComPtr
+}
+
+///|
 /// Query a `ComPtr` for typed COM interface `T`.
 pub fn[T : ComInterface] ComPtr::query_as(
   self : ComPtr,
 ) -> T raise Win32Failure {
   T::com_from_ptr(self.query_interface(T::com_iid(())))
+}
+
+///|
+/// Query a `ComPtr` for typed COM interface `T : IsComInterface`.
+pub fn[T : IsComInterface] ComPtr::query_interface_as(
+  self : ComPtr,
+) -> T raise Win32Failure {
+  T::from_com_ptr(self.query_interface(T::iid()))
 }
 
 ///|

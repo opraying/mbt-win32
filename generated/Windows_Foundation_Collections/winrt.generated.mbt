@@ -70,7 +70,6 @@ pub const COLLECTION_CHANGE_ITEM_CHANGED : Int = 3
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `COLLECTION_CHANGE_*` constants stay for `Int` interop).
 /// Describes the action that causes a change to a collection.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.collectionchange>
 #derive(Eq, Hash, Debug)
 pub(all) enum CollectionChange {
@@ -156,7 +155,6 @@ pub extend CollectionChange with Show::{output, to_string}
 ///|
 /// `Windows.Foundation.Collections.IPropertySet` {8a43ed9f-f4e6-4421-acf9-1dab2986820c}: an owned interface pointer.
 /// Represents a collection of key-value pairs, correlating several other collection interfaces.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ipropertyset>
 pub struct IPropertySet {
   priv ptr : @Win32Runtime.ComPtr
@@ -175,6 +173,12 @@ pub fn IPropertySet::from_com(ptr : @Win32Runtime.ComPtr) -> IPropertySet {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IPropertySet` (`IsComInterface` alias).
+pub fn IPropertySet::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertySet {
+  IPropertySet::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IPropertySet` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IPropertySet::query(obj : @Win32Runtime.ComPtr) -> IPropertySet raise @Win32Runtime.Win32Failure {
@@ -185,6 +189,55 @@ pub fn IPropertySet::query(obj : @Win32Runtime.ComPtr) -> IPropertySet raise @Wi
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertySet::as_com(self : IPropertySet) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IPropertySet::as_com_ptr(self : IPropertySet) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IPropertySet with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IPropertySet with com_iid(_) {
+  IPropertySet::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IPropertySet with com_from_ptr(p) {
+  IPropertySet::from_com(p)
+}
+
+///|
+#deprecated("use IPropertySet::iid / IPropertySet::from_com")
+pub extend IPropertySet with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertySet with iid() {
+  IPropertySet::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertySet with from_com_ptr(p) {
+  IPropertySet::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertySet with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IPropertySet`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IPropertySet::cast(x : T) -> IPropertySet? {
+  try Some(IPropertySet::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -212,7 +265,6 @@ pub fn IPropertySet::release(self : IPropertySet) -> Unit {
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<String>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};string)`): an owned interface pointer.
 /// Exposes an iterator that supports simple iteration over a collection of a specified type.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -231,6 +283,12 @@ pub fn IIterable_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterable_Strin
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
+pub fn IIterable_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_String {
+  IIterable_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterable_String::query(obj : @Win32Runtime.ComPtr) -> IIterable_String raise @Win32Runtime.Win32Failure {
@@ -241,6 +299,55 @@ pub fn IIterable_String::query(obj : @Win32Runtime.ComPtr) -> IIterable_String r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterable_String::as_com(self : IIterable_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IIterable_String::as_com_ptr(self : IIterable_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IIterable_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterable_String with com_iid(_) {
+  IIterable_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterable_String with com_from_ptr(p) {
+  IIterable_String::from_com(p)
+}
+
+///|
+#deprecated("use IIterable_String::iid / IIterable_String::from_com")
+pub extend IIterable_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_String with iid() {
+  IIterable_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_String with from_com_ptr(p) {
+  IIterable_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterable_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IIterable_String::cast(x : T) -> IIterable_String? {
+  try Some(IIterable_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -300,7 +407,6 @@ pub fn IIterable_String::implement(impl_ : IIterable_StringImpl) -> @Win32Runtim
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<String>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`): an owned interface pointer.
 /// Supports simple iteration over a collection.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -319,6 +425,12 @@ pub fn IIterator_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterator_Strin
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IIterator`1` (`IsComInterface` alias).
+pub fn IIterator_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterator_String {
+  IIterator_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IIterator`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterator_String::query(obj : @Win32Runtime.ComPtr) -> IIterator_String raise @Win32Runtime.Win32Failure {
@@ -329,6 +441,55 @@ pub fn IIterator_String::query(obj : @Win32Runtime.ComPtr) -> IIterator_String r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterator_String::as_com(self : IIterator_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IIterator_String::as_com_ptr(self : IIterator_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IIterator_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterator_String with com_iid(_) {
+  IIterator_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterator_String with com_from_ptr(p) {
+  IIterator_String::from_com(p)
+}
+
+///|
+#deprecated("use IIterator_String::iid / IIterator_String::from_com")
+pub extend IIterator_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_String with iid() {
+  IIterator_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_String with from_com_ptr(p) {
+  IIterator_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterator_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IIterator_String::cast(x : T) -> IIterator_String? {
+  try Some(IIterator_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -429,7 +590,6 @@ pub fn IIterator_String::implement(impl_ : IIterator_StringImpl) -> @Win32Runtim
 ///|
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
 /// Represents a random-access collection of elements.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -448,6 +608,12 @@ pub fn IVector_String::from_com(ptr : @Win32Runtime.ComPtr) -> IVector_String {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IVector`1` (`IsComInterface` alias).
+pub fn IVector_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVector_String {
+  IVector_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IVector`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVector_String::query(obj : @Win32Runtime.ComPtr) -> IVector_String raise @Win32Runtime.Win32Failure {
@@ -458,6 +624,55 @@ pub fn IVector_String::query(obj : @Win32Runtime.ComPtr) -> IVector_String raise
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVector_String::as_com(self : IVector_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IVector_String::as_com_ptr(self : IVector_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IVector_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVector_String with com_iid(_) {
+  IVector_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVector_String with com_from_ptr(p) {
+  IVector_String::from_com(p)
+}
+
+///|
+#deprecated("use IVector_String::iid / IVector_String::from_com")
+pub extend IVector_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVector_String with iid() {
+  IVector_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVector_String with from_com_ptr(p) {
+  IVector_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVector_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVector_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(x : T) -> IVector_String? {
+  try Some(IVector_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -600,7 +815,7 @@ pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items
 /// `IVector`1::ReplaceAll` (vtable slot 17).
 /// Replaces all the items in the vector with the specified items.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.replaceall>
-pub fn IVector_String::replace_all(self : IVector_String, items : Array[String]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_String::replace_all(self : IVector_String, items : ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure {
   let w_hs0 : Array[@Win32Runtime.HString] = []
   defer w_hs0.each(h => h.delete())
   let w_a0 = FixedArray::make(items.length() * 8, b'\x00')
@@ -638,7 +853,6 @@ pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32R
 ///|
 /// `Windows.Foundation.Collections.IVectorView`1<String>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`): an owned interface pointer.
 /// Represents an immutable view into a vector.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
 pub struct IVectorView_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -657,6 +871,12 @@ pub fn IVectorView_String::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_S
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
+pub fn IVectorView_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_String {
+  IVectorView_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVectorView_String::query(obj : @Win32Runtime.ComPtr) -> IVectorView_String raise @Win32Runtime.Win32Failure {
@@ -667,6 +887,55 @@ pub fn IVectorView_String::query(obj : @Win32Runtime.ComPtr) -> IVectorView_Stri
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVectorView_String::as_com(self : IVectorView_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IVectorView_String::as_com_ptr(self : IVectorView_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IVectorView_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVectorView_String with com_iid(_) {
+  IVectorView_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVectorView_String with com_from_ptr(p) {
+  IVectorView_String::from_com(p)
+}
+
+///|
+#deprecated("use IVectorView_String::iid / IVectorView_String::from_com")
+pub extend IVectorView_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVectorView_String with iid() {
+  IVectorView_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVectorView_String with from_com_ptr(p) {
+  IVectorView_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVectorView_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVectorView_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_String::cast(x : T) -> IVectorView_String? {
+  try Some(IVectorView_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -751,7 +1020,6 @@ pub fn IVectorView_String::iter(self : IVectorView_String) -> Iter[String] raise
 ///|
 /// `Windows.Foundation.Collections.IMap`2<String, String>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;string)`): an owned interface pointer.
 /// Represents an associative collection, also known as a map or a dictionary.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -770,6 +1038,12 @@ pub fn IMap_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IMap_String_S
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMap`2` (`IsComInterface` alias).
+pub fn IMap_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMap_String_String {
+  IMap_String_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMap`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMap_String_String::query(obj : @Win32Runtime.ComPtr) -> IMap_String_String raise @Win32Runtime.Win32Failure {
@@ -780,6 +1054,55 @@ pub fn IMap_String_String::query(obj : @Win32Runtime.ComPtr) -> IMap_String_Stri
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMap_String_String::as_com(self : IMap_String_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMap_String_String::as_com_ptr(self : IMap_String_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMap_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMap_String_String with com_iid(_) {
+  IMap_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMap_String_String with com_from_ptr(p) {
+  IMap_String_String::from_com(p)
+}
+
+///|
+#deprecated("use IMap_String_String::iid / IMap_String_String::from_com")
+pub extend IMap_String_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMap_String_String with iid() {
+  IMap_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMap_String_String with from_com_ptr(p) {
+  IMap_String_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMap_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMap_String_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMap_String_String::cast(x : T) -> IMap_String_String? {
+  try Some(IMap_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -885,7 +1208,6 @@ pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32
 ///|
 /// `Windows.Foundation.Collections.IMapView`2<String, String>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`): an owned interface pointer.
 /// Represents an immutable view into a map.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -904,6 +1226,12 @@ pub fn IMapView_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IMapView_
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMapView`2` (`IsComInterface` alias).
+pub fn IMapView_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMapView_String_String {
+  IMapView_String_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMapView`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMapView_String_String::query(obj : @Win32Runtime.ComPtr) -> IMapView_String_String raise @Win32Runtime.Win32Failure {
@@ -914,6 +1242,55 @@ pub fn IMapView_String_String::query(obj : @Win32Runtime.ComPtr) -> IMapView_Str
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMapView_String_String::as_com(self : IMapView_String_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMapView_String_String::as_com_ptr(self : IMapView_String_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMapView_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMapView_String_String with com_iid(_) {
+  IMapView_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMapView_String_String with com_from_ptr(p) {
+  IMapView_String_String::from_com(p)
+}
+
+///|
+#deprecated("use IMapView_String_String::iid / IMapView_String_String::from_com")
+pub extend IMapView_String_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapView_String_String with iid() {
+  IMapView_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapView_String_String with from_com_ptr(p) {
+  IMapView_String_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapView_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMapView_String_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_String::cast(x : T) -> IMapView_String_String? {
+  try Some(IMapView_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -985,7 +1362,6 @@ pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
 ///|
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, String>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)`): an owned interface pointer.
 /// Represents a key-value pair. This is typically used as a constraint type when you need to encapsulate two type parameters into one to satisfy the constraints of another generic interface.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -1004,6 +1380,12 @@ pub fn IKeyValuePair_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IKey
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IKeyValuePair`2` (`IsComInterface` alias).
+pub fn IKeyValuePair_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IKeyValuePair_String_String {
+  IKeyValuePair_String_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IKeyValuePair`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
@@ -1014,6 +1396,55 @@ pub fn IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IKeyVal
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IKeyValuePair_String_String::as_com(self : IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IKeyValuePair_String_String::as_com_ptr(self : IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IKeyValuePair_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IKeyValuePair_String_String with com_iid(_) {
+  IKeyValuePair_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IKeyValuePair_String_String with com_from_ptr(p) {
+  IKeyValuePair_String_String::from_com(p)
+}
+
+///|
+#deprecated("use IKeyValuePair_String_String::iid / IKeyValuePair_String_String::from_com")
+pub extend IKeyValuePair_String_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_String with iid() {
+  IKeyValuePair_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_String with from_com_ptr(p) {
+  IKeyValuePair_String_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IKeyValuePair_String_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_String::cast(x : T) -> IKeyValuePair_String_String? {
+  try Some(IKeyValuePair_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1051,7 +1482,6 @@ pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) ->
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
 /// Exposes an iterator that supports simple iteration over a collection of a specified type.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -1070,6 +1500,12 @@ pub fn IIterable_IKeyValuePair_String_String::from_com(ptr : @Win32Runtime.ComPt
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
+pub fn IIterable_IKeyValuePair_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_String {
+  IIterable_IKeyValuePair_String_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterable_IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
@@ -1080,6 +1516,55 @@ pub fn IIterable_IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) 
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterable_IKeyValuePair_String_String::as_com(self : IIterable_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IIterable_IKeyValuePair_String_String::as_com_ptr(self : IIterable_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IIterable_IKeyValuePair_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterable_IKeyValuePair_String_String with com_iid(_) {
+  IIterable_IKeyValuePair_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterable_IKeyValuePair_String_String with com_from_ptr(p) {
+  IIterable_IKeyValuePair_String_String::from_com(p)
+}
+
+///|
+#deprecated("use IIterable_IKeyValuePair_String_String::iid / IIterable_IKeyValuePair_String_String::from_com")
+pub extend IIterable_IKeyValuePair_String_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_String with iid() {
+  IIterable_IKeyValuePair_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_String with from_com_ptr(p) {
+  IIterable_IKeyValuePair_String_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterable_IKeyValuePair_String_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_String::cast(x : T) -> IIterable_IKeyValuePair_String_String? {
+  try Some(IIterable_IKeyValuePair_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1113,7 +1598,6 @@ pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtim
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
 /// Supports simple iteration over a collection.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -1132,6 +1616,12 @@ pub fn IIterator_IKeyValuePair_String_String::from_com(ptr : @Win32Runtime.ComPt
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IIterator`1` (`IsComInterface` alias).
+pub fn IIterator_IKeyValuePair_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_String {
+  IIterator_IKeyValuePair_String_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IIterator`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterator_IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
@@ -1142,6 +1632,55 @@ pub fn IIterator_IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) 
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterator_IKeyValuePair_String_String::as_com(self : IIterator_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IIterator_IKeyValuePair_String_String::as_com_ptr(self : IIterator_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IIterator_IKeyValuePair_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterator_IKeyValuePair_String_String with com_iid(_) {
+  IIterator_IKeyValuePair_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterator_IKeyValuePair_String_String with com_from_ptr(p) {
+  IIterator_IKeyValuePair_String_String::from_com(p)
+}
+
+///|
+#deprecated("use IIterator_IKeyValuePair_String_String::iid / IIterator_IKeyValuePair_String_String::from_com")
+pub extend IIterator_IKeyValuePair_String_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_String with iid() {
+  IIterator_IKeyValuePair_String_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_String with from_com_ptr(p) {
+  IIterator_IKeyValuePair_String_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterator_IKeyValuePair_String_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_String::cast(x : T) -> IIterator_IKeyValuePair_String_String? {
+  try Some(IIterator_IKeyValuePair_String_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1212,7 +1751,6 @@ pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValu
 ///|
 /// `Windows.Foundation.Collections.IMap`2<String, Object>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Represents an associative collection, also known as a map or a dictionary.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
 pub struct IMap_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1231,6 +1769,12 @@ pub fn IMap_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IMap_String_O
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMap`2` (`IsComInterface` alias).
+pub fn IMap_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMap_String_Object {
+  IMap_String_Object::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMap`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMap_String_Object::query(obj : @Win32Runtime.ComPtr) -> IMap_String_Object raise @Win32Runtime.Win32Failure {
@@ -1241,6 +1785,55 @@ pub fn IMap_String_Object::query(obj : @Win32Runtime.ComPtr) -> IMap_String_Obje
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMap_String_Object::as_com(self : IMap_String_Object) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMap_String_Object::as_com_ptr(self : IMap_String_Object) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMap_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMap_String_Object with com_iid(_) {
+  IMap_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMap_String_Object with com_from_ptr(p) {
+  IMap_String_Object::from_com(p)
+}
+
+///|
+#deprecated("use IMap_String_Object::iid / IMap_String_Object::from_com")
+pub extend IMap_String_Object with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMap_String_Object with iid() {
+  IMap_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMap_String_Object with from_com_ptr(p) {
+  IMap_String_Object::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMap_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMap_String_Object`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMap_String_Object::cast(x : T) -> IMap_String_Object? {
+  try Some(IMap_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1345,7 +1938,6 @@ pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32
 ///|
 /// `Windows.Foundation.Collections.IMapView`2<String, Object>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Represents an immutable view into a map.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
 pub struct IMapView_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1364,6 +1956,12 @@ pub fn IMapView_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IMapView_
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMapView`2` (`IsComInterface` alias).
+pub fn IMapView_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMapView_String_Object {
+  IMapView_String_Object::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMapView`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMapView_String_Object::query(obj : @Win32Runtime.ComPtr) -> IMapView_String_Object raise @Win32Runtime.Win32Failure {
@@ -1374,6 +1972,55 @@ pub fn IMapView_String_Object::query(obj : @Win32Runtime.ComPtr) -> IMapView_Str
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMapView_String_Object::as_com(self : IMapView_String_Object) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMapView_String_Object::as_com_ptr(self : IMapView_String_Object) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMapView_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMapView_String_Object with com_iid(_) {
+  IMapView_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMapView_String_Object with com_from_ptr(p) {
+  IMapView_String_Object::from_com(p)
+}
+
+///|
+#deprecated("use IMapView_String_Object::iid / IMapView_String_Object::from_com")
+pub extend IMapView_String_Object with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapView_String_Object with iid() {
+  IMapView_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapView_String_Object with from_com_ptr(p) {
+  IMapView_String_Object::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapView_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMapView_String_Object`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_Object::cast(x : T) -> IMapView_String_Object? {
+  try Some(IMapView_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1445,7 +2092,6 @@ pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
 ///|
 /// `Windows.Foundation.Collections.IObservableMap`2<String, Object>` (`pinterface({65df2bf5-bf39-41b5-aebc-5a9d865e472b};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Notifies listeners of dynamic changes to a map, such as when items are added or removed.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap`2>
 pub struct IObservableMap_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1464,6 +2110,12 @@ pub fn IObservableMap_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IOb
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IObservableMap`2` (`IsComInterface` alias).
+pub fn IObservableMap_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IObservableMap_String_Object {
+  IObservableMap_String_Object::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IObservableMap`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IObservableMap_String_Object::query(obj : @Win32Runtime.ComPtr) -> IObservableMap_String_Object raise @Win32Runtime.Win32Failure {
@@ -1474,6 +2126,55 @@ pub fn IObservableMap_String_Object::query(obj : @Win32Runtime.ComPtr) -> IObser
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IObservableMap_String_Object::as_com(self : IObservableMap_String_Object) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IObservableMap_String_Object::as_com_ptr(self : IObservableMap_String_Object) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IObservableMap_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IObservableMap_String_Object with com_iid(_) {
+  IObservableMap_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IObservableMap_String_Object with com_from_ptr(p) {
+  IObservableMap_String_Object::from_com(p)
+}
+
+///|
+#deprecated("use IObservableMap_String_Object::iid / IObservableMap_String_Object::from_com")
+pub extend IObservableMap_String_Object with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IObservableMap_String_Object with iid() {
+  IObservableMap_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IObservableMap_String_Object with from_com_ptr(p) {
+  IObservableMap_String_Object::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IObservableMap_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IObservableMap_String_Object`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IObservableMap_String_Object::cast(x : T) -> IObservableMap_String_Object? {
+  try Some(IObservableMap_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1510,7 +2211,6 @@ pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_St
 ///|
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, Object>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Represents a key-value pair. This is typically used as a constraint type when you need to encapsulate two type parameters into one to satisfy the constraints of another generic interface.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
 pub struct IKeyValuePair_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1529,6 +2229,12 @@ pub fn IKeyValuePair_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IKey
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IKeyValuePair`2` (`IsComInterface` alias).
+pub fn IKeyValuePair_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IKeyValuePair_String_Object {
+  IKeyValuePair_String_Object::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IKeyValuePair`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
@@ -1539,6 +2245,55 @@ pub fn IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IKeyVal
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IKeyValuePair_String_Object::as_com(self : IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IKeyValuePair_String_Object::as_com_ptr(self : IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IKeyValuePair_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IKeyValuePair_String_Object with com_iid(_) {
+  IKeyValuePair_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IKeyValuePair_String_Object with com_from_ptr(p) {
+  IKeyValuePair_String_Object::from_com(p)
+}
+
+///|
+#deprecated("use IKeyValuePair_String_Object::iid / IKeyValuePair_String_Object::from_com")
+pub extend IKeyValuePair_String_Object with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_Object with iid() {
+  IKeyValuePair_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_Object with from_com_ptr(p) {
+  IKeyValuePair_String_Object::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IKeyValuePair_String_Object`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_Object::cast(x : T) -> IKeyValuePair_String_Object? {
+  try Some(IKeyValuePair_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1576,7 +2331,6 @@ pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) ->
 ///|
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
 /// Exposes an iterator that supports simple iteration over a collection of a specified type.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
 pub struct IIterable_IKeyValuePair_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1595,6 +2349,12 @@ pub fn IIterable_IKeyValuePair_String_Object::from_com(ptr : @Win32Runtime.ComPt
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
+pub fn IIterable_IKeyValuePair_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_Object {
+  IIterable_IKeyValuePair_String_Object::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterable_IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
@@ -1605,6 +2365,55 @@ pub fn IIterable_IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) 
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterable_IKeyValuePair_String_Object::as_com(self : IIterable_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IIterable_IKeyValuePair_String_Object::as_com_ptr(self : IIterable_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IIterable_IKeyValuePair_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterable_IKeyValuePair_String_Object with com_iid(_) {
+  IIterable_IKeyValuePair_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterable_IKeyValuePair_String_Object with com_from_ptr(p) {
+  IIterable_IKeyValuePair_String_Object::from_com(p)
+}
+
+///|
+#deprecated("use IIterable_IKeyValuePair_String_Object::iid / IIterable_IKeyValuePair_String_Object::from_com")
+pub extend IIterable_IKeyValuePair_String_Object with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_Object with iid() {
+  IIterable_IKeyValuePair_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_Object with from_com_ptr(p) {
+  IIterable_IKeyValuePair_String_Object::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterable_IKeyValuePair_String_Object`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_Object::cast(x : T) -> IIterable_IKeyValuePair_String_Object? {
+  try Some(IIterable_IKeyValuePair_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1638,7 +2447,6 @@ pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtim
 ///|
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
 /// Supports simple iteration over a collection.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
 pub struct IIterator_IKeyValuePair_String_Object {
   priv ptr : @Win32Runtime.ComPtr
@@ -1657,6 +2465,12 @@ pub fn IIterator_IKeyValuePair_String_Object::from_com(ptr : @Win32Runtime.ComPt
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IIterator`1` (`IsComInterface` alias).
+pub fn IIterator_IKeyValuePair_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_Object {
+  IIterator_IKeyValuePair_String_Object::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IIterator`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterator_IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
@@ -1667,6 +2481,55 @@ pub fn IIterator_IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) 
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterator_IKeyValuePair_String_Object::as_com(self : IIterator_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IIterator_IKeyValuePair_String_Object::as_com_ptr(self : IIterator_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IIterator_IKeyValuePair_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterator_IKeyValuePair_String_Object with com_iid(_) {
+  IIterator_IKeyValuePair_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IIterator_IKeyValuePair_String_Object with com_from_ptr(p) {
+  IIterator_IKeyValuePair_String_Object::from_com(p)
+}
+
+///|
+#deprecated("use IIterator_IKeyValuePair_String_Object::iid / IIterator_IKeyValuePair_String_Object::from_com")
+pub extend IIterator_IKeyValuePair_String_Object with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_Object with iid() {
+  IIterator_IKeyValuePair_String_Object::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_Object with from_com_ptr(p) {
+  IIterator_IKeyValuePair_String_Object::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_Object with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IIterator_IKeyValuePair_String_Object`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_Object::cast(x : T) -> IIterator_IKeyValuePair_String_Object? {
+  try Some(IIterator_IKeyValuePair_String_Object::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1737,7 +2600,6 @@ pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValu
 ///|
 /// `Windows.Foundation.Collections.IMapChangedEventArgs`1<String>` (`pinterface({9939f4df-050a-4c0f-aa60-77075f9c4777};string)`): an owned interface pointer.
 /// Provides data for the changed event of a map collection.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs`1>
 pub struct IMapChangedEventArgs_String {
   priv ptr : @Win32Runtime.ComPtr
@@ -1756,6 +2618,12 @@ pub fn IMapChangedEventArgs_String::from_com(ptr : @Win32Runtime.ComPtr) -> IMap
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMapChangedEventArgs`1` (`IsComInterface` alias).
+pub fn IMapChangedEventArgs_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMapChangedEventArgs_String {
+  IMapChangedEventArgs_String::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMapChangedEventArgs`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMapChangedEventArgs_String::query(obj : @Win32Runtime.ComPtr) -> IMapChangedEventArgs_String raise @Win32Runtime.Win32Failure {
@@ -1766,6 +2634,55 @@ pub fn IMapChangedEventArgs_String::query(obj : @Win32Runtime.ComPtr) -> IMapCha
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMapChangedEventArgs_String::as_com(self : IMapChangedEventArgs_String) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMapChangedEventArgs_String::as_com_ptr(self : IMapChangedEventArgs_String) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMapChangedEventArgs_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMapChangedEventArgs_String with com_iid(_) {
+  IMapChangedEventArgs_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMapChangedEventArgs_String with com_from_ptr(p) {
+  IMapChangedEventArgs_String::from_com(p)
+}
+
+///|
+#deprecated("use IMapChangedEventArgs_String::iid / IMapChangedEventArgs_String::from_com")
+pub extend IMapChangedEventArgs_String with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapChangedEventArgs_String with iid() {
+  IMapChangedEventArgs_String::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapChangedEventArgs_String with from_com_ptr(p) {
+  IMapChangedEventArgs_String::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMapChangedEventArgs_String with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMapChangedEventArgs_String`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMapChangedEventArgs_String::cast(x : T) -> IMapChangedEventArgs_String? {
+  try Some(IMapChangedEventArgs_String::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1803,7 +2720,6 @@ pub fn IMapChangedEventArgs_String::key(self : IMapChangedEventArgs_String) -> S
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.ValueSet`.
 /// Implements a map with keys of type **String** and values of type Object. This class prevents non-serializable types from being put into the map.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.valueset>
 pub const VALUE_SET_CLASS : String = "Windows.Foundation.Collections.ValueSet"
 
@@ -1833,7 +2749,6 @@ pub fn value_set_new() -> IPropertySet raise @Win32Runtime.Win32Failure {
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.StringMap`.
 /// An associative collection, also known as a map or a dictionary.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.stringmap>
 pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
 
@@ -1855,7 +2770,6 @@ pub fn string_map_new() -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 ///|
 /// Runtime class name of `Windows.Foundation.Collections.PropertySet`.
 /// Represents a property set, which is a set of PropertyValue objects with string keys.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.propertyset>
 pub const PROPERTY_SET_CLASS : String = "Windows.Foundation.Collections.PropertySet"
 

@@ -1323,6 +1323,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Bitmap with com_from_ptr(p) {
 pub extend ID2D1Bitmap with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap with iid() {
+  ID2D1Bitmap::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap with from_com_ptr(p) {
+  ID2D1Bitmap::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap with as_com_ptr(self) {
   self.ptr
 }
@@ -1537,6 +1552,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Bitmap1 with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Bitmap1::iid / ID2D1Bitmap1::from_com_ptr")
 pub extend ID2D1Bitmap1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap1 with iid() {
+  ID2D1Bitmap1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap1 with from_com_ptr(p) {
+  ID2D1Bitmap1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap1 with as_com_ptr(self) {
@@ -1802,6 +1832,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1CommandList with com_from_ptr(p) {
 pub extend ID2D1CommandList with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1CommandList with iid() {
+  ID2D1CommandList::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1CommandList with from_com_ptr(p) {
+  ID2D1CommandList::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1CommandList with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1CommandList with as_com_ptr(self) {
   self.ptr
 }
@@ -1956,6 +2001,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Device with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Device::iid / ID2D1Device::from_com_ptr")
 pub extend ID2D1Device with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Device with iid() {
+  ID2D1Device::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Device with from_com_ptr(p) {
+  ID2D1Device::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Device with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Device with as_com_ptr(self) {
@@ -2142,6 +2202,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext with com_from_ptr(p) 
 ///|
 #deprecated("use ID2D1DeviceContext::iid / ID2D1DeviceContext::from_com_ptr")
 pub extend ID2D1DeviceContext with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1DeviceContext with iid() {
+  ID2D1DeviceContext::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1DeviceContext with from_com_ptr(p) {
+  ID2D1DeviceContext::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1DeviceContext with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext with as_com_ptr(self) {
@@ -3195,6 +3270,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Effect with com_from_ptr(p) {
 pub extend ID2D1Effect with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Effect with iid() {
+  ID2D1Effect::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Effect with from_com_ptr(p) {
+  ID2D1Effect::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Effect with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Effect with as_com_ptr(self) {
   self.ptr
 }
@@ -3464,6 +3554,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Factory with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Factory::iid / ID2D1Factory::from_com_ptr")
 pub extend ID2D1Factory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory with iid() {
+  ID2D1Factory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory with from_com_ptr(p) {
+  ID2D1Factory::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Factory with as_com_ptr(self) {
@@ -3809,6 +3914,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Factory1 with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Factory1::iid / ID2D1Factory1::from_com_ptr")
 pub extend ID2D1Factory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory1 with iid() {
+  ID2D1Factory1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory1 with from_com_ptr(p) {
+  ID2D1Factory1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Factory1 with as_com_ptr(self) {
@@ -4300,6 +4420,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Geometry with com_from_ptr(p) {
 pub extend ID2D1Geometry with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Geometry with iid() {
+  ID2D1Geometry::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Geometry with from_com_ptr(p) {
+  ID2D1Geometry::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Geometry with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Geometry with as_com_ptr(self) {
   self.ptr
 }
@@ -4647,6 +4782,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1GeometrySink with com_from_ptr(p) {
 pub extend ID2D1GeometrySink with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometrySink with iid() {
+  ID2D1GeometrySink::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometrySink with from_com_ptr(p) {
+  ID2D1GeometrySink::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometrySink with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1GeometrySink with as_com_ptr(self) {
   self.ptr
 }
@@ -4859,6 +5009,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection with com_fro
 pub extend ID2D1GradientStopCollection with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection with iid() {
+  ID2D1GradientStopCollection::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection with from_com_ptr(p) {
+  ID2D1GradientStopCollection::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection with as_com_ptr(self) {
   self.ptr
 }
@@ -5017,6 +5182,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection1 with com_fr
 ///|
 #deprecated("use ID2D1GradientStopCollection1::iid / ID2D1GradientStopCollection1::from_com_ptr")
 pub extend ID2D1GradientStopCollection1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection1 with iid() {
+  ID2D1GradientStopCollection1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection1 with from_com_ptr(p) {
+  ID2D1GradientStopCollection1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection1 with as_com_ptr(self) {
@@ -5209,6 +5389,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1HwndRenderTarget with com_from_ptr(
 ///|
 #deprecated("use ID2D1HwndRenderTarget::iid / ID2D1HwndRenderTarget::from_com_ptr")
 pub extend ID2D1HwndRenderTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1HwndRenderTarget with iid() {
+  ID2D1HwndRenderTarget::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1HwndRenderTarget with from_com_ptr(p) {
+  ID2D1HwndRenderTarget::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1HwndRenderTarget with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1HwndRenderTarget with as_com_ptr(self) {
@@ -5828,6 +6023,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Image with com_from_ptr(p) {
 pub extend ID2D1Image with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Image with iid() {
+  ID2D1Image::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Image with from_com_ptr(p) {
+  ID2D1Image::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Image with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Image with as_com_ptr(self) {
   self.ptr
 }
@@ -5954,6 +6164,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Layer with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1Layer::iid / ID2D1Layer::from_com_ptr")
 pub extend ID2D1Layer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Layer with iid() {
+  ID2D1Layer::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Layer with from_com_ptr(p) {
+  ID2D1Layer::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Layer with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Layer with as_com_ptr(self) {
@@ -6094,6 +6319,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1PathGeometry with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1PathGeometry::iid / ID2D1PathGeometry::from_com_ptr")
 pub extend ID2D1PathGeometry with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1PathGeometry with iid() {
+  ID2D1PathGeometry::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1PathGeometry with from_com_ptr(p) {
+  ID2D1PathGeometry::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1PathGeometry with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1PathGeometry with as_com_ptr(self) {
@@ -6481,6 +6721,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1RenderTarget with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1RenderTarget::iid / ID2D1RenderTarget::from_com_ptr")
 pub extend ID2D1RenderTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1RenderTarget with iid() {
+  ID2D1RenderTarget::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1RenderTarget with from_com_ptr(p) {
+  ID2D1RenderTarget::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1RenderTarget with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1RenderTarget with as_com_ptr(self) {
@@ -7174,6 +7429,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1Resource with com_from_ptr(p) {
 pub extend ID2D1Resource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Resource with iid() {
+  ID2D1Resource::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Resource with from_com_ptr(p) {
+  ID2D1Resource::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1Resource with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1Resource with as_com_ptr(self) {
   self.ptr
 }
@@ -7296,6 +7566,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1SimplifiedGeometrySink with com_fro
 ///|
 #deprecated("use ID2D1SimplifiedGeometrySink::iid / ID2D1SimplifiedGeometrySink::from_com_ptr")
 pub extend ID2D1SimplifiedGeometrySink with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1SimplifiedGeometrySink with iid() {
+  ID2D1SimplifiedGeometrySink::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1SimplifiedGeometrySink with from_com_ptr(p) {
+  ID2D1SimplifiedGeometrySink::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1SimplifiedGeometrySink with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1SimplifiedGeometrySink with as_com_ptr(self) {
@@ -7477,6 +7762,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1SolidColorBrush with com_from_ptr(p
 pub extend ID2D1SolidColorBrush with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID2D1SolidColorBrush with iid() {
+  ID2D1SolidColorBrush::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1SolidColorBrush with from_com_ptr(p) {
+  ID2D1SolidColorBrush::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1SolidColorBrush with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID2D1SolidColorBrush with as_com_ptr(self) {
   self.ptr
 }
@@ -7641,6 +7941,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1StrokeStyle::iid / ID2D1StrokeStyle::from_com_ptr")
 pub extend ID2D1StrokeStyle with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle with iid() {
+  ID2D1StrokeStyle::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle with from_com_ptr(p) {
+  ID2D1StrokeStyle::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle with as_com_ptr(self) {
@@ -7841,6 +8156,21 @@ pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle1 with com_from_ptr(p) {
 ///|
 #deprecated("use ID2D1StrokeStyle1::iid / ID2D1StrokeStyle1::from_com_ptr")
 pub extend ID2D1StrokeStyle1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle1 with iid() {
+  ID2D1StrokeStyle1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle1 with from_com_ptr(p) {
+  ID2D1StrokeStyle1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle1 with as_com_ptr(self) {

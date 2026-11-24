@@ -399,6 +399,7 @@ pub fn IFileDialog::unadvise(Self, UInt32) -> Int32
 pub fn IFileDialog::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IFileDialog
 pub impl @Win32Runtime.ComInterface for IFileDialog
+pub impl @Win32Runtime.IsComInterface for IFileDialog
 
 pub struct IFileOpenDialog {
   // private fields
@@ -442,7 +443,7 @@ pub fn IFileOpenDialog::iid() -> @Win32Runtime.Guid
 pub fn IFileOpenDialog::options(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::put_file_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::put_file_type_index(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
-pub fn IFileOpenDialog::put_file_types(Self, Array[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::put_file_types(Self, ArrayView[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::put_options(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::put_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileOpenDialog::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
@@ -483,6 +484,7 @@ pub fn IFileOpenDialog::unadvise(Self, UInt32) -> Int32
 pub fn IFileOpenDialog::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IFileOpenDialog
 pub impl @Win32Runtime.ComInterface for IFileOpenDialog
+pub impl @Win32Runtime.IsComInterface for IFileOpenDialog
 
 pub struct IFileOperation {
   // private fields
@@ -544,6 +546,7 @@ pub fn IFileOperation::unadvise(Self, UInt32) -> Int32
 pub fn IFileOperation::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IFileOperation
 pub impl @Win32Runtime.ComInterface for IFileOperation
+pub impl @Win32Runtime.IsComInterface for IFileOperation
 
 pub struct IFileSaveDialog {
   // private fields
@@ -583,7 +586,7 @@ pub fn IFileSaveDialog::get_result(Self, UInt64) -> Int32
 pub fn IFileSaveDialog::get_result_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::iid() -> @Win32Runtime.Guid
 pub fn IFileSaveDialog::put_file_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
-pub fn IFileSaveDialog::put_file_types(Self, Array[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_file_types(Self, ArrayView[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::put_options(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::put_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IFileSaveDialog::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
@@ -629,6 +632,7 @@ pub fn IFileSaveDialog::unadvise(Self, UInt32) -> Int32
 pub fn IFileSaveDialog::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IFileSaveDialog
 pub impl @Win32Runtime.ComInterface for IFileSaveDialog
+pub impl @Win32Runtime.IsComInterface for IFileSaveDialog
 
 pub struct IModalWindow {
   // private fields
@@ -652,6 +656,7 @@ pub fn IModalWindow::show(Self, UInt64) -> Int32
 pub fn IModalWindow::show_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IModalWindow
 pub impl @Win32Runtime.ComInterface for IModalWindow
+pub impl @Win32Runtime.IsComInterface for IModalWindow
 
 pub struct IShellItem {
   // private fields
@@ -684,6 +689,7 @@ pub fn IShellItem::raw_ptr(Self) -> UInt64
 pub fn IShellItem::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IShellItem
 pub impl @Win32Runtime.ComInterface for IShellItem
+pub impl @Win32Runtime.IsComInterface for IShellItem
 
 pub struct IShellItem2 {
   // private fields
@@ -742,6 +748,7 @@ pub fn IShellItem2::update(Self, UInt64) -> Int32
 pub fn IShellItem2::update_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IShellItem2
 pub impl @Win32Runtime.ComInterface for IShellItem2
+pub impl @Win32Runtime.IsComInterface for IShellItem2
 
 pub struct IShellItemArray {
   // private fields
@@ -777,6 +784,7 @@ pub fn IShellItemArray::raw_ptr(Self) -> UInt64
 pub fn IShellItemArray::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IShellItemArray
 pub impl @Win32Runtime.ComInterface for IShellItemArray
+pub impl @Win32Runtime.IsComInterface for IShellItemArray
 
 pub struct IShellLinkW {
   // private fields
@@ -842,6 +850,7 @@ pub fn IShellLinkW::set_working_directory_checked(Self, String) -> Unit raise @W
 pub fn IShellLinkW::target_path(Self, flags? : UInt32) -> String raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IShellLinkW
 pub impl @Win32Runtime.ComInterface for IShellLinkW
+pub impl @Win32Runtime.IsComInterface for IShellLinkW
 
 // Type aliases
 

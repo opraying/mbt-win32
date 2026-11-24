@@ -702,7 +702,7 @@ pub fn SafeArray::create_vector(
 
 ///|
 pub fn SafeArray::from_i32_array(
-  arr : Array[Int],
+  arr : ArrayView[Int],
 ) -> SafeArray raise Win32Failure {
   let sa = SafeArray::create_vector(VT_I4, arr.length())
   for i, v in arr {
@@ -713,7 +713,7 @@ pub fn SafeArray::from_i32_array(
 
 ///|
 pub fn SafeArray::from_strings(
-  arr : Array[String],
+  arr : ArrayView[String],
 ) -> SafeArray raise Win32Failure {
   let sa = SafeArray::create_vector(VT_BSTR, arr.length())
   for i, s in arr {

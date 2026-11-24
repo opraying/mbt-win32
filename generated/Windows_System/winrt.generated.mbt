@@ -62,7 +62,6 @@ pub const APP_MEMORY_USAGE_LEVEL_OVER_LIMIT : Int = 3
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `APP_MEMORY_USAGE_LEVEL_*` constants stay for `Int` interop).
 /// An enumeration containing 4 levels of app memory usage: low, medium, high, and overlimit.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.appmemoryusagelevel>
 #derive(Eq, Hash, Debug)
 pub(all) enum AppMemoryUsageLevel {
@@ -168,7 +167,6 @@ pub const PROCESSOR_ARCHITECTURE_UNKNOWN : Int = 65535
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `PROCESSOR_ARCHITECTURE_*` constants stay for `Int` interop).
 /// Specifies the processor architecture supported by an app.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.processorarchitecture>
 #derive(Eq, Hash, Debug)
 pub(all) enum ProcessorArchitecture {
@@ -266,7 +264,6 @@ pub const DISPATCHER_QUEUE_PRIORITY_HIGH : Int = 10
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `DISPATCHER_QUEUE_PRIORITY_*` constants stay for `Int` interop).
 /// Defines the priority levels that can be given to work assigned to a DispatcherQueue.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.dispatcherqueuepriority>
 #derive(Eq, Hash, Debug)
 pub(all) enum DispatcherQueuePriority {
@@ -333,7 +330,6 @@ pub extend DispatcherQueuePriority with Show::{output, to_string}
 ///|
 /// `Windows.System.IDispatcherQueue` {603e88e4-a338-4ffe-a457-a5cfb9ceb899}: an owned interface pointer.
 /// Manages a prioritized queue on which tasks execute in a serial fashion on a thread.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueue>
 pub struct IDispatcherQueue {
   priv ptr : @Win32Runtime.ComPtr
@@ -352,6 +348,12 @@ pub fn IDispatcherQueue::from_com(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueu
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IDispatcherQueue` (`IsComInterface` alias).
+pub fn IDispatcherQueue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueue {
+  IDispatcherQueue::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IDispatcherQueue` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDispatcherQueue::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueue raise @Win32Runtime.Win32Failure {
@@ -362,6 +364,55 @@ pub fn IDispatcherQueue::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueue r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDispatcherQueue::as_com(self : IDispatcherQueue) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IDispatcherQueue::as_com_ptr(self : IDispatcherQueue) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueue with com_iid(_) {
+  IDispatcherQueue::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueue with com_from_ptr(p) {
+  IDispatcherQueue::from_com(p)
+}
+
+///|
+#deprecated("use IDispatcherQueue::iid / IDispatcherQueue::from_com")
+pub extend IDispatcherQueue with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with iid() {
+  IDispatcherQueue::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with from_com_ptr(p) {
+  IDispatcherQueue::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueue`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueue::cast(x : T) -> IDispatcherQueue? {
+  try Some(IDispatcherQueue::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -454,7 +505,6 @@ pub fn IDispatcherQueue::remove_shutdown_completed(self : IDispatcherQueue, toke
 ///|
 /// `Windows.System.IMemoryManagerStatics` {5c6c279c-d7ca-4779-9188-4057219ce64c}: an owned interface pointer.
 /// Provides access to information on an app's memory usage.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics>
 pub struct IMemoryManagerStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -473,6 +523,12 @@ pub fn IMemoryManagerStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryMan
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMemoryManagerStatics` (`IsComInterface` alias).
+pub fn IMemoryManagerStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics {
+  IMemoryManagerStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMemoryManagerStatics::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure {
@@ -483,6 +539,55 @@ pub fn IMemoryManagerStatics::query(obj : @Win32Runtime.ComPtr) -> IMemoryManage
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMemoryManagerStatics::as_com(self : IMemoryManagerStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMemoryManagerStatics::as_com_ptr(self : IMemoryManagerStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics with com_iid(_) {
+  IMemoryManagerStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics with com_from_ptr(p) {
+  IMemoryManagerStatics::from_com(p)
+}
+
+///|
+#deprecated("use IMemoryManagerStatics::iid / IMemoryManagerStatics::from_com")
+pub extend IMemoryManagerStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with iid() {
+  IMemoryManagerStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with from_com_ptr(p) {
+  IMemoryManagerStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics::cast(x : T) -> IMemoryManagerStatics? {
+  try Some(IMemoryManagerStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -594,7 +699,6 @@ pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(self : IMem
 ///|
 /// `Windows.System.IMemoryManagerStatics2` {6eee351f-6d62-423f-9479-b01f9c9f7669}: an owned interface pointer.
 /// Provides access to information on an app's memory usage.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics2>
 pub struct IMemoryManagerStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -613,6 +717,12 @@ pub fn IMemoryManagerStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryMa
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMemoryManagerStatics2` (`IsComInterface` alias).
+pub fn IMemoryManagerStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics2 {
+  IMemoryManagerStatics2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMemoryManagerStatics2::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure {
@@ -623,6 +733,55 @@ pub fn IMemoryManagerStatics2::query(obj : @Win32Runtime.ComPtr) -> IMemoryManag
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMemoryManagerStatics2::as_com(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMemoryManagerStatics2::as_com_ptr(self : IMemoryManagerStatics2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2 with com_iid(_) {
+  IMemoryManagerStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2 with com_from_ptr(p) {
+  IMemoryManagerStatics2::from_com(p)
+}
+
+///|
+#deprecated("use IMemoryManagerStatics2::iid / IMemoryManagerStatics2::from_com")
+pub extend IMemoryManagerStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with iid() {
+  IMemoryManagerStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with from_com_ptr(p) {
+  IMemoryManagerStatics2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics2::cast(x : T) -> IMemoryManagerStatics2? {
+  try Some(IMemoryManagerStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -660,7 +819,6 @@ pub fn IMemoryManagerStatics2::get_process_memory_report(self : IMemoryManagerSt
 ///|
 /// `Windows.System.IMemoryManagerStatics3` {149b59ce-92ad-4e35-89eb-50dfb4c0d91c}: an owned interface pointer.
 /// Provides access to information on an app's memory usage.
-/// - Since: `Windows.Foundation.UniversalApiContract` v2 (Windows 10 1511, build 10586).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics3>
 pub struct IMemoryManagerStatics3 {
   priv ptr : @Win32Runtime.ComPtr
@@ -679,6 +837,12 @@ pub fn IMemoryManagerStatics3::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryMa
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMemoryManagerStatics3` (`IsComInterface` alias).
+pub fn IMemoryManagerStatics3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics3 {
+  IMemoryManagerStatics3::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics3` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMemoryManagerStatics3::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure {
@@ -689,6 +853,55 @@ pub fn IMemoryManagerStatics3::query(obj : @Win32Runtime.ComPtr) -> IMemoryManag
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMemoryManagerStatics3::as_com(self : IMemoryManagerStatics3) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMemoryManagerStatics3::as_com_ptr(self : IMemoryManagerStatics3) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics3 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3 with com_iid(_) {
+  IMemoryManagerStatics3::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3 with com_from_ptr(p) {
+  IMemoryManagerStatics3::from_com(p)
+}
+
+///|
+#deprecated("use IMemoryManagerStatics3::iid / IMemoryManagerStatics3::from_com")
+pub extend IMemoryManagerStatics3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with iid() {
+  IMemoryManagerStatics3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with from_com_ptr(p) {
+  IMemoryManagerStatics3::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics3`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics3::cast(x : T) -> IMemoryManagerStatics3? {
+  try Some(IMemoryManagerStatics3::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -715,7 +928,6 @@ pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(self : IMemoryMana
 ///|
 /// `Windows.System.IMemoryManagerStatics4` {c5a94828-e84e-4886-8a0d-44b3190e3b72}: an owned interface pointer.
 /// Provides access to information on an app's memory usage.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.imemorymanagerstatics4>
 pub struct IMemoryManagerStatics4 {
   priv ptr : @Win32Runtime.ComPtr
@@ -734,6 +946,12 @@ pub fn IMemoryManagerStatics4::from_com(ptr : @Win32Runtime.ComPtr) -> IMemoryMa
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IMemoryManagerStatics4` (`IsComInterface` alias).
+pub fn IMemoryManagerStatics4::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMemoryManagerStatics4 {
+  IMemoryManagerStatics4::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IMemoryManagerStatics4` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMemoryManagerStatics4::query(obj : @Win32Runtime.ComPtr) -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure {
@@ -744,6 +962,55 @@ pub fn IMemoryManagerStatics4::query(obj : @Win32Runtime.ComPtr) -> IMemoryManag
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMemoryManagerStatics4::as_com(self : IMemoryManagerStatics4) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IMemoryManagerStatics4::as_com_ptr(self : IMemoryManagerStatics4) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics4 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4 with com_iid(_) {
+  IMemoryManagerStatics4::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4 with com_from_ptr(p) {
+  IMemoryManagerStatics4::from_com(p)
+}
+
+///|
+#deprecated("use IMemoryManagerStatics4::iid / IMemoryManagerStatics4::from_com")
+pub extend IMemoryManagerStatics4 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with iid() {
+  IMemoryManagerStatics4::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with from_com_ptr(p) {
+  IMemoryManagerStatics4::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IMemoryManagerStatics4`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics4::cast(x : T) -> IMemoryManagerStatics4? {
+  try Some(IMemoryManagerStatics4::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -770,7 +1037,6 @@ pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(self : IMemoryMan
 ///|
 /// `Windows.System.IDispatcherQueueStatics` {a96d83d7-9371-4517-9245-d0824ac12c74}: an owned interface pointer.
 /// Manages a prioritized queue on which tasks execute in a serial fashion on a thread.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuestatics>
 pub struct IDispatcherQueueStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -789,6 +1055,12 @@ pub fn IDispatcherQueueStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IDispatc
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IDispatcherQueueStatics` (`IsComInterface` alias).
+pub fn IDispatcherQueueStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueStatics {
+  IDispatcherQueueStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IDispatcherQueueStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDispatcherQueueStatics::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure {
@@ -799,6 +1071,55 @@ pub fn IDispatcherQueueStatics::query(obj : @Win32Runtime.ComPtr) -> IDispatcher
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDispatcherQueueStatics::as_com(self : IDispatcherQueueStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IDispatcherQueueStatics::as_com_ptr(self : IDispatcherQueueStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics with com_iid(_) {
+  IDispatcherQueueStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics with com_from_ptr(p) {
+  IDispatcherQueueStatics::from_com(p)
+}
+
+///|
+#deprecated("use IDispatcherQueueStatics::iid / IDispatcherQueueStatics::from_com")
+pub extend IDispatcherQueueStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with iid() {
+  IDispatcherQueueStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with from_com_ptr(p) {
+  IDispatcherQueueStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueueStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueStatics::cast(x : T) -> IDispatcherQueueStatics? {
+  try Some(IDispatcherQueueStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -825,7 +1146,6 @@ pub fn IDispatcherQueueStatics::get_for_current_thread(self : IDispatcherQueueSt
 ///|
 /// `Windows.System.IDispatcherQueueController` {22f34e66-50db-4e36-a98d-61c01b384d20}: an owned interface pointer.
 /// Manages the lifetime of a DispatcherQueue. Provides methods to create and shutdown the **DispatcherQueue**.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller>
 pub struct IDispatcherQueueController {
   priv ptr : @Win32Runtime.ComPtr
@@ -844,6 +1164,12 @@ pub fn IDispatcherQueueController::from_com(ptr : @Win32Runtime.ComPtr) -> IDisp
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IDispatcherQueueController` (`IsComInterface` alias).
+pub fn IDispatcherQueueController::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueController {
+  IDispatcherQueueController::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IDispatcherQueueController` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDispatcherQueueController::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure {
@@ -854,6 +1180,55 @@ pub fn IDispatcherQueueController::query(obj : @Win32Runtime.ComPtr) -> IDispatc
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDispatcherQueueController::as_com(self : IDispatcherQueueController) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IDispatcherQueueController::as_com_ptr(self : IDispatcherQueueController) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueController with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueController with com_iid(_) {
+  IDispatcherQueueController::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueController with com_from_ptr(p) {
+  IDispatcherQueueController::from_com(p)
+}
+
+///|
+#deprecated("use IDispatcherQueueController::iid / IDispatcherQueueController::from_com")
+pub extend IDispatcherQueueController with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with iid() {
+  IDispatcherQueueController::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with from_com_ptr(p) {
+  IDispatcherQueueController::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueueController`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueController::cast(x : T) -> IDispatcherQueueController? {
+  try Some(IDispatcherQueueController::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -877,11 +1252,22 @@ pub fn IDispatcherQueueController::dispatcher_queue(self : IDispatcherQueueContr
 /// `IDispatcherQueueController::ShutdownQueueAsync` (vtable slot 7).
 /// Stops the **DispatcherQueue** associated with this **DispatcherQueueController**. Shuts down the thread if the **DispatcherQueueController** was created by **CreateOnDedicatedThread**.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.shutdownqueueasync>
-pub fn IDispatcherQueueController::shutdown_queue_async(self : IDispatcherQueueController) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IDispatcherQueueController::shutdown_queue_op(self : IDispatcherQueueController) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+}
+
+///|
+/// Await `IDispatcherQueueController::ShutdownQueueAsync` (`IDispatcherQueueController::shutdown_queue_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Stops the **DispatcherQueue** associated with this **DispatcherQueueController**. Shuts down the thread if the **DispatcherQueueController** was created by **CreateOnDedicatedThread**.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontroller.shutdownqueueasync>
+pub async fn IDispatcherQueueController::shutdown_queue_async(self : IDispatcherQueueController) -> Unit {
+  let w_op = self.shutdown_queue_op()
+  defer w_op.release()
+  @Win32Runtime.wait_async(w_op)
 }
 
 ///|
@@ -898,7 +1284,6 @@ pub fn IDispatcherQueueController::shutdown_queue_async_completed_handler_iid() 
 ///|
 /// `Windows.System.IDispatcherQueueControllerStatics` {0a6c98e0-5198-49a2-a313-3f70d1f13c27}: an owned interface pointer.
 /// Manages the lifetime of a DispatcherQueue. Provides methods to create and shutdown the **DispatcherQueue**.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.idispatcherqueuecontrollerstatics>
 pub struct IDispatcherQueueControllerStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -917,6 +1302,12 @@ pub fn IDispatcherQueueControllerStatics::from_com(ptr : @Win32Runtime.ComPtr) -
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IDispatcherQueueControllerStatics` (`IsComInterface` alias).
+pub fn IDispatcherQueueControllerStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDispatcherQueueControllerStatics {
+  IDispatcherQueueControllerStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IDispatcherQueueControllerStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDispatcherQueueControllerStatics::query(obj : @Win32Runtime.ComPtr) -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure {
@@ -927,6 +1318,55 @@ pub fn IDispatcherQueueControllerStatics::query(obj : @Win32Runtime.ComPtr) -> I
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDispatcherQueueControllerStatics::as_com(self : IDispatcherQueueControllerStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IDispatcherQueueControllerStatics::as_com_ptr(self : IDispatcherQueueControllerStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueControllerStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics with com_iid(_) {
+  IDispatcherQueueControllerStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics with com_from_ptr(p) {
+  IDispatcherQueueControllerStatics::from_com(p)
+}
+
+///|
+#deprecated("use IDispatcherQueueControllerStatics::iid / IDispatcherQueueControllerStatics::from_com")
+pub extend IDispatcherQueueControllerStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with iid() {
+  IDispatcherQueueControllerStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with from_com_ptr(p) {
+  IDispatcherQueueControllerStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IDispatcherQueueControllerStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueControllerStatics::cast(x : T) -> IDispatcherQueueControllerStatics? {
+  try Some(IDispatcherQueueControllerStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -953,7 +1393,6 @@ pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(self : IDis
 ///|
 /// Runtime class name of `Windows.System.MemoryManager`.
 /// Provides access to information on an app's memory usage.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.memorymanager>
 pub const MEMORY_MANAGER_CLASS : String = "Windows.System.MemoryManager"
 
@@ -964,28 +1403,24 @@ pub const MEMORY_MANAGER_SIG : String = "rc(Windows.System.MemoryManager;)"
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn memory_manager_statics() -> IMemoryManagerStatics raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics::iid()))
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics3`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v2 (Windows 10 1511, build 10586).
 pub fn memory_manager_statics3() -> IMemoryManagerStatics3 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics3::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics3::iid()))
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics4`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 pub fn memory_manager_statics4() -> IMemoryManagerStatics4 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics4::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics4::iid()))
 }
 
 ///|
 /// `MemoryManager` statics (`IMemoryManagerStatics2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn memory_manager_statics2() -> IMemoryManagerStatics2 raise @Win32Runtime.Win32Failure {
   IMemoryManagerStatics2::from_com(@Roapi.ro_get_activation_factory(MEMORY_MANAGER_CLASS, IMemoryManagerStatics2::iid()))
 }
@@ -997,7 +1432,6 @@ pub fn memory_manager_statics2() -> IMemoryManagerStatics2 raise @Win32Runtime.W
 ///|
 /// Runtime class name of `Windows.System.DispatcherQueue`.
 /// Manages a prioritized queue on which tasks execute in a serial fashion on a thread.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.dispatcherqueue>
 pub const DISPATCHER_QUEUE_CLASS : String = "Windows.System.DispatcherQueue"
 
@@ -1014,7 +1448,6 @@ pub fn dispatcher_queue_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `DispatcherQueue` statics (`IDispatcherQueueStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 pub fn dispatcher_queue_statics() -> IDispatcherQueueStatics raise @Win32Runtime.Win32Failure {
   IDispatcherQueueStatics::from_com(@Roapi.ro_get_activation_factory(DISPATCHER_QUEUE_CLASS, IDispatcherQueueStatics::iid()))
 }
@@ -1026,7 +1459,6 @@ pub fn dispatcher_queue_statics() -> IDispatcherQueueStatics raise @Win32Runtime
 ///|
 /// Runtime class name of `Windows.System.DispatcherQueueController`.
 /// Manages the lifetime of a DispatcherQueue. Provides methods to create and shutdown the **DispatcherQueue**.
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.dispatcherqueuecontroller>
 pub const DISPATCHER_QUEUE_CONTROLLER_CLASS : String = "Windows.System.DispatcherQueueController"
 
@@ -1043,7 +1475,6 @@ pub fn dispatcher_queue_controller_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `DispatcherQueueController` statics (`IDispatcherQueueControllerStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v5 (Windows 10 1709, build 16299).
 pub fn dispatcher_queue_controller_statics() -> IDispatcherQueueControllerStatics raise @Win32Runtime.Win32Failure {
   IDispatcherQueueControllerStatics::from_com(@Roapi.ro_get_activation_factory(DISPATCHER_QUEUE_CONTROLLER_CLASS, IDispatcherQueueControllerStatics::iid()))
 }

@@ -219,7 +219,15 @@ pub fn create_device(UInt64, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @
 
 pub fn create_device2(UInt64, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
+pub fn[T : @Win32Runtime.IsComInterface] create_device2_as(rendering_device? : UInt64) -> T raise @Win32Runtime.Win32Failure
+
 pub fn create_device3(UInt64, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn[T : @Win32Runtime.IsComInterface] create_device3_as(rendering_device? : UInt64) -> T raise @Win32Runtime.Win32Failure
+
+pub fn[T : @Win32Runtime.IsComInterface] create_device_as(UInt64) -> T raise @Win32Runtime.Win32Failure
+
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(dxgi_device? : UInt64) -> T raise @Win32Runtime.Win32Failure
 
 pub fn iid_id_composition_clip() -> @Win32Runtime.Guid
 
@@ -280,6 +288,7 @@ pub fn IDCompositionClip::raw_ptr(Self) -> UInt64
 pub fn IDCompositionClip::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IDCompositionClip
 pub impl @Win32Runtime.ComInterface for IDCompositionClip
+pub impl @Win32Runtime.IsComInterface for IDCompositionClip
 
 pub struct IDCompositionDesktopDevice {
   // private fields
@@ -350,6 +359,7 @@ pub fn IDCompositionDesktopDevice::wait_for_commit_completion(Self) -> Int32
 pub fn IDCompositionDesktopDevice::wait_for_commit_completion_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionDesktopDevice
 pub impl @Win32Runtime.ComInterface for IDCompositionDesktopDevice
+pub impl @Win32Runtime.IsComInterface for IDCompositionDesktopDevice
 
 pub struct IDCompositionDevice {
   // private fields
@@ -419,6 +429,7 @@ pub fn IDCompositionDevice::wait_for_commit_completion(Self) -> Int32
 pub fn IDCompositionDevice::wait_for_commit_completion_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice
 pub impl @Win32Runtime.ComInterface for IDCompositionDevice
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice
 
 pub struct IDCompositionDevice2 {
   // private fields
@@ -482,6 +493,7 @@ pub fn IDCompositionDevice2::wait_for_commit_completion(Self) -> Int32
 pub fn IDCompositionDevice2::wait_for_commit_completion_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice2
 pub impl @Win32Runtime.ComInterface for IDCompositionDevice2
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice2
 
 pub struct IDCompositionDevice3 {
   // private fields
@@ -572,6 +584,7 @@ pub fn IDCompositionDevice3::wait_for_commit_completion(Self) -> Int32
 pub fn IDCompositionDevice3::wait_for_commit_completion_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice3
 pub impl @Win32Runtime.ComInterface for IDCompositionDevice3
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice3
 
 pub struct IDCompositionEffect {
   // private fields
@@ -593,6 +606,7 @@ pub fn IDCompositionEffect::raw_ptr(Self) -> UInt64
 pub fn IDCompositionEffect::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IDCompositionEffect
 pub impl @Win32Runtime.ComInterface for IDCompositionEffect
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffect
 
 pub struct IDCompositionEffectGroup {
   // private fields
@@ -621,6 +635,7 @@ pub fn IDCompositionEffectGroup::set_transform3d_checked(Self, IDCompositionTran
 pub fn IDCompositionEffectGroup::to_id_composition_effect(Self) -> IDCompositionEffect
 pub impl @Win32Runtime.AsComPtr for IDCompositionEffectGroup
 pub impl @Win32Runtime.ComInterface for IDCompositionEffectGroup
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffectGroup
 
 pub struct IDCompositionGaussianBlurEffect {
   // private fields
@@ -650,6 +665,7 @@ pub fn IDCompositionGaussianBlurEffect::set_standard_deviation_v5(Self, Float) -
 pub fn IDCompositionGaussianBlurEffect::set_standard_deviation_v5_checked(Self, Float) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionGaussianBlurEffect
 pub impl @Win32Runtime.ComInterface for IDCompositionGaussianBlurEffect
+pub impl @Win32Runtime.IsComInterface for IDCompositionGaussianBlurEffect
 
 pub struct IDCompositionRectangleClip {
   // private fields
@@ -720,6 +736,7 @@ pub fn IDCompositionRectangleClip::set_top_v6_checked(Self, Float) -> Unit raise
 pub fn IDCompositionRectangleClip::to_id_composition_clip(Self) -> IDCompositionClip
 pub impl @Win32Runtime.AsComPtr for IDCompositionRectangleClip
 pub impl @Win32Runtime.ComInterface for IDCompositionRectangleClip
+pub impl @Win32Runtime.IsComInterface for IDCompositionRectangleClip
 
 pub struct IDCompositionSurface {
   // private fields
@@ -752,6 +769,7 @@ pub fn IDCompositionSurface::suspend_draw(Self) -> Int32
 pub fn IDCompositionSurface::suspend_draw_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionSurface
 pub impl @Win32Runtime.ComInterface for IDCompositionSurface
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurface
 
 pub struct IDCompositionSurfaceFactory {
   // private fields
@@ -777,6 +795,7 @@ pub fn IDCompositionSurfaceFactory::raw_ptr(Self) -> UInt64
 pub fn IDCompositionSurfaceFactory::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IDCompositionSurfaceFactory
 pub impl @Win32Runtime.ComInterface for IDCompositionSurfaceFactory
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurfaceFactory
 
 pub struct IDCompositionTarget {
   // private fields
@@ -800,6 +819,7 @@ pub fn IDCompositionTarget::set_root(Self, UInt64) -> Int32
 pub fn IDCompositionTarget::set_root_checked(Self, IDCompositionVisual) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionTarget
 pub impl @Win32Runtime.ComInterface for IDCompositionTarget
+pub impl @Win32Runtime.IsComInterface for IDCompositionTarget
 
 pub struct IDCompositionTransform {
   // private fields
@@ -822,6 +842,7 @@ pub fn IDCompositionTransform::release(Self) -> UInt32
 pub fn IDCompositionTransform::to_id_composition_transform3d(Self) -> IDCompositionTransform3D
 pub impl @Win32Runtime.AsComPtr for IDCompositionTransform
 pub impl @Win32Runtime.ComInterface for IDCompositionTransform
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform
 
 pub struct IDCompositionTransform3D {
   // private fields
@@ -844,6 +865,7 @@ pub fn IDCompositionTransform3D::release(Self) -> UInt32
 pub fn IDCompositionTransform3D::to_id_composition_effect(Self) -> IDCompositionEffect
 pub impl @Win32Runtime.AsComPtr for IDCompositionTransform3D
 pub impl @Win32Runtime.ComInterface for IDCompositionTransform3D
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform3D
 
 pub struct IDCompositionVirtualSurface {
   // private fields
@@ -880,6 +902,7 @@ pub fn IDCompositionVirtualSurface::trim(Self, UInt64, UInt32) -> Int32
 pub fn IDCompositionVirtualSurface::trim_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionVirtualSurface
 pub impl @Win32Runtime.ComInterface for IDCompositionVirtualSurface
+pub impl @Win32Runtime.IsComInterface for IDCompositionVirtualSurface
 
 pub struct IDCompositionVisual {
   // private fields
@@ -936,6 +959,7 @@ pub fn IDCompositionVisual::set_transform_v8(Self, UInt64) -> Int32
 pub fn IDCompositionVisual::set_transform_v8_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual
 pub impl @Win32Runtime.ComInterface for IDCompositionVisual
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual
 
 pub struct IDCompositionVisual2 {
   // private fields
@@ -997,6 +1021,7 @@ pub fn IDCompositionVisual2::set_transform_v8_checked(Self, UInt64) -> Unit rais
 pub fn IDCompositionVisual2::to_id_composition_visual(Self) -> IDCompositionVisual
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual2
 pub impl @Win32Runtime.ComInterface for IDCompositionVisual2
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual2
 
 pub struct IDCompositionVisual3 {
   // private fields
@@ -1083,6 +1108,7 @@ pub fn IDCompositionVisual3::set_visible_checked(Self, Bool) -> Unit raise @Win3
 pub fn IDCompositionVisual3::to_id_composition_visual(Self) -> IDCompositionVisual
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual3
 pub impl @Win32Runtime.ComInterface for IDCompositionVisual3
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual3
 
 // Type aliases
 

@@ -438,6 +438,21 @@ pub impl @Win32Runtime.ComInterface for IDataObject with com_from_ptr(p) {
 pub extend IDataObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDataObject with iid() {
+  IDataObject::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDataObject with from_com_ptr(p) {
+  IDataObject::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDataObject with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDataObject with as_com_ptr(self) {
   self.ptr
 }
@@ -704,6 +719,21 @@ pub impl @Win32Runtime.ComInterface for IDropSource with com_from_ptr(p) {
 pub extend IDropSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDropSource with iid() {
+  IDropSource::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDropSource with from_com_ptr(p) {
+  IDropSource::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDropSource with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDropSource with as_com_ptr(self) {
   self.ptr
 }
@@ -846,6 +876,21 @@ pub impl @Win32Runtime.ComInterface for IDropTarget with com_from_ptr(p) {
 ///|
 #deprecated("use IDropTarget::iid / IDropTarget::from_com_ptr")
 pub extend IDropTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDropTarget with iid() {
+  IDropTarget::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDropTarget with from_com_ptr(p) {
+  IDropTarget::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDropTarget with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDropTarget with as_com_ptr(self) {
@@ -1025,6 +1070,21 @@ pub impl @Win32Runtime.ComInterface for IEnumFORMATETC with com_from_ptr(p) {
 pub extend IEnumFORMATETC with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with iid() {
+  IEnumFORMATETC::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with from_com_ptr(p) {
+  IEnumFORMATETC::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IEnumFORMATETC with as_com_ptr(self) {
   self.ptr
 }
@@ -1200,6 +1260,21 @@ pub impl @Win32Runtime.ComInterface for ISequentialStream with com_from_ptr(p) {
 pub extend ISequentialStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ISequentialStream with iid() {
+  ISequentialStream::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ISequentialStream with from_com_ptr(p) {
+  ISequentialStream::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ISequentialStream with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ISequentialStream with as_com_ptr(self) {
   self.ptr
 }
@@ -1342,6 +1417,21 @@ pub impl @Win32Runtime.ComInterface for IStream with com_from_ptr(p) {
 ///|
 #deprecated("use IStream::iid / IStream::from_com_ptr")
 pub extend IStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IStream with iid() {
+  IStream::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IStream with from_com_ptr(p) {
+  IStream::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IStream with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IStream with as_com_ptr(self) {

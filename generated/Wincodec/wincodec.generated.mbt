@@ -678,6 +678,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmap with com_from_ptr(p) {
 pub extend IWICBitmap with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmap with iid() {
+  IWICBitmap::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmap with from_com_ptr(p) {
+  IWICBitmap::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmap with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmap with as_com_ptr(self) {
   self.ptr
 }
@@ -917,6 +932,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapDecoder with com_from_ptr(p) {
 ///|
 #deprecated("use IWICBitmapDecoder::iid / IWICBitmapDecoder::from_com_ptr")
 pub extend IWICBitmapDecoder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapDecoder with iid() {
+  IWICBitmapDecoder::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapDecoder with from_com_ptr(p) {
+  IWICBitmapDecoder::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapDecoder with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapDecoder with as_com_ptr(self) {
@@ -1213,6 +1243,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapEncoder with com_from_ptr(p) {
 pub extend IWICBitmapEncoder with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapEncoder with iid() {
+  IWICBitmapEncoder::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapEncoder with from_com_ptr(p) {
+  IWICBitmapEncoder::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapEncoder with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapEncoder with as_com_ptr(self) {
   self.ptr
 }
@@ -1480,6 +1525,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapFrameDecode with com_from_ptr(
 pub extend IWICBitmapFrameDecode with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapFrameDecode with iid() {
+  IWICBitmapFrameDecode::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapFrameDecode with from_com_ptr(p) {
+  IWICBitmapFrameDecode::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapFrameDecode with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapFrameDecode with as_com_ptr(self) {
   self.ptr
 }
@@ -1723,6 +1783,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapFrameEncode with com_from_ptr(
 ///|
 #deprecated("use IWICBitmapFrameEncode::iid / IWICBitmapFrameEncode::from_com_ptr")
 pub extend IWICBitmapFrameEncode with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapFrameEncode with iid() {
+  IWICBitmapFrameEncode::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapFrameEncode with from_com_ptr(p) {
+  IWICBitmapFrameEncode::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapFrameEncode with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapFrameEncode with as_com_ptr(self) {
@@ -2002,6 +2077,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapLock with com_from_ptr(p) {
 pub extend IWICBitmapLock with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapLock with iid() {
+  IWICBitmapLock::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapLock with from_com_ptr(p) {
+  IWICBitmapLock::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapLock with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapLock with as_com_ptr(self) {
   self.ptr
 }
@@ -2183,6 +2273,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapScaler with com_from_ptr(p) {
 ///|
 #deprecated("use IWICBitmapScaler::iid / IWICBitmapScaler::from_com_ptr")
 pub extend IWICBitmapScaler with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapScaler with iid() {
+  IWICBitmapScaler::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapScaler with from_com_ptr(p) {
+  IWICBitmapScaler::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapScaler with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapScaler with as_com_ptr(self) {
@@ -2394,6 +2499,21 @@ pub impl @Win32Runtime.ComInterface for IWICBitmapSource with com_from_ptr(p) {
 pub extend IWICBitmapSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapSource with iid() {
+  IWICBitmapSource::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapSource with from_com_ptr(p) {
+  IWICBitmapSource::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICBitmapSource with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICBitmapSource with as_com_ptr(self) {
   self.ptr
 }
@@ -2590,6 +2710,21 @@ pub impl @Win32Runtime.ComInterface for IWICFormatConverter with com_from_ptr(p)
 ///|
 #deprecated("use IWICFormatConverter::iid / IWICFormatConverter::from_com_ptr")
 pub extend IWICFormatConverter with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICFormatConverter with iid() {
+  IWICFormatConverter::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICFormatConverter with from_com_ptr(p) {
+  IWICFormatConverter::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICFormatConverter with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWICFormatConverter with as_com_ptr(self) {
@@ -2816,6 +2951,21 @@ pub impl @Win32Runtime.ComInterface for IWICImagingFactory with com_from_ptr(p) 
 ///|
 #deprecated("use IWICImagingFactory::iid / IWICImagingFactory::from_com_ptr")
 pub extend IWICImagingFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICImagingFactory with iid() {
+  IWICImagingFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICImagingFactory with from_com_ptr(p) {
+  IWICImagingFactory::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICImagingFactory with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWICImagingFactory with as_com_ptr(self) {
@@ -3366,6 +3516,21 @@ pub impl @Win32Runtime.ComInterface for IWICImagingFactory2 with com_from_ptr(p)
 pub extend IWICImagingFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICImagingFactory2 with iid() {
+  IWICImagingFactory2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICImagingFactory2 with from_com_ptr(p) {
+  IWICImagingFactory2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICImagingFactory2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICImagingFactory2 with as_com_ptr(self) {
   self.ptr
 }
@@ -3887,6 +4052,21 @@ pub impl @Win32Runtime.ComInterface for IWICMetadataQueryReader with com_from_pt
 pub extend IWICMetadataQueryReader with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IWICMetadataQueryReader with iid() {
+  IWICMetadataQueryReader::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICMetadataQueryReader with from_com_ptr(p) {
+  IWICMetadataQueryReader::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICMetadataQueryReader with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IWICMetadataQueryReader with as_com_ptr(self) {
   self.ptr
 }
@@ -4065,6 +4245,21 @@ pub impl @Win32Runtime.ComInterface for IWICStream with com_from_ptr(p) {
 ///|
 #deprecated("use IWICStream::iid / IWICStream::from_com_ptr")
 pub extend IWICStream with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICStream with iid() {
+  IWICStream::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICStream with from_com_ptr(p) {
+  IWICStream::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWICStream with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWICStream with as_com_ptr(self) {

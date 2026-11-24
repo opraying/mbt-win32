@@ -192,3 +192,45 @@ test "Dwrite Wave 22 parallel ThreadPool batch shaper parity & error handling" {
     0x80070057U.reinterpret_as_int(),
   )
 }
+
+///|
+#cfg(not(platform="windows"))
+fn check_dwrite_create_factory_as() -> Unit raise {
+  let r0 = try {
+    let f : IDWriteFactory = create_factory_as(DWRITE_FACTORY_TYPE_SHARED)
+    ignore(f.release())
+    false
+  } catch {
+    _ => true
+  }
+  let r5 = try {
+    let f : IDWriteFactory5 = create_factory_as(DWRITE_FACTORY_TYPE_SHARED)
+    ignore(f.release())
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(r0 && r5)
+}
+
+///|
+#cfg(platform="windows")
+fn check_dwrite_create_factory_as() -> Unit raise {
+  let f0 : IDWriteFactory = create_factory_as(DWRITE_FACTORY_TYPE_SHARED) catch {
+    e => abort("Dwrite::create_factory_as[IDWriteFactory] failed: \{e}")
+  }
+  assert_false(f0.as_com_ptr().is_null())
+  ignore(f0.release())
+  let f5 : IDWriteFactory5 = create_factory_as(DWRITE_FACTORY_TYPE_SHARED) catch {
+    e => abort("Dwrite::create_factory_as[IDWriteFactory5] failed: \{e}")
+  }
+  assert_false(f5.as_com_ptr().is_null())
+  ignore(f5.release())
+}
+
+///|
+test "Dwrite IsComInterface + create_factory_as" {
+  assert_eq(IDWriteFactory::iid(), iid_id_write_factory())
+  assert_eq(IDWriteFactory5::iid(), iid_id_write_factory5())
+  check_dwrite_create_factory_as()
+}

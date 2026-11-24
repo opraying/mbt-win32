@@ -177,11 +177,11 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     // WinRT IAsyncOperation<StorageFolder>: typed wait, completion callback
     // (runs on a pool thread under the GIL) and cancel-before-completion.
     for _ in 0..<10 {
-      let op = folder_statics.get_folder_from_path_async(temp_dir)
+      let op = folder_statics.get_folder_from_path_op(temp_dir)
       let folder = op.wait(timeout_ms=10000)
       folder.release()
       op.release()
-      let cb = folder_statics.get_folder_from_path_async(temp_dir)
+      let cb = folder_statics.get_folder_from_path_op(temp_dir)
       let fired : Ref[Int] = { val: 0 }
       cb.on_completed(r => {
         match r {
@@ -199,7 +199,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
       if fired.val != 1 {
         abort("on_completed fired \{fired.val} times")
       }
-      let dropped = folder_statics.get_folder_from_path_async(temp_dir)
+      let dropped = folder_statics.get_folder_from_path_op(temp_dir)
       dropped.cancel()
       dropped.release()
     }

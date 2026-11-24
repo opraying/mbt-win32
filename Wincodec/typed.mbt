@@ -282,14 +282,21 @@ pub fn IWICBitmap::read_pixel_u32(
 }
 
 ///|
-/// Create an `IWICImagingFactory` via `CoCreateInstance(CLSID_WICImagingFactory, CLSCTX_INPROC_SERVER)`.
-pub fn create_imaging_factory() -> IWICImagingFactory raise @Win32Runtime.Win32Failure {
+/// Create a typed WIC imaging factory interface `T` (e.g. `IWICImagingFactory`)
+/// via `CoCreateInstance(CLSID_WICImagingFactory, CLSCTX_INPROC_SERVER)`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as() -> T raise @Win32Runtime.Win32Failure {
   let ptr = @Win32Runtime.co_create_instance(
     clsid_wic_imaging_factory(),
-    iid_iwic_imaging_factory(),
+    T::iid(),
     clsctx=@Win32Runtime.CLSCTX_INPROC_SERVER,
   )
-  IWICImagingFactory::from_com_ptr(ptr)
+  T::from_com_ptr(ptr)
+}
+
+///|
+/// Create an `IWICImagingFactory` via `CoCreateInstance(CLSID_WICImagingFactory, CLSCTX_INPROC_SERVER)`.
+pub fn create_imaging_factory() -> IWICImagingFactory raise @Win32Runtime.Win32Failure {
+  create_factory_as()
 }
 
 ///|

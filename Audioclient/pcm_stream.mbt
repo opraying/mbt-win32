@@ -300,10 +300,10 @@ pub fn PcmOutputStream::push_f32_samples(
 }
 
 ///|
-/// Convenience helper pushing an `Array[Float]` of interleaved samples.
+/// Convenience helper pushing an `ArrayView[Float]` of interleaved samples.
 pub fn PcmOutputStream::push_f32_array(
   self : PcmOutputStream,
-  samples : Array[Float],
+  samples : ArrayView[Float],
 ) -> Int raise @Win32Runtime.Win32Failure {
   let fixed = FixedArray::makei(samples.length(), i => samples[i])
   self.push_f32_samples(fixed)

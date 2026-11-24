@@ -94,6 +94,41 @@ pub fn create_device3(
 }
 
 ///|
+/// Create a typed DirectComposition factory/device interface `T`
+/// (e.g. `IDCompositionDevice`) via `DCompositionCreateDevice`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(
+  dxgi_device? : UInt64 = 0UL,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_device(dxgi_device, T::iid()))
+}
+
+///|
+/// Create a typed DirectComposition device interface `T` via `DCompositionCreateDevice`.
+pub fn[T : @Win32Runtime.IsComInterface] create_device_as(
+  dxgi_device : UInt64,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_device(dxgi_device, T::iid()))
+}
+
+///|
+/// Create a typed DirectComposition device interface `T` (e.g. `IDCompositionDesktopDevice`,
+/// `IDCompositionDevice2`) via `DCompositionCreateDevice2`.
+pub fn[T : @Win32Runtime.IsComInterface] create_device2_as(
+  rendering_device? : UInt64 = 0UL,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_device2(rendering_device, T::iid()))
+}
+
+///|
+/// Create a typed DirectComposition device interface `T` (e.g. `IDCompositionDevice3`)
+/// via `DCompositionCreateDevice3`.
+pub fn[T : @Win32Runtime.IsComInterface] create_device3_as(
+  rendering_device? : UInt64 = 0UL,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_device3(rendering_device, T::iid()))
+}
+
+///|
 /// `DCompositionCreateDevice2(rendering_device, IID_IDCompositionDesktopDevice)`
 /// returning a typed `IDCompositionDesktopDevice`.
 #cfg(platform="windows")

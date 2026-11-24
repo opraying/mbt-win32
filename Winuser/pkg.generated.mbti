@@ -1043,7 +1043,7 @@ pub(all) enum PopupMenuItem {
 pub fn PopupMenuItem::equal(Self, Self) -> Bool
 pub fn PopupMenuItem::item(String, String, enabled? : Bool, checked? : Bool, shortcut? : String) -> Self
 pub fn PopupMenuItem::not_equal(Self, Self) -> Bool
-pub fn PopupMenuItem::submenu(String, Array[Self], enabled? : Bool) -> Self
+pub fn PopupMenuItem::submenu(String, ArrayView[Self], enabled? : Bool) -> Self
 
 pub(all) struct RECT {
   left : Int32
@@ -1122,8 +1122,8 @@ pub fn Window::on_mouse_wheel(Self, (Int32, Int32, Int32) -> Unit) -> @Win32Runt
 pub fn Window::on_resize(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::on_setting_change(Self, () -> Unit) -> @Win32Runtime.Subscription
 pub fn[T] Window::paint(Self, (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
-pub fn Window::popup_context_menu(Self, Array[(String, () -> Unit)], Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
-pub fn Window::popup_menu_tree(Self, Array[PopupMenuItem], Int32, Int32) -> String? raise @Win32Runtime.Win32Failure
+pub fn Window::popup_context_menu(Self, ArrayView[(String, () -> Unit)], Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::popup_menu_tree(Self, ArrayView[PopupMenuItem], Int32, Int32) -> String? raise @Win32Runtime.Win32Failure
 pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn Window::register_hotkey(Self, Int32, UInt32, UInt32, () -> Unit) -> @Win32Runtime.Subscription
 pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure

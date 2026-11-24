@@ -253,12 +253,12 @@ pub fn IDWriteFactory::measure_text_batch_metrics(
 }
 
 ///|
-/// Convenience wrapper measuring `Array[(text, max_width, max_height)]` using
+/// Convenience wrapper measuring `ArrayView[(text, max_width, max_height)]` using
 /// one shared `IDWriteTextFormat` and returning `Array[(width, height, baseline)]`.
 pub fn IDWriteFactory::measure_text_batch(
   self : IDWriteFactory,
   format : IDWriteTextFormat,
-  items : Array[(String, Float, Float)],
+  items : ArrayView[(String, Float, Float)],
 ) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure {
   if items.length() == 0 {
     return []
@@ -337,7 +337,7 @@ pub fn IDWriteFactory::measure_text_batch_parallel_metrics(
 pub fn IDWriteFactory::measure_text_batch_parallel(
   self : IDWriteFactory,
   format : IDWriteTextFormat,
-  items : Array[(String, Float, Float)],
+  items : ArrayView[(String, Float, Float)],
   max_threads? : Int = 0,
 ) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure {
   if items.length() == 0 {

@@ -1093,6 +1093,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11Buffer with com_from_ptr(p) {
 pub extend ID3D11Buffer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Buffer with iid() {
+  ID3D11Buffer::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Buffer with from_com_ptr(p) {
+  ID3D11Buffer::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Buffer with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID3D11Buffer with as_com_ptr(self) {
   self.ptr
 }
@@ -1281,6 +1296,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11Device with com_from_ptr(p) {
 ///|
 #deprecated("use ID3D11Device::iid / ID3D11Device::from_com_ptr")
 pub extend ID3D11Device with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Device with iid() {
+  ID3D11Device::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Device with from_com_ptr(p) {
+  ID3D11Device::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Device with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID3D11Device with as_com_ptr(self) {
@@ -2030,6 +2060,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11DeviceContext with com_from_ptr(p)
 ///|
 #deprecated("use ID3D11DeviceContext::iid / ID3D11DeviceContext::from_com_ptr")
 pub extend ID3D11DeviceContext with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11DeviceContext with iid() {
+  ID3D11DeviceContext::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11DeviceContext with from_com_ptr(p) {
+  ID3D11DeviceContext::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11DeviceContext with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID3D11DeviceContext with as_com_ptr(self) {
@@ -3076,6 +3121,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11Multithread with com_from_ptr(p) {
 pub extend ID3D11Multithread with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Multithread with iid() {
+  ID3D11Multithread::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Multithread with from_com_ptr(p) {
+  ID3D11Multithread::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Multithread with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID3D11Multithread with as_com_ptr(self) {
   self.ptr
 }
@@ -3222,6 +3282,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11RenderTargetView with com_from_ptr
 ///|
 #deprecated("use ID3D11RenderTargetView::iid / ID3D11RenderTargetView::from_com_ptr")
 pub extend ID3D11RenderTargetView with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11RenderTargetView with iid() {
+  ID3D11RenderTargetView::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11RenderTargetView with from_com_ptr(p) {
+  ID3D11RenderTargetView::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11RenderTargetView with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID3D11RenderTargetView with as_com_ptr(self) {
@@ -3400,6 +3475,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11Resource with com_from_ptr(p) {
 ///|
 #deprecated("use ID3D11Resource::iid / ID3D11Resource::from_com_ptr")
 pub extend ID3D11Resource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Resource with iid() {
+  ID3D11Resource::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Resource with from_com_ptr(p) {
+  ID3D11Resource::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Resource with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID3D11Resource with as_com_ptr(self) {
@@ -3584,6 +3674,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11ShaderResourceView with com_from_p
 pub extend ID3D11ShaderResourceView with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ID3D11ShaderResourceView with iid() {
+  ID3D11ShaderResourceView::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11ShaderResourceView with from_com_ptr(p) {
+  ID3D11ShaderResourceView::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11ShaderResourceView with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ID3D11ShaderResourceView with as_com_ptr(self) {
   self.ptr
 }
@@ -3760,6 +3865,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11Texture2D with com_from_ptr(p) {
 ///|
 #deprecated("use ID3D11Texture2D::iid / ID3D11Texture2D::from_com_ptr")
 pub extend ID3D11Texture2D with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Texture2D with iid() {
+  ID3D11Texture2D::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Texture2D with from_com_ptr(p) {
+  ID3D11Texture2D::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11Texture2D with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID3D11Texture2D with as_com_ptr(self) {
@@ -3950,6 +4070,21 @@ pub impl @Win32Runtime.ComInterface for ID3D11View with com_from_ptr(p) {
 ///|
 #deprecated("use ID3D11View::iid / ID3D11View::from_com_ptr")
 pub extend ID3D11View with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11View with iid() {
+  ID3D11View::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11View with from_com_ptr(p) {
+  ID3D11View::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ID3D11View with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ID3D11View with as_com_ptr(self) {

@@ -229,7 +229,10 @@ pub fn winrt_sig_guid(g : Guid) -> String {
 ///|
 /// WinRT signature of a parameterized interface or delegate instance:
 /// `pinterface({generic-iid};arg1;...)`.
-pub fn winrt_sig_pinterface(generic_iid : Guid, args : Array[String]) -> String {
+pub fn winrt_sig_pinterface(
+  generic_iid : Guid,
+  args : ArrayView[String],
+) -> String {
   let sb = StringBuilder()
   sb.write_string("pinterface(")
   sb.write_string(winrt_sig_guid(generic_iid))
@@ -337,7 +340,10 @@ let parameterized_iid_cache : Map[UInt, Array[(Guid, Array[String], Guid)]] = Ma
 )
 
 ///|
-pub fn winrt_parameterized_iid(generic_iid : Guid, args : Array[String]) -> Guid {
+pub fn winrt_parameterized_iid(
+  generic_iid : Guid,
+  args : ArrayView[String],
+) -> Guid {
   // Memoized without building the signature string (formatting the generic
   // GUID dominates once the SHA-1 is cached): bucket by `data1`, compare
   // the GUID and the argument signatures.
@@ -350,11 +356,11 @@ pub fn winrt_parameterized_iid(generic_iid : Guid, args : Array[String]) -> Guid
     }
   }
   for e in bucket {
-    if e.0 == generic_iid && e.1 == args {
+    if e.0 == generic_iid && e.1[:] == args {
       return e.2
     }
   }
   let g = winrt_signature_iid(winrt_sig_pinterface(generic_iid, args))
-  bucket.push((generic_iid, args.copy(), g))
+  bucket.push((generic_iid, args.to_owned(), g))
   g
 }

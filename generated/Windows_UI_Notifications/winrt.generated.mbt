@@ -82,7 +82,6 @@ pub const TOAST_TEMPLATE_TYPE_TOAST_TEXT04 : Int = 7
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `TOAST_TEMPLATE_TYPE_*` constants stay for `Int` interop).
 /// Specifies the template to use in a toast notification.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toasttemplatetype>
 #derive(Eq, Hash, Debug)
 pub(all) enum ToastTemplateType {
@@ -194,7 +193,6 @@ pub const NOTIFICATION_SETTING_DISABLED_BY_MANIFEST : Int = 4
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NOTIFICATION_SETTING_*` constants stay for `Int` interop).
 /// Specifies the limitations on tile or toast notification display.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.notificationsetting>
 #derive(Eq, Hash, Debug)
 pub(all) enum NotificationSetting {
@@ -279,7 +277,6 @@ pub const NOTIFICATION_MIRRORING_DISABLED : Int = 1
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NOTIFICATION_MIRRORING_*` constants stay for `Int` interop).
 /// Specifies whether notification mirroring is allowed. Mirroring enables a notification to be displayed on multiple devices.
-/// - Since: `Windows.Foundation.UniversalApiContract` v3 (Windows 10 1607, build 14393).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.notificationmirroring>
 #derive(Eq, Hash, Debug)
 pub(all) enum NotificationMirroring {
@@ -357,7 +354,6 @@ pub const NOTIFICATION_UPDATE_RESULT_NOTIFICATION_NOT_FOUND : Int = 2
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NOTIFICATION_UPDATE_RESULT_*` constants stay for `Int` interop).
 /// Describes the results of a notification update.
-/// - Since: `Windows.Foundation.UniversalApiContract` v4 (Windows 10 1703, build 15063).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.notificationupdateresult>
 #derive(Eq, Hash, Debug)
 pub(all) enum NotificationUpdateResult {
@@ -424,7 +420,6 @@ pub extend NotificationUpdateResult with Show::{output, to_string}
 ///|
 /// `Windows.UI.Notifications.IToastNotifier` {75927b93-03f3-41ec-91d3-6e5bac1b38e7}: an owned interface pointer.
 /// Raises a toast notification to the specific app to which the ToastNotifier is bound. This class also lets you schedule and remove toast notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotifier>
 pub struct IToastNotifier {
   priv ptr : @Win32Runtime.ComPtr
@@ -443,6 +438,12 @@ pub fn IToastNotifier::from_com(ptr : @Win32Runtime.ComPtr) -> IToastNotifier {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotifier` (`IsComInterface` alias).
+pub fn IToastNotifier::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotifier {
+  IToastNotifier::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotifier` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotifier::query(obj : @Win32Runtime.ComPtr) -> IToastNotifier raise @Win32Runtime.Win32Failure {
@@ -453,6 +454,55 @@ pub fn IToastNotifier::query(obj : @Win32Runtime.ComPtr) -> IToastNotifier raise
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotifier::as_com(self : IToastNotifier) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotifier::as_com_ptr(self : IToastNotifier) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotifier with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotifier with com_iid(_) {
+  IToastNotifier::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotifier with com_from_ptr(p) {
+  IToastNotifier::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotifier::iid / IToastNotifier::from_com")
+pub extend IToastNotifier with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotifier with iid() {
+  IToastNotifier::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotifier with from_com_ptr(p) {
+  IToastNotifier::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotifier with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotifier`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotifier::cast(x : T) -> IToastNotifier? {
+  try Some(IToastNotifier::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -537,7 +587,6 @@ pub fn IToastNotifier::get_scheduled_toast_notifications_result_iid() -> @Win32R
 ///|
 /// `Windows.UI.Notifications.IToastNotifier2` {354389c6-7c01-4bd5-9c20-604340cd2b74}: an owned interface pointer.
 /// Raises a toast notification to the specific app to which the ToastNotifier is bound. This class also lets you schedule and remove toast notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v4 (Windows 10 1703, build 15063).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotifier2>
 pub struct IToastNotifier2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -556,6 +605,12 @@ pub fn IToastNotifier2::from_com(ptr : @Win32Runtime.ComPtr) -> IToastNotifier2 
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotifier2` (`IsComInterface` alias).
+pub fn IToastNotifier2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotifier2 {
+  IToastNotifier2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotifier2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotifier2::query(obj : @Win32Runtime.ComPtr) -> IToastNotifier2 raise @Win32Runtime.Win32Failure {
@@ -566,6 +621,55 @@ pub fn IToastNotifier2::query(obj : @Win32Runtime.ComPtr) -> IToastNotifier2 rai
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotifier2::as_com(self : IToastNotifier2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotifier2::as_com_ptr(self : IToastNotifier2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotifier2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotifier2 with com_iid(_) {
+  IToastNotifier2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotifier2 with com_from_ptr(p) {
+  IToastNotifier2::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotifier2::iid / IToastNotifier2::from_com")
+pub extend IToastNotifier2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotifier2 with iid() {
+  IToastNotifier2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotifier2 with from_com_ptr(p) {
+  IToastNotifier2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotifier2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotifier2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotifier2::cast(x : T) -> IToastNotifier2? {
+  try Some(IToastNotifier2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -624,7 +728,6 @@ pub fn IToastNotifier2::update(self : IToastNotifier2, data : @Win32Runtime.ComP
 ///|
 /// `Windows.UI.Notifications.IToastNotification` {997e2675-059e-4e60-8b06-1760917c8b80}: an owned interface pointer.
 /// Defines the content, associated metadata and events, and expiration time of a toast notification.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotification>
 pub struct IToastNotification {
   priv ptr : @Win32Runtime.ComPtr
@@ -643,6 +746,12 @@ pub fn IToastNotification::from_com(ptr : @Win32Runtime.ComPtr) -> IToastNotific
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotification` (`IsComInterface` alias).
+pub fn IToastNotification::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotification {
+  IToastNotification::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotification` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotification::query(obj : @Win32Runtime.ComPtr) -> IToastNotification raise @Win32Runtime.Win32Failure {
@@ -653,6 +762,55 @@ pub fn IToastNotification::query(obj : @Win32Runtime.ComPtr) -> IToastNotificati
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotification::as_com(self : IToastNotification) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotification::as_com_ptr(self : IToastNotification) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotification with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotification with com_iid(_) {
+  IToastNotification::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotification with com_from_ptr(p) {
+  IToastNotification::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotification::iid / IToastNotification::from_com")
+pub extend IToastNotification with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotification with iid() {
+  IToastNotification::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotification with from_com_ptr(p) {
+  IToastNotification::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotification with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotification`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotification::cast(x : T) -> IToastNotification? {
+  try Some(IToastNotification::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -770,7 +928,6 @@ pub fn IToastNotification::remove_failed(self : IToastNotification, token : Int6
 ///|
 /// `Windows.UI.Notifications.IToastNotificationFactory` {04124b20-82c6-4229-b109-fd9ed4662b53}: an owned interface pointer.
 /// Defines the content, associated metadata and events, and expiration time of a toast notification.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationfactory>
 pub struct IToastNotificationFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -789,6 +946,12 @@ pub fn IToastNotificationFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IToast
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotificationFactory` (`IsComInterface` alias).
+pub fn IToastNotificationFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotificationFactory {
+  IToastNotificationFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotificationFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationFactory::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationFactory raise @Win32Runtime.Win32Failure {
@@ -799,6 +962,55 @@ pub fn IToastNotificationFactory::query(obj : @Win32Runtime.ComPtr) -> IToastNot
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotificationFactory::as_com(self : IToastNotificationFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotificationFactory::as_com_ptr(self : IToastNotificationFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotificationFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationFactory with com_iid(_) {
+  IToastNotificationFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationFactory with com_from_ptr(p) {
+  IToastNotificationFactory::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotificationFactory::iid / IToastNotificationFactory::from_com")
+pub extend IToastNotificationFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationFactory with iid() {
+  IToastNotificationFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationFactory with from_com_ptr(p) {
+  IToastNotificationFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotificationFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationFactory::cast(x : T) -> IToastNotificationFactory? {
+  try Some(IToastNotificationFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -825,7 +1037,7 @@ pub fn IToastNotificationFactory::create_toast_notification(self : IToastNotific
 ///|
 /// `Windows.UI.Notifications.IToastNotificationStatics` {2aa8f213-d8c9-48fe-b641-4a63d69ce079}: an owned interface pointer.
 /// Defines the content, associated metadata and events, and expiration time of a toast notification.
-/// - Since: `Windows.Foundation.UniversalApiContract` v19 (Windows 11 24H2, build 26100). Newer than the floor (build 17763): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.
+/// Since: `Windows.Foundation.UniversalApiContract` v19 (Windows 11 24H2, build 26100) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationstatics>
 pub struct IToastNotificationStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -844,6 +1056,12 @@ pub fn IToastNotificationStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IToast
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotificationStatics` (`IsComInterface` alias).
+pub fn IToastNotificationStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotificationStatics {
+  IToastNotificationStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotificationStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationStatics::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationStatics raise @Win32Runtime.Win32Failure {
@@ -852,9 +1070,64 @@ pub fn IToastNotificationStatics::query(obj : @Win32Runtime.ComPtr) -> IToastNot
 }
 
 ///|
+/// Whether `IToastNotificationStatics` is available on the running Windows.
+pub fn IToastNotificationStatics::query_available() -> Bool {
+  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 19)
+}
+
+///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotificationStatics::as_com(self : IToastNotificationStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotificationStatics::as_com_ptr(self : IToastNotificationStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotificationStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationStatics with com_iid(_) {
+  IToastNotificationStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationStatics with com_from_ptr(p) {
+  IToastNotificationStatics::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotificationStatics::iid / IToastNotificationStatics::from_com")
+pub extend IToastNotificationStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationStatics with iid() {
+  IToastNotificationStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationStatics with from_com_ptr(p) {
+  IToastNotificationStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotificationStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationStatics::cast(x : T) -> IToastNotificationStatics? {
+  try Some(IToastNotificationStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -880,7 +1153,6 @@ pub fn IToastNotificationStatics::is_expandable_content_supported(self : IToastN
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics` {50ac103f-d235-4598-bbef-98fe4d1a3ad4}: an owned interface pointer.
 /// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics>
 pub struct IToastNotificationManagerStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -899,6 +1171,12 @@ pub fn IToastNotificationManagerStatics::from_com(ptr : @Win32Runtime.ComPtr) ->
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotificationManagerStatics` (`IsComInterface` alias).
+pub fn IToastNotificationManagerStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics {
+  IToastNotificationManagerStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotificationManagerStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationManagerStatics::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics raise @Win32Runtime.Win32Failure {
@@ -909,6 +1187,55 @@ pub fn IToastNotificationManagerStatics::query(obj : @Win32Runtime.ComPtr) -> IT
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotificationManagerStatics::as_com(self : IToastNotificationManagerStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotificationManagerStatics::as_com_ptr(self : IToastNotificationManagerStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics with com_iid(_) {
+  IToastNotificationManagerStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics with com_from_ptr(p) {
+  IToastNotificationManagerStatics::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotificationManagerStatics::iid / IToastNotificationManagerStatics::from_com")
+pub extend IToastNotificationManagerStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics with iid() {
+  IToastNotificationManagerStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics with from_com_ptr(p) {
+  IToastNotificationManagerStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotificationManagerStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics::cast(x : T) -> IToastNotificationManagerStatics? {
+  try Some(IToastNotificationManagerStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -972,7 +1299,6 @@ pub fn IToastNotificationManagerStatics::get_template_content(self : IToastNotif
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics2` {7ab93c52-0e48-4750-ba9d-1a4113981847}: an owned interface pointer.
 /// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics2>
 pub struct IToastNotificationManagerStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -991,6 +1317,12 @@ pub fn IToastNotificationManagerStatics2::from_com(ptr : @Win32Runtime.ComPtr) -
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotificationManagerStatics2` (`IsComInterface` alias).
+pub fn IToastNotificationManagerStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics2 {
+  IToastNotificationManagerStatics2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotificationManagerStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationManagerStatics2::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics2 raise @Win32Runtime.Win32Failure {
@@ -1001,6 +1333,55 @@ pub fn IToastNotificationManagerStatics2::query(obj : @Win32Runtime.ComPtr) -> I
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotificationManagerStatics2::as_com(self : IToastNotificationManagerStatics2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotificationManagerStatics2::as_com_ptr(self : IToastNotificationManagerStatics2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics2 with com_iid(_) {
+  IToastNotificationManagerStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics2 with com_from_ptr(p) {
+  IToastNotificationManagerStatics2::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotificationManagerStatics2::iid / IToastNotificationManagerStatics2::from_com")
+pub extend IToastNotificationManagerStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics2 with iid() {
+  IToastNotificationManagerStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics2 with from_com_ptr(p) {
+  IToastNotificationManagerStatics2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotificationManagerStatics2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics2::cast(x : T) -> IToastNotificationManagerStatics2? {
+  try Some(IToastNotificationManagerStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1027,7 +1408,6 @@ pub fn IToastNotificationManagerStatics2::history(self : IToastNotificationManag
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics4` {8f993fd3-e516-45fb-8130-398e93fa52c3}: an owned interface pointer.
 /// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v3 (Windows 10 1607, build 14393).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics4>
 pub struct IToastNotificationManagerStatics4 {
   priv ptr : @Win32Runtime.ComPtr
@@ -1046,6 +1426,12 @@ pub fn IToastNotificationManagerStatics4::from_com(ptr : @Win32Runtime.ComPtr) -
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotificationManagerStatics4` (`IsComInterface` alias).
+pub fn IToastNotificationManagerStatics4::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics4 {
+  IToastNotificationManagerStatics4::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotificationManagerStatics4` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationManagerStatics4::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics4 raise @Win32Runtime.Win32Failure {
@@ -1056,6 +1442,55 @@ pub fn IToastNotificationManagerStatics4::query(obj : @Win32Runtime.ComPtr) -> I
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotificationManagerStatics4::as_com(self : IToastNotificationManagerStatics4) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotificationManagerStatics4::as_com_ptr(self : IToastNotificationManagerStatics4) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics4 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics4 with com_iid(_) {
+  IToastNotificationManagerStatics4::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics4 with com_from_ptr(p) {
+  IToastNotificationManagerStatics4::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotificationManagerStatics4::iid / IToastNotificationManagerStatics4::from_com")
+pub extend IToastNotificationManagerStatics4 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics4 with iid() {
+  IToastNotificationManagerStatics4::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics4 with from_com_ptr(p) {
+  IToastNotificationManagerStatics4::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics4 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotificationManagerStatics4`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics4::cast(x : T) -> IToastNotificationManagerStatics4? {
+  try Some(IToastNotificationManagerStatics4::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1092,7 +1527,6 @@ pub fn IToastNotificationManagerStatics4::configure_notification_mirroring(self 
 ///|
 /// `Windows.UI.Notifications.IToastNotificationManagerStatics5` {d6f5f569-d40d-407c-8989-88cab42cfd14}: an owned interface pointer.
 /// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v4 (Windows 10 1703, build 15063).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.itoastnotificationmanagerstatics5>
 pub struct IToastNotificationManagerStatics5 {
   priv ptr : @Win32Runtime.ComPtr
@@ -1111,6 +1545,12 @@ pub fn IToastNotificationManagerStatics5::from_com(ptr : @Win32Runtime.ComPtr) -
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IToastNotificationManagerStatics5` (`IsComInterface` alias).
+pub fn IToastNotificationManagerStatics5::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics5 {
+  IToastNotificationManagerStatics5::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IToastNotificationManagerStatics5` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IToastNotificationManagerStatics5::query(obj : @Win32Runtime.ComPtr) -> IToastNotificationManagerStatics5 raise @Win32Runtime.Win32Failure {
@@ -1121,6 +1561,55 @@ pub fn IToastNotificationManagerStatics5::query(obj : @Win32Runtime.ComPtr) -> I
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToastNotificationManagerStatics5::as_com(self : IToastNotificationManagerStatics5) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IToastNotificationManagerStatics5::as_com_ptr(self : IToastNotificationManagerStatics5) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics5 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics5 with com_iid(_) {
+  IToastNotificationManagerStatics5::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics5 with com_from_ptr(p) {
+  IToastNotificationManagerStatics5::from_com(p)
+}
+
+///|
+#deprecated("use IToastNotificationManagerStatics5::iid / IToastNotificationManagerStatics5::from_com")
+pub extend IToastNotificationManagerStatics5 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics5 with iid() {
+  IToastNotificationManagerStatics5::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics5 with from_com_ptr(p) {
+  IToastNotificationManagerStatics5::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics5 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IToastNotificationManagerStatics5`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics5::cast(x : T) -> IToastNotificationManagerStatics5? {
+  try Some(IToastNotificationManagerStatics5::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1147,7 +1636,6 @@ pub fn IToastNotificationManagerStatics5::get_default(self : IToastNotificationM
 ///|
 /// Runtime class name of `Windows.UI.Notifications.ToastNotifier`.
 /// Raises a toast notification to the specific app to which the ToastNotifier is bound. This class also lets you schedule and remove toast notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toastnotifier>
 pub const TOAST_NOTIFIER_CLASS : String = "Windows.UI.Notifications.ToastNotifier"
 
@@ -1169,7 +1657,6 @@ pub fn toast_notifier_default_iid() -> @Win32Runtime.Guid {
 ///|
 /// Runtime class name of `Windows.UI.Notifications.ToastNotification`.
 /// Defines the content, associated metadata and events, and expiration time of a toast notification.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toastnotification>
 pub const TOAST_NOTIFICATION_CLASS : String = "Windows.UI.Notifications.ToastNotification"
 
@@ -1186,17 +1673,22 @@ pub fn toast_notification_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `ToastNotification` activation factory (`IToastNotificationFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn toast_notification_factory() -> IToastNotificationFactory raise @Win32Runtime.Win32Failure {
   IToastNotificationFactory::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_CLASS, IToastNotificationFactory::iid()))
 }
 
 ///|
 /// `ToastNotification` statics (`IToastNotificationStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v19 (Windows 11 24H2, build 26100). Newer than the floor (build 17763): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.
+/// Since: `Windows.Foundation.UniversalApiContract` v19 (Windows 11 24H2, build 26100) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 pub fn toast_notification_statics() -> IToastNotificationStatics raise @Win32Runtime.Win32Failure {
   @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 19, 26100, api="Windows.UI.Notifications.IToastNotificationStatics")
   IToastNotificationStatics::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_CLASS, IToastNotificationStatics::iid()))
+}
+
+///|
+/// Whether `toast_notification_statics` is available on the running Windows.
+pub fn toast_notification_statics_available() -> Bool {
+  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 19)
 }
 
 // ---------------------------------------------------------------------------
@@ -1206,7 +1698,6 @@ pub fn toast_notification_statics() -> IToastNotificationStatics raise @Win32Run
 ///|
 /// Runtime class name of `Windows.UI.Notifications.ToastNotificationManager`.
 /// Creates ToastNotifier objects that you use to raise toast notifications. This class also provides access to the XML content of the system-provided toast templates so that you can customize that content for use in your notifications.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.ui.notifications.toastnotificationmanager>
 pub const TOAST_NOTIFICATION_MANAGER_CLASS : String = "Windows.UI.Notifications.ToastNotificationManager"
 
@@ -1217,28 +1708,24 @@ pub const TOAST_NOTIFICATION_MANAGER_SIG : String = "rc(Windows.UI.Notifications
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics4`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v3 (Windows 10 1607, build 14393).
 pub fn toast_notification_manager_statics4() -> IToastNotificationManagerStatics4 raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics4::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics4::iid()))
 }
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn toast_notification_manager_statics2() -> IToastNotificationManagerStatics2 raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics2::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics2::iid()))
 }
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics5`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v4 (Windows 10 1703, build 15063).
 pub fn toast_notification_manager_statics5() -> IToastNotificationManagerStatics5 raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics5::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics5::iid()))
 }
 
 ///|
 /// `ToastNotificationManager` statics (`IToastNotificationManagerStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn toast_notification_manager_statics() -> IToastNotificationManagerStatics raise @Win32Runtime.Win32Failure {
   IToastNotificationManagerStatics::from_com(@Roapi.ro_get_activation_factory(TOAST_NOTIFICATION_MANAGER_CLASS, IToastNotificationManagerStatics::iid()))
 }

@@ -136,7 +136,6 @@ pub const ASYNC_STATUS_STARTED : Int = 0
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `ASYNC_STATUS_*` constants stay for `Int` interop).
 /// Specifies the status of an asynchronous operation.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.asyncstatus>
 #derive(Eq, Hash, Debug)
 pub(all) enum AsyncStatus {
@@ -412,7 +411,6 @@ pub const PROPERTY_TYPE_OTHER_TYPE_ARRAY : Int = 1044
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `PROPERTY_TYPE_*` constants stay for `Int` interop).
 /// Specifies property value types.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.propertytype>
 #derive(Eq, Hash, Debug)
 pub(all) enum PropertyType {
@@ -631,7 +629,6 @@ pub extend PropertyType with Show::{output, to_string}
 ///|
 /// `Windows.Foundation.IClosable` {30d5a829-7fa4-4026-83bb-d75bae4ea99e}: an owned interface pointer.
 /// Defines a method to release allocated resources.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iclosable>
 pub struct IClosable {
   priv ptr : @Win32Runtime.ComPtr
@@ -650,6 +647,12 @@ pub fn IClosable::from_com(ptr : @Win32Runtime.ComPtr) -> IClosable {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IClosable` (`IsComInterface` alias).
+pub fn IClosable::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IClosable {
+  IClosable::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IClosable` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IClosable::query(obj : @Win32Runtime.ComPtr) -> IClosable raise @Win32Runtime.Win32Failure {
@@ -660,6 +663,55 @@ pub fn IClosable::query(obj : @Win32Runtime.ComPtr) -> IClosable raise @Win32Run
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IClosable::as_com(self : IClosable) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IClosable::as_com_ptr(self : IClosable) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IClosable with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IClosable with com_iid(_) {
+  IClosable::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IClosable with com_from_ptr(p) {
+  IClosable::from_com(p)
+}
+
+///|
+#deprecated("use IClosable::iid / IClosable::from_com")
+pub extend IClosable with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IClosable with iid() {
+  IClosable::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IClosable with from_com_ptr(p) {
+  IClosable::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IClosable with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IClosable`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IClosable::cast(x : T) -> IClosable? {
+  try Some(IClosable::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -709,7 +761,6 @@ pub fn IClosable::implement(impl_ : IClosableImpl) -> @Win32Runtime.ComObject ra
 ///|
 /// `Windows.Foundation.IAsyncInfo` {00000036-0000-0000-c000-000000000046}: an owned interface pointer.
 /// Supports asynchronous actions and operations. IAsyncInfo is a base interface for IAsyncAction, IAsyncActionWithProgress , IAsyncOperation and IAsyncOperationWithProgress , each of which support combinations of return type and progress for an asynchronous method.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo>
 pub struct IAsyncInfo {
   priv ptr : @Win32Runtime.ComPtr
@@ -728,6 +779,12 @@ pub fn IAsyncInfo::from_com(ptr : @Win32Runtime.ComPtr) -> IAsyncInfo {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IAsyncInfo` (`IsComInterface` alias).
+pub fn IAsyncInfo::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAsyncInfo {
+  IAsyncInfo::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IAsyncInfo` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAsyncInfo::query(obj : @Win32Runtime.ComPtr) -> IAsyncInfo raise @Win32Runtime.Win32Failure {
@@ -738,6 +795,55 @@ pub fn IAsyncInfo::query(obj : @Win32Runtime.ComPtr) -> IAsyncInfo raise @Win32R
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAsyncInfo::as_com(self : IAsyncInfo) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IAsyncInfo::as_com_ptr(self : IAsyncInfo) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IAsyncInfo with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAsyncInfo with com_iid(_) {
+  IAsyncInfo::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAsyncInfo with com_from_ptr(p) {
+  IAsyncInfo::from_com(p)
+}
+
+///|
+#deprecated("use IAsyncInfo::iid / IAsyncInfo::from_com")
+pub extend IAsyncInfo with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAsyncInfo with iid() {
+  IAsyncInfo::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAsyncInfo with from_com_ptr(p) {
+  IAsyncInfo::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAsyncInfo with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IAsyncInfo`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IAsyncInfo::cast(x : T) -> IAsyncInfo? {
+  try Some(IAsyncInfo::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -804,7 +910,6 @@ pub fn IAsyncInfo::close(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Fai
 ///|
 /// `Windows.Foundation.IStringable` {96369f54-8eb6-48f0-abce-c1b211e627c3}: an owned interface pointer.
 /// Provides a way to represent the current object as a string.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.istringable>
 pub struct IStringable {
   priv ptr : @Win32Runtime.ComPtr
@@ -823,6 +928,12 @@ pub fn IStringable::from_com(ptr : @Win32Runtime.ComPtr) -> IStringable {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IStringable` (`IsComInterface` alias).
+pub fn IStringable::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStringable {
+  IStringable::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IStringable` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IStringable::query(obj : @Win32Runtime.ComPtr) -> IStringable raise @Win32Runtime.Win32Failure {
@@ -833,6 +944,55 @@ pub fn IStringable::query(obj : @Win32Runtime.ComPtr) -> IStringable raise @Win3
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IStringable::as_com(self : IStringable) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IStringable::as_com_ptr(self : IStringable) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IStringable with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IStringable with com_iid(_) {
+  IStringable::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IStringable with com_from_ptr(p) {
+  IStringable::from_com(p)
+}
+
+///|
+#deprecated("use IStringable::iid / IStringable::from_com")
+pub extend IStringable with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IStringable with iid() {
+  IStringable::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IStringable with from_com_ptr(p) {
+  IStringable::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IStringable with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IStringable`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IStringable::cast(x : T) -> IStringable? {
+  try Some(IStringable::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -885,7 +1045,6 @@ pub fn IStringable::implement(impl_ : IStringableImpl) -> @Win32Runtime.ComObjec
 ///|
 /// `Windows.Foundation.IAsyncAction` {5a648006-843a-4da9-865b-9d26e5dfad7b}: an owned interface pointer.
 /// Represents an asynchronous action. This is the return type for many Windows Runtime asynchronous methods that don't have a result object, and don't report ongoing progress.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction>
 pub struct IAsyncAction {
   priv ptr : @Win32Runtime.ComPtr
@@ -904,6 +1063,12 @@ pub fn IAsyncAction::from_com(ptr : @Win32Runtime.ComPtr) -> IAsyncAction {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IAsyncAction` (`IsComInterface` alias).
+pub fn IAsyncAction::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAsyncAction {
+  IAsyncAction::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IAsyncAction` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAsyncAction::query(obj : @Win32Runtime.ComPtr) -> IAsyncAction raise @Win32Runtime.Win32Failure {
@@ -914,6 +1079,55 @@ pub fn IAsyncAction::query(obj : @Win32Runtime.ComPtr) -> IAsyncAction raise @Wi
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAsyncAction::as_com(self : IAsyncAction) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IAsyncAction::as_com_ptr(self : IAsyncAction) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IAsyncAction with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAsyncAction with com_iid(_) {
+  IAsyncAction::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IAsyncAction with com_from_ptr(p) {
+  IAsyncAction::from_com(p)
+}
+
+///|
+#deprecated("use IAsyncAction::iid / IAsyncAction::from_com")
+pub extend IAsyncAction with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAsyncAction with iid() {
+  IAsyncAction::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAsyncAction with from_com_ptr(p) {
+  IAsyncAction::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAsyncAction with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IAsyncAction`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IAsyncAction::cast(x : T) -> IAsyncAction? {
+  try Some(IAsyncAction::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -959,7 +1173,6 @@ pub fn IAsyncAction::get_results(self : IAsyncAction) -> Unit raise @Win32Runtim
 ///|
 /// `Windows.Foundation.IPropertyValue` {4bd682dd-7554-40e9-9a9b-82654ede7e62}: an owned interface pointer.
 /// Represents a value in a property store. You can't implement this interface, see Remarks.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue>
 pub struct IPropertyValue {
   priv ptr : @Win32Runtime.ComPtr
@@ -978,6 +1191,12 @@ pub fn IPropertyValue::from_com(ptr : @Win32Runtime.ComPtr) -> IPropertyValue {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IPropertyValue` (`IsComInterface` alias).
+pub fn IPropertyValue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertyValue {
+  IPropertyValue::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IPropertyValue` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IPropertyValue::query(obj : @Win32Runtime.ComPtr) -> IPropertyValue raise @Win32Runtime.Win32Failure {
@@ -988,6 +1207,55 @@ pub fn IPropertyValue::query(obj : @Win32Runtime.ComPtr) -> IPropertyValue raise
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertyValue::as_com(self : IPropertyValue) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IPropertyValue::as_com_ptr(self : IPropertyValue) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IPropertyValue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IPropertyValue with com_iid(_) {
+  IPropertyValue::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IPropertyValue with com_from_ptr(p) {
+  IPropertyValue::from_com(p)
+}
+
+///|
+#deprecated("use IPropertyValue::iid / IPropertyValue::from_com")
+pub extend IPropertyValue with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyValue with iid() {
+  IPropertyValue::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyValue with from_com_ptr(p) {
+  IPropertyValue::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyValue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IPropertyValue`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IPropertyValue::cast(x : T) -> IPropertyValue? {
+  try Some(IPropertyValue::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1450,7 +1718,6 @@ pub fn IPropertyValue::get_rect_array(self : IPropertyValue) -> Array[Rect] rais
 
 ///|
 /// `Windows.Foundation.IUriRuntimeClass` {9e365e57-48b2-4160-956f-c7385120bbfc}: an owned interface pointer.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass>
 pub struct IUriRuntimeClass {
   priv ptr : @Win32Runtime.ComPtr
@@ -1469,6 +1736,12 @@ pub fn IUriRuntimeClass::from_com(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClas
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IUriRuntimeClass` (`IsComInterface` alias).
+pub fn IUriRuntimeClass::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClass {
+  IUriRuntimeClass::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IUriRuntimeClass` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IUriRuntimeClass::query(obj : @Win32Runtime.ComPtr) -> IUriRuntimeClass raise @Win32Runtime.Win32Failure {
@@ -1479,6 +1752,55 @@ pub fn IUriRuntimeClass::query(obj : @Win32Runtime.ComPtr) -> IUriRuntimeClass r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUriRuntimeClass::as_com(self : IUriRuntimeClass) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IUriRuntimeClass::as_com_ptr(self : IUriRuntimeClass) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IUriRuntimeClass with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IUriRuntimeClass with com_iid(_) {
+  IUriRuntimeClass::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IUriRuntimeClass with com_from_ptr(p) {
+  IUriRuntimeClass::from_com(p)
+}
+
+///|
+#deprecated("use IUriRuntimeClass::iid / IUriRuntimeClass::from_com")
+pub extend IUriRuntimeClass with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClass with iid() {
+  IUriRuntimeClass::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClass with from_com_ptr(p) {
+  IUriRuntimeClass::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClass with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IUriRuntimeClass`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClass::cast(x : T) -> IUriRuntimeClass? {
+  try Some(IUriRuntimeClass::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1666,7 +1988,6 @@ pub fn IUriRuntimeClass::combine_uri(self : IUriRuntimeClass, relative_uri : Str
 
 ///|
 /// `Windows.Foundation.IUriEscapeStatics` {c1d432ba-c824-4452-a7fd-512bc3bbe9a1}: an owned interface pointer.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriescapestatics>
 pub struct IUriEscapeStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1685,6 +2006,12 @@ pub fn IUriEscapeStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IUriEscapeStat
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IUriEscapeStatics` (`IsComInterface` alias).
+pub fn IUriEscapeStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUriEscapeStatics {
+  IUriEscapeStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IUriEscapeStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IUriEscapeStatics::query(obj : @Win32Runtime.ComPtr) -> IUriEscapeStatics raise @Win32Runtime.Win32Failure {
@@ -1695,6 +2022,55 @@ pub fn IUriEscapeStatics::query(obj : @Win32Runtime.ComPtr) -> IUriEscapeStatics
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUriEscapeStatics::as_com(self : IUriEscapeStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IUriEscapeStatics::as_com_ptr(self : IUriEscapeStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IUriEscapeStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IUriEscapeStatics with com_iid(_) {
+  IUriEscapeStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IUriEscapeStatics with com_from_ptr(p) {
+  IUriEscapeStatics::from_com(p)
+}
+
+///|
+#deprecated("use IUriEscapeStatics::iid / IUriEscapeStatics::from_com")
+pub extend IUriEscapeStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriEscapeStatics with iid() {
+  IUriEscapeStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriEscapeStatics with from_com_ptr(p) {
+  IUriEscapeStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriEscapeStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IUriEscapeStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IUriEscapeStatics::cast(x : T) -> IUriEscapeStatics? {
+  try Some(IUriEscapeStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1734,7 +2110,6 @@ pub fn IUriEscapeStatics::escape_component(self : IUriEscapeStatics, to_escape :
 ///|
 /// `Windows.Foundation.IPropertyValueStatics` {629bdbc8-d932-4ff4-96b9-8d96c5c1e858}: an owned interface pointer.
 /// Represents a value in a property store (such as a PropertySet instance).
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics>
 pub struct IPropertyValueStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1753,6 +2128,12 @@ pub fn IPropertyValueStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IPropertyV
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IPropertyValueStatics` (`IsComInterface` alias).
+pub fn IPropertyValueStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertyValueStatics {
+  IPropertyValueStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IPropertyValueStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IPropertyValueStatics::query(obj : @Win32Runtime.ComPtr) -> IPropertyValueStatics raise @Win32Runtime.Win32Failure {
@@ -1763,6 +2144,55 @@ pub fn IPropertyValueStatics::query(obj : @Win32Runtime.ComPtr) -> IPropertyValu
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertyValueStatics::as_com(self : IPropertyValueStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IPropertyValueStatics::as_com_ptr(self : IPropertyValueStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IPropertyValueStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IPropertyValueStatics with com_iid(_) {
+  IPropertyValueStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IPropertyValueStatics with com_from_ptr(p) {
+  IPropertyValueStatics::from_com(p)
+}
+
+///|
+#deprecated("use IPropertyValueStatics::iid / IPropertyValueStatics::from_com")
+pub extend IPropertyValueStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics with iid() {
+  IPropertyValueStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics with from_com_ptr(p) {
+  IPropertyValueStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IPropertyValueStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IPropertyValueStatics::cast(x : T) -> IPropertyValueStatics? {
+  try Some(IPropertyValueStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2031,7 +2461,7 @@ pub fn IPropertyValueStatics::create_u_int8_array(self : IPropertyValueStatics, 
 /// `IPropertyValueStatics::CreateInt16Array` (vtable slot 27).
 /// Creates a property value from an array of integers.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createint16array>
-pub fn IPropertyValueStatics::create_int16_array(self : IPropertyValueStatics, value : Array[Int]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_int16_array(self : IPropertyValueStatics, value : ArrayView[Int]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 2, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_i16_le(w_a0, w_i * 2, w_e)
@@ -2047,7 +2477,7 @@ pub fn IPropertyValueStatics::create_int16_array(self : IPropertyValueStatics, v
 /// `IPropertyValueStatics::CreateUInt16Array` (vtable slot 28).
 /// Creates a property value from an array of unsigned integers.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint16array>
-pub fn IPropertyValueStatics::create_u_int16_array(self : IPropertyValueStatics, value : Array[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_u_int16_array(self : IPropertyValueStatics, value : ArrayView[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 2, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_u16_le(w_a0, w_i * 2, w_e)
@@ -2063,7 +2493,7 @@ pub fn IPropertyValueStatics::create_u_int16_array(self : IPropertyValueStatics,
 /// `IPropertyValueStatics::CreateInt32Array` (vtable slot 29).
 /// Creates a property value from an array of integers.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createint32array>
-pub fn IPropertyValueStatics::create_int32_array(self : IPropertyValueStatics, value : Array[Int]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_int32_array(self : IPropertyValueStatics, value : ArrayView[Int]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 4, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)
@@ -2079,7 +2509,7 @@ pub fn IPropertyValueStatics::create_int32_array(self : IPropertyValueStatics, v
 /// `IPropertyValueStatics::CreateUInt32Array` (vtable slot 30).
 /// Creates a property value from an array of unsigned integers.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint32array>
-pub fn IPropertyValueStatics::create_u_int32_array(self : IPropertyValueStatics, value : Array[UInt]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_u_int32_array(self : IPropertyValueStatics, value : ArrayView[UInt]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 4, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_u32_le(w_a0, w_i * 4, w_e)
@@ -2095,7 +2525,7 @@ pub fn IPropertyValueStatics::create_u_int32_array(self : IPropertyValueStatics,
 /// `IPropertyValueStatics::CreateInt64Array` (vtable slot 31).
 /// Creates a property value from an array of integers.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createint64array>
-pub fn IPropertyValueStatics::create_int64_array(self : IPropertyValueStatics, value : Array[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_int64_array(self : IPropertyValueStatics, value : ArrayView[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_i64_le(w_a0, w_i * 8, w_e)
@@ -2111,7 +2541,7 @@ pub fn IPropertyValueStatics::create_int64_array(self : IPropertyValueStatics, v
 /// `IPropertyValueStatics::CreateUInt64Array` (vtable slot 32).
 /// Creates a property value from an array of unsigned integers.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint64array>
-pub fn IPropertyValueStatics::create_u_int64_array(self : IPropertyValueStatics, value : Array[UInt64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_u_int64_array(self : IPropertyValueStatics, value : ArrayView[UInt64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e)
@@ -2127,7 +2557,7 @@ pub fn IPropertyValueStatics::create_u_int64_array(self : IPropertyValueStatics,
 /// `IPropertyValueStatics::CreateSingleArray` (vtable slot 33).
 /// Creates a property value from an array of floating-point values.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createsinglearray>
-pub fn IPropertyValueStatics::create_single_array(self : IPropertyValueStatics, value : Array[Float]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_single_array(self : IPropertyValueStatics, value : ArrayView[Float]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 4, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_f32_le(w_a0, w_i * 4, w_e)
@@ -2143,7 +2573,7 @@ pub fn IPropertyValueStatics::create_single_array(self : IPropertyValueStatics, 
 /// `IPropertyValueStatics::CreateDoubleArray` (vtable slot 34).
 /// Creates a property value from an array of floating-point values.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createdoublearray>
-pub fn IPropertyValueStatics::create_double_array(self : IPropertyValueStatics, value : Array[Double]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_double_array(self : IPropertyValueStatics, value : ArrayView[Double]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_f64_le(w_a0, w_i * 8, w_e)
@@ -2159,7 +2589,7 @@ pub fn IPropertyValueStatics::create_double_array(self : IPropertyValueStatics, 
 /// `IPropertyValueStatics::CreateChar16Array` (vtable slot 35).
 /// Creates a property value from an array of Unicode characters.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createchar16array>
-pub fn IPropertyValueStatics::create_char16_array(self : IPropertyValueStatics, value : Array[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_char16_array(self : IPropertyValueStatics, value : ArrayView[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 2, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_u16_le(w_a0, w_i * 2, w_e)
@@ -2175,7 +2605,7 @@ pub fn IPropertyValueStatics::create_char16_array(self : IPropertyValueStatics, 
 /// `IPropertyValueStatics::CreateBooleanArray` (vtable slot 36).
 /// Creates a property value from an array of Boolean values.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createbooleanarray>
-pub fn IPropertyValueStatics::create_boolean_array(self : IPropertyValueStatics, value : Array[Bool]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_boolean_array(self : IPropertyValueStatics, value : ArrayView[Bool]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 1, b'\x00')
   for w_i, w_e in value {
     w_a0[w_i * 1] = if w_e { b'\x01' } else { b'\x00' }
@@ -2191,7 +2621,7 @@ pub fn IPropertyValueStatics::create_boolean_array(self : IPropertyValueStatics,
 /// `IPropertyValueStatics::CreateStringArray` (vtable slot 37).
 /// Creates a property value from an array of strings.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createstringarray>
-pub fn IPropertyValueStatics::create_string_array(self : IPropertyValueStatics, value : Array[String]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_string_array(self : IPropertyValueStatics, value : ArrayView[String]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_hs0 : Array[@Win32Runtime.HString] = []
   defer w_hs0.each(h => h.delete())
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
@@ -2211,7 +2641,7 @@ pub fn IPropertyValueStatics::create_string_array(self : IPropertyValueStatics, 
 /// `IPropertyValueStatics::CreateInspectableArray` (vtable slot 38).
 /// Creates a property value from an array of inspectable objects.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createinspectablearray>
-pub fn IPropertyValueStatics::create_inspectable_array(self : IPropertyValueStatics, value : Array[@Win32Runtime.ComPtr]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_inspectable_array(self : IPropertyValueStatics, value : ArrayView[@Win32Runtime.ComPtr]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer value.each(w_e => @Win32Runtime.keep_alive_com(w_e))
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
@@ -2228,7 +2658,7 @@ pub fn IPropertyValueStatics::create_inspectable_array(self : IPropertyValueStat
 /// `IPropertyValueStatics::CreateGuidArray` (vtable slot 39).
 /// Creates a property value from an array of GUID s.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createguidarray>
-pub fn IPropertyValueStatics::create_guid_array(self : IPropertyValueStatics, value : Array[@Win32Runtime.Guid]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_guid_array(self : IPropertyValueStatics, value : ArrayView[@Win32Runtime.Guid]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 16, b'\x00')
   for w_i, w_e in value {
     winrt_put_guid(w_a0, w_i * 16, w_e)
@@ -2244,7 +2674,7 @@ pub fn IPropertyValueStatics::create_guid_array(self : IPropertyValueStatics, va
 /// `IPropertyValueStatics::CreateDateTimeArray` (vtable slot 40).
 /// Creates a property value from an array of date and time values.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createdatetimearray>
-pub fn IPropertyValueStatics::create_date_time_array(self : IPropertyValueStatics, value : Array[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_date_time_array(self : IPropertyValueStatics, value : ArrayView[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_i64_le(w_a0, w_i * 8, w_e)
@@ -2260,7 +2690,7 @@ pub fn IPropertyValueStatics::create_date_time_array(self : IPropertyValueStatic
 /// `IPropertyValueStatics::CreateTimeSpanArray` (vtable slot 41).
 /// Creates a property value from an array of time intervals.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createtimespanarray>
-pub fn IPropertyValueStatics::create_time_span_array(self : IPropertyValueStatics, value : Array[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_time_span_array(self : IPropertyValueStatics, value : ArrayView[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     @Win32Runtime.write_i64_le(w_a0, w_i * 8, w_e)
@@ -2276,7 +2706,7 @@ pub fn IPropertyValueStatics::create_time_span_array(self : IPropertyValueStatic
 /// `IPropertyValueStatics::CreatePointArray` (vtable slot 42).
 /// Creates a property value from an array of point structures.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createpointarray>
-pub fn IPropertyValueStatics::create_point_array(self : IPropertyValueStatics, value : Array[Point]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_point_array(self : IPropertyValueStatics, value : ArrayView[Point]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     winrt_write_point(w_a0, w_i * 8, w_e)
@@ -2292,7 +2722,7 @@ pub fn IPropertyValueStatics::create_point_array(self : IPropertyValueStatics, v
 /// `IPropertyValueStatics::CreateSizeArray` (vtable slot 43).
 /// Creates a property value from an array of size structures.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createsizearray>
-pub fn IPropertyValueStatics::create_size_array(self : IPropertyValueStatics, value : Array[Size]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_size_array(self : IPropertyValueStatics, value : ArrayView[Size]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 8, b'\x00')
   for w_i, w_e in value {
     winrt_write_size(w_a0, w_i * 8, w_e)
@@ -2308,7 +2738,7 @@ pub fn IPropertyValueStatics::create_size_array(self : IPropertyValueStatics, va
 /// `IPropertyValueStatics::CreateRectArray` (vtable slot 44).
 /// Creates a property value from an array of rectangle structures.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createrectarray>
-pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, value : Array[Rect]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, value : ArrayView[Rect]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_a0 = FixedArray::make(value.length() * 16, b'\x00')
   for w_i, w_e in value {
     winrt_write_rect(w_a0, w_i * 16, w_e)
@@ -2326,7 +2756,6 @@ pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, va
 
 ///|
 /// `Windows.Foundation.IUriRuntimeClassFactory` {44a9796f-723e-4fdf-a218-033e75b0c084}: an owned interface pointer.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclassfactory>
 pub struct IUriRuntimeClassFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -2345,6 +2774,12 @@ pub fn IUriRuntimeClassFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IUriRunt
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IUriRuntimeClassFactory` (`IsComInterface` alias).
+pub fn IUriRuntimeClassFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClassFactory {
+  IUriRuntimeClassFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IUriRuntimeClassFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IUriRuntimeClassFactory::query(obj : @Win32Runtime.ComPtr) -> IUriRuntimeClassFactory raise @Win32Runtime.Win32Failure {
@@ -2355,6 +2790,55 @@ pub fn IUriRuntimeClassFactory::query(obj : @Win32Runtime.ComPtr) -> IUriRuntime
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUriRuntimeClassFactory::as_com(self : IUriRuntimeClassFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IUriRuntimeClassFactory::as_com_ptr(self : IUriRuntimeClassFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IUriRuntimeClassFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IUriRuntimeClassFactory with com_iid(_) {
+  IUriRuntimeClassFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IUriRuntimeClassFactory with com_from_ptr(p) {
+  IUriRuntimeClassFactory::from_com(p)
+}
+
+///|
+#deprecated("use IUriRuntimeClassFactory::iid / IUriRuntimeClassFactory::from_com")
+pub extend IUriRuntimeClassFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory with iid() {
+  IUriRuntimeClassFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory with from_com_ptr(p) {
+  IUriRuntimeClassFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IUriRuntimeClassFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClassFactory::cast(x : T) -> IUriRuntimeClassFactory? {
+  try Some(IUriRuntimeClassFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -2396,7 +2880,6 @@ pub fn IUriRuntimeClassFactory::create_with_relative_uri(self : IUriRuntimeClass
 ///|
 /// Runtime class name of `Windows.Foundation.Uri`.
 /// Defines an object that represents a Uniform Resource Identifier (URI) value and parses it into components. The Uri object is used by many other Windows Runtime APIs that are not necessarily confined to web browser scenarios.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.uri>
 pub const URI_CLASS : String = "Windows.Foundation.Uri"
 
@@ -2413,14 +2896,12 @@ pub fn uri_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Uri` activation factory (`IUriRuntimeClassFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn uri_runtime_class_factory() -> IUriRuntimeClassFactory raise @Win32Runtime.Win32Failure {
   IUriRuntimeClassFactory::from_com(@Roapi.ro_get_activation_factory(URI_CLASS, IUriRuntimeClassFactory::iid()))
 }
 
 ///|
 /// `Uri` statics (`IUriEscapeStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn uri_escape_statics() -> IUriEscapeStatics raise @Win32Runtime.Win32Failure {
   IUriEscapeStatics::from_com(@Roapi.ro_get_activation_factory(URI_CLASS, IUriEscapeStatics::iid()))
 }
@@ -2432,7 +2913,6 @@ pub fn uri_escape_statics() -> IUriEscapeStatics raise @Win32Runtime.Win32Failur
 ///|
 /// Runtime class name of `Windows.Foundation.PropertyValue`.
 /// Represents a value in a property store (such as a PropertySet instance).
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.propertyvalue>
 pub const PROPERTY_VALUE_CLASS : String = "Windows.Foundation.PropertyValue"
 
@@ -2443,7 +2923,6 @@ pub const PROPERTY_VALUE_SIG : String = "rc(Windows.Foundation.PropertyValue;)"
 
 ///|
 /// `PropertyValue` statics (`IPropertyValueStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 pub fn property_value_statics() -> IPropertyValueStatics raise @Win32Runtime.Win32Failure {
   IPropertyValueStatics::from_com(@Roapi.ro_get_activation_factory(PROPERTY_VALUE_CLASS, IPropertyValueStatics::iid()))
 }

@@ -715,6 +715,21 @@ pub impl @Win32Runtime.ComInterface for IMFAttributes with com_from_ptr(p) {
 pub extend IMFAttributes with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMFAttributes with iid() {
+  IMFAttributes::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFAttributes with from_com_ptr(p) {
+  IMFAttributes::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFAttributes with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMFAttributes with as_com_ptr(self) {
   self.ptr
 }
@@ -1291,6 +1306,21 @@ pub impl @Win32Runtime.ComInterface for IMFDXGIDeviceManager with com_from_ptr(p
 pub extend IMFDXGIDeviceManager with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager with iid() {
+  IMFDXGIDeviceManager::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager with from_com_ptr(p) {
+  IMFDXGIDeviceManager::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMFDXGIDeviceManager with as_com_ptr(self) {
   self.ptr
 }
@@ -1514,6 +1544,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaBuffer with com_from_ptr(p) {
 pub extend IMFMediaBuffer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer with iid() {
+  IMFMediaBuffer::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer with from_com_ptr(p) {
+  IMFMediaBuffer::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaBuffer with as_com_ptr(self) {
   self.ptr
 }
@@ -1704,6 +1749,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngine with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaEngine::iid / IMFMediaEngine::from_com_ptr")
 pub extend IMFMediaEngine with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngine with iid() {
+  IMFMediaEngine::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngine with from_com_ptr(p) {
+  IMFMediaEngine::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngine with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngine with as_com_ptr(self) {
@@ -2326,6 +2386,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngineClassFactory with com_from
 pub extend IMFMediaEngineClassFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory with iid() {
+  IMFMediaEngineClassFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory with from_com_ptr(p) {
+  IMFMediaEngineClassFactory::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineClassFactory with as_com_ptr(self) {
   self.ptr
 }
@@ -2492,6 +2567,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngineEx with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaEngineEx::iid / IMFMediaEngineEx::from_com_ptr")
 pub extend IMFMediaEngineEx with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx with iid() {
+  IMFMediaEngineEx::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx with from_com_ptr(p) {
+  IMFMediaEngineEx::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineEx with as_com_ptr(self) {
@@ -3569,6 +3659,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaEngineNotify with com_from_ptr(p
 pub extend IMFMediaEngineNotify with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify with iid() {
+  IMFMediaEngineNotify::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify with from_com_ptr(p) {
+  IMFMediaEngineNotify::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineNotify with as_com_ptr(self) {
   self.ptr
 }
@@ -3697,6 +3802,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaSource with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaSource::iid / IMFMediaSource::from_com_ptr")
 pub extend IMFMediaSource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaSource with iid() {
+  IMFMediaSource::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaSource with from_com_ptr(p) {
+  IMFMediaSource::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaSource with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaSource with as_com_ptr(self) {
@@ -3957,6 +4077,21 @@ pub impl @Win32Runtime.ComInterface for IMFMediaType with com_from_ptr(p) {
 ///|
 #deprecated("use IMFMediaType::iid / IMFMediaType::from_com_ptr")
 pub extend IMFMediaType with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaType with iid() {
+  IMFMediaType::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaType with from_com_ptr(p) {
+  IMFMediaType::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFMediaType with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaType with as_com_ptr(self) {
@@ -4567,6 +4702,21 @@ pub impl @Win32Runtime.ComInterface for IMFSample with com_from_ptr(p) {
 ///|
 #deprecated("use IMFSample::iid / IMFSample::from_com_ptr")
 pub extend IMFSample with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFSample with iid() {
+  IMFSample::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFSample with from_com_ptr(p) {
+  IMFSample::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFSample with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFSample with as_com_ptr(self) {
@@ -5308,6 +5458,21 @@ pub impl @Win32Runtime.ComInterface for IMFSourceReader with com_from_ptr(p) {
 ///|
 #deprecated("use IMFSourceReader::iid / IMFSourceReader::from_com_ptr")
 pub extend IMFSourceReader with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFSourceReader with iid() {
+  IMFSourceReader::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFSourceReader with from_com_ptr(p) {
+  IMFSourceReader::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMFSourceReader with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFSourceReader with as_com_ptr(self) {

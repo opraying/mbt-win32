@@ -205,6 +205,7 @@ pub fn IDataObject::set_data_checked(Self, FORMATETC, UInt64, Bool) -> Unit rais
 pub fn IDataObject::vtable_spec(IDataObjectImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDataObject
 pub impl @Win32Runtime.ComInterface for IDataObject
+pub impl @Win32Runtime.IsComInterface for IDataObject
 
 pub(all) struct IDataObjectImpl {
   get_data : (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -245,6 +246,7 @@ pub fn IDropSource::release(Self) -> UInt32
 pub fn IDropSource::vtable_spec(IDropSourceImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDropSource
 pub impl @Win32Runtime.ComInterface for IDropSource
+pub impl @Win32Runtime.IsComInterface for IDropSource
 
 pub(all) struct IDropSourceImpl {
   query_continue_drag : (Bool, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -282,6 +284,7 @@ pub fn IDropTarget::release(Self) -> UInt32
 pub fn IDropTarget::vtable_spec(IDropTargetImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDropTarget
 pub impl @Win32Runtime.ComInterface for IDropTarget
+pub impl @Win32Runtime.IsComInterface for IDropTarget
 
 pub(all) struct IDropTargetImpl {
   drag_enter : (UInt64, UInt32, POINTL, UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -319,6 +322,7 @@ pub fn IEnumFORMATETC::skip(Self, UInt32) -> Int32
 pub fn IEnumFORMATETC::skip_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IEnumFORMATETC
 pub impl @Win32Runtime.ComInterface for IEnumFORMATETC
+pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC
 
 pub struct ISequentialStream {
   // private fields
@@ -344,6 +348,7 @@ pub fn ISequentialStream::write(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ISequentialStream::write_checked(Self, UInt64, UInt32, pcb_written? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ISequentialStream
 pub impl @Win32Runtime.ComInterface for ISequentialStream
+pub impl @Win32Runtime.IsComInterface for ISequentialStream
 
 pub struct IStream {
   // private fields
@@ -390,6 +395,7 @@ pub fn IStream::write(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IStream::write_checked(Self, UInt64, UInt32, pcb_written? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IStream
 pub impl @Win32Runtime.ComInterface for IStream
+pub impl @Win32Runtime.IsComInterface for IStream
 
 pub(all) struct IStreamImpl {
   read : (UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure

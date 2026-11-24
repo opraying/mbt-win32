@@ -695,7 +695,7 @@ pub fn TrayIcon::show_hmenu(
 #cfg(platform="windows")
 pub fn TrayIcon::show_context_menu(
   self : TrayIcon,
-  items : Array[TrayMenuItem],
+  items : ArrayView[TrayMenuItem],
   x? : Int32,
   y? : Int32,
   flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
@@ -751,7 +751,7 @@ pub fn TrayIcon::show_context_menu(
 #cfg(not(platform="windows"))
 pub fn TrayIcon::show_context_menu(
   self : TrayIcon,
-  items : Array[TrayMenuItem],
+  items : ArrayView[TrayMenuItem],
   x? : Int32,
   y? : Int32,
   flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,

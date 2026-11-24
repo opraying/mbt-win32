@@ -907,6 +907,7 @@ pub fn IExpandCollapseProvider::raw_ptr(Self) -> UInt64
 pub fn IExpandCollapseProvider::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IExpandCollapseProvider
 pub impl @Win32Runtime.ComInterface for IExpandCollapseProvider
+pub impl @Win32Runtime.IsComInterface for IExpandCollapseProvider
 
 pub struct IGridItemProvider {
   // private fields
@@ -938,6 +939,7 @@ pub fn IGridItemProvider::raw_ptr(Self) -> UInt64
 pub fn IGridItemProvider::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IGridItemProvider
 pub impl @Win32Runtime.ComInterface for IGridItemProvider
+pub impl @Win32Runtime.IsComInterface for IGridItemProvider
 
 pub struct IGridProvider {
   // private fields
@@ -965,6 +967,7 @@ pub fn IGridProvider::raw_ptr(Self) -> UInt64
 pub fn IGridProvider::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IGridProvider
 pub impl @Win32Runtime.ComInterface for IGridProvider
+pub impl @Win32Runtime.IsComInterface for IGridProvider
 
 pub struct IInvokeProvider {
   // private fields
@@ -990,6 +993,7 @@ pub fn IInvokeProvider::release(Self) -> UInt32
 pub fn IInvokeProvider::vtable_spec(IInvokeProviderImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IInvokeProvider
 pub impl @Win32Runtime.ComInterface for IInvokeProvider
+pub impl @Win32Runtime.IsComInterface for IInvokeProvider
 
 pub(all) struct IInvokeProviderImpl {
   invoke : () -> Unit raise @Win32Runtime.Win32Failure
@@ -1030,6 +1034,7 @@ pub fn IRangeValueProvider::set_value(Self, Double) -> Int32
 pub fn IRangeValueProvider::set_value_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IRangeValueProvider
 pub impl @Win32Runtime.ComInterface for IRangeValueProvider
+pub impl @Win32Runtime.IsComInterface for IRangeValueProvider
 
 pub struct IRawElementProviderAdviseEvents {
   // private fields
@@ -1055,6 +1060,7 @@ pub fn IRawElementProviderAdviseEvents::raw_ptr(Self) -> UInt64
 pub fn IRawElementProviderAdviseEvents::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderAdviseEvents
 pub impl @Win32Runtime.ComInterface for IRawElementProviderAdviseEvents
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderAdviseEvents
 
 pub struct IRawElementProviderFragment {
   // private fields
@@ -1090,6 +1096,7 @@ pub fn IRawElementProviderFragment::set_focus_checked(Self) -> Unit raise @Win32
 pub fn IRawElementProviderFragment::vtable_spec(IRawElementProviderFragmentImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragment
 pub impl @Win32Runtime.ComInterface for IRawElementProviderFragment
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragment
 
 pub(all) struct IRawElementProviderFragmentImpl {
   navigate : (Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -1127,6 +1134,7 @@ pub fn IRawElementProviderFragmentRoot::release(Self) -> UInt32
 pub fn IRawElementProviderFragmentRoot::vtable_spec(IRawElementProviderFragmentRootImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragmentRoot
 pub impl @Win32Runtime.ComInterface for IRawElementProviderFragmentRoot
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragmentRoot
 
 pub(all) struct IRawElementProviderFragmentRootImpl {
   element_provider_from_point : (Double, Double, UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -1164,6 +1172,7 @@ pub fn IRawElementProviderSimple::release(Self) -> UInt32
 pub fn IRawElementProviderSimple::vtable_spec(IRawElementProviderSimpleImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple
 pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple
 
 pub struct IRawElementProviderSimple2 {
   // private fields
@@ -1196,6 +1205,7 @@ pub fn IRawElementProviderSimple2::show_context_menu_checked(Self) -> Unit raise
 pub fn IRawElementProviderSimple2::to_i_raw_element_provider_simple(Self) -> IRawElementProviderSimple
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple2
 pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple2
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple2
 
 pub(all) struct IRawElementProviderSimpleImpl {
   get_provider_options : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -1227,6 +1237,7 @@ pub fn IScrollItemProvider::scroll_into_view(Self) -> Int32
 pub fn IScrollItemProvider::scroll_into_view_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IScrollItemProvider
 pub impl @Win32Runtime.ComInterface for IScrollItemProvider
+pub impl @Win32Runtime.IsComInterface for IScrollItemProvider
 
 pub struct IScrollProvider {
   // private fields
@@ -1264,6 +1275,7 @@ pub fn IScrollProvider::set_scroll_percent(Self, Double, Double) -> Int32
 pub fn IScrollProvider::set_scroll_percent_checked(Self, Double, Double) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IScrollProvider
 pub impl @Win32Runtime.ComInterface for IScrollProvider
+pub impl @Win32Runtime.IsComInterface for IScrollProvider
 
 pub struct ISelectionItemProvider {
   // private fields
@@ -1295,6 +1307,7 @@ pub fn ISelectionItemProvider::select(Self) -> Int32
 pub fn ISelectionItemProvider::select_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ISelectionItemProvider
 pub impl @Win32Runtime.ComInterface for ISelectionItemProvider
+pub impl @Win32Runtime.IsComInterface for ISelectionItemProvider
 
 pub struct ISelectionProvider {
   // private fields
@@ -1322,6 +1335,7 @@ pub fn ISelectionProvider::raw_ptr(Self) -> UInt64
 pub fn ISelectionProvider::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for ISelectionProvider
 pub impl @Win32Runtime.ComInterface for ISelectionProvider
+pub impl @Win32Runtime.IsComInterface for ISelectionProvider
 
 pub struct IToggleProvider {
   // private fields
@@ -1349,6 +1363,7 @@ pub fn IToggleProvider::toggle_checked(Self) -> Unit raise @Win32Runtime.Win32Fa
 pub fn IToggleProvider::vtable_spec(IToggleProviderImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IToggleProvider
 pub impl @Win32Runtime.ComInterface for IToggleProvider
+pub impl @Win32Runtime.IsComInterface for IToggleProvider
 
 pub(all) struct IToggleProviderImpl {
   toggle : () -> Unit raise @Win32Runtime.Win32Failure
@@ -1388,6 +1403,7 @@ pub fn ITransformProvider::rotate(Self, Double) -> Int32
 pub fn ITransformProvider::rotate_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ITransformProvider
 pub impl @Win32Runtime.ComInterface for ITransformProvider
+pub impl @Win32Runtime.IsComInterface for ITransformProvider
 
 pub struct IUIAutomation {
   // private fields
@@ -1519,6 +1535,7 @@ pub fn IUIAutomation::variant_to_rect(Self, Bytes, UInt64) -> Int32
 pub fn IUIAutomation::variant_to_rect_checked(Self, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IUIAutomation
 pub impl @Win32Runtime.ComInterface for IUIAutomation
+pub impl @Win32Runtime.IsComInterface for IUIAutomation
 
 pub struct IUIAutomationCondition {
   // private fields
@@ -1540,6 +1557,7 @@ pub fn IUIAutomationCondition::raw_ptr(Self) -> UInt64
 pub fn IUIAutomationCondition::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IUIAutomationCondition
 pub impl @Win32Runtime.ComInterface for IUIAutomationCondition
+pub impl @Win32Runtime.IsComInterface for IUIAutomationCondition
 
 pub struct IUIAutomationElement {
   // private fields
@@ -1725,6 +1743,7 @@ pub fn IUIAutomationElement::set_focus(Self) -> Int32
 pub fn IUIAutomationElement::set_focus_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IUIAutomationElement
 pub impl @Win32Runtime.ComInterface for IUIAutomationElement
+pub impl @Win32Runtime.IsComInterface for IUIAutomationElement
 
 pub struct IUIAutomationTreeWalker {
   // private fields
@@ -1772,6 +1791,7 @@ pub fn IUIAutomationTreeWalker::raw_ptr(Self) -> UInt64
 pub fn IUIAutomationTreeWalker::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IUIAutomationTreeWalker
 pub impl @Win32Runtime.ComInterface for IUIAutomationTreeWalker
+pub impl @Win32Runtime.IsComInterface for IUIAutomationTreeWalker
 
 pub struct IValueProvider {
   // private fields
@@ -1801,6 +1821,7 @@ pub fn IValueProvider::set_value_checked(Self, String) -> Unit raise @Win32Runti
 pub fn IValueProvider::vtable_spec(IValueProviderImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IValueProvider
 pub impl @Win32Runtime.ComInterface for IValueProvider
+pub impl @Win32Runtime.IsComInterface for IValueProvider
 
 pub(all) struct IValueProviderImpl {
   set_value : (UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -1847,6 +1868,7 @@ pub fn IWindowProvider::wait_for_input_idle(Self, Int32, UInt64) -> Int32
 pub fn IWindowProvider::wait_for_input_idle_checked(Self, Int32) -> Bool raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IWindowProvider
 pub impl @Win32Runtime.ComInterface for IWindowProvider
+pub impl @Win32Runtime.IsComInterface for IWindowProvider
 
 pub(all) struct UiaPoint {
   x : Double

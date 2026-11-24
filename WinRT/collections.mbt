@@ -364,9 +364,9 @@ pub fn string_iterable_to_array(
 /// `Release`; `close()` the iterable when done (it lives on, refusing calls,
 /// while WinRT still holds it). `GetMany` answers `E_NOTIMPL`.
 pub fn string_iterable(
-  items : Array[String],
+  items : ArrayView[String],
 ) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
-  let snapshot = items.copy()
+  let snapshot = items.to_owned()
   @Windows_Foundation_Collections.IIterable_String::implement({
     first: () => {
       let pos : Ref[Int] = { val: 0 }
@@ -701,7 +701,7 @@ pub fn StringVector::iter(
 /// `ReplaceAll(items)`: the vector becomes exactly `items`.
 pub fn StringVector::replace_all(
   self : StringVector,
-  items : Array[String],
+  items : ArrayView[String],
 ) -> Unit raise @Win32Runtime.Win32Failure {
   self.gen().replace_all(items)
 }
@@ -710,7 +710,7 @@ pub fn StringVector::replace_all(
 /// Append every element of `items`.
 pub fn StringVector::append_all(
   self : StringVector,
-  items : Array[String],
+  items : ArrayView[String],
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let v = self.gen()
   for s in items {

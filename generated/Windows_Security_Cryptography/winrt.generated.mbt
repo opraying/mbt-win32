@@ -79,7 +79,6 @@ pub const BINARY_STRING_ENCODING_UTF16_BE : Int = 2
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `BINARY_STRING_ENCODING_*` constants stay for `Int` interop).
 /// Contains encoding formats that can be used in the ConvertStringToBinary and ConvertBinaryToString methods.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.binarystringencoding>
 #derive(Eq, Hash, Debug)
 pub(all) enum BinaryStringEncoding {
@@ -146,7 +145,6 @@ pub extend BinaryStringEncoding with Show::{output, to_string}
 ///|
 /// `Windows.Security.Cryptography.ICryptographicBufferStatics` {320b7e22-3cb0-4cdf-8663-1d28910065eb}: an owned interface pointer.
 /// Contains static methods that implement data management functionality common to cryptographic operations.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.icryptographicbufferstatics>
 pub struct ICryptographicBufferStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -165,6 +163,12 @@ pub fn ICryptographicBufferStatics::from_com(ptr : @Win32Runtime.ComPtr) -> ICry
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ICryptographicBufferStatics` (`IsComInterface` alias).
+pub fn ICryptographicBufferStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICryptographicBufferStatics {
+  ICryptographicBufferStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ICryptographicBufferStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICryptographicBufferStatics::query(obj : @Win32Runtime.ComPtr) -> ICryptographicBufferStatics raise @Win32Runtime.Win32Failure {
@@ -175,6 +179,55 @@ pub fn ICryptographicBufferStatics::query(obj : @Win32Runtime.ComPtr) -> ICrypto
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICryptographicBufferStatics::as_com(self : ICryptographicBufferStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ICryptographicBufferStatics::as_com_ptr(self : ICryptographicBufferStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ICryptographicBufferStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICryptographicBufferStatics with com_iid(_) {
+  ICryptographicBufferStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICryptographicBufferStatics with com_from_ptr(p) {
+  ICryptographicBufferStatics::from_com(p)
+}
+
+///|
+#deprecated("use ICryptographicBufferStatics::iid / ICryptographicBufferStatics::from_com")
+pub extend ICryptographicBufferStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICryptographicBufferStatics with iid() {
+  ICryptographicBufferStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICryptographicBufferStatics with from_com_ptr(p) {
+  ICryptographicBufferStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICryptographicBufferStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ICryptographicBufferStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ICryptographicBufferStatics::cast(x : T) -> ICryptographicBufferStatics? {
+  try Some(ICryptographicBufferStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -325,7 +378,6 @@ pub fn ICryptographicBufferStatics::convert_binary_to_string(self : ICryptograph
 ///|
 /// Runtime class name of `Windows.Security.Cryptography.CryptographicBuffer`.
 /// Contains static methods that implement data management functionality common to cryptographic operations.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.security.cryptography.cryptographicbuffer>
 pub const CRYPTOGRAPHIC_BUFFER_CLASS : String = "Windows.Security.Cryptography.CryptographicBuffer"
 
@@ -336,7 +388,6 @@ pub const CRYPTOGRAPHIC_BUFFER_SIG : String = "rc(Windows.Security.Cryptography.
 
 ///|
 /// `CryptographicBuffer` statics (`ICryptographicBufferStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn cryptographic_buffer_statics() -> ICryptographicBufferStatics raise @Win32Runtime.Win32Failure {
   ICryptographicBufferStatics::from_com(@Roapi.ro_get_activation_factory(CRYPTOGRAPHIC_BUFFER_CLASS, ICryptographicBufferStatics::iid()))
 }

@@ -395,6 +395,21 @@ pub impl @Win32Runtime.ComInterface for IMMDevice with com_from_ptr(p) {
 pub extend IMMDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMMDevice with iid() {
+  IMMDevice::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDevice with from_com_ptr(p) {
+  IMMDevice::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDevice with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMMDevice with as_com_ptr(self) {
   self.ptr
 }
@@ -576,6 +591,21 @@ pub impl @Win32Runtime.ComInterface for IMMDeviceCollection with com_from_ptr(p)
 pub extend IMMDeviceCollection with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection with iid() {
+  IMMDeviceCollection::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection with from_com_ptr(p) {
+  IMMDeviceCollection::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMMDeviceCollection with as_com_ptr(self) {
   self.ptr
 }
@@ -724,6 +754,21 @@ pub impl @Win32Runtime.ComInterface for IMMDeviceEnumerator with com_from_ptr(p)
 ///|
 #deprecated("use IMMDeviceEnumerator::iid / IMMDeviceEnumerator::from_com_ptr")
 pub extend IMMDeviceEnumerator with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator with iid() {
+  IMMDeviceEnumerator::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator with from_com_ptr(p) {
+  IMMDeviceEnumerator::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMMDeviceEnumerator with as_com_ptr(self) {
@@ -923,6 +968,21 @@ pub impl @Win32Runtime.ComInterface for IMMEndpoint with com_from_ptr(p) {
 pub extend IMMEndpoint with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IMMEndpoint with iid() {
+  IMMEndpoint::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMEndpoint with from_com_ptr(p) {
+  IMMEndpoint::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IMMEndpoint with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IMMEndpoint with as_com_ptr(self) {
   self.ptr
 }
@@ -1054,6 +1114,21 @@ pub impl @Win32Runtime.ComInterface for IPropertyStore with com_from_ptr(p) {
 ///|
 #deprecated("use IPropertyStore::iid / IPropertyStore::from_com_ptr")
 pub extend IPropertyStore with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyStore with iid() {
+  IPropertyStore::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyStore with from_com_ptr(p) {
+  IPropertyStore::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPropertyStore with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IPropertyStore with as_com_ptr(self) {

@@ -177,3 +177,45 @@ test "D2d1 Wave 21 DrawBatch wire encoding, validation, and C mock COM replay" {
   assert_eq(batch.command_count(), 0)
   assert_eq(batch.byte_length(), 0)
 }
+
+///|
+#cfg(not(platform="windows"))
+fn check_d2d1_create_factory_as() -> Unit raise {
+  let raised0 = try {
+    let f : ID2D1Factory = create_factory_as(D2D1_FACTORY_TYPE_SINGLE_THREADED)
+    ignore(f.release())
+    false
+  } catch {
+    _ => true
+  }
+  let raised1 = try {
+    let f : ID2D1Factory1 = create_factory_as(D2D1_FACTORY_TYPE_SINGLE_THREADED)
+    ignore(f.release())
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(raised0 && raised1)
+}
+
+///|
+#cfg(platform="windows")
+fn check_d2d1_create_factory_as() -> Unit raise {
+  let f0 : ID2D1Factory = create_factory_as(D2D1_FACTORY_TYPE_SINGLE_THREADED) catch {
+    e => abort("D2d1::create_factory_as[ID2D1Factory] failed: \{e}")
+  }
+  assert_false(f0.as_com_ptr().is_null())
+  ignore(f0.release())
+  let f1 : ID2D1Factory1 = create_factory_as(D2D1_FACTORY_TYPE_SINGLE_THREADED) catch {
+    e => abort("D2d1::create_factory_as[ID2D1Factory1] failed: \{e}")
+  }
+  assert_false(f1.as_com_ptr().is_null())
+  ignore(f1.release())
+}
+
+///|
+test "D2d1 IsComInterface + create_factory_as" {
+  assert_eq(ID2D1Factory::iid(), iid_id2d1_factory())
+  assert_eq(ID2D1Factory1::iid(), iid_id2d1_factory1())
+  check_d2d1_create_factory_as()
+}

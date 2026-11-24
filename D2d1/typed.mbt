@@ -278,6 +278,15 @@ pub fn create_factory(
 }
 
 ///|
+/// Create a typed Direct2D factory interface `T` (e.g. `ID2D1Factory`,
+/// `ID2D1Factory1`) using `T::iid()` and `T::from_com_ptr(...)`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(
+  factory_type : Int32,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_factory(factory_type, T::iid()))
+}
+
+///|
 /// Create an `ID2D1Device` associated with `dxgi_device` (`D2D1CreateDevice`).
 #cfg(platform="windows")
 pub fn create_device(

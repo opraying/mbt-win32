@@ -445,6 +445,7 @@ pub fn IMFAttributes::unlock_store(Self) -> Int32
 pub fn IMFAttributes::unlock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFAttributes
 pub impl @Win32Runtime.ComInterface for IMFAttributes
+pub impl @Win32Runtime.IsComInterface for IMFAttributes
 
 pub struct IMFDXGIDeviceManager {
   // private fields
@@ -480,6 +481,7 @@ pub fn IMFDXGIDeviceManager::unlock_device(Self, UInt64, Int32) -> Int32
 pub fn IMFDXGIDeviceManager::unlock_device_checked(Self, UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFDXGIDeviceManager
 pub impl @Win32Runtime.ComInterface for IMFDXGIDeviceManager
+pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager
 
 pub struct IMFMediaBuffer {
   // private fields
@@ -511,6 +513,7 @@ pub fn IMFMediaBuffer::unlock(Self) -> Int32
 pub fn IMFMediaBuffer::unlock_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFMediaBuffer
 pub impl @Win32Runtime.ComInterface for IMFMediaBuffer
+pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer
 
 pub struct IMFMediaEngine {
   // private fields
@@ -599,6 +602,7 @@ pub fn IMFMediaEngine::transfer_video_frame(Self, UInt64, UInt64, UInt64, UInt64
 pub fn IMFMediaEngine::transfer_video_frame_checked(Self, UInt64, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngine
 pub impl @Win32Runtime.ComInterface for IMFMediaEngine
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngine
 
 pub struct IMFMediaEngineClassFactory {
   // private fields
@@ -626,6 +630,7 @@ pub fn IMFMediaEngineClassFactory::raw_ptr(Self) -> UInt64
 pub fn IMFMediaEngineClassFactory::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineClassFactory
 pub impl @Win32Runtime.ComInterface for IMFMediaEngineClassFactory
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory
 
 pub struct IMFMediaEngineEx {
   // private fields
@@ -786,6 +791,7 @@ pub fn IMFMediaEngineEx::update_video_stream(Self, UInt64, UInt64, UInt64) -> In
 pub fn IMFMediaEngineEx::update_video_stream_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineEx
 pub impl @Win32Runtime.ComInterface for IMFMediaEngineEx
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx
 
 pub struct IMFMediaEngineNotify {
   // private fields
@@ -811,6 +817,7 @@ pub fn IMFMediaEngineNotify::release(Self) -> UInt32
 pub fn IMFMediaEngineNotify::vtable_spec(IMFMediaEngineNotifyImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineNotify
 pub impl @Win32Runtime.ComInterface for IMFMediaEngineNotify
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify
 
 pub(all) struct IMFMediaEngineNotifyImpl {
   event_notify : (UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -857,6 +864,7 @@ pub fn IMFMediaSource::stop(Self) -> Int32
 pub fn IMFMediaSource::stop_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFMediaSource
 pub impl @Win32Runtime.ComInterface for IMFMediaSource
+pub impl @Win32Runtime.IsComInterface for IMFMediaSource
 
 pub struct IMFMediaType {
   // private fields
@@ -949,6 +957,7 @@ pub fn IMFMediaType::unlock_store(Self) -> Int32
 pub fn IMFMediaType::unlock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFMediaType
 pub impl @Win32Runtime.ComInterface for IMFMediaType
+pub impl @Win32Runtime.IsComInterface for IMFMediaType
 
 pub struct IMFSample {
   // private fields
@@ -1059,6 +1068,7 @@ pub fn IMFSample::unlock_store(Self) -> Int32
 pub fn IMFSample::unlock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFSample
 pub impl @Win32Runtime.ComInterface for IMFSample
+pub impl @Win32Runtime.IsComInterface for IMFSample
 
 pub struct IMFSourceReader {
   // private fields
@@ -1100,6 +1110,7 @@ pub fn IMFSourceReader::set_stream_selection(Self, UInt32, Int32) -> Int32
 pub fn IMFSourceReader::set_stream_selection_checked(Self, UInt32, Bool) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMFSourceReader
 pub impl @Win32Runtime.ComInterface for IMFSourceReader
+pub impl @Win32Runtime.IsComInterface for IMFSourceReader
 
 // Type aliases
 

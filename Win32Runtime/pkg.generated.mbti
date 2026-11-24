@@ -453,13 +453,13 @@ pub fn win32_mbt_subclassproc_dispatch(UInt64, UInt32, UInt64, UInt64, UInt64, U
 
 pub fn win32_mbt_wndproc_dispatch(UInt64, UInt32, UInt64, UInt64) -> Int64
 
-pub fn winrt_parameterized_iid(Guid, Array[String]) -> Guid
+pub fn winrt_parameterized_iid(Guid, ArrayView[String]) -> Guid
 
 pub fn winrt_sig_delegate(Guid) -> String
 
 pub fn winrt_sig_guid(Guid) -> String
 
-pub fn winrt_sig_pinterface(Guid, Array[String]) -> String
+pub fn winrt_sig_pinterface(Guid, ArrayView[String]) -> String
 
 pub fn winrt_sig_rc(String, Guid) -> String
 
@@ -659,8 +659,8 @@ pub fn ComObject::com(Self) -> ComPtr
 pub fn ComObject::interface_ptr(Self, Int32) -> ComPtr?
 pub fn ComObject::into_com(Self) -> ComPtr raise Win32Failure
 pub fn ComObject::is_closed(Self) -> Bool
-pub fn ComObject::new(Array[Guid], Array[(FixedArray[UInt64]) -> Unit raise Win32Failure], inspectable? : Bool, class_name? : String, fp_masks? : Array[Int32]) -> Self raise Win32Failure
-pub fn ComObject::new_multi(Array[ComInterfaceSpec], class_name? : String) -> Self raise Win32Failure
+pub fn ComObject::new(ArrayView[Guid], ArrayView[(FixedArray[UInt64]) -> Unit raise Win32Failure], inspectable? : Bool, class_name? : String, fp_masks? : ArrayView[Int32]) -> Self raise Win32Failure
+pub fn ComObject::new_multi(ArrayView[ComInterfaceSpec], class_name? : String) -> Self raise Win32Failure
 pub fn ComObject::ref_count(Self) -> Int32
 pub impl AsComPtr for ComObject
 
@@ -695,6 +695,7 @@ pub fn ComPtr::not_equal(Self, Self) -> Bool
 pub fn ComPtr::output(Self, &Logger) -> Unit
 pub fn[T : ComInterface] ComPtr::query_as(Self) -> T raise Win32Failure
 pub fn ComPtr::query_interface(Self, Guid) -> Self raise Win32Failure
+pub fn[T : IsComInterface] ComPtr::query_interface_as(Self) -> T raise Win32Failure
 pub fn ComPtr::raw(Self) -> UInt64
 pub fn ComPtr::release(Self) -> UInt32
 pub fn ComPtr::to_repr(Self) -> @debug.Repr
@@ -915,9 +916,9 @@ pub impl Show for Rect
 pub type SafeArray
 pub fn SafeArray::create_vector(Int32, Int32) -> Self raise Win32Failure
 pub fn SafeArray::destroy(Self) -> Unit
-pub fn SafeArray::from_i32_array(Array[Int32]) -> Self raise Win32Failure
+pub fn SafeArray::from_i32_array(ArrayView[Int32]) -> Self raise Win32Failure
 pub fn SafeArray::from_raw(UInt64) -> Self
-pub fn SafeArray::from_strings(Array[String]) -> Self raise Win32Failure
+pub fn SafeArray::from_strings(ArrayView[String]) -> Self raise Win32Failure
 pub fn SafeArray::into_raw(Self) -> UInt64
 pub fn SafeArray::len(Self) -> Int32
 pub fn SafeArray::raw_ptr(Self) -> UInt64
@@ -948,7 +949,7 @@ pub struct Subscription {
   // private fields
 }
 pub fn Subscription::cancel(Self) -> Unit
-pub fn Subscription::combine(Array[Self]) -> Self
+pub fn Subscription::combine(ArrayView[Self]) -> Self
 pub fn Subscription::empty() -> Self
 pub fn Subscription::is_active(Self) -> Bool
 pub fn Subscription::new(() -> Unit) -> Self
@@ -1046,3 +1047,9 @@ pub trait FdBits {
 }
 pub impl FdBits for Int32
 pub impl FdBits for UInt64
+
+pub(open) trait IsComInterface {
+  fn iid() -> Guid
+  fn from_com_ptr(ComPtr) -> Self
+  fn as_com_ptr(Self) -> ComPtr
+}

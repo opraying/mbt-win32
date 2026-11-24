@@ -59,3 +59,36 @@ test "Wincodec decode_image_pbgra and rgba_to_pbgra conversion" {
   assert_eq(pbgra[14], (100).to_byte())
   assert_eq(pbgra[15], b'\x80')
 }
+
+///|
+#cfg(not(platform="windows"))
+fn check_wic_create_factory_as() -> Unit raise {
+  let raised = try {
+    let f : IWICImagingFactory = create_factory_as()
+    ignore(f.release())
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(raised)
+}
+
+///|
+#cfg(platform="windows")
+fn check_wic_create_factory_as() -> Unit raise {
+  @Win32Runtime.co_initialize_apartment() catch {
+    _ => ()
+  }
+  let f : IWICImagingFactory = create_factory_as() catch {
+    e => abort("Wincodec::create_factory_as[IWICImagingFactory] failed: \{e}")
+  }
+  assert_false(f.as_com_ptr().is_null())
+  ignore(f.release())
+  @Win32Runtime.co_uninitialize()
+}
+
+///|
+test "Wincodec IsComInterface + create_factory_as" {
+  assert_eq(IWICImagingFactory::iid(), iid_iwic_imaging_factory())
+  check_wic_create_factory_as()
+}

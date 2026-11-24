@@ -49,6 +49,7 @@ pub fn IPersistFile::save_completed_checked(Self, String) -> Unit raise @Win32Ru
 pub fn IPersistFile::save_to(Self, String, remember? : Bool) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IPersistFile
 pub impl @Win32Runtime.ComInterface for IPersistFile
+pub impl @Win32Runtime.IsComInterface for IPersistFile
 
 // Type aliases
 

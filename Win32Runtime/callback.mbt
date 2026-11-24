@@ -256,8 +256,8 @@ pub fn Subscription::empty() -> Subscription {
 ///|
 /// Combine multiple `Subscription`s into one; `cancel()` cancels every child
 /// and `is_active()` is `true` while any child remains active.
-pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
-  let items = subs.copy()
+pub fn Subscription::combine(subs : ArrayView[Subscription]) -> Subscription {
+  let items = subs.to_owned()
   Subscription::with_active(
     fn() {
       for s in items {

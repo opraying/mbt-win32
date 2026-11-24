@@ -146,19 +146,19 @@ pub fn close_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn connect(UInt64, String, UInt16) -> UInt64 raise @Win32Runtime.Win32Failure
 
-pub fn connect_websocket(String, protocols? : Array[String], headers? : Array[(String, String)], timeout_ms? : Int32, user_agent? : String) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure
+pub fn connect_websocket(String, protocols? : ArrayView[String], headers? : ArrayView[(String, String)], timeout_ms? : Int32, user_agent? : String) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure
 
 pub fn crack_url(String) -> UrlParts raise @Win32Runtime.Win32Failure
 
-pub fn format_header_block(Array[(String, String)]) -> String
+pub fn format_header_block(ArrayView[(String, String)]) -> String
 
-pub fn http_request(String, String, headers? : Array[(String, String)], body? : Bytes, timeout_ms? : Int32, user_agent? : String) -> HttpResponse raise @Win32Runtime.Win32Failure
+pub fn http_request(String, String, headers? : ArrayView[(String, String)], body? : Bytes, timeout_ms? : Int32, user_agent? : String) -> HttpResponse raise @Win32Runtime.Win32Failure
 
-pub fn http_request_bytes(String, method_? : String, headers? : Array[(String, String)], body? : Bytes?) -> (Int32, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure
+pub fn http_request_bytes(String, method_? : String, headers? : ArrayView[(String, String)], body? : Bytes?) -> (Int32, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure
 
 pub fn live_internet_handles() -> Int64
 
-pub fn open_http_stream(String, method_? : String, headers? : Array[(String, String)], body? : Bytes?, resolve_timeout_ms? : Int32, connect_timeout_ms? : Int32, send_timeout_ms? : Int32, receive_timeout_ms? : Int32, user_agent? : String) -> HttpStream raise @Win32Runtime.Win32Failure
+pub fn open_http_stream(String, method_? : String, headers? : ArrayView[(String, String)], body? : Bytes?, resolve_timeout_ms? : Int32, connect_timeout_ms? : Int32, send_timeout_ms? : Int32, receive_timeout_ms? : Int32, user_agent? : String) -> HttpStream raise @Win32Runtime.Win32Failure
 
 pub fn open_session(String) -> UInt64 raise @Win32Runtime.Win32Failure
 

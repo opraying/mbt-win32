@@ -91,6 +91,21 @@ pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume with com_from_ptr(p
 pub extend IAudioEndpointVolume with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with iid() {
+  IAudioEndpointVolume::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with from_com_ptr(p) {
+  IAudioEndpointVolume::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IAudioEndpointVolume with as_com_ptr(self) {
   self.ptr
 }

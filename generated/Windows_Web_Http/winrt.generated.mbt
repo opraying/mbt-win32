@@ -50,7 +50,6 @@ fn winrt_take_string(raw : UInt64) -> String {
 ///|
 /// `Windows.Web.Http.IHttpContent` {6b14a441-fba7-4bd2-af0a-839de7c295da}: an owned interface pointer.
 /// Provides a base interface for an HTTP entity body and content headers.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent>
 pub struct IHttpContent {
   priv ptr : @Win32Runtime.ComPtr
@@ -69,6 +68,12 @@ pub fn IHttpContent::from_com(ptr : @Win32Runtime.ComPtr) -> IHttpContent {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHttpContent` (`IsComInterface` alias).
+pub fn IHttpContent::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHttpContent {
+  IHttpContent::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHttpContent` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHttpContent::query(obj : @Win32Runtime.ComPtr) -> IHttpContent raise @Win32Runtime.Win32Failure {
@@ -79,6 +84,55 @@ pub fn IHttpContent::query(obj : @Win32Runtime.ComPtr) -> IHttpContent raise @Wi
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHttpContent::as_com(self : IHttpContent) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHttpContent::as_com_ptr(self : IHttpContent) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHttpContent with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpContent with com_iid(_) {
+  IHttpContent::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpContent with com_from_ptr(p) {
+  IHttpContent::from_com(p)
+}
+
+///|
+#deprecated("use IHttpContent::iid / IHttpContent::from_com")
+pub extend IHttpContent with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpContent with iid() {
+  IHttpContent::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpContent with from_com_ptr(p) {
+  IHttpContent::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpContent with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHttpContent`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHttpContent::cast(x : T) -> IHttpContent? {
+  try Some(IHttpContent::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -102,11 +156,25 @@ pub fn IHttpContent::headers(self : IHttpContent) -> @Win32Runtime.ComPtr? raise
 /// `IHttpContent::BufferAllAsync` (vtable slot 7).
 /// Serialize the HTTP content into memory as an asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.bufferallasync>
-pub fn IHttpContent::buffer_all_async(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
+pub fn IHttpContent::buffer_all_op(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
+}
+
+///|
+/// Await `IHttpContent::BufferAllAsync` (`IHttpContent::buffer_all_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Serialize the HTTP content into memory as an asynchronous operation.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.bufferallasync>
+pub async fn IHttpContent::buffer_all_async(self : IHttpContent, on_progress? : (UInt64) -> Unit) -> UInt64 {
+  let w_op = self.buffer_all_op()
+  defer w_op.release()
+  match on_progress {
+    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)
+    None => @Win32Runtime.wait_async(w_op.operation())
+  }
 }
 
 ///|
@@ -127,11 +195,25 @@ pub fn IHttpContent::buffer_all_async_completed_handler_iid() -> @Win32Runtime.G
 /// `IHttpContent::ReadAsBufferAsync` (vtable slot 8).
 /// Serialize the HTTP content to a buffer as an asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.readasbufferasync>
-pub fn IHttpContent::read_as_buffer_async(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[@Windows_Storage_Streams.IBuffer, UInt64] raise @Win32Runtime.Win32Failure {
+pub fn IHttpContent::read_as_buffer_op(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[@Windows_Storage_Streams.IBuffer, UInt64] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u8"]), result_size=8, w_b => @Windows_Storage_Streams.IBuffer::from_com(winrt_adopt(winrt_out_u64(w_b))), v => v)
+}
+
+///|
+/// Await `IHttpContent::ReadAsBufferAsync` (`IHttpContent::read_as_buffer_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Serialize the HTTP content to a buffer as an asynchronous operation.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.readasbufferasync>
+pub async fn IHttpContent::read_as_buffer_async(self : IHttpContent, on_progress? : (UInt64) -> Unit) -> @Windows_Storage_Streams.IBuffer {
+  let w_op = self.read_as_buffer_op()
+  defer w_op.release()
+  match on_progress {
+    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)
+    None => @Win32Runtime.wait_async(w_op.operation())
+  }
 }
 
 ///|
@@ -152,11 +234,25 @@ pub fn IHttpContent::read_as_buffer_async_completed_handler_iid() -> @Win32Runti
 /// `IHttpContent::ReadAsInputStreamAsync` (vtable slot 9).
 /// Serialize the HTTP content and return an input stream that represents the content as an asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.readasinputstreamasync>
-pub fn IHttpContent::read_as_input_stream_async(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[@Windows_Storage_Streams.IInputStream, UInt64] raise @Win32Runtime.Win32Failure {
+pub fn IHttpContent::read_as_input_stream_op(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[@Windows_Storage_Streams.IInputStream, UInt64] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["{905a0fe2-bc53-11df-8c49-001e4fc686da}", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["{905a0fe2-bc53-11df-8c49-001e4fc686da}", "u8"]), result_size=8, w_b => @Windows_Storage_Streams.IInputStream::from_com(winrt_adopt(winrt_out_u64(w_b))), v => v)
+}
+
+///|
+/// Await `IHttpContent::ReadAsInputStreamAsync` (`IHttpContent::read_as_input_stream_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Serialize the HTTP content and return an input stream that represents the content as an asynchronous operation.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.readasinputstreamasync>
+pub async fn IHttpContent::read_as_input_stream_async(self : IHttpContent, on_progress? : (UInt64) -> Unit) -> @Windows_Storage_Streams.IInputStream {
+  let w_op = self.read_as_input_stream_op()
+  defer w_op.release()
+  match on_progress {
+    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)
+    None => @Win32Runtime.wait_async(w_op.operation())
+  }
 }
 
 ///|
@@ -177,11 +273,25 @@ pub fn IHttpContent::read_as_input_stream_async_completed_handler_iid() -> @Win3
 /// `IHttpContent::ReadAsStringAsync` (vtable slot 10).
 /// Serialize the HTTP content to a String as an asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.readasstringasync>
-pub fn IHttpContent::read_as_string_async(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[String, UInt64] raise @Win32Runtime.Win32Failure {
+pub fn IHttpContent::read_as_string_op(self : IHttpContent) -> @Win32Runtime.AsyncOperationWithProgress[String, UInt64] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["string", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["string", "u8"]), result_size=8, w_b => winrt_take_string(winrt_out_u64(w_b)), v => v)
+}
+
+///|
+/// Await `IHttpContent::ReadAsStringAsync` (`IHttpContent::read_as_string_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Serialize the HTTP content to a String as an asynchronous operation.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.readasstringasync>
+pub async fn IHttpContent::read_as_string_async(self : IHttpContent, on_progress? : (UInt64) -> Unit) -> String {
+  let w_op = self.read_as_string_op()
+  defer w_op.release()
+  match on_progress {
+    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)
+    None => @Win32Runtime.wait_async(w_op.operation())
+  }
 }
 
 ///|
@@ -215,12 +325,26 @@ pub fn IHttpContent::try_compute_length(self : IHttpContent) -> UInt64? raise @W
 /// `IHttpContent::WriteToStreamAsync` (vtable slot 12).
 /// Write the HTTP content to an output stream as an asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.writetostreamasync>
-pub fn IHttpContent::write_to_stream_async(self : IHttpContent, output_stream : @Windows_Storage_Streams.IOutputStream) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
+pub fn IHttpContent::write_to_stream_op(self : IHttpContent, output_stream : @Windows_Storage_Streams.IOutputStream) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(output_stream.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(12, output_stream.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
+}
+
+///|
+/// Await `IHttpContent::WriteToStreamAsync` (`IHttpContent::write_to_stream_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Write the HTTP content to an output stream as an asynchronous operation.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpcontent.writetostreamasync>
+pub async fn IHttpContent::write_to_stream_async(self : IHttpContent, output_stream : @Windows_Storage_Streams.IOutputStream, on_progress? : (UInt64) -> Unit) -> UInt64 {
+  let w_op = self.write_to_stream_op(output_stream)
+  defer w_op.release()
+  match on_progress {
+    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)
+    None => @Win32Runtime.wait_async(w_op.operation())
+  }
 }
 
 ///|
@@ -244,7 +368,6 @@ pub fn IHttpContent::write_to_stream_async_completed_handler_iid() -> @Win32Runt
 ///|
 /// `Windows.Web.Http.IHttpBufferContentFactory` {bc20c193-c41f-4ff7-9123-6435736eadc2}: an owned interface pointer.
 /// Provides HTTP content that uses a buffer.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpbuffercontentfactory>
 pub struct IHttpBufferContentFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -263,6 +386,12 @@ pub fn IHttpBufferContentFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IHttpB
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHttpBufferContentFactory` (`IsComInterface` alias).
+pub fn IHttpBufferContentFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHttpBufferContentFactory {
+  IHttpBufferContentFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHttpBufferContentFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHttpBufferContentFactory::query(obj : @Win32Runtime.ComPtr) -> IHttpBufferContentFactory raise @Win32Runtime.Win32Failure {
@@ -273,6 +402,55 @@ pub fn IHttpBufferContentFactory::query(obj : @Win32Runtime.ComPtr) -> IHttpBuff
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHttpBufferContentFactory::as_com(self : IHttpBufferContentFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHttpBufferContentFactory::as_com_ptr(self : IHttpBufferContentFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHttpBufferContentFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpBufferContentFactory with com_iid(_) {
+  IHttpBufferContentFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpBufferContentFactory with com_from_ptr(p) {
+  IHttpBufferContentFactory::from_com(p)
+}
+
+///|
+#deprecated("use IHttpBufferContentFactory::iid / IHttpBufferContentFactory::from_com")
+pub extend IHttpBufferContentFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpBufferContentFactory with iid() {
+  IHttpBufferContentFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpBufferContentFactory with from_com_ptr(p) {
+  IHttpBufferContentFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpBufferContentFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHttpBufferContentFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHttpBufferContentFactory::cast(x : T) -> IHttpBufferContentFactory? {
+  try Some(IHttpBufferContentFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -310,7 +488,6 @@ pub fn IHttpBufferContentFactory::create_from_buffer_with_offset(self : IHttpBuf
 ///|
 /// `Windows.Web.Http.IHttpStreamContentFactory` {f3e64d9d-f725-407e-942f-0eda189809f4}: an owned interface pointer.
 /// Provides HTTP content that uses a stream.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpstreamcontentfactory>
 pub struct IHttpStreamContentFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -329,6 +506,12 @@ pub fn IHttpStreamContentFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IHttpS
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHttpStreamContentFactory` (`IsComInterface` alias).
+pub fn IHttpStreamContentFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHttpStreamContentFactory {
+  IHttpStreamContentFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHttpStreamContentFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHttpStreamContentFactory::query(obj : @Win32Runtime.ComPtr) -> IHttpStreamContentFactory raise @Win32Runtime.Win32Failure {
@@ -339,6 +522,55 @@ pub fn IHttpStreamContentFactory::query(obj : @Win32Runtime.ComPtr) -> IHttpStre
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHttpStreamContentFactory::as_com(self : IHttpStreamContentFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHttpStreamContentFactory::as_com_ptr(self : IHttpStreamContentFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHttpStreamContentFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpStreamContentFactory with com_iid(_) {
+  IHttpStreamContentFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpStreamContentFactory with com_from_ptr(p) {
+  IHttpStreamContentFactory::from_com(p)
+}
+
+///|
+#deprecated("use IHttpStreamContentFactory::iid / IHttpStreamContentFactory::from_com")
+pub extend IHttpStreamContentFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpStreamContentFactory with iid() {
+  IHttpStreamContentFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpStreamContentFactory with from_com_ptr(p) {
+  IHttpStreamContentFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpStreamContentFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHttpStreamContentFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHttpStreamContentFactory::cast(x : T) -> IHttpStreamContentFactory? {
+  try Some(IHttpStreamContentFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -365,7 +597,6 @@ pub fn IHttpStreamContentFactory::create_from_input_stream(self : IHttpStreamCon
 ///|
 /// `Windows.Web.Http.IHttpStringContentFactory` {46649d5b-2e93-48eb-8e61-19677878e57f}: an owned interface pointer.
 /// Provides HTTP content that uses a string.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.ihttpstringcontentfactory>
 pub struct IHttpStringContentFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -384,6 +615,12 @@ pub fn IHttpStringContentFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IHttpS
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHttpStringContentFactory` (`IsComInterface` alias).
+pub fn IHttpStringContentFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHttpStringContentFactory {
+  IHttpStringContentFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHttpStringContentFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHttpStringContentFactory::query(obj : @Win32Runtime.ComPtr) -> IHttpStringContentFactory raise @Win32Runtime.Win32Failure {
@@ -394,6 +631,55 @@ pub fn IHttpStringContentFactory::query(obj : @Win32Runtime.ComPtr) -> IHttpStri
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHttpStringContentFactory::as_com(self : IHttpStringContentFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHttpStringContentFactory::as_com_ptr(self : IHttpStringContentFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHttpStringContentFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpStringContentFactory with com_iid(_) {
+  IHttpStringContentFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHttpStringContentFactory with com_from_ptr(p) {
+  IHttpStringContentFactory::from_com(p)
+}
+
+///|
+#deprecated("use IHttpStringContentFactory::iid / IHttpStringContentFactory::from_com")
+pub extend IHttpStringContentFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpStringContentFactory with iid() {
+  IHttpStringContentFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpStringContentFactory with from_com_ptr(p) {
+  IHttpStringContentFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHttpStringContentFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHttpStringContentFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHttpStringContentFactory::cast(x : T) -> IHttpStringContentFactory? {
+  try Some(IHttpStringContentFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -447,7 +733,6 @@ pub fn IHttpStringContentFactory::create_from_string_with_encoding_and_media_typ
 ///|
 /// Runtime class name of `Windows.Web.Http.HttpBufferContent`.
 /// Provides HTTP content that uses a buffer.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.httpbuffercontent>
 pub const HTTP_BUFFER_CONTENT_CLASS : String = "Windows.Web.Http.HttpBufferContent"
 
@@ -464,7 +749,6 @@ pub fn http_buffer_content_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `HttpBufferContent` activation factory (`IHttpBufferContentFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn http_buffer_content_factory() -> IHttpBufferContentFactory raise @Win32Runtime.Win32Failure {
   IHttpBufferContentFactory::from_com(@Roapi.ro_get_activation_factory(HTTP_BUFFER_CONTENT_CLASS, IHttpBufferContentFactory::iid()))
 }
@@ -476,7 +760,6 @@ pub fn http_buffer_content_factory() -> IHttpBufferContentFactory raise @Win32Ru
 ///|
 /// Runtime class name of `Windows.Web.Http.HttpStreamContent`.
 /// Provides HTTP content that uses a stream.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.httpstreamcontent>
 pub const HTTP_STREAM_CONTENT_CLASS : String = "Windows.Web.Http.HttpStreamContent"
 
@@ -493,7 +776,6 @@ pub fn http_stream_content_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `HttpStreamContent` activation factory (`IHttpStreamContentFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn http_stream_content_factory() -> IHttpStreamContentFactory raise @Win32Runtime.Win32Failure {
   IHttpStreamContentFactory::from_com(@Roapi.ro_get_activation_factory(HTTP_STREAM_CONTENT_CLASS, IHttpStreamContentFactory::iid()))
 }
@@ -505,7 +787,6 @@ pub fn http_stream_content_factory() -> IHttpStreamContentFactory raise @Win32Ru
 ///|
 /// Runtime class name of `Windows.Web.Http.HttpStringContent`.
 /// Provides HTTP content that uses a string.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.web.http.httpstringcontent>
 pub const HTTP_STRING_CONTENT_CLASS : String = "Windows.Web.Http.HttpStringContent"
 
@@ -522,7 +803,6 @@ pub fn http_string_content_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `HttpStringContent` activation factory (`IHttpStringContentFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn http_string_content_factory() -> IHttpStringContentFactory raise @Win32Runtime.Win32Failure {
   IHttpStringContentFactory::from_com(@Roapi.ro_get_activation_factory(HTTP_STRING_CONTENT_CLASS, IHttpStringContentFactory::iid()))
 }

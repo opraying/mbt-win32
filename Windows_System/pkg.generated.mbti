@@ -113,8 +113,15 @@ pub struct IDispatcherQueue {
 pub fn IDispatcherQueue::add_shutdown_completed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueue::add_shutdown_starting(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueue::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueue::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueue::cast(T) -> Self?
+#deprecated
+pub fn IDispatcherQueue::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDispatcherQueue::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDispatcherQueue::create_timer(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueue::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueue::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDispatcherQueue::iid() -> @Win32Runtime.Guid
 pub fn IDispatcherQueue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueue::release(Self) -> Unit
@@ -122,38 +129,72 @@ pub fn IDispatcherQueue::remove_shutdown_completed(Self, Int64) -> Unit raise @W
 pub fn IDispatcherQueue::remove_shutdown_starting(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueue::try_enqueue(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueue::try_enqueue_with_priority(Self, DispatcherQueuePriority, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueue
+pub impl @Win32Runtime.ComInterface for IDispatcherQueue
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueue
 
 pub struct IDispatcherQueueController {
   // private fields
 }
 pub fn IDispatcherQueueController::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueueController::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueController::cast(T) -> Self?
+#deprecated
+pub fn IDispatcherQueueController::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDispatcherQueueController::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDispatcherQueueController::dispatcher_queue(Self) -> IDispatcherQueue? raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueueController::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueueController::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDispatcherQueueController::iid() -> @Win32Runtime.Guid
 pub fn IDispatcherQueueController::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueueController::release(Self) -> Unit
-pub fn IDispatcherQueueController::shutdown_queue_async(Self) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
+pub async fn IDispatcherQueueController::shutdown_queue_async(Self) -> Unit
 pub fn IDispatcherQueueController::shutdown_queue_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IDispatcherQueueController::shutdown_queue_op(Self) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueController
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueController
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueController
 
 pub struct IDispatcherQueueControllerStatics {
   // private fields
 }
 pub fn IDispatcherQueueControllerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueueControllerStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueControllerStatics::cast(T) -> Self?
+#deprecated
+pub fn IDispatcherQueueControllerStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDispatcherQueueControllerStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDispatcherQueueControllerStatics::create_on_dedicated_thread(Self) -> IDispatcherQueueController raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueueControllerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueueControllerStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDispatcherQueueControllerStatics::iid() -> @Win32Runtime.Guid
 pub fn IDispatcherQueueControllerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueueControllerStatics::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueControllerStatics
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueControllerStatics
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueControllerStatics
 
 pub struct IDispatcherQueueStatics {
   // private fields
 }
 pub fn IDispatcherQueueStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDispatcherQueueStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDispatcherQueueStatics::cast(T) -> Self?
+#deprecated
+pub fn IDispatcherQueueStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDispatcherQueueStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDispatcherQueueStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDispatcherQueueStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDispatcherQueueStatics::get_for_current_thread(Self) -> IDispatcherQueue raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueueStatics::iid() -> @Win32Runtime.Guid
 pub fn IDispatcherQueueStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IDispatcherQueueStatics::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IDispatcherQueueStatics
+pub impl @Win32Runtime.ComInterface for IDispatcherQueueStatics
+pub impl @Win32Runtime.IsComInterface for IDispatcherQueueStatics
 
 pub struct IMemoryManagerStatics {
   // private fields
@@ -165,44 +206,84 @@ pub fn IMemoryManagerStatics::app_memory_usage(Self) -> UInt64 raise @Win32Runti
 pub fn IMemoryManagerStatics::app_memory_usage_level(Self) -> AppMemoryUsageLevel raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics::app_memory_usage_limit(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics::cast(T) -> Self?
+#deprecated
+pub fn IMemoryManagerStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMemoryManagerStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMemoryManagerStatics::iid() -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics::release(Self) -> Unit
 pub fn IMemoryManagerStatics::remove_app_memory_usage_decreased(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics::remove_app_memory_usage_increased(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics::remove_app_memory_usage_limit_changing(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics
 
 pub struct IMemoryManagerStatics2 {
   // private fields
 }
 pub fn IMemoryManagerStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics2::cast(T) -> Self?
+#deprecated
+pub fn IMemoryManagerStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMemoryManagerStatics2::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMemoryManagerStatics2::get_app_memory_report(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics2::get_process_memory_report(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics2::iid() -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics2::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics2
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics2
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics2
 
 pub struct IMemoryManagerStatics3 {
   // private fields
 }
 pub fn IMemoryManagerStatics3::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics3::cast(T) -> Self?
+#deprecated
+pub fn IMemoryManagerStatics3::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMemoryManagerStatics3::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics3::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics3::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMemoryManagerStatics3::iid() -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics3::release(Self) -> Unit
 pub fn IMemoryManagerStatics3::try_set_app_memory_usage_limit(Self, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics3
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics3
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics3
 
 pub struct IMemoryManagerStatics4 {
   // private fields
 }
 pub fn IMemoryManagerStatics4::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMemoryManagerStatics4::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMemoryManagerStatics4::cast(T) -> Self?
+#deprecated
+pub fn IMemoryManagerStatics4::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMemoryManagerStatics4::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics4::expected_app_memory_usage_limit(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics4::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMemoryManagerStatics4::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IMemoryManagerStatics4::iid() -> @Win32Runtime.Guid
 pub fn IMemoryManagerStatics4::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IMemoryManagerStatics4::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IMemoryManagerStatics4
+pub impl @Win32Runtime.ComInterface for IMemoryManagerStatics4
+pub impl @Win32Runtime.IsComInterface for IMemoryManagerStatics4
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum ProcessorArchitecture {

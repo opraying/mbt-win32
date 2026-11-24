@@ -520,6 +520,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionClip with com_from_ptr(p) {
 pub extend IDCompositionClip with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionClip with iid() {
+  IDCompositionClip::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionClip with from_com_ptr(p) {
+  IDCompositionClip::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionClip with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionClip with as_com_ptr(self) {
   self.ptr
 }
@@ -634,6 +649,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDesktopDevice with com_from
 ///|
 #deprecated("use IDCompositionDesktopDevice::iid / IDCompositionDesktopDevice::from_com_ptr")
 pub extend IDCompositionDesktopDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDesktopDevice with iid() {
+  IDCompositionDesktopDevice::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDesktopDevice with from_com_ptr(p) {
+  IDCompositionDesktopDevice::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDesktopDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDesktopDevice with as_com_ptr(self) {
@@ -1113,6 +1143,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDevice with com_from_ptr(p)
 ///|
 #deprecated("use IDCompositionDevice::iid / IDCompositionDevice::from_com_ptr")
 pub extend IDCompositionDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice with iid() {
+  IDCompositionDevice::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice with from_com_ptr(p) {
+  IDCompositionDevice::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice with as_com_ptr(self) {
@@ -1630,6 +1675,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDevice2 with com_from_ptr(p
 pub extend IDCompositionDevice2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice2 with iid() {
+  IDCompositionDevice2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice2 with from_com_ptr(p) {
+  IDCompositionDevice2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice2 with as_com_ptr(self) {
   self.ptr
 }
@@ -2092,6 +2152,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionDevice3 with com_from_ptr(p
 ///|
 #deprecated("use IDCompositionDevice3::iid / IDCompositionDevice3::from_com_ptr")
 pub extend IDCompositionDevice3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice3 with iid() {
+  IDCompositionDevice3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice3 with from_com_ptr(p) {
+  IDCompositionDevice3::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionDevice3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice3 with as_com_ptr(self) {
@@ -2743,6 +2818,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionEffect with com_from_ptr(p)
 pub extend IDCompositionEffect with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffect with iid() {
+  IDCompositionEffect::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffect with from_com_ptr(p) {
+  IDCompositionEffect::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffect with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionEffect with as_com_ptr(self) {
   self.ptr
 }
@@ -2857,6 +2947,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionEffectGroup with com_from_p
 ///|
 #deprecated("use IDCompositionEffectGroup::iid / IDCompositionEffectGroup::from_com_ptr")
 pub extend IDCompositionEffectGroup with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffectGroup with iid() {
+  IDCompositionEffectGroup::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffectGroup with from_com_ptr(p) {
+  IDCompositionEffectGroup::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionEffectGroup with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionEffectGroup with as_com_ptr(self) {
@@ -3022,6 +3127,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionGaussianBlurEffect with com
 ///|
 #deprecated("use IDCompositionGaussianBlurEffect::iid / IDCompositionGaussianBlurEffect::from_com_ptr")
 pub extend IDCompositionGaussianBlurEffect with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionGaussianBlurEffect with iid() {
+  IDCompositionGaussianBlurEffect::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionGaussianBlurEffect with from_com_ptr(p) {
+  IDCompositionGaussianBlurEffect::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionGaussianBlurEffect with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionGaussianBlurEffect with as_com_ptr(self) {
@@ -3192,6 +3312,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionRectangleClip with com_from
 ///|
 #deprecated("use IDCompositionRectangleClip::iid / IDCompositionRectangleClip::from_com_ptr")
 pub extend IDCompositionRectangleClip with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionRectangleClip with iid() {
+  IDCompositionRectangleClip::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionRectangleClip with from_com_ptr(p) {
+  IDCompositionRectangleClip::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionRectangleClip with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionRectangleClip with as_com_ptr(self) {
@@ -3652,6 +3787,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionSurface with com_from_ptr(p
 pub extend IDCompositionSurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurface with iid() {
+  IDCompositionSurface::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurface with from_com_ptr(p) {
+  IDCompositionSurface::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurface with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionSurface with as_com_ptr(self) {
   self.ptr
 }
@@ -3841,6 +3991,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionSurfaceFactory with com_fro
 pub extend IDCompositionSurfaceFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurfaceFactory with iid() {
+  IDCompositionSurfaceFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurfaceFactory with from_com_ptr(p) {
+  IDCompositionSurfaceFactory::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionSurfaceFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionSurfaceFactory with as_com_ptr(self) {
   self.ptr
 }
@@ -3991,6 +4156,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionTarget with com_from_ptr(p)
 pub extend IDCompositionTarget with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTarget with iid() {
+  IDCompositionTarget::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTarget with from_com_ptr(p) {
+  IDCompositionTarget::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTarget with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionTarget with as_com_ptr(self) {
   self.ptr
 }
@@ -4122,6 +4302,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionTransform with com_from_ptr
 pub extend IDCompositionTransform with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform with iid() {
+  IDCompositionTransform::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform with from_com_ptr(p) {
+  IDCompositionTransform::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionTransform with as_com_ptr(self) {
   self.ptr
 }
@@ -4244,6 +4439,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionTransform3D with com_from_p
 pub extend IDCompositionTransform3D with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform3D with iid() {
+  IDCompositionTransform3D::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform3D with from_com_ptr(p) {
+  IDCompositionTransform3D::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionTransform3D with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionTransform3D with as_com_ptr(self) {
   self.ptr
 }
@@ -4364,6 +4574,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVirtualSurface with com_fro
 ///|
 #deprecated("use IDCompositionVirtualSurface::iid / IDCompositionVirtualSurface::from_com_ptr")
 pub extend IDCompositionVirtualSurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVirtualSurface with iid() {
+  IDCompositionVirtualSurface::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVirtualSurface with from_com_ptr(p) {
+  IDCompositionVirtualSurface::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVirtualSurface with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVirtualSurface with as_com_ptr(self) {
@@ -4577,6 +4802,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVisual with com_from_ptr(p)
 ///|
 #deprecated("use IDCompositionVisual::iid / IDCompositionVisual::from_com_ptr")
 pub extend IDCompositionVisual with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual with iid() {
+  IDCompositionVisual::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual with from_com_ptr(p) {
+  IDCompositionVisual::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual with as_com_ptr(self) {
@@ -4940,6 +5180,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVisual2 with com_from_ptr(p
 pub extend IDCompositionVisual2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual2 with iid() {
+  IDCompositionVisual2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual2 with from_com_ptr(p) {
+  IDCompositionVisual2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual2 with as_com_ptr(self) {
   self.ptr
 }
@@ -5299,6 +5554,21 @@ pub impl @Win32Runtime.ComInterface for IDCompositionVisual3 with com_from_ptr(p
 ///|
 #deprecated("use IDCompositionVisual3::iid / IDCompositionVisual3::from_com_ptr")
 pub extend IDCompositionVisual3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual3 with iid() {
+  IDCompositionVisual3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual3 with from_com_ptr(p) {
+  IDCompositionVisual3::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDCompositionVisual3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual3 with as_com_ptr(self) {

@@ -225,7 +225,7 @@ pub fn parse_raw_headers(raw : String) -> Array[(String, String)] {
 
 ///|
 /// Join headers into a CRLF-terminated `Name: value\r\n...` block.
-pub fn format_header_block(headers : Array[(String, String)]) -> String {
+pub fn format_header_block(headers : ArrayView[(String, String)]) -> String {
   let sb = StringBuilder()
   for kv in headers {
     sb.write_string(kv.0)
@@ -407,7 +407,7 @@ fn read_body(req : UInt64) -> Bytes raise @Win32Runtime.Win32Failure {
 #cfg(platform="windows")
 fn send_on_request(
   req : InternetHandle,
-  headers : Array[(String, String)],
+  headers : ArrayView[(String, String)],
   body : Bytes,
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
   let r = req.raw()
@@ -461,7 +461,7 @@ fn send_on_request(
 fn http_request_with_proxy(
   verb : String,
   url : String,
-  headers : Array[(String, String)],
+  headers : ArrayView[(String, String)],
   body : Bytes,
   timeout_ms : Int,
   user_agent : String,
@@ -530,7 +530,7 @@ fn http_request_with_proxy(
 pub fn http_request(
   verb : String,
   url : String,
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes = b"",
   timeout_ms? : Int = 30000,
   user_agent? : String = "mbt-win32/1.0",
@@ -545,7 +545,7 @@ pub fn http_request(
 pub fn http_request(
   verb : String,
   url : String,
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes = b"",
   timeout_ms? : Int = 30000,
   user_agent? : String = "mbt-win32/1.0",
@@ -569,7 +569,7 @@ pub fn http_request(
 pub fn http_request_bytes(
   url : String,
   method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes? = None,
 ) -> (Int, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
   let payload = match body {
@@ -593,7 +593,7 @@ pub fn http_request_bytes(
 pub fn http_request_bytes(
   url : String,
   method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes? = None,
 ) -> (Int, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
   ignore(url)
@@ -694,7 +694,7 @@ fn rewrite_ws_url(url : String) -> String raise @Win32Runtime.Win32Failure {
 }
 
 ///|
-fn normalize_ws_protocols(protocols : Array[String]) -> Array[String] {
+fn normalize_ws_protocols(protocols : ArrayView[String]) -> Array[String] {
   let out : Array[String] = []
   for p in protocols {
     let t = ascii_trim(p)
@@ -707,8 +707,8 @@ fn normalize_ws_protocols(protocols : Array[String]) -> Array[String] {
 
 ///|
 fn prepare_ws_headers(
-  protocols : Array[String],
-  headers : Array[(String, String)],
+  protocols : ArrayView[String],
+  headers : ArrayView[(String, String)],
 ) -> (Array[(String, String)], Array[String]) {
   let req_protos = normalize_ws_protocols(protocols)
   let out_headers : Array[(String, String)] = []
@@ -786,7 +786,7 @@ fn set_request_disable_cookies(req : UInt64) -> Unit raise @Win32Runtime.Win32Fa
 #cfg(platform="windows")
 fn send_request_headers_and_body(
   req : UInt64,
-  headers : Array[(String, String)],
+  headers : ArrayView[(String, String)],
   body : Bytes,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   if headers.length() > 0 {
@@ -846,7 +846,7 @@ pub struct HttpStream {
 pub fn open_http_stream(
   url : String,
   method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes? = None,
   resolve_timeout_ms? : Int = 30000,
   connect_timeout_ms? : Int = 30000,
@@ -938,7 +938,7 @@ pub fn open_http_stream(
 pub fn open_http_stream(
   url : String,
   method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes? = None,
   resolve_timeout_ms? : Int = 30000,
   connect_timeout_ms? : Int = 30000,
@@ -1118,8 +1118,8 @@ pub struct WinHttpWebSocket {
 #cfg(platform="windows")
 pub fn connect_websocket(
   url : String,
-  protocols? : Array[String] = [],
-  headers? : Array[(String, String)] = [],
+  protocols? : ArrayView[String] = [],
+  headers? : ArrayView[(String, String)] = [],
   timeout_ms? : Int = 30000,
   user_agent? : String = "mbt-win32/1.0",
 ) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure {
@@ -1224,8 +1224,8 @@ pub fn connect_websocket(
 #cfg(not(platform="windows"))
 pub fn connect_websocket(
   url : String,
-  protocols? : Array[String] = [],
-  headers? : Array[(String, String)] = [],
+  protocols? : ArrayView[String] = [],
+  headers? : ArrayView[(String, String)] = [],
   timeout_ms? : Int = 30000,
   user_agent? : String = "mbt-win32/1.0",
 ) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure {

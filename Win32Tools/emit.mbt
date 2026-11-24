@@ -1669,6 +1669,9 @@ fn emit_interface(
     out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_iid(_) {\n  \{iface.name}::iid()\n}\n"
     out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_from_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
     out = out + "\n///|\n#deprecated(\"use \{iface.name}::iid / \{iface.name}::from_com_ptr\")\npub extend \{iface.name} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with iid() {\n  \{iface.name}::iid()\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with from_com_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
     out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
   } else {
     out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"

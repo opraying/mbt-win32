@@ -15,27 +15,10 @@ const WS_CHILD : UInt32 = 0x40000000U
 
 ///|
 #cfg(platform="windows")
-extern "C" fn create_window_ex_w_raw(
-  dw_ex_style : UInt32,
-  lp_class_name : UInt64,
-  lp_window_name : UInt64,
-  dw_style : UInt32,
-  x : Int32,
-  y : Int32,
-  n_width : Int32,
-  n_height : Int32,
-  h_wnd_parent : UInt64,
-  h_menu : UInt64,
-  h_instance : UInt64,
-  lp_param : UInt64,
-) -> UInt64 = "CreateWindowExW"
-
-///|
-#cfg(platform="windows")
 fn create_child(parent : UInt64, id : UInt64) -> UInt64 {
   let class_w = @Win32Runtime.to_wide_cstr("STATIC")
   let text_w = @Win32Runtime.to_wide_cstr("child")
-  let h = create_window_ex_w_raw(
+  let h = @Winuser.create_window_ex_w(
     0U,
     @Win32Runtime.bytes_ptr(class_w),
     @Win32Runtime.bytes_ptr(text_w),

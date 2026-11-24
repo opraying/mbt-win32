@@ -1201,6 +1201,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIAdapter with com_from_ptr(p) {
 pub extend IDXGIAdapter with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with iid() {
+  IDXGIAdapter::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with from_com_ptr(p) {
+  IDXGIAdapter::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDXGIAdapter with as_com_ptr(self) {
   self.ptr
 }
@@ -1420,6 +1435,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIAdapter1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIAdapter1::iid / IDXGIAdapter1::from_com_ptr")
 pub extend IDXGIAdapter1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with iid() {
+  IDXGIAdapter1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with from_com_ptr(p) {
+  IDXGIAdapter1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIAdapter1 with as_com_ptr(self) {
@@ -1649,6 +1679,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIDevice with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIDevice::iid / IDXGIDevice::from_com_ptr")
 pub extend IDXGIDevice with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice with iid() {
+  IDXGIDevice::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice with from_com_ptr(p) {
+  IDXGIDevice::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIDevice with as_com_ptr(self) {
@@ -1898,6 +1943,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIDevice1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIDevice1::iid / IDXGIDevice1::from_com_ptr")
 pub extend IDXGIDevice1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with iid() {
+  IDXGIDevice1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with from_com_ptr(p) {
+  IDXGIDevice1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIDevice1 with as_com_ptr(self) {
@@ -2170,6 +2230,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory with com_from_ptr(p) {
 pub extend IDXGIFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory with iid() {
+  IDXGIFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory with from_com_ptr(p) {
+  IDXGIFactory::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory with as_com_ptr(self) {
   self.ptr
 }
@@ -2425,6 +2500,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIFactory1::iid / IDXGIFactory1::from_com_ptr")
 pub extend IDXGIFactory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with iid() {
+  IDXGIFactory1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with from_com_ptr(p) {
+  IDXGIFactory1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory1 with as_com_ptr(self) {
@@ -2697,6 +2787,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIFactory2 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIFactory2::iid / IDXGIFactory2::from_com_ptr")
 pub extend IDXGIFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with iid() {
+  IDXGIFactory2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with from_com_ptr(p) {
+  IDXGIFactory2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory2 with as_com_ptr(self) {
@@ -3133,6 +3238,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIObject with com_from_ptr(p) {
 pub extend IDXGIObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDXGIObject with iid() {
+  IDXGIObject::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIObject with from_com_ptr(p) {
+  IDXGIObject::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIObject with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDXGIObject with as_com_ptr(self) {
   self.ptr
 }
@@ -3306,6 +3426,21 @@ pub impl @Win32Runtime.ComInterface for IDXGIOutput with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGIOutput::iid / IDXGIOutput::from_com_ptr")
 pub extend IDXGIOutput with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput with iid() {
+  IDXGIOutput::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput with from_com_ptr(p) {
+  IDXGIOutput::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIOutput with as_com_ptr(self) {
@@ -3650,6 +3785,21 @@ pub impl @Win32Runtime.ComInterface for IDXGISurface with com_from_ptr(p) {
 pub extend IDXGISurface with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDXGISurface with iid() {
+  IDXGISurface::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISurface with from_com_ptr(p) {
+  IDXGISurface::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISurface with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDXGISurface with as_com_ptr(self) {
   self.ptr
 }
@@ -3872,6 +4022,21 @@ pub impl @Win32Runtime.ComInterface for IDXGISwapChain with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGISwapChain::iid / IDXGISwapChain::from_com_ptr")
 pub extend IDXGISwapChain with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with iid() {
+  IDXGISwapChain::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with from_com_ptr(p) {
+  IDXGISwapChain::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain with as_com_ptr(self) {
@@ -4212,6 +4377,21 @@ pub impl @Win32Runtime.ComInterface for IDXGISwapChain1 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGISwapChain1::iid / IDXGISwapChain1::from_com_ptr")
 pub extend IDXGISwapChain1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with iid() {
+  IDXGISwapChain1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with from_com_ptr(p) {
+  IDXGISwapChain1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain1 with as_com_ptr(self) {
@@ -4701,6 +4881,21 @@ pub impl @Win32Runtime.ComInterface for IDXGISwapChain3 with com_from_ptr(p) {
 ///|
 #deprecated("use IDXGISwapChain3::iid / IDXGISwapChain3::from_com_ptr")
 pub extend IDXGISwapChain3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with iid() {
+  IDXGISwapChain3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with from_com_ptr(p) {
+  IDXGISwapChain3::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain3 with as_com_ptr(self) {

@@ -115,7 +115,6 @@ pub const NODE_TYPE_NOTATION_NODE : Int = 12
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NODE_TYPE_*` constants stay for `Int` interop).
 /// The type of an IXmlNode, as returned by the NodeType property.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.nodetype>
 #derive(Eq, Hash, Debug)
 pub(all) enum NodeType {
@@ -222,7 +221,6 @@ pub extend NodeType with Show::{output, to_string}
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNode` {1c741d59-2122-47d5-a856-83f3d4214875}: an owned interface pointer.
 /// Contains information for the entire Document Object Model. This interface represents a single node in the document tree. While all objects that implement this interface expose methods for dealing with children, not all objects that implement this interface may have children.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnode>
 pub struct IXmlNode {
   priv ptr : @Win32Runtime.ComPtr
@@ -241,6 +239,12 @@ pub fn IXmlNode::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlNode {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlNode` (`IsComInterface` alias).
+pub fn IXmlNode::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlNode {
+  IXmlNode::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlNode` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlNode::query(obj : @Win32Runtime.ComPtr) -> IXmlNode raise @Win32Runtime.Win32Failure {
@@ -251,6 +255,55 @@ pub fn IXmlNode::query(obj : @Win32Runtime.ComPtr) -> IXmlNode raise @Win32Runti
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlNode::as_com(self : IXmlNode) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlNode::as_com_ptr(self : IXmlNode) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlNode with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNode with com_iid(_) {
+  IXmlNode::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNode with com_from_ptr(p) {
+  IXmlNode::from_com(p)
+}
+
+///|
+#deprecated("use IXmlNode::iid / IXmlNode::from_com")
+pub extend IXmlNode with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNode with iid() {
+  IXmlNode::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNode with from_com_ptr(p) {
+  IXmlNode::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNode with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlNode`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlNode::cast(x : T) -> IXmlNode? {
+  try Some(IXmlNode::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -521,7 +574,6 @@ pub fn IXmlNode::set_prefix(self : IXmlNode, value : @Win32Runtime.ComPtr) -> Un
 ///|
 /// `Windows.Data.Xml.Dom.IXmlText` {f931a4cb-308d-4760-a1d5-43b67450ac7e}: an owned interface pointer.
 /// Represents the text content of an element or attribute.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmltext>
 pub struct IXmlText {
   priv ptr : @Win32Runtime.ComPtr
@@ -540,6 +592,12 @@ pub fn IXmlText::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlText {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlText` (`IsComInterface` alias).
+pub fn IXmlText::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlText {
+  IXmlText::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlText` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlText::query(obj : @Win32Runtime.ComPtr) -> IXmlText raise @Win32Runtime.Win32Failure {
@@ -550,6 +608,55 @@ pub fn IXmlText::query(obj : @Win32Runtime.ComPtr) -> IXmlText raise @Win32Runti
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlText::as_com(self : IXmlText) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlText::as_com_ptr(self : IXmlText) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlText with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlText with com_iid(_) {
+  IXmlText::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlText with com_from_ptr(p) {
+  IXmlText::from_com(p)
+}
+
+///|
+#deprecated("use IXmlText::iid / IXmlText::from_com")
+pub extend IXmlText with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlText with iid() {
+  IXmlText::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlText with from_com_ptr(p) {
+  IXmlText::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlText with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlText`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlText::cast(x : T) -> IXmlText? {
+  try Some(IXmlText::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -576,7 +683,6 @@ pub fn IXmlText::split_text(self : IXmlText, offset : UInt) -> IXmlText raise @W
 ///|
 /// `Windows.Data.Xml.Dom.IXmlElement` {2dfb8a1f-6b10-4ef8-9f83-efcce8faec37}: an owned interface pointer.
 /// Encapsulates information specific to XML Element nodes.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlelement>
 pub struct IXmlElement {
   priv ptr : @Win32Runtime.ComPtr
@@ -595,6 +701,12 @@ pub fn IXmlElement::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlElement {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlElement` (`IsComInterface` alias).
+pub fn IXmlElement::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlElement {
+  IXmlElement::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlElement` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlElement::query(obj : @Win32Runtime.ComPtr) -> IXmlElement raise @Win32Runtime.Win32Failure {
@@ -605,6 +717,55 @@ pub fn IXmlElement::query(obj : @Win32Runtime.ComPtr) -> IXmlElement raise @Win3
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlElement::as_com(self : IXmlElement) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlElement::as_com_ptr(self : IXmlElement) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlElement with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlElement with com_iid(_) {
+  IXmlElement::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlElement with com_from_ptr(p) {
+  IXmlElement::from_com(p)
+}
+
+///|
+#deprecated("use IXmlElement::iid / IXmlElement::from_com")
+pub extend IXmlElement with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlElement with iid() {
+  IXmlElement::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlElement with from_com_ptr(p) {
+  IXmlElement::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlElement with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlElement`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlElement::cast(x : T) -> IXmlElement? {
+  try Some(IXmlElement::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -784,7 +945,6 @@ pub fn IXmlElement::get_attribute_node_ns(self : IXmlElement, namespace_uri : @W
 ///|
 /// `Windows.Data.Xml.Dom.IXmlDocument` {f7f3a506-1e87-42d6-bcfb-b8c809fa5494}: an owned interface pointer.
 /// Represents the top level of the XML source. This class includes members for retrieving and creating all other XML objects.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocument>
 pub struct IXmlDocument {
   priv ptr : @Win32Runtime.ComPtr
@@ -803,6 +963,12 @@ pub fn IXmlDocument::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlDocument {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlDocument` (`IsComInterface` alias).
+pub fn IXmlDocument::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlDocument {
+  IXmlDocument::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlDocument` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlDocument::query(obj : @Win32Runtime.ComPtr) -> IXmlDocument raise @Win32Runtime.Win32Failure {
@@ -813,6 +979,55 @@ pub fn IXmlDocument::query(obj : @Win32Runtime.ComPtr) -> IXmlDocument raise @Wi
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlDocument::as_com(self : IXmlDocument) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlDocument::as_com_ptr(self : IXmlDocument) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlDocument with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlDocument with com_iid(_) {
+  IXmlDocument::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlDocument with com_from_ptr(p) {
+  IXmlDocument::from_com(p)
+}
+
+///|
+#deprecated("use IXmlDocument::iid / IXmlDocument::from_com")
+pub extend IXmlDocument with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocument with iid() {
+  IXmlDocument::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocument with from_com_ptr(p) {
+  IXmlDocument::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocument with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlDocument`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlDocument::cast(x : T) -> IXmlDocument? {
+  try Some(IXmlDocument::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1042,7 +1257,6 @@ pub fn IXmlDocument::import_node(self : IXmlDocument, node : IXmlNode, deep : Bo
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNodeList` {8c60ad77-83a4-4ec1-9c54-7ba429e13da6}: an owned interface pointer.
 /// Describes a collection of nodes.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodelist>
 pub struct IXmlNodeList {
   priv ptr : @Win32Runtime.ComPtr
@@ -1061,6 +1275,12 @@ pub fn IXmlNodeList::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlNodeList {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlNodeList` (`IsComInterface` alias).
+pub fn IXmlNodeList::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlNodeList {
+  IXmlNodeList::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlNodeList` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlNodeList::query(obj : @Win32Runtime.ComPtr) -> IXmlNodeList raise @Win32Runtime.Win32Failure {
@@ -1071,6 +1291,55 @@ pub fn IXmlNodeList::query(obj : @Win32Runtime.ComPtr) -> IXmlNodeList raise @Wi
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlNodeList::as_com(self : IXmlNodeList) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlNodeList::as_com_ptr(self : IXmlNodeList) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlNodeList with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNodeList with com_iid(_) {
+  IXmlNodeList::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNodeList with com_from_ptr(p) {
+  IXmlNodeList::from_com(p)
+}
+
+///|
+#deprecated("use IXmlNodeList::iid / IXmlNodeList::from_com")
+pub extend IXmlNodeList with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeList with iid() {
+  IXmlNodeList::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeList with from_com_ptr(p) {
+  IXmlNodeList::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeList with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlNodeList`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeList::cast(x : T) -> IXmlNodeList? {
+  try Some(IXmlNodeList::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1108,7 +1377,6 @@ pub fn IXmlNodeList::item(self : IXmlNodeList, index : UInt) -> IXmlNode raise @
 ///|
 /// `Windows.Data.Xml.Dom.IXmlAttribute` {ac144aa4-b4f1-4db6-b206-8a22c308db0a}: an owned interface pointer.
 /// Represents an attribute of an XmlElement. Valid and default values for the attribute are defined in a document type definition (DTD) or schema.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlattribute>
 pub struct IXmlAttribute {
   priv ptr : @Win32Runtime.ComPtr
@@ -1127,6 +1395,12 @@ pub fn IXmlAttribute::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlAttribute {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlAttribute` (`IsComInterface` alias).
+pub fn IXmlAttribute::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlAttribute {
+  IXmlAttribute::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlAttribute` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlAttribute::query(obj : @Win32Runtime.ComPtr) -> IXmlAttribute raise @Win32Runtime.Win32Failure {
@@ -1137,6 +1411,55 @@ pub fn IXmlAttribute::query(obj : @Win32Runtime.ComPtr) -> IXmlAttribute raise @
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlAttribute::as_com(self : IXmlAttribute) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlAttribute::as_com_ptr(self : IXmlAttribute) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlAttribute with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlAttribute with com_iid(_) {
+  IXmlAttribute::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlAttribute with com_from_ptr(p) {
+  IXmlAttribute::from_com(p)
+}
+
+///|
+#deprecated("use IXmlAttribute::iid / IXmlAttribute::from_com")
+pub extend IXmlAttribute with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlAttribute with iid() {
+  IXmlAttribute::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlAttribute with from_com_ptr(p) {
+  IXmlAttribute::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlAttribute with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlAttribute`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlAttribute::cast(x : T) -> IXmlAttribute? {
+  try Some(IXmlAttribute::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1195,7 +1518,6 @@ pub fn IXmlAttribute::set_value(self : IXmlAttribute, value : String) -> Unit ra
 
 ///|
 /// `Windows.Data.Xml.Dom.IXmlDocumentIO` {6cd0e74e-ee65-4489-9ebf-ca43e87ba637}: an owned interface pointer.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentio>
 pub struct IXmlDocumentIO {
   priv ptr : @Win32Runtime.ComPtr
@@ -1214,6 +1536,12 @@ pub fn IXmlDocumentIO::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlDocumentIO {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlDocumentIO` (`IsComInterface` alias).
+pub fn IXmlDocumentIO::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlDocumentIO {
+  IXmlDocumentIO::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlDocumentIO` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlDocumentIO::query(obj : @Win32Runtime.ComPtr) -> IXmlDocumentIO raise @Win32Runtime.Win32Failure {
@@ -1224,6 +1552,55 @@ pub fn IXmlDocumentIO::query(obj : @Win32Runtime.ComPtr) -> IXmlDocumentIO raise
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlDocumentIO::as_com(self : IXmlDocumentIO) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlDocumentIO::as_com_ptr(self : IXmlDocumentIO) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlDocumentIO with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlDocumentIO with com_iid(_) {
+  IXmlDocumentIO::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlDocumentIO with com_from_ptr(p) {
+  IXmlDocumentIO::from_com(p)
+}
+
+///|
+#deprecated("use IXmlDocumentIO::iid / IXmlDocumentIO::from_com")
+pub extend IXmlDocumentIO with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocumentIO with iid() {
+  IXmlDocumentIO::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocumentIO with from_com_ptr(p) {
+  IXmlDocumentIO::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocumentIO with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlDocumentIO`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlDocumentIO::cast(x : T) -> IXmlDocumentIO? {
+  try Some(IXmlDocumentIO::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1268,12 +1645,22 @@ pub fn IXmlDocumentIO::load_xml(self : IXmlDocumentIO, xml : String, load_settin
 ///|
 /// `IXmlDocumentIO::SaveToFileAsync` (vtable slot 8).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentio.savetofileasync>
-pub fn IXmlDocumentIO::save_to_file_async(self : IXmlDocumentIO, file : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
+pub fn IXmlDocumentIO::save_to_file_op(self : IXmlDocumentIO, file : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(file)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(8, file.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=winrt_guid(0xA4ED5C81U, 0x76C9, 0x40BD, 0x8BE6B1D90FB20AE7UL), completed_slot=6, results_slot=8, result_size=0, _ => ())
+}
+
+///|
+/// Await `IXmlDocumentIO::SaveToFileAsync` (`IXmlDocumentIO::save_to_file_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentio.savetofileasync>
+pub async fn IXmlDocumentIO::save_to_file_async(self : IXmlDocumentIO, file : @Win32Runtime.ComPtr) -> Unit {
+  let w_op = self.save_to_file_op(file)
+  defer w_op.release()
+  @Win32Runtime.wait_async(w_op)
 }
 
 ///|
@@ -1290,7 +1677,6 @@ pub fn IXmlDocumentIO::save_to_file_async_completed_handler_iid() -> @Win32Runti
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNamedNodeMap` {b3a69eb0-aab0-4b82-a6fa-b1453f7c021b}: an owned interface pointer.
 /// Encapsulates iteration through the collection of attribute nodes.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnamednodemap>
 pub struct IXmlNamedNodeMap {
   priv ptr : @Win32Runtime.ComPtr
@@ -1309,6 +1695,12 @@ pub fn IXmlNamedNodeMap::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlNamedNodeMa
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlNamedNodeMap` (`IsComInterface` alias).
+pub fn IXmlNamedNodeMap::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlNamedNodeMap {
+  IXmlNamedNodeMap::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlNamedNodeMap` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlNamedNodeMap::query(obj : @Win32Runtime.ComPtr) -> IXmlNamedNodeMap raise @Win32Runtime.Win32Failure {
@@ -1319,6 +1711,55 @@ pub fn IXmlNamedNodeMap::query(obj : @Win32Runtime.ComPtr) -> IXmlNamedNodeMap r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlNamedNodeMap::as_com(self : IXmlNamedNodeMap) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlNamedNodeMap::as_com_ptr(self : IXmlNamedNodeMap) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlNamedNodeMap with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNamedNodeMap with com_iid(_) {
+  IXmlNamedNodeMap::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNamedNodeMap with com_from_ptr(p) {
+  IXmlNamedNodeMap::from_com(p)
+}
+
+///|
+#deprecated("use IXmlNamedNodeMap::iid / IXmlNamedNodeMap::from_com")
+pub extend IXmlNamedNodeMap with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNamedNodeMap with iid() {
+  IXmlNamedNodeMap::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNamedNodeMap with from_com_ptr(p) {
+  IXmlNamedNodeMap::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNamedNodeMap with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlNamedNodeMap`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlNamedNodeMap::cast(x : T) -> IXmlNamedNodeMap? {
+  try Some(IXmlNamedNodeMap::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1434,7 +1875,6 @@ pub fn IXmlNamedNodeMap::set_named_item_ns(self : IXmlNamedNodeMap, node : IXmlN
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNodeSelector` {63dbba8b-d0db-4fe1-b745-f9433afdc25b}: an owned interface pointer.
 /// Encapsulates the methods needed to execute XPath queries on an XML DOM tree or subtree.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodeselector>
 pub struct IXmlNodeSelector {
   priv ptr : @Win32Runtime.ComPtr
@@ -1453,6 +1893,12 @@ pub fn IXmlNodeSelector::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlNodeSelecto
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlNodeSelector` (`IsComInterface` alias).
+pub fn IXmlNodeSelector::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlNodeSelector {
+  IXmlNodeSelector::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlNodeSelector` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlNodeSelector::query(obj : @Win32Runtime.ComPtr) -> IXmlNodeSelector raise @Win32Runtime.Win32Failure {
@@ -1463,6 +1909,55 @@ pub fn IXmlNodeSelector::query(obj : @Win32Runtime.ComPtr) -> IXmlNodeSelector r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlNodeSelector::as_com(self : IXmlNodeSelector) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlNodeSelector::as_com_ptr(self : IXmlNodeSelector) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlNodeSelector with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNodeSelector with com_iid(_) {
+  IXmlNodeSelector::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNodeSelector with com_from_ptr(p) {
+  IXmlNodeSelector::from_com(p)
+}
+
+///|
+#deprecated("use IXmlNodeSelector::iid / IXmlNodeSelector::from_com")
+pub extend IXmlNodeSelector with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeSelector with iid() {
+  IXmlNodeSelector::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeSelector with from_com_ptr(p) {
+  IXmlNodeSelector::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeSelector with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlNodeSelector`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeSelector::cast(x : T) -> IXmlNodeSelector? {
+  try Some(IXmlNodeSelector::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1532,7 +2027,6 @@ pub fn IXmlNodeSelector::select_nodes_ns(self : IXmlNodeSelector, xpath : String
 ///|
 /// `Windows.Data.Xml.Dom.IXmlNodeSerializer` {5cc5b382-e6dd-4991-abef-06d8d2e7bd0c}: an owned interface pointer.
 /// Encapsulates the methods needed to serialize a DOM tree or subtree to a string representation.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmlnodeserializer>
 pub struct IXmlNodeSerializer {
   priv ptr : @Win32Runtime.ComPtr
@@ -1551,6 +2045,12 @@ pub fn IXmlNodeSerializer::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlNodeSeria
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlNodeSerializer` (`IsComInterface` alias).
+pub fn IXmlNodeSerializer::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlNodeSerializer {
+  IXmlNodeSerializer::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlNodeSerializer` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlNodeSerializer::query(obj : @Win32Runtime.ComPtr) -> IXmlNodeSerializer raise @Win32Runtime.Win32Failure {
@@ -1561,6 +2061,55 @@ pub fn IXmlNodeSerializer::query(obj : @Win32Runtime.ComPtr) -> IXmlNodeSerializ
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlNodeSerializer::as_com(self : IXmlNodeSerializer) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlNodeSerializer::as_com_ptr(self : IXmlNodeSerializer) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlNodeSerializer with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNodeSerializer with com_iid(_) {
+  IXmlNodeSerializer::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlNodeSerializer with com_from_ptr(p) {
+  IXmlNodeSerializer::from_com(p)
+}
+
+///|
+#deprecated("use IXmlNodeSerializer::iid / IXmlNodeSerializer::from_com")
+pub extend IXmlNodeSerializer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeSerializer with iid() {
+  IXmlNodeSerializer::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeSerializer with from_com_ptr(p) {
+  IXmlNodeSerializer::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlNodeSerializer with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlNodeSerializer`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeSerializer::cast(x : T) -> IXmlNodeSerializer? {
+  try Some(IXmlNodeSerializer::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1609,7 +2158,6 @@ pub fn IXmlNodeSerializer::set_inner_text(self : IXmlNodeSerializer, value : Str
 ///|
 /// `Windows.Data.Xml.Dom.IXmlDocumentStatics` {5543d254-d757-4b79-9539-232b18f50bf1}: an owned interface pointer.
 /// Represents the top level of the XML source. This class includes members for retrieving and creating all other XML objects.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics>
 pub struct IXmlDocumentStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1628,6 +2176,12 @@ pub fn IXmlDocumentStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IXmlDocument
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IXmlDocumentStatics` (`IsComInterface` alias).
+pub fn IXmlDocumentStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IXmlDocumentStatics {
+  IXmlDocumentStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IXmlDocumentStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IXmlDocumentStatics::query(obj : @Win32Runtime.ComPtr) -> IXmlDocumentStatics raise @Win32Runtime.Win32Failure {
@@ -1638,6 +2192,55 @@ pub fn IXmlDocumentStatics::query(obj : @Win32Runtime.ComPtr) -> IXmlDocumentSta
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IXmlDocumentStatics::as_com(self : IXmlDocumentStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IXmlDocumentStatics::as_com_ptr(self : IXmlDocumentStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IXmlDocumentStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlDocumentStatics with com_iid(_) {
+  IXmlDocumentStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IXmlDocumentStatics with com_from_ptr(p) {
+  IXmlDocumentStatics::from_com(p)
+}
+
+///|
+#deprecated("use IXmlDocumentStatics::iid / IXmlDocumentStatics::from_com")
+pub extend IXmlDocumentStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocumentStatics with iid() {
+  IXmlDocumentStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocumentStatics with from_com_ptr(p) {
+  IXmlDocumentStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXmlDocumentStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IXmlDocumentStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IXmlDocumentStatics::cast(x : T) -> IXmlDocumentStatics? {
+  try Some(IXmlDocumentStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1677,11 +2280,22 @@ fn IXmlDocumentStatics::load_from_uri_async_slot7(self : IXmlDocumentStatics, ur
 /// extra arguments raises `E_INVALIDARG`.
 /// Asynchronously loads an XML document from the specified location. The document is parsed using the default parser settings.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics.loadfromuriasync>
-pub fn IXmlDocumentStatics::load_from_uri_async(self : IXmlDocumentStatics, uri : @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[IXmlDocument] raise @Win32Runtime.Win32Failure {
+pub fn IXmlDocumentStatics::load_from_uri_op(self : IXmlDocumentStatics, uri : @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[IXmlDocument] raise @Win32Runtime.Win32Failure {
   match load_settings {
     Some(load_settings) => self.load_from_uri_async_slot7(uri, load_settings)
     None => self.load_from_uri_async_slot6(uri)
   }
+}
+
+///|
+/// Await `IXmlDocumentStatics::LoadFromUriAsync` (`IXmlDocumentStatics::load_from_uri_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Asynchronously loads an XML document from the specified location. The document is parsed using the default parser settings.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics.loadfromuriasync>
+pub async fn IXmlDocumentStatics::load_from_uri_async(self : IXmlDocumentStatics, uri : @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> IXmlDocument {
+  let w_op = self.load_from_uri_op(uri, load_settings?)
+  defer w_op.release()
+  @Win32Runtime.wait_async(w_op)
 }
 
 ///|
@@ -1729,11 +2343,22 @@ fn IXmlDocumentStatics::load_from_file_async_slot9(self : IXmlDocumentStatics, f
 /// extra arguments raises `E_INVALIDARG`.
 /// Asynchronously loads an XML document from the specified file. The document is parsed using the default parser settings.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics.loadfromfileasync>
-pub fn IXmlDocumentStatics::load_from_file_async(self : IXmlDocumentStatics, file : @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[IXmlDocument] raise @Win32Runtime.Win32Failure {
+pub fn IXmlDocumentStatics::load_from_file_op(self : IXmlDocumentStatics, file : @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[IXmlDocument] raise @Win32Runtime.Win32Failure {
   match load_settings {
     Some(load_settings) => self.load_from_file_async_slot9(file, load_settings)
     None => self.load_from_file_async_slot8(file)
   }
+}
+
+///|
+/// Await `IXmlDocumentStatics::LoadFromFileAsync` (`IXmlDocumentStatics::load_from_file_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Asynchronously loads an XML document from the specified file. The document is parsed using the default parser settings.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.ixmldocumentstatics.loadfromfileasync>
+pub async fn IXmlDocumentStatics::load_from_file_async(self : IXmlDocumentStatics, file : @Win32Runtime.ComPtr, load_settings? : @Win32Runtime.ComPtr) -> IXmlDocument {
+  let w_op = self.load_from_file_op(file, load_settings?)
+  defer w_op.release()
+  @Win32Runtime.wait_async(w_op)
 }
 
 ///|
@@ -1757,7 +2382,6 @@ pub fn IXmlDocumentStatics::load_from_file_async_completed_handler_iid() -> @Win
 ///|
 /// Runtime class name of `Windows.Data.Xml.Dom.XmlDocument`.
 /// Represents the top level of the XML source. This class includes members for retrieving and creating all other XML objects.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.xml.dom.xmldocument>
 pub const XML_DOCUMENT_CLASS : String = "Windows.Data.Xml.Dom.XmlDocument"
 
@@ -1782,7 +2406,6 @@ pub fn xml_document_new() -> IXmlDocument raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `XmlDocument` statics (`IXmlDocumentStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn xml_document_statics() -> IXmlDocumentStatics raise @Win32Runtime.Win32Failure {
   IXmlDocumentStatics::from_com(@Roapi.ro_get_activation_factory(XML_DOCUMENT_CLASS, IXmlDocumentStatics::iid()))
 }

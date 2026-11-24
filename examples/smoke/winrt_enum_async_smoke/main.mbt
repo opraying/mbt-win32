@@ -93,7 +93,7 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.storage_folder_statics()
   defer statics.release()
   // wait() with a typed result.
-  let op = statics.get_folder_from_path_async(tmp)
+  let op = statics.get_folder_from_path_op(tmp)
   let root = op.wait(timeout_ms=timeout)
   if op.status() != Completed {
     abort("status after wait: \{op.status()}")
@@ -102,7 +102,7 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
   defer root.release()
   // Merged overloads + typed enum argument.
   let name = "mbt_winrt_enum_async_smoke"
-  let mk = root.create_folder_async(name, options=ReplaceExisting)
+  let mk = root.create_folder_op(name, options=ReplaceExisting)
   let sub = mk.wait(timeout_ms=timeout)
   mk.release()
   let item = @Windows_Storage.IStorageItem::query(sub.as_com())
@@ -113,7 +113,7 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
   // on_completed: the callback runs on a WinRT pool thread under the GIL
   // while this thread parks with the GIL released.
   let got : Ref[String] = { val: "" }
-  let mkfile = sub.create_file_async("a.txt", options=GenerateUniqueName)
+  let mkfile = sub.create_file_op("a.txt", options=GenerateUniqueName)
   mkfile.on_completed(r => match r {
     Ok(file) => {
       got.val = "ok"
@@ -131,7 +131,7 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
     abort("on_completed: '\{got.val}'")
   }
   // Error path: FailIfExists on an existing folder -> HRESULT + message.
-  let dup = root.create_folder_async(name, options=FailIfExists)
+  let dup = root.create_folder_op(name, options=FailIfExists)
   let (dup_hr, dup_msg) = try {
     ignore(dup.wait(timeout_ms=timeout))
     abort("FailIfExists did not raise")
@@ -144,7 +144,7 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
   dup.release()
   // Missing folder: raises from the operation (or synchronously).
   let (miss_hr, miss_msg) = try {
-    let m = statics.get_folder_from_path_async(tmp + "\\mbt_missing_7c41\\x")
+    let m = statics.get_folder_from_path_op(tmp + "\\mbt_missing_7c41\\x")
     defer m.release()
     ignore(m.wait(timeout_ms=timeout))
     abort("missing folder did not raise")
@@ -155,7 +155,7 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
     abort("error details: dup=\{dup_hr} '\{dup_msg}' missing=\{miss_hr} '\{miss_msg}'")
   }
   // Merged IAsyncAction overload with an enum option.
-  let del = item.delete_async(option=PermanentDelete)
+  let del = item.delete_op(option=PermanentDelete)
   del.wait(timeout_ms=timeout)
   del.release()
   item.release()
@@ -170,22 +170,22 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
 fn cancel_checks(windir : String) -> String raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.storage_folder_statics()
   defer statics.release()
-  let fop = statics.get_folder_from_path_async(windir + "\\System32")
+  let fop = statics.get_folder_from_path_op(windir + "\\System32")
   let sys32 = fop.wait(timeout_ms=15000)
   fop.release()
   defer sys32.release()
   // wait(timeout_ms=0): times out (and cancels) unless already done.
-  let a = sys32.get_files_async()
+  let a = sys32.get_files_op()
   let timeout = outcome(() => ignore(a.wait(timeout_ms=0).release()))
   a.release()
   // cancel() then wait(): E_ASYNC_CANCELED unless it won the race.
-  let b = sys32.get_files_async()
+  let b = sys32.get_files_op()
   b.cancel()
   let canceled = outcome(() => ignore(b.wait(timeout_ms=15000).release()))
   b.release()
   // Callback dropped by release() before completion never runs.
   let ran : Ref[Bool] = { val: false }
-  let c = sys32.get_files_async()
+  let c = sys32.get_files_op()
   c.on_completed(r => {
     ran.val = true
     match r {

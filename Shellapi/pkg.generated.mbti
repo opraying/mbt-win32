@@ -242,7 +242,7 @@ pub fn TrayIcon::set_callback_message(Self, UInt32) -> Unit raise @Win32Runtime.
 pub fn TrayIcon::set_icon(Self, UInt64, owns_icon? : Bool) -> Unit raise @Win32Runtime.Win32Failure
 pub fn TrayIcon::set_tooltip(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn TrayIcon::show_balloon(Self, String, String, info_flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
-pub fn TrayIcon::show_context_menu(Self, Array[TrayMenuItem], x? : Int32, y? : Int32, flags? : UInt32) -> UInt32? raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::show_context_menu(Self, ArrayView[TrayMenuItem], x? : Int32, y? : Int32, flags? : UInt32) -> UInt32? raise @Win32Runtime.Win32Failure
 pub fn TrayIcon::show_hmenu(Self, UInt64, x? : Int32, y? : Int32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn TrayIcon::tooltip(Self) -> String
 

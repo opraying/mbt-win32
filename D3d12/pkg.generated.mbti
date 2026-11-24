@@ -304,7 +304,7 @@ pub fn ID3D12CommandQueue::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D12CommandQueue::cast(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ID3D12CommandQueue::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID3D12CommandQueue::com_iid(Unit) -> @Win32Runtime.Guid
-pub fn ID3D12CommandQueue::execute_command_lists(Self, Array[ID3D12GraphicsCommandList]) -> Unit
+pub fn ID3D12CommandQueue::execute_command_lists(Self, ArrayView[ID3D12GraphicsCommandList]) -> Unit
 pub fn ID3D12CommandQueue::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn ID3D12CommandQueue::from_raw(UInt64) -> Self?
 pub fn ID3D12CommandQueue::get_desc(Self) -> D3d12CommandQueueDesc raise @Win32Runtime.Win32Failure

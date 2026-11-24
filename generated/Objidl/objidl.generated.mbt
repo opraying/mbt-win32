@@ -91,6 +91,21 @@ pub impl @Win32Runtime.ComInterface for IPersistFile with com_from_ptr(p) {
 pub extend IPersistFile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IPersistFile with iid() {
+  IPersistFile::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPersistFile with from_com_ptr(p) {
+  IPersistFile::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IPersistFile with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IPersistFile with as_com_ptr(self) {
   self.ptr
 }

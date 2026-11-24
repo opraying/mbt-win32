@@ -17,34 +17,6 @@
 const HWND_MESSAGE : UInt64 = 0xFFFF_FFFF_FFFF_FFFDUL
 
 ///|
-#cfg(platform="windows")
-extern "C" fn register_class_ex_w(lpwcx : UInt64) -> UInt16 = "RegisterClassExW"
-
-///|
-#cfg(platform="windows")
-extern "C" fn unregister_class_w(
-  lp_class_name : UInt64,
-  h_instance : UInt64,
-) -> Int32 = "UnregisterClassW"
-
-///|
-#cfg(platform="windows")
-extern "C" fn create_window_ex_w_raw(
-  dw_ex_style : UInt32,
-  lp_class_name : UInt64,
-  lp_window_name : UInt64,
-  dw_style : UInt32,
-  x : Int32,
-  y : Int32,
-  n_width : Int32,
-  n_height : Int32,
-  h_wnd_parent : UInt64,
-  h_menu : UInt64,
-  h_instance : UInt64,
-  lp_param : UInt64,
-) -> UInt64 = "CreateWindowExW"
-
-///|
 fn check_guid_roundtrip(name : String, iid : @Win32Runtime.Guid) -> Unit {
   let bytes = iid.to_bytes()
   if bytes.length() != 16 {
@@ -152,7 +124,7 @@ fn run_smoke() -> Unit {
   )
   let wc = Bytes::from_array(wc_arr)
 
-  let atom = register_class_ex_w(@Win32Runtime.bytes_ptr(wc))
+  let atom = @Winuser.register_class_ex_w(wc)
   @Win32Runtime.keep_alive(wc)
   @Win32Runtime.keep_alive(class_name)
   if atom.to_int() == 0 {
@@ -175,7 +147,7 @@ fn run_smoke() -> Unit {
     }),
   )
 
-  let hwnd = create_window_ex_w_raw(
+  let hwnd = @Winuser.create_window_ex_w(
     0U,
     @Win32Runtime.bytes_ptr(class_name),
     @Win32Runtime.bytes_ptr(window_name),
@@ -194,7 +166,7 @@ fn run_smoke() -> Unit {
   if hwnd == 0UL {
     let err = @Win32Runtime.get_last_error()
     @Win32Runtime.set_default_wndproc(None)
-    let _ = unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
+    let _ = @Winuser.unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
     @Win32Runtime.keep_alive(class_name)
     @Combaseapi.co_uninit()
     abort("CreateWindowExW failed: GetLastError=\{err}")
@@ -202,7 +174,7 @@ fn run_smoke() -> Unit {
   if !got_create.val || created_hwnd.val != hwnd {
     let _ = @Winuser.destroy_window(hwnd)
     @Win32Runtime.set_default_wndproc(None)
-    let _ = unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
+    let _ = @Winuser.unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
     @Win32Runtime.keep_alive(class_name)
     @Combaseapi.co_uninit()
     abort(
@@ -296,7 +268,7 @@ fn run_smoke() -> Unit {
     abort("IsWindow still non-zero after DestroyWindow")
   }
   @Win32Runtime.set_default_wndproc(None)
-  let _ = unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
+  let _ = @Winuser.unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
   @Win32Runtime.keep_alive(class_name)
 
   let leaked_com = @Win32Runtime.live_com_ptrs()

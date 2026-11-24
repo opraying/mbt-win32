@@ -496,7 +496,13 @@ pub fn create_factory(@Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Ru
 
 pub fn create_factory1(@Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
+pub fn[T : @Win32Runtime.IsComInterface] create_factory1_as() -> T raise @Win32Runtime.Win32Failure
+
 pub fn create_factory2(UInt32, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn[T : @Win32Runtime.IsComInterface] create_factory2_as(UInt32) -> T raise @Win32Runtime.Win32Failure
+
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as() -> T raise @Win32Runtime.Win32Failure
 
 pub fn iid_idxgi_adapter() -> @Win32Runtime.Guid
 
@@ -636,6 +642,7 @@ pub fn IDXGIAdapter::set_private_data_interface_checked(Self, UInt64, UInt64) ->
 pub fn IDXGIAdapter::to_idxgi_object(Self) -> IDXGIObject
 pub impl @Win32Runtime.AsComPtr for IDXGIAdapter
 pub impl @Win32Runtime.ComInterface for IDXGIAdapter
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter
 
 pub struct IDXGIAdapter1 {
   // private fields
@@ -674,6 +681,7 @@ pub fn IDXGIAdapter1::set_private_data_interface_checked(Self, UInt64, UInt64) -
 pub fn IDXGIAdapter1::to_idxgi_adapter(Self) -> IDXGIAdapter
 pub impl @Win32Runtime.AsComPtr for IDXGIAdapter1
 pub impl @Win32Runtime.ComInterface for IDXGIAdapter1
+pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1
 
 pub struct IDXGIDevice {
   // private fields
@@ -714,6 +722,7 @@ pub fn IDXGIDevice::set_private_data_interface_checked(Self, UInt64, UInt64) -> 
 pub fn IDXGIDevice::to_idxgi_object(Self) -> IDXGIObject
 pub impl @Win32Runtime.AsComPtr for IDXGIDevice
 pub impl @Win32Runtime.ComInterface for IDXGIDevice
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice
 
 pub struct IDXGIDevice1 {
   // private fields
@@ -758,6 +767,7 @@ pub fn IDXGIDevice1::set_private_data_interface_checked(Self, UInt64, UInt64) ->
 pub fn IDXGIDevice1::to_idxgi_device(Self) -> IDXGIDevice
 pub impl @Win32Runtime.AsComPtr for IDXGIDevice1
 pub impl @Win32Runtime.ComInterface for IDXGIDevice1
+pub impl @Win32Runtime.IsComInterface for IDXGIDevice1
 
 pub struct IDXGIFactory {
   // private fields
@@ -798,6 +808,7 @@ pub fn IDXGIFactory::set_private_data_interface_checked(Self, UInt64, UInt64) ->
 pub fn IDXGIFactory::to_idxgi_object(Self) -> IDXGIObject
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory
 pub impl @Win32Runtime.ComInterface for IDXGIFactory
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory
 
 pub struct IDXGIFactory1 {
   // private fields
@@ -841,6 +852,7 @@ pub fn IDXGIFactory1::set_private_data_interface_checked(Self, UInt64, UInt64) -
 pub fn IDXGIFactory1::to_idxgi_factory(Self) -> IDXGIFactory
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory1
 pub impl @Win32Runtime.ComInterface for IDXGIFactory1
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory1
 
 pub struct IDXGIFactory2 {
   // private fields
@@ -903,6 +915,7 @@ pub fn IDXGIFactory2::unregister_occlusion_status(Self, UInt32) -> Unit
 pub fn IDXGIFactory2::unregister_stereo_status(Self, UInt32) -> Unit
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory2
 pub impl @Win32Runtime.ComInterface for IDXGIFactory2
+pub impl @Win32Runtime.IsComInterface for IDXGIFactory2
 
 pub struct IDXGIObject {
   // private fields
@@ -932,6 +945,7 @@ pub fn IDXGIObject::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIObject::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDXGIObject
 pub impl @Win32Runtime.ComInterface for IDXGIObject
+pub impl @Win32Runtime.IsComInterface for IDXGIObject
 
 pub struct IDXGIOutput {
   // private fields
@@ -985,6 +999,7 @@ pub fn IDXGIOutput::wait_for_v_blank(Self) -> Int32
 pub fn IDXGIOutput::wait_for_v_blank_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDXGIOutput
 pub impl @Win32Runtime.ComInterface for IDXGIOutput
+pub impl @Win32Runtime.IsComInterface for IDXGIOutput
 
 pub struct IDXGISurface {
   // private fields
@@ -1022,6 +1037,7 @@ pub fn IDXGISurface::unmap(Self) -> Int32
 pub fn IDXGISurface::unmap_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDXGISurface
 pub impl @Win32Runtime.ComInterface for IDXGISurface
+pub impl @Win32Runtime.IsComInterface for IDXGISurface
 
 pub struct IDXGISwapChain {
   // private fields
@@ -1073,6 +1089,7 @@ pub fn IDXGISwapChain::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISwapChain::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain
 pub impl @Win32Runtime.ComInterface for IDXGISwapChain
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain
 
 pub struct IDXGISwapChain1 {
   // private fields
@@ -1146,6 +1163,7 @@ pub fn IDXGISwapChain1::set_rotation_checked(Self, Int32) -> Unit raise @Win32Ru
 pub fn IDXGISwapChain1::to_idxgi_swap_chain(Self) -> IDXGISwapChain
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain1
 pub impl @Win32Runtime.ComInterface for IDXGISwapChain1
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1
 
 pub struct IDXGISwapChain3 {
   // private fields
@@ -1238,6 +1256,7 @@ pub fn IDXGISwapChain3::set_source_size(Self, UInt32, UInt32) -> Int32
 pub fn IDXGISwapChain3::set_source_size_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain3
 pub impl @Win32Runtime.ComInterface for IDXGISwapChain3
+pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3
 
 // Type aliases
 

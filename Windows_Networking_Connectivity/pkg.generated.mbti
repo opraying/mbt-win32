@@ -61,19 +61,36 @@ pub struct IConnectionCost {
 }
 pub fn IConnectionCost::approaching_data_limit(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IConnectionCost::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IConnectionCost::cast(T) -> Self?
+#deprecated
+pub fn IConnectionCost::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IConnectionCost::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IConnectionCost::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IConnectionCost::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IConnectionCost::iid() -> @Win32Runtime.Guid
 pub fn IConnectionCost::network_cost_type(Self) -> NetworkCostType raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::over_data_limit(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::release(Self) -> Unit
 pub fn IConnectionCost::roaming(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IConnectionCost
+pub impl @Win32Runtime.ComInterface for IConnectionCost
+pub impl @Win32Runtime.IsComInterface for IConnectionCost
 
 pub struct IConnectionProfile {
   // private fields
 }
 pub fn IConnectionProfile::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IConnectionProfile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IConnectionProfile::cast(T) -> Self?
+#deprecated
+pub fn IConnectionProfile::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IConnectionProfile::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IConnectionProfile::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IConnectionProfile::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IConnectionProfile::get_connection_cost(Self) -> IConnectionCost raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::get_data_plan_status(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::get_local_usage(Self, Int64, Int64, states? : RoamingStates) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -86,13 +103,23 @@ pub fn IConnectionProfile::network_security_settings(Self) -> @Win32Runtime.ComP
 pub fn IConnectionProfile::profile_name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IConnectionProfile
+pub impl @Win32Runtime.ComInterface for IConnectionProfile
+pub impl @Win32Runtime.IsComInterface for IConnectionProfile
 
 pub struct INetworkInformationStatics {
   // private fields
 }
 pub fn INetworkInformationStatics::add_network_status_changed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn INetworkInformationStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics::cast(T) -> Self?
+#deprecated
+pub fn INetworkInformationStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn INetworkInformationStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn INetworkInformationStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn INetworkInformationStatics::get_connection_profiles(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::get_connection_profiles_result_iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::get_host_names(Self) -> IVectorView_HostName raise @Win32Runtime.Win32Failure
@@ -100,33 +127,55 @@ pub fn INetworkInformationStatics::get_host_names_result_iid() -> @Win32Runtime.
 pub fn INetworkInformationStatics::get_internet_connection_profile(Self) -> IConnectionProfile raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::get_lan_identifiers(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::get_lan_identifiers_result_iid() -> @Win32Runtime.Guid
-pub fn INetworkInformationStatics::get_proxy_configuration_async(Self, @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
+pub async fn INetworkInformationStatics::get_proxy_configuration_async(Self, @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.ComPtr
 pub fn INetworkInformationStatics::get_proxy_configuration_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::get_proxy_configuration_async_result_iid() -> @Win32Runtime.Guid
+pub fn INetworkInformationStatics::get_proxy_configuration_op(Self, @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::get_sorted_endpoint_pairs(Self, @Win32Runtime.ComPtr, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::get_sorted_endpoint_pairs_result_iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::release(Self) -> Unit
 pub fn INetworkInformationStatics::remove_network_status_changed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics
+pub impl @Win32Runtime.ComInterface for INetworkInformationStatics
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics
 
 pub struct INetworkInformationStatics2 {
   // private fields
 }
 pub fn INetworkInformationStatics2::as_com(Self) -> @Win32Runtime.ComPtr
-pub fn INetworkInformationStatics2::find_connection_profiles_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
+pub fn INetworkInformationStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics2::cast(T) -> Self?
+#deprecated
+pub fn INetworkInformationStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn INetworkInformationStatics2::com_iid(Unit) -> @Win32Runtime.Guid
+pub async fn INetworkInformationStatics2::find_connection_profiles_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr
 pub fn INetworkInformationStatics2::find_connection_profiles_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics2::find_connection_profiles_async_result_iid() -> @Win32Runtime.Guid
+pub fn INetworkInformationStatics2::find_connection_profiles_op(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn INetworkInformationStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn INetworkInformationStatics2::iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics2::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics2
+pub impl @Win32Runtime.ComInterface for INetworkInformationStatics2
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2
 
 pub struct IVectorView_HostName {
   // private fields
 }
 pub fn IVectorView_HostName::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IVectorView_HostName::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_HostName::cast(T) -> Self?
+#deprecated
+pub fn IVectorView_HostName::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IVectorView_HostName::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IVectorView_HostName::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IVectorView_HostName::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IVectorView_HostName::get_at(Self, UInt32) -> @Windows_Networking.IHostName raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::get_many(Self, UInt32, Array[@Windows_Networking.IHostName?]) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::iid() -> @Win32Runtime.Guid
@@ -136,6 +185,9 @@ pub fn IVectorView_HostName::query(@Win32Runtime.ComPtr) -> Self raise @Win32Run
 pub fn IVectorView_HostName::release(Self) -> Unit
 pub fn IVectorView_HostName::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::to_array(Self) -> Array[@Windows_Networking.IHostName] raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IVectorView_HostName
+pub impl @Win32Runtime.ComInterface for IVectorView_HostName
+pub impl @Win32Runtime.IsComInterface for IVectorView_HostName
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum NetworkConnectivityLevel {

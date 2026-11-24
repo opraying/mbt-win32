@@ -185,6 +185,7 @@ pub fn IXAudio2::stop_engine(Self) -> Unit
 pub fn IXAudio2::unregister_for_callbacks(Self, UInt64) -> Unit
 pub impl @Win32Runtime.AsComPtr for IXAudio2
 pub impl @Win32Runtime.ComInterface for IXAudio2
+pub impl @Win32Runtime.IsComInterface for IXAudio2
 
 pub struct IXAudio2EngineCallback {
   // private fields

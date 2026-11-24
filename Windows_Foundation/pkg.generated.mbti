@@ -142,38 +142,68 @@ pub struct IAsyncAction {
   // private fields
 }
 pub fn IAsyncAction::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IAsyncAction::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IAsyncAction::cast(T) -> Self?
+#deprecated
+pub fn IAsyncAction::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IAsyncAction::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IAsyncAction::completed(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IAsyncAction::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IAsyncAction::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAsyncAction::get_results(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAsyncAction::iid() -> @Win32Runtime.Guid
 pub fn IAsyncAction::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IAsyncAction::release(Self) -> Unit
 pub fn IAsyncAction::set_completed(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IAsyncAction
+pub impl @Win32Runtime.ComInterface for IAsyncAction
+pub impl @Win32Runtime.IsComInterface for IAsyncAction
 
 pub struct IAsyncInfo {
   // private fields
 }
 pub fn IAsyncInfo::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IAsyncInfo::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IAsyncInfo::cancel(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IAsyncInfo::cast(T) -> Self?
 pub fn IAsyncInfo::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IAsyncInfo::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IAsyncInfo::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IAsyncInfo::error_code(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IAsyncInfo::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IAsyncInfo::id(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::iid() -> @Win32Runtime.Guid
 pub fn IAsyncInfo::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IAsyncInfo::release(Self) -> Unit
 pub fn IAsyncInfo::status(Self) -> AsyncStatus raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IAsyncInfo
+pub impl @Win32Runtime.ComInterface for IAsyncInfo
+pub impl @Win32Runtime.IsComInterface for IAsyncInfo
 
 pub struct IClosable {
   // private fields
 }
 pub fn IClosable::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IClosable::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IClosable::cast(T) -> Self?
 pub fn IClosable::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IClosable::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IClosable::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IClosable::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IClosable::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IClosable::iid() -> @Win32Runtime.Guid
 pub fn IClosable::implement(IClosableImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IClosable::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IClosable::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IClosable
+pub impl @Win32Runtime.ComInterface for IClosable
+pub impl @Win32Runtime.IsComInterface for IClosable
 
 pub(all) struct IClosableImpl {
   close : () -> Unit raise @Win32Runtime.Win32Failure
@@ -183,7 +213,14 @@ pub struct IPropertyValue {
   // private fields
 }
 pub fn IPropertyValue::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IPropertyValue::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IPropertyValue::cast(T) -> Self?
+#deprecated
+pub fn IPropertyValue::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IPropertyValue::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IPropertyValue::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IPropertyValue::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertyValue::get_boolean(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::get_boolean_array(Self) -> Array[Bool] raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::get_char16(Self) -> UInt16 raise @Win32Runtime.Win32Failure
@@ -226,65 +263,88 @@ pub fn IPropertyValue::is_numeric_scalar(Self) -> Bool raise @Win32Runtime.Win32
 pub fn IPropertyValue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IPropertyValue::release(Self) -> Unit
 pub fn IPropertyValue::type_(Self) -> PropertyType raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IPropertyValue
+pub impl @Win32Runtime.ComInterface for IPropertyValue
+pub impl @Win32Runtime.IsComInterface for IPropertyValue
 
 pub struct IPropertyValueStatics {
   // private fields
 }
 pub fn IPropertyValueStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IPropertyValueStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IPropertyValueStatics::cast(T) -> Self?
+#deprecated
+pub fn IPropertyValueStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IPropertyValueStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IPropertyValueStatics::create_boolean(Self, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_boolean_array(Self, Array[Bool]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_boolean_array(Self, ArrayView[Bool]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_char16(Self, UInt16) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_char16_array(Self, Array[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_char16_array(Self, ArrayView[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_date_time(Self, Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_date_time_array(Self, Array[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_date_time_array(Self, ArrayView[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_double(Self, Double) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_double_array(Self, Array[Double]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_double_array(Self, ArrayView[Double]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_empty(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_guid(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_guid_array(Self, Array[@Win32Runtime.Guid]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_guid_array(Self, ArrayView[@Win32Runtime.Guid]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_inspectable(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_inspectable_array(Self, Array[@Win32Runtime.ComPtr]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_inspectable_array(Self, ArrayView[@Win32Runtime.ComPtr]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_int16(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_int16_array(Self, Array[Int32]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_int16_array(Self, ArrayView[Int32]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_int32(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_int32_array(Self, Array[Int32]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_int32_array(Self, ArrayView[Int32]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_int64(Self, Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_int64_array(Self, Array[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_int64_array(Self, ArrayView[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_point(Self, Point) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_point_array(Self, Array[Point]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_point_array(Self, ArrayView[Point]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_rect(Self, Rect) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_rect_array(Self, Array[Rect]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_rect_array(Self, ArrayView[Rect]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_single(Self, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_single_array(Self, Array[Float]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_single_array(Self, ArrayView[Float]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_size(Self, Size) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_size_array(Self, Array[Size]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_size_array(Self, ArrayView[Size]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_string(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_string_array(Self, Array[String]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_string_array(Self, ArrayView[String]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_time_span(Self, Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_time_span_array(Self, Array[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_time_span_array(Self, ArrayView[Int64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_u_int16(Self, UInt16) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_u_int16_array(Self, Array[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_u_int16_array(Self, ArrayView[UInt16]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_u_int32(Self, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_u_int32_array(Self, Array[UInt32]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_u_int32_array(Self, ArrayView[UInt32]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_u_int64(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
-pub fn IPropertyValueStatics::create_u_int64_array(Self, Array[UInt64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IPropertyValueStatics::create_u_int64_array(Self, ArrayView[UInt64]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_u_int8(Self, Byte) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::create_u_int8_array(Self, Bytes) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IPropertyValueStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IPropertyValueStatics::iid() -> @Win32Runtime.Guid
 pub fn IPropertyValueStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IPropertyValueStatics::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IPropertyValueStatics
+pub impl @Win32Runtime.ComInterface for IPropertyValueStatics
+pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics
 
 pub struct IStringable {
   // private fields
 }
 pub fn IStringable::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStringable::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IStringable::cast(T) -> Self?
+#deprecated
+pub fn IStringable::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IStringable::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IStringable::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStringable::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IStringable::iid() -> @Win32Runtime.Guid
 pub fn IStringable::implement(IStringableImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 pub fn IStringable::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IStringable::release(Self) -> Unit
 pub fn IStringable::to_string(Self) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IStringable
+pub impl @Win32Runtime.ComInterface for IStringable
+pub impl @Win32Runtime.IsComInterface for IStringable
 
 pub(all) struct IStringableImpl {
   to_string : () -> String raise @Win32Runtime.Win32Failure
@@ -294,18 +354,34 @@ pub struct IUriEscapeStatics {
   // private fields
 }
 pub fn IUriEscapeStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IUriEscapeStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IUriEscapeStatics::cast(T) -> Self?
+#deprecated
+pub fn IUriEscapeStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUriEscapeStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IUriEscapeStatics::escape_component(Self, String) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriEscapeStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IUriEscapeStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IUriEscapeStatics::iid() -> @Win32Runtime.Guid
 pub fn IUriEscapeStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IUriEscapeStatics::release(Self) -> Unit
 pub fn IUriEscapeStatics::unescape_component(Self, String) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IUriEscapeStatics
+pub impl @Win32Runtime.ComInterface for IUriEscapeStatics
+pub impl @Win32Runtime.IsComInterface for IUriEscapeStatics
 
 pub struct IUriRuntimeClass {
   // private fields
 }
 pub fn IUriRuntimeClass::absolute_uri(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IUriRuntimeClass::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClass::cast(T) -> Self?
+#deprecated
+pub fn IUriRuntimeClass::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUriRuntimeClass::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IUriRuntimeClass::combine_uri(Self, String) -> Self raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::display_uri(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::domain(Self) -> String raise @Win32Runtime.Win32Failure
@@ -313,6 +389,7 @@ pub fn IUriRuntimeClass::equals(Self, Self) -> Bool raise @Win32Runtime.Win32Fai
 pub fn IUriRuntimeClass::extension(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::fragment(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IUriRuntimeClass::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IUriRuntimeClass::host(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::iid() -> @Win32Runtime.Guid
 pub fn IUriRuntimeClass::password(Self) -> String raise @Win32Runtime.Win32Failure
@@ -326,17 +403,30 @@ pub fn IUriRuntimeClass::release(Self) -> Unit
 pub fn IUriRuntimeClass::scheme_name(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::suspicious(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClass::user_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IUriRuntimeClass
+pub impl @Win32Runtime.ComInterface for IUriRuntimeClass
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClass
 
 pub struct IUriRuntimeClassFactory {
   // private fields
 }
 pub fn IUriRuntimeClassFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IUriRuntimeClassFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClassFactory::cast(T) -> Self?
+#deprecated
+pub fn IUriRuntimeClassFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUriRuntimeClassFactory::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IUriRuntimeClassFactory::create_uri(Self, String) -> IUriRuntimeClass raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClassFactory::create_with_relative_uri(Self, String, String) -> IUriRuntimeClass raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClassFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IUriRuntimeClassFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IUriRuntimeClassFactory::iid() -> @Win32Runtime.Guid
 pub fn IUriRuntimeClassFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IUriRuntimeClassFactory::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IUriRuntimeClassFactory
+pub impl @Win32Runtime.ComInterface for IUriRuntimeClassFactory
+pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Point {

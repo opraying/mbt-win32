@@ -162,6 +162,7 @@ pub fn IAudioCaptureClient::release_buffer_checked(Self, UInt32) -> Unit raise @
 pub fn IAudioCaptureClient::release_packet(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAudioCaptureClient
 pub impl @Win32Runtime.ComInterface for IAudioCaptureClient
+pub impl @Win32Runtime.IsComInterface for IAudioCaptureClient
 
 pub struct IAudioClient {
   // private fields
@@ -218,6 +219,7 @@ pub fn IAudioClient::stop_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioClient::stop_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAudioClient
 pub impl @Win32Runtime.ComInterface for IAudioClient
+pub impl @Win32Runtime.IsComInterface for IAudioClient
 
 pub struct IAudioClock {
   // private fields
@@ -245,6 +247,7 @@ pub fn IAudioClock::raw_ptr(Self) -> UInt64
 pub fn IAudioClock::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IAudioClock
 pub impl @Win32Runtime.ComInterface for IAudioClock
+pub impl @Win32Runtime.IsComInterface for IAudioClock
 
 pub struct IAudioRenderClient {
   // private fields
@@ -273,6 +276,7 @@ pub fn IAudioRenderClient::release_buffer_checked(Self, UInt32, UInt32) -> Unit 
 pub fn IAudioRenderClient::write_silence(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAudioRenderClient
 pub impl @Win32Runtime.ComInterface for IAudioRenderClient
+pub impl @Win32Runtime.IsComInterface for IAudioRenderClient
 
 pub struct ISimpleAudioVolume {
   // private fields
@@ -304,6 +308,7 @@ pub fn ISimpleAudioVolume::set_mute(Self, Int32, UInt64) -> Int32
 pub fn ISimpleAudioVolume::set_mute_checked(Self, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ISimpleAudioVolume
 pub impl @Win32Runtime.ComInterface for ISimpleAudioVolume
+pub impl @Win32Runtime.IsComInterface for ISimpleAudioVolume
 
 pub struct MixFormat {
   format_tag : UInt32
@@ -332,7 +337,7 @@ pub fn PcmOutputStream::drain_mock_f32_bytes(Self, Int32) -> Bytes
 pub fn PcmOutputStream::is_mock(Self) -> Bool
 pub fn PcmOutputStream::open(sample_rate? : UInt32, channels? : UInt32, buffer_ms? : UInt32, ring_frames? : UInt32) -> Self raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::open_mock(sample_rate? : UInt32, channels? : UInt32, ring_frames? : UInt32) -> Self raise @Win32Runtime.Win32Failure
-pub fn PcmOutputStream::push_f32_array(Self, Array[Float]) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::push_f32_array(Self, ArrayView[Float]) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::push_f32_bytes(Self, Bytes) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::push_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::queued_frames(Self) -> UInt32 raise @Win32Runtime.Win32Failure

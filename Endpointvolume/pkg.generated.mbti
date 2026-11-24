@@ -86,6 +86,7 @@ pub fn IAudioEndpointVolume::volume_step_up(Self, UInt64) -> Int32
 pub fn IAudioEndpointVolume::volume_step_up_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAudioEndpointVolume
 pub impl @Win32Runtime.ComInterface for IAudioEndpointVolume
+pub impl @Win32Runtime.IsComInterface for IAudioEndpointVolume
 
 // Type aliases
 

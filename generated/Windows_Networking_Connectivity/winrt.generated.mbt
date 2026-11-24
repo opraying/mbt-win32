@@ -65,7 +65,6 @@ pub const ROAMING_STATES_ROAMING : UInt = 2U
 /// with `|` (e.g. `RoamingStates::roaming() | ...`); the
 /// `ROAMING_STATES_*` constants stay for `UInt` interop.
 /// Defines the roaming states.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.roamingstates>
 #derive(Eq, Hash, Debug)
 pub(all) struct RoamingStates(UInt)
@@ -200,7 +199,6 @@ pub const NETWORK_COST_TYPE_VARIABLE : Int = 3
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NETWORK_COST_TYPE_*` constants stay for `Int` interop).
 /// Defines the network cost types.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.networkcosttype>
 #derive(Eq, Hash, Debug)
 pub(all) enum NetworkCostType {
@@ -291,7 +289,6 @@ pub const NETWORK_CONNECTIVITY_LEVEL_INTERNET_ACCESS : Int = 3
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `NETWORK_CONNECTIVITY_LEVEL_*` constants stay for `Int` interop).
 /// Defines the level of connectivity currently available.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.networkconnectivitylevel>
 #derive(Eq, Hash, Debug)
 pub(all) enum NetworkConnectivityLevel {
@@ -365,7 +362,6 @@ pub extend NetworkConnectivityLevel with Show::{output, to_string}
 ///|
 /// `Windows.Networking.Connectivity.IConnectionCost` {bad7d829-3416-4b10-a202-bac0b075bdae}: an owned interface pointer.
 /// Provides access to property values that indicate the current cost of a network connection.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost>
 pub struct IConnectionCost {
   priv ptr : @Win32Runtime.ComPtr
@@ -384,6 +380,12 @@ pub fn IConnectionCost::from_com(ptr : @Win32Runtime.ComPtr) -> IConnectionCost 
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IConnectionCost` (`IsComInterface` alias).
+pub fn IConnectionCost::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IConnectionCost {
+  IConnectionCost::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IConnectionCost` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IConnectionCost::query(obj : @Win32Runtime.ComPtr) -> IConnectionCost raise @Win32Runtime.Win32Failure {
@@ -394,6 +396,55 @@ pub fn IConnectionCost::query(obj : @Win32Runtime.ComPtr) -> IConnectionCost rai
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IConnectionCost::as_com(self : IConnectionCost) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IConnectionCost::as_com_ptr(self : IConnectionCost) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IConnectionCost with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IConnectionCost with com_iid(_) {
+  IConnectionCost::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IConnectionCost with com_from_ptr(p) {
+  IConnectionCost::from_com(p)
+}
+
+///|
+#deprecated("use IConnectionCost::iid / IConnectionCost::from_com")
+pub extend IConnectionCost with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IConnectionCost with iid() {
+  IConnectionCost::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IConnectionCost with from_com_ptr(p) {
+  IConnectionCost::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IConnectionCost with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IConnectionCost`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IConnectionCost::cast(x : T) -> IConnectionCost? {
+  try Some(IConnectionCost::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -453,7 +504,6 @@ pub fn IConnectionCost::approaching_data_limit(self : IConnectionCost) -> Bool r
 ///|
 /// `Windows.Networking.Connectivity.IConnectionProfile` {71ba143c-598e-49d0-84eb-8febaedcc195}: an owned interface pointer.
 /// Represents a network connection, which includes either the currently connected network or prior network connections. Provides information about the connection status and connectivity statistics.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile>
 pub struct IConnectionProfile {
   priv ptr : @Win32Runtime.ComPtr
@@ -472,6 +522,12 @@ pub fn IConnectionProfile::from_com(ptr : @Win32Runtime.ComPtr) -> IConnectionPr
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IConnectionProfile` (`IsComInterface` alias).
+pub fn IConnectionProfile::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IConnectionProfile {
+  IConnectionProfile::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IConnectionProfile` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IConnectionProfile::query(obj : @Win32Runtime.ComPtr) -> IConnectionProfile raise @Win32Runtime.Win32Failure {
@@ -482,6 +538,55 @@ pub fn IConnectionProfile::query(obj : @Win32Runtime.ComPtr) -> IConnectionProfi
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IConnectionProfile::as_com(self : IConnectionProfile) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IConnectionProfile::as_com_ptr(self : IConnectionProfile) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IConnectionProfile with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IConnectionProfile with com_iid(_) {
+  IConnectionProfile::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IConnectionProfile with com_from_ptr(p) {
+  IConnectionProfile::from_com(p)
+}
+
+///|
+#deprecated("use IConnectionProfile::iid / IConnectionProfile::from_com")
+pub extend IConnectionProfile with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IConnectionProfile with iid() {
+  IConnectionProfile::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IConnectionProfile with from_com_ptr(p) {
+  IConnectionProfile::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IConnectionProfile with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IConnectionProfile`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IConnectionProfile::cast(x : T) -> IConnectionProfile? {
+  try Some(IConnectionProfile::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -616,7 +721,6 @@ pub fn IConnectionProfile::network_security_settings(self : IConnectionProfile) 
 ///|
 /// `Windows.Networking.Connectivity.INetworkInformationStatics` {5074f851-950d-4165-9c15-365619481eea}: an owned interface pointer.
 /// Provides access to network connection information for the local machine.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics>
 pub struct INetworkInformationStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -635,6 +739,12 @@ pub fn INetworkInformationStatics::from_com(ptr : @Win32Runtime.ComPtr) -> INetw
 }
 
 ///|
+/// Adopt an owned pointer that already is a `INetworkInformationStatics` (`IsComInterface` alias).
+pub fn INetworkInformationStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> INetworkInformationStatics {
+  INetworkInformationStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `INetworkInformationStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn INetworkInformationStatics::query(obj : @Win32Runtime.ComPtr) -> INetworkInformationStatics raise @Win32Runtime.Win32Failure {
@@ -645,6 +755,55 @@ pub fn INetworkInformationStatics::query(obj : @Win32Runtime.ComPtr) -> INetwork
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn INetworkInformationStatics::as_com(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn INetworkInformationStatics::as_com_ptr(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for INetworkInformationStatics with com_iid(_) {
+  INetworkInformationStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for INetworkInformationStatics with com_from_ptr(p) {
+  INetworkInformationStatics::from_com(p)
+}
+
+///|
+#deprecated("use INetworkInformationStatics::iid / INetworkInformationStatics::from_com")
+pub extend INetworkInformationStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics with iid() {
+  INetworkInformationStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics with from_com_ptr(p) {
+  INetworkInformationStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `INetworkInformationStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics::cast(x : T) -> INetworkInformationStatics? {
+  try Some(INetworkInformationStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -722,12 +881,23 @@ pub fn INetworkInformationStatics::get_host_names_result_iid() -> @Win32Runtime.
 /// `INetworkInformationStatics::GetProxyConfigurationAsync` (vtable slot 10).
 /// Gets proxy configuration for a connection using the specified URI.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getproxyconfigurationasync>
-pub fn INetworkInformationStatics::get_proxy_configuration_async(self : INetworkInformationStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
+pub fn INetworkInformationStatics::get_proxy_configuration_op(self : INetworkInformationStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(uri.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(10, uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
+}
+
+///|
+/// Await `INetworkInformationStatics::GetProxyConfigurationAsync` (`INetworkInformationStatics::get_proxy_configuration_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Gets proxy configuration for a connection using the specified URI.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getproxyconfigurationasync>
+pub async fn INetworkInformationStatics::get_proxy_configuration_async(self : INetworkInformationStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.ComPtr {
+  let w_op = self.get_proxy_configuration_op(uri)
+  defer w_op.release()
+  @Win32Runtime.wait_async(w_op)
 }
 
 ///|
@@ -791,7 +961,6 @@ pub fn INetworkInformationStatics::remove_network_status_changed(self : INetwork
 ///|
 /// `Windows.Networking.Connectivity.INetworkInformationStatics2` {459ced14-2832-49b6-ba6e-e265f04786a8}: an owned interface pointer.
 /// Provides access to network connection information for the local machine.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics2>
 pub struct INetworkInformationStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -810,6 +979,12 @@ pub fn INetworkInformationStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> INet
 }
 
 ///|
+/// Adopt an owned pointer that already is a `INetworkInformationStatics2` (`IsComInterface` alias).
+pub fn INetworkInformationStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> INetworkInformationStatics2 {
+  INetworkInformationStatics2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `INetworkInformationStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn INetworkInformationStatics2::query(obj : @Win32Runtime.ComPtr) -> INetworkInformationStatics2 raise @Win32Runtime.Win32Failure {
@@ -823,6 +998,55 @@ pub fn INetworkInformationStatics2::as_com(self : INetworkInformationStatics2) -
 }
 
 ///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn INetworkInformationStatics2::as_com_ptr(self : INetworkInformationStatics2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for INetworkInformationStatics2 with com_iid(_) {
+  INetworkInformationStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for INetworkInformationStatics2 with com_from_ptr(p) {
+  INetworkInformationStatics2::from_com(p)
+}
+
+///|
+#deprecated("use INetworkInformationStatics2::iid / INetworkInformationStatics2::from_com")
+pub extend INetworkInformationStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2 with iid() {
+  INetworkInformationStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2 with from_com_ptr(p) {
+  INetworkInformationStatics2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `INetworkInformationStatics2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics2::cast(x : T) -> INetworkInformationStatics2? {
+  try Some(INetworkInformationStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
+}
+
+///|
 /// Release the interface pointer.
 pub fn INetworkInformationStatics2::release(self : INetworkInformationStatics2) -> Unit {
   ignore(self.ptr.release())
@@ -832,12 +1056,23 @@ pub fn INetworkInformationStatics2::release(self : INetworkInformationStatics2) 
 /// `INetworkInformationStatics2::FindConnectionProfilesAsync` (vtable slot 6).
 /// Returns an array of ConnectionProfile objects that match the filtering criteria defined by ConnectionProfileFilter.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics2.findconnectionprofilesasync>
-pub fn INetworkInformationStatics2::find_connection_profiles_async(self : INetworkInformationStatics2, p_profile_filter : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
+pub fn INetworkInformationStatics2::find_connection_profiles_op(self : INetworkInformationStatics2, p_profile_filter : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_profile_filter)
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = self.ptr.call2(6, p_profile_filter.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
+}
+
+///|
+/// Await `INetworkInformationStatics2::FindConnectionProfilesAsync` (`INetworkInformationStatics2::find_connection_profiles_op`).
+/// Cancelling the task cancels the underlying WinRT async operation.
+/// Returns an array of ConnectionProfile objects that match the filtering criteria defined by ConnectionProfileFilter.
+/// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics2.findconnectionprofilesasync>
+pub async fn INetworkInformationStatics2::find_connection_profiles_async(self : INetworkInformationStatics2, p_profile_filter : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr {
+  let w_op = self.find_connection_profiles_op(p_profile_filter)
+  defer w_op.release()
+  @Win32Runtime.wait_async(w_op)
 }
 
 ///|
@@ -861,7 +1096,6 @@ pub fn INetworkInformationStatics2::find_connection_profiles_async_completed_han
 ///|
 /// `Windows.Foundation.Collections.IVectorView`1<Windows.Networking.HostName>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb}))`): an owned interface pointer.
 /// Represents an immutable view into a vector.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
 pub struct IVectorView_HostName {
   priv ptr : @Win32Runtime.ComPtr
@@ -880,6 +1114,12 @@ pub fn IVectorView_HostName::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
+pub fn IVectorView_HostName::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_HostName {
+  IVectorView_HostName::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVectorView_HostName::query(obj : @Win32Runtime.ComPtr) -> IVectorView_HostName raise @Win32Runtime.Win32Failure {
@@ -890,6 +1130,55 @@ pub fn IVectorView_HostName::query(obj : @Win32Runtime.ComPtr) -> IVectorView_Ho
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVectorView_HostName::as_com(self : IVectorView_HostName) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IVectorView_HostName::as_com_ptr(self : IVectorView_HostName) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IVectorView_HostName with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVectorView_HostName with com_iid(_) {
+  IVectorView_HostName::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVectorView_HostName with com_from_ptr(p) {
+  IVectorView_HostName::from_com(p)
+}
+
+///|
+#deprecated("use IVectorView_HostName::iid / IVectorView_HostName::from_com")
+pub extend IVectorView_HostName with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVectorView_HostName with iid() {
+  IVectorView_HostName::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVectorView_HostName with from_com_ptr(p) {
+  IVectorView_HostName::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVectorView_HostName with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVectorView_HostName`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IVectorView_HostName::cast(x : T) -> IVectorView_HostName? {
+  try Some(IVectorView_HostName::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -973,7 +1262,6 @@ pub fn IVectorView_HostName::iter(self : IVectorView_HostName) -> Iter[@Windows_
 ///|
 /// Runtime class name of `Windows.Networking.Connectivity.ConnectionCost`.
 /// Provides access to property values that indicate the current cost of a network connection.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.connectioncost>
 pub const CONNECTION_COST_CLASS : String = "Windows.Networking.Connectivity.ConnectionCost"
 
@@ -995,7 +1283,6 @@ pub fn connection_cost_default_iid() -> @Win32Runtime.Guid {
 ///|
 /// Runtime class name of `Windows.Networking.Connectivity.ConnectionProfile`.
 /// Represents a network connection, which includes either the currently connected network or prior network connections. Provides information about the connection status and connectivity statistics.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.connectionprofile>
 pub const CONNECTION_PROFILE_CLASS : String = "Windows.Networking.Connectivity.ConnectionProfile"
 
@@ -1017,7 +1304,6 @@ pub fn connection_profile_default_iid() -> @Win32Runtime.Guid {
 ///|
 /// Runtime class name of `Windows.Networking.Connectivity.NetworkInformation`.
 /// Provides access to network connection information for the local machine.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.networkinformation>
 pub const NETWORK_INFORMATION_CLASS : String = "Windows.Networking.Connectivity.NetworkInformation"
 
@@ -1028,14 +1314,12 @@ pub const NETWORK_INFORMATION_SIG : String = "rc(Windows.Networking.Connectivity
 
 ///|
 /// `NetworkInformation` statics (`INetworkInformationStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn network_information_statics() -> INetworkInformationStatics raise @Win32Runtime.Win32Failure {
   INetworkInformationStatics::from_com(@Roapi.ro_get_activation_factory(NETWORK_INFORMATION_CLASS, INetworkInformationStatics::iid()))
 }
 
 ///|
 /// `NetworkInformation` statics (`INetworkInformationStatics2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn network_information_statics2() -> INetworkInformationStatics2 raise @Win32Runtime.Win32Failure {
   INetworkInformationStatics2::from_com(@Roapi.ro_get_activation_factory(NETWORK_INFORMATION_CLASS, INetworkInformationStatics2::iid()))
 }

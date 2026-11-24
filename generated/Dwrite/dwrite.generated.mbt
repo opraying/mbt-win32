@@ -1231,6 +1231,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory with com_from_ptr(p) {
 pub extend IDWriteFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory with iid() {
+  IDWriteFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory with from_com_ptr(p) {
+  IDWriteFactory::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFactory with as_com_ptr(self) {
   self.ptr
 }
@@ -1708,6 +1723,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory1 with com_from_ptr(p) {
 pub extend IDWriteFactory1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory1 with iid() {
+  IDWriteFactory1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory1 with from_com_ptr(p) {
+  IDWriteFactory1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory1 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFactory1 with as_com_ptr(self) {
   self.ptr
 }
@@ -2183,6 +2213,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory2 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory2::iid / IDWriteFactory2::from_com_ptr")
 pub extend IDWriteFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory2 with iid() {
+  IDWriteFactory2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory2 with from_com_ptr(p) {
+  IDWriteFactory2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFactory2 with as_com_ptr(self) {
@@ -2745,6 +2790,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory3 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory3::iid / IDWriteFactory3::from_com_ptr")
 pub extend IDWriteFactory3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory3 with iid() {
+  IDWriteFactory3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory3 with from_com_ptr(p) {
+  IDWriteFactory3::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFactory3 with as_com_ptr(self) {
@@ -3458,6 +3518,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory4 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory4::iid / IDWriteFactory4::from_com_ptr")
 pub extend IDWriteFactory4 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory4 with iid() {
+  IDWriteFactory4::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory4 with from_com_ptr(p) {
+  IDWriteFactory4::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory4 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFactory4 with as_com_ptr(self) {
@@ -4191,6 +4266,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFactory5 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFactory5::iid / IDWriteFactory5::from_com_ptr")
 pub extend IDWriteFactory5 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory5 with iid() {
+  IDWriteFactory5::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory5 with from_com_ptr(p) {
+  IDWriteFactory5::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFactory5 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFactory5 with as_com_ptr(self) {
@@ -5000,6 +5090,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontCollection with com_from_ptr(
 pub extend IDWriteFontCollection with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontCollection with iid() {
+  IDWriteFontCollection::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontCollection with from_com_ptr(p) {
+  IDWriteFontCollection::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontCollection with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFontCollection with as_com_ptr(self) {
   self.ptr
 }
@@ -5178,6 +5283,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontFace with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFontFace::iid / IDWriteFontFace::from_com_ptr")
 pub extend IDWriteFontFace with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFace with iid() {
+  IDWriteFontFace::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFace with from_com_ptr(p) {
+  IDWriteFontFace::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFace with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFace with as_com_ptr(self) {
@@ -5477,6 +5597,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontFace3 with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteFontFace3::iid / IDWriteFontFace3::from_com_ptr")
 pub extend IDWriteFontFace3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFace3 with iid() {
+  IDWriteFontFace3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFace3 with from_com_ptr(p) {
+  IDWriteFontFace3::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFace3 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFace3 with as_com_ptr(self) {
@@ -6102,6 +6237,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteFontFallback with com_from_ptr(p)
 pub extend IDWriteFontFallback with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFallback with iid() {
+  IDWriteFontFallback::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFallback with from_com_ptr(p) {
+  IDWriteFontFallback::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFallback with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFallback with as_com_ptr(self) {
   self.ptr
 }
@@ -6238,6 +6388,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteInMemoryFontFileLoader with com_f
 ///|
 #deprecated("use IDWriteInMemoryFontFileLoader::iid / IDWriteInMemoryFontFileLoader::from_com_ptr")
 pub extend IDWriteInMemoryFontFileLoader with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteInMemoryFontFileLoader with iid() {
+  IDWriteInMemoryFontFileLoader::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteInMemoryFontFileLoader with from_com_ptr(p) {
+  IDWriteInMemoryFontFileLoader::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteInMemoryFontFileLoader with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteInMemoryFontFileLoader with as_com_ptr(self) {
@@ -6395,6 +6560,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteInlineObject with com_from_ptr(p)
 ///|
 #deprecated("use IDWriteInlineObject::iid / IDWriteInlineObject::from_com_ptr")
 pub extend IDWriteInlineObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteInlineObject with iid() {
+  IDWriteInlineObject::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteInlineObject with from_com_ptr(p) {
+  IDWriteInlineObject::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteInlineObject with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteInlineObject with as_com_ptr(self) {
@@ -6573,6 +6753,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteLocalizedStrings with com_from_pt
 ///|
 #deprecated("use IDWriteLocalizedStrings::iid / IDWriteLocalizedStrings::from_com_ptr")
 pub extend IDWriteLocalizedStrings with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteLocalizedStrings with iid() {
+  IDWriteLocalizedStrings::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteLocalizedStrings with from_com_ptr(p) {
+  IDWriteLocalizedStrings::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteLocalizedStrings with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteLocalizedStrings with as_com_ptr(self) {
@@ -6782,6 +6977,21 @@ pub impl @Win32Runtime.ComInterface for IDWritePixelSnapping with com_from_ptr(p
 pub extend IDWritePixelSnapping with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDWritePixelSnapping with iid() {
+  IDWritePixelSnapping::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWritePixelSnapping with from_com_ptr(p) {
+  IDWritePixelSnapping::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWritePixelSnapping with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDWritePixelSnapping with as_com_ptr(self) {
   self.ptr
 }
@@ -6942,6 +7152,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextFormat with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteTextFormat::iid / IDWriteTextFormat::from_com_ptr")
 pub extend IDWriteTextFormat with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextFormat with iid() {
+  IDWriteTextFormat::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextFormat with from_com_ptr(p) {
+  IDWriteTextFormat::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextFormat with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteTextFormat with as_com_ptr(self) {
@@ -7350,6 +7575,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextLayout with com_from_ptr(p) {
 ///|
 #deprecated("use IDWriteTextLayout::iid / IDWriteTextLayout::from_com_ptr")
 pub extend IDWriteTextLayout with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout with iid() {
+  IDWriteTextLayout::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout with from_com_ptr(p) {
+  IDWriteTextLayout::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout with as_com_ptr(self) {
@@ -8382,6 +8622,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextLayout1 with com_from_ptr(p) 
 pub extend IDWriteTextLayout1 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout1 with iid() {
+  IDWriteTextLayout1::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout1 with from_com_ptr(p) {
+  IDWriteTextLayout1::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout1 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout1 with as_com_ptr(self) {
   self.ptr
 }
@@ -9386,6 +9641,21 @@ pub impl @Win32Runtime.ComInterface for IDWriteTextRenderer with com_from_ptr(p)
 ///|
 #deprecated("use IDWriteTextRenderer::iid / IDWriteTextRenderer::from_com_ptr")
 pub extend IDWriteTextRenderer with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextRenderer with iid() {
+  IDWriteTextRenderer::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextRenderer with from_com_ptr(p) {
+  IDWriteTextRenderer::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IDWriteTextRenderer with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDWriteTextRenderer with as_com_ptr(self) {

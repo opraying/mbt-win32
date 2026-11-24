@@ -41,6 +41,15 @@ pub fn create_factory(
 }
 
 ///|
+/// Create a typed DirectWrite factory interface `T` (e.g. `IDWriteFactory`,
+/// `IDWriteFactory5`) using `T::iid()` and `T::from_com_ptr(...)`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(
+  factory_type : Int32,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_factory(factory_type, T::iid()))
+}
+
+///|
 /// `IDWriteFactory::GetSystemFontCollection` returning an owned
 /// `IDWriteFontCollection` (release it with `.release()`).
 pub fn IDWriteFactory::system_font_collection(

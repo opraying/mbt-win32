@@ -1503,6 +1503,21 @@ pub impl @Win32Runtime.ComInterface for IExpandCollapseProvider with com_from_pt
 pub extend IExpandCollapseProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IExpandCollapseProvider with iid() {
+  IExpandCollapseProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IExpandCollapseProvider with from_com_ptr(p) {
+  IExpandCollapseProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IExpandCollapseProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IExpandCollapseProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -1662,6 +1677,21 @@ pub impl @Win32Runtime.ComInterface for IGridItemProvider with com_from_ptr(p) {
 ///|
 #deprecated("use IGridItemProvider::iid / IGridItemProvider::from_com_ptr")
 pub extend IGridItemProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IGridItemProvider with iid() {
+  IGridItemProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IGridItemProvider with from_com_ptr(p) {
+  IGridItemProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IGridItemProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IGridItemProvider with as_com_ptr(self) {
@@ -1865,6 +1895,21 @@ pub impl @Win32Runtime.ComInterface for IGridProvider with com_from_ptr(p) {
 pub extend IGridProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IGridProvider with iid() {
+  IGridProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IGridProvider with from_com_ptr(p) {
+  IGridProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IGridProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IGridProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -2032,6 +2077,21 @@ pub impl @Win32Runtime.ComInterface for IInvokeProvider with com_from_ptr(p) {
 pub extend IInvokeProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IInvokeProvider with iid() {
+  IInvokeProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IInvokeProvider with from_com_ptr(p) {
+  IInvokeProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IInvokeProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IInvokeProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -2160,6 +2220,21 @@ pub impl @Win32Runtime.ComInterface for IRangeValueProvider with com_from_ptr(p)
 ///|
 #deprecated("use IRangeValueProvider::iid / IRangeValueProvider::from_com_ptr")
 pub extend IRangeValueProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRangeValueProvider with iid() {
+  IRangeValueProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRangeValueProvider with from_com_ptr(p) {
+  IRangeValueProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRangeValueProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRangeValueProvider with as_com_ptr(self) {
@@ -2394,6 +2469,21 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderAdviseEvents with com
 pub extend IRawElementProviderAdviseEvents with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderAdviseEvents with iid() {
+  IRawElementProviderAdviseEvents::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderAdviseEvents with from_com_ptr(p) {
+  IRawElementProviderAdviseEvents::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderAdviseEvents with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderAdviseEvents with as_com_ptr(self) {
   self.ptr
 }
@@ -2536,6 +2626,21 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderFragment with com_fro
 ///|
 #deprecated("use IRawElementProviderFragment::iid / IRawElementProviderFragment::from_com_ptr")
 pub extend IRawElementProviderFragment with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragment with iid() {
+  IRawElementProviderFragment::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragment with from_com_ptr(p) {
+  IRawElementProviderFragment::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragment with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragment with as_com_ptr(self) {
@@ -2747,6 +2852,21 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderFragmentRoot with com
 pub extend IRawElementProviderFragmentRoot with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragmentRoot with iid() {
+  IRawElementProviderFragmentRoot::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragmentRoot with from_com_ptr(p) {
+  IRawElementProviderFragmentRoot::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragmentRoot with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragmentRoot with as_com_ptr(self) {
   self.ptr
 }
@@ -2895,6 +3015,21 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple with com_from_
 ///|
 #deprecated("use IRawElementProviderSimple::iid / IRawElementProviderSimple::from_com_ptr")
 pub extend IRawElementProviderSimple with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple with iid() {
+  IRawElementProviderSimple::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple with from_com_ptr(p) {
+  IRawElementProviderSimple::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple with as_com_ptr(self) {
@@ -3076,6 +3211,21 @@ pub impl @Win32Runtime.ComInterface for IRawElementProviderSimple2 with com_from
 ///|
 #deprecated("use IRawElementProviderSimple2::iid / IRawElementProviderSimple2::from_com_ptr")
 pub extend IRawElementProviderSimple2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple2 with iid() {
+  IRawElementProviderSimple2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple2 with from_com_ptr(p) {
+  IRawElementProviderSimple2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple2 with as_com_ptr(self) {
@@ -3271,6 +3421,21 @@ pub impl @Win32Runtime.ComInterface for IScrollItemProvider with com_from_ptr(p)
 pub extend IScrollItemProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IScrollItemProvider with iid() {
+  IScrollItemProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IScrollItemProvider with from_com_ptr(p) {
+  IScrollItemProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IScrollItemProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IScrollItemProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -3399,6 +3564,21 @@ pub impl @Win32Runtime.ComInterface for IScrollProvider with com_from_ptr(p) {
 ///|
 #deprecated("use IScrollProvider::iid / IScrollProvider::from_com_ptr")
 pub extend IScrollProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IScrollProvider with iid() {
+  IScrollProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IScrollProvider with from_com_ptr(p) {
+  IScrollProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IScrollProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IScrollProvider with as_com_ptr(self) {
@@ -3647,6 +3827,21 @@ pub impl @Win32Runtime.ComInterface for ISelectionItemProvider with com_from_ptr
 pub extend ISelectionItemProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ISelectionItemProvider with iid() {
+  ISelectionItemProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ISelectionItemProvider with from_com_ptr(p) {
+  ISelectionItemProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ISelectionItemProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ISelectionItemProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -3839,6 +4034,21 @@ pub impl @Win32Runtime.ComInterface for ISelectionProvider with com_from_ptr(p) 
 pub extend ISelectionProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for ISelectionProvider with iid() {
+  ISelectionProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ISelectionProvider with from_com_ptr(p) {
+  ISelectionProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ISelectionProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for ISelectionProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -4003,6 +4213,21 @@ pub impl @Win32Runtime.ComInterface for IToggleProvider with com_from_ptr(p) {
 pub extend IToggleProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IToggleProvider with iid() {
+  IToggleProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToggleProvider with from_com_ptr(p) {
+  IToggleProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IToggleProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IToggleProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -4148,6 +4373,21 @@ pub impl @Win32Runtime.ComInterface for ITransformProvider with com_from_ptr(p) 
 ///|
 #deprecated("use ITransformProvider::iid / ITransformProvider::from_com_ptr")
 pub extend ITransformProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ITransformProvider with iid() {
+  ITransformProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ITransformProvider with from_com_ptr(p) {
+  ITransformProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ITransformProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ITransformProvider with as_com_ptr(self) {
@@ -4357,6 +4597,21 @@ pub impl @Win32Runtime.ComInterface for IUIAutomation with com_from_ptr(p) {
 ///|
 #deprecated("use IUIAutomation::iid / IUIAutomation::from_com_ptr")
 pub extend IUIAutomation with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomation with iid() {
+  IUIAutomation::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomation with from_com_ptr(p) {
+  IUIAutomation::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomation with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomation with as_com_ptr(self) {
@@ -5396,6 +5651,21 @@ pub impl @Win32Runtime.ComInterface for IUIAutomationCondition with com_from_ptr
 pub extend IUIAutomationCondition with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationCondition with iid() {
+  IUIAutomationCondition::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationCondition with from_com_ptr(p) {
+  IUIAutomationCondition::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationCondition with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomationCondition with as_com_ptr(self) {
   self.ptr
 }
@@ -5510,6 +5780,21 @@ pub impl @Win32Runtime.ComInterface for IUIAutomationElement with com_from_ptr(p
 ///|
 #deprecated("use IUIAutomationElement::iid / IUIAutomationElement::from_com_ptr")
 pub extend IUIAutomationElement with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationElement with iid() {
+  IUIAutomationElement::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationElement with from_com_ptr(p) {
+  IUIAutomationElement::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationElement with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomationElement with as_com_ptr(self) {
@@ -6924,6 +7209,21 @@ pub impl @Win32Runtime.ComInterface for IUIAutomationTreeWalker with com_from_pt
 pub extend IUIAutomationTreeWalker with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationTreeWalker with iid() {
+  IUIAutomationTreeWalker::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationTreeWalker with from_com_ptr(p) {
+  IUIAutomationTreeWalker::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IUIAutomationTreeWalker with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomationTreeWalker with as_com_ptr(self) {
   self.ptr
 }
@@ -7273,6 +7573,21 @@ pub impl @Win32Runtime.ComInterface for IValueProvider with com_from_ptr(p) {
 pub extend IValueProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IValueProvider with iid() {
+  IValueProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IValueProvider with from_com_ptr(p) {
+  IValueProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IValueProvider with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IValueProvider with as_com_ptr(self) {
   self.ptr
 }
@@ -7434,6 +7749,21 @@ pub impl @Win32Runtime.ComInterface for IWindowProvider with com_from_ptr(p) {
 ///|
 #deprecated("use IWindowProvider::iid / IWindowProvider::from_com_ptr")
 pub extend IWindowProvider with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWindowProvider with iid() {
+  IWindowProvider::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWindowProvider with from_com_ptr(p) {
+  IWindowProvider::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IWindowProvider with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWindowProvider with as_com_ptr(self) {

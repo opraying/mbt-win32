@@ -533,7 +533,7 @@ pub fn storage_folder_get_from_path_async(
 ) -> @Win32Runtime.AsyncOperation[@Windows_Storage.IStorageFolder] raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.storage_folder_statics()
   defer statics.release()
-  statics.get_folder_from_path_async(path)
+  statics.get_folder_from_path_op(path)
 }
 
 ///|
@@ -575,7 +575,7 @@ pub fn path_io_read_text_async(
 ) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.path_io_statics()
   defer statics.release()
-  statics.read_text_async(path)
+  statics.read_text_op(path)
 }
 
 ///|
@@ -586,7 +586,7 @@ pub fn path_io_write_text_async(
 ) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure {
   let statics = @Windows_Storage.path_io_statics()
   defer statics.release()
-  statics.write_text_async(path, contents)
+  statics.write_text_op(path, contents)
 }
 
 ///|

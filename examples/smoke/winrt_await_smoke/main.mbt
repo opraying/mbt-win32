@@ -62,22 +62,22 @@ async fn storage_check() -> String {
   let tmp = strip_trailing_backslash(@Fileapi.temp_path_string())
   let fs = @Windows_Storage.storage_folder_statics()
   defer fs.release()
-  let op = fs.get_folder_from_path_async(tmp)
+  let op = fs.get_folder_from_path_op(tmp)
   defer op.release()
   let root = @Win32Runtime.wait_async(op)
   defer root.release()
-  let op = root.create_folder_async("mbt_await_smoke", options=OpenIfExists)
+  let op = root.create_folder_op("mbt_await_smoke", options=OpenIfExists)
   defer op.release()
   let dir = @Win32Runtime.wait_async(op)
   defer dir.release()
-  let op = dir.create_file_async("hello.txt", options=ReplaceExisting)
+  let op = dir.create_file_op("hello.txt", options=ReplaceExisting)
   defer op.release()
   let file = @Win32Runtime.wait_async(op)
   defer file.release()
   let fio = @Windows_Storage.file_io_statics()
   defer fio.release()
   let text = "wait_async ✓ \{tmp}"
-  let op = fio.write_text_async(file, text, encoding=Utf8)
+  let op = fio.write_text_op(file, text, encoding=Utf8)
   defer op.release()
   @Win32Runtime.wait_async(op)
   // Two WinRT awaits in flight at once plus a ticking task.
@@ -93,12 +93,12 @@ async fn storage_check() -> String {
       }
     })
     let a = g.spawn(() => {
-      let op = fio.read_text_async(file, encoding=Utf8)
+      let op = fio.read_text_op(file, encoding=Utf8)
       defer op.release()
       read_back.val = @Win32Runtime.wait_async(op)
     })
     let b = g.spawn(() => {
-      let op = dir.get_files_async()
+      let op = dir.get_files_op()
       defer op.release()
       let files = @Win32Runtime.wait_async(op)
       defer files.release()
@@ -118,7 +118,7 @@ async fn storage_check() -> String {
     abort("GetFilesAsync missing hello.txt: \{names.join(", ")}")
   }
   // Error path: a missing file raises through wait_async.
-  let op = dir.get_file_async("does-not-exist.txt")
+  let op = dir.get_file_op("does-not-exist.txt")
   defer op.release()
   let missing = try {
     let f = @Win32Runtime.wait_async(op)
@@ -132,7 +132,7 @@ async fn storage_check() -> String {
     abort("GetFileAsync on a missing name succeeded")
   }
   // A file stream WriteAsync (WithProgress) of 16 MiB.
-  let op = file.open_async(ReadWrite)
+  let op = file.open_op(ReadWrite)
   defer op.release()
   let stream = @Win32Runtime.wait_async(op)
   defer stream.release()
@@ -140,7 +140,7 @@ async fn storage_check() -> String {
   defer out.release()
   let big = bytes_buffer(16 << 20)
   defer big.release()
-  let wop = out.write_async(big)
+  let wop = out.write_op(big)
   defer wop.release()
   let freports : Ref[Int] = { val: 0 }
   let fwritten = @Win32Runtime.wait_async_with_progress(wop, _ => freports.val += 1)
@@ -150,7 +150,7 @@ async fn storage_check() -> String {
   // Clean up.
   let item = @Windows_Storage.IStorageItem::query(dir.as_com())
   defer item.release()
-  let op = item.delete_async(option=PermanentDelete)
+  let op = item.delete_op(option=PermanentDelete)
   defer op.release()
   @Win32Runtime.wait_async(op)
   "files=\{names.length()} ticks=\{ticks.val} missing(\{missing}) file_write=\{fwritten}(\{freports.val} reports)"
@@ -176,7 +176,7 @@ async fn streams_check() -> String {
   defer buf.release()
   let out = mem.get_output_stream_at(0UL)
   defer out.release()
-  let wop = out.write_async(buf)
+  let wop = out.write_op(buf)
   defer wop.release()
   let wreports : Ref[Int] = { val: 0 }
   let written = @Win32Runtime.wait_async_with_progress(wop, _ => wreports.val += 1)
@@ -191,7 +191,7 @@ async fn streams_check() -> String {
   defer mem2.release()
   let dst = mem2.get_output_stream_at(0UL)
   defer dst.release()
-  let cop = ras.copy_async(src, dst)
+  let cop = ras.copy_op(src, dst)
   defer cop.release()
   let last : Ref[UInt64] = { val: 0UL }
   let creports : Ref[Int] = { val: 0 }
@@ -210,7 +210,7 @@ async fn streams_check() -> String {
   let bout = big.get_output_stream_at(0UL)
   defer bout.release()
   for _ in 0..<64 {
-    let op = bout.write_async(chunk)
+    let op = bout.write_op(chunk)
     defer op.release()
     ignore(@Win32Runtime.wait_async_with_progress(op, _ => ()))
   }
@@ -225,7 +225,7 @@ async fn streams_check() -> String {
   defer hsrc.release()
   let content = hfac.create_from_input_stream(hsrc)
   defer content.release()
-  let hop = content.buffer_all_async()
+  let hop = content.buffer_all_op()
   defer hop.release()
   let hreports : Ref[Int] = { val: 0 }
   let hfirst : Ref[UInt64] = { val: 0UL }
@@ -255,7 +255,7 @@ async fn streams_check() -> String {
   defer fsink.release()
   let fdst = fsink.get_output_stream_at(0UL)
   defer fdst.release()
-  let fop = ras.copy_async(fsrc, fdst)
+  let fop = ras.copy_op(fsrc, fdst)
   defer fop.release()
   let freports : Ref[Int] = { val: 0 }
   let flast : Ref[UInt64] = { val: 0UL }
@@ -276,7 +276,7 @@ async fn streams_check() -> String {
   defer gsink.release()
   let gdst = gsink.get_output_stream_at(0UL)
   defer gdst.release()
-  let gop = ras.copy_async(gsrc, gdst)
+  let gop = ras.copy_op(gsrc, gdst)
   defer gop.release()
   let greports : Ref[Int] = { val: 0 }
   gop.on_progress(_ => greports.val += 1)
@@ -287,7 +287,7 @@ async fn streams_check() -> String {
   defer sink.release()
   let bdst = sink.get_output_stream_at(0UL)
   defer bdst.release()
-  let xop = ras.copy_async(bsrc, bdst)
+  let xop = ras.copy_op(bsrc, bdst)
   defer xop.release()
   let r = @async.with_timeout_opt(1, () => {
     @Win32Runtime.wait_async_with_progress(xop, _ => ())
@@ -313,13 +313,13 @@ async fn bench_check() -> String {
   defer fs.release()
   let t0 = @Win32Runtime.monotonic_now_ns()
   for _ in 0..<n {
-    let op = fs.get_folder_from_path_async(tmp)
+    let op = fs.get_folder_from_path_op(tmp)
     defer op.release()
     @Win32Runtime.wait_async(op).release()
   }
   let t1 = @Win32Runtime.monotonic_now_ns()
   for _ in 0..<n {
-    let op = fs.get_folder_from_path_async(tmp)
+    let op = fs.get_folder_from_path_op(tmp)
     defer op.release()
     op.wait(timeout_ms=10000).release()
   }
@@ -340,7 +340,7 @@ async fn dispatcher_check() -> String {
     Some(q) => q.release()
     None => abort("DispatcherQueueController.DispatcherQueue is null")
   }
-  let op = ctl.shutdown_queue_async()
+  let op = ctl.shutdown_queue_op()
   defer op.release()
   @Win32Runtime.wait_async(op)
   "dispatcher=shutdown"

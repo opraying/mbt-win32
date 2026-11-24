@@ -2005,7 +2005,7 @@ pub extend ID3D12CommandQueue with @Win32Runtime.ComInterface::{com_iid, com_fro
 ///|
 pub fn ID3D12CommandQueue::execute_command_lists(
   self : ID3D12CommandQueue,
-  lists : Array[ID3D12GraphicsCommandList],
+  lists : ArrayView[ID3D12GraphicsCommandList],
 ) -> Unit {
   if lists.length() == 0 {
     return

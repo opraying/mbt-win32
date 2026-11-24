@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "22"
+pub const WINRT_EMIT_SCHEMA : String = "24"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1276,6 +1276,7 @@ fn rt_reserved_methods() -> Array[String] {
   [
     "iid",
     "from_com",
+    "from_com_ptr",
     "query",
     "query_available",
     "cast",
@@ -1861,7 +1862,7 @@ fn RtEmitter::pass_array(
     arm64_args.push(p)
     return
   }
-  sig_params.push("\{pn} : Array[\{em.mbt}]")
+  sig_params.push("\{pn} : ArrayView[\{em.mbt}]")
   let a = "w_a\{i}"
   if em.code == "string" {
     let hs = "w_hs\{i}"
@@ -2024,6 +2025,16 @@ fn RtEmitter::emit_wrapper(
   self.line("")
   self.line("///|")
   self.line(
+    "/// Adopt an owned pointer that already is a `\{td.name}` (`IsComInterface` alias).",
+  )
+  self.line(
+    "pub fn \{wrapper}::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> \{wrapper} {",
+  )
+  self.line("  \{wrapper}::{ ptr, }")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
     "/// `QueryInterface` `obj` for `\{td.name}` (new reference; `obj` stays owned",
   )
   self.line("/// by the caller).")
@@ -2087,6 +2098,27 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub extend \{wrapper} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}",
   )
+  self.line("")
+  self.line("///|")
+  self.line(
+    "pub impl @Win32Runtime.IsComInterface for \{wrapper} with iid() {",
+  )
+  self.line("  \{wrapper}::iid()")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "pub impl @Win32Runtime.IsComInterface for \{wrapper} with from_com_ptr(p) {",
+  )
+  self.line("  \{wrapper}::from_com(p)")
+  self.line("}")
+  self.line("")
+  self.line("///|")
+  self.line(
+    "pub impl @Win32Runtime.IsComInterface for \{wrapper} with as_com_ptr(self) {",
+  )
+  self.line("  self.ptr")
+  self.line("}")
   self.line("")
   self.line("///|")
   self.line(

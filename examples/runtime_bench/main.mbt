@@ -134,7 +134,7 @@ fn sync_benches() -> Array[(String, Int64)] raise @Win32Runtime.Win32Failure {
   let os = stream.get_output_stream_at(0UL)
   out.push(("winrt_async_op_create_release", measure(100_000, n => {
     for _ in 0..<n {
-      os.flush_async().release()
+      os.flush_op().release()
     }
   })))
   os.release()
@@ -166,13 +166,13 @@ async fn async_benches() -> Array[(String, Int64)] {
   for r in 0..<6 {
     let t0 = @Win32Runtime.monotonic_now_ns()
     for _ in 0..<n {
-      let op = os.flush_async()
+      let op = os.flush_op()
       defer op.release()
       ignore(@Win32Runtime.wait_async(op))
     }
     let t1 = @Win32Runtime.monotonic_now_ns()
     for _ in 0..<n {
-      let op = os.flush_async()
+      let op = os.flush_op()
       defer op.release()
       ignore(op.wait(timeout_ms=10000))
     }

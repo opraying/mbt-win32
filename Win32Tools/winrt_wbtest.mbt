@@ -276,10 +276,11 @@ test "winrt emitter: Guid, structs, arrays, by-ref in, nullable getters" {
       "winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => winrt_take_string(@Win32Runtime.read_u64_le(w_b, w_o)))",
       "extern \"C\" fn winrt_co_task_mem_free(p : UInt64) -> Unit = \"CoTaskMemFree\"",
       // Pass-array Int32: length + pointer to a pinned packed copy.
-       "pub fn IAbi::put_ints(self : IAbi, value : Array[Int]) -> Unit raise", "@Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)",
+       "pub fn IAbi::put_ints(self : IAbi, value : ArrayView[Int]) -> Unit raise", "@Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)",
       "self.ptr.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))",
       // Fill-array: caller capacity, overwritten in place.
        "pub fn IAbi::fill(self : IAbi, items : Array[UInt]) -> UInt raise", "items[w_i] = @Win32Runtime.read_u32_le_fixed(w_f0, w_i * 4)",
+      "pub impl @Win32Runtime.IsComInterface for IAbi with iid() {",
       // [in] ref Int64: pointer to a copy.
        "pub fn IAbi::put_ref(self : IAbi, value : Int64) -> Unit raise", "@Win32Runtime.write_i64_le(w_v0, 0, value)",
       // [propget] interface -> Option; receive-array of interfaces -> Array[T?].
@@ -366,7 +367,7 @@ test "winrt generics: instantiated wrappers, substitution, typed returns" {
        "pub fn IVec_String::get_at(self : IVec_String, index : UInt) -> String raise",
       // nested instance signature recomputed after substitution
        "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), [\"string\"])",
-      "pub fn IVec_String::replace_all(self : IVec_String, items : Array[String]) -> Unit raise",
+      "pub fn IVec_String::replace_all(self : IVec_String, items : ArrayView[String]) -> Unit raise",
       // async instance: completion handler IID + typed result (class -> default iface)
        "pub fn IOp_Folder::completed_handler_iid() -> @Win32Runtime.Guid {", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), [\"rc(S.Folder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})\"])",
       "pub fn IOp_Folder::get_results(self : IOp_Folder) -> IFolder raise",

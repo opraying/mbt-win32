@@ -90,3 +90,26 @@ pub fn create_factory2(
   @Win32Runtime.check_hresult(0x80004001U.reinterpret_as_int())
   abort("unreachable")
 }
+
+///|
+/// Create a typed DXGI factory interface `T` (e.g. `IDXGIFactory`, `IDXGIFactory1`)
+/// via `CreateDXGIFactory`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as() -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_factory(T::iid()))
+}
+
+///|
+/// Create a typed DXGI 1.1 factory interface `T` (e.g. `IDXGIFactory1`, `IDXGIFactory2`)
+/// via `CreateDXGIFactory1`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory1_as() -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_factory1(T::iid()))
+}
+
+///|
+/// Create a typed DXGI 1.3+ factory interface `T` (e.g. `IDXGIFactory2`)
+/// via `CreateDXGIFactory2`.
+pub fn[T : @Win32Runtime.IsComInterface] create_factory2_as(
+  flags : UInt,
+) -> T raise @Win32Runtime.Win32Failure {
+  T::from_com_ptr(create_factory2(flags, T::iid()))
+}

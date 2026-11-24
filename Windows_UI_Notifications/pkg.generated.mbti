@@ -72,6 +72,8 @@ pub fn toast_notification_manager_statics5() -> IToastNotificationManagerStatics
 
 pub fn toast_notification_statics() -> IToastNotificationStatics raise @Win32Runtime.Win32Failure
 
+pub fn toast_notification_statics_available() -> Bool
+
 pub fn toast_notifier_default_iid() -> @Win32Runtime.Guid
 
 // Errors
@@ -84,10 +86,17 @@ pub fn IToastNotification::add_activated(Self, @Win32Runtime.ComPtr) -> Int64 ra
 pub fn IToastNotification::add_dismissed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::add_failed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotification::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotification::cast(T) -> Self?
+#deprecated
+pub fn IToastNotification::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotification::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotification::content(Self) -> @Windows_Data_Xml_Dom.IXmlDocument? raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::expiration_time(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::expiration_time_result_iid() -> @Win32Runtime.Guid
 pub fn IToastNotification::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotification::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotification::iid() -> @Win32Runtime.Guid
 pub fn IToastNotification::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::release(Self) -> Unit
@@ -95,75 +104,146 @@ pub fn IToastNotification::remove_activated(Self, Int64) -> Unit raise @Win32Run
 pub fn IToastNotification::remove_dismissed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::remove_failed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IToastNotification::set_expiration_time(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IToastNotification
+pub impl @Win32Runtime.ComInterface for IToastNotification
+pub impl @Win32Runtime.IsComInterface for IToastNotification
 
 pub struct IToastNotificationFactory {
   // private fields
 }
 pub fn IToastNotificationFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotificationFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationFactory::cast(T) -> Self?
+#deprecated
+pub fn IToastNotificationFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotificationFactory::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotificationFactory::create_toast_notification(Self, @Windows_Data_Xml_Dom.IXmlDocument) -> IToastNotification raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotificationFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationFactory::iid() -> @Win32Runtime.Guid
 pub fn IToastNotificationFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationFactory::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IToastNotificationFactory
+pub impl @Win32Runtime.ComInterface for IToastNotificationFactory
+pub impl @Win32Runtime.IsComInterface for IToastNotificationFactory
 
 pub struct IToastNotificationManagerStatics {
   // private fields
 }
 pub fn IToastNotificationManagerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotificationManagerStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics::cast(T) -> Self?
+#deprecated
+pub fn IToastNotificationManagerStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotificationManagerStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics::create_toast_notifier(Self, application_id? : String) -> IToastNotifier raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotificationManagerStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationManagerStatics::get_template_content(Self, ToastTemplateType) -> @Windows_Data_Xml_Dom.IXmlDocument raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics::iid() -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics
 
 pub struct IToastNotificationManagerStatics2 {
   // private fields
 }
 pub fn IToastNotificationManagerStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotificationManagerStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics2::cast(T) -> Self?
+#deprecated
+pub fn IToastNotificationManagerStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotificationManagerStatics2::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotificationManagerStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationManagerStatics2::history(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics2::iid() -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics2::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics2
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics2
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics2
 
 pub struct IToastNotificationManagerStatics4 {
   // private fields
 }
 pub fn IToastNotificationManagerStatics4::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotificationManagerStatics4::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics4::cast(T) -> Self?
+#deprecated
+pub fn IToastNotificationManagerStatics4::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotificationManagerStatics4::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics4::configure_notification_mirroring(Self, NotificationMirroring) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics4::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotificationManagerStatics4::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationManagerStatics4::get_for_user(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics4::iid() -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics4::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics4::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics4
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics4
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics4
 
 pub struct IToastNotificationManagerStatics5 {
   // private fields
 }
 pub fn IToastNotificationManagerStatics5::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotificationManagerStatics5::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationManagerStatics5::cast(T) -> Self?
+#deprecated
+pub fn IToastNotificationManagerStatics5::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotificationManagerStatics5::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics5::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotificationManagerStatics5::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationManagerStatics5::get_default(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics5::iid() -> @Win32Runtime.Guid
 pub fn IToastNotificationManagerStatics5::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationManagerStatics5::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IToastNotificationManagerStatics5
+pub impl @Win32Runtime.ComInterface for IToastNotificationManagerStatics5
+pub impl @Win32Runtime.IsComInterface for IToastNotificationManagerStatics5
 
 pub struct IToastNotificationStatics {
   // private fields
 }
 pub fn IToastNotificationStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotificationStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotificationStatics::cast(T) -> Self?
+#deprecated
+pub fn IToastNotificationStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotificationStatics::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotificationStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotificationStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotificationStatics::iid() -> @Win32Runtime.Guid
 pub fn IToastNotificationStatics::is_expandable_content_supported(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IToastNotificationStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn IToastNotificationStatics::query_available() -> Bool
 pub fn IToastNotificationStatics::release(Self) -> Unit
+pub impl @Win32Runtime.AsComPtr for IToastNotificationStatics
+pub impl @Win32Runtime.ComInterface for IToastNotificationStatics
+pub impl @Win32Runtime.IsComInterface for IToastNotificationStatics
 
 pub struct IToastNotifier {
   // private fields
 }
 pub fn IToastNotifier::add_to_schedule(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IToastNotifier::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotifier::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotifier::cast(T) -> Self?
+#deprecated
+pub fn IToastNotifier::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotifier::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotifier::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotifier::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotifier::get_scheduled_toast_notifications(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IToastNotifier::get_scheduled_toast_notifications_result_iid() -> @Win32Runtime.Guid
 pub fn IToastNotifier::hide(Self, IToastNotification) -> Unit raise @Win32Runtime.Win32Failure
@@ -173,16 +253,29 @@ pub fn IToastNotifier::release(Self) -> Unit
 pub fn IToastNotifier::remove_from_schedule(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IToastNotifier::setting(Self) -> NotificationSetting raise @Win32Runtime.Win32Failure
 pub fn IToastNotifier::show(Self, IToastNotification) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IToastNotifier
+pub impl @Win32Runtime.ComInterface for IToastNotifier
+pub impl @Win32Runtime.IsComInterface for IToastNotifier
 
 pub struct IToastNotifier2 {
   // private fields
 }
 pub fn IToastNotifier2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToastNotifier2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToastNotifier2::cast(T) -> Self?
+#deprecated
+pub fn IToastNotifier2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToastNotifier2::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IToastNotifier2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToastNotifier2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IToastNotifier2::iid() -> @Win32Runtime.Guid
 pub fn IToastNotifier2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn IToastNotifier2::release(Self) -> Unit
 pub fn IToastNotifier2::update(Self, @Win32Runtime.ComPtr, String, group? : String) -> NotificationUpdateResult raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IToastNotifier2
+pub impl @Win32Runtime.ComInterface for IToastNotifier2
+pub impl @Win32Runtime.IsComInterface for IToastNotifier2
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum NotificationMirroring {

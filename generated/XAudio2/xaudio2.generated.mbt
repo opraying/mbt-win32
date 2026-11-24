@@ -516,6 +516,21 @@ pub impl @Win32Runtime.ComInterface for IXAudio2 with com_from_ptr(p) {
 pub extend IXAudio2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IXAudio2 with iid() {
+  IXAudio2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXAudio2 with from_com_ptr(p) {
+  IXAudio2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IXAudio2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IXAudio2 with as_com_ptr(self) {
   self.ptr
 }

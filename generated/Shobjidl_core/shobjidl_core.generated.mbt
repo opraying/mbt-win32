@@ -557,6 +557,21 @@ pub impl @Win32Runtime.ComInterface for IFileDialog with com_from_ptr(p) {
 pub extend IFileDialog with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IFileDialog with iid() {
+  IFileDialog::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileDialog with from_com_ptr(p) {
+  IFileDialog::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileDialog with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IFileDialog with as_com_ptr(self) {
   self.ptr
 }
@@ -1044,6 +1059,21 @@ pub impl @Win32Runtime.ComInterface for IFileOpenDialog with com_from_ptr(p) {
 pub extend IFileOpenDialog with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IFileOpenDialog with iid() {
+  IFileOpenDialog::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileOpenDialog with from_com_ptr(p) {
+  IFileOpenDialog::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileOpenDialog with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IFileOpenDialog with as_com_ptr(self) {
   self.ptr
 }
@@ -1519,6 +1549,21 @@ pub impl @Win32Runtime.ComInterface for IFileOperation with com_from_ptr(p) {
 pub extend IFileOperation with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IFileOperation with iid() {
+  IFileOperation::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileOperation with from_com_ptr(p) {
+  IFileOperation::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileOperation with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IFileOperation with as_com_ptr(self) {
   self.ptr
 }
@@ -1943,6 +1988,21 @@ pub impl @Win32Runtime.ComInterface for IFileSaveDialog with com_from_ptr(p) {
 ///|
 #deprecated("use IFileSaveDialog::iid / IFileSaveDialog::from_com_ptr")
 pub extend IFileSaveDialog with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileSaveDialog with iid() {
+  IFileSaveDialog::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileSaveDialog with from_com_ptr(p) {
+  IFileSaveDialog::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IFileSaveDialog with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IFileSaveDialog with as_com_ptr(self) {
@@ -2461,6 +2521,21 @@ pub impl @Win32Runtime.ComInterface for IModalWindow with com_from_ptr(p) {
 pub extend IModalWindow with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IModalWindow with iid() {
+  IModalWindow::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IModalWindow with from_com_ptr(p) {
+  IModalWindow::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IModalWindow with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IModalWindow with as_com_ptr(self) {
   self.ptr
 }
@@ -2589,6 +2664,21 @@ pub impl @Win32Runtime.ComInterface for IShellItem with com_from_ptr(p) {
 ///|
 #deprecated("use IShellItem::iid / IShellItem::from_com_ptr")
 pub extend IShellItem with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItem with iid() {
+  IShellItem::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItem with from_com_ptr(p) {
+  IShellItem::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItem with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellItem with as_com_ptr(self) {
@@ -2788,6 +2878,21 @@ pub impl @Win32Runtime.ComInterface for IShellItem2 with com_from_ptr(p) {
 ///|
 #deprecated("use IShellItem2::iid / IShellItem2::from_com_ptr")
 pub extend IShellItem2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItem2 with iid() {
+  IShellItem2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItem2 with from_com_ptr(p) {
+  IShellItem2::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItem2 with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellItem2 with as_com_ptr(self) {
@@ -3191,6 +3296,21 @@ pub impl @Win32Runtime.ComInterface for IShellItemArray with com_from_ptr(p) {
 pub extend IShellItemArray with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
+pub impl @Win32Runtime.IsComInterface for IShellItemArray with iid() {
+  IShellItemArray::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItemArray with from_com_ptr(p) {
+  IShellItemArray::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellItemArray with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
 pub impl @Win32Runtime.AsComPtr for IShellItemArray with as_com_ptr(self) {
   self.ptr
 }
@@ -3424,6 +3544,21 @@ pub impl @Win32Runtime.ComInterface for IShellLinkW with com_from_ptr(p) {
 ///|
 #deprecated("use IShellLinkW::iid / IShellLinkW::from_com_ptr")
 pub extend IShellLinkW with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellLinkW with iid() {
+  IShellLinkW::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellLinkW with from_com_ptr(p) {
+  IShellLinkW::from_com_ptr(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IShellLinkW with as_com_ptr(self) {
+  self.ptr
+}
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellLinkW with as_com_ptr(self) {

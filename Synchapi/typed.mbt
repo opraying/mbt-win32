@@ -113,7 +113,7 @@ pub fn wait_one(
 ///|
 #cfg(platform="windows")
 fn wait_many(
-  handles : Array[@Win32Runtime.OwnedHandle],
+  handles : ArrayView[@Win32Runtime.OwnedHandle],
   all : Bool,
   timeout_ms : UInt32,
 ) -> WaitResult raise @Win32Runtime.Win32Failure {
@@ -142,7 +142,7 @@ fn wait_many(
 /// `ERROR_INVALID_PARAMETER`.
 #cfg(platform="windows")
 pub fn wait_any(
-  handles : Array[@Win32Runtime.OwnedHandle],
+  handles : ArrayView[@Win32Runtime.OwnedHandle],
   timeout_ms : UInt32,
 ) -> WaitResult raise @Win32Runtime.Win32Failure {
   wait_many(handles, false, timeout_ms)
@@ -151,7 +151,7 @@ pub fn wait_any(
 ///|
 #cfg(not(platform="windows"))
 pub fn wait_any(
-  handles : Array[@Win32Runtime.OwnedHandle],
+  handles : ArrayView[@Win32Runtime.OwnedHandle],
   timeout_ms : UInt32,
 ) -> WaitResult raise @Win32Runtime.Win32Failure {
   ignore(handles)
@@ -164,7 +164,7 @@ pub fn wait_any(
 /// `Signaled(0)` once every handle is signaled, or `TimedOut`.
 #cfg(platform="windows")
 pub fn wait_all(
-  handles : Array[@Win32Runtime.OwnedHandle],
+  handles : ArrayView[@Win32Runtime.OwnedHandle],
   timeout_ms : UInt32,
 ) -> WaitResult raise @Win32Runtime.Win32Failure {
   wait_many(handles, true, timeout_ms)
@@ -173,7 +173,7 @@ pub fn wait_all(
 ///|
 #cfg(not(platform="windows"))
 pub fn wait_all(
-  handles : Array[@Win32Runtime.OwnedHandle],
+  handles : ArrayView[@Win32Runtime.OwnedHandle],
   timeout_ms : UInt32,
 ) -> WaitResult raise @Win32Runtime.Win32Failure {
   ignore(handles)

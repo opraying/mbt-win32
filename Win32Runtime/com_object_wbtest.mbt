@@ -290,3 +290,79 @@ test "ComObject: IStringable QI / cast returns Some vs E_NOINTERFACE returns Non
   obj.close()
   assert_eq(co_counters(), base)
 }
+
+///|
+priv struct FakeComWrapper {
+  ptr : ComPtr
+}
+
+///|
+let fake_com_iid : Guid = Guid::new(
+  0x22334455U,
+  0x6677,
+  0x8899,
+  b'\xAA',
+  b'\xBB',
+  b'\xCC',
+  b'\xDD',
+  b'\xEE',
+  b'\xFF',
+  b'\x00',
+  b'\x11',
+)
+
+///|
+impl IsComInterface for FakeComWrapper with iid() {
+  fake_com_iid
+}
+
+///|
+impl IsComInterface for FakeComWrapper with from_com_ptr(ptr) {
+  { ptr, }
+}
+
+///|
+impl IsComInterface for FakeComWrapper with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+test "IsComInterface + ArrayView slice inputs in Win32Runtime" {
+  let base = co_counters()
+  let extra_iid = Guid::parse("99887766-5544-3322-1100-aabbccddeeff").unwrap()
+  let all_iids = [extra_iid, fake_com_iid]
+  let calls : Ref[Int] = { val: 0 }
+  let all_methods : Array[ComMethod] = [
+    _ => (),
+    _ => calls.val += 1,
+  ]
+  // Pass ArrayView slices directly to ComObject::new
+  let obj = ComObject::new(all_iids[1:], all_methods[1:])
+  let typed : FakeComWrapper = obj.com().query_interface_as()
+  assert_eq(IsComInterface::as_com_ptr(typed).call0(3), 0)
+  assert_eq(calls.val, 1)
+  ignore(IsComInterface::as_com_ptr(typed).release())
+  obj.close()
+  assert_eq(co_counters(), base)
+
+  // ArrayView slices for WinRT IID helpers & Subscription::combine
+  let sig_args = ["ignored", WINRT_SIG_STRING, WINRT_SIG_I32]
+  assert_eq(
+    winrt_sig_pinterface(fake_com_iid, sig_args[1:]),
+    "pinterface(\{winrt_sig_guid(fake_com_iid)};string;i4)",
+  )
+  assert_eq(
+    winrt_parameterized_iid(fake_com_iid, sig_args[1:]),
+    winrt_parameterized_iid(fake_com_iid, [WINRT_SIG_STRING, WINRT_SIG_I32]),
+  )
+  let fired : Ref[Int] = { val: 0 }
+  let subs = [
+    Subscription::new(fn() { fired.val += 1 }),
+    Subscription::new(fn() { fired.val += 10 }),
+  ]
+  let combined = Subscription::combine(subs[:1])
+  combined.cancel()
+  assert_eq(fired.val, 1)
+  subs[1].cancel()
+  assert_eq(fired.val, 11)
+}

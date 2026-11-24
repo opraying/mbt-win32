@@ -70,7 +70,6 @@ pub const HOST_NAME_TYPE_BLUETOOTH : Int = 3
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `HOST_NAME_TYPE_*` constants stay for `Int` interop).
 /// The type of a HostName object.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.hostnametype>
 #derive(Eq, Hash, Debug)
 pub(all) enum HostNameType {
@@ -141,7 +140,6 @@ pub extend HostNameType with Show::{output, to_string}
 ///|
 /// `Windows.Networking.IHostName` {bf8ecaad-ed96-49a7-9084-d416cae88dcb}: an owned interface pointer.
 /// Provides data for a hostname or an IP address.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostname>
 pub struct IHostName {
   priv ptr : @Win32Runtime.ComPtr
@@ -160,6 +158,12 @@ pub fn IHostName::from_com(ptr : @Win32Runtime.ComPtr) -> IHostName {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHostName` (`IsComInterface` alias).
+pub fn IHostName::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHostName {
+  IHostName::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHostName` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHostName::query(obj : @Win32Runtime.ComPtr) -> IHostName raise @Win32Runtime.Win32Failure {
@@ -170,6 +174,55 @@ pub fn IHostName::query(obj : @Win32Runtime.ComPtr) -> IHostName raise @Win32Run
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHostName::as_com(self : IHostName) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHostName::as_com_ptr(self : IHostName) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHostName with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHostName with com_iid(_) {
+  IHostName::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHostName with com_from_ptr(p) {
+  IHostName::from_com(p)
+}
+
+///|
+#deprecated("use IHostName::iid / IHostName::from_com")
+pub extend IHostName with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostName with iid() {
+  IHostName::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostName with from_com_ptr(p) {
+  IHostName::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostName with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHostName`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHostName::cast(x : T) -> IHostName? {
+  try Some(IHostName::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -252,7 +305,6 @@ pub fn IHostName::is_equal(self : IHostName, host_name : IHostName) -> Bool rais
 ///|
 /// `Windows.Networking.IHostNameFactory` {458c23ed-712f-4576-adf1-c20b2c643558}: an owned interface pointer.
 /// Provides data for a hostname or an IP address.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamefactory>
 pub struct IHostNameFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -271,6 +323,12 @@ pub fn IHostNameFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IHostNameFactor
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHostNameFactory` (`IsComInterface` alias).
+pub fn IHostNameFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHostNameFactory {
+  IHostNameFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHostNameFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHostNameFactory::query(obj : @Win32Runtime.ComPtr) -> IHostNameFactory raise @Win32Runtime.Win32Failure {
@@ -281,6 +339,55 @@ pub fn IHostNameFactory::query(obj : @Win32Runtime.ComPtr) -> IHostNameFactory r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHostNameFactory::as_com(self : IHostNameFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHostNameFactory::as_com_ptr(self : IHostNameFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHostNameFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHostNameFactory with com_iid(_) {
+  IHostNameFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHostNameFactory with com_from_ptr(p) {
+  IHostNameFactory::from_com(p)
+}
+
+///|
+#deprecated("use IHostNameFactory::iid / IHostNameFactory::from_com")
+pub extend IHostNameFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostNameFactory with iid() {
+  IHostNameFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostNameFactory with from_com_ptr(p) {
+  IHostNameFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostNameFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHostNameFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHostNameFactory::cast(x : T) -> IHostNameFactory? {
+  try Some(IHostNameFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -308,7 +415,6 @@ pub fn IHostNameFactory::create_host_name(self : IHostNameFactory, host_name : S
 ///|
 /// `Windows.Networking.IHostNameStatics` {f68cd4bf-a388-4e8b-91ea-54dd6dd901c0}: an owned interface pointer.
 /// Provides data for a hostname or an IP address.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.ihostnamestatics>
 pub struct IHostNameStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -327,6 +433,12 @@ pub fn IHostNameStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IHostNameStatic
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IHostNameStatics` (`IsComInterface` alias).
+pub fn IHostNameStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IHostNameStatics {
+  IHostNameStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IHostNameStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IHostNameStatics::query(obj : @Win32Runtime.ComPtr) -> IHostNameStatics raise @Win32Runtime.Win32Failure {
@@ -337,6 +449,55 @@ pub fn IHostNameStatics::query(obj : @Win32Runtime.ComPtr) -> IHostNameStatics r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IHostNameStatics::as_com(self : IHostNameStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IHostNameStatics::as_com_ptr(self : IHostNameStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IHostNameStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHostNameStatics with com_iid(_) {
+  IHostNameStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IHostNameStatics with com_from_ptr(p) {
+  IHostNameStatics::from_com(p)
+}
+
+///|
+#deprecated("use IHostNameStatics::iid / IHostNameStatics::from_com")
+pub extend IHostNameStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostNameStatics with iid() {
+  IHostNameStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostNameStatics with from_com_ptr(p) {
+  IHostNameStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IHostNameStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IHostNameStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IHostNameStatics::cast(x : T) -> IHostNameStatics? {
+  try Some(IHostNameStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -367,7 +528,6 @@ pub fn IHostNameStatics::compare(self : IHostNameStatics, value1 : String, value
 ///|
 /// Runtime class name of `Windows.Networking.HostName`.
 /// Provides data for a hostname or an IP address.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.hostname>
 pub const HOST_NAME_CLASS : String = "Windows.Networking.HostName"
 
@@ -384,14 +544,12 @@ pub fn host_name_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `HostName` activation factory (`IHostNameFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn host_name_factory() -> IHostNameFactory raise @Win32Runtime.Win32Failure {
   IHostNameFactory::from_com(@Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameFactory::iid()))
 }
 
 ///|
 /// `HostName` statics (`IHostNameStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn host_name_statics() -> IHostNameStatics raise @Win32Runtime.Win32Failure {
   IHostNameStatics::from_com(@Roapi.ro_get_activation_factory(HOST_NAME_CLASS, IHostNameStatics::iid()))
 }

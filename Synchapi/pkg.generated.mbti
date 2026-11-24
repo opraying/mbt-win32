@@ -67,9 +67,9 @@ pub fn try_create_mutex_w(Bool) -> Result[UInt64, UInt32]
 
 pub fn wait(UInt64, UInt32) -> UInt32
 
-pub fn wait_all(Array[@Win32Runtime.OwnedHandle], UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
+pub fn wait_all(ArrayView[@Win32Runtime.OwnedHandle], UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
 
-pub fn wait_any(Array[@Win32Runtime.OwnedHandle], UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
+pub fn wait_any(ArrayView[@Win32Runtime.OwnedHandle], UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
 
 pub fn wait_one(@Win32Runtime.OwnedHandle, UInt32) -> WaitResult raise @Win32Runtime.Win32Failure
 

@@ -3705,7 +3705,7 @@ pub fn Window::set_standard_cursor(
 #cfg(platform="windows")
 pub fn Window::popup_context_menu(
   self : Window,
-  items : Array[(String, () -> Unit)],
+  items : ArrayView[(String, () -> Unit)],
   x : Int,
   y : Int,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -3758,7 +3758,7 @@ pub fn Window::popup_context_menu(
 #cfg(not(platform="windows"))
 pub fn Window::popup_context_menu(
   self : Window,
-  items : Array[(String, () -> Unit)],
+  items : ArrayView[(String, () -> Unit)],
   x : Int,
   y : Int,
 ) -> Unit raise @Win32Runtime.Win32Failure {
@@ -3808,10 +3808,10 @@ pub fn PopupMenuItem::item(
 /// Construct a `PopupMenuItem::Submenu` with default `enabled=true`.
 pub fn PopupMenuItem::submenu(
   label : String,
-  items : Array[PopupMenuItem],
+  items : ArrayView[PopupMenuItem],
   enabled? : Bool = true,
 ) -> PopupMenuItem {
-  Submenu(label~, items~, enabled~)
+  Submenu(label~, items=items.to_owned(), enabled~)
 }
 
 ///|
@@ -3827,7 +3827,7 @@ fn format_menu_item_text(label : String, shortcut : String) -> String {
 #cfg(platform="windows")
 fn populate_popup_menu(
   hmenu : UInt64,
-  items : Array[PopupMenuItem],
+  items : ArrayView[PopupMenuItem],
   depth : Int,
   next_id : Ref[Int],
   id_map : Map[Int, String],
@@ -3884,7 +3884,7 @@ fn populate_popup_menu(
 #cfg(platform="windows")
 pub fn Window::popup_menu_tree(
   self : Window,
-  items : Array[PopupMenuItem],
+  items : ArrayView[PopupMenuItem],
   x : Int,
   y : Int,
 ) -> String? raise @Win32Runtime.Win32Failure {
@@ -3920,7 +3920,7 @@ pub fn Window::popup_menu_tree(
 #cfg(not(platform="windows"))
 pub fn Window::popup_menu_tree(
   self : Window,
-  items : Array[PopupMenuItem],
+  items : ArrayView[PopupMenuItem],
   x : Int,
   y : Int,
 ) -> String? raise @Win32Runtime.Win32Failure {

@@ -148,7 +148,7 @@ pub struct ComObject {
 }
 
 ///|
-fn encode_fp_masks(masks : Array[Int], n_methods : Int) -> Bytes {
+fn encode_fp_masks(masks : ArrayView[Int], n_methods : Int) -> Bytes {
   let buf = FixedArray::make(n_methods * 2, b'\x00')
   let cnt = if masks.length() < n_methods { masks.length() } else { n_methods }
   for i in 0..<cnt {
@@ -166,11 +166,11 @@ fn encode_fp_masks(masks : Array[Int], n_methods : Int) -> Bytes {
 /// inspectable) and each of `iids` (at most 16). Up to 64 methods (61 when
 /// inspectable), up to 12 arguments per method with optional `fp_masks`.
 pub fn ComObject::new(
-  iids : Array[Guid],
-  methods : Array[ComMethod],
+  iids : ArrayView[Guid],
+  methods : ArrayView[ComMethod],
   inspectable? : Bool = false,
   class_name? : String = "",
-  fp_masks? : Array[Int] = [],
+  fp_masks? : ArrayView[Int] = [],
 ) -> ComObject raise Win32Failure {
   ensure_comobj_bound()
   let buf = FixedArray::make(iids.length() * 16, b'\x00')
@@ -195,7 +195,7 @@ pub fn ComObject::new(
     raise_hresult(0x80070057) // E_INVALIDARG
   }
   comobj_next.val = slot + 1UL
-  comobj_slots[slot] = methods.copy()
+  comobj_slots[slot] = methods.to_owned()
   { com, slot, closed: { val: false } }
 }
 
@@ -205,7 +205,7 @@ pub fn ComObject::new(
 /// (canonical COM identity); `QueryInterface` for any IID in `ifaces[k].iids`
 /// returns `&ifaces[k]` and increments the shared atomic reference count.
 pub fn ComObject::new_multi(
-  ifaces : Array[ComInterfaceSpec],
+  ifaces : ArrayView[ComInterfaceSpec],
   class_name? : String = "",
 ) -> ComObject raise Win32Failure {
   ensure_comobj_bound()

@@ -85,7 +85,6 @@ pub const DAY_OF_WEEK_SATURDAY : Int = 6
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `DAY_OF_WEEK_*` constants stay for `Int` interop).
 /// Identifies the day of the week.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.dayofweek>
 #derive(Eq, Hash, Debug)
 pub(all) enum DayOfWeek {
@@ -168,7 +167,6 @@ pub extend DayOfWeek with Show::{output, to_string}
 ///|
 /// `Windows.Globalization.ICalendar` {ca30221d-86d9-40fb-a26b-d44eb7cf08ea}: an owned interface pointer.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar>
 pub struct ICalendar {
   priv ptr : @Win32Runtime.ComPtr
@@ -187,6 +185,12 @@ pub fn ICalendar::from_com(ptr : @Win32Runtime.ComPtr) -> ICalendar {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ICalendar` (`IsComInterface` alias).
+pub fn ICalendar::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICalendar {
+  ICalendar::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ICalendar` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICalendar::query(obj : @Win32Runtime.ComPtr) -> ICalendar raise @Win32Runtime.Win32Failure {
@@ -197,6 +201,55 @@ pub fn ICalendar::query(obj : @Win32Runtime.ComPtr) -> ICalendar raise @Win32Run
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICalendar::as_com(self : ICalendar) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ICalendar::as_com_ptr(self : ICalendar) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ICalendar with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICalendar with com_iid(_) {
+  ICalendar::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICalendar with com_from_ptr(p) {
+  ICalendar::from_com(p)
+}
+
+///|
+#deprecated("use ICalendar::iid / ICalendar::from_com")
+pub extend ICalendar with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendar with iid() {
+  ICalendar::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendar with from_com_ptr(p) {
+  ICalendar::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendar with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ICalendar`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ICalendar::cast(x : T) -> ICalendar? {
+  try Some(ICalendar::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1329,7 +1382,6 @@ pub fn ICalendar::is_daylight_saving_time(self : ICalendar) -> Bool raise @Win32
 ///|
 /// `Windows.Globalization.ILanguage` {ea79a752-f7c2-4265-b1bd-c4dec4e4f080}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage>
 pub struct ILanguage {
   priv ptr : @Win32Runtime.ComPtr
@@ -1348,6 +1400,12 @@ pub fn ILanguage::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguage {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ILanguage` (`IsComInterface` alias).
+pub fn ILanguage::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguage {
+  ILanguage::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ILanguage` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguage::query(obj : @Win32Runtime.ComPtr) -> ILanguage raise @Win32Runtime.Win32Failure {
@@ -1358,6 +1416,55 @@ pub fn ILanguage::query(obj : @Win32Runtime.ComPtr) -> ILanguage raise @Win32Run
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguage::as_com(self : ILanguage) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ILanguage::as_com_ptr(self : ILanguage) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ILanguage with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguage with com_iid(_) {
+  ILanguage::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguage with com_from_ptr(p) {
+  ILanguage::from_com(p)
+}
+
+///|
+#deprecated("use ILanguage::iid / ILanguage::from_com")
+pub extend ILanguage with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguage with iid() {
+  ILanguage::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguage with from_com_ptr(p) {
+  ILanguage::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguage with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ILanguage`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ILanguage::cast(x : T) -> ILanguage? {
+  try Some(ILanguage::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1417,7 +1524,6 @@ pub fn ILanguage::script(self : ILanguage) -> String raise @Win32Runtime.Win32Fa
 ///|
 /// `Windows.Globalization.ICalendarFactory` {83f58412-e56b-4c75-a66e-0f63d57758a6}: an owned interface pointer.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory>
 pub struct ICalendarFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -1436,6 +1542,12 @@ pub fn ICalendarFactory::from_com(ptr : @Win32Runtime.ComPtr) -> ICalendarFactor
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ICalendarFactory` (`IsComInterface` alias).
+pub fn ICalendarFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICalendarFactory {
+  ICalendarFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ICalendarFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICalendarFactory::query(obj : @Win32Runtime.ComPtr) -> ICalendarFactory raise @Win32Runtime.Win32Failure {
@@ -1446,6 +1558,55 @@ pub fn ICalendarFactory::query(obj : @Win32Runtime.ComPtr) -> ICalendarFactory r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICalendarFactory::as_com(self : ICalendarFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ICalendarFactory::as_com_ptr(self : ICalendarFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ICalendarFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICalendarFactory with com_iid(_) {
+  ICalendarFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICalendarFactory with com_from_ptr(p) {
+  ICalendarFactory::from_com(p)
+}
+
+///|
+#deprecated("use ICalendarFactory::iid / ICalendarFactory::from_com")
+pub extend ICalendarFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendarFactory with iid() {
+  ICalendarFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendarFactory with from_com_ptr(p) {
+  ICalendarFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendarFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ICalendarFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory::cast(x : T) -> ICalendarFactory? {
+  try Some(ICalendarFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1487,7 +1648,6 @@ pub fn ICalendarFactory::create_calendar(self : ICalendarFactory, languages : @W
 ///|
 /// `Windows.Globalization.ILanguageFactory` {9b0252ac-0c27-44f8-b792-9793fb66c63e}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagefactory>
 pub struct ILanguageFactory {
   priv ptr : @Win32Runtime.ComPtr
@@ -1506,6 +1666,12 @@ pub fn ILanguageFactory::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageFactor
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ILanguageFactory` (`IsComInterface` alias).
+pub fn ILanguageFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageFactory {
+  ILanguageFactory::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ILanguageFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageFactory::query(obj : @Win32Runtime.ComPtr) -> ILanguageFactory raise @Win32Runtime.Win32Failure {
@@ -1516,6 +1682,55 @@ pub fn ILanguageFactory::query(obj : @Win32Runtime.ComPtr) -> ILanguageFactory r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageFactory::as_com(self : ILanguageFactory) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ILanguageFactory::as_com_ptr(self : ILanguageFactory) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ILanguageFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageFactory with com_iid(_) {
+  ILanguageFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageFactory with com_from_ptr(p) {
+  ILanguageFactory::from_com(p)
+}
+
+///|
+#deprecated("use ILanguageFactory::iid / ILanguageFactory::from_com")
+pub extend ILanguageFactory with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageFactory with iid() {
+  ILanguageFactory::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageFactory with from_com_ptr(p) {
+  ILanguageFactory::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageFactory with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ILanguageFactory`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ILanguageFactory::cast(x : T) -> ILanguageFactory? {
+  try Some(ILanguageFactory::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1543,7 +1758,6 @@ pub fn ILanguageFactory::create_language(self : ILanguageFactory, language_tag :
 ///|
 /// `Windows.Globalization.ILanguageStatics` {b23cd557-0865-46d4-89b8-d59be8990f0d}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics>
 pub struct ILanguageStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1562,6 +1776,12 @@ pub fn ILanguageStatics::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageStatic
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ILanguageStatics` (`IsComInterface` alias).
+pub fn ILanguageStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics {
+  ILanguageStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ILanguageStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageStatics::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics raise @Win32Runtime.Win32Failure {
@@ -1572,6 +1792,55 @@ pub fn ILanguageStatics::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics r
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageStatics::as_com(self : ILanguageStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ILanguageStatics::as_com_ptr(self : ILanguageStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ILanguageStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageStatics with com_iid(_) {
+  ILanguageStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageStatics with com_from_ptr(p) {
+  ILanguageStatics::from_com(p)
+}
+
+///|
+#deprecated("use ILanguageStatics::iid / ILanguageStatics::from_com")
+pub extend ILanguageStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics with iid() {
+  ILanguageStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics with from_com_ptr(p) {
+  ILanguageStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ILanguageStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics::cast(x : T) -> ILanguageStatics? {
+  try Some(ILanguageStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1611,7 +1880,6 @@ pub fn ILanguageStatics::current_input_method_language_tag(self : ILanguageStati
 ///|
 /// `Windows.Globalization.ICalendarFactory2` {b44b378c-ca7e-4590-9e72-ea2bec1a5115}: an owned interface pointer.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory2>
 pub struct ICalendarFactory2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -1630,6 +1898,12 @@ pub fn ICalendarFactory2::from_com(ptr : @Win32Runtime.ComPtr) -> ICalendarFacto
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ICalendarFactory2` (`IsComInterface` alias).
+pub fn ICalendarFactory2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICalendarFactory2 {
+  ICalendarFactory2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ICalendarFactory2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICalendarFactory2::query(obj : @Win32Runtime.ComPtr) -> ICalendarFactory2 raise @Win32Runtime.Win32Failure {
@@ -1640,6 +1914,55 @@ pub fn ICalendarFactory2::query(obj : @Win32Runtime.ComPtr) -> ICalendarFactory2
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICalendarFactory2::as_com(self : ICalendarFactory2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ICalendarFactory2::as_com_ptr(self : ICalendarFactory2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ICalendarFactory2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICalendarFactory2 with com_iid(_) {
+  ICalendarFactory2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ICalendarFactory2 with com_from_ptr(p) {
+  ICalendarFactory2::from_com(p)
+}
+
+///|
+#deprecated("use ICalendarFactory2::iid / ICalendarFactory2::from_com")
+pub extend ICalendarFactory2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendarFactory2 with iid() {
+  ICalendarFactory2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendarFactory2 with from_com_ptr(p) {
+  ICalendarFactory2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ICalendarFactory2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ICalendarFactory2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory2::cast(x : T) -> ICalendarFactory2? {
+  try Some(ICalendarFactory2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1672,7 +1995,6 @@ pub fn ICalendarFactory2::create_calendar_with_time_zone(self : ICalendarFactory
 ///|
 /// `Windows.Globalization.ILanguageStatics2` {30199f6e-914b-4b2a-9d6e-e3b0e27dbe4f}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics2>
 pub struct ILanguageStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -1691,6 +2013,12 @@ pub fn ILanguageStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageStati
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ILanguageStatics2` (`IsComInterface` alias).
+pub fn ILanguageStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics2 {
+  ILanguageStatics2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ILanguageStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageStatics2::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics2 raise @Win32Runtime.Win32Failure {
@@ -1701,6 +2029,55 @@ pub fn ILanguageStatics2::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics2
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageStatics2::as_com(self : ILanguageStatics2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ILanguageStatics2::as_com_ptr(self : ILanguageStatics2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ILanguageStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageStatics2 with com_iid(_) {
+  ILanguageStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageStatics2 with com_from_ptr(p) {
+  ILanguageStatics2::from_com(p)
+}
+
+///|
+#deprecated("use ILanguageStatics2::iid / ILanguageStatics2::from_com")
+pub extend ILanguageStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics2 with iid() {
+  ILanguageStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics2 with from_com_ptr(p) {
+  ILanguageStatics2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ILanguageStatics2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics2::cast(x : T) -> ILanguageStatics2? {
+  try Some(ILanguageStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1729,7 +2106,7 @@ pub fn ILanguageStatics2::try_set_input_method_language_tag(self : ILanguageStat
 ///|
 /// `Windows.Globalization.ILanguageStatics3` {d15ecb5a-71de-5752-9542-fac5b4f27261}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
-/// - Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041). Newer than the floor (build 17763): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.
+/// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics3>
 pub struct ILanguageStatics3 {
   priv ptr : @Win32Runtime.ComPtr
@@ -1748,6 +2125,12 @@ pub fn ILanguageStatics3::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageStati
 }
 
 ///|
+/// Adopt an owned pointer that already is a `ILanguageStatics3` (`IsComInterface` alias).
+pub fn ILanguageStatics3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics3 {
+  ILanguageStatics3::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `ILanguageStatics3` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageStatics3::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics3 raise @Win32Runtime.Win32Failure {
@@ -1756,9 +2139,64 @@ pub fn ILanguageStatics3::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics3
 }
 
 ///|
+/// Whether `ILanguageStatics3` is available on the running Windows.
+pub fn ILanguageStatics3::query_available() -> Bool {
+  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 10)
+}
+
+///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageStatics3::as_com(self : ILanguageStatics3) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn ILanguageStatics3::as_com_ptr(self : ILanguageStatics3) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for ILanguageStatics3 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageStatics3 with com_iid(_) {
+  ILanguageStatics3::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for ILanguageStatics3 with com_from_ptr(p) {
+  ILanguageStatics3::from_com(p)
+}
+
+///|
+#deprecated("use ILanguageStatics3::iid / ILanguageStatics3::from_com")
+pub extend ILanguageStatics3 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics3 with iid() {
+  ILanguageStatics3::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics3 with from_com_ptr(p) {
+  ILanguageStatics3::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for ILanguageStatics3 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `ILanguageStatics3`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics3::cast(x : T) -> ILanguageStatics3? {
+  try Some(ILanguageStatics3::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1793,7 +2231,6 @@ pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags_re
 ///|
 /// `Windows.Globalization.IApplicationLanguagesStatics` {75b40847-0a4c-4a92-9565-fd63c95f7aed}: an owned interface pointer.
 /// Specifies the language-related preferences that the app can use and maintain.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics>
 pub struct IApplicationLanguagesStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -1812,6 +2249,12 @@ pub fn IApplicationLanguagesStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IAp
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IApplicationLanguagesStatics` (`IsComInterface` alias).
+pub fn IApplicationLanguagesStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics {
+  IApplicationLanguagesStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IApplicationLanguagesStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IApplicationLanguagesStatics::query(obj : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics raise @Win32Runtime.Win32Failure {
@@ -1822,6 +2265,55 @@ pub fn IApplicationLanguagesStatics::query(obj : @Win32Runtime.ComPtr) -> IAppli
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IApplicationLanguagesStatics::as_com(self : IApplicationLanguagesStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IApplicationLanguagesStatics::as_com_ptr(self : IApplicationLanguagesStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IApplicationLanguagesStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IApplicationLanguagesStatics with com_iid(_) {
+  IApplicationLanguagesStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IApplicationLanguagesStatics with com_from_ptr(p) {
+  IApplicationLanguagesStatics::from_com(p)
+}
+
+///|
+#deprecated("use IApplicationLanguagesStatics::iid / IApplicationLanguagesStatics::from_com")
+pub extend IApplicationLanguagesStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics with iid() {
+  IApplicationLanguagesStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics with from_com_ptr(p) {
+  IApplicationLanguagesStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IApplicationLanguagesStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics::cast(x : T) -> IApplicationLanguagesStatics? {
+  try Some(IApplicationLanguagesStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1895,7 +2387,6 @@ pub fn IApplicationLanguagesStatics::manifest_languages_result_iid() -> @Win32Ru
 ///|
 /// `Windows.Globalization.IApplicationLanguagesStatics2` {1df0de4f-072b-4d7b-8f06-cb2db40f2bb5}: an owned interface pointer.
 /// Specifies the language-related preferences that the app can use and maintain.
-/// - Since: `Windows.Foundation.UniversalApiContract` v6 (Windows 10 1803, build 17134).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics2>
 pub struct IApplicationLanguagesStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -1914,6 +2405,12 @@ pub fn IApplicationLanguagesStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IA
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IApplicationLanguagesStatics2` (`IsComInterface` alias).
+pub fn IApplicationLanguagesStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics2 {
+  IApplicationLanguagesStatics2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IApplicationLanguagesStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IApplicationLanguagesStatics2::query(obj : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics2 raise @Win32Runtime.Win32Failure {
@@ -1924,6 +2421,55 @@ pub fn IApplicationLanguagesStatics2::query(obj : @Win32Runtime.ComPtr) -> IAppl
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IApplicationLanguagesStatics2::as_com(self : IApplicationLanguagesStatics2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IApplicationLanguagesStatics2::as_com_ptr(self : IApplicationLanguagesStatics2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IApplicationLanguagesStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IApplicationLanguagesStatics2 with com_iid(_) {
+  IApplicationLanguagesStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IApplicationLanguagesStatics2 with com_from_ptr(p) {
+  IApplicationLanguagesStatics2::from_com(p)
+}
+
+///|
+#deprecated("use IApplicationLanguagesStatics2::iid / IApplicationLanguagesStatics2::from_com")
+pub extend IApplicationLanguagesStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics2 with iid() {
+  IApplicationLanguagesStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics2 with from_com_ptr(p) {
+  IApplicationLanguagesStatics2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IApplicationLanguagesStatics2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics2::cast(x : T) -> IApplicationLanguagesStatics2? {
+  try Some(IApplicationLanguagesStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -1958,7 +2504,6 @@ pub fn IApplicationLanguagesStatics2::get_languages_for_user_result_iid() -> @Wi
 ///|
 /// Runtime class name of `Windows.Globalization.Calendar`.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.calendar>
 pub const CALENDAR_CLASS : String = "Windows.Globalization.Calendar"
 
@@ -1975,7 +2520,6 @@ pub fn calendar_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Calendar` activation factory (`ICalendarFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn calendar_factory() -> ICalendarFactory raise @Win32Runtime.Win32Failure {
   ICalendarFactory::from_com(@Roapi.ro_get_activation_factory(CALENDAR_CLASS, ICalendarFactory::iid()))
 }
@@ -1990,7 +2534,6 @@ pub fn calendar_new() -> ICalendar raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `Calendar` activation factory (`ICalendarFactory2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn calendar_factory2() -> ICalendarFactory2 raise @Win32Runtime.Win32Failure {
   ICalendarFactory2::from_com(@Roapi.ro_get_activation_factory(CALENDAR_CLASS, ICalendarFactory2::iid()))
 }
@@ -2002,7 +2545,6 @@ pub fn calendar_factory2() -> ICalendarFactory2 raise @Win32Runtime.Win32Failure
 ///|
 /// Runtime class name of `Windows.Globalization.Language`.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.language>
 pub const LANGUAGE_CLASS : String = "Windows.Globalization.Language"
 
@@ -2019,29 +2561,32 @@ pub fn language_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `Language` activation factory (`ILanguageFactory`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn language_factory() -> ILanguageFactory raise @Win32Runtime.Win32Failure {
   ILanguageFactory::from_com(@Roapi.ro_get_activation_factory(LANGUAGE_CLASS, ILanguageFactory::iid()))
 }
 
 ///|
 /// `Language` statics (`ILanguageStatics2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn language_statics2() -> ILanguageStatics2 raise @Win32Runtime.Win32Failure {
   ILanguageStatics2::from_com(@Roapi.ro_get_activation_factory(LANGUAGE_CLASS, ILanguageStatics2::iid()))
 }
 
 ///|
 /// `Language` statics (`ILanguageStatics3`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041). Newer than the floor (build 17763): checked with `ApiInformation.IsApiContractPresent` (cached), raises `@Win32Runtime.Win32Failure::RequiresWindows` where it is missing.
+/// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 pub fn language_statics3() -> ILanguageStatics3 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 10, 19041, api="Windows.Globalization.ILanguageStatics3")
   ILanguageStatics3::from_com(@Roapi.ro_get_activation_factory(LANGUAGE_CLASS, ILanguageStatics3::iid()))
 }
 
 ///|
+/// Whether `language_statics3` is available on the running Windows.
+pub fn language_statics3_available() -> Bool {
+  @Win32Runtime.api_contract_present("Windows.Foundation.UniversalApiContract", 10)
+}
+
+///|
 /// `Language` statics (`ILanguageStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn language_statics() -> ILanguageStatics raise @Win32Runtime.Win32Failure {
   ILanguageStatics::from_com(@Roapi.ro_get_activation_factory(LANGUAGE_CLASS, ILanguageStatics::iid()))
 }
@@ -2053,7 +2598,6 @@ pub fn language_statics() -> ILanguageStatics raise @Win32Runtime.Win32Failure {
 ///|
 /// Runtime class name of `Windows.Globalization.ApplicationLanguages`.
 /// Specifies the language-related preferences that the app can use and maintain.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.applicationlanguages>
 pub const APPLICATION_LANGUAGES_CLASS : String = "Windows.Globalization.ApplicationLanguages"
 
@@ -2064,14 +2608,12 @@ pub const APPLICATION_LANGUAGES_SIG : String = "rc(Windows.Globalization.Applica
 
 ///|
 /// `ApplicationLanguages` statics (`IApplicationLanguagesStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn application_languages_statics() -> IApplicationLanguagesStatics raise @Win32Runtime.Win32Failure {
   IApplicationLanguagesStatics::from_com(@Roapi.ro_get_activation_factory(APPLICATION_LANGUAGES_CLASS, IApplicationLanguagesStatics::iid()))
 }
 
 ///|
 /// `ApplicationLanguages` statics (`IApplicationLanguagesStatics2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v6 (Windows 10 1803, build 17134).
 pub fn application_languages_statics2() -> IApplicationLanguagesStatics2 raise @Win32Runtime.Win32Failure {
   IApplicationLanguagesStatics2::from_com(@Roapi.ro_get_activation_factory(APPLICATION_LANGUAGES_CLASS, IApplicationLanguagesStatics2::iid()))
 }

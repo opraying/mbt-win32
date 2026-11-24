@@ -276,6 +276,7 @@ pub fn IMMDevice::release(Self) -> UInt32
 pub fn IMMDevice::state(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMMDevice
 pub impl @Win32Runtime.ComInterface for IMMDevice
+pub impl @Win32Runtime.IsComInterface for IMMDevice
 
 pub struct IMMDeviceCollection {
   // private fields
@@ -303,6 +304,7 @@ pub fn IMMDeviceCollection::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceCollection::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IMMDeviceCollection
 pub impl @Win32Runtime.ComInterface for IMMDeviceCollection
+pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection
 
 pub struct IMMDeviceEnumerator {
   // private fields
@@ -337,6 +339,7 @@ pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(Self, UInt
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMMDeviceEnumerator
 pub impl @Win32Runtime.ComInterface for IMMDeviceEnumerator
+pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator
 
 pub struct IMMEndpoint {
   // private fields
@@ -360,6 +363,7 @@ pub fn IMMEndpoint::raw_ptr(Self) -> UInt64
 pub fn IMMEndpoint::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for IMMEndpoint
 pub impl @Win32Runtime.ComInterface for IMMEndpoint
+pub impl @Win32Runtime.IsComInterface for IMMEndpoint
 
 pub struct IPropertyStore {
   // private fields
@@ -392,6 +396,7 @@ pub fn IPropertyStore::set_value(Self, UInt64, UInt64) -> Int32
 pub fn IPropertyStore::set_value_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IPropertyStore
 pub impl @Win32Runtime.ComInterface for IPropertyStore
+pub impl @Win32Runtime.IsComInterface for IPropertyStore
 
 // Type aliases
 

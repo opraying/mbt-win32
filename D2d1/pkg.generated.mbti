@@ -586,6 +586,8 @@ pub fn create_device(@Win32Runtime.ComPtr, creation_properties? : Bytes) -> ID2D
 
 pub fn create_factory(Int32, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
+pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(Int32) -> T raise @Win32Runtime.Win32Failure
+
 pub fn iid_id2d1_bitmap() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_bitmap1() -> @Win32Runtime.Guid
@@ -809,6 +811,7 @@ pub fn ID2D1Bitmap::upload_rgba8(Self, Bytes, UInt32, UInt32, stride? : UInt32, 
 pub fn ID2D1Bitmap::upload_rgba8_fixed(Self, FixedArray[Byte], UInt32, UInt32, stride? : UInt32, dst_left? : UInt32, dst_top? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap
 pub impl @Win32Runtime.ComInterface for ID2D1Bitmap
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap
 
 pub struct ID2D1Bitmap1 {
   // private fields
@@ -852,6 +855,7 @@ pub fn ID2D1Bitmap1::upload_rgba8(Self, Bytes, UInt32, UInt32, stride? : UInt32,
 pub fn ID2D1Bitmap1::upload_rgba8_fixed(Self, FixedArray[Byte], UInt32, UInt32, stride? : UInt32, dst_left? : UInt32, dst_top? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Bitmap1
 pub impl @Win32Runtime.ComInterface for ID2D1Bitmap1
+pub impl @Win32Runtime.IsComInterface for ID2D1Bitmap1
 
 pub struct ID2D1CommandList {
   // private fields
@@ -879,6 +883,7 @@ pub fn ID2D1CommandList::stream_checked(Self, UInt64) -> Unit raise @Win32Runtim
 pub fn ID2D1CommandList::to_id2d1_image(Self) -> ID2D1Image
 pub impl @Win32Runtime.AsComPtr for ID2D1CommandList
 pub impl @Win32Runtime.ComInterface for ID2D1CommandList
+pub impl @Win32Runtime.IsComInterface for ID2D1CommandList
 
 pub struct ID2D1Device {
   // private fields
@@ -909,6 +914,7 @@ pub fn ID2D1Device::set_maximum_texture_memory(Self, UInt64) -> Unit
 pub fn ID2D1Device::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1Device
 pub impl @Win32Runtime.ComInterface for ID2D1Device
+pub impl @Win32Runtime.IsComInterface for ID2D1Device
 
 pub struct ID2D1DeviceContext {
   // private fields
@@ -1059,6 +1065,7 @@ pub fn ID2D1DeviceContext::stroke_rounded_rect(Self, D2d1RoundedRect, ID2D1Solid
 pub fn ID2D1DeviceContext::to_id2d1_render_target(Self) -> ID2D1RenderTarget
 pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext
 pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext
+pub impl @Win32Runtime.IsComInterface for ID2D1DeviceContext
 
 pub struct ID2D1Effect {
   // private fields
@@ -1103,6 +1110,7 @@ pub fn ID2D1Effect::set_value_by_name_checked(Self, String, Int32, UInt64, UInt3
 pub fn ID2D1Effect::set_value_checked(Self, UInt32, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Effect
 pub impl @Win32Runtime.ComInterface for ID2D1Effect
+pub impl @Win32Runtime.IsComInterface for ID2D1Effect
 
 pub struct ID2D1Factory {
   // private fields
@@ -1152,6 +1160,7 @@ pub fn ID2D1Factory::reload_system_metrics_checked(Self) -> Unit raise @Win32Run
 pub fn ID2D1Factory::wic_render_target(Self, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Factory
 pub impl @Win32Runtime.ComInterface for ID2D1Factory
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory
 
 pub struct ID2D1Factory1 {
   // private fields
@@ -1221,6 +1230,7 @@ pub fn ID2D1Factory1::unregister_effect(Self, UInt64) -> Int32
 pub fn ID2D1Factory1::unregister_effect_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Factory1
 pub impl @Win32Runtime.ComInterface for ID2D1Factory1
+pub impl @Win32Runtime.IsComInterface for ID2D1Factory1
 
 pub struct ID2D1Geometry {
   // private fields
@@ -1270,6 +1280,7 @@ pub fn ID2D1Geometry::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
 pub fn ID2D1Geometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1Geometry
 pub impl @Win32Runtime.ComInterface for ID2D1Geometry
+pub impl @Win32Runtime.IsComInterface for ID2D1Geometry
 
 pub struct ID2D1GeometrySink {
   // private fields
@@ -1305,6 +1316,7 @@ pub fn ID2D1GeometrySink::set_segment_flags(Self, Int32) -> Unit
 pub fn ID2D1GeometrySink::to_id2d1_simplified_geometry_sink(Self) -> ID2D1SimplifiedGeometrySink
 pub impl @Win32Runtime.AsComPtr for ID2D1GeometrySink
 pub impl @Win32Runtime.ComInterface for ID2D1GeometrySink
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometrySink
 
 pub struct ID2D1GradientStopCollection {
   // private fields
@@ -1332,6 +1344,7 @@ pub fn ID2D1GradientStopCollection::release(Self) -> UInt32
 pub fn ID2D1GradientStopCollection::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection
 pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection
 
 pub struct ID2D1GradientStopCollection1 {
   // private fields
@@ -1364,6 +1377,7 @@ pub fn ID2D1GradientStopCollection1::release(Self) -> UInt32
 pub fn ID2D1GradientStopCollection1::to_id2d1_gradient_stop_collection(Self) -> ID2D1GradientStopCollection
 pub impl @Win32Runtime.AsComPtr for ID2D1GradientStopCollection1
 pub impl @Win32Runtime.ComInterface for ID2D1GradientStopCollection1
+pub impl @Win32Runtime.IsComInterface for ID2D1GradientStopCollection1
 
 pub struct ID2D1HwndRenderTarget {
   // private fields
@@ -1457,6 +1471,7 @@ pub fn ID2D1HwndRenderTarget::set_transform(Self, UInt64) -> Unit
 pub fn ID2D1HwndRenderTarget::to_id2d1_render_target(Self) -> ID2D1RenderTarget
 pub impl @Win32Runtime.AsComPtr for ID2D1HwndRenderTarget
 pub impl @Win32Runtime.ComInterface for ID2D1HwndRenderTarget
+pub impl @Win32Runtime.IsComInterface for ID2D1HwndRenderTarget
 
 pub struct ID2D1Image {
   // private fields
@@ -1480,6 +1495,7 @@ pub fn ID2D1Image::release(Self) -> UInt32
 pub fn ID2D1Image::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1Image
 pub impl @Win32Runtime.ComInterface for ID2D1Image
+pub impl @Win32Runtime.IsComInterface for ID2D1Image
 
 pub struct ID2D1Layer {
   // private fields
@@ -1504,6 +1520,7 @@ pub fn ID2D1Layer::release(Self) -> UInt32
 pub fn ID2D1Layer::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1Layer
 pub impl @Win32Runtime.ComInterface for ID2D1Layer
+pub impl @Win32Runtime.IsComInterface for ID2D1Layer
 
 pub struct ID2D1PathGeometry {
   // private fields
@@ -1561,6 +1578,7 @@ pub fn ID2D1PathGeometry::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> I
 pub fn ID2D1PathGeometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ID2D1PathGeometry
 pub impl @Win32Runtime.ComInterface for ID2D1PathGeometry
+pub impl @Win32Runtime.IsComInterface for ID2D1PathGeometry
 
 pub struct ID2D1RenderTarget {
   // private fields
@@ -1658,6 +1676,7 @@ pub fn ID2D1RenderTarget::stroke_rounded_rect(Self, D2d1RoundedRect, ID2D1SolidC
 pub fn ID2D1RenderTarget::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1RenderTarget
 pub impl @Win32Runtime.ComInterface for ID2D1RenderTarget
+pub impl @Win32Runtime.IsComInterface for ID2D1RenderTarget
 
 pub struct ID2D1Resource {
   // private fields
@@ -1680,6 +1699,7 @@ pub fn ID2D1Resource::raw_ptr(Self) -> UInt64
 pub fn ID2D1Resource::release(Self) -> UInt32
 pub impl @Win32Runtime.AsComPtr for ID2D1Resource
 pub impl @Win32Runtime.ComInterface for ID2D1Resource
+pub impl @Win32Runtime.IsComInterface for ID2D1Resource
 
 pub struct ID2D1SimplifiedGeometrySink {
   // private fields
@@ -1711,6 +1731,7 @@ pub fn ID2D1SimplifiedGeometrySink::set_segment_flags(Self, Int32) -> Unit
 pub fn ID2D1SimplifiedGeometrySink::vtable_spec(ID2D1SimplifiedGeometrySinkImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for ID2D1SimplifiedGeometrySink
 pub impl @Win32Runtime.ComInterface for ID2D1SimplifiedGeometrySink
+pub impl @Win32Runtime.IsComInterface for ID2D1SimplifiedGeometrySink
 
 pub(all) struct ID2D1SimplifiedGeometrySinkImpl {
   set_fill_mode : (Int32) -> Unit raise @Win32Runtime.Win32Failure
@@ -1750,6 +1771,7 @@ pub fn ID2D1SolidColorBrush::set_opacity(Self, Float) -> Unit
 pub fn ID2D1SolidColorBrush::set_transform(Self, UInt64) -> Unit
 pub impl @Win32Runtime.AsComPtr for ID2D1SolidColorBrush
 pub impl @Win32Runtime.ComInterface for ID2D1SolidColorBrush
+pub impl @Win32Runtime.IsComInterface for ID2D1SolidColorBrush
 
 pub struct ID2D1StrokeStyle {
   // private fields
@@ -1782,6 +1804,7 @@ pub fn ID2D1StrokeStyle::release(Self) -> UInt32
 pub fn ID2D1StrokeStyle::to_id2d1_resource(Self) -> ID2D1Resource
 pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle
 pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle
 
 pub struct ID2D1StrokeStyle1 {
   // private fields
@@ -1815,6 +1838,7 @@ pub fn ID2D1StrokeStyle1::release(Self) -> UInt32
 pub fn ID2D1StrokeStyle1::to_id2d1_stroke_style(Self) -> ID2D1StrokeStyle
 pub impl @Win32Runtime.AsComPtr for ID2D1StrokeStyle1
 pub impl @Win32Runtime.ComInterface for ID2D1StrokeStyle1
+pub impl @Win32Runtime.IsComInterface for ID2D1StrokeStyle1
 
 // Type aliases
 

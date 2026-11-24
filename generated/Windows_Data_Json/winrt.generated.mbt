@@ -80,7 +80,6 @@ pub const JSON_VALUE_TYPE_OBJECT : Int = 5
 /// newer than this projection; `to_int` / `from_int` give the ABI value
 /// (the `JSON_VALUE_TYPE_*` constants stay for `Int` interop).
 /// Specifies the JSON value type of a JsonValue object.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonvaluetype>
 #derive(Eq, Hash, Debug)
 pub(all) enum JsonValueType {
@@ -159,7 +158,6 @@ pub extend JsonValueType with Show::{output, to_string}
 ///|
 /// `Windows.Data.Json.IJsonArray` {08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81}: an owned interface pointer.
 /// Represents a JSON array.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray>
 pub struct IJsonArray {
   priv ptr : @Win32Runtime.ComPtr
@@ -178,6 +176,12 @@ pub fn IJsonArray::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonArray {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonArray` (`IsComInterface` alias).
+pub fn IJsonArray::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonArray {
+  IJsonArray::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonArray` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonArray::query(obj : @Win32Runtime.ComPtr) -> IJsonArray raise @Win32Runtime.Win32Failure {
@@ -188,6 +192,55 @@ pub fn IJsonArray::query(obj : @Win32Runtime.ComPtr) -> IJsonArray raise @Win32R
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonArray::as_com(self : IJsonArray) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonArray::as_com_ptr(self : IJsonArray) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonArray with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonArray with com_iid(_) {
+  IJsonArray::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonArray with com_from_ptr(p) {
+  IJsonArray::from_com(p)
+}
+
+///|
+#deprecated("use IJsonArray::iid / IJsonArray::from_com")
+pub extend IJsonArray with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonArray with iid() {
+  IJsonArray::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonArray with from_com_ptr(p) {
+  IJsonArray::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonArray with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonArray`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonArray::cast(x : T) -> IJsonArray? {
+  try Some(IJsonArray::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -258,7 +311,6 @@ pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise
 ///|
 /// `Windows.Data.Json.IJsonValue` {a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}: an owned interface pointer.
 /// Encapsulates a JSON value.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue>
 pub struct IJsonValue {
   priv ptr : @Win32Runtime.ComPtr
@@ -277,6 +329,12 @@ pub fn IJsonValue::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonValue {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonValue` (`IsComInterface` alias).
+pub fn IJsonValue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonValue {
+  IJsonValue::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonValue` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonValue::query(obj : @Win32Runtime.ComPtr) -> IJsonValue raise @Win32Runtime.Win32Failure {
@@ -287,6 +345,55 @@ pub fn IJsonValue::query(obj : @Win32Runtime.ComPtr) -> IJsonValue raise @Win32R
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonValue::as_com(self : IJsonValue) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonValue::as_com_ptr(self : IJsonValue) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonValue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonValue with com_iid(_) {
+  IJsonValue::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonValue with com_from_ptr(p) {
+  IJsonValue::from_com(p)
+}
+
+///|
+#deprecated("use IJsonValue::iid / IJsonValue::from_com")
+pub extend IJsonValue with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValue with iid() {
+  IJsonValue::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValue with from_com_ptr(p) {
+  IJsonValue::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonValue`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonValue::cast(x : T) -> IJsonValue? {
+  try Some(IJsonValue::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -379,7 +486,6 @@ pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runt
 ///|
 /// `Windows.Data.Json.IJsonObject` {064e24dd-29c2-4f83-9ac1-9ee11578beb3}: an owned interface pointer.
 /// Represents a JSON object containing a collection of name and JsonValue pairs.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject>
 pub struct IJsonObject {
   priv ptr : @Win32Runtime.ComPtr
@@ -398,6 +504,12 @@ pub fn IJsonObject::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonObject {
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonObject` (`IsComInterface` alias).
+pub fn IJsonObject::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonObject {
+  IJsonObject::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonObject` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonObject::query(obj : @Win32Runtime.ComPtr) -> IJsonObject raise @Win32Runtime.Win32Failure {
@@ -408,6 +520,55 @@ pub fn IJsonObject::query(obj : @Win32Runtime.ComPtr) -> IJsonObject raise @Win3
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonObject::as_com(self : IJsonObject) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonObject::as_com_ptr(self : IJsonObject) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonObject with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonObject with com_iid(_) {
+  IJsonObject::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonObject with com_from_ptr(p) {
+  IJsonObject::from_com(p)
+}
+
+///|
+#deprecated("use IJsonObject::iid / IJsonObject::from_com")
+pub extend IJsonObject with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonObject with iid() {
+  IJsonObject::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonObject with from_com_ptr(p) {
+  IJsonObject::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonObject with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonObject`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonObject::cast(x : T) -> IJsonObject? {
+  try Some(IJsonObject::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -513,7 +674,6 @@ pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool
 ///|
 /// `Windows.Data.Json.IJsonArrayStatics` {db1434a9-e164-499f-93e2-8a8f49bb90ba}: an owned interface pointer.
 /// Represents a JSON array.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics>
 pub struct IJsonArrayStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -532,6 +692,12 @@ pub fn IJsonArrayStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonArrayStat
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonArrayStatics` (`IsComInterface` alias).
+pub fn IJsonArrayStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonArrayStatics {
+  IJsonArrayStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonArrayStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonArrayStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonArrayStatics raise @Win32Runtime.Win32Failure {
@@ -542,6 +708,55 @@ pub fn IJsonArrayStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonArrayStatics
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonArrayStatics::as_com(self : IJsonArrayStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonArrayStatics::as_com_ptr(self : IJsonArrayStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonArrayStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonArrayStatics with com_iid(_) {
+  IJsonArrayStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonArrayStatics with com_from_ptr(p) {
+  IJsonArrayStatics::from_com(p)
+}
+
+///|
+#deprecated("use IJsonArrayStatics::iid / IJsonArrayStatics::from_com")
+pub extend IJsonArrayStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonArrayStatics with iid() {
+  IJsonArrayStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonArrayStatics with from_com_ptr(p) {
+  IJsonArrayStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonArrayStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonArrayStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonArrayStatics::cast(x : T) -> IJsonArrayStatics? {
+  try Some(IJsonArrayStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -585,7 +800,6 @@ pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) ->
 ///|
 /// `Windows.Data.Json.IJsonValueStatics` {5f6b544a-2f53-48e1-91a3-f78b50a6345c}: an owned interface pointer.
 /// Implements the IJsonValue interface which represents a JSON value.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics>
 pub struct IJsonValueStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -604,6 +818,12 @@ pub fn IJsonValueStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonValueStat
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonValueStatics` (`IsComInterface` alias).
+pub fn IJsonValueStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonValueStatics {
+  IJsonValueStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonValueStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonValueStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonValueStatics raise @Win32Runtime.Win32Failure {
@@ -614,6 +834,55 @@ pub fn IJsonValueStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonValueStatics
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonValueStatics::as_com(self : IJsonValueStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonValueStatics::as_com_ptr(self : IJsonValueStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonValueStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonValueStatics with com_iid(_) {
+  IJsonValueStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonValueStatics with com_from_ptr(p) {
+  IJsonValueStatics::from_com(p)
+}
+
+///|
+#deprecated("use IJsonValueStatics::iid / IJsonValueStatics::from_com")
+pub extend IJsonValueStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValueStatics with iid() {
+  IJsonValueStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValueStatics with from_com_ptr(p) {
+  IJsonValueStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValueStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonValueStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics::cast(x : T) -> IJsonValueStatics? {
+  try Some(IJsonValueStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -692,7 +961,6 @@ pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : 
 ///|
 /// `Windows.Data.Json.IJsonObjectStatics` {2289f159-54de-45d8-abcc-22603fa066a0}: an owned interface pointer.
 /// Represents a JSON object containing a collection of name and JsonValue pairs.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics>
 pub struct IJsonObjectStatics {
   priv ptr : @Win32Runtime.ComPtr
@@ -711,6 +979,12 @@ pub fn IJsonObjectStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonObjectSt
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonObjectStatics` (`IsComInterface` alias).
+pub fn IJsonObjectStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonObjectStatics {
+  IJsonObjectStatics::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonObjectStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonObjectStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonObjectStatics raise @Win32Runtime.Win32Failure {
@@ -721,6 +995,55 @@ pub fn IJsonObjectStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonObjectStati
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonObjectStatics::as_com(self : IJsonObjectStatics) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonObjectStatics::as_com_ptr(self : IJsonObjectStatics) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonObjectStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonObjectStatics with com_iid(_) {
+  IJsonObjectStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonObjectStatics with com_from_ptr(p) {
+  IJsonObjectStatics::from_com(p)
+}
+
+///|
+#deprecated("use IJsonObjectStatics::iid / IJsonObjectStatics::from_com")
+pub extend IJsonObjectStatics with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonObjectStatics with iid() {
+  IJsonObjectStatics::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonObjectStatics with from_com_ptr(p) {
+  IJsonObjectStatics::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonObjectStatics with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonObjectStatics`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonObjectStatics::cast(x : T) -> IJsonObjectStatics? {
+  try Some(IJsonObjectStatics::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -764,7 +1087,6 @@ pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) 
 ///|
 /// `Windows.Data.Json.IJsonValueStatics2` {1d9ecbe4-3fe8-4335-8392-93d8e36865f0}: an owned interface pointer.
 /// Implements the IJsonValue interface which represents a JSON value.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2>
 pub struct IJsonValueStatics2 {
   priv ptr : @Win32Runtime.ComPtr
@@ -783,6 +1105,12 @@ pub fn IJsonValueStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonValueSta
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IJsonValueStatics2` (`IsComInterface` alias).
+pub fn IJsonValueStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonValueStatics2 {
+  IJsonValueStatics2::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IJsonValueStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonValueStatics2::query(obj : @Win32Runtime.ComPtr) -> IJsonValueStatics2 raise @Win32Runtime.Win32Failure {
@@ -793,6 +1121,55 @@ pub fn IJsonValueStatics2::query(obj : @Win32Runtime.ComPtr) -> IJsonValueStatic
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonValueStatics2::as_com(self : IJsonValueStatics2) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IJsonValueStatics2::as_com_ptr(self : IJsonValueStatics2) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IJsonValueStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonValueStatics2 with com_iid(_) {
+  IJsonValueStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IJsonValueStatics2 with com_from_ptr(p) {
+  IJsonValueStatics2::from_com(p)
+}
+
+///|
+#deprecated("use IJsonValueStatics2::iid / IJsonValueStatics2::from_com")
+pub extend IJsonValueStatics2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValueStatics2 with iid() {
+  IJsonValueStatics2::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValueStatics2 with from_com_ptr(p) {
+  IJsonValueStatics2::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IJsonValueStatics2 with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IJsonValueStatics2`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics2::cast(x : T) -> IJsonValueStatics2? {
+  try Some(IJsonValueStatics2::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -822,7 +1199,6 @@ pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJson
 ///|
 /// `Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e})`): an owned interface pointer.
 /// Represents a random-access collection of elements.
-/// - Since: `Windows.Foundation.FoundationContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
 pub struct IVector_IJsonValue {
   priv ptr : @Win32Runtime.ComPtr
@@ -841,6 +1217,12 @@ pub fn IVector_IJsonValue::from_com(ptr : @Win32Runtime.ComPtr) -> IVector_IJson
 }
 
 ///|
+/// Adopt an owned pointer that already is a `IVector`1` (`IsComInterface` alias).
+pub fn IVector_IJsonValue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVector_IJsonValue {
+  IVector_IJsonValue::{ ptr, }
+}
+
+///|
 /// `QueryInterface` `obj` for `IVector`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVector_IJsonValue::query(obj : @Win32Runtime.ComPtr) -> IVector_IJsonValue raise @Win32Runtime.Win32Failure {
@@ -851,6 +1233,55 @@ pub fn IVector_IJsonValue::query(obj : @Win32Runtime.ComPtr) -> IVector_IJsonVal
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVector_IJsonValue::as_com(self : IVector_IJsonValue) -> @Win32Runtime.ComPtr {
   self.ptr
+}
+
+///|
+/// Expose the underlying `ComPtr` for generic casting.
+pub fn IVector_IJsonValue::as_com_ptr(self : IVector_IJsonValue) -> @Win32Runtime.ComPtr {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.AsComPtr for IVector_IJsonValue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVector_IJsonValue with com_iid(_) {
+  IVector_IJsonValue::iid()
+}
+
+///|
+pub impl @Win32Runtime.ComInterface for IVector_IJsonValue with com_from_ptr(p) {
+  IVector_IJsonValue::from_com(p)
+}
+
+///|
+#deprecated("use IVector_IJsonValue::iid / IVector_IJsonValue::from_com")
+pub extend IVector_IJsonValue with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVector_IJsonValue with iid() {
+  IVector_IJsonValue::iid()
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVector_IJsonValue with from_com_ptr(p) {
+  IVector_IJsonValue::from_com(p)
+}
+
+///|
+pub impl @Win32Runtime.IsComInterface for IVector_IJsonValue with as_com_ptr(self) {
+  self.ptr
+}
+
+///|
+/// Cast `x` (`ComPtr`, `ComObject`, or any Win32/WinRT wrapper) to `IVector_IJsonValue`
+/// via `QueryInterface`; returns `None` if unsupported (`E_NOINTERFACE`).
+pub fn[T : @Win32Runtime.AsComPtr] IVector_IJsonValue::cast(x : T) -> IVector_IJsonValue? {
+  try Some(IVector_IJsonValue::query(x.as_com_ptr())) catch {
+    _ => None
+  }
 }
 
 ///|
@@ -989,7 +1420,7 @@ pub fn IVector_IJsonValue::get_many(self : IVector_IJsonValue, start_index : UIn
 /// `IVector`1::ReplaceAll` (vtable slot 17).
 /// Replaces all the items in the vector with the specified items.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.replaceall>
-pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : Array[IJsonValue]) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : ArrayView[IJsonValue]) -> Unit raise @Win32Runtime.Win32Failure {
   defer items.each(w_e => @Win32Runtime.keep_alive_com(w_e.as_com()))
   let w_a0 = FixedArray::make(items.length() * 8, b'\x00')
   for w_i, w_e in items {
@@ -1024,7 +1455,6 @@ pub fn IVector_IJsonValue::iter(self : IVector_IJsonValue) -> Iter[IJsonValue] r
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonArray`.
 /// Represents a JSON array.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonarray>
 pub const JSON_ARRAY_CLASS : String = "Windows.Data.Json.JsonArray"
 
@@ -1049,7 +1479,6 @@ pub fn json_array_new() -> IJsonArray raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `JsonArray` statics (`IJsonArrayStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_array_statics() -> IJsonArrayStatics raise @Win32Runtime.Win32Failure {
   IJsonArrayStatics::from_com(@Roapi.ro_get_activation_factory(JSON_ARRAY_CLASS, IJsonArrayStatics::iid()))
 }
@@ -1061,7 +1490,6 @@ pub fn json_array_statics() -> IJsonArrayStatics raise @Win32Runtime.Win32Failur
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonValue`.
 /// Implements the IJsonValue interface which represents a JSON value.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonvalue>
 pub const JSON_VALUE_CLASS : String = "Windows.Data.Json.JsonValue"
 
@@ -1078,14 +1506,12 @@ pub fn json_value_default_iid() -> @Win32Runtime.Guid {
 
 ///|
 /// `JsonValue` statics (`IJsonValueStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_value_statics() -> IJsonValueStatics raise @Win32Runtime.Win32Failure {
   IJsonValueStatics::from_com(@Roapi.ro_get_activation_factory(JSON_VALUE_CLASS, IJsonValueStatics::iid()))
 }
 
 ///|
 /// `JsonValue` statics (`IJsonValueStatics2`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_value_statics2() -> IJsonValueStatics2 raise @Win32Runtime.Win32Failure {
   IJsonValueStatics2::from_com(@Roapi.ro_get_activation_factory(JSON_VALUE_CLASS, IJsonValueStatics2::iid()))
 }
@@ -1097,7 +1523,6 @@ pub fn json_value_statics2() -> IJsonValueStatics2 raise @Win32Runtime.Win32Fail
 ///|
 /// Runtime class name of `Windows.Data.Json.JsonObject`.
 /// Represents a JSON object containing a collection of name and JsonValue pairs.
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.jsonobject>
 pub const JSON_OBJECT_CLASS : String = "Windows.Data.Json.JsonObject"
 
@@ -1122,7 +1547,6 @@ pub fn json_object_new() -> IJsonObject raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `JsonObject` statics (`IJsonObjectStatics`, via RoGetActivationFactory).
-/// - Since: `Windows.Foundation.UniversalApiContract` v1 (Windows 10 1507, build 10240).
 pub fn json_object_statics() -> IJsonObjectStatics raise @Win32Runtime.Win32Failure {
   IJsonObjectStatics::from_com(@Roapi.ro_get_activation_factory(JSON_OBJECT_CLASS, IJsonObjectStatics::iid()))
 }

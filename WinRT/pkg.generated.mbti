@@ -218,7 +218,7 @@ pub fn storage_item_name(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win
 
 pub fn storage_item_path(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
 
-pub fn string_iterable(Array[String]) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn string_iterable(ArrayView[String]) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
 
 pub fn string_iterable_to_array(@Win32Runtime.ComPtr) -> Array[String] raise @Win32Runtime.Win32Failure
 
@@ -376,7 +376,7 @@ pub struct StringVector {
   // private fields
 }
 pub fn StringVector::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
-pub fn StringVector::append_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::append_all(Self, ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringVector::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringVector::com(Self) -> @Win32Runtime.ComPtr
 pub fn StringVector::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
@@ -388,7 +388,7 @@ pub fn StringVector::new_file_type_filter() -> Self raise @Win32Runtime.Win32Fai
 pub fn StringVector::release(Self) -> Unit
 pub fn StringVector::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringVector::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Failure
-pub fn StringVector::replace_all(Self, Array[String]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::replace_all(Self, ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringVector::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn StringVector::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn StringVector::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure

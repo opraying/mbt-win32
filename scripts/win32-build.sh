@@ -11,6 +11,7 @@ usage() {
 Usage:
   ./scripts/win32-build.sh generate [Pkg ...] [--with-deps] [-j N|--jobs N] [--force]
   ./scripts/win32-build.sh check    [Pkg ...]
+  ./scripts/win32-build.sh check-abi
   ./scripts/win32-build.sh test     [Pkg ...]
   ./scripts/win32-build.sh build    <path>
   ./scripts/win32-build.sh run      <path>
@@ -25,6 +26,7 @@ Commands:
               With --force: ignore _cache/emit-stamps/ for the selected packages.
   check     — Run ONE `moon check --deny-warn --warn-list -29 --target native`
               (whole module when no Pkg given, or named Pkg ... in one process).
+  check-abi — Run C extern ABI linter (`node scripts/check-c-extern-abi.mjs`).
   test      — Run host unit tests (default: Win32Tools Win32Runtime Winsock2
               WinRT Winhttp Win32Async).
   build/run — moon build/run --target native (on Windows: use vcvars64 first).
@@ -266,6 +268,9 @@ case "$CMD" in
     else
       moon check "${CHECK_FLAGS[@]}" --target native "${PKGS[@]}"
     fi
+    ;;
+  check-abi)
+    node ./scripts/check-c-extern-abi.mjs "$@"
     ;;
   test)
     PKGS=()
