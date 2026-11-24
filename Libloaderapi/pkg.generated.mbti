@@ -12,6 +12,8 @@ pub fn add_dll_directory(String) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn disable_thread_library_calls(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
+pub fn free_library_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 #deprecated
 pub fn get_module(Bytes) -> Result[UInt64, UInt32]
 
@@ -24,9 +26,13 @@ pub fn get_proc(UInt64, Bytes) -> Result[UInt64, UInt32]
 
 pub fn get_proc_address(UInt64, String) -> UInt64 raise @Win32Runtime.Win32Failure
 
+pub fn load_library(String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
 pub fn load_library_ex(String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
 
 pub fn load_resource(UInt64, h_module? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn module_file_name(h_module? : UInt64) -> String raise @Win32Runtime.Win32Failure
 
 pub fn remove_dll_directory(UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
@@ -58,6 +64,8 @@ pub fn try_remove_dll_directory(UInt64) -> Result[Unit, UInt32]
 
 #deprecated
 pub fn try_set_default_dll_directories(UInt32) -> Result[Unit, UInt32]
+
+pub fn[R] with_library(String, (UInt64) -> R raise @Win32Runtime.Win32Failure, flags? : UInt32) -> R raise @Win32Runtime.Win32Failure
 
 // Errors
 

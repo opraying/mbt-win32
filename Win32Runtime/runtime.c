@@ -3139,3 +3139,12 @@ MOONBIT_FFI_EXPORT
 uint64_t win32_runtime_instance_id(void) {
   return (uint64_t)(uintptr_t)(const void *)&win32_gil_enter;
 }
+
+MOONBIT_FFI_EXPORT
+void win32_exit_process(int32_t code) {
+#ifdef _WIN32
+  ExitProcess((UINT)code);
+#else
+  exit((int)code);
+#endif
+}

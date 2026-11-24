@@ -218,6 +218,19 @@ pub fn MapChangedRegistration::to_subscription(
 }
 
 ///|
+/// Wrap this `MapChangedRegistration` as an idempotent
+/// `@Win32Runtime.EventSubscription`.
+pub fn MapChangedRegistration::to_event_subscription(
+  self : MapChangedRegistration,
+) -> @Win32Runtime.EventSubscription {
+  @Win32Runtime.EventSubscription::new(self.token, fn(_tok) {
+    self.remove() catch {
+      _ => ()
+    }
+  })
+}
+
+///|
 /// Return the typed `EventRegistrationToken` for this `MapChanged` registration.
 pub fn MapChangedRegistration::registration_token(
   self : MapChangedRegistration,
@@ -427,6 +440,19 @@ pub fn EventRegistration::to_subscription(
   self : EventRegistration,
 ) -> @Win32Runtime.Subscription {
   @Win32Runtime.Subscription::new(fn() {
+    self.remove() catch {
+      _ => ()
+    }
+  })
+}
+
+///|
+/// Wrap this WinRT `EventRegistration` as an idempotent
+/// `@Win32Runtime.EventSubscription`.
+pub fn EventRegistration::to_event_subscription(
+  self : EventRegistration,
+) -> @Win32Runtime.EventSubscription {
+  @Win32Runtime.EventSubscription::new(self.token.to_int64(), fn(_tok) {
     self.remove() catch {
       _ => ()
     }

@@ -329,3 +329,99 @@ pub fn system_times() -> SystemTimes raise @Win32Runtime.Win32Failure {
 pub fn system_times() -> SystemTimes raise @Win32Runtime.Win32Failure {
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }
+
+///|
+/// Open an existing process (`OpenProcess`) as an RAII `OwnedHandle`.
+/// Default access is `PROCESS_SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION` (`0x00101000`).
+#cfg(platform="windows")
+pub fn open_process_owned(
+  pid : UInt32,
+  desired_access? : UInt32 = 0x00101000U,
+  inherit_handle? : Bool = false,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  let raw = open_process(desired_access, if inherit_handle { 1 } else { 0 }, pid)
+  @Win32Runtime.OwnedHandle::from_raw_checked(raw)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn open_process_owned(
+  pid : UInt32,
+  desired_access? : UInt32 = 0x00101000U,
+  inherit_handle? : Bool = false,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  ignore(pid)
+  ignore(desired_access)
+  ignore(inherit_handle)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Open the access token associated with `process` (`OpenProcessToken`) as an
+/// RAII `OwnedHandle`. Default access is `TOKEN_QUERY` (`0x0008`).
+#cfg(platform="windows")
+pub fn open_process_token_owned(
+  process : @Win32Runtime.OwnedHandle,
+  desired_access? : UInt32 = 0x0008U,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  let out = Bytes::make(8, 0)
+  defer @Win32Runtime.keep_alive(out)
+  @Win32Runtime.check_win32_bool(
+    open_process_token(process.raw(), desired_access, out),
+  )
+  @Win32Runtime.OwnedHandle::from_raw_checked(@Win32Runtime.read_u64_le(out, 0))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn open_process_token_owned(
+  process : @Win32Runtime.OwnedHandle,
+  desired_access? : UInt32 = 0x0008U,
+) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
+  ignore(process)
+  ignore(desired_access)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Query the priority class of `process` (`GetPriorityClass`), raising on failure.
+#cfg(platform="windows")
+pub fn process_priority_class(
+  process : @Win32Runtime.OwnedHandle,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
+  let cls = get_priority_class(process.raw())
+  if cls == 0U {
+    @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+  }
+  cls
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn process_priority_class(
+  process : @Win32Runtime.OwnedHandle,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(process)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Set the priority class of `process` (`SetPriorityClass`), raising on failure.
+#cfg(platform="windows")
+pub fn set_process_priority_class(
+  process : @Win32Runtime.OwnedHandle,
+  priority_class : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(set_priority_class(process.raw(), priority_class))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn set_process_priority_class(
+  process : @Win32Runtime.OwnedHandle,
+  priority_class : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(process)
+  ignore(priority_class)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}

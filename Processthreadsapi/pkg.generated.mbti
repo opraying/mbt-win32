@@ -92,9 +92,17 @@ pub fn free_tls(UInt32) -> Result[Unit, UInt32]
 
 pub fn get_exit_code_process(@Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure
 
+pub fn open_process_owned(UInt32, desired_access? : UInt32, inherit_handle? : Bool) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn open_process_token_owned(@Win32Runtime.OwnedHandle, desired_access? : UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
 pub fn process_id(UInt64) -> UInt32
 
+pub fn process_priority_class(@Win32Runtime.OwnedHandle) -> UInt32 raise @Win32Runtime.Win32Failure
+
 pub fn run_command_capture(String) -> (Int32, Bytes) raise @Win32Runtime.Win32Failure
+
+pub fn set_process_priority_class(@Win32Runtime.OwnedHandle, UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 #deprecated
 pub fn set_tls(UInt32, UInt64) -> Result[Unit, UInt32]

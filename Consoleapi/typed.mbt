@@ -170,3 +170,65 @@ pub fn try_set_console_ctrl_handler(handler_routine : UInt64, add : Int32) -> Re
   ignore(add)
   Ok(())
 }
+
+///|
+/// Writes `text` (as UTF-16 code units) to `console_output` via `WriteConsoleW`
+/// and returns the number of UTF-16 code units written.
+#cfg(platform="windows")
+pub fn write_console_text(
+  console_output : @Win32Runtime.OwnedHandle,
+  text : String,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
+  write_console(console_output, text, text.length().reinterpret_as_uint())
+}
+
+///|
+/// Writes `text` to `console_output`.
+#cfg(not(platform="windows"))
+pub fn write_console_text(
+  console_output : @Win32Runtime.OwnedHandle,
+  text : String,
+) -> UInt32 raise @Win32Runtime.Win32Failure {
+  ignore(console_output)
+  ignore(text)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Reads up to `max_chars` UTF-16 code units from `console_input` via
+/// `ReadConsoleW` and returns the decoded `String`.
+#cfg(platform="windows")
+pub fn read_console_text(
+  console_input : @Win32Runtime.OwnedHandle,
+  max_chars? : UInt32 = 4096U,
+  input_control? : UInt64 = 0UL,
+) -> String raise @Win32Runtime.Win32Failure {
+  if max_chars == 0U {
+    return ""
+  }
+  let cap = max_chars.reinterpret_as_int()
+  let buf = FixedArray::make(cap * 2, b'\x00')
+  defer @Win32Runtime.keep_alive_fixed(buf)
+  let read = read_console(
+    console_input,
+    @Win32Runtime.fixed_bytes_ptr(buf),
+    max_chars,
+    input_control~,
+  )
+  let raw = Bytes::makei(read.reinterpret_as_int() * 2, i => buf[i])
+  @Win32Runtime.from_wide_slice(raw, read.reinterpret_as_int())
+}
+
+///|
+/// Reads up to `max_chars` UTF-16 code units from `console_input`.
+#cfg(not(platform="windows"))
+pub fn read_console_text(
+  console_input : @Win32Runtime.OwnedHandle,
+  max_chars? : UInt32 = 4096U,
+  input_control? : UInt64 = 0UL,
+) -> String raise @Win32Runtime.Win32Failure {
+  ignore(console_input)
+  ignore(max_chars)
+  ignore(input_control)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}

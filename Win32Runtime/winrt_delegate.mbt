@@ -167,3 +167,23 @@ pub fn WinRtDelegate::ref_count(self : WinRtDelegate) -> Int {
     winrt_ev_refs_ffi(self.com.raw())
   }
 }
+
+///|
+/// Subscribe a typed-IID WinRT/COM event handler (`add_*(delegate)` -> `Int64`
+/// token, `remove_*(token)`), returning an idempotent `EventSubscription` that
+/// always revokes the token and closes the delegate on `unsubscribe()` (or
+/// closes the delegate cleanly if `attach` raises).
+pub fn WinRtDelegate::subscribe_token(
+  iid : Guid,
+  handler : DelegateHandler,
+  attach : (ComPtr) -> Int64 raise Win32Failure,
+  revoke : (Int64) -> Unit,
+) -> EventSubscription raise Win32Failure {
+  let delegate = WinRtDelegate::new(iid, handler)
+  errdefer delegate.close()
+  let token = attach(delegate.com())
+  EventSubscription::new(token, fn(tok) {
+    defer delegate.close()
+    revoke(tok)
+  })
+}

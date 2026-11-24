@@ -160,3 +160,97 @@ pub fn try_load_resource(h_module : UInt64, h_res_info : UInt64) -> Result[UInt6
   ignore(h_res_info)
   Ok(0UL)
 }
+
+///|
+/// Load DLL or executable module `lib_file_name` (`LoadLibraryExW`).
+pub fn load_library(
+  lib_file_name : String,
+  flags? : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  load_library_ex(lib_file_name, flags~)
+}
+
+///|
+/// Decrement the reference count of loaded module `h_module` (`FreeLibrary`).
+#cfg(platform="windows")
+pub fn free_library_checked(
+  h_module : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_win32_bool(free_library(h_module))
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn free_library_checked(
+  h_module : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(h_module)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Load `lib_file_name`, invoke `f(h_module)`, and always call `FreeLibrary`
+/// on exit.
+#cfg(platform="windows")
+pub fn[R] with_library(
+  lib_file_name : String,
+  f : (UInt64) -> R raise @Win32Runtime.Win32Failure,
+  flags? : UInt32 = 0U,
+) -> R raise @Win32Runtime.Win32Failure {
+  let h = load_library_ex(lib_file_name, flags~)
+  defer ignore(free_library(h))
+  f(h)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn[R] with_library(
+  lib_file_name : String,
+  f : (UInt64) -> R raise @Win32Runtime.Win32Failure,
+  flags? : UInt32 = 0U,
+) -> R raise @Win32Runtime.Win32Failure {
+  ignore(lib_file_name)
+  ignore(f)
+  ignore(flags)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Retrieve the full path of loaded module `h_module` (or the current
+/// executable when `h_module == 0UL`) via `GetModuleFileNameW`.
+#cfg(platform="windows")
+pub fn module_file_name(
+  h_module? : UInt64 = 0UL,
+) -> String raise @Win32Runtime.Win32Failure {
+  let mut cap = 260
+  for _attempt in 0..<6 {
+    let buf = FixedArray::make(cap * 2, b'\x00')
+    defer @Win32Runtime.keep_alive_fixed(buf)
+    let n = get_module_file_name_w(
+      h_module,
+      @Win32Runtime.fixed_bytes_ptr(buf),
+      cap.reinterpret_as_uint(),
+    )
+    if n == 0U {
+      @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
+    }
+    let err = @Win32Runtime.get_last_error()
+    if n.reinterpret_as_int() >= cap && err == 122U {
+      // ERROR_INSUFFICIENT_BUFFER
+      cap = cap * 2
+      continue
+    }
+    let raw = Bytes::makei(n.reinterpret_as_int() * 2, i => buf[i])
+    return @Win32Runtime.from_wide_slice(raw, n.reinterpret_as_int())
+  }
+  @Win32Runtime.raise_win32_error(122U) // ERROR_INSUFFICIENT_BUFFER
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn module_file_name(
+  h_module? : UInt64 = 0UL,
+) -> String raise @Win32Runtime.Win32Failure {
+  ignore(h_module)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}

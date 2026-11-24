@@ -169,7 +169,11 @@ pub fn encode_notify_icon_data_w(UInt64, UInt32, UInt32, callback_message? : UIn
 
 pub fn extract_icon(String, UInt32) -> UInt64
 
+pub fn extract_icon_checked(String, icon_index? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
 pub fn find_executable(String, FixedArray[Byte], directory? : String) -> UInt64
+
+pub fn find_executable_path(String, directory? : String) -> String raise @Win32Runtime.Win32Failure
 
 pub fn load_icon_from_file(String, width? : Int32, height? : Int32) -> UInt64 raise @Win32Runtime.Win32Failure
 
@@ -181,7 +185,11 @@ pub fn sh_empty_recycle_bin(hwnd? : UInt64, root_path? : String, flags? : UInt32
 
 pub fn shell_about(String, hwnd? : UInt64, other_stuff? : String, icon? : UInt64) -> Int32
 
+pub fn shell_about_checked(String, hwnd? : UInt64, other_stuff? : String, icon? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
 pub fn shell_execute(String, Int32, hwnd? : UInt64, operation? : String, parameters? : String, directory? : String) -> UInt64
+
+pub fn shell_execute_checked(String, show_cmd? : Int32, hwnd? : UInt64, operation? : String, parameters? : String, directory? : String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn show_tray_popup_menu(UInt64, UInt64, x? : Int32, y? : Int32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 

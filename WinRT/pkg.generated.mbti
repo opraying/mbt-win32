@@ -258,6 +258,7 @@ pub fn EventRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn EventRegistration::subscribe(@Win32Runtime.Guid, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
 pub fn EventRegistration::subscribe_event_handler(String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
 pub fn EventRegistration::subscribe_typed(String, String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::to_event_subscription(Self) -> @Win32Runtime.EventSubscription
 pub fn EventRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
 pub fn EventRegistration::token(Self) -> EventRegistrationToken
 
@@ -301,6 +302,7 @@ pub struct MapChangedRegistration {
 }
 pub fn MapChangedRegistration::registration_token(Self) -> EventRegistrationToken
 pub fn MapChangedRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MapChangedRegistration::to_event_subscription(Self) -> @Win32Runtime.EventSubscription
 pub fn MapChangedRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
 pub fn MapChangedRegistration::token(Self) -> Int64
 

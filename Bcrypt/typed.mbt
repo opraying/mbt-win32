@@ -343,9 +343,9 @@ pub fn random_bytes(n : Int) -> Bytes raise @Win32Runtime.Win32Failure {
 /// One-shot digest: `BCryptOpenAlgorithmProvider(alg_id)` + `BCryptHash` + close.
 /// `digest_len` must match the algorithm (e.g. 32 for `"SHA256"`).
 #cfg(platform="windows")
-pub fn hash_bytes(
+pub fn hash_bytes_view(
   alg_id : String,
-  data : Bytes,
+  data : BytesView,
   digest_len : Int,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let ph = Bytes::make(8, 0)
@@ -359,13 +359,19 @@ pub fn hash_bytes(
   }
   let out = Bytes::make(digest_len, 0)
   defer @Win32Runtime.keep_alive(out)
-  defer @Win32Runtime.keep_alive(data)
+  let raw = data.data()
+  defer @Win32Runtime.keep_alive(raw)
+  let data_ptr = if data.length() == 0 {
+    @Win32Runtime.bytes_ptr(raw)
+  } else {
+    @Win32Runtime.ptr_offset(@Win32Runtime.bytes_ptr(raw), data.start_offset())
+  }
   check_ntstatus(
     b_crypt_hash_sys(
       h_alg,
       @Win32Runtime.null_ptr(),
       0U,
-      @Win32Runtime.bytes_ptr(data),
+      data_ptr,
       data.length().reinterpret_as_uint(),
       @Win32Runtime.bytes_ptr(out),
       digest_len.reinterpret_as_uint(),
@@ -376,9 +382,9 @@ pub fn hash_bytes(
 
 ///|
 #cfg(not(platform="windows"))
-pub fn hash_bytes(
+pub fn hash_bytes_view(
   alg_id : String,
-  data : Bytes,
+  data : BytesView,
   digest_len : Int,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(alg_id)
@@ -386,6 +392,16 @@ pub fn hash_bytes(
   ignore(digest_len)
   check_ntstatus(0xC00000BBU)
   Bytes::make(0, 0)
+}
+
+///|
+/// One-shot cryptographic digest (`Bytes` convenience wrapper).
+pub fn hash_bytes(
+  alg_id : String,
+  data : Bytes,
+  digest_len : Int,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  hash_bytes_view(alg_id, data[:], digest_len)
 }
 
 ///|
@@ -398,6 +414,12 @@ pub fn sha1(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
 /// SHA-256 digest (32 bytes) via CNG.
 pub fn sha256(data : Bytes) -> Bytes raise @Win32Runtime.Win32Failure {
   hash_bytes("SHA256", data, 32)
+}
+
+///|
+/// SHA-256 digest (32 bytes) over a `BytesView` slice via CNG.
+pub fn sha256_view(data : BytesView) -> Bytes raise @Win32Runtime.Win32Failure {
+  hash_bytes_view("SHA256", data, 32)
 }
 
 ///|
@@ -430,14 +452,14 @@ fn open_alg_raising(
 }
 
 ///|
-/// One-shot keyed digest: `BCryptOpenAlgorithmProvider(alg_id,
+/// One-shot keyed digest over byte slices: `BCryptOpenAlgorithmProvider(alg_id,
 /// BCRYPT_ALG_HANDLE_HMAC_FLAG)` + `BCryptHash(secret = key)` + close.
 /// `digest_len` must match the hash (32 for `"SHA256"`).
 #cfg(platform="windows")
-pub fn hmac_bytes(
+pub fn hmac_bytes_view(
   alg_id : String,
-  key : Bytes,
-  data : Bytes,
+  key : BytesView,
+  data : BytesView,
   digest_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let h_alg = open_alg_raising(alg_id, BCRYPT_ALG_HANDLE_HMAC_FLAG)
@@ -446,14 +468,26 @@ pub fn hmac_bytes(
   }
   let out = Bytes::make(digest_len, 0)
   defer @Win32Runtime.keep_alive(out)
-  defer @Win32Runtime.keep_alive(key)
-  defer @Win32Runtime.keep_alive(data)
+  let raw_key = key.data()
+  let raw_data = data.data()
+  defer @Win32Runtime.keep_alive(raw_key)
+  defer @Win32Runtime.keep_alive(raw_data)
+  let key_ptr = if key.length() == 0 {
+    @Win32Runtime.bytes_ptr(raw_key)
+  } else {
+    @Win32Runtime.ptr_offset(@Win32Runtime.bytes_ptr(raw_key), key.start_offset())
+  }
+  let data_ptr = if data.length() == 0 {
+    @Win32Runtime.bytes_ptr(raw_data)
+  } else {
+    @Win32Runtime.ptr_offset(@Win32Runtime.bytes_ptr(raw_data), data.start_offset())
+  }
   check_ntstatus(
     b_crypt_hash_sys(
       h_alg,
-      @Win32Runtime.bytes_ptr(key),
+      key_ptr,
       key.length().reinterpret_as_uint(),
-      @Win32Runtime.bytes_ptr(data),
+      data_ptr,
       data.length().reinterpret_as_uint(),
       @Win32Runtime.bytes_ptr(out),
       digest_len.reinterpret_as_uint(),
@@ -464,10 +498,10 @@ pub fn hmac_bytes(
 
 ///|
 #cfg(not(platform="windows"))
-pub fn hmac_bytes(
+pub fn hmac_bytes_view(
   alg_id : String,
-  key : Bytes,
-  data : Bytes,
+  key : BytesView,
+  data : BytesView,
   digest_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(alg_id)
@@ -477,6 +511,17 @@ pub fn hmac_bytes(
   let _ = BCRYPT_ALG_HANDLE_HMAC_FLAG
   check_ntstatus(0xC00000BBU)
   Bytes::make(0, 0)
+}
+
+///|
+/// One-shot keyed digest (`Bytes` convenience wrapper).
+pub fn hmac_bytes(
+  alg_id : String,
+  key : Bytes,
+  data : Bytes,
+  digest_len : Int32,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  hmac_bytes_view(alg_id, key[:], data[:], digest_len)
 }
 
 ///|
@@ -498,6 +543,15 @@ pub fn hmac_sha256(
 }
 
 ///|
+/// HMAC-SHA256 (32 bytes) over `BytesView` slices via CNG.
+pub fn hmac_sha256_view(
+  key : BytesView,
+  data : BytesView,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  hmac_bytes_view("SHA256", key, data, 32)
+}
+
+///|
 /// HMAC-SHA384 (48 bytes) via CNG.
 pub fn hmac_sha384(
   key : Bytes,
@@ -516,11 +570,11 @@ pub fn hmac_sha512(
 }
 
 ///|
-/// PBKDF2-HMAC-SHA256 (`BCryptDeriveKeyPBKDF2`).
+/// PBKDF2-HMAC-SHA256 (`BCryptDeriveKeyPBKDF2`) over `BytesView` slices.
 #cfg(platform="windows")
-pub fn pbkdf2_hmac_sha256(
-  password : Bytes,
-  salt : Bytes,
+pub fn pbkdf2_hmac_sha256_view(
+  password : BytesView,
+  salt : BytesView,
   iterations : UInt64,
   key_len : Int,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
@@ -535,8 +589,10 @@ pub fn pbkdf2_hmac_sha256(
     let _ = b_crypt_close_algorithm_provider_sys(h_alg, 0U)
   }
   let out = FixedArray::make(key_len, b'\x00')
-  defer @Win32Runtime.keep_alive(password)
-  defer @Win32Runtime.keep_alive(salt)
+  let raw_pw = password.data()
+  let raw_salt = salt.data()
+  defer @Win32Runtime.keep_alive(raw_pw)
+  defer @Win32Runtime.keep_alive(raw_salt)
   b_crypt_derive_key_pbkdf2(
     h_alg,
     password.length().reinterpret_as_uint(),
@@ -547,12 +603,18 @@ pub fn pbkdf2_hmac_sha256(
     pb_password=if password.length() == 0 {
       0UL
     } else {
-      @Win32Runtime.bytes_ptr(password)
+      @Win32Runtime.ptr_offset(
+        @Win32Runtime.bytes_ptr(raw_pw),
+        password.start_offset(),
+      )
     },
     pb_salt=if salt.length() == 0 {
       0UL
     } else {
-      @Win32Runtime.bytes_ptr(salt)
+      @Win32Runtime.ptr_offset(
+        @Win32Runtime.bytes_ptr(raw_salt),
+        salt.start_offset(),
+      )
     },
   )
   Bytes::from_array(out)
@@ -560,9 +622,9 @@ pub fn pbkdf2_hmac_sha256(
 
 ///|
 #cfg(not(platform="windows"))
-pub fn pbkdf2_hmac_sha256(
-  password : Bytes,
-  salt : Bytes,
+pub fn pbkdf2_hmac_sha256_view(
+  password : BytesView,
+  salt : BytesView,
   iterations : UInt64,
   key_len : Int,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
@@ -572,6 +634,17 @@ pub fn pbkdf2_hmac_sha256(
   ignore(key_len)
   check_ntstatus(0xC00000BBU)
   Bytes::make(0, 0)
+}
+
+///|
+/// PBKDF2-HMAC-SHA256 (`BCryptDeriveKeyPBKDF2`, `Bytes` convenience wrapper).
+pub fn pbkdf2_hmac_sha256(
+  password : Bytes,
+  salt : Bytes,
+  iterations : UInt64,
+  key_len : Int,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  pbkdf2_hmac_sha256_view(password[:], salt[:], iterations, key_len)
 }
 
 ///|

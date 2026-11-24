@@ -372,3 +372,55 @@ pub fn on_timeout(
     fn() { entry.active },
   )
 }
+
+///|
+/// Handle to a token-keyed COM/WinRT event registration; `unsubscribe()`
+/// invokes `revoke(token)` at most once (idempotent).
+pub struct EventSubscription {
+  priv token_val : Int64
+  priv mut revoke_fn : ((Int64) -> Unit)?
+}
+
+///|
+/// Create an `EventSubscription` wrapping `token` and `revoke(token)`.
+pub fn EventSubscription::new(
+  token : Int64,
+  revoke : (Int64) -> Unit,
+) -> EventSubscription {
+  { token_val: token, revoke_fn: Some(revoke) }
+}
+
+///|
+/// Raw registration token passed to `EventSubscription::new`.
+pub fn EventSubscription::token(self : EventSubscription) -> Int64 {
+  self.token_val
+}
+
+///|
+/// `true` until `unsubscribe()` has run.
+pub fn EventSubscription::is_active(self : EventSubscription) -> Bool {
+  self.revoke_fn is Some(_)
+}
+
+///|
+/// Invoke `revoke(token)` once to detach the registration (idempotent).
+pub fn EventSubscription::unsubscribe(self : EventSubscription) -> Unit {
+  match self.revoke_fn {
+    Some(f) => {
+      self.revoke_fn = None
+      f(self.token_val)
+    }
+    None => ()
+  }
+}
+
+///|
+/// Convert this `EventSubscription` into a generic `Subscription`.
+pub fn EventSubscription::to_subscription(
+  self : EventSubscription,
+) -> Subscription {
+  Subscription::with_active(
+    fn() { self.unsubscribe() },
+    fn() { self.is_active() },
+  )
+}

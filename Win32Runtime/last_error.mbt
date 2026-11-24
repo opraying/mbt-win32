@@ -117,3 +117,13 @@ pub fn expect_bool(ok : Int32, what : String) -> Bool {
   }
   good
 }
+
+///|
+extern "C" fn win32_exit_process_ffi(code : Int32) -> Unit = "win32_exit_process"
+
+///|
+/// Immediately terminate the current process with exit status `code`
+/// (`ExitProcess` on Windows, `exit` on POSIX hosts).
+pub fn exit_process(code : Int32) -> Unit {
+  win32_exit_process_ffi(code)
+}

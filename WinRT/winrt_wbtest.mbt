@@ -239,5 +239,7 @@ test "WinRT Stage 3 FileAttributes BitXOr/without and IVector_String query_as/_[
     attrs.without(@Windows_Storage.FileAttributes::read_only()),
     @Windows_Storage.FileAttributes::archive(),
   )
+  let _ : (MapChangedRegistration) -> @Win32Runtime.EventSubscription = MapChangedRegistration::to_event_subscription
+  let _ : (EventRegistration) -> @Win32Runtime.EventSubscription = EventRegistration::to_event_subscription
   run_winrt_stage3_platform()
 }

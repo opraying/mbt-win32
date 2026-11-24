@@ -70,14 +70,20 @@ pub fn generate_symmetric_key(UInt64, Bytes, UInt64, UInt32, UInt64, UInt32, UIn
 
 pub fn hash_bytes(String, Bytes, Int32) -> Bytes raise @Win32Runtime.Win32Failure
 
+pub fn hash_bytes_view(String, BytesView, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
 #deprecated
 pub fn hash_once(UInt64, UInt64, UInt32, UInt64, UInt32, UInt64, UInt32) -> Result[Unit, UInt32]
 
 pub fn hmac_bytes(String, Bytes, Bytes, Int32) -> Bytes raise @Win32Runtime.Win32Failure
 
+pub fn hmac_bytes_view(String, BytesView, BytesView, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
 pub fn hmac_sha1(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn hmac_sha256(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_sha256_view(BytesView, BytesView) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn hmac_sha384(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
 
@@ -91,6 +97,8 @@ pub fn open_algorithm(Bytes, UInt32) -> Result[UInt64, UInt32]
 
 pub fn pbkdf2_hmac_sha256(Bytes, Bytes, UInt64, Int32) -> Bytes raise @Win32Runtime.Win32Failure
 
+pub fn pbkdf2_hmac_sha256_view(BytesView, BytesView, UInt64, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
 pub fn random_bytes(Int32) -> Bytes raise @Win32Runtime.Win32Failure
 
 #deprecated
@@ -102,6 +110,8 @@ pub fn set_property(UInt64, UInt64, UInt64, UInt32, UInt32) -> Result[Unit, UInt
 pub fn sha1(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn sha256(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn sha256_view(BytesView) -> Bytes raise @Win32Runtime.Win32Failure
 
 pub fn sha384(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
 

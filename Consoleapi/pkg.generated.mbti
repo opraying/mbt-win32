@@ -60,6 +60,8 @@ pub fn output_cp() -> UInt32
 
 pub fn read_console(@Win32Runtime.OwnedHandle, UInt64, UInt32, input_control? : UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
 
+pub fn read_console_text(@Win32Runtime.OwnedHandle, max_chars? : UInt32, input_control? : UInt64) -> String raise @Win32Runtime.Win32Failure
+
 pub fn set_console_ctrl_handler(UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn set_console_mode(@Win32Runtime.OwnedHandle, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -84,9 +86,22 @@ pub fn try_write_console_w(UInt64, UInt64, UInt32, UInt64, UInt64) -> Result[Uni
 
 pub fn write_console(@Win32Runtime.OwnedHandle, String, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
 
+pub fn write_console_text(@Win32Runtime.OwnedHandle, String) -> UInt32 raise @Win32Runtime.Win32Failure
+
 // Errors
 
 // Types and methods
+type ConPtyHandle
+
+pub struct PseudoConsole {
+  // private fields
+}
+pub fn PseudoConsole::close(Self) -> Unit
+pub fn PseudoConsole::create(cols~ : Int32, rows~ : Int32) -> Self raise @Win32Runtime.Win32Failure
+pub fn PseudoConsole::hpcon(Self) -> Int64
+pub fn PseudoConsole::read(Self, FixedArray[Byte]) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PseudoConsole::resize(Self, cols~ : Int32, rows~ : Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PseudoConsole::write(Self, BytesView) -> Int32 raise @Win32Runtime.Win32Failure
 
 // Type aliases
 

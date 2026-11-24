@@ -106,3 +106,60 @@ test "subclassproc 6-arg dispatch, default fallback, and unregister" {
   unregister_subclassproc(hwnd, sub_id)
   assert_eq(registered_subclassproc_count(), before)
 }
+
+///|
+test "EventSubscription idempotent unsubscribe and to_subscription" {
+  let revoked : Array[Int64] = []
+  let sub = EventSubscription::new(77L, fn(tok) { revoked.push(tok) })
+  assert_eq(sub.token(), 77L)
+  assert_true(sub.is_active())
+  sub.unsubscribe()
+  assert_false(sub.is_active())
+  assert_eq(revoked, [77L])
+  sub.unsubscribe()
+  assert_eq(revoked, [77L])
+
+  let revoked2 : Array[Int64] = []
+  let sub2 = EventSubscription::new(88L, fn(tok) { revoked2.push(tok) })
+  let base = sub2.to_subscription()
+  base.cancel()
+  base.cancel()
+  assert_false(sub2.is_active())
+  assert_eq(revoked2, [88L])
+}
+
+///|
+test "WinRtDelegate::subscribe_token lifecycle and error rollback" {
+  let _ : (Int32) -> Unit = exit_process
+  let revoked : Array[Int64] = []
+  let iid = iid_iunknown()
+  let sub = WinRtDelegate::subscribe_token(
+    iid,
+    fn(_a, _b) { 0 },
+    fn(_com) { 99L },
+    fn(tok) { revoked.push(tok) },
+  )
+  assert_eq(sub.token(), 99L)
+  assert_true(sub.is_active())
+  sub.unsubscribe()
+  assert_false(sub.is_active())
+  assert_eq(revoked, [99L])
+  sub.unsubscribe()
+  assert_eq(revoked, [99L])
+
+  let failed = try {
+    ignore(
+      WinRtDelegate::subscribe_token(
+        iid,
+        fn(_a, _b) { 0 },
+        fn(_com) raise Win32Failure { raise_hresult(-2147467259) },
+        fn(tok) { revoked.push(tok) },
+      ),
+    )
+    false
+  } catch {
+    e => e.code() == 0x80004005U
+  }
+  assert_true(failed)
+  assert_eq(revoked, [99L])
+}

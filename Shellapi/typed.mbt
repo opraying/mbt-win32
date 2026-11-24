@@ -226,3 +226,138 @@ pub fn split_command_line(cmdline : String) -> Array[String] raise @Win32Runtime
   ignore(cmdline)
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }
+
+///|
+/// Launches or opens `file` using `ShellExecuteW`, raising `Win32Failure`
+/// when the returned instance value is `<= 32`.
+#cfg(platform="windows")
+pub fn shell_execute_checked(
+  file : String,
+  show_cmd? : Int32 = 1,
+  hwnd? : UInt64 = 0UL,
+  operation? : String,
+  parameters? : String,
+  directory? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let rc = shell_execute(
+    file,
+    show_cmd,
+    hwnd~,
+    operation?,
+    parameters?,
+    directory?,
+  )
+  if rc <= 32UL {
+    let err = @Win32Runtime.get_last_error()
+    let code = if err != 0U { err } else { rc.to_uint() }
+    @Win32Runtime.raise_win32_error(code)
+  }
+}
+
+///|
+/// Launches or opens `file` using `ShellExecuteW`.
+#cfg(not(platform="windows"))
+pub fn shell_execute_checked(
+  file : String,
+  show_cmd? : Int32 = 1,
+  hwnd? : UInt64 = 0UL,
+  operation? : String,
+  parameters? : String,
+  directory? : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(file)
+  ignore(show_cmd)
+  ignore(hwnd)
+  ignore(operation)
+  ignore(parameters)
+  ignore(directory)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Resolves the executable associated with `file` using `FindExecutableW`.
+#cfg(platform="windows")
+pub fn find_executable_path(
+  file : String,
+  directory? : String,
+) -> String raise @Win32Runtime.Win32Failure {
+  let buf = FixedArray::make(522, b'\x00')
+  let rc = find_executable(file, buf, directory?)
+  if rc <= 32UL {
+    let err = @Win32Runtime.get_last_error()
+    let code = if err != 0U { err } else { rc.to_uint() }
+    @Win32Runtime.raise_win32_error(code)
+  }
+  @Win32Runtime.from_wide_fixed(buf)
+}
+
+///|
+/// Resolves the executable associated with `file` using `FindExecutableW`.
+#cfg(not(platform="windows"))
+pub fn find_executable_path(
+  file : String,
+  directory? : String,
+) -> String raise @Win32Runtime.Win32Failure {
+  ignore(file)
+  ignore(directory)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Extracts an icon handle from `exe_file_name` via `ExtractIconW`, raising
+/// `Win32Failure` when no icon handle is returned.
+#cfg(platform="windows")
+pub fn extract_icon_checked(
+  exe_file_name : String,
+  icon_index? : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  let hicon = extract_icon(exe_file_name, icon_index)
+  if hicon == 0UL || hicon == 1UL {
+    let err = @Win32Runtime.get_last_error()
+    let code = if err != 0U { err } else { 2U } // ERROR_FILE_NOT_FOUND
+    @Win32Runtime.raise_win32_error(code)
+  }
+  hicon
+}
+
+///|
+/// Extracts an icon handle from `exe_file_name` via `ExtractIconW`.
+#cfg(not(platform="windows"))
+pub fn extract_icon_checked(
+  exe_file_name : String,
+  icon_index? : UInt32 = 0U,
+) -> UInt64 raise @Win32Runtime.Win32Failure {
+  ignore(exe_file_name)
+  ignore(icon_index)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+/// Displays the standard Windows `ShellAboutW` dialog, raising `Win32Failure`
+/// if it fails.
+#cfg(platform="windows")
+pub fn shell_about_checked(
+  app : String,
+  hwnd? : UInt64 = 0UL,
+  other_stuff? : String,
+  icon? : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let ok = shell_about(app, hwnd~, other_stuff?, icon~)
+  @Win32Runtime.check_win32_bool(ok)
+}
+
+///|
+/// Displays the standard Windows `ShellAboutW` dialog.
+#cfg(not(platform="windows"))
+pub fn shell_about_checked(
+  app : String,
+  hwnd? : UInt64 = 0UL,
+  other_stuff? : String,
+  icon? : UInt64 = 0UL,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(app)
+  ignore(hwnd)
+  ignore(other_stuff)
+  ignore(icon)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
