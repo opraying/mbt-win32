@@ -5,6 +5,7 @@ pub struct TranslationConfig {
   mut rdl : String
   mut winmd : String
   mut stub : String
+  mut arch : Int
   allowlist : Array[String]
   constants : Array[String]
   enums : Array[String]
@@ -76,6 +77,7 @@ fn empty_config() -> TranslationConfig {
     rdl: "",
     winmd: "",
     stub: "",
+    arch: 0,
     allowlist: [],
     constants: [],
     enums: [],
@@ -236,6 +238,8 @@ pub fn parse_config(text : String) -> TranslationConfig {
             cfg.winmd = unquote(v)
           } else if k == "stub" {
             cfg.stub = unquote(v)
+          } else if k == "arch" {
+            cfg.arch = parse_arch_mask(unquote(v))
           }
         } else if section == "allowlist" {
           if v == "true" || v == "True" {

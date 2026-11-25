@@ -2,6 +2,14 @@
 package "opraying/win32/Win32Tools"
 
 // Values
+pub const ARCH_ARM64 : Int32 = 4
+
+pub const ARCH_DEFAULT : Int32 = 2
+
+pub const ARCH_X64 : Int32 = 2
+
+pub const ARCH_X86 : Int32 = 1
+
 pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
 pub const EMIT_SCHEMA : String = "29"
@@ -102,7 +110,7 @@ pub fn infer_required_crates_for_pkg(String, Map[String, TranslationConfig]) -> 
 
 pub fn ir_cache_enabled() -> Bool
 
-pub fn ir_cache_path(String, Array[String], String, consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String]) -> String
+pub fn ir_cache_path(String, Array[String], String, consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String], arch? : Int32) -> String
 
 pub fn ir_cache_reset_stats() -> Unit
 
@@ -156,6 +164,8 @@ pub fn package_readme(String, String) -> String
 
 pub fn param_arg_name(ParamIr, Int32) -> String
 
+pub fn parse_arch_mask(String) -> Int32
+
 pub fn parse_config(String) -> TranslationConfig
 
 pub fn parse_min_build(String) -> Result[Int32, String]
@@ -175,6 +185,8 @@ pub fn read_generated_mbt(String, TranslationConfig) -> String
 pub fn read_utf8_file(String) -> Result[String, String]
 
 pub fn report_pkg_deps(String, Map[String, TranslationConfig]) -> Unit
+
+pub fn resolve_arch_mask(TranslationConfig, cli_arch? : Int32) -> Int32
 
 pub fn sanitize_param_name(String) -> String
 
@@ -208,9 +220,9 @@ pub fn win32_summary(String) -> String
 
 pub fn windows_release_name(Int32) -> String
 
-pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String]) -> String
+pub fn winmd_ir_json(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String], arch? : Int32) -> String
 
-pub fn winmd_ir_wir(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String]) -> Bytes
+pub fn winmd_ir_wir(String, Array[String], consts? : Array[String], enums? : Array[String], ifaces? : Array[String], layouts? : Array[String], closure_depth? : Int32, guids? : Array[String], pkeys? : Array[String], arch? : Int32) -> Bytes
 
 pub fn winrt_class_accessor(String, String) -> String
 
@@ -412,6 +424,7 @@ pub struct TranslationConfig {
   mut rdl : String
   mut winmd : String
   mut stub : String
+  mut arch : Int32
   allowlist : Array[String]
   constants : Array[String]
   enums : Array[String]

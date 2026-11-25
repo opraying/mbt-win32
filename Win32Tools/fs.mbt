@@ -40,6 +40,7 @@ extern "C" fn win32_winmd_ir_json(
   closure_depth : Int,
   guid_csv : String,
   pkey_csv : String,
+  arch_mask : Int,
 ) -> String = "win32_winmd_ir_json"
 
 ///|
@@ -55,6 +56,7 @@ extern "C" fn win32_winmd_ir_wir(
   closure_depth : Int,
   guid_csv : String,
   pkey_csv : String,
+  arch_mask : Int,
 ) -> Bytes = "win32_winmd_ir_wir"
 
 ///|
@@ -151,6 +153,7 @@ pub fn winmd_ir_json(
   closure_depth? : Int = 0,
   guids? : Array[String] = [],
   pkeys? : Array[String] = [],
+  arch? : Int = ARCH_DEFAULT,
 ) -> String {
   win32_winmd_ir_json(
     path,
@@ -162,6 +165,7 @@ pub fn winmd_ir_json(
     closure_depth,
     allow_csv(guids),
     allow_csv(pkeys),
+    arch,
   )
 }
 
@@ -176,6 +180,7 @@ pub fn winmd_ir_wir(
   closure_depth? : Int = 0,
   guids? : Array[String] = [],
   pkeys? : Array[String] = [],
+  arch? : Int = ARCH_DEFAULT,
 ) -> Bytes {
   win32_winmd_ir_wir(
     path,
@@ -187,6 +192,7 @@ pub fn winmd_ir_wir(
     closure_depth,
     allow_csv(guids),
     allow_csv(pkeys),
+    arch,
   )
 }
 

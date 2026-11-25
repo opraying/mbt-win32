@@ -60,7 +60,28 @@ fn print_stage_timing(pkg : String) -> Unit {
 /// Cold path (today): winmd → JSON string → `from_winmd_json_fast` (still JSON),
 /// then store WIR2. When MethodDef lands `win32_winmd_ir_wir`, prefer Bytes WIR2
 /// before JSON.
+let cli_arch_override : Array[Int] = [0]
+
+///|
+pub fn resolve_arch_mask(cfg : TranslationConfig, cli_arch? : Int = 0) -> Int {
+  if cli_arch > 0 {
+    return cli_arch
+  }
+  if cfg.arch > 0 {
+    return cfg.arch
+  }
+  match @env.get_env_var("WIN32_ARCH") {
+    Some(v) => {
+      let parsed = parse_arch_mask(v)
+      if parsed > 0 { parsed } else { ARCH_DEFAULT }
+    }
+    None => ARCH_DEFAULT
+  }
+}
+
+///|
 fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
+  let arch = resolve_arch_mask(cfg, cli_arch=cli_arch_override[0])
   let winmd_path = if cfg.winmd.is_empty() {
     "_cache/Windows.Win32.winmd"
   } else {
@@ -84,6 +105,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
     closure_depth=cfg.struct_closure_depth,
     guids=cfg.guids,
     pkeys=cfg.property_keys,
+    arch~,
   )
   if ir_cache_enabled() {
     let t_hir = now_us()
@@ -141,6 +163,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
       closure_depth=cfg.struct_closure_depth,
       guids=cfg.guids,
       pkeys=cfg.property_keys,
+      arch~,
     )
     last_winmd_us[0] = elapsed_us(t_winmd)
     if wir.length() != 0 {
@@ -180,6 +203,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
         closure_depth=cfg.struct_closure_depth,
         guids=cfg.guids,
         pkeys=cfg.property_keys,
+        arch~,
       )
       last_winmd_us[0] = last_winmd_us[0] + elapsed_us(t_winmd2)
       let t_json = now_us()
@@ -402,8 +426,10 @@ fn generate_pkg(pkg : String) -> Unit {
   let source = emit_stamp_source_path(cfg)
   // The floor changes which APIs are bound lazily: part of the stamp input.
   let min_build = load_min_build()
+  let arch = resolve_arch_mask(cfg, cli_arch=cli_arch_override[0])
+  let arch_tag = if arch != ARCH_DEFAULT { "\n# arch=\{arch}" } else { "" }
   let config_text = config_text +
-    "\n# windows-target min_build=\{min_build}\n# docs \{docs_fingerprint(WIN32_DOCS_PATH)}\n"
+    "\n# windows-target min_build=\{min_build}\n# docs \{docs_fingerprint(WIN32_DOCS_PATH)}\{arch_tag}\n"
   if emit_stamp_try_skip(pkg, mbt_out, link_out, source, cfg.allowlist, config_text) {
     println("emit-stamp skip \{pkg}")
     ensure_pkg_symlink(pkg, stub)
@@ -759,6 +785,7 @@ fn configs_with_inferred(
     merged.rdl = cfg.rdl
     merged.winmd = cfg.winmd
     merged.stub = cfg.stub
+    merged.arch = cfg.arch
     for a in cfg.allowlist {
       merged.allowlist.push(a)
     }
@@ -940,6 +967,11 @@ fn main {
       with_deps = true
     } else if a == "--with-inferred-deps" {
       with_inferred = true
+    } else if a.has_prefix("--arch=") {
+      cli_arch_override[0] = parse_arch_mask(a[7:].to_owned())
+    } else if a == "--arch" && i + 1 < args.length() {
+      i = i + 1
+      cli_arch_override[0] = parse_arch_mask(args[i])
     } else if a == "--help" || a == "-h" {
       usage_tools()
       return

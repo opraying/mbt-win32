@@ -8,6 +8,54 @@
 ///|
 pub const IR_CACHE_SCHEMA : String = "wir12"
 
+///|
+/// `SupportedArchitectureAttribute` bitmask constants (`Windows.Win32.Foundation.Metadata.Architecture`).
+pub const ARCH_X86 : Int = 1
+
+///|
+pub const ARCH_X64 : Int = 2
+
+///|
+pub const ARCH_ARM64 : Int = 4
+
+///|
+pub const ARCH_DEFAULT : Int = 2
+
+///|
+/// Parse an architecture spec (`"x64"`, `"arm64"`, `"aarch64"`, `"x86"`,
+/// `"x64|arm64"`, `"2"`, `"4"`, `"6"`, ...) into a bitmask (`0` if empty/unknown).
+pub fn parse_arch_mask(spec : String) -> Int {
+  let s = spec.trim().to_lower()
+  if s.is_empty() {
+    return 0
+  }
+  let mut mask = 0
+  let normalized = s.replace_all(old=",", new="|").replace_all(old="+", new="|")
+  for part in normalized.split("|") {
+    let tok = part.trim().to_owned()
+    if tok.is_empty() {
+      continue
+    }
+    if tok == "x86" || tok == "i386" || tok == "1" {
+      mask = mask | ARCH_X86
+    } else if tok == "x64" || tok == "x86_64" || tok == "amd64" || tok == "2" {
+      mask = mask | ARCH_X64
+    } else if tok == "arm64" || tok == "aarch64" || tok == "4" {
+      mask = mask | ARCH_ARM64
+    } else if tok == "6" {
+      mask = mask | ARCH_X64 | ARCH_ARM64
+    } else if tok == "all" || tok == "7" {
+      mask = mask | ARCH_X86 | ARCH_X64 | ARCH_ARM64
+    } else {
+      match parse_int(tok) {
+        Some(n) => if n > 0 && n <= 7 { mask = mask | n }
+        None => ()
+      }
+    }
+  }
+  mask
+}
+
 let ir_cache_hits : Array[Int] = [0]
 let ir_cache_misses : Array[Int] = [0]
 
@@ -72,6 +120,7 @@ pub fn ir_cache_path(
   closure_depth? : Int = 0,
   guids? : Array[String] = [],
   pkeys? : Array[String] = [],
+  arch? : Int = 2,
 ) -> String {
   let fp = win32_file_fingerprint(source)
   let src_key = fnv1a_hex(source + "|" + fp)
@@ -99,6 +148,12 @@ pub fn ir_cache_path(
     al_key
   } else {
     fnv1a_hex(al_key + "|" + allowlist_key(layouts) + "|d\{closure_depth}")
+  }
+  let effective_arch = if arch <= 0 { ARCH_DEFAULT } else { arch }
+  let al_key = if effective_arch == ARCH_DEFAULT {
+    al_key
+  } else {
+    fnv1a_hex(al_key + "|arch\{effective_arch}")
   }
   let pkg_key = fnv1a_hex(pkg)
   "_cache/win32-ir/v\{IR_CACHE_SCHEMA}/\{src_key}_\{al_key}_\{pkg_key}.hir"

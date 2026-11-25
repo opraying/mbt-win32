@@ -596,7 +596,16 @@ static void consider_method(MethodBest *best, int32_t row, int has_dll) {
  * Skip anonymous / oversized / COM I* pointer shells. */
 #define STRUCT_SIZES_CAP 256u
 #define STRUCT_SIZE_MAX 4096u
-#define STRUCT_PTR_WIDTH 8u /* winmd layouts are x64 */
+#define STRUCT_PTR_WIDTH 8u /* x64 and arm64 both use 8-byte pointers */
+
+#define WINMD_ARCH_X86 1u
+#define WINMD_ARCH_X64 2u
+#define WINMD_ARCH_ARM64 4u
+
+static int arch_matches(uint32_t item_arch, uint32_t want_arch) {
+  if (item_arch == 0u || want_arch == 0u) return 1;
+  return (item_arch & want_arch) != 0u;
+}
 
 typedef struct {
   const char *name;
@@ -609,6 +618,8 @@ typedef struct {
   int32_t *memo;             /* 1-based: 0 unset, -1 fail, -2 in-progress, >0 size */
   uint32_t *align_memo;      /* 1-based TypeDef → alignment (1/2/4/8) */
   int32_t *field_layout_off; /* 1-based Field → explicit FieldLayout offset, or -1 */
+  const uint32_t *typedef_arch; /* 1-based TypeDef → SupportedArchitecture mask */
+  uint32_t arch_mask;
   uint32_t tdef_or_ref_sz;
   uint32_t resolution_scope_sz;
   uint32_t field_list_sz;
@@ -801,6 +812,9 @@ static void typedef_field_range(StructSizeCtx *cx, uint32_t idx, uint32_t *fs,
 }
 
 static int sizeof_typedef_x64(StructSizeCtx *cx, uint32_t idx, int depth);
+static uint32_t resolve_typeref_to_typedef_arch(const Winmd *w, uint32_t tr_idx,
+                                                const uint32_t *typedef_arch,
+                                                uint32_t arch_mask);
 static uint32_t resolve_typeref_to_typedef(const Winmd *w, uint32_t tr_idx);
 
 static int skip_field_ty(const uint8_t **pp, const uint8_t *end) {
@@ -888,7 +902,8 @@ static int sizeof_type_sig(StructSizeCtx *cx, const uint8_t **pp,
           }
         }
         if (resolved_td == 0) {
-          resolved_td = resolve_typeref_to_typedef(cx->w, tidx);
+          resolved_td = resolve_typeref_to_typedef_arch(
+              cx->w, tidx, cx->typedef_arch, cx->arch_mask);
         }
         if (resolved_td == 0 && strcmp(rname, "Guid") == 0) {
           const char *rns = str_at(cx->w, ridx(tr + ssz(cx->w), ssz(cx->w)));
@@ -1049,7 +1064,9 @@ static void struct_size_ctx_free(StructSizeCtx *cx) {
   memset(cx, 0, sizeof(*cx));
 }
 
-static uint32_t resolve_typeref_to_typedef(const Winmd *w, uint32_t tr_idx) {
+static uint32_t resolve_typeref_to_typedef_arch(const Winmd *w, uint32_t tr_idx,
+                                                const uint32_t *typedef_arch,
+                                                uint32_t arch_mask) {
   uint32_t S = ssz(w);
   uint32_t ntdef = rows(w, T_TypeDef);
   uint32_t rscope = coded_sz(
@@ -1068,6 +1085,7 @@ static uint32_t resolve_typeref_to_typedef(const Winmd *w, uint32_t tr_idx) {
   for (ti = 1u; ti <= ntdef; ti++) {
     const uint8_t *td = w->tdata[T_TypeDef] + (size_t)(ti - 1u) * w->rsz[T_TypeDef];
     const char *tname = str_at(w, ridx(td + 4, S));
+    if (typedef_arch && !arch_matches(typedef_arch[ti], arch_mask)) continue;
     if (strcmp(tname, rname) == 0) {
       const char *tns = str_at(w, ridx(td + 4 + S, S));
       if (!rns[0] || strcmp(tns, rns) == 0) return ti;
@@ -1077,15 +1095,21 @@ static uint32_t resolve_typeref_to_typedef(const Winmd *w, uint32_t tr_idx) {
   return fallback;
 }
 
+static uint32_t resolve_typeref_to_typedef(const Winmd *w, uint32_t tr_idx) {
+  return resolve_typeref_to_typedef_arch(w, tr_idx, NULL, 0u);
+}
+
 /* Walk a method signature blob and mark all referenced TypeDef indices in ref_td[1..ntdef]. */
 static void collect_ty_typedefs(const Winmd *w, const uint8_t **pp,
                                 const uint8_t *end, uint8_t *ref_td,
-                                uint32_t ntdef) {
+                                uint32_t ntdef,
+                                const uint32_t *typedef_arch,
+                                uint32_t arch_mask) {
   uint8_t et;
   if (*pp >= end) return;
   et = *(*pp)++;
   if (et == 0x0fu) {
-    collect_ty_typedefs(w, pp, end, ref_td, ntdef);
+    collect_ty_typedefs(w, pp, end, ref_td, ntdef, typedef_arch, arch_mask);
     return;
   }
   if (et == 0x11u || et == 0x12u) {
@@ -1094,9 +1118,10 @@ static void collect_ty_typedefs(const Winmd *w, const uint8_t **pp,
     tag = coded & 3u;
     idx = coded >> 2;
     if (tag == 0u && idx >= 1u && idx <= ntdef) {
-      ref_td[idx] = 1u;
+      if (!typedef_arch || arch_matches(typedef_arch[idx], arch_mask))
+        ref_td[idx] = 1u;
     } else if (tag == 1u && idx >= 1u && idx <= rows(w, T_TypeRef)) {
-      uint32_t td = resolve_typeref_to_typedef(w, idx);
+      uint32_t td = resolve_typeref_to_typedef_arch(w, idx, typedef_arch, arch_mask);
       if (td >= 1u && td <= ntdef) ref_td[td] = 1u;
     }
     return;
@@ -1104,16 +1129,18 @@ static void collect_ty_typedefs(const Winmd *w, const uint8_t **pp,
 }
 
 static void collect_sig_typedefs(const Winmd *w, uint32_t blob_idx,
-                                 uint8_t *ref_td, uint32_t ntdef) {
+                                 uint8_t *ref_td, uint32_t ntdef,
+                                 const uint32_t *typedef_arch,
+                                 uint32_t arch_mask) {
   uint32_t blen = 0, nparams, i;
   const uint8_t *p = blob_at(w, blob_idx, &blen), *end;
   if (!p || blen < 2) return;
   end = p + blen;
   p++; /* calling conv */
   if (dec_u(&p, end, &nparams)) return;
-  collect_ty_typedefs(w, &p, end, ref_td, ntdef); /* ret */
+  collect_ty_typedefs(w, &p, end, ref_td, ntdef, typedef_arch, arch_mask); /* ret */
   for (i = 0; i < nparams; i++) {
-    collect_ty_typedefs(w, &p, end, ref_td, ntdef);
+    collect_ty_typedefs(w, &p, end, ref_td, ntdef, typedef_arch, arch_mask);
   }
 }
 
@@ -1145,6 +1172,8 @@ static StructSizeEnt *select_struct_sizes(StructSizeCtx *cx,
     int is_wl;
     int est;
     if (parent < 1 || parent > ntdef) continue;
+    if (cx->typedef_arch && !arch_matches(cx->typedef_arch[parent], cx->arch_mask))
+      continue;
     tname = typedef_name_at(w, parent);
     if (!tname || !tname[0]) continue;
     if (csz == 0) {
@@ -1167,6 +1196,7 @@ static StructSizeEnt *select_struct_sizes(StructSizeCtx *cx,
     int est;
     int is_wl = struct_size_is_whitelist(tname);
     int is_ref = (ref_td && ref_td[i]) ? 1 : 0;
+    if (cx->typedef_arch && !arch_matches(cx->typedef_arch[i], cx->arch_mask)) continue;
     if (!is_wl && !is_ref) continue;
     if (is_ref && !is_wl) {
       const char *ename = typedef_extends_name(cx, i);
@@ -1297,7 +1327,7 @@ static uint32_t field_valuetype_td(StructSizeCtx *cx, const uint8_t *sig,
       if (encl == parent_td && strcmp(typedef_name_at(cx->w, nested), rname) == 0)
         return nested;
     }
-    return resolve_typeref_to_typedef(cx->w, tidx);
+    return resolve_typeref_to_typedef_arch(cx->w, tidx, cx->typedef_arch, cx->arch_mask);
   }
   return 0;
 }
@@ -1370,6 +1400,7 @@ static FieldOffsetEnt *extract_struct_offsets(StructSizeCtx *cx,
     uint32_t n_inst = 0;
     const char *first_fname = NULL;
     if (!ref_td[ti]) continue;
+    if (cx->typedef_arch && !arch_matches(cx->typedef_arch[ti], cx->arch_mask)) continue;
     tname = typedef_name_at(w, ti);
     ename = typedef_extends_name(cx, ti);
     if (strcmp(ename, "ValueType") != 0) continue;
@@ -1471,7 +1502,7 @@ static uint32_t closure_field_target(StructSizeCtx *cx, const uint8_t *sig,
       if (encl == parent_td && strcmp(typedef_name_at(cx->w, nested), rname) == 0)
         return nested;
     }
-    return resolve_typeref_to_typedef(cx->w, tidx);
+    return resolve_typeref_to_typedef_arch(cx->w, tidx, cx->typedef_arch, cx->arch_mask);
   }
   return 0;
 }
@@ -1492,6 +1523,7 @@ static void closure_visit(StructSizeCtx *cx, uint32_t ti, int remaining,
     if (!sig) continue;
     t = closure_field_target(cx, sig, sig_len, ti);
     if (t == 0 || t == ti || !closure_is_struct(cx, t)) continue;
+    if (cx->typedef_arch && !arch_matches(cx->typedef_arch[t], cx->arch_mask)) continue;
     if (closure_is_anon(typedef_name_at(w, t))) {
       closure_visit(cx, t, remaining, best, ref_td);
     } else {
@@ -1510,6 +1542,7 @@ static void expand_struct_closure(StructSizeCtx *cx, uint8_t *ref_td,
   if (nl > 0) {
     for (ti = 1; ti <= ntdef; ti++) {
       const char *tname = typedef_name_at(cx->w, ti);
+      if (cx->typedef_arch && !arch_matches(cx->typedef_arch[ti], cx->arch_mask)) continue;
       for (k = 0; k < nl; k++)
         if (strcmp(tname, lfilt[k]) == 0 && closure_is_struct(cx, ti)) ref_td[ti] = 1u;
     }
@@ -1683,7 +1716,9 @@ static void free_const_ents(ConstEnt *arr, uint32_t n) {
 }
 
 static ConstEnt *extract_constants(const Winmd *w, char **cfilt, int nc,
-                                   char **efilt, int ne, uint32_t *out_n) {
+                                   char **efilt, int ne, uint32_t *out_n,
+                                   const uint32_t *typedef_arch,
+                                   uint32_t arch_mask) {
   uint32_t nfields = rows(w, T_Field);
   uint32_t nconsts = rows(w, T_Constant);
   uint32_t ntdef = rows(w, T_TypeDef);
@@ -1714,6 +1749,7 @@ static ConstEnt *extract_constants(const Winmd *w, char **cfilt, int nc,
       const char *tname = typedef_name_at(w, i);
       const uint8_t *td;
       uint32_t fs, fe, fi;
+      if (typedef_arch && !arch_matches(typedef_arch[i], arch_mask)) continue;
       if (wanted_idx(tname, efilt, ne) < 0) continue;
       td = w->tdata[T_TypeDef] + (size_t)(i - 1) * w->rsz[T_TypeDef];
       fs = ridx(td + 4 + S + S + tdef_or_ref_sz, field_list_sz);
@@ -1968,7 +2004,9 @@ static void free_com_interfaces(ComIfaceEnt *ifaces, uint32_t n) {
 }
 
 static ComIfaceEnt *extract_com_interfaces(const Winmd *w, char **ifilt, int ni,
-                                           uint32_t *out_n) {
+                                           uint32_t *out_n,
+                                           const uint32_t *typedef_arch,
+                                           uint32_t arch_mask) {
   uint32_t ntdef = rows(w, T_TypeDef);
   uint32_t i;
   ComIfaceEnt *out = NULL;
@@ -1994,6 +2032,7 @@ static ComIfaceEnt *extract_com_interfaces(const Winmd *w, char **ifilt, int ni,
     uint32_t j;
     int dup = 0;
     if ((flags & 0x20u) == 0u) continue;
+    if (typedef_arch && !arch_matches(typedef_arch[i], arch_mask)) continue;
     tname = typedef_name_at(w, i);
     if (wanted_idx(tname, ifilt, ni) < 0) continue;
     for (j = 0; j < len; j++) {
@@ -2147,15 +2186,18 @@ static ComIfaceEnt *extract_com_interfaces(const Winmd *w, char **ifilt, int ni,
  * (by-value struct params/returns, struct pointers) so they get struct_sizes
  * / struct_offsets like flat-function signatures do. */
 static void collect_com_sig_typedefs(const Winmd *w, char **ifilt, int ni,
-                                     uint8_t *ref_td, uint32_t ntdef) {
+                                     uint8_t *ref_td, uint32_t ntdef,
+                                     const uint32_t *typedef_arch,
+                                     uint32_t arch_mask) {
   uint32_t nif = 0, j, k;
   ComIfaceEnt *ifaces;
   if (ni <= 0) return;
-  ifaces = extract_com_interfaces(w, ifilt, ni, &nif);
+  ifaces = extract_com_interfaces(w, ifilt, ni, &nif, typedef_arch, arch_mask);
   if (!ifaces) return;
   for (j = 0; j < nif; j++)
     for (k = 0; k < ifaces[j].nmethods; k++)
-      collect_sig_typedefs(w, ifaces[j].methods[k].sig_idx, ref_td, ntdef);
+      collect_sig_typedefs(w, ifaces[j].methods[k].sig_idx, ref_td, ntdef,
+                           typedef_arch, arch_mask);
   free_com_interfaces(ifaces, nif);
 }
 
@@ -2201,34 +2243,45 @@ static void buf_append(Buf *dst, const Buf *src) {
   for (i = 0; i < src->len; i++) bputc(dst, src->data[i]);
 }
 
-/* Per-winmd memo (TypeRef -> TypeDef, Param -> reserved). Keyed by table shape. */
+/* Per-winmd memo (TypeRef -> TypeDef, Param -> reserved). Keyed by table shape + arch. */
 static uint32_t *g_tr_memo = NULL;       /* 1-based; 0 unset, 0xffffffff none */
 static uint8_t *g_param_reserved = NULL;  /* 1-based Param rows */
 static uint8_t *g_typedef_raii_close = NULL; /* 1-based TypeDef rows */
-static uint32_t g_memo_key[4] = {0, 0, 0, 0};
+static uint32_t g_memo_key[5] = {0, 0, 0, 0, 0};
+static const uint32_t *g_memo_typedef_arch = NULL;
 
-static void memo_sync(const Winmd *w) {
-  uint32_t key[4];
+static void memo_sync(const Winmd *w, uint32_t arch_mask) {
+  uint32_t key[5];
   key[0] = rows(w, T_TypeRef); key[1] = rows(w, T_TypeDef);
   key[2] = rows(w, T_Param); key[3] = w->strings_sz;
+  key[4] = arch_mask;
   if (memcmp(key, g_memo_key, sizeof(key)) == 0 && g_tr_memo) return;
-  free(g_tr_memo); free(g_param_reserved); free(g_typedef_raii_close);
+  if (memcmp(key, g_memo_key, 4u * sizeof(uint32_t)) != 0) {
+    free(g_param_reserved); free(g_typedef_raii_close);
+    g_param_reserved = NULL;
+    g_typedef_raii_close = NULL;
+  }
+  free(g_tr_memo);
   g_tr_memo = (uint32_t *)calloc((size_t)key[0] + 1u, sizeof(uint32_t));
-  g_param_reserved = NULL;
-  g_typedef_raii_close = NULL;
   memcpy(g_memo_key, key, sizeof(key));
 }
 
-static uint32_t typeref_td_cached(const Winmd *w, uint32_t tr) {
+static uint32_t typeref_td_cached_arch(const Winmd *w, uint32_t tr,
+                                       const uint32_t *typedef_arch,
+                                       uint32_t arch_mask) {
   uint32_t td;
-  memo_sync(w);
+  memo_sync(w, arch_mask);
   if (tr < 1u || tr > rows(w, T_TypeRef)) return 0;
-  if (!g_tr_memo) return resolve_typeref_to_typedef(w, tr);
+  if (!g_tr_memo) return resolve_typeref_to_typedef_arch(w, tr, typedef_arch, arch_mask);
   if (g_tr_memo[tr] == 0u) {
-    td = resolve_typeref_to_typedef(w, tr);
+    td = resolve_typeref_to_typedef_arch(w, tr, typedef_arch, arch_mask);
     g_tr_memo[tr] = td ? td : 0xffffffffu;
   }
   return g_tr_memo[tr] == 0xffffffffu ? 0u : g_tr_memo[tr];
+}
+
+static uint32_t typeref_td_cached(const Winmd *w, uint32_t tr) {
+  return typeref_td_cached_arch(w, tr, NULL, g_memo_key[4]);
 }
 
 /* Decode ECMA-335 CustomAttribute SerString argument; returns 1 if equal to `want`. */
@@ -2252,7 +2305,7 @@ static void build_param_reserved(const Winmd *w) {
   uint32_t nca = rows(w, T_CustomAttribute), np = rows(w, T_Param);
   uint32_t ntdef = rows(w, T_TypeDef);
   uint32_t hca_max, has_ca, ca_type, mrp_sz, B = bsz(w), i;
-  memo_sync(w);
+  memo_sync(w, g_memo_key[4]);
   if (g_param_reserved && g_typedef_raii_close) return;
   if (!g_param_reserved) g_param_reserved = (uint8_t *)calloc((size_t)np + 1u, 1u);
   if (!g_typedef_raii_close) g_typedef_raii_close = (uint8_t *)calloc((size_t)ntdef + 1u, 1u);
@@ -2383,7 +2436,7 @@ static int tw_named(const Winmd *w, uint8_t et, uint32_t coded, Buf *b, int mode
     td = idx;
   } else if (tag == 1u && idx >= 1u && idx <= rows(w, T_TypeRef)) {
     name = typeref_name_at(w, idx);
-    td = typeref_td_cached(w, idx);
+    td = typeref_td_cached_arch(w, idx, g_memo_typedef_arch, g_memo_key[4]);
   }
   if (td) name = typedef_name_at(w, td);
   if (!nm || !nm[0]) nm = name;
@@ -2607,6 +2660,8 @@ typedef struct {
   uint32_t *typedef_doc_blob;/* [ntdef + 1]: DocumentationAttribute blob idx */
   uint32_t *method_os_blob;  /* [method_rows + 1]: SupportedOSPlatformAttribute blob idx */
   uint32_t *typedef_os_blob; /* [ntdef + 1]: SupportedOSPlatformAttribute blob idx */
+  uint32_t *method_arch;     /* [method_rows + 1]: SupportedArchitectureAttribute mask (0=all) */
+  uint32_t *typedef_arch;    /* [ntdef + 1]: SupportedArchitectureAttribute mask (0=all) */
   uint32_t *field_guid_blob; /* [field_rows + 1]: GuidAttribute blob idx */
   uint32_t *field_const_blob;/* [field_rows + 1]: ConstantAttribute blob idx */
   uint32_t *field_bf_head;   /* [field_rows + 1]: 1-based head index into bf_nodes */
@@ -2645,8 +2700,9 @@ static int cmp_method_def_row(const void *pa, const void *pb) {
   return a < b ? -1 : (a > b ? 1 : 0);
 }
 
-static int32_t winmd_cache_find_method(const WinmdCache *wc, const char *name) {
-  uint32_t lo = 0, hi = wc->method_rows, S = ssz(&wc->w);
+static int32_t winmd_cache_find_method(const WinmdCache *wc, const char *name,
+                                       uint32_t arch_mask) {
+  uint32_t lo = 0, hi = wc->method_rows, S = ssz(&wc->w), k;
   while (lo < hi) {
     uint32_t mid = lo + (hi - lo) / 2u;
     uint32_t row_idx = wc->method_by_name[mid];
@@ -2656,10 +2712,11 @@ static int32_t winmd_cache_find_method(const WinmdCache *wc, const char *name) {
     if (c < 0) lo = mid + 1u;
     else hi = mid;
   }
-  if (lo < wc->method_rows) {
-    uint32_t row_idx = wc->method_by_name[lo];
+  for (k = lo; k < wc->method_rows; k++) {
+    uint32_t row_idx = wc->method_by_name[k];
     const uint8_t *row = wc->w.tdata[T_MethodDef] + (size_t)row_idx * wc->w.rsz[T_MethodDef] + 8;
-    if (strcmp(str_at(&wc->w, ridx(row, S)), name) == 0) {
+    if (strcmp(str_at(&wc->w, ridx(row, S)), name) != 0) break;
+    if (arch_matches(wc->method_arch[row_idx + 1], arch_mask)) {
       return (int32_t)row_idx;
     }
   }
@@ -2703,6 +2760,8 @@ static void winmd_cache_clear(void) {
   free(g_winmd_cache.typedef_doc_blob);
   free(g_winmd_cache.method_os_blob);
   free(g_winmd_cache.typedef_os_blob);
+  free(g_winmd_cache.method_arch);
+  free(g_winmd_cache.typedef_arch);
   free(g_winmd_cache.method_doc_blob);
   free(g_winmd_cache.field_guid_blob);
   free(g_winmd_cache.field_const_blob);
@@ -2717,6 +2776,7 @@ static void winmd_cache_clear(void) {
   free(g_winmd_cache.sle_of);
   free(g_winmd_cache.raw);
   free(g_winmd_cache.path);
+  g_memo_typedef_arch = NULL;
   memset(&g_winmd_cache, 0, sizeof g_winmd_cache);
 }
 
@@ -2754,6 +2814,8 @@ static WinmdCache *winmd_cache_get(const char *path) {
   g_winmd_cache.typedef_doc_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
   g_winmd_cache.method_os_blob = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.typedef_os_blob = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
+  g_winmd_cache.method_arch = (uint32_t *)calloc(method_rows + 1u, sizeof(uint32_t));
+  g_winmd_cache.typedef_arch = (uint32_t *)calloc(ntdef + 1u, sizeof(uint32_t));
   g_winmd_cache.field_guid_blob = (uint32_t *)calloc(g_winmd_cache.field_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.field_const_blob = (uint32_t *)calloc(g_winmd_cache.field_rows + 1u, sizeof(uint32_t));
   g_winmd_cache.field_bf_head = (uint32_t *)calloc(g_winmd_cache.field_rows + 1u, sizeof(uint32_t));
@@ -2762,6 +2824,7 @@ static WinmdCache *winmd_cache_get(const char *path) {
       !g_winmd_cache.method_by_name ||
       !g_winmd_cache.method_doc_blob || !g_winmd_cache.typedef_doc_blob ||
       !g_winmd_cache.method_os_blob || !g_winmd_cache.typedef_os_blob ||
+      !g_winmd_cache.method_arch || !g_winmd_cache.typedef_arch ||
       !g_winmd_cache.field_guid_blob || !g_winmd_cache.field_const_blob ||
       !g_winmd_cache.field_bf_head || !g_winmd_cache.typedef_guid_blob) {
     g_winmd_cache.ready = 1;
@@ -2803,7 +2866,7 @@ static WinmdCache *winmd_cache_get(const char *path) {
     uint32_t has_ca, ca_type, mrp_sz;
     uint32_t doc_attr_ms = 0, doc_attr_me = 0, os_attr_ms = 0, os_attr_me = 0;
     uint32_t guid_attr_ms = 0, guid_attr_me = 0, const_attr_ms = 0, const_attr_me = 0;
-    uint32_t bf_attr_ms = 0, bf_attr_me = 0;
+    uint32_t bf_attr_ms = 0, bf_attr_me = 0, arch_attr_ms = 0, arch_attr_me = 0;
     uint32_t gf_cap = 0, gt_cap = 0, cf_cap = 0;
     hca_max = max3(hca_max, ntdef, rows(w, T_Param));
     hca_max = max3(hca_max, rows(w, T_Module), rows(w, T_ModuleRef));
@@ -2828,6 +2891,8 @@ static WinmdCache *winmd_cache_get(const char *path) {
         typedef_method_range(w, i, &const_attr_ms, &const_attr_me);
       else if (bf_attr_ms == 0u && strcmp(tn, "NativeBitfieldAttribute") == 0)
         typedef_method_range(w, i, &bf_attr_ms, &bf_attr_me);
+      else if (arch_attr_ms == 0u && strcmp(tn, "SupportedArchitectureAttribute") == 0)
+        typedef_method_range(w, i, &arch_attr_ms, &arch_attr_me);
     }
     for (i = 0; i < nca; i++) {
       const uint8_t *row = w->tdata[T_CustomAttribute] + (size_t)i * w->rsz[T_CustomAttribute];
@@ -2835,7 +2900,7 @@ static WinmdCache *winmd_cache_get(const char *path) {
       uint32_t ptag = parent & 0x1fu;
       uint32_t pidx = parent >> 5;
       uint32_t catype, ctag, cidx, val_idx;
-      int kind = 0; /* 1=Doc, 2=OS, 3=Guid, 4=Constant, 5=NativeBitfield */
+      int kind = 0; /* 1=Doc, 2=OS, 3=Guid, 4=Constant, 5=NativeBitfield, 6=SupportedArchitecture */
       if (ptag != 0u && ptag != 1u && ptag != 3u) continue;
       if (ptag == 0u && (pidx < 1u || pidx > method_rows)) continue;
       if (ptag == 1u && (pidx < 1u || pidx > g_winmd_cache.field_rows)) continue;
@@ -2857,6 +2922,7 @@ static WinmdCache *winmd_cache_get(const char *path) {
           else if (strcmp(an, "GuidAttribute") == 0) kind = 3;
           else if (strcmp(an, "ConstantAttribute") == 0) kind = 4;
           else if (strcmp(an, "NativeBitfieldAttribute") == 0) kind = 5;
+          else if (strcmp(an, "SupportedArchitectureAttribute") == 0) kind = 6;
         }
       } else if (ctag == 2u) {
         if (doc_attr_ms != 0u && cidx >= doc_attr_ms && cidx < doc_attr_me) kind = 1;
@@ -2864,10 +2930,19 @@ static WinmdCache *winmd_cache_get(const char *path) {
         else if (guid_attr_ms != 0u && cidx >= guid_attr_ms && cidx < guid_attr_me) kind = 3;
         else if (const_attr_ms != 0u && cidx >= const_attr_ms && cidx < const_attr_me) kind = 4;
         else if (bf_attr_ms != 0u && cidx >= bf_attr_ms && cidx < bf_attr_me) kind = 5;
+        else if (arch_attr_ms != 0u && cidx >= arch_attr_ms && cidx < arch_attr_me) kind = 6;
       }
       if (kind == 0) continue;
       val_idx = ridx(row + has_ca + ca_type, B);
-      if (ptag == 1u) {
+      if (kind == 6 && (ptag == 0u || ptag == 3u)) {
+        uint32_t blen = 0;
+        const uint8_t *blob = blob_at(w, val_idx, &blen);
+        if (blob && blen >= 6u && blob[0] == 0x01u && blob[1] == 0x00u) {
+          uint32_t mask = ru32(blob + 2);
+          if (ptag == 0u) g_winmd_cache.method_arch[pidx] |= mask;
+          else g_winmd_cache.typedef_arch[pidx] |= mask;
+        }
+      } else if (ptag == 1u) {
         if (kind == 3 && g_winmd_cache.field_guid_blob[pidx] == 0u) {
           g_winmd_cache.field_guid_blob[pidx] = val_idx;
           if (g_winmd_cache.n_guid_fields == gf_cap) {
@@ -2920,10 +2995,23 @@ static WinmdCache *winmd_cache_get(const char *path) {
   }
   /* 4. Initialize persistent StructSizeCtx once. */
   if (struct_size_ctx_init(&g_winmd_cache.cx, &g_winmd_cache.w) == 0) {
+    g_winmd_cache.cx.typedef_arch = g_winmd_cache.typedef_arch;
+    g_winmd_cache.cx.arch_mask = WINMD_ARCH_X64;
     g_winmd_cache.has_cx = 1;
   }
   g_winmd_cache.ready = 1;
   return &g_winmd_cache;
+}
+
+static void winmd_cache_set_arch(WinmdCache *wc, uint32_t arch_mask) {
+  if (!wc) return;
+  g_memo_typedef_arch = wc->typedef_arch;
+  memo_sync(&wc->w, arch_mask);
+  if (wc->has_cx && wc->cx.arch_mask != arch_mask) {
+    memset(wc->cx.memo, 0, (size_t)(wc->ntdef + 1u) * sizeof(int32_t));
+    memset(wc->cx.align_memo, 0, (size_t)(wc->ntdef + 1u) * sizeof(uint32_t));
+    wc->cx.arch_mask = arch_mask;
+  }
 }
 
 static int cmp_guid_const(const void *a, const void *b) {
@@ -2988,6 +3076,7 @@ static GuidConstEnt *extract_guid_consts(WinmdCache *wc, char **gfilt, int ng,
     const uint8_t *blob;
     int dup = 0;
     if (tdflags & 0x20u) continue; /* skip Interface TypeDefs; handle coclasses/classes */
+    if (wc->typedef_arch && !arch_matches(wc->typedef_arch[ti], wc->cx.arch_mask)) continue;
     tname = typedef_name_at(w, ti);
     if (!tname || !tname[0]) continue;
     if (wanted_idx(tname, gfilt, ng) >= 0) {
@@ -3250,9 +3339,8 @@ static void extract_struct_fields_and_bitfields(WinmdCache *wc, const uint8_t *r
     const char *tname, *ename, *first_fname = NULL;
     int sz;
     if (!ref_td[ti]) continue;
+    if (wc->typedef_arch && !arch_matches(wc->typedef_arch[ti], wc->cx.arch_mask)) continue;
     tname = typedef_name_at(w, ti);
-    ename = typedef_extends_name(&wc->cx, ti);
-    if (strcmp(ename, "ValueType") != 0) continue;
     sz = sizeof_typedef_x64(&wc->cx, ti, 0);
     if (sz <= 0) continue;
     if (!struct_size_is_whitelist(tname) && !struct_size_name_ok(tname, (uint32_t)sz))
@@ -3276,7 +3364,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
                                 char **cfilt, int nc, char **efilt, int ne,
                                 char **ifilt, int ni, char **lfilt, int nl,
                                 int depth, char **gfilt, int ng,
-                                char **pkfilt, int npk) {
+                                char **pkfilt, int npk, uint32_t arch_mask) {
   (void)gfilt; (void)ng; (void)pkfilt; (void)npk;
   WinmdCache *wc = winmd_cache_get(path);
   Buf b = {0};
@@ -3289,6 +3377,8 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
   int first = 1;
   int scan_methods = (nf > 0) || (nc == 0 && ne == 0 && ni == 0 && ng == 0 && npk == 0);
   if (!wc) return NULL;
+  if (arch_mask == 0u) arch_mask = WINMD_ARCH_X64;
+  winmd_cache_set_arch(wc, arch_mask);
   Winmd w = wc->w;
   S = ssz(&w); B = bsz(&w);
   method_rows = wc->method_rows;
@@ -3300,7 +3390,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
     best = (MethodBest *)malloc((size_t)nf * sizeof(MethodBest));
     if (!best) { free(ref_td); return NULL; }
     for (i = 0; i < (uint32_t)nf; i++) {
-      int32_t r = winmd_cache_find_method(wc, filt[i]);
+      int32_t r = winmd_cache_find_method(wc, filt[i], arch_mask);
       best[i].row = r;
       best[i].has_dll = (r >= 0 && moduleref_dll(&w, dll_of[r + 1], S)[0] != 0);
     }
@@ -3310,6 +3400,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
       uint32_t name_idx, scope;
       const char *name, *dll;
       int has_dll;
+      if (!arch_matches(wc->method_arch[i + 1], arch_mask)) continue;
       row += 8;
       name_idx = ridx(row, S);
       name = str_at(&w, name_idx);
@@ -3375,7 +3466,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
       } else {
         param_end = rows(&w, T_Param) + 1;
       }
-      collect_sig_typedefs(&w, sig_idx, ref_td, ntdef);
+      collect_sig_typedefs(&w, sig_idx, ref_td, ntdef, wc->typedef_arch, arch_mask);
       name = str_at(&w, name_idx);
       scope = dll_of[mi + 1];
       dll = moduleref_dll(&w, scope, S);
@@ -3389,7 +3480,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
       bputc(&b, '}');
     }
   }
-  collect_com_sig_typedefs(&w, ifilt, ni, ref_td, ntdef);
+  collect_com_sig_typedefs(&w, ifilt, ni, ref_td, ntdef, wc->typedef_arch, arch_mask);
   /* ClassLayout → struct_sizes + struct_offsets. */
   bputs(&b, "],\"struct_sizes\":{");
   {
@@ -3417,7 +3508,8 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
     bputs(&b, "},\"constants\":[");
     {
       uint32_t nconst = 0;
-      ConstEnt *cents = extract_constants(&w, cfilt, nc, efilt, ne, &nconst);
+      ConstEnt *cents = extract_constants(&w, cfilt, nc, efilt, ne, &nconst,
+                                          wc->typedef_arch, arch_mask);
       for (j = 0; j < nconst; j++) {
         if (j) bputc(&b, ',');
         bputs(&b, "{\"name\":"); bputj(&b, cents[j].name);
@@ -3440,7 +3532,8 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
     bputs(&b, "],\"interfaces\":[");
     {
       uint32_t nif = 0;
-      ComIfaceEnt *ifaces = extract_com_interfaces(&w, ifilt, ni, &nif);
+      ComIfaceEnt *ifaces = extract_com_interfaces(&w, ifilt, ni, &nif,
+                                                   wc->typedef_arch, arch_mask);
       for (j = 0; j < nif; j++) {
         uint32_t k;
         if (j) bputc(&b, ',');
@@ -3499,6 +3592,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
     for (i = 1; i <= ntdef; i++) {
       const char *url = NULL;
       uint32_t ulen = 0;
+      if (!arch_matches(wc->typedef_arch[i], arch_mask)) continue;
       if (!ref_td[i] && ni == 0) continue;
       if (!ref_td[i]) {
         const char *tname = typedef_name_at(&w, i);
@@ -3549,6 +3643,7 @@ static char *extract_winmd_json(const char *path, char **filt, int nf,
     for (i = 1; i <= ntdef; i++) {
       const char *pl = NULL;
       uint32_t plen = 0;
+      if (!arch_matches(wc->typedef_arch[i], arch_mask)) continue;
       if (ni == 0 || wanted_idx(typedef_name_at(&w, i), ifilt, ni) < 0) continue;
       if (decode_doc_url(&w, wc->typedef_os_blob[i], &pl, &plen)) {
         if (!ofirst) bputc(&b, ',');
@@ -3608,7 +3703,8 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
                                char **cfilt, int nc, char **efilt, int ne,
                                char **ifilt, int ni, char **lfilt, int nl,
                                int depth, char **gfilt, int ng,
-                               char **pkfilt, int npk, size_t *out_len) {
+                               char **pkfilt, int npk, uint32_t arch_mask,
+                               size_t *out_len) {
   WinmdCache *wc = winmd_cache_get(path);
   Buf b = {0};
   uint32_t i, S, B, method_rows, ntdef;
@@ -3621,6 +3717,8 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
   uint32_t size_count = 0;
   if (out_len) *out_len = 0;
   if (!wc) return NULL;
+  if (arch_mask == 0u) arch_mask = WINMD_ARCH_X64;
+  winmd_cache_set_arch(wc, arch_mask);
   Winmd w = wc->w;
   S = ssz(&w); B = bsz(&w);
   method_rows = wc->method_rows;
@@ -3632,7 +3730,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
     best = (MethodBest *)malloc((size_t)nf * sizeof(MethodBest));
     if (!best) { free(ref_td); return NULL; }
     for (i = 0; i < (uint32_t)nf; i++) {
-      int32_t r = winmd_cache_find_method(wc, filt[i]);
+      int32_t r = winmd_cache_find_method(wc, filt[i], arch_mask);
       best[i].row = r;
       best[i].has_dll = (r >= 0 && moduleref_dll(&w, dll_of[r + 1], S)[0] != 0);
     }
@@ -3642,6 +3740,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       uint32_t name_idx, scope;
       const char *name, *dll;
       int has_dll;
+      if (!arch_matches(wc->method_arch[i + 1], arch_mask)) continue;
       row += 8;
       name_idx = ridx(row, S);
       name = str_at(&w, name_idx);
@@ -3717,7 +3816,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       } else {
         param_end = rows(&w, T_Param) + 1;
       }
-      collect_sig_typedefs(&w, sig_idx, ref_td, ntdef);
+      collect_sig_typedefs(&w, sig_idx, ref_td, ntdef, wc->typedef_arch, arch_mask);
       name = str_at(&w, name_idx);
       scope = dll_of[mi + 1];
       dll = moduleref_dll(&w, scope, S);
@@ -3732,7 +3831,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
     }
   }
 
-  collect_com_sig_typedefs(&w, ifilt, ni, ref_td, ntdef);
+  collect_com_sig_typedefs(&w, ifilt, ni, ref_td, ntdef, wc->typedef_arch, arch_mask);
   /* struct_sizes, constants, struct_offsets */
   {
     size_t count_pos = b.len;
@@ -3764,7 +3863,8 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
     b.data[count_pos + 2] = (char)((size_count >> 16) & 0xff);
     b.data[count_pos + 3] = (char)((size_count >> 24) & 0xff);
 
-    cents = extract_constants(&w, cfilt, nc, efilt, ne, &nconst);
+    cents = extract_constants(&w, cfilt, nc, efilt, ne, &nconst,
+                              wc->typedef_arch, arch_mask);
     wir_u32(&b, nconst);
     for (j = 0; j < nconst; j++) {
       wir_str(&b, cents[j].name);
@@ -3783,7 +3883,8 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
 
     {
       uint32_t nif = 0;
-      ComIfaceEnt *ifaces = extract_com_interfaces(&w, ifilt, ni, &nif);
+      ComIfaceEnt *ifaces = extract_com_interfaces(&w, ifilt, ni, &nif,
+                                                   wc->typedef_arch, arch_mask);
       wir_u32(&b, nif);
       for (j = 0; j < nif; j++) {
         uint32_t k;
@@ -3835,6 +3936,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       for (i = 1; i <= ntdef; i++) {
         const char *url = NULL;
         uint32_t ulen = 0;
+        if (!arch_matches(wc->typedef_arch[i], arch_mask)) continue;
         if (!ref_td[i] && ni == 0) continue;
         if (!ref_td[i]) {
           /* Check if this TypeDef is one of the requested COM interfaces. */
@@ -3894,6 +3996,7 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
       for (i = 1; i <= ntdef; i++) {
         const char *pl = NULL;
         uint32_t plen = 0;
+        if (!arch_matches(wc->typedef_arch[i], arch_mask)) continue;
         if (ni == 0 || wanted_idx(typedef_name_at(&w, i), ifilt, ni) < 0) continue;
         if (decode_doc_url(&w, wc->typedef_os_blob[i], &pl, &plen)) {
           wir_str(&b, typedef_name_at(&w, i));
@@ -3985,7 +4088,8 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
                                    moonbit_string_t layout_csv,
                                    int32_t closure_depth,
                                    moonbit_string_t guid_csv,
-                                   moonbit_string_t pkey_csv) {
+                                   moonbit_string_t pkey_csv,
+                                   int32_t arch_mask) {
   char *p = mbt_string_to_utf8(path, NULL);
   char *f = mbt_string_to_utf8(filter_csv, NULL);
   char *c = mbt_string_to_utf8(const_csv, NULL);
@@ -3998,6 +4102,7 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
   char **gfilt = NULL, **pkfilt = NULL;
   int nf = 0, nc = 0, ne = 0, ni = 0, nl = 0, ng = 0, npk = 0;
   size_t n = 0;
+  uint32_t amask = arch_mask > 0 ? (uint32_t)arch_mask : WINMD_ARCH_X64;
   char *wir;
   moonbit_bytes_t out;
   int32_t i;
@@ -4013,7 +4118,7 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
   gfilt = split_csv(gv, &ng);
   pkfilt = split_csv(pv, &npk);
   wir = extract_winmd_wir(p, filt, nf, cfilt, nc, efilt, ne, ifilt, ni, lfilt, nl,
-                          (int)closure_depth, gfilt, ng, pkfilt, npk, &n);
+                          (int)closure_depth, gfilt, ng, pkfilt, npk, amask, &n);
   free(filt); free(cfilt); free(efilt); free(ifilt); free(lfilt); free(gfilt); free(pkfilt);
   free(p); free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
   if (!wir || n == 0) {
@@ -4035,7 +4140,8 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
                                      moonbit_string_t layout_csv,
                                      int32_t closure_depth,
                                      moonbit_string_t guid_csv,
-                                     moonbit_string_t pkey_csv) {
+                                     moonbit_string_t pkey_csv,
+                                     int32_t arch_mask) {
   char *p = mbt_string_to_utf8(path, NULL);
   char *f = mbt_string_to_utf8(filter_csv, NULL);
   char *c = mbt_string_to_utf8(const_csv, NULL);
@@ -4047,6 +4153,7 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
   char **filt = NULL, **cfilt = NULL, **efilt = NULL, **ifilt = NULL, **lfilt = NULL;
   char **gfilt = NULL, **pkfilt = NULL;
   int nf = 0, nc = 0, ne = 0, ni = 0, nl = 0, ng = 0, npk = 0;
+  uint32_t amask = arch_mask > 0 ? (uint32_t)arch_mask : WINMD_ARCH_X64;
   char *json;
   moonbit_string_t out;
   if (!p) {
@@ -4061,7 +4168,7 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
   gfilt = split_csv(gv, &ng);
   pkfilt = split_csv(pv, &npk);
   json = extract_winmd_json(p, filt, nf, cfilt, nc, efilt, ne, ifilt, ni, lfilt, nl,
-                            (int)closure_depth, gfilt, ng, pkfilt, npk);
+                            (int)closure_depth, gfilt, ng, pkfilt, npk, amask);
   free(filt); free(cfilt); free(efilt); free(ifilt); free(lfilt); free(gfilt); free(pkfilt);
   free(p); free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
   if (!json) return utf8_to_mbt_string("{\"error\":\"parse failed\"}", 24);
