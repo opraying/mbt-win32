@@ -156,9 +156,7 @@ pub extend CollectionChange with Show::{output, to_string}
 /// `Windows.Foundation.Collections.IPropertySet` {8a43ed9f-f4e6-4421-acf9-1dab2986820c}: an owned interface pointer.
 /// Represents a collection of key-value pairs, correlating several other collection interfaces.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ipropertyset>
-pub struct IPropertySet {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IPropertySet(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IPropertySet`.
@@ -169,37 +167,37 @@ pub fn IPropertySet::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IPropertySet` (no QueryInterface).
 pub fn IPropertySet::from_com(ptr : @Win32Runtime.ComPtr) -> IPropertySet {
-  IPropertySet::{ ptr, }
+  IPropertySet(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IPropertySet` (`IsComInterface` alias).
 pub fn IPropertySet::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertySet {
-  IPropertySet::{ ptr, }
+  IPropertySet(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IPropertySet` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IPropertySet::query(obj : @Win32Runtime.ComPtr) -> IPropertySet raise @Win32Runtime.Win32Failure {
-  IPropertySet::{ ptr: obj.query_interface(IPropertySet::iid()) }
+  IPropertySet(obj.query_interface(IPropertySet::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertySet::as_com(self : IPropertySet) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IPropertySet::as_com_ptr(self : IPropertySet) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IPropertySet with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -228,7 +226,7 @@ pub impl @Win32Runtime.IsComInterface for IPropertySet with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IPropertySet with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -243,13 +241,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IPropertySet::cast(x : T) -> IPropertySet? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::query_as(self : IPropertySet) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::cast_as(self : IPropertySet) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -257,8 +255,11 @@ pub fn[T : @Win32Runtime.IsComInterface] IPropertySet::cast_as(self : IPropertyS
 ///|
 /// Release the interface pointer.
 pub fn IPropertySet::release(self : IPropertySet) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
+
+///|
+pub extend IPropertySet with @Win32Runtime.AsComPtr::{tap}
 
 // generic Windows.Foundation.Collections.IVectorView`1 {bbe1fa4c-b0e3-4583-baef-1f1b2e483e56}: unconfigured instances are returned as ComPtr;
 // IID = @Win32Runtime.winrt_parameterized_iid(generic IID, [arg sigs]).
@@ -280,9 +281,7 @@ pub fn IPropertySet::release(self : IPropertySet) -> Unit {
 /// `Windows.Foundation.Collections.IIterable`1<String>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};string)`): an owned interface pointer.
 /// Exposes an iterator that supports simple iteration over a collection of a specified type.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
-pub struct IIterable_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IIterable_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IIterable`1`.
@@ -293,37 +292,37 @@ pub fn IIterable_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (no QueryInterface).
 pub fn IIterable_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterable_String {
-  IIterable_String::{ ptr, }
+  IIterable_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
 pub fn IIterable_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_String {
-  IIterable_String::{ ptr, }
+  IIterable_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterable_String::query(obj : @Win32Runtime.ComPtr) -> IIterable_String raise @Win32Runtime.Win32Failure {
-  IIterable_String::{ ptr: obj.query_interface(IIterable_String::iid()) }
+  IIterable_String(obj.query_interface(IIterable_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterable_String::as_com(self : IIterable_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IIterable_String::as_com_ptr(self : IIterable_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IIterable_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -352,7 +351,7 @@ pub impl @Win32Runtime.IsComInterface for IIterable_String with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IIterable_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -367,13 +366,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterable_String::cast(x : T) -> IIterable_St
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::query_as(self : IIterable_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::cast_as(self : IIterable_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -381,7 +380,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IIterable_String::cast_as(self : IItera
 ///|
 /// Release the interface pointer.
 pub fn IIterable_String::release(self : IIterable_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -390,7 +389,7 @@ pub fn IIterable_String::release(self : IIterable_String) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
 pub fn IIterable_String::first(self : IIterable_String) -> IIterator_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IIterator_String::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -401,6 +400,9 @@ pub fn IIterable_String::first(self : IIterable_String) -> IIterator_String rais
 pub fn IIterable_String::first_result_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["string"])
 }
+
+///|
+pub extend IIterable_String with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// Closures implementing `IIterable`1` in MoonBit (`IIterable_String::implement`).
@@ -436,9 +438,7 @@ pub fn IIterable_String::implement(impl_ : IIterable_StringImpl) -> @Win32Runtim
 /// `Windows.Foundation.Collections.IIterator`1<String>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};string)`): an owned interface pointer.
 /// Supports simple iteration over a collection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
-pub struct IIterator_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IIterator_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IIterator`1`.
@@ -449,37 +449,37 @@ pub fn IIterator_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IIterator`1` (no QueryInterface).
 pub fn IIterator_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterator_String {
-  IIterator_String::{ ptr, }
+  IIterator_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterator`1` (`IsComInterface` alias).
 pub fn IIterator_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterator_String {
-  IIterator_String::{ ptr, }
+  IIterator_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterator`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterator_String::query(obj : @Win32Runtime.ComPtr) -> IIterator_String raise @Win32Runtime.Win32Failure {
-  IIterator_String::{ ptr: obj.query_interface(IIterator_String::iid()) }
+  IIterator_String(obj.query_interface(IIterator_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterator_String::as_com(self : IIterator_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IIterator_String::as_com_ptr(self : IIterator_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IIterator_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -508,7 +508,7 @@ pub impl @Win32Runtime.IsComInterface for IIterator_String with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IIterator_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -523,13 +523,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterator_String::cast(x : T) -> IIterator_St
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::query_as(self : IIterator_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::cast_as(self : IIterator_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -537,7 +537,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IIterator_String::cast_as(self : IItera
 ///|
 /// Release the interface pointer.
 pub fn IIterator_String::release(self : IIterator_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -546,7 +546,7 @@ pub fn IIterator_String::release(self : IIterator_String) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current>
 pub fn IIterator_String::current(self : IIterator_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -557,7 +557,7 @@ pub fn IIterator_String::current(self : IIterator_String) -> String raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent>
 pub fn IIterator_String::has_current(self : IIterator_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -568,7 +568,7 @@ pub fn IIterator_String::has_current(self : IIterator_String) -> Bool raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext>
 pub fn IIterator_String::move_next(self : IIterator_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -580,13 +580,16 @@ pub fn IIterator_String::move_next(self : IIterator_String) -> Bool raise @Win32
 pub fn IIterator_String::get_many(self : IIterator_String, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(9, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(9, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f0, w_i * 8))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
+
+///|
+pub extend IIterator_String with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// Closures implementing `IIterator`1` in MoonBit (`IIterator_String::implement`).
@@ -633,9 +636,7 @@ pub fn IIterator_String::implement(impl_ : IIterator_StringImpl) -> @Win32Runtim
 /// `Windows.Foundation.Collections.IVector`1<String>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};string)`): an owned interface pointer.
 /// Represents a random-access collection of elements.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
-pub struct IVector_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IVector_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IVector`1`.
@@ -646,37 +647,37 @@ pub fn IVector_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IVector`1` (no QueryInterface).
 pub fn IVector_String::from_com(ptr : @Win32Runtime.ComPtr) -> IVector_String {
-  IVector_String::{ ptr, }
+  IVector_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVector`1` (`IsComInterface` alias).
 pub fn IVector_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVector_String {
-  IVector_String::{ ptr, }
+  IVector_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVector`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVector_String::query(obj : @Win32Runtime.ComPtr) -> IVector_String raise @Win32Runtime.Win32Failure {
-  IVector_String::{ ptr: obj.query_interface(IVector_String::iid()) }
+  IVector_String(obj.query_interface(IVector_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVector_String::as_com(self : IVector_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IVector_String::as_com_ptr(self : IVector_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IVector_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -705,7 +706,7 @@ pub impl @Win32Runtime.IsComInterface for IVector_String with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IVector_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -720,13 +721,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IVector_String::cast(x : T) -> IVector_String
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IVector_String::query_as(self : IVector_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(self : IVector_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -734,7 +735,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IVector_String::cast_as(self : IVector_
 ///|
 /// Release the interface pointer.
 pub fn IVector_String::release(self : IVector_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -744,7 +745,7 @@ pub fn IVector_String::release(self : IVector_String) -> Unit {
 #alias("_[_]")
 pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -755,7 +756,7 @@ pub fn IVector_String::get_at(self : IVector_String, index : UInt) -> String rai
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size>
 pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -766,7 +767,7 @@ pub fn IVector_String::size(self : IVector_String) -> UInt raise @Win32Runtime.W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getview>
 pub fn IVector_String::get_view(self : IVector_String) -> IVectorView_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IVectorView_String::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -787,7 +788,7 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? 
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
   if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
@@ -801,7 +802,7 @@ pub fn IVector_String::index_of(self : IVector_String, value : String) -> UInt? 
 pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
-  let w_hr = self.ptr.call2(10, index.to_uint64(), w_h1.raw_ptr())
+  let w_hr = self.0.call2(10, index.to_uint64(), w_h1.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -812,7 +813,7 @@ pub fn IVector_String::set_at(self : IVector_String, index : UInt, value : Strin
 pub fn IVector_String::insert_at(self : IVector_String, index : UInt, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
-  let w_hr = self.ptr.call2(11, index.to_uint64(), w_h1.raw_ptr())
+  let w_hr = self.0.call2(11, index.to_uint64(), w_h1.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -821,7 +822,7 @@ pub fn IVector_String::insert_at(self : IVector_String, index : UInt, value : St
 /// Removes the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeat>
 pub fn IVector_String::remove_at(self : IVector_String, index : UInt) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(12, index.to_uint64())
+  let w_hr = self.0.call1(12, index.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -832,7 +833,7 @@ pub fn IVector_String::remove_at(self : IVector_String, index : UInt) -> Unit ra
 pub fn IVector_String::append(self : IVector_String, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(13, w_h0.raw_ptr())
+  let w_hr = self.0.call1(13, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -841,7 +842,7 @@ pub fn IVector_String::append(self : IVector_String, value : String) -> Unit rai
 /// Removes the last item from the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeatend>
 pub fn IVector_String::remove_at_end(self : IVector_String) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(14)
+  let w_hr = self.0.call0(14)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -850,7 +851,7 @@ pub fn IVector_String::remove_at_end(self : IVector_String) -> Unit raise @Win32
 /// Removes all items from the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.clear>
 pub fn IVector_String::clear(self : IVector_String) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(15)
+  let w_hr = self.0.call0(15)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -861,7 +862,7 @@ pub fn IVector_String::clear(self : IVector_String) -> Unit raise @Win32Runtime.
 pub fn IVector_String::get_many(self : IVector_String, start_index : UInt, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(16, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(16, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8))
@@ -883,7 +884,7 @@ pub fn IVector_String::replace_all(self : IVector_String, items : ArrayView[Stri
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_h.raw_ptr())
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
-  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
+  let w_hr = self.0.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -904,6 +905,9 @@ pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32R
   self.to_array().iter()
 }
 
+///|
+pub extend IVector_String with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IVectorView`1<String>
 // ---------------------------------------------------------------------------
@@ -912,9 +916,7 @@ pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32R
 /// `Windows.Foundation.Collections.IVectorView`1<String>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};string)`): an owned interface pointer.
 /// Represents an immutable view into a vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
-pub struct IVectorView_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IVectorView_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IVectorView`1`.
@@ -925,37 +927,37 @@ pub fn IVectorView_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (no QueryInterface).
 pub fn IVectorView_String::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_String {
-  IVectorView_String::{ ptr, }
+  IVectorView_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
 pub fn IVectorView_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_String {
-  IVectorView_String::{ ptr, }
+  IVectorView_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVectorView_String::query(obj : @Win32Runtime.ComPtr) -> IVectorView_String raise @Win32Runtime.Win32Failure {
-  IVectorView_String::{ ptr: obj.query_interface(IVectorView_String::iid()) }
+  IVectorView_String(obj.query_interface(IVectorView_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVectorView_String::as_com(self : IVectorView_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IVectorView_String::as_com_ptr(self : IVectorView_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IVectorView_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -984,7 +986,7 @@ pub impl @Win32Runtime.IsComInterface for IVectorView_String with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IVectorView_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -999,13 +1001,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IVectorView_String::cast(x : T) -> IVectorVie
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::query_as(self : IVectorView_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::cast_as(self : IVectorView_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1013,7 +1015,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IVectorView_String::cast_as(self : IVec
 ///|
 /// Release the interface pointer.
 pub fn IVectorView_String::release(self : IVectorView_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1023,7 +1025,7 @@ pub fn IVectorView_String::release(self : IVectorView_String) -> Unit {
 #alias("_[_]")
 pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1034,7 +1036,7 @@ pub fn IVectorView_String::get_at(self : IVectorView_String, index : UInt) -> St
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
 pub fn IVectorView_String::size(self : IVectorView_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1048,7 +1050,7 @@ pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
   if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
@@ -1061,7 +1063,7 @@ pub fn IVectorView_String::index_of(self : IVectorView_String, value : String) -
 pub fn IVectorView_String::get_many(self : IVectorView_String, start_index : UInt, items : Array[String]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = winrt_take_string(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8))
@@ -1086,6 +1088,9 @@ pub fn IVectorView_String::iter(self : IVectorView_String) -> Iter[String] raise
   self.to_array().iter()
 }
 
+///|
+pub extend IVectorView_String with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IMap`2<String, String>
 // ---------------------------------------------------------------------------
@@ -1094,9 +1099,7 @@ pub fn IVectorView_String::iter(self : IVectorView_String) -> Iter[String] raise
 /// `Windows.Foundation.Collections.IMap`2<String, String>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;string)`): an owned interface pointer.
 /// Represents an associative collection, also known as a map or a dictionary.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
-pub struct IMap_String_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMap_String_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IMap`2`.
@@ -1107,37 +1110,37 @@ pub fn IMap_String_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IMap`2` (no QueryInterface).
 pub fn IMap_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IMap_String_String {
-  IMap_String_String::{ ptr, }
+  IMap_String_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMap`2` (`IsComInterface` alias).
 pub fn IMap_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMap_String_String {
-  IMap_String_String::{ ptr, }
+  IMap_String_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMap`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMap_String_String::query(obj : @Win32Runtime.ComPtr) -> IMap_String_String raise @Win32Runtime.Win32Failure {
-  IMap_String_String::{ ptr: obj.query_interface(IMap_String_String::iid()) }
+  IMap_String_String(obj.query_interface(IMap_String_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMap_String_String::as_com(self : IMap_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IMap_String_String::as_com_ptr(self : IMap_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMap_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1166,7 +1169,7 @@ pub impl @Win32Runtime.IsComInterface for IMap_String_String with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMap_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1181,13 +1184,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IMap_String_String::cast(x : T) -> IMap_Strin
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::query_as(self : IMap_String_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::cast_as(self : IMap_String_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1195,7 +1198,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IMap_String_String::cast_as(self : IMap
 ///|
 /// Release the interface pointer.
 pub fn IMap_String_String::release(self : IMap_String_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1206,7 +1209,7 @@ pub fn IMap_String_String::lookup(self : IMap_String_String, key : String) -> St
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1217,7 +1220,7 @@ pub fn IMap_String_String::lookup(self : IMap_String_String, key : String) -> St
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.size>
 pub fn IMap_String_String::size(self : IMap_String_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1230,7 +1233,7 @@ pub fn IMap_String_String::has_key(self : IMap_String_String, key : String) -> B
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1241,7 +1244,7 @@ pub fn IMap_String_String::has_key(self : IMap_String_String, key : String) -> B
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.getview>
 pub fn IMap_String_String::get_view(self : IMap_String_String) -> IMapView_String_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IMapView_String_String::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1263,7 +1266,7 @@ pub fn IMap_String_String::insert(self : IMap_String_String, key : String, value
   let w_h1 = @Win32Runtime.HString::from_string(value)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(10, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(10, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1275,7 +1278,7 @@ pub fn IMap_String_String::insert(self : IMap_String_String, key : String, value
 pub fn IMap_String_String::remove(self : IMap_String_String, key : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(11, w_h0.raw_ptr())
+  let w_hr = self.0.call1(11, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1284,9 +1287,12 @@ pub fn IMap_String_String::remove(self : IMap_String_String, key : String) -> Un
 /// Removes all items from the map.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.clear>
 pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(12)
+  let w_hr = self.0.call0(12)
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IMap_String_String with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IMapView`2<String, String>
@@ -1296,9 +1302,7 @@ pub fn IMap_String_String::clear(self : IMap_String_String) -> Unit raise @Win32
 /// `Windows.Foundation.Collections.IMapView`2<String, String>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)`): an owned interface pointer.
 /// Represents an immutable view into a map.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
-pub struct IMapView_String_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMapView_String_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IMapView`2`.
@@ -1309,37 +1313,37 @@ pub fn IMapView_String_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IMapView`2` (no QueryInterface).
 pub fn IMapView_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IMapView_String_String {
-  IMapView_String_String::{ ptr, }
+  IMapView_String_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMapView`2` (`IsComInterface` alias).
 pub fn IMapView_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMapView_String_String {
-  IMapView_String_String::{ ptr, }
+  IMapView_String_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMapView`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMapView_String_String::query(obj : @Win32Runtime.ComPtr) -> IMapView_String_String raise @Win32Runtime.Win32Failure {
-  IMapView_String_String::{ ptr: obj.query_interface(IMapView_String_String::iid()) }
+  IMapView_String_String(obj.query_interface(IMapView_String_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMapView_String_String::as_com(self : IMapView_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IMapView_String_String::as_com_ptr(self : IMapView_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMapView_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1368,7 +1372,7 @@ pub impl @Win32Runtime.IsComInterface for IMapView_String_String with from_com_p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMapView_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1383,13 +1387,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_String::cast(x : T) -> IMapVi
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::query_as(self : IMapView_String_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::cast_as(self : IMapView_String_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1397,7 +1401,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_String::cast_as(self : 
 ///|
 /// Release the interface pointer.
 pub fn IMapView_String_String::release(self : IMapView_String_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1408,7 +1412,7 @@ pub fn IMapView_String_String::lookup(self : IMapView_String_String, key : Strin
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1419,7 +1423,7 @@ pub fn IMapView_String_String::lookup(self : IMapView_String_String, key : Strin
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.size>
 pub fn IMapView_String_String::size(self : IMapView_String_String) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1432,7 +1436,7 @@ pub fn IMapView_String_String::has_key(self : IMapView_String_String, key : Stri
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1444,7 +1448,7 @@ pub fn IMapView_String_String::has_key(self : IMapView_String_String, key : Stri
 pub fn IMapView_String_String::split(self : IMapView_String_String) -> (IMapView_String_String?, IMapView_String_String?) raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call2(9, @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   (winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IMapView_String_String::from_com(p)), winrt_adopt_opt(winrt_out_u64(w_out1)).map(p => IMapView_String_String::from_com(p)))
 }
@@ -1456,6 +1460,9 @@ pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "string"])
 }
 
+///|
+pub extend IMapView_String_String with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IKeyValuePair`2<String, String>
 // ---------------------------------------------------------------------------
@@ -1464,9 +1471,7 @@ pub fn IMapView_String_String::split_result_iid() -> @Win32Runtime.Guid {
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, String>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)`): an owned interface pointer.
 /// Represents a key-value pair. This is typically used as a constraint type when you need to encapsulate two type parameters into one to satisfy the constraints of another generic interface.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
-pub struct IKeyValuePair_String_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IKeyValuePair_String_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IKeyValuePair`2`.
@@ -1477,37 +1482,37 @@ pub fn IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IKeyValuePair`2` (no QueryInterface).
 pub fn IKeyValuePair_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IKeyValuePair_String_String {
-  IKeyValuePair_String_String::{ ptr, }
+  IKeyValuePair_String_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IKeyValuePair`2` (`IsComInterface` alias).
 pub fn IKeyValuePair_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IKeyValuePair_String_String {
-  IKeyValuePair_String_String::{ ptr, }
+  IKeyValuePair_String_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IKeyValuePair`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
-  IKeyValuePair_String_String::{ ptr: obj.query_interface(IKeyValuePair_String_String::iid()) }
+  IKeyValuePair_String_String(obj.query_interface(IKeyValuePair_String_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IKeyValuePair_String_String::as_com(self : IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IKeyValuePair_String_String::as_com_ptr(self : IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IKeyValuePair_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1536,7 +1541,7 @@ pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_String with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1551,13 +1556,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_String::cast(x : T) -> I
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::query_as(self : IKeyValuePair_String_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::cast_as(self : IKeyValuePair_String_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1565,7 +1570,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_String::cast_as(se
 ///|
 /// Release the interface pointer.
 pub fn IKeyValuePair_String_String::release(self : IKeyValuePair_String_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1574,7 +1579,7 @@ pub fn IKeyValuePair_String_String::release(self : IKeyValuePair_String_String) 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.key>
 pub fn IKeyValuePair_String_String::key(self : IKeyValuePair_String_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1585,10 +1590,13 @@ pub fn IKeyValuePair_String_String::key(self : IKeyValuePair_String_String) -> S
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.value>
 pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IKeyValuePair_String_String with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>
@@ -1598,9 +1606,7 @@ pub fn IKeyValuePair_String_String::value(self : IKeyValuePair_String_String) ->
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
 /// Exposes an iterator that supports simple iteration over a collection of a specified type.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
-pub struct IIterable_IKeyValuePair_String_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IIterable_IKeyValuePair_String_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IIterable`1`.
@@ -1611,37 +1617,37 @@ pub fn IIterable_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (no QueryInterface).
 pub fn IIterable_IKeyValuePair_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_String {
-  IIterable_IKeyValuePair_String_String::{ ptr, }
+  IIterable_IKeyValuePair_String_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
 pub fn IIterable_IKeyValuePair_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_String {
-  IIterable_IKeyValuePair_String_String::{ ptr, }
+  IIterable_IKeyValuePair_String_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterable_IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
-  IIterable_IKeyValuePair_String_String::{ ptr: obj.query_interface(IIterable_IKeyValuePair_String_String::iid()) }
+  IIterable_IKeyValuePair_String_String(obj.query_interface(IIterable_IKeyValuePair_String_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterable_IKeyValuePair_String_String::as_com(self : IIterable_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IIterable_IKeyValuePair_String_String::as_com_ptr(self : IIterable_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IIterable_IKeyValuePair_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1670,7 +1676,7 @@ pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_String 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1685,13 +1691,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_String::cast(x
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::query_as(self : IIterable_IKeyValuePair_String_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::cast_as(self : IIterable_IKeyValuePair_String_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1699,7 +1705,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_String::
 ///|
 /// Release the interface pointer.
 pub fn IIterable_IKeyValuePair_String_String::release(self : IIterable_IKeyValuePair_String_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1708,7 +1714,7 @@ pub fn IIterable_IKeyValuePair_String_String::release(self : IIterable_IKeyValue
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
 pub fn IIterable_IKeyValuePair_String_String::first(self : IIterable_IKeyValuePair_String_String) -> IIterator_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IIterator_IKeyValuePair_String_String::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1720,6 +1726,9 @@ pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtim
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string)"])
 }
 
+///|
+pub extend IIterable_IKeyValuePair_String_String with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>
 // ---------------------------------------------------------------------------
@@ -1728,9 +1737,7 @@ pub fn IIterable_IKeyValuePair_String_String::first_result_iid() -> @Win32Runtim
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, String>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;string))`): an owned interface pointer.
 /// Supports simple iteration over a collection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
-pub struct IIterator_IKeyValuePair_String_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IIterator_IKeyValuePair_String_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IIterator`1`.
@@ -1741,37 +1748,37 @@ pub fn IIterator_IKeyValuePair_String_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IIterator`1` (no QueryInterface).
 pub fn IIterator_IKeyValuePair_String_String::from_com(ptr : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_String {
-  IIterator_IKeyValuePair_String_String::{ ptr, }
+  IIterator_IKeyValuePair_String_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterator`1` (`IsComInterface` alias).
 pub fn IIterator_IKeyValuePair_String_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_String {
-  IIterator_IKeyValuePair_String_String::{ ptr, }
+  IIterator_IKeyValuePair_String_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterator`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterator_IKeyValuePair_String_String::query(obj : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_String raise @Win32Runtime.Win32Failure {
-  IIterator_IKeyValuePair_String_String::{ ptr: obj.query_interface(IIterator_IKeyValuePair_String_String::iid()) }
+  IIterator_IKeyValuePair_String_String(obj.query_interface(IIterator_IKeyValuePair_String_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterator_IKeyValuePair_String_String::as_com(self : IIterator_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IIterator_IKeyValuePair_String_String::as_com_ptr(self : IIterator_IKeyValuePair_String_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IIterator_IKeyValuePair_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1800,7 +1807,7 @@ pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_String 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1815,13 +1822,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_String::cast(x
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::query_as(self : IIterator_IKeyValuePair_String_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::cast_as(self : IIterator_IKeyValuePair_String_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1829,7 +1836,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_String::
 ///|
 /// Release the interface pointer.
 pub fn IIterator_IKeyValuePair_String_String::release(self : IIterator_IKeyValuePair_String_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1838,7 +1845,7 @@ pub fn IIterator_IKeyValuePair_String_String::release(self : IIterator_IKeyValue
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current>
 pub fn IIterator_IKeyValuePair_String_String::current(self : IIterator_IKeyValuePair_String_String) -> IKeyValuePair_String_String? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IKeyValuePair_String_String::from_com(p))
 }
@@ -1856,7 +1863,7 @@ pub fn IIterator_IKeyValuePair_String_String::current_result_iid() -> @Win32Runt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent>
 pub fn IIterator_IKeyValuePair_String_String::has_current(self : IIterator_IKeyValuePair_String_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1867,7 +1874,7 @@ pub fn IIterator_IKeyValuePair_String_String::has_current(self : IIterator_IKeyV
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext>
 pub fn IIterator_IKeyValuePair_String_String::move_next(self : IIterator_IKeyValuePair_String_String) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1879,13 +1886,16 @@ pub fn IIterator_IKeyValuePair_String_String::move_next(self : IIterator_IKeyVal
 pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValuePair_String_String, items : Array[IKeyValuePair_String_String?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(9, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(9, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f0, w_i * 8)).map(p => IKeyValuePair_String_String::from_com(p))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
+
+///|
+pub extend IIterator_IKeyValuePair_String_String with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IMap`2<String, Object>
@@ -1895,9 +1905,7 @@ pub fn IIterator_IKeyValuePair_String_String::get_many(self : IIterator_IKeyValu
 /// `Windows.Foundation.Collections.IMap`2<String, Object>` (`pinterface({3c2925fe-8519-45c1-aa79-197b6718c1c1};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Represents an associative collection, also known as a map or a dictionary.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap`2>
-pub struct IMap_String_Object {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMap_String_Object(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IMap`2`.
@@ -1908,37 +1916,37 @@ pub fn IMap_String_Object::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IMap`2` (no QueryInterface).
 pub fn IMap_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IMap_String_Object {
-  IMap_String_Object::{ ptr, }
+  IMap_String_Object(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMap`2` (`IsComInterface` alias).
 pub fn IMap_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMap_String_Object {
-  IMap_String_Object::{ ptr, }
+  IMap_String_Object(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMap`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMap_String_Object::query(obj : @Win32Runtime.ComPtr) -> IMap_String_Object raise @Win32Runtime.Win32Failure {
-  IMap_String_Object::{ ptr: obj.query_interface(IMap_String_Object::iid()) }
+  IMap_String_Object(obj.query_interface(IMap_String_Object::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMap_String_Object::as_com(self : IMap_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IMap_String_Object::as_com_ptr(self : IMap_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMap_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1967,7 +1975,7 @@ pub impl @Win32Runtime.IsComInterface for IMap_String_Object with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMap_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1982,13 +1990,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IMap_String_Object::cast(x : T) -> IMap_Strin
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::query_as(self : IMap_String_Object) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::cast_as(self : IMap_String_Object) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1996,7 +2004,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IMap_String_Object::cast_as(self : IMap
 ///|
 /// Release the interface pointer.
 pub fn IMap_String_Object::release(self : IMap_String_Object) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2007,7 +2015,7 @@ pub fn IMap_String_Object::lookup(self : IMap_String_Object, key : String) -> @W
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2018,7 +2026,7 @@ pub fn IMap_String_Object::lookup(self : IMap_String_Object, key : String) -> @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.size>
 pub fn IMap_String_Object::size(self : IMap_String_Object) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -2031,7 +2039,7 @@ pub fn IMap_String_Object::has_key(self : IMap_String_Object, key : String) -> B
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2042,7 +2050,7 @@ pub fn IMap_String_Object::has_key(self : IMap_String_Object, key : String) -> B
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.getview>
 pub fn IMap_String_Object::get_view(self : IMap_String_Object) -> IMapView_String_Object raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IMapView_String_Object::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -2063,7 +2071,7 @@ pub fn IMap_String_Object::insert(self : IMap_String_Object, key : String, value
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(10, w_h0.raw_ptr(), value.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(10, w_h0.raw_ptr(), value.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2075,7 +2083,7 @@ pub fn IMap_String_Object::insert(self : IMap_String_Object, key : String, value
 pub fn IMap_String_Object::remove(self : IMap_String_Object, key : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(11, w_h0.raw_ptr())
+  let w_hr = self.0.call1(11, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -2084,9 +2092,12 @@ pub fn IMap_String_Object::remove(self : IMap_String_Object, key : String) -> Un
 /// Removes all items from the map.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imap-2.clear>
 pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(12)
+  let w_hr = self.0.call0(12)
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IMap_String_Object with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IMapView`2<String, Object>
@@ -2096,9 +2107,7 @@ pub fn IMap_String_Object::clear(self : IMap_String_Object) -> Unit raise @Win32
 /// `Windows.Foundation.Collections.IMapView`2<String, Object>` (`pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Represents an immutable view into a map.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview`2>
-pub struct IMapView_String_Object {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMapView_String_Object(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IMapView`2`.
@@ -2109,37 +2118,37 @@ pub fn IMapView_String_Object::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IMapView`2` (no QueryInterface).
 pub fn IMapView_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IMapView_String_Object {
-  IMapView_String_Object::{ ptr, }
+  IMapView_String_Object(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMapView`2` (`IsComInterface` alias).
 pub fn IMapView_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMapView_String_Object {
-  IMapView_String_Object::{ ptr, }
+  IMapView_String_Object(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMapView`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMapView_String_Object::query(obj : @Win32Runtime.ComPtr) -> IMapView_String_Object raise @Win32Runtime.Win32Failure {
-  IMapView_String_Object::{ ptr: obj.query_interface(IMapView_String_Object::iid()) }
+  IMapView_String_Object(obj.query_interface(IMapView_String_Object::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMapView_String_Object::as_com(self : IMapView_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IMapView_String_Object::as_com_ptr(self : IMapView_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMapView_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2168,7 +2177,7 @@ pub impl @Win32Runtime.IsComInterface for IMapView_String_Object with from_com_p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMapView_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2183,13 +2192,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IMapView_String_Object::cast(x : T) -> IMapVi
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::query_as(self : IMapView_String_Object) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::cast_as(self : IMapView_String_Object) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2197,7 +2206,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IMapView_String_Object::cast_as(self : 
 ///|
 /// Release the interface pointer.
 pub fn IMapView_String_Object::release(self : IMapView_String_Object) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2208,7 +2217,7 @@ pub fn IMapView_String_Object::lookup(self : IMapView_String_Object, key : Strin
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2219,7 +2228,7 @@ pub fn IMapView_String_Object::lookup(self : IMapView_String_Object, key : Strin
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapview-2.size>
 pub fn IMapView_String_Object::size(self : IMapView_String_Object) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -2232,7 +2241,7 @@ pub fn IMapView_String_Object::has_key(self : IMapView_String_Object, key : Stri
   let w_h0 = @Win32Runtime.HString::from_string(key)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2244,7 +2253,7 @@ pub fn IMapView_String_Object::has_key(self : IMapView_String_Object, key : Stri
 pub fn IMapView_String_Object::split(self : IMapView_String_Object) -> (IMapView_String_Object?, IMapView_String_Object?) raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call2(9, @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   (winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IMapView_String_Object::from_com(p)), winrt_adopt_opt(winrt_out_u64(w_out1)).map(p => IMapView_String_Object::from_com(p)))
 }
@@ -2256,6 +2265,9 @@ pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE480CE40U, 0xA338, 0x4ADA, 0xADCF272272E48CB9UL), ["string", "cinterface(IInspectable)"])
 }
 
+///|
+pub extend IMapView_String_Object with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IObservableMap`2<String, Object>
 // ---------------------------------------------------------------------------
@@ -2264,9 +2276,7 @@ pub fn IMapView_String_Object::split_result_iid() -> @Win32Runtime.Guid {
 /// `Windows.Foundation.Collections.IObservableMap`2<String, Object>` (`pinterface({65df2bf5-bf39-41b5-aebc-5a9d865e472b};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Notifies listeners of dynamic changes to a map, such as when items are added or removed.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap`2>
-pub struct IObservableMap_String_Object {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IObservableMap_String_Object(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IObservableMap`2`.
@@ -2277,37 +2287,37 @@ pub fn IObservableMap_String_Object::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IObservableMap`2` (no QueryInterface).
 pub fn IObservableMap_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IObservableMap_String_Object {
-  IObservableMap_String_Object::{ ptr, }
+  IObservableMap_String_Object(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IObservableMap`2` (`IsComInterface` alias).
 pub fn IObservableMap_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IObservableMap_String_Object {
-  IObservableMap_String_Object::{ ptr, }
+  IObservableMap_String_Object(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IObservableMap`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IObservableMap_String_Object::query(obj : @Win32Runtime.ComPtr) -> IObservableMap_String_Object raise @Win32Runtime.Win32Failure {
-  IObservableMap_String_Object::{ ptr: obj.query_interface(IObservableMap_String_Object::iid()) }
+  IObservableMap_String_Object(obj.query_interface(IObservableMap_String_Object::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IObservableMap_String_Object::as_com(self : IObservableMap_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IObservableMap_String_Object::as_com_ptr(self : IObservableMap_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IObservableMap_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2336,7 +2346,7 @@ pub impl @Win32Runtime.IsComInterface for IObservableMap_String_Object with from
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IObservableMap_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2351,13 +2361,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IObservableMap_String_Object::cast(x : T) -> 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::query_as(self : IObservableMap_String_Object) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::cast_as(self : IObservableMap_String_Object) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2365,7 +2375,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IObservableMap_String_Object::cast_as(s
 ///|
 /// Release the interface pointer.
 pub fn IObservableMap_String_Object::release(self : IObservableMap_String_Object) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2375,7 +2385,7 @@ pub fn IObservableMap_String_Object::release(self : IObservableMap_String_Object
 pub fn IObservableMap_String_Object::add_map_changed(self : IObservableMap_String_Object, vhnd : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(vhnd)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, vhnd.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, vhnd.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -2385,9 +2395,12 @@ pub fn IObservableMap_String_Object::add_map_changed(self : IObservableMap_Strin
 /// Occurs when the map changes.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iobservablemap-2.mapchanged>
 pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_String_Object, token : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(7, token.reinterpret_as_uint64())
+  let w_hr = self.0.call1(7, token.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IObservableMap_String_Object with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IKeyValuePair`2<String, Object>
@@ -2397,9 +2410,7 @@ pub fn IObservableMap_String_Object::remove_map_changed(self : IObservableMap_St
 /// `Windows.Foundation.Collections.IKeyValuePair`2<String, Object>` (`pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))`): an owned interface pointer.
 /// Represents a key-value pair. This is typically used as a constraint type when you need to encapsulate two type parameters into one to satisfy the constraints of another generic interface.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair`2>
-pub struct IKeyValuePair_String_Object {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IKeyValuePair_String_Object(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IKeyValuePair`2`.
@@ -2410,37 +2421,37 @@ pub fn IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IKeyValuePair`2` (no QueryInterface).
 pub fn IKeyValuePair_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IKeyValuePair_String_Object {
-  IKeyValuePair_String_Object::{ ptr, }
+  IKeyValuePair_String_Object(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IKeyValuePair`2` (`IsComInterface` alias).
 pub fn IKeyValuePair_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IKeyValuePair_String_Object {
-  IKeyValuePair_String_Object::{ ptr, }
+  IKeyValuePair_String_Object(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IKeyValuePair`2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
-  IKeyValuePair_String_Object::{ ptr: obj.query_interface(IKeyValuePair_String_Object::iid()) }
+  IKeyValuePair_String_Object(obj.query_interface(IKeyValuePair_String_Object::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IKeyValuePair_String_Object::as_com(self : IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IKeyValuePair_String_Object::as_com_ptr(self : IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IKeyValuePair_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2469,7 +2480,7 @@ pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_Object with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IKeyValuePair_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2484,13 +2495,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IKeyValuePair_String_Object::cast(x : T) -> I
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::query_as(self : IKeyValuePair_String_Object) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::cast_as(self : IKeyValuePair_String_Object) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2498,7 +2509,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IKeyValuePair_String_Object::cast_as(se
 ///|
 /// Release the interface pointer.
 pub fn IKeyValuePair_String_Object::release(self : IKeyValuePair_String_Object) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2507,7 +2518,7 @@ pub fn IKeyValuePair_String_Object::release(self : IKeyValuePair_String_Object) 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.key>
 pub fn IKeyValuePair_String_Object::key(self : IKeyValuePair_String_Object) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -2518,10 +2529,13 @@ pub fn IKeyValuePair_String_Object::key(self : IKeyValuePair_String_Object) -> S
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ikeyvaluepair-2.value>
 pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IKeyValuePair_String_Object with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>
@@ -2531,9 +2545,7 @@ pub fn IKeyValuePair_String_Object::value(self : IKeyValuePair_String_Object) ->
 /// `Windows.Foundation.Collections.IIterable`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({faa585ea-6214-4217-afda-7f46de5869b3};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
 /// Exposes an iterator that supports simple iteration over a collection of a specified type.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable`1>
-pub struct IIterable_IKeyValuePair_String_Object {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IIterable_IKeyValuePair_String_Object(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IIterable`1`.
@@ -2544,37 +2556,37 @@ pub fn IIterable_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (no QueryInterface).
 pub fn IIterable_IKeyValuePair_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_Object {
-  IIterable_IKeyValuePair_String_Object::{ ptr, }
+  IIterable_IKeyValuePair_String_Object(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterable`1` (`IsComInterface` alias).
 pub fn IIterable_IKeyValuePair_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_Object {
-  IIterable_IKeyValuePair_String_Object::{ ptr, }
+  IIterable_IKeyValuePair_String_Object(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterable`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterable_IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IIterable_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
-  IIterable_IKeyValuePair_String_Object::{ ptr: obj.query_interface(IIterable_IKeyValuePair_String_Object::iid()) }
+  IIterable_IKeyValuePair_String_Object(obj.query_interface(IIterable_IKeyValuePair_String_Object::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterable_IKeyValuePair_String_Object::as_com(self : IIterable_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IIterable_IKeyValuePair_String_Object::as_com_ptr(self : IIterable_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IIterable_IKeyValuePair_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2603,7 +2615,7 @@ pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_Object 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IIterable_IKeyValuePair_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2618,13 +2630,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterable_IKeyValuePair_String_Object::cast(x
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::query_as(self : IIterable_IKeyValuePair_String_Object) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::cast_as(self : IIterable_IKeyValuePair_String_Object) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2632,7 +2644,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IIterable_IKeyValuePair_String_Object::
 ///|
 /// Release the interface pointer.
 pub fn IIterable_IKeyValuePair_String_Object::release(self : IIterable_IKeyValuePair_String_Object) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2641,7 +2653,7 @@ pub fn IIterable_IKeyValuePair_String_Object::release(self : IIterable_IKeyValue
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterable-1.first>
 pub fn IIterable_IKeyValuePair_String_Object::first(self : IIterable_IKeyValuePair_String_Object) -> IIterator_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IIterator_IKeyValuePair_String_Object::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -2653,6 +2665,9 @@ pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtim
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x6A79E863U, 0x4300, 0x459A, 0x9966CBB660963EE1UL), ["pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable))"])
 }
 
+///|
+pub extend IIterable_IKeyValuePair_String_Object with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>
 // ---------------------------------------------------------------------------
@@ -2661,9 +2676,7 @@ pub fn IIterable_IKeyValuePair_String_Object::first_result_iid() -> @Win32Runtim
 /// `Windows.Foundation.Collections.IIterator`1<Windows.Foundation.Collections.IKeyValuePair`2<String, Object>>` (`pinterface({6a79e863-4300-459a-9966-cbb660963ee1};pinterface({02b51929-c1c4-4a7e-8940-0312b5c18500};string;cinterface(IInspectable)))`): an owned interface pointer.
 /// Supports simple iteration over a collection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator`1>
-pub struct IIterator_IKeyValuePair_String_Object {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IIterator_IKeyValuePair_String_Object(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IIterator`1`.
@@ -2674,37 +2687,37 @@ pub fn IIterator_IKeyValuePair_String_Object::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IIterator`1` (no QueryInterface).
 pub fn IIterator_IKeyValuePair_String_Object::from_com(ptr : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_Object {
-  IIterator_IKeyValuePair_String_Object::{ ptr, }
+  IIterator_IKeyValuePair_String_Object(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IIterator`1` (`IsComInterface` alias).
 pub fn IIterator_IKeyValuePair_String_Object::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_Object {
-  IIterator_IKeyValuePair_String_Object::{ ptr, }
+  IIterator_IKeyValuePair_String_Object(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IIterator`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IIterator_IKeyValuePair_String_Object::query(obj : @Win32Runtime.ComPtr) -> IIterator_IKeyValuePair_String_Object raise @Win32Runtime.Win32Failure {
-  IIterator_IKeyValuePair_String_Object::{ ptr: obj.query_interface(IIterator_IKeyValuePair_String_Object::iid()) }
+  IIterator_IKeyValuePair_String_Object(obj.query_interface(IIterator_IKeyValuePair_String_Object::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IIterator_IKeyValuePair_String_Object::as_com(self : IIterator_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IIterator_IKeyValuePair_String_Object::as_com_ptr(self : IIterator_IKeyValuePair_String_Object) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IIterator_IKeyValuePair_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2733,7 +2746,7 @@ pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_Object 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IIterator_IKeyValuePair_String_Object with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2748,13 +2761,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IIterator_IKeyValuePair_String_Object::cast(x
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::query_as(self : IIterator_IKeyValuePair_String_Object) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::cast_as(self : IIterator_IKeyValuePair_String_Object) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2762,7 +2775,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IIterator_IKeyValuePair_String_Object::
 ///|
 /// Release the interface pointer.
 pub fn IIterator_IKeyValuePair_String_Object::release(self : IIterator_IKeyValuePair_String_Object) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2771,7 +2784,7 @@ pub fn IIterator_IKeyValuePair_String_Object::release(self : IIterator_IKeyValue
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.current>
 pub fn IIterator_IKeyValuePair_String_Object::current(self : IIterator_IKeyValuePair_String_Object) -> IKeyValuePair_String_Object? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IKeyValuePair_String_Object::from_com(p))
 }
@@ -2789,7 +2802,7 @@ pub fn IIterator_IKeyValuePair_String_Object::current_result_iid() -> @Win32Runt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.hascurrent>
 pub fn IIterator_IKeyValuePair_String_Object::has_current(self : IIterator_IKeyValuePair_String_Object) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2800,7 +2813,7 @@ pub fn IIterator_IKeyValuePair_String_Object::has_current(self : IIterator_IKeyV
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.iiterator-1.movenext>
 pub fn IIterator_IKeyValuePair_String_Object::move_next(self : IIterator_IKeyValuePair_String_Object) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2812,13 +2825,16 @@ pub fn IIterator_IKeyValuePair_String_Object::move_next(self : IIterator_IKeyVal
 pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValuePair_String_Object, items : Array[IKeyValuePair_String_Object?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(9, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(9, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f0, w_i * 8)).map(p => IKeyValuePair_String_Object::from_com(p))
   }
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
+
+///|
+pub extend IIterator_IKeyValuePair_String_Object with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IMapChangedEventArgs`1<String>
@@ -2828,9 +2844,7 @@ pub fn IIterator_IKeyValuePair_String_Object::get_many(self : IIterator_IKeyValu
 /// `Windows.Foundation.Collections.IMapChangedEventArgs`1<String>` (`pinterface({9939f4df-050a-4c0f-aa60-77075f9c4777};string)`): an owned interface pointer.
 /// Provides data for the changed event of a map collection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs`1>
-pub struct IMapChangedEventArgs_String {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMapChangedEventArgs_String(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IMapChangedEventArgs`1`.
@@ -2841,37 +2855,37 @@ pub fn IMapChangedEventArgs_String::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IMapChangedEventArgs`1` (no QueryInterface).
 pub fn IMapChangedEventArgs_String::from_com(ptr : @Win32Runtime.ComPtr) -> IMapChangedEventArgs_String {
-  IMapChangedEventArgs_String::{ ptr, }
+  IMapChangedEventArgs_String(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IMapChangedEventArgs`1` (`IsComInterface` alias).
 pub fn IMapChangedEventArgs_String::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMapChangedEventArgs_String {
-  IMapChangedEventArgs_String::{ ptr, }
+  IMapChangedEventArgs_String(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IMapChangedEventArgs`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IMapChangedEventArgs_String::query(obj : @Win32Runtime.ComPtr) -> IMapChangedEventArgs_String raise @Win32Runtime.Win32Failure {
-  IMapChangedEventArgs_String::{ ptr: obj.query_interface(IMapChangedEventArgs_String::iid()) }
+  IMapChangedEventArgs_String(obj.query_interface(IMapChangedEventArgs_String::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMapChangedEventArgs_String::as_com(self : IMapChangedEventArgs_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IMapChangedEventArgs_String::as_com_ptr(self : IMapChangedEventArgs_String) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMapChangedEventArgs_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2900,7 +2914,7 @@ pub impl @Win32Runtime.IsComInterface for IMapChangedEventArgs_String with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMapChangedEventArgs_String with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2915,13 +2929,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IMapChangedEventArgs_String::cast(x : T) -> I
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::query_as(self : IMapChangedEventArgs_String) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::cast_as(self : IMapChangedEventArgs_String) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2929,7 +2943,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IMapChangedEventArgs_String::cast_as(se
 ///|
 /// Release the interface pointer.
 pub fn IMapChangedEventArgs_String::release(self : IMapChangedEventArgs_String) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2938,7 +2952,7 @@ pub fn IMapChangedEventArgs_String::release(self : IMapChangedEventArgs_String) 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs-1.collectionchange>
 pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArgs_String) -> CollectionChange raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   CollectionChange::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -2949,10 +2963,13 @@ pub fn IMapChangedEventArgs_String::collection_change(self : IMapChangedEventArg
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.imapchangedeventargs-1.key>
 pub fn IMapChangedEventArgs_String::key(self : IMapChangedEventArgs_String) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IMapChangedEventArgs_String with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.Foundation.Collections.ValueSet

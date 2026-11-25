@@ -25,9 +25,7 @@ pub struct EndpointVolumeInfo {
   channels : UInt32
 }
 
-pub struct IAudioEndpointVolume {
-  // private fields
-}
+pub struct IAudioEndpointVolume(@Win32Runtime.ComPtr)
 pub fn IAudioEndpointVolume::add_ref(Self) -> UInt32
 pub fn IAudioEndpointVolume::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IAudioEndpointVolume::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -80,6 +78,7 @@ pub fn IAudioEndpointVolume::set_master_volume_level_scalar(Self, Float, UInt64)
 pub fn IAudioEndpointVolume::set_master_volume_level_scalar_checked(Self, Float, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioEndpointVolume::set_mute(Self, Int32, UInt64) -> Int32
 pub fn IAudioEndpointVolume::set_mute_checked(Self, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IAudioEndpointVolume::tap(Self, (Self) -> Unit) -> Self
 pub fn IAudioEndpointVolume::unregister_control_change_notify(Self, UInt64) -> Int32
 pub fn IAudioEndpointVolume::unregister_control_change_notify_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IAudioEndpointVolume::volume_step_down(Self, UInt64) -> Int32

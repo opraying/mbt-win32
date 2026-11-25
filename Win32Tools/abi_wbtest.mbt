@@ -61,13 +61,13 @@ test "COM by-value struct return uses hidden pointer after this and returns Byte
   let mbt = emit_mbt(ir, "Rt")
   assert_true(
     mbt.contains(
-      "/// Returns `D2D_SIZE_F` by value (8 bytes, via the MSVC hidden return pointer).\npub fn IRt::get_size(self : IRt) -> Bytes {\n  let struct_ret = @Win32Runtime.struct_alloc(8)\n  ignore(self.ptr.call1(53, @Win32Runtime.bytes_ptr(struct_ret)))\n  @Win32Runtime.keep_alive(struct_ret)\n  struct_ret\n}",
+      "/// Returns `D2D_SIZE_F` by value (8 bytes, via the MSVC hidden return pointer).\npub fn IRt::get_size(self : IRt) -> Bytes {\n  let struct_ret = @Win32Runtime.struct_alloc(8)\n  ignore(self.0.call1(53, @Win32Runtime.bytes_ptr(struct_ret)))\n  @Win32Runtime.keep_alive(struct_ret)\n  struct_ret\n}",
     ),
   )
   // FP arg after the hidden pointer shifts to position 1 (fp_mask bit 1).
   assert_true(
     mbt.contains(
-      "  ignore(self.ptr.callf_i64(54, @Win32Runtime.bytes_ptr(struct_ret), @Win32Runtime.f32_arg(x), y.to_uint64(), 0UL, 0UL, 0UL, 2))\n",
+      "  ignore(self.0.callf_i64(54, @Win32Runtime.bytes_ptr(struct_ret), @Win32Runtime.f32_arg(x), y.to_uint64(), 0UL, 0UL, 0UL, 2))\n",
     ),
   )
   assert_true(
@@ -122,7 +122,7 @@ test "COM by-value struct params: register bits for 1/2/4/8 bytes, caller copy o
   let mbt = emit_mbt(ir, "Rt")
   assert_true(
     mbt.contains(
-      "pub fn IRt::create_bitmap(self : IRt, size : Bytes, src_data : UInt64, pitch : UInt32, bitmap : UInt64) -> Int32 {\n  self.ptr.call4(4, @Win32Runtime.struct_arg(size, 8), src_data, pitch.to_uint64(), bitmap)\n}",
+      "pub fn IRt::create_bitmap(self : IRt, size : Bytes, src_data : UInt64, pitch : UInt32, bitmap : UInt64) -> Int32 {\n  self.0.call4(4, @Win32Runtime.struct_arg(size, 8), src_data, pitch.to_uint64(), bitmap)\n}",
     ),
   )
   assert_true(
@@ -132,13 +132,13 @@ test "COM by-value struct params: register bits for 1/2/4/8 bytes, caller copy o
   )
   assert_true(
     mbt.contains(
-      "pub fn IRt::clear(self : IRt, color : Bytes) -> Unit {\n  let color_copy = @Win32Runtime.struct_copy(color, 16)\n  ignore(self.ptr.call1(5, @Win32Runtime.bytes_ptr(color_copy)))\n  @Win32Runtime.keep_alive(color_copy)\n}",
+      "pub fn IRt::clear(self : IRt, color : Bytes) -> Unit {\n  let color_copy = @Win32Runtime.struct_copy(color, 16)\n  ignore(self.0.call1(5, @Win32Runtime.bytes_ptr(color_copy)))\n  @Win32Runtime.keep_alive(color_copy)\n}",
     ),
   )
   // 3-byte structs are not register-sized: copy; 2-byte ones are.
   assert_true(
     mbt.contains(
-      "  let t_copy = @Win32Runtime.struct_copy(t, 3)\n  let result = self.ptr.call2(6, @Win32Runtime.bytes_ptr(t_copy), @Win32Runtime.struct_arg(w, 2))\n  @Win32Runtime.keep_alive(t_copy)\n  result\n}",
+      "  let t_copy = @Win32Runtime.struct_copy(t, 3)\n  let result = self.0.call2(6, @Win32Runtime.bytes_ptr(t_copy), @Win32Runtime.struct_arg(w, 2))\n  @Win32Runtime.keep_alive(t_copy)\n  result\n}",
     ),
   )
 }
@@ -217,12 +217,12 @@ test "COM methods with 7..12 args use call7..call12 or callf12_*" {
   let mbt = emit_mbt(ir, "Dw")
   assert_true(
     mbt.contains(
-      "  self.ptr.callf12_i64(15, font_family_name, font_collection, font_weight.to_int64().reinterpret_as_uint64(), font_style.to_int64().reinterpret_as_uint64(), font_stretch.to_int64().reinterpret_as_uint64(), @Win32Runtime.f32_arg(font_size), locale_name, text_format, 0UL, 0UL, 0UL, 0UL, 32).to_int()\n",
+      "  self.0.callf12_i64(15, font_family_name, font_collection, font_weight.to_int64().reinterpret_as_uint64(), font_style.to_int64().reinterpret_as_uint64(), font_stretch.to_int64().reinterpret_as_uint64(), @Win32Runtime.f32_arg(font_size), locale_name, text_format, 0UL, 0UL, 0UL, 0UL, 32).to_int()\n",
     ),
   )
   assert_true(
     mbt.contains(
-      "  self.ptr.call12(16, a.to_uint64(), b.to_uint64(), c.to_uint64(), d.to_uint64(), e.to_uint64(), f.to_uint64(), g.to_uint64(), h.to_uint64(), i.to_uint64(), j.to_uint64(), k.to_uint64(), l.to_uint64())\n",
+      "  self.0.call12(16, a.to_uint64(), b.to_uint64(), c.to_uint64(), d.to_uint64(), e.to_uint64(), f.to_uint64(), g.to_uint64(), h.to_uint64(), i.to_uint64(), j.to_uint64(), k.to_uint64(), l.to_uint64())\n",
     ),
   )
   assert_true(mbt.contains("// skipped IDw::Thirteen (vtable[17]): 13 params (>12)"))

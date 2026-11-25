@@ -51,9 +51,7 @@ fn winrt_take_string(raw : UInt64) -> String {
 /// `Windows.System.Profile.IAnalyticsInfoStatics` {1d5ee066-188d-5ba9-4387-acaeb0e7e305}: an owned interface pointer.
 /// Provides information about the device for profiling purposes.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics>
-pub struct IAnalyticsInfoStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IAnalyticsInfoStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IAnalyticsInfoStatics`.
@@ -64,37 +62,37 @@ pub fn IAnalyticsInfoStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IAnalyticsInfoStatics` (no QueryInterface).
 pub fn IAnalyticsInfoStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IAnalyticsInfoStatics {
-  IAnalyticsInfoStatics::{ ptr, }
+  IAnalyticsInfoStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAnalyticsInfoStatics` (`IsComInterface` alias).
 pub fn IAnalyticsInfoStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAnalyticsInfoStatics {
-  IAnalyticsInfoStatics::{ ptr, }
+  IAnalyticsInfoStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IAnalyticsInfoStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAnalyticsInfoStatics::query(obj : @Win32Runtime.ComPtr) -> IAnalyticsInfoStatics raise @Win32Runtime.Win32Failure {
-  IAnalyticsInfoStatics::{ ptr: obj.query_interface(IAnalyticsInfoStatics::iid()) }
+  IAnalyticsInfoStatics(obj.query_interface(IAnalyticsInfoStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAnalyticsInfoStatics::as_com(self : IAnalyticsInfoStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IAnalyticsInfoStatics::as_com_ptr(self : IAnalyticsInfoStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -123,7 +121,7 @@ pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics with from_com_pt
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -138,13 +136,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics::cast(x : T) -> IAnalyt
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::query_as(self : IAnalyticsInfoStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::cast_as(self : IAnalyticsInfoStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -152,7 +150,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::cast_as(self : I
 ///|
 /// Release the interface pointer.
 pub fn IAnalyticsInfoStatics::release(self : IAnalyticsInfoStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -161,7 +159,7 @@ pub fn IAnalyticsInfoStatics::release(self : IAnalyticsInfoStatics) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics.versioninfo>
 pub fn IAnalyticsInfoStatics::version_info(self : IAnalyticsInfoStatics) -> IAnalyticsVersionInfo? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IAnalyticsVersionInfo::from_com(p))
 }
@@ -172,10 +170,13 @@ pub fn IAnalyticsInfoStatics::version_info(self : IAnalyticsInfoStatics) -> IAna
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics.deviceform>
 pub fn IAnalyticsInfoStatics::device_form(self : IAnalyticsInfoStatics) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IAnalyticsInfoStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.System.Profile.IAnalyticsVersionInfo
@@ -185,9 +186,7 @@ pub fn IAnalyticsInfoStatics::device_form(self : IAnalyticsInfoStatics) -> Strin
 /// `Windows.System.Profile.IAnalyticsVersionInfo` {926130b8-9955-4c74-bdc1-7cd0decf9b03}: an owned interface pointer.
 /// Provides version information about the device family.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo>
-pub struct IAnalyticsVersionInfo {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IAnalyticsVersionInfo(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IAnalyticsVersionInfo`.
@@ -198,37 +197,37 @@ pub fn IAnalyticsVersionInfo::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IAnalyticsVersionInfo` (no QueryInterface).
 pub fn IAnalyticsVersionInfo::from_com(ptr : @Win32Runtime.ComPtr) -> IAnalyticsVersionInfo {
-  IAnalyticsVersionInfo::{ ptr, }
+  IAnalyticsVersionInfo(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAnalyticsVersionInfo` (`IsComInterface` alias).
 pub fn IAnalyticsVersionInfo::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAnalyticsVersionInfo {
-  IAnalyticsVersionInfo::{ ptr, }
+  IAnalyticsVersionInfo(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IAnalyticsVersionInfo` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAnalyticsVersionInfo::query(obj : @Win32Runtime.ComPtr) -> IAnalyticsVersionInfo raise @Win32Runtime.Win32Failure {
-  IAnalyticsVersionInfo::{ ptr: obj.query_interface(IAnalyticsVersionInfo::iid()) }
+  IAnalyticsVersionInfo(obj.query_interface(IAnalyticsVersionInfo::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAnalyticsVersionInfo::as_com(self : IAnalyticsVersionInfo) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IAnalyticsVersionInfo::as_com_ptr(self : IAnalyticsVersionInfo) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IAnalyticsVersionInfo with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -257,7 +256,7 @@ pub impl @Win32Runtime.IsComInterface for IAnalyticsVersionInfo with from_com_pt
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IAnalyticsVersionInfo with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -272,13 +271,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsVersionInfo::cast(x : T) -> IAnalyt
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::query_as(self : IAnalyticsVersionInfo) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::cast_as(self : IAnalyticsVersionInfo) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -286,7 +285,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::cast_as(self : I
 ///|
 /// Release the interface pointer.
 pub fn IAnalyticsVersionInfo::release(self : IAnalyticsVersionInfo) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -295,7 +294,7 @@ pub fn IAnalyticsVersionInfo::release(self : IAnalyticsVersionInfo) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo.devicefamily>
 pub fn IAnalyticsVersionInfo::device_family(self : IAnalyticsVersionInfo) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -306,10 +305,13 @@ pub fn IAnalyticsVersionInfo::device_family(self : IAnalyticsVersionInfo) -> Str
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsversioninfo.devicefamilyversion>
 pub fn IAnalyticsVersionInfo::device_family_version(self : IAnalyticsVersionInfo) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IAnalyticsVersionInfo with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.System.Profile.IAnalyticsInfoStatics2
@@ -319,9 +321,7 @@ pub fn IAnalyticsVersionInfo::device_family_version(self : IAnalyticsVersionInfo
 /// `Windows.System.Profile.IAnalyticsInfoStatics2` {101704ea-a7f9-46d2-ab94-016865afdb25}: an owned interface pointer.
 /// Provides information about the device for profiling purposes.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.system.profile.ianalyticsinfostatics2>
-pub struct IAnalyticsInfoStatics2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IAnalyticsInfoStatics2(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IAnalyticsInfoStatics2`.
@@ -332,37 +332,37 @@ pub fn IAnalyticsInfoStatics2::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IAnalyticsInfoStatics2` (no QueryInterface).
 pub fn IAnalyticsInfoStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IAnalyticsInfoStatics2 {
-  IAnalyticsInfoStatics2::{ ptr, }
+  IAnalyticsInfoStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAnalyticsInfoStatics2` (`IsComInterface` alias).
 pub fn IAnalyticsInfoStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAnalyticsInfoStatics2 {
-  IAnalyticsInfoStatics2::{ ptr, }
+  IAnalyticsInfoStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IAnalyticsInfoStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAnalyticsInfoStatics2::query(obj : @Win32Runtime.ComPtr) -> IAnalyticsInfoStatics2 raise @Win32Runtime.Win32Failure {
-  IAnalyticsInfoStatics2::{ ptr: obj.query_interface(IAnalyticsInfoStatics2::iid()) }
+  IAnalyticsInfoStatics2(obj.query_interface(IAnalyticsInfoStatics2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAnalyticsInfoStatics2::as_com(self : IAnalyticsInfoStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IAnalyticsInfoStatics2::as_com_ptr(self : IAnalyticsInfoStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -391,7 +391,7 @@ pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics2 with from_com_p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -406,13 +406,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics2::cast(x : T) -> IAnaly
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::query_as(self : IAnalyticsInfoStatics2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::cast_as(self : IAnalyticsInfoStatics2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -420,7 +420,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::cast_as(self : 
 ///|
 /// Release the interface pointer.
 pub fn IAnalyticsInfoStatics2::release(self : IAnalyticsInfoStatics2) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -430,7 +430,7 @@ pub fn IAnalyticsInfoStatics2::release(self : IAnalyticsInfoStatics2) -> Unit {
 pub fn IAnalyticsInfoStatics2::get_system_properties_op(self : IAnalyticsInfoStatics2, attribute_names : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(attribute_names)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, attribute_names.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, attribute_names.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
@@ -459,6 +459,9 @@ pub fn IAnalyticsInfoStatics2::get_system_properties_async_result_iid() -> @Win3
 pub fn IAnalyticsInfoStatics2::get_system_properties_async_completed_handler_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({e480ce40-a338-4ada-adcf-272272e48cb9};string;string)"])
 }
+
+///|
+pub extend IAnalyticsInfoStatics2 with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.System.Profile.AnalyticsInfo

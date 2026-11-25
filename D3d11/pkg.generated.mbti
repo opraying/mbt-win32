@@ -548,9 +548,7 @@ pub fn D3D11_VIEWPORT::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
 pub fn D3D11_VIEWPORT::to_bytes(Self) -> Bytes
 pub fn D3D11_VIEWPORT::zero() -> Self
 
-pub struct ID3D11Buffer {
-  // private fields
-}
+pub struct ID3D11Buffer(@Win32Runtime.ComPtr)
 pub fn ID3D11Buffer::add_ref(Self) -> UInt32
 pub fn ID3D11Buffer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Buffer::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -579,14 +577,13 @@ pub fn ID3D11Buffer::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ID3D11Buffer::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11Buffer::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Buffer::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11Buffer::tap(Self, (Self) -> Unit) -> Self
 pub fn ID3D11Buffer::to_id3d11_resource(Self) -> ID3D11Resource
 pub impl @Win32Runtime.AsComPtr for ID3D11Buffer
 pub impl @Win32Runtime.ComInterface for ID3D11Buffer
 pub impl @Win32Runtime.IsComInterface for ID3D11Buffer
 
-pub struct ID3D11Device {
-  // private fields
-}
+pub struct ID3D11Device(@Win32Runtime.ComPtr)
 pub fn ID3D11Device::add_ref(Self) -> UInt32
 pub fn ID3D11Device::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Device::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -679,13 +676,12 @@ pub fn ID3D11Device::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ID3D11Device::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11Device::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Device::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11Device::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for ID3D11Device
 pub impl @Win32Runtime.ComInterface for ID3D11Device
 pub impl @Win32Runtime.IsComInterface for ID3D11Device
 
-pub struct ID3D11DeviceContext {
-  // private fields
-}
+pub struct ID3D11DeviceContext(@Win32Runtime.ComPtr)
 pub fn ID3D11DeviceContext::add_ref(Self) -> UInt32
 pub fn ID3D11DeviceContext::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn ID3D11DeviceContext::begin(Self, UInt64) -> Unit
@@ -811,6 +807,7 @@ pub fn ID3D11DeviceContext::set_private_data_interface_checked(Self, UInt64, UIn
 pub fn ID3D11DeviceContext::set_resource_min_lod(Self, UInt64, Float) -> Unit
 pub fn ID3D11DeviceContext::so_get_targets(Self, UInt32, UInt64) -> Unit
 pub fn ID3D11DeviceContext::so_set_targets(Self, UInt32, UInt64, UInt64) -> Unit
+pub fn ID3D11DeviceContext::tap(Self, (Self) -> Unit) -> Self
 pub fn ID3D11DeviceContext::unmap(Self, UInt64, UInt32) -> Unit
 pub fn ID3D11DeviceContext::update_subresource(Self, UInt64, UInt32, UInt64, UInt64, UInt32, UInt32) -> Unit
 pub fn ID3D11DeviceContext::vs_get_constant_buffers(Self, UInt32, UInt32, UInt64) -> Unit
@@ -825,9 +822,7 @@ pub impl @Win32Runtime.AsComPtr for ID3D11DeviceContext
 pub impl @Win32Runtime.ComInterface for ID3D11DeviceContext
 pub impl @Win32Runtime.IsComInterface for ID3D11DeviceContext
 
-pub struct ID3D11Multithread {
-  // private fields
-}
+pub struct ID3D11Multithread(@Win32Runtime.ComPtr)
 pub fn ID3D11Multithread::add_ref(Self) -> UInt32
 pub fn ID3D11Multithread::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Multithread::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -849,13 +844,12 @@ pub fn ID3D11Multithread::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Multithread::raw_ptr(Self) -> UInt64
 pub fn ID3D11Multithread::release(Self) -> UInt32
 pub fn ID3D11Multithread::set_multithread_protected(Self, Int32) -> Int32
+pub fn ID3D11Multithread::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for ID3D11Multithread
 pub impl @Win32Runtime.ComInterface for ID3D11Multithread
 pub impl @Win32Runtime.IsComInterface for ID3D11Multithread
 
-pub struct ID3D11RenderTargetView {
-  // private fields
-}
+pub struct ID3D11RenderTargetView(@Win32Runtime.ComPtr)
 pub fn ID3D11RenderTargetView::add_ref(Self) -> UInt32
 pub fn ID3D11RenderTargetView::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11RenderTargetView::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -882,14 +876,13 @@ pub fn ID3D11RenderTargetView::set_private_data(Self, UInt64, UInt32, UInt64) ->
 pub fn ID3D11RenderTargetView::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11RenderTargetView::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11RenderTargetView::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11RenderTargetView::tap(Self, (Self) -> Unit) -> Self
 pub fn ID3D11RenderTargetView::to_id3d11_view(Self) -> ID3D11View
 pub impl @Win32Runtime.AsComPtr for ID3D11RenderTargetView
 pub impl @Win32Runtime.ComInterface for ID3D11RenderTargetView
 pub impl @Win32Runtime.IsComInterface for ID3D11RenderTargetView
 
-pub struct ID3D11Resource {
-  // private fields
-}
+pub struct ID3D11Resource(@Win32Runtime.ComPtr)
 pub fn ID3D11Resource::add_ref(Self) -> UInt32
 pub fn ID3D11Resource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Resource::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -917,13 +910,12 @@ pub fn ID3D11Resource::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ID3D11Resource::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11Resource::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Resource::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11Resource::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for ID3D11Resource
 pub impl @Win32Runtime.ComInterface for ID3D11Resource
 pub impl @Win32Runtime.IsComInterface for ID3D11Resource
 
-pub struct ID3D11ShaderResourceView {
-  // private fields
-}
+pub struct ID3D11ShaderResourceView(@Win32Runtime.ComPtr)
 pub fn ID3D11ShaderResourceView::add_ref(Self) -> UInt32
 pub fn ID3D11ShaderResourceView::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11ShaderResourceView::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -950,14 +942,13 @@ pub fn ID3D11ShaderResourceView::set_private_data(Self, UInt64, UInt32, UInt64) 
 pub fn ID3D11ShaderResourceView::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11ShaderResourceView::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11ShaderResourceView::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11ShaderResourceView::tap(Self, (Self) -> Unit) -> Self
 pub fn ID3D11ShaderResourceView::to_id3d11_view(Self) -> ID3D11View
 pub impl @Win32Runtime.AsComPtr for ID3D11ShaderResourceView
 pub impl @Win32Runtime.ComInterface for ID3D11ShaderResourceView
 pub impl @Win32Runtime.IsComInterface for ID3D11ShaderResourceView
 
-pub struct ID3D11Texture2D {
-  // private fields
-}
+pub struct ID3D11Texture2D(@Win32Runtime.ComPtr)
 pub fn ID3D11Texture2D::add_ref(Self) -> UInt32
 pub fn ID3D11Texture2D::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11Texture2D::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -986,14 +977,13 @@ pub fn ID3D11Texture2D::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ID3D11Texture2D::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11Texture2D::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11Texture2D::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11Texture2D::tap(Self, (Self) -> Unit) -> Self
 pub fn ID3D11Texture2D::to_id3d11_resource(Self) -> ID3D11Resource
 pub impl @Win32Runtime.AsComPtr for ID3D11Texture2D
 pub impl @Win32Runtime.ComInterface for ID3D11Texture2D
 pub impl @Win32Runtime.IsComInterface for ID3D11Texture2D
 
-pub struct ID3D11View {
-  // private fields
-}
+pub struct ID3D11View(@Win32Runtime.ComPtr)
 pub fn ID3D11View::add_ref(Self) -> UInt32
 pub fn ID3D11View::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ID3D11View::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1019,6 +1009,7 @@ pub fn ID3D11View::set_private_data(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ID3D11View::set_private_data_checked(Self, UInt64, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ID3D11View::set_private_data_interface(Self, UInt64, UInt64) -> Int32
 pub fn ID3D11View::set_private_data_interface_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID3D11View::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for ID3D11View
 pub impl @Win32Runtime.ComInterface for ID3D11View
 pub impl @Win32Runtime.IsComInterface for ID3D11View

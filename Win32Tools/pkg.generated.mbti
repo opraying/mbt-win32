@@ -12,7 +12,7 @@ pub const ARCH_X86 : Int32 = 1
 
 pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
-pub const EMIT_SCHEMA : String = "29"
+pub const EMIT_SCHEMA : String = "30"
 
 pub const IR_CACHE_SCHEMA : String = "wir12"
 
@@ -34,7 +34,7 @@ pub const WIN32_DOCS_PATH : String = "_cache/win32-docs.tsv"
 
 pub const WINRT_DOCS_PATH : String = "_cache/winrt-docs.tsv"
 
-pub const WINRT_EMIT_SCHEMA : String = "26"
+pub const WINRT_EMIT_SCHEMA : String = "27"
 
 pub fn build_type_owners(Map[String, TranslationConfig]) -> Map[String, String]
 

@@ -19,9 +19,7 @@ pub fn analytics_info_statics2() -> IAnalyticsInfoStatics2 raise @Win32Runtime.W
 // Errors
 
 // Types and methods
-pub struct IAnalyticsInfoStatics {
-  // private fields
-}
+pub struct IAnalyticsInfoStatics(@Win32Runtime.ComPtr)
 pub fn IAnalyticsInfoStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics::cast(T) -> Self?
@@ -37,14 +35,13 @@ pub fn IAnalyticsInfoStatics::iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsInfoStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsInfoStatics::release(Self) -> Unit
+pub fn IAnalyticsInfoStatics::tap(Self, (Self) -> Unit) -> Self
 pub fn IAnalyticsInfoStatics::version_info(Self) -> IAnalyticsVersionInfo? raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics
 pub impl @Win32Runtime.ComInterface for IAnalyticsInfoStatics
 pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics
 
-pub struct IAnalyticsInfoStatics2 {
-  // private fields
-}
+pub struct IAnalyticsInfoStatics2(@Win32Runtime.ComPtr)
 pub fn IAnalyticsInfoStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsInfoStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics2::cast(T) -> Self?
@@ -63,13 +60,12 @@ pub fn IAnalyticsInfoStatics2::iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsInfoStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsInfoStatics2::release(Self) -> Unit
+pub fn IAnalyticsInfoStatics2::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics2
 pub impl @Win32Runtime.ComInterface for IAnalyticsInfoStatics2
 pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics2
 
-pub struct IAnalyticsVersionInfo {
-  // private fields
-}
+pub struct IAnalyticsVersionInfo(@Win32Runtime.ComPtr)
 pub fn IAnalyticsVersionInfo::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IAnalyticsVersionInfo::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsVersionInfo::cast(T) -> Self?
@@ -86,6 +82,7 @@ pub fn IAnalyticsVersionInfo::iid() -> @Win32Runtime.Guid
 pub fn IAnalyticsVersionInfo::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IAnalyticsVersionInfo::release(Self) -> Unit
+pub fn IAnalyticsVersionInfo::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IAnalyticsVersionInfo
 pub impl @Win32Runtime.ComInterface for IAnalyticsVersionInfo
 pub impl @Win32Runtime.IsComInterface for IAnalyticsVersionInfo

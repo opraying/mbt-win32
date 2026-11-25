@@ -630,9 +630,7 @@ pub extend PropertyType with Show::{output, to_string}
 /// `Windows.Foundation.IClosable` {30d5a829-7fa4-4026-83bb-d75bae4ea99e}: an owned interface pointer.
 /// Defines a method to release allocated resources.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iclosable>
-pub struct IClosable {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IClosable(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IClosable`.
@@ -643,37 +641,37 @@ pub fn IClosable::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IClosable` (no QueryInterface).
 pub fn IClosable::from_com(ptr : @Win32Runtime.ComPtr) -> IClosable {
-  IClosable::{ ptr, }
+  IClosable(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IClosable` (`IsComInterface` alias).
 pub fn IClosable::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IClosable {
-  IClosable::{ ptr, }
+  IClosable(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IClosable` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IClosable::query(obj : @Win32Runtime.ComPtr) -> IClosable raise @Win32Runtime.Win32Failure {
-  IClosable::{ ptr: obj.query_interface(IClosable::iid()) }
+  IClosable(obj.query_interface(IClosable::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IClosable::as_com(self : IClosable) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IClosable::as_com_ptr(self : IClosable) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IClosable with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -702,7 +700,7 @@ pub impl @Win32Runtime.IsComInterface for IClosable with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IClosable with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -717,13 +715,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IClosable::cast(x : T) -> IClosable? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IClosable::query_as(self : IClosable) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IClosable::cast_as(self : IClosable) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -731,7 +729,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IClosable::cast_as(self : IClosable) ->
 ///|
 /// Release the interface pointer.
 pub fn IClosable::release(self : IClosable) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -739,9 +737,12 @@ pub fn IClosable::release(self : IClosable) -> Unit {
 /// Releases system resources that are exposed by a Windows Runtime object.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iclosable.close>
 pub fn IClosable::close(self : IClosable) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(6)
+  let w_hr = self.0.call0(6)
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IClosable with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// Closures implementing `IClosable` in MoonBit (`IClosable::implement`).
@@ -776,9 +777,7 @@ pub fn IClosable::implement(impl_ : IClosableImpl) -> @Win32Runtime.ComObject ra
 /// `Windows.Foundation.IAsyncInfo` {00000036-0000-0000-c000-000000000046}: an owned interface pointer.
 /// Supports asynchronous actions and operations. IAsyncInfo is a base interface for IAsyncAction, IAsyncActionWithProgress , IAsyncOperation and IAsyncOperationWithProgress , each of which support combinations of return type and progress for an asynchronous method.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo>
-pub struct IAsyncInfo {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IAsyncInfo(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IAsyncInfo`.
@@ -789,37 +788,37 @@ pub fn IAsyncInfo::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IAsyncInfo` (no QueryInterface).
 pub fn IAsyncInfo::from_com(ptr : @Win32Runtime.ComPtr) -> IAsyncInfo {
-  IAsyncInfo::{ ptr, }
+  IAsyncInfo(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAsyncInfo` (`IsComInterface` alias).
 pub fn IAsyncInfo::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAsyncInfo {
-  IAsyncInfo::{ ptr, }
+  IAsyncInfo(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IAsyncInfo` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAsyncInfo::query(obj : @Win32Runtime.ComPtr) -> IAsyncInfo raise @Win32Runtime.Win32Failure {
-  IAsyncInfo::{ ptr: obj.query_interface(IAsyncInfo::iid()) }
+  IAsyncInfo(obj.query_interface(IAsyncInfo::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAsyncInfo::as_com(self : IAsyncInfo) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IAsyncInfo::as_com_ptr(self : IAsyncInfo) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IAsyncInfo with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -848,7 +847,7 @@ pub impl @Win32Runtime.IsComInterface for IAsyncInfo with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IAsyncInfo with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -863,13 +862,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IAsyncInfo::cast(x : T) -> IAsyncInfo? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::query_as(self : IAsyncInfo) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::cast_as(self : IAsyncInfo) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -877,7 +876,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IAsyncInfo::cast_as(self : IAsyncInfo) 
 ///|
 /// Release the interface pointer.
 pub fn IAsyncInfo::release(self : IAsyncInfo) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -886,7 +885,7 @@ pub fn IAsyncInfo::release(self : IAsyncInfo) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo.id>
 pub fn IAsyncInfo::id(self : IAsyncInfo) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -897,7 +896,7 @@ pub fn IAsyncInfo::id(self : IAsyncInfo) -> UInt raise @Win32Runtime.Win32Failur
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo.status>
 pub fn IAsyncInfo::status(self : IAsyncInfo) -> AsyncStatus raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   AsyncStatus::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -908,7 +907,7 @@ pub fn IAsyncInfo::status(self : IAsyncInfo) -> AsyncStatus raise @Win32Runtime.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo.errorcode>
 pub fn IAsyncInfo::error_code(self : IAsyncInfo) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -918,7 +917,7 @@ pub fn IAsyncInfo::error_code(self : IAsyncInfo) -> Int raise @Win32Runtime.Win3
 /// Cancels the asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo.cancel>
 pub fn IAsyncInfo::cancel(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(9)
+  let w_hr = self.0.call0(9)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -927,9 +926,12 @@ pub fn IAsyncInfo::cancel(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Fa
 /// Closes the asynchronous operation.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncinfo.close>
 pub fn IAsyncInfo::close(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(10)
+  let w_hr = self.0.call0(10)
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IAsyncInfo with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IStringable
@@ -939,9 +941,7 @@ pub fn IAsyncInfo::close(self : IAsyncInfo) -> Unit raise @Win32Runtime.Win32Fai
 /// `Windows.Foundation.IStringable` {96369f54-8eb6-48f0-abce-c1b211e627c3}: an owned interface pointer.
 /// Provides a way to represent the current object as a string.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.istringable>
-pub struct IStringable {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IStringable(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IStringable`.
@@ -952,37 +952,37 @@ pub fn IStringable::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IStringable` (no QueryInterface).
 pub fn IStringable::from_com(ptr : @Win32Runtime.ComPtr) -> IStringable {
-  IStringable::{ ptr, }
+  IStringable(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IStringable` (`IsComInterface` alias).
 pub fn IStringable::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IStringable {
-  IStringable::{ ptr, }
+  IStringable(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IStringable` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IStringable::query(obj : @Win32Runtime.ComPtr) -> IStringable raise @Win32Runtime.Win32Failure {
-  IStringable::{ ptr: obj.query_interface(IStringable::iid()) }
+  IStringable(obj.query_interface(IStringable::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IStringable::as_com(self : IStringable) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IStringable::as_com_ptr(self : IStringable) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IStringable with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1011,7 +1011,7 @@ pub impl @Win32Runtime.IsComInterface for IStringable with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IStringable with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1026,13 +1026,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IStringable::cast(x : T) -> IStringable? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IStringable::query_as(self : IStringable) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IStringable::cast_as(self : IStringable) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1040,7 +1040,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IStringable::cast_as(self : IStringable
 ///|
 /// Release the interface pointer.
 pub fn IStringable::release(self : IStringable) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1049,10 +1049,13 @@ pub fn IStringable::release(self : IStringable) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.istringable.tostring>
 pub fn IStringable::to_string(self : IStringable) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IStringable with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// Closures implementing `IStringable` in MoonBit (`IStringable::implement`).
@@ -1088,9 +1091,7 @@ pub fn IStringable::implement(impl_ : IStringableImpl) -> @Win32Runtime.ComObjec
 /// `Windows.Foundation.IAsyncAction` {5a648006-843a-4da9-865b-9d26e5dfad7b}: an owned interface pointer.
 /// Represents an asynchronous action. This is the return type for many Windows Runtime asynchronous methods that don't have a result object, and don't report ongoing progress.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction>
-pub struct IAsyncAction {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IAsyncAction(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IAsyncAction`.
@@ -1101,37 +1102,37 @@ pub fn IAsyncAction::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IAsyncAction` (no QueryInterface).
 pub fn IAsyncAction::from_com(ptr : @Win32Runtime.ComPtr) -> IAsyncAction {
-  IAsyncAction::{ ptr, }
+  IAsyncAction(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IAsyncAction` (`IsComInterface` alias).
 pub fn IAsyncAction::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IAsyncAction {
-  IAsyncAction::{ ptr, }
+  IAsyncAction(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IAsyncAction` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IAsyncAction::query(obj : @Win32Runtime.ComPtr) -> IAsyncAction raise @Win32Runtime.Win32Failure {
-  IAsyncAction::{ ptr: obj.query_interface(IAsyncAction::iid()) }
+  IAsyncAction(obj.query_interface(IAsyncAction::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IAsyncAction::as_com(self : IAsyncAction) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IAsyncAction::as_com_ptr(self : IAsyncAction) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IAsyncAction with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1160,7 +1161,7 @@ pub impl @Win32Runtime.IsComInterface for IAsyncAction with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IAsyncAction with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1175,13 +1176,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IAsyncAction::cast(x : T) -> IAsyncAction? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::query_as(self : IAsyncAction) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::cast_as(self : IAsyncAction) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1189,7 +1190,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IAsyncAction::cast_as(self : IAsyncActi
 ///|
 /// Release the interface pointer.
 pub fn IAsyncAction::release(self : IAsyncAction) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1198,7 +1199,7 @@ pub fn IAsyncAction::release(self : IAsyncAction) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction.completed>
 pub fn IAsyncAction::set_completed(self : IAsyncAction, handler : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(handler)
-  let w_hr = self.ptr.call1(6, handler.raw())
+  let w_hr = self.0.call1(6, handler.raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1208,7 +1209,7 @@ pub fn IAsyncAction::set_completed(self : IAsyncAction, handler : @Win32Runtime.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction.completed>
 pub fn IAsyncAction::completed(self : IAsyncAction) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
@@ -1218,9 +1219,12 @@ pub fn IAsyncAction::completed(self : IAsyncAction) -> @Win32Runtime.ComPtr? rai
 /// Returns the results of the action.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iasyncaction.getresults>
 pub fn IAsyncAction::get_results(self : IAsyncAction) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(8)
+  let w_hr = self.0.call0(8)
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IAsyncAction with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IPropertyValue
@@ -1230,9 +1234,7 @@ pub fn IAsyncAction::get_results(self : IAsyncAction) -> Unit raise @Win32Runtim
 /// `Windows.Foundation.IPropertyValue` {4bd682dd-7554-40e9-9a9b-82654ede7e62}: an owned interface pointer.
 /// Represents a value in a property store. You can't implement this interface, see Remarks.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue>
-pub struct IPropertyValue {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IPropertyValue(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IPropertyValue`.
@@ -1243,37 +1245,37 @@ pub fn IPropertyValue::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IPropertyValue` (no QueryInterface).
 pub fn IPropertyValue::from_com(ptr : @Win32Runtime.ComPtr) -> IPropertyValue {
-  IPropertyValue::{ ptr, }
+  IPropertyValue(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IPropertyValue` (`IsComInterface` alias).
 pub fn IPropertyValue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertyValue {
-  IPropertyValue::{ ptr, }
+  IPropertyValue(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IPropertyValue` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IPropertyValue::query(obj : @Win32Runtime.ComPtr) -> IPropertyValue raise @Win32Runtime.Win32Failure {
-  IPropertyValue::{ ptr: obj.query_interface(IPropertyValue::iid()) }
+  IPropertyValue(obj.query_interface(IPropertyValue::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertyValue::as_com(self : IPropertyValue) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IPropertyValue::as_com_ptr(self : IPropertyValue) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IPropertyValue with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1302,7 +1304,7 @@ pub impl @Win32Runtime.IsComInterface for IPropertyValue with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IPropertyValue with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1317,13 +1319,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IPropertyValue::cast(x : T) -> IPropertyValue
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::query_as(self : IPropertyValue) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::cast_as(self : IPropertyValue) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1331,7 +1333,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IPropertyValue::cast_as(self : IPropert
 ///|
 /// Release the interface pointer.
 pub fn IPropertyValue::release(self : IPropertyValue) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1340,7 +1342,7 @@ pub fn IPropertyValue::release(self : IPropertyValue) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.type>
 pub fn IPropertyValue::type_(self : IPropertyValue) -> PropertyType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   PropertyType::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -1351,7 +1353,7 @@ pub fn IPropertyValue::type_(self : IPropertyValue) -> PropertyType raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.isnumericscalar>
 pub fn IPropertyValue::is_numeric_scalar(self : IPropertyValue) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1362,7 +1364,7 @@ pub fn IPropertyValue::is_numeric_scalar(self : IPropertyValue) -> Bool raise @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getuint8>
 pub fn IPropertyValue::get_u_int8(self : IPropertyValue) -> Byte raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0]
 }
@@ -1373,7 +1375,7 @@ pub fn IPropertyValue::get_u_int8(self : IPropertyValue) -> Byte raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getint16>
 pub fn IPropertyValue::get_int16(self : IPropertyValue) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i16_le_fixed(w_out0, 0)
 }
@@ -1384,7 +1386,7 @@ pub fn IPropertyValue::get_int16(self : IPropertyValue) -> Int raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getuint16>
 pub fn IPropertyValue::get_u_int16(self : IPropertyValue) -> UInt16 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u16_le_fixed(w_out0, 0)
 }
@@ -1395,7 +1397,7 @@ pub fn IPropertyValue::get_u_int16(self : IPropertyValue) -> UInt16 raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getint32>
 pub fn IPropertyValue::get_int32(self : IPropertyValue) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1406,7 +1408,7 @@ pub fn IPropertyValue::get_int32(self : IPropertyValue) -> Int raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getuint32>
 pub fn IPropertyValue::get_u_int32(self : IPropertyValue) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1417,7 +1419,7 @@ pub fn IPropertyValue::get_u_int32(self : IPropertyValue) -> UInt raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getint64>
 pub fn IPropertyValue::get_int64(self : IPropertyValue) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -1428,7 +1430,7 @@ pub fn IPropertyValue::get_int64(self : IPropertyValue) -> Int64 raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getuint64>
 pub fn IPropertyValue::get_u_int64(self : IPropertyValue) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0)
 }
@@ -1439,7 +1441,7 @@ pub fn IPropertyValue::get_u_int64(self : IPropertyValue) -> UInt64 raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getsingle>
 pub fn IPropertyValue::get_single(self : IPropertyValue) -> Float raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(w_out0, 0))
 }
@@ -1450,7 +1452,7 @@ pub fn IPropertyValue::get_single(self : IPropertyValue) -> Float raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getdouble>
 pub fn IPropertyValue::get_double(self : IPropertyValue) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
@@ -1461,7 +1463,7 @@ pub fn IPropertyValue::get_double(self : IPropertyValue) -> Double raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getchar16>
 pub fn IPropertyValue::get_char16(self : IPropertyValue) -> UInt16 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u16_le_fixed(w_out0, 0)
 }
@@ -1472,7 +1474,7 @@ pub fn IPropertyValue::get_char16(self : IPropertyValue) -> UInt16 raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getboolean>
 pub fn IPropertyValue::get_boolean(self : IPropertyValue) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1483,7 +1485,7 @@ pub fn IPropertyValue::get_boolean(self : IPropertyValue) -> Bool raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getstring>
 pub fn IPropertyValue::get_string(self : IPropertyValue) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1494,7 +1496,7 @@ pub fn IPropertyValue::get_string(self : IPropertyValue) -> String raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getguid>
 pub fn IPropertyValue::get_guid(self : IPropertyValue) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(16, b'\x00')
-  let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_guid_at_fixed(w_out0, 0)
 }
@@ -1505,7 +1507,7 @@ pub fn IPropertyValue::get_guid(self : IPropertyValue) -> @Win32Runtime.Guid rai
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getdatetime>
 pub fn IPropertyValue::get_date_time(self : IPropertyValue) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -1516,7 +1518,7 @@ pub fn IPropertyValue::get_date_time(self : IPropertyValue) -> Int64 raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.gettimespan>
 pub fn IPropertyValue::get_time_span(self : IPropertyValue) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -1527,7 +1529,7 @@ pub fn IPropertyValue::get_time_span(self : IPropertyValue) -> Int64 raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getpoint>
 pub fn IPropertyValue::get_point(self : IPropertyValue) -> Point raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(23, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(23, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_read_point_fixed(w_out0, 0)
 }
@@ -1538,7 +1540,7 @@ pub fn IPropertyValue::get_point(self : IPropertyValue) -> Point raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getsize>
 pub fn IPropertyValue::get_size(self : IPropertyValue) -> Size raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(24, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(24, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_read_size_fixed(w_out0, 0)
 }
@@ -1549,7 +1551,7 @@ pub fn IPropertyValue::get_size(self : IPropertyValue) -> Size raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvalue.getrect>
 pub fn IPropertyValue::get_rect(self : IPropertyValue) -> Rect raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(16, b'\x00')
-  let w_hr = self.ptr.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_read_rect_fixed(w_out0, 0)
 }
@@ -1561,7 +1563,7 @@ pub fn IPropertyValue::get_rect(self : IPropertyValue) -> Rect raise @Win32Runti
 pub fn IPropertyValue::get_u_int8_array(self : IPropertyValue) -> Bytes raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(26, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(26, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_bytes(w_n0, w_p0)
 }
@@ -1573,7 +1575,7 @@ pub fn IPropertyValue::get_u_int8_array(self : IPropertyValue) -> Bytes raise @W
 pub fn IPropertyValue::get_int16_array(self : IPropertyValue) -> Array[Int] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(27, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(27, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 2, (w_b, w_o) => @Win32Runtime.read_i16_le(w_b, w_o))
 }
@@ -1585,7 +1587,7 @@ pub fn IPropertyValue::get_int16_array(self : IPropertyValue) -> Array[Int] rais
 pub fn IPropertyValue::get_u_int16_array(self : IPropertyValue) -> Array[UInt16] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(28, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(28, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 2, (w_b, w_o) => @Win32Runtime.read_u16_le(w_b, w_o))
 }
@@ -1597,7 +1599,7 @@ pub fn IPropertyValue::get_u_int16_array(self : IPropertyValue) -> Array[UInt16]
 pub fn IPropertyValue::get_int32_array(self : IPropertyValue) -> Array[Int] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(29, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(29, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 4, (w_b, w_o) => @Win32Runtime.read_i32_le(w_b, w_o))
 }
@@ -1609,7 +1611,7 @@ pub fn IPropertyValue::get_int32_array(self : IPropertyValue) -> Array[Int] rais
 pub fn IPropertyValue::get_u_int32_array(self : IPropertyValue) -> Array[UInt] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(30, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(30, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 4, (w_b, w_o) => @Win32Runtime.read_u32_le(w_b, w_o))
 }
@@ -1621,7 +1623,7 @@ pub fn IPropertyValue::get_u_int32_array(self : IPropertyValue) -> Array[UInt] r
 pub fn IPropertyValue::get_int64_array(self : IPropertyValue) -> Array[Int64] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(31, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(31, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => @Win32Runtime.read_i64_le(w_b, w_o))
 }
@@ -1633,7 +1635,7 @@ pub fn IPropertyValue::get_int64_array(self : IPropertyValue) -> Array[Int64] ra
 pub fn IPropertyValue::get_u_int64_array(self : IPropertyValue) -> Array[UInt64] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(32, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(32, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => @Win32Runtime.read_u64_le(w_b, w_o))
 }
@@ -1645,7 +1647,7 @@ pub fn IPropertyValue::get_u_int64_array(self : IPropertyValue) -> Array[UInt64]
 pub fn IPropertyValue::get_single_array(self : IPropertyValue) -> Array[Float] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(33, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(33, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 4, (w_b, w_o) => @Win32Runtime.read_f32_le(w_b, w_o))
 }
@@ -1657,7 +1659,7 @@ pub fn IPropertyValue::get_single_array(self : IPropertyValue) -> Array[Float] r
 pub fn IPropertyValue::get_double_array(self : IPropertyValue) -> Array[Double] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(34, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(34, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => @Win32Runtime.read_f64_le(w_b, w_o))
 }
@@ -1669,7 +1671,7 @@ pub fn IPropertyValue::get_double_array(self : IPropertyValue) -> Array[Double] 
 pub fn IPropertyValue::get_char16_array(self : IPropertyValue) -> Array[UInt16] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(35, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(35, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 2, (w_b, w_o) => @Win32Runtime.read_u16_le(w_b, w_o))
 }
@@ -1681,7 +1683,7 @@ pub fn IPropertyValue::get_char16_array(self : IPropertyValue) -> Array[UInt16] 
 pub fn IPropertyValue::get_boolean_array(self : IPropertyValue) -> Array[Bool] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(36, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(36, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 1, (w_b, w_o) => (w_b[w_o] != b'\x00'))
 }
@@ -1693,7 +1695,7 @@ pub fn IPropertyValue::get_boolean_array(self : IPropertyValue) -> Array[Bool] r
 pub fn IPropertyValue::get_string_array(self : IPropertyValue) -> Array[String] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(37, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(37, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => winrt_take_string(@Win32Runtime.read_u64_le(w_b, w_o)))
 }
@@ -1705,7 +1707,7 @@ pub fn IPropertyValue::get_string_array(self : IPropertyValue) -> Array[String] 
 pub fn IPropertyValue::get_inspectable_array(self : IPropertyValue) -> Array[@Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(38, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(38, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(w_b, w_o)))
 }
@@ -1717,7 +1719,7 @@ pub fn IPropertyValue::get_inspectable_array(self : IPropertyValue) -> Array[@Wi
 pub fn IPropertyValue::get_guid_array(self : IPropertyValue) -> Array[@Win32Runtime.Guid] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(39, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(39, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 16, (w_b, w_o) => winrt_guid_at(w_b, w_o))
 }
@@ -1729,7 +1731,7 @@ pub fn IPropertyValue::get_guid_array(self : IPropertyValue) -> Array[@Win32Runt
 pub fn IPropertyValue::get_date_time_array(self : IPropertyValue) -> Array[Int64] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(40, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(40, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => @Win32Runtime.read_i64_le(w_b, w_o))
 }
@@ -1741,7 +1743,7 @@ pub fn IPropertyValue::get_date_time_array(self : IPropertyValue) -> Array[Int64
 pub fn IPropertyValue::get_time_span_array(self : IPropertyValue) -> Array[Int64] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(41, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(41, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => @Win32Runtime.read_i64_le(w_b, w_o))
 }
@@ -1753,7 +1755,7 @@ pub fn IPropertyValue::get_time_span_array(self : IPropertyValue) -> Array[Int64
 pub fn IPropertyValue::get_point_array(self : IPropertyValue) -> Array[Point] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(42, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(42, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => winrt_read_point(w_b, w_o))
 }
@@ -1765,7 +1767,7 @@ pub fn IPropertyValue::get_point_array(self : IPropertyValue) -> Array[Point] ra
 pub fn IPropertyValue::get_size_array(self : IPropertyValue) -> Array[Size] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(43, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(43, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => winrt_read_size(w_b, w_o))
 }
@@ -1777,10 +1779,13 @@ pub fn IPropertyValue::get_size_array(self : IPropertyValue) -> Array[Size] rais
 pub fn IPropertyValue::get_rect_array(self : IPropertyValue) -> Array[Rect] raise @Win32Runtime.Win32Failure {
   let w_n0 = FixedArray::make(8, b'\x00')
   let w_p0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(44, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
+  let w_hr = self.0.call2(44, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_recv_array(w_n0, w_p0, 16, (w_b, w_o) => winrt_read_rect(w_b, w_o))
 }
+
+///|
+pub extend IPropertyValue with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IUriRuntimeClass
@@ -1789,9 +1794,7 @@ pub fn IPropertyValue::get_rect_array(self : IPropertyValue) -> Array[Rect] rais
 ///|
 /// `Windows.Foundation.IUriRuntimeClass` {9e365e57-48b2-4160-956f-c7385120bbfc}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass>
-pub struct IUriRuntimeClass {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUriRuntimeClass(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IUriRuntimeClass`.
@@ -1802,37 +1805,37 @@ pub fn IUriRuntimeClass::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IUriRuntimeClass` (no QueryInterface).
 pub fn IUriRuntimeClass::from_com(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClass {
-  IUriRuntimeClass::{ ptr, }
+  IUriRuntimeClass(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IUriRuntimeClass` (`IsComInterface` alias).
 pub fn IUriRuntimeClass::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClass {
-  IUriRuntimeClass::{ ptr, }
+  IUriRuntimeClass(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IUriRuntimeClass` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IUriRuntimeClass::query(obj : @Win32Runtime.ComPtr) -> IUriRuntimeClass raise @Win32Runtime.Win32Failure {
-  IUriRuntimeClass::{ ptr: obj.query_interface(IUriRuntimeClass::iid()) }
+  IUriRuntimeClass(obj.query_interface(IUriRuntimeClass::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUriRuntimeClass::as_com(self : IUriRuntimeClass) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IUriRuntimeClass::as_com_ptr(self : IUriRuntimeClass) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUriRuntimeClass with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1861,7 +1864,7 @@ pub impl @Win32Runtime.IsComInterface for IUriRuntimeClass with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUriRuntimeClass with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1876,13 +1879,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClass::cast(x : T) -> IUriRuntimeC
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::query_as(self : IUriRuntimeClass) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::cast_as(self : IUriRuntimeClass) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1890,7 +1893,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClass::cast_as(self : IUriRu
 ///|
 /// Release the interface pointer.
 pub fn IUriRuntimeClass::release(self : IUriRuntimeClass) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1898,7 +1901,7 @@ pub fn IUriRuntimeClass::release(self : IUriRuntimeClass) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.absoluteuri>
 pub fn IUriRuntimeClass::absolute_uri(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1908,7 +1911,7 @@ pub fn IUriRuntimeClass::absolute_uri(self : IUriRuntimeClass) -> String raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.displayuri>
 pub fn IUriRuntimeClass::display_uri(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1918,7 +1921,7 @@ pub fn IUriRuntimeClass::display_uri(self : IUriRuntimeClass) -> String raise @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.domain>
 pub fn IUriRuntimeClass::domain(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1928,7 +1931,7 @@ pub fn IUriRuntimeClass::domain(self : IUriRuntimeClass) -> String raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.extension>
 pub fn IUriRuntimeClass::extension(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1938,7 +1941,7 @@ pub fn IUriRuntimeClass::extension(self : IUriRuntimeClass) -> String raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.fragment>
 pub fn IUriRuntimeClass::fragment(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1948,7 +1951,7 @@ pub fn IUriRuntimeClass::fragment(self : IUriRuntimeClass) -> String raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.host>
 pub fn IUriRuntimeClass::host(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1958,7 +1961,7 @@ pub fn IUriRuntimeClass::host(self : IUriRuntimeClass) -> String raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.password>
 pub fn IUriRuntimeClass::password(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1968,7 +1971,7 @@ pub fn IUriRuntimeClass::password(self : IUriRuntimeClass) -> String raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.path>
 pub fn IUriRuntimeClass::path(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1978,7 +1981,7 @@ pub fn IUriRuntimeClass::path(self : IUriRuntimeClass) -> String raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.query>
 pub fn IUriRuntimeClass::query_(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1988,7 +1991,7 @@ pub fn IUriRuntimeClass::query_(self : IUriRuntimeClass) -> String raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.queryparsed>
 pub fn IUriRuntimeClass::query_parsed(self : IUriRuntimeClass) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(15, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
@@ -1998,7 +2001,7 @@ pub fn IUriRuntimeClass::query_parsed(self : IUriRuntimeClass) -> @Win32Runtime.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.rawuri>
 pub fn IUriRuntimeClass::raw_uri(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -2008,7 +2011,7 @@ pub fn IUriRuntimeClass::raw_uri(self : IUriRuntimeClass) -> String raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.schemename>
 pub fn IUriRuntimeClass::scheme_name(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -2018,7 +2021,7 @@ pub fn IUriRuntimeClass::scheme_name(self : IUriRuntimeClass) -> String raise @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.username>
 pub fn IUriRuntimeClass::user_name(self : IUriRuntimeClass) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -2028,7 +2031,7 @@ pub fn IUriRuntimeClass::user_name(self : IUriRuntimeClass) -> String raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.port>
 pub fn IUriRuntimeClass::port(self : IUriRuntimeClass) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -2038,7 +2041,7 @@ pub fn IUriRuntimeClass::port(self : IUriRuntimeClass) -> Int raise @Win32Runtim
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclass.suspicious>
 pub fn IUriRuntimeClass::suspicious(self : IUriRuntimeClass) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2049,7 +2052,7 @@ pub fn IUriRuntimeClass::suspicious(self : IUriRuntimeClass) -> Bool raise @Win3
 pub fn IUriRuntimeClass::equals(self : IUriRuntimeClass, p_uri : IUriRuntimeClass) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_uri.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(21, p_uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(21, p_uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2061,10 +2064,13 @@ pub fn IUriRuntimeClass::combine_uri(self : IUriRuntimeClass, relative_uri : Str
   let w_h0 = @Win32Runtime.HString::from_string(relative_uri)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(22, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(22, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IUriRuntimeClass::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IUriRuntimeClass with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IUriEscapeStatics
@@ -2073,9 +2079,7 @@ pub fn IUriRuntimeClass::combine_uri(self : IUriRuntimeClass, relative_uri : Str
 ///|
 /// `Windows.Foundation.IUriEscapeStatics` {c1d432ba-c824-4452-a7fd-512bc3bbe9a1}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriescapestatics>
-pub struct IUriEscapeStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUriEscapeStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IUriEscapeStatics`.
@@ -2086,37 +2090,37 @@ pub fn IUriEscapeStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IUriEscapeStatics` (no QueryInterface).
 pub fn IUriEscapeStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IUriEscapeStatics {
-  IUriEscapeStatics::{ ptr, }
+  IUriEscapeStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IUriEscapeStatics` (`IsComInterface` alias).
 pub fn IUriEscapeStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUriEscapeStatics {
-  IUriEscapeStatics::{ ptr, }
+  IUriEscapeStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IUriEscapeStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IUriEscapeStatics::query(obj : @Win32Runtime.ComPtr) -> IUriEscapeStatics raise @Win32Runtime.Win32Failure {
-  IUriEscapeStatics::{ ptr: obj.query_interface(IUriEscapeStatics::iid()) }
+  IUriEscapeStatics(obj.query_interface(IUriEscapeStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUriEscapeStatics::as_com(self : IUriEscapeStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IUriEscapeStatics::as_com_ptr(self : IUriEscapeStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUriEscapeStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2145,7 +2149,7 @@ pub impl @Win32Runtime.IsComInterface for IUriEscapeStatics with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUriEscapeStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2160,13 +2164,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IUriEscapeStatics::cast(x : T) -> IUriEscapeS
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::query_as(self : IUriEscapeStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::cast_as(self : IUriEscapeStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2174,7 +2178,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IUriEscapeStatics::cast_as(self : IUriE
 ///|
 /// Release the interface pointer.
 pub fn IUriEscapeStatics::release(self : IUriEscapeStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2184,7 +2188,7 @@ pub fn IUriEscapeStatics::unescape_component(self : IUriEscapeStatics, to_unesca
   let w_h0 = @Win32Runtime.HString::from_string(to_unescape)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -2196,10 +2200,13 @@ pub fn IUriEscapeStatics::escape_component(self : IUriEscapeStatics, to_escape :
   let w_h0 = @Win32Runtime.HString::from_string(to_escape)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IUriEscapeStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IPropertyValueStatics
@@ -2209,9 +2216,7 @@ pub fn IUriEscapeStatics::escape_component(self : IUriEscapeStatics, to_escape :
 /// `Windows.Foundation.IPropertyValueStatics` {629bdbc8-d932-4ff4-96b9-8d96c5c1e858}: an owned interface pointer.
 /// Represents a value in a property store (such as a PropertySet instance).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics>
-pub struct IPropertyValueStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IPropertyValueStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IPropertyValueStatics`.
@@ -2222,37 +2227,37 @@ pub fn IPropertyValueStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IPropertyValueStatics` (no QueryInterface).
 pub fn IPropertyValueStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IPropertyValueStatics {
-  IPropertyValueStatics::{ ptr, }
+  IPropertyValueStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IPropertyValueStatics` (`IsComInterface` alias).
 pub fn IPropertyValueStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertyValueStatics {
-  IPropertyValueStatics::{ ptr, }
+  IPropertyValueStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IPropertyValueStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IPropertyValueStatics::query(obj : @Win32Runtime.ComPtr) -> IPropertyValueStatics raise @Win32Runtime.Win32Failure {
-  IPropertyValueStatics::{ ptr: obj.query_interface(IPropertyValueStatics::iid()) }
+  IPropertyValueStatics(obj.query_interface(IPropertyValueStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertyValueStatics::as_com(self : IPropertyValueStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IPropertyValueStatics::as_com_ptr(self : IPropertyValueStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IPropertyValueStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2281,7 +2286,7 @@ pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics with from_com_pt
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IPropertyValueStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2296,13 +2301,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IPropertyValueStatics::cast(x : T) -> IProper
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::query_as(self : IPropertyValueStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::cast_as(self : IPropertyValueStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2310,7 +2315,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IPropertyValueStatics::cast_as(self : I
 ///|
 /// Release the interface pointer.
 pub fn IPropertyValueStatics::release(self : IPropertyValueStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2319,7 +2324,7 @@ pub fn IPropertyValueStatics::release(self : IPropertyValueStatics) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createempty>
 pub fn IPropertyValueStatics::create_empty(self : IPropertyValueStatics) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2330,7 +2335,7 @@ pub fn IPropertyValueStatics::create_empty(self : IPropertyValueStatics) -> @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint8>
 pub fn IPropertyValueStatics::create_u_int8(self : IPropertyValueStatics, value : Byte) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(7, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(7, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2341,7 +2346,7 @@ pub fn IPropertyValueStatics::create_u_int8(self : IPropertyValueStatics, value 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createint16>
 pub fn IPropertyValueStatics::create_int16(self : IPropertyValueStatics, value : Int) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, value.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, value.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2352,7 +2357,7 @@ pub fn IPropertyValueStatics::create_int16(self : IPropertyValueStatics, value :
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint16>
 pub fn IPropertyValueStatics::create_u_int16(self : IPropertyValueStatics, value : UInt16) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(9, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2363,7 +2368,7 @@ pub fn IPropertyValueStatics::create_u_int16(self : IPropertyValueStatics, value
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createint32>
 pub fn IPropertyValueStatics::create_int32(self : IPropertyValueStatics, value : Int) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(10, value.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(10, value.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2374,7 +2379,7 @@ pub fn IPropertyValueStatics::create_int32(self : IPropertyValueStatics, value :
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint32>
 pub fn IPropertyValueStatics::create_u_int32(self : IPropertyValueStatics, value : UInt) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(11, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(11, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2385,7 +2390,7 @@ pub fn IPropertyValueStatics::create_u_int32(self : IPropertyValueStatics, value
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createint64>
 pub fn IPropertyValueStatics::create_int64(self : IPropertyValueStatics, value : Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(12, value.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(12, value.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2396,7 +2401,7 @@ pub fn IPropertyValueStatics::create_int64(self : IPropertyValueStatics, value :
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createuint64>
 pub fn IPropertyValueStatics::create_u_int64(self : IPropertyValueStatics, value : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(13, value, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(13, value, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2407,7 +2412,7 @@ pub fn IPropertyValueStatics::create_u_int64(self : IPropertyValueStatics, value
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createsingle>
 pub fn IPropertyValueStatics::create_single(self : IPropertyValueStatics, value : Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.callf_i64(14, @Win32Runtime.f32_arg(value), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  let w_hr = self.0.callf_i64(14, @Win32Runtime.f32_arg(value), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2418,7 +2423,7 @@ pub fn IPropertyValueStatics::create_single(self : IPropertyValueStatics, value 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createdouble>
 pub fn IPropertyValueStatics::create_double(self : IPropertyValueStatics, value : Double) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.callf_i64(15, @Win32Runtime.f64_arg(value), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  let w_hr = self.0.callf_i64(15, @Win32Runtime.f64_arg(value), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2429,7 +2434,7 @@ pub fn IPropertyValueStatics::create_double(self : IPropertyValueStatics, value 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createchar16>
 pub fn IPropertyValueStatics::create_char16(self : IPropertyValueStatics, value : UInt16) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(16, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(16, value.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2440,7 +2445,7 @@ pub fn IPropertyValueStatics::create_char16(self : IPropertyValueStatics, value 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createboolean>
 pub fn IPropertyValueStatics::create_boolean(self : IPropertyValueStatics, value : Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(17, (if value { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(17, (if value { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2453,7 +2458,7 @@ pub fn IPropertyValueStatics::create_string(self : IPropertyValueStatics, value 
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(18, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(18, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2465,7 +2470,7 @@ pub fn IPropertyValueStatics::create_string(self : IPropertyValueStatics, value 
 pub fn IPropertyValueStatics::create_inspectable(self : IPropertyValueStatics, value : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(19, value.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(19, value.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2478,7 +2483,7 @@ pub fn IPropertyValueStatics::create_guid(self : IPropertyValueStatics, value : 
   let w_b0 = value.to_bytes()
   defer @Win32Runtime.keep_alive(w_b0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(20, @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(20, @Win32Runtime.bytes_ptr(w_b0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2489,7 +2494,7 @@ pub fn IPropertyValueStatics::create_guid(self : IPropertyValueStatics, value : 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createdatetime>
 pub fn IPropertyValueStatics::create_date_time(self : IPropertyValueStatics, value : Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(21, value.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(21, value.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2500,7 +2505,7 @@ pub fn IPropertyValueStatics::create_date_time(self : IPropertyValueStatics, val
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.ipropertyvaluestatics.createtimespan>
 pub fn IPropertyValueStatics::create_time_span(self : IPropertyValueStatics, value : Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(22, value.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(22, value.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2512,11 +2517,11 @@ pub fn IPropertyValueStatics::create_time_span(self : IPropertyValueStatics, val
 pub fn IPropertyValueStatics::create_point(self : IPropertyValueStatics, value : Point) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = if @Win32Runtime.is_arm64() {
-    self.ptr.callf_i64(23, @Win32Runtime.f32_arg(value.x), @Win32Runtime.f32_arg(value.y), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 3).to_int()
+    self.0.callf_i64(23, @Win32Runtime.f32_arg(value.x), @Win32Runtime.f32_arg(value.y), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 3).to_int()
   } else {
     let w_v0 = FixedArray::make(8, b'\x00')
     winrt_write_point(w_v0, 0, value)
-    self.ptr.call2(23, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+    self.0.call2(23, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
   }
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
@@ -2529,11 +2534,11 @@ pub fn IPropertyValueStatics::create_point(self : IPropertyValueStatics, value :
 pub fn IPropertyValueStatics::create_size(self : IPropertyValueStatics, value : Size) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = if @Win32Runtime.is_arm64() {
-    self.ptr.callf_i64(24, @Win32Runtime.f32_arg(value.width), @Win32Runtime.f32_arg(value.height), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 3).to_int()
+    self.0.callf_i64(24, @Win32Runtime.f32_arg(value.width), @Win32Runtime.f32_arg(value.height), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 3).to_int()
   } else {
     let w_v0 = FixedArray::make(8, b'\x00')
     winrt_write_size(w_v0, 0, value)
-    self.ptr.call2(24, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
+    self.0.call2(24, @Win32Runtime.struct_arg_fixed(w_v0, 8), @Win32Runtime.fixed_bytes_ptr(w_out0))
   }
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
@@ -2546,12 +2551,12 @@ pub fn IPropertyValueStatics::create_size(self : IPropertyValueStatics, value : 
 pub fn IPropertyValueStatics::create_rect(self : IPropertyValueStatics, value : Rect) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_hr = if @Win32Runtime.is_arm64() {
-    self.ptr.callf_i64(25, @Win32Runtime.f32_arg(value.x), @Win32Runtime.f32_arg(value.y), @Win32Runtime.f32_arg(value.width), @Win32Runtime.f32_arg(value.height), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 15).to_int()
+    self.0.callf_i64(25, @Win32Runtime.f32_arg(value.x), @Win32Runtime.f32_arg(value.y), @Win32Runtime.f32_arg(value.width), @Win32Runtime.f32_arg(value.height), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 15).to_int()
   } else {
     let w_v0 = FixedArray::make(16, b'\x00')
     winrt_write_rect(w_v0, 0, value)
     defer @Win32Runtime.keep_alive_fixed(w_v0)
-    self.ptr.call2(25, @Win32Runtime.fixed_bytes_ptr(w_v0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+    self.0.call2(25, @Win32Runtime.fixed_bytes_ptr(w_v0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   }
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
@@ -2564,7 +2569,7 @@ pub fn IPropertyValueStatics::create_rect(self : IPropertyValueStatics, value : 
 pub fn IPropertyValueStatics::create_u_int8_array(self : IPropertyValueStatics, value : Bytes) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive(value)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(26, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(value), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(26, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(value), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2580,7 +2585,7 @@ pub fn IPropertyValueStatics::create_int16_array(self : IPropertyValueStatics, v
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(27, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(27, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2596,7 +2601,7 @@ pub fn IPropertyValueStatics::create_u_int16_array(self : IPropertyValueStatics,
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(28, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(28, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2612,7 +2617,7 @@ pub fn IPropertyValueStatics::create_int32_array(self : IPropertyValueStatics, v
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(29, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(29, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2628,7 +2633,7 @@ pub fn IPropertyValueStatics::create_u_int32_array(self : IPropertyValueStatics,
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(30, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(30, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2644,7 +2649,7 @@ pub fn IPropertyValueStatics::create_int64_array(self : IPropertyValueStatics, v
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(31, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(31, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2660,7 +2665,7 @@ pub fn IPropertyValueStatics::create_u_int64_array(self : IPropertyValueStatics,
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(32, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(32, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2676,7 +2681,7 @@ pub fn IPropertyValueStatics::create_single_array(self : IPropertyValueStatics, 
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(33, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(33, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2692,7 +2697,7 @@ pub fn IPropertyValueStatics::create_double_array(self : IPropertyValueStatics, 
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(34, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(34, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2708,7 +2713,7 @@ pub fn IPropertyValueStatics::create_char16_array(self : IPropertyValueStatics, 
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(35, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(35, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2724,7 +2729,7 @@ pub fn IPropertyValueStatics::create_boolean_array(self : IPropertyValueStatics,
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(36, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(36, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2744,7 +2749,7 @@ pub fn IPropertyValueStatics::create_string_array(self : IPropertyValueStatics, 
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(37, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(37, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2761,7 +2766,7 @@ pub fn IPropertyValueStatics::create_inspectable_array(self : IPropertyValueStat
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(38, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(38, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2777,7 +2782,7 @@ pub fn IPropertyValueStatics::create_guid_array(self : IPropertyValueStatics, va
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(39, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(39, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2793,7 +2798,7 @@ pub fn IPropertyValueStatics::create_date_time_array(self : IPropertyValueStatic
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(40, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(40, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2809,7 +2814,7 @@ pub fn IPropertyValueStatics::create_time_span_array(self : IPropertyValueStatic
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(41, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(41, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2825,7 +2830,7 @@ pub fn IPropertyValueStatics::create_point_array(self : IPropertyValueStatics, v
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(42, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(42, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2841,7 +2846,7 @@ pub fn IPropertyValueStatics::create_size_array(self : IPropertyValueStatics, va
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(43, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(43, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2857,10 +2862,13 @@ pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, va
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(44, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(44, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IPropertyValueStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Foundation.IUriRuntimeClassFactory
@@ -2869,9 +2877,7 @@ pub fn IPropertyValueStatics::create_rect_array(self : IPropertyValueStatics, va
 ///|
 /// `Windows.Foundation.IUriRuntimeClassFactory` {44a9796f-723e-4fdf-a218-033e75b0c084}: an owned interface pointer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.iuriruntimeclassfactory>
-pub struct IUriRuntimeClassFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUriRuntimeClassFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IUriRuntimeClassFactory`.
@@ -2882,37 +2888,37 @@ pub fn IUriRuntimeClassFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IUriRuntimeClassFactory` (no QueryInterface).
 pub fn IUriRuntimeClassFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClassFactory {
-  IUriRuntimeClassFactory::{ ptr, }
+  IUriRuntimeClassFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IUriRuntimeClassFactory` (`IsComInterface` alias).
 pub fn IUriRuntimeClassFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUriRuntimeClassFactory {
-  IUriRuntimeClassFactory::{ ptr, }
+  IUriRuntimeClassFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IUriRuntimeClassFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IUriRuntimeClassFactory::query(obj : @Win32Runtime.ComPtr) -> IUriRuntimeClassFactory raise @Win32Runtime.Win32Failure {
-  IUriRuntimeClassFactory::{ ptr: obj.query_interface(IUriRuntimeClassFactory::iid()) }
+  IUriRuntimeClassFactory(obj.query_interface(IUriRuntimeClassFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUriRuntimeClassFactory::as_com(self : IUriRuntimeClassFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IUriRuntimeClassFactory::as_com_ptr(self : IUriRuntimeClassFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUriRuntimeClassFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2941,7 +2947,7 @@ pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory with from_com_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUriRuntimeClassFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2956,13 +2962,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IUriRuntimeClassFactory::cast(x : T) -> IUriR
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::query_as(self : IUriRuntimeClassFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::cast_as(self : IUriRuntimeClassFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2970,7 +2976,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IUriRuntimeClassFactory::cast_as(self :
 ///|
 /// Release the interface pointer.
 pub fn IUriRuntimeClassFactory::release(self : IUriRuntimeClassFactory) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2980,7 +2986,7 @@ pub fn IUriRuntimeClassFactory::create_uri(self : IUriRuntimeClassFactory, uri :
   let w_h0 = @Win32Runtime.HString::from_string(uri)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IUriRuntimeClass::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -2994,10 +3000,13 @@ pub fn IUriRuntimeClassFactory::create_with_relative_uri(self : IUriRuntimeClass
   let w_h1 = @Win32Runtime.HString::from_string(relative_uri)
   defer w_h1.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(7, w_h0.raw_ptr(), w_h1.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IUriRuntimeClass::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IUriRuntimeClassFactory with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.Foundation.Uri

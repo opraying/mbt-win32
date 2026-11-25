@@ -28,11 +28,11 @@ Typed helpers (`Result`, handles, strings) live outside the emitter for now; do 
 - COM interface auto-projection via optional `[interfaces]` in `translation-config.toml` (`names = ["IUnknown", "IDXGIObject", "IDXGIFactory", ...]` or `IFoo = true`; omitted = 100% backwards-compatible with no `@Win32Runtime` reference):
   - Extracts `[Guid(...)]` `CustomAttribute` → `pub fn iid_<snake>() -> @Win32Runtime.Guid`
   - Walks `InterfaceImpl` inheritance chain to compute exact 0-based vtable slot indices (`0=QueryInterface`, `1=AddRef`, `2=Release`, `3+=derived`)
-  - Emits thin `pub struct <InterfaceName> { priv ptr : @Win32Runtime.ComPtr }` (the pointer is reached only through `as_com_ptr` / `raw_ptr`) with documented `from_com_ptr`, `from_raw`, `as_com_ptr`, `raw_ptr`, `release`, and vtable dispatch methods via `self.ptr.call0..call12(slot, ...)` for integer-only methods with 32-bit (or ignored) returns, and via the float-capable `self.ptr.callf_i64/f32/f64(slot, a0..a5, fp_mask)` (≤ 6 args) / `callf12_i64/f32/f64(slot, a0..a11, fp_mask)` (7..12 args) for methods with `r4`/`r8` params or `r4`/`r8`/64-bit/pointer returns; by-value struct params/returns are projected as `Bytes` (see "By-value structs"); methods with > 12 args or by-value structs of unknown size are skipped with a comment
+  - Emits zero-box tuple-struct `pub struct <InterfaceName>(@Win32Runtime.ComPtr)` (the pointer is reached only through `as_com_ptr` / `raw_ptr`, plus `@Win32Runtime.AsComPtr::{tap}` when `tap` does not collide) with documented `from_com_ptr`, `from_raw`, `as_com_ptr`, `raw_ptr`, `release`, and vtable dispatch methods via `self.0.call0..call12(slot, ...)` for integer-only methods with 32-bit (or ignored) returns, and via the float-capable `self.0.callf_i64/f32/f64(slot, a0..a5, fp_mask)` (≤ 6 args) / `callf12_i64/f32/f64(slot, a0..a11, fp_mask)` (7..12 args) for methods with `r4`/`r8` params or `r4`/`r8`/64-bit/pointer returns; by-value struct params/returns are projected as `Bytes` (see "By-value structs"); methods with > 12 args or by-value structs of unknown size are skipped with a comment
 - `[rename]` in `translation-config.toml` (`EnumWindows = "enum_windows_sys"`): Win32 API name → emitted Sys extern name, so a hand-written Typed wrapper can own the natural snake_case name without a private raw extern (Winuser `enum_windows` / `enum_child_windows` wrap `enum_windows_sys` / `enum_child_windows_sys`)
 - `[nogil]` in `translation-config.toml` (`WaitForSingleObject = true`): blocking APIs bind a generated GIL-releasing trampoline instead of the DLL export (see "GIL-releasing externs" below)
 - `SIZEOF_*` / `OFF_*` cover structs referenced by flat **and** COM signatures (by value or under a pointer), plus opt-in `[struct_layouts]` names and a bounded `[struct_closure] depth` through struct fields (see "Nested struct layouts" below)
-- emit-stamp (`EMIT_SCHEMA=24`) + WIR5 cache (`IR_CACHE_SCHEMA=wir9`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
+- emit-stamp (`EMIT_SCHEMA=30`) + WIR5 cache (`IR_CACHE_SCHEMA=wir9`, magic `WIR5`, schema `mbtwin-ir5`; carries methods with per-param flags, `struct_sizes`, `constants`, `struct_offsets`, `interfaces`, then trailing `doc_urls` and the `SetLastError` API set)
 - `--with-deps` via `[required-crates]`
 
 ## Cannot (leave skipped)
@@ -268,7 +268,7 @@ unless that yields a keyword or a duplicate. Every wrapper has a non-Windows twi
 `ERROR_CALL_NOT_IMPLEMENTED` (or returning a zero value when it cannot fail).
 Unprojectable entries and name collisions stop the generator. Hand-written
 `try_*` / `Result` / `path_z : Bytes` helpers that the wrappers supersede are
-`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 27 (`IR_CACHE_SCHEMA` is `wir12`).
+`#deprecated("use `name`")` for one release. `EMIT_SCHEMA` is 30 (`IR_CACHE_SCHEMA` is `wir12`).
 
 ### Minimum OS (`windows-target.toml`, `[since]`)
 
@@ -302,7 +302,7 @@ generates with the IR cache off, cold and warm (no emit stamp) and diffs.
 
 GUID literals are emitted as `winrt_guid(d1, d2, d3, d4)` integers (never a
 string parsed per call); `@Win32Runtime.winrt_parameterized_iid` memoizes
-pinterface IIDs. Bump `WINRT_EMIT_SCHEMA` (now 22) on emitter changes. Every WinRT interface wrapper also implements `@Win32Runtime.AsComPtr` and `@Win32Runtime.ComInterface` and exposes `pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo?` (`E_NOINTERFACE` → `None`).
+pinterface IIDs. Bump `WINRT_EMIT_SCHEMA` (now 27) on emitter changes. Every WinRT interface wrapper also implements `@Win32Runtime.AsComPtr` (`pub extend ... with @Win32Runtime.AsComPtr::{tap}` unless `tap` collides), `@Win32Runtime.IsComInterface`, and `@Win32Runtime.ComInterface`, and exposes `pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo?` (`E_NOINTERFACE` → `None`).
 
 `winrt_ir.c` (self-contained ECMA-335 reader; every table sized) reads
 `_cache/Windows.winmd` → JSON; `winrt.mbt` parses it (`RtUnit`) and emits
@@ -313,7 +313,7 @@ is untouched.
 runtime class's default / `[Activatable(factory)]` / `[Static]` interfaces +
 same-namespace enums referenced by emitted methods.
 
-**Emit per interface** (non-generic, `[Guid]`): `pub struct IFoo { priv ptr : ComPtr }`,
+**Emit per interface** (non-generic, `[Guid]`): `pub struct IFoo(@Win32Runtime.ComPtr)`,
 `IFoo::iid()`, `from_com` (adopt), `query` (QI, new ref), `as_com`, `release`,
 and one method per vtable slot. Other packages reach the pointer only through
 `as_com()` (wrapper arguments are passed as `arg.as_com().raw()`). Slot = 6 + declaration index (WinRT interfaces

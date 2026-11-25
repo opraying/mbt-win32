@@ -17,6 +17,7 @@ test "le read/write integers" {
 ///|
 test "raw pointer read/write and offset" {
   let buf = FixedArray::make(16, b'\x00')
+  defer keep_alive_fixed(buf)
   let base = fixed_bytes_ptr(buf)
   assert_true(!ptr_is_null(base))
   ptr_write_u8(base, b'\xAB')
@@ -32,8 +33,36 @@ test "raw pointer read/write and offset" {
   assert_eq(copied[0], b'\xAB')
   assert_eq(read_u32_le(copied, 4), 0x11223344U)
   assert_eq(buf[0], b'\xAB')
-  // Null pointer safety
+  // Null pointer and non-positive length safety
   assert_eq(ptr_offset(0UL, 8), 0UL)
   assert_eq(ptr_read_u32(0UL), 0U)
-  assert_eq(ptr_read_bytes(0UL, 8).length(), 0)
+  assert_eq(ptr_read_bytes(0UL, 8), b"")
+  assert_eq(ptr_read_bytes(base, 0), b"")
+  assert_eq(ptr_read_bytes(base, -4), b"")
+}
+
+///|
+test "ptr_read_bytes and ptr_write_bytes_view slice roundtrip" {
+  let dst_buf = FixedArray::make(12, b'\x00')
+  defer keep_alive_fixed(dst_buf)
+  let base = fixed_bytes_ptr(dst_buf)
+  let payload = b"\x00\x11\x22\x33\x44\x55\x66\x77"
+  let slice = payload[2:6]
+  assert_eq(slice.start_offset(), 2)
+  assert_eq(slice.length(), 4)
+  ptr_write_bytes_view(ptr_offset(base, 4), slice)
+  assert_eq(
+    ptr_read_bytes(base, 12),
+    b"\x00\x00\x00\x00\x22\x33\x44\x55\x00\x00\x00\x00",
+  )
+  // Empty slice and null destination are safe no-ops
+  ptr_write_bytes_view(base, payload[3:3])
+  ptr_write_bytes_view(0UL, slice)
+  assert_eq(
+    ptr_read_bytes(base, 12),
+    b"\x00\x00\x00\x00\x22\x33\x44\x55\x00\x00\x00\x00",
+  )
+  // Full view overwrite
+  ptr_write_bytes_view(base, payload[:])
+  assert_eq(ptr_read_bytes(base, 8), payload)
 }

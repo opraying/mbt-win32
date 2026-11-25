@@ -58,6 +58,28 @@ test "wide_buffer / from_wide_fixed / from_cstr_fixed decode caller buffers" {
   n[1] = b'i'
   assert_eq(from_cstr_fixed(n), "hi")
   assert_eq(fixed_bytes_ptr_opt(None), 0UL)
-  assert_true(fixed_bytes_ptr_opt(Some(n)) != 0UL)
+  assert_eq(fixed_bytes_ptr_opt(Some(n)) != 0UL, true)
   keep_alive_fixed_opt(Some(n))
+}
+
+///|
+test "from_cstr_fixed zero-copy UTF-8 decoding edge cases" {
+  // Empty and NUL-leading buffers
+  assert_eq(from_cstr_fixed(FixedArray::make(0, b'\x00')), "")
+  assert_eq(from_cstr_fixed(FixedArray::make(4, b'\x00')), "")
+  // Stops at first NUL even if trailing bytes exist
+  let utf8 = to_cstr("中文🚀!")
+  let buf = FixedArray::make(utf8.length() + 4, b'X')
+  for i in 0..<utf8.length() {
+    buf[i] = utf8[i]
+  }
+  assert_eq(from_cstr_fixed(buf), "中文🚀!")
+  // No NUL terminator: decodes full FixedArray length
+  let exact = FixedArray::make(3, b'a')
+  exact[1] = b'b'
+  exact[2] = b'c'
+  assert_eq(from_cstr_fixed(exact), "abc")
+  // Invalid UTF-8 sequences replaced with U+FFFD
+  let invalid = FixedArray::from_array([b'\xFF', b'\xC3', b'A', b'\x00'])
+  assert_eq(from_cstr_fixed(invalid), "\u{FFFD}\u{FFFD}A")
 }

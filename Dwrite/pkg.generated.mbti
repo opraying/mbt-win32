@@ -629,9 +629,7 @@ pub fn DWRITE_TEXT_RANGE::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
 pub fn DWRITE_TEXT_RANGE::to_bytes(Self) -> Bytes
 pub fn DWRITE_TEXT_RANGE::zero() -> Self
 
-pub struct IDWriteFactory {
-  // private fields
-}
+pub struct IDWriteFactory(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory::add_ref(Self) -> UInt32
 pub fn IDWriteFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -697,6 +695,7 @@ pub fn IDWriteFactory::register_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory::register_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::release(Self) -> UInt32
 pub fn IDWriteFactory::system_font_collection(Self, check_for_updates? : Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::unregister_font_file_loader(Self, UInt64) -> Int32
@@ -705,9 +704,7 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFactory
 pub impl @Win32Runtime.ComInterface for IDWriteFactory
 pub impl @Win32Runtime.IsComInterface for IDWriteFactory
 
-pub struct IDWriteFactory1 {
-  // private fields
-}
+pub struct IDWriteFactory1(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory1::add_ref(Self) -> UInt32
 pub fn IDWriteFactory1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory1::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -767,6 +764,7 @@ pub fn IDWriteFactory1::register_font_collection_loader_checked(Self, UInt64) ->
 pub fn IDWriteFactory1::register_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory1::register_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::release(Self) -> UInt32
+pub fn IDWriteFactory1::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory1::to_id_write_factory(Self) -> IDWriteFactory
 pub fn IDWriteFactory1::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory1::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
@@ -776,9 +774,7 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFactory1
 pub impl @Win32Runtime.ComInterface for IDWriteFactory1
 pub impl @Win32Runtime.IsComInterface for IDWriteFactory1
 
-pub struct IDWriteFactory2 {
-  // private fields
-}
+pub struct IDWriteFactory2(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory2::add_ref(Self) -> UInt32
 pub fn IDWriteFactory2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory2::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -846,6 +842,7 @@ pub fn IDWriteFactory2::register_font_collection_loader_checked(Self, UInt64) ->
 pub fn IDWriteFactory2::register_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory2::register_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::release(Self) -> UInt32
+pub fn IDWriteFactory2::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory2::to_id_write_factory1(Self) -> IDWriteFactory1
 pub fn IDWriteFactory2::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory2::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -857,9 +854,7 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFactory2
 pub impl @Win32Runtime.ComInterface for IDWriteFactory2
 pub impl @Win32Runtime.IsComInterface for IDWriteFactory2
 
-pub struct IDWriteFactory3 {
-  // private fields
-}
+pub struct IDWriteFactory3(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory3::add_ref(Self) -> UInt32
 pub fn IDWriteFactory3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory3::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -945,6 +940,7 @@ pub fn IDWriteFactory3::register_font_collection_loader_checked(Self, UInt64) ->
 pub fn IDWriteFactory3::register_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::register_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::release(Self) -> UInt32
+pub fn IDWriteFactory3::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory3::to_id_write_factory2(Self) -> IDWriteFactory2
 pub fn IDWriteFactory3::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory3::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -956,9 +952,7 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFactory3
 pub impl @Win32Runtime.ComInterface for IDWriteFactory3
 pub impl @Win32Runtime.IsComInterface for IDWriteFactory3
 
-pub struct IDWriteFactory4 {
-  // private fields
-}
+pub struct IDWriteFactory4(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory4::add_ref(Self) -> UInt32
 pub fn IDWriteFactory4::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFactory4::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1048,6 +1042,7 @@ pub fn IDWriteFactory4::register_font_collection_loader_checked(Self, UInt64) ->
 pub fn IDWriteFactory4::register_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::register_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::release(Self) -> UInt32
+pub fn IDWriteFactory4::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory4::to_id_write_factory3(Self) -> IDWriteFactory3
 pub fn IDWriteFactory4::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory4::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -1061,9 +1056,7 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFactory4
 pub impl @Win32Runtime.ComInterface for IDWriteFactory4
 pub impl @Win32Runtime.IsComInterface for IDWriteFactory4
 
-pub struct IDWriteFactory5 {
-  // private fields
-}
+pub struct IDWriteFactory5(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory5::add_ref(Self) -> UInt32
 pub fn IDWriteFactory5::analyze_container_type(Self, UInt64, UInt32) -> Int32
 pub fn IDWriteFactory5::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -1160,6 +1153,7 @@ pub fn IDWriteFactory5::register_font_collection_loader_checked(Self, UInt64) ->
 pub fn IDWriteFactory5::register_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::register_font_file_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::release(Self) -> UInt32
+pub fn IDWriteFactory5::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory5::to_id_write_factory4(Self) -> IDWriteFactory4
 pub fn IDWriteFactory5::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory5::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -1175,9 +1169,7 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFactory5
 pub impl @Win32Runtime.ComInterface for IDWriteFactory5
 pub impl @Win32Runtime.IsComInterface for IDWriteFactory5
 
-pub struct IDWriteFontCollection {
-  // private fields
-}
+pub struct IDWriteFontCollection(@Win32Runtime.ComPtr)
 pub fn IDWriteFontCollection::add_ref(Self) -> UInt32
 pub fn IDWriteFontCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontCollection::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1202,13 +1194,12 @@ pub fn IDWriteFontCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win3
 pub fn IDWriteFontCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontCollection::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontCollection::release(Self) -> UInt32
+pub fn IDWriteFontCollection::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWriteFontCollection
 pub impl @Win32Runtime.ComInterface for IDWriteFontCollection
 pub impl @Win32Runtime.IsComInterface for IDWriteFontCollection
 
-pub struct IDWriteFontFace {
-  // private fields
-}
+pub struct IDWriteFontFace(@Win32Runtime.ComPtr)
 pub fn IDWriteFontFace::add_ref(Self) -> UInt32
 pub fn IDWriteFontFace::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFace::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1247,15 +1238,14 @@ pub fn IDWriteFontFace::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontFace::release(Self) -> UInt32
 pub fn IDWriteFontFace::release_font_table(Self, UInt64) -> Unit
+pub fn IDWriteFontFace::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFontFace::try_get_font_table(Self, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace::try_get_font_table_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFace
 pub impl @Win32Runtime.ComInterface for IDWriteFontFace
 pub impl @Win32Runtime.IsComInterface for IDWriteFontFace
 
-pub struct IDWriteFontFace3 {
-  // private fields
-}
+pub struct IDWriteFontFace3(@Win32Runtime.ComPtr)
 pub fn IDWriteFontFace3::add_ref(Self) -> UInt32
 pub fn IDWriteFontFace3::are_characters_local(Self, UInt64, UInt32, Int32, UInt64) -> Int32
 pub fn IDWriteFontFace3::are_characters_local_checked(Self, String, UInt32, Bool) -> Bool raise @Win32Runtime.Win32Failure
@@ -1341,15 +1331,14 @@ pub fn IDWriteFontFace3::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace3::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontFace3::release(Self) -> UInt32
 pub fn IDWriteFontFace3::release_font_table(Self, UInt64) -> Unit
+pub fn IDWriteFontFace3::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFontFace3::try_get_font_table(Self, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace3::try_get_font_table_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFace3
 pub impl @Win32Runtime.ComInterface for IDWriteFontFace3
 pub impl @Win32Runtime.IsComInterface for IDWriteFontFace3
 
-pub struct IDWriteFontFallback {
-  // private fields
-}
+pub struct IDWriteFontFallback(@Win32Runtime.ComPtr)
 pub fn IDWriteFontFallback::add_ref(Self) -> UInt32
 pub fn IDWriteFontFallback::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFallback::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1369,13 +1358,12 @@ pub fn IDWriteFontFallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32R
 pub fn IDWriteFontFallback::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFallback::raw_ptr(Self) -> UInt64
 pub fn IDWriteFontFallback::release(Self) -> UInt32
+pub fn IDWriteFontFallback::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFallback
 pub impl @Win32Runtime.ComInterface for IDWriteFontFallback
 pub impl @Win32Runtime.IsComInterface for IDWriteFontFallback
 
-pub struct IDWriteInMemoryFontFileLoader {
-  // private fields
-}
+pub struct IDWriteInMemoryFontFileLoader(@Win32Runtime.ComPtr)
 pub fn IDWriteInMemoryFontFileLoader::add_ref(Self) -> UInt32
 pub fn IDWriteInMemoryFontFileLoader::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteInMemoryFontFileLoader::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1398,13 +1386,12 @@ pub fn IDWriteInMemoryFontFileLoader::query_interface(Self, @Win32Runtime.Guid) 
 pub fn IDWriteInMemoryFontFileLoader::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteInMemoryFontFileLoader::raw_ptr(Self) -> UInt64
 pub fn IDWriteInMemoryFontFileLoader::release(Self) -> UInt32
+pub fn IDWriteInMemoryFontFileLoader::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWriteInMemoryFontFileLoader
 pub impl @Win32Runtime.ComInterface for IDWriteInMemoryFontFileLoader
 pub impl @Win32Runtime.IsComInterface for IDWriteInMemoryFontFileLoader
 
-pub struct IDWriteInlineObject {
-  // private fields
-}
+pub struct IDWriteInlineObject(@Win32Runtime.ComPtr)
 pub fn IDWriteInlineObject::add_ref(Self) -> UInt32
 pub fn IDWriteInlineObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteInlineObject::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1431,6 +1418,7 @@ pub fn IDWriteInlineObject::query_interface(Self, @Win32Runtime.Guid) -> @Win32R
 pub fn IDWriteInlineObject::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteInlineObject::raw_ptr(Self) -> UInt64
 pub fn IDWriteInlineObject::release(Self) -> UInt32
+pub fn IDWriteInlineObject::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteInlineObject::vtable_spec(IDWriteInlineObjectImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDWriteInlineObject
 pub impl @Win32Runtime.ComInterface for IDWriteInlineObject
@@ -1444,9 +1432,7 @@ pub(all) struct IDWriteInlineObjectImpl {
 }
 pub fn IDWriteInlineObjectImpl::default() -> Self
 
-pub struct IDWriteLocalizedStrings {
-  // private fields
-}
+pub struct IDWriteLocalizedStrings(@Win32Runtime.ComPtr)
 pub fn IDWriteLocalizedStrings::add_ref(Self) -> UInt32
 pub fn IDWriteLocalizedStrings::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteLocalizedStrings::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1475,13 +1461,12 @@ pub fn IDWriteLocalizedStrings::query_interface(Self, @Win32Runtime.Guid) -> @Wi
 pub fn IDWriteLocalizedStrings::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteLocalizedStrings::raw_ptr(Self) -> UInt64
 pub fn IDWriteLocalizedStrings::release(Self) -> UInt32
+pub fn IDWriteLocalizedStrings::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWriteLocalizedStrings
 pub impl @Win32Runtime.ComInterface for IDWriteLocalizedStrings
 pub impl @Win32Runtime.IsComInterface for IDWriteLocalizedStrings
 
-pub struct IDWritePixelSnapping {
-  // private fields
-}
+pub struct IDWritePixelSnapping(@Win32Runtime.ComPtr)
 pub fn IDWritePixelSnapping::add_ref(Self) -> UInt32
 pub fn IDWritePixelSnapping::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWritePixelSnapping::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1505,13 +1490,12 @@ pub fn IDWritePixelSnapping::query_interface(Self, @Win32Runtime.Guid) -> @Win32
 pub fn IDWritePixelSnapping::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWritePixelSnapping::raw_ptr(Self) -> UInt64
 pub fn IDWritePixelSnapping::release(Self) -> UInt32
+pub fn IDWritePixelSnapping::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWritePixelSnapping
 pub impl @Win32Runtime.ComInterface for IDWritePixelSnapping
 pub impl @Win32Runtime.IsComInterface for IDWritePixelSnapping
 
-pub struct IDWriteTextFormat {
-  // private fields
-}
+pub struct IDWriteTextFormat(@Win32Runtime.ComPtr)
 pub fn IDWriteTextFormat::add_ref(Self) -> UInt32
 pub fn IDWriteTextFormat::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextFormat::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1567,13 +1551,12 @@ pub fn IDWriteTextFormat::set_trimming(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextFormat::set_trimming_checked(Self, UInt64, IDWriteInlineObject) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextFormat::set_word_wrapping(Self, Int32) -> Int32
 pub fn IDWriteTextFormat::set_word_wrapping_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextFormat::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWriteTextFormat
 pub impl @Win32Runtime.ComInterface for IDWriteTextFormat
 pub impl @Win32Runtime.IsComInterface for IDWriteTextFormat
 
-pub struct IDWriteTextLayout {
-  // private fields
-}
+pub struct IDWriteTextLayout(@Win32Runtime.ComPtr)
 pub fn IDWriteTextLayout::add_ref(Self) -> UInt32
 pub fn IDWriteTextLayout::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextLayout::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1705,14 +1688,13 @@ pub fn IDWriteTextLayout::set_underline(Self, Int32, Bytes) -> Int32
 pub fn IDWriteTextLayout::set_underline_checked(Self, Bool, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::set_word_wrapping(Self, Int32) -> Int32
 pub fn IDWriteTextLayout::set_word_wrapping_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextLayout::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteTextLayout::to_id_write_text_format(Self) -> IDWriteTextFormat
 pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout
 pub impl @Win32Runtime.ComInterface for IDWriteTextLayout
 pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout
 
-pub struct IDWriteTextLayout1 {
-  // private fields
-}
+pub struct IDWriteTextLayout1(@Win32Runtime.ComPtr)
 pub fn IDWriteTextLayout1::add_ref(Self) -> UInt32
 pub fn IDWriteTextLayout1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextLayout1::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1852,14 +1834,13 @@ pub fn IDWriteTextLayout1::set_underline(Self, Int32, Bytes) -> Int32
 pub fn IDWriteTextLayout1::set_underline_checked(Self, Bool, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::set_word_wrapping(Self, Int32) -> Int32
 pub fn IDWriteTextLayout1::set_word_wrapping_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextLayout1::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteTextLayout1::to_id_write_text_layout(Self) -> IDWriteTextLayout
 pub impl @Win32Runtime.AsComPtr for IDWriteTextLayout1
 pub impl @Win32Runtime.ComInterface for IDWriteTextLayout1
 pub impl @Win32Runtime.IsComInterface for IDWriteTextLayout1
 
-pub struct IDWriteTextRenderer {
-  // private fields
-}
+pub struct IDWriteTextRenderer(@Win32Runtime.ComPtr)
 pub fn IDWriteTextRenderer::add_ref(Self) -> UInt32
 pub fn IDWriteTextRenderer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDWriteTextRenderer::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1892,6 +1873,7 @@ pub fn IDWriteTextRenderer::query_interface(Self, @Win32Runtime.Guid) -> @Win32R
 pub fn IDWriteTextRenderer::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextRenderer::raw_ptr(Self) -> UInt64
 pub fn IDWriteTextRenderer::release(Self) -> UInt32
+pub fn IDWriteTextRenderer::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteTextRenderer::to_id_write_pixel_snapping(Self) -> IDWritePixelSnapping
 pub fn IDWriteTextRenderer::vtable_spec(IDWriteTextRendererImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDWriteTextRenderer

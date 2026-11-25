@@ -159,9 +159,7 @@ pub extend JsonValueType with Show::{output, to_string}
 /// `Windows.Data.Json.IJsonArray` {08c1ddb6-0cbd-4a9a-b5d3-2f852dc37e81}: an owned interface pointer.
 /// Represents a JSON array.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray>
-pub struct IJsonArray {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonArray(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonArray`.
@@ -172,37 +170,37 @@ pub fn IJsonArray::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonArray` (no QueryInterface).
 pub fn IJsonArray::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonArray {
-  IJsonArray::{ ptr, }
+  IJsonArray(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonArray` (`IsComInterface` alias).
 pub fn IJsonArray::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonArray {
-  IJsonArray::{ ptr, }
+  IJsonArray(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonArray` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonArray::query(obj : @Win32Runtime.ComPtr) -> IJsonArray raise @Win32Runtime.Win32Failure {
-  IJsonArray::{ ptr: obj.query_interface(IJsonArray::iid()) }
+  IJsonArray(obj.query_interface(IJsonArray::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonArray::as_com(self : IJsonArray) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonArray::as_com_ptr(self : IJsonArray) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonArray with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -231,7 +229,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonArray with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonArray with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -246,13 +244,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonArray::cast(x : T) -> IJsonArray? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonArray::query_as(self : IJsonArray) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonArray::cast_as(self : IJsonArray) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -260,7 +258,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonArray::cast_as(self : IJsonArray) 
 ///|
 /// Release the interface pointer.
 pub fn IJsonArray::release(self : IJsonArray) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -269,7 +267,7 @@ pub fn IJsonArray::release(self : IJsonArray) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getobjectat>
 pub fn IJsonArray::get_object_at(self : IJsonArray, index : UInt) -> IJsonObject raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonObject::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -280,7 +278,7 @@ pub fn IJsonArray::get_object_at(self : IJsonArray, index : UInt) -> IJsonObject
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getarrayat>
 pub fn IJsonArray::get_array_at(self : IJsonArray, index : UInt) -> IJsonArray raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(7, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(7, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonArray::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -291,7 +289,7 @@ pub fn IJsonArray::get_array_at(self : IJsonArray, index : UInt) -> IJsonArray r
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getstringat>
 pub fn IJsonArray::get_string_at(self : IJsonArray, index : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -302,7 +300,7 @@ pub fn IJsonArray::get_string_at(self : IJsonArray, index : UInt) -> String rais
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getnumberat>
 pub fn IJsonArray::get_number_at(self : IJsonArray, index : UInt) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(9, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
@@ -313,10 +311,13 @@ pub fn IJsonArray::get_number_at(self : IJsonArray, index : UInt) -> Double rais
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarray.getbooleanat>
 pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(10, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(10, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
+
+///|
+pub extend IJsonArray with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonValue
@@ -326,9 +327,7 @@ pub fn IJsonArray::get_boolean_at(self : IJsonArray, index : UInt) -> Bool raise
 /// `Windows.Data.Json.IJsonValue` {a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e}: an owned interface pointer.
 /// Encapsulates a JSON value.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue>
-pub struct IJsonValue {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonValue(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonValue`.
@@ -339,37 +338,37 @@ pub fn IJsonValue::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonValue` (no QueryInterface).
 pub fn IJsonValue::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonValue {
-  IJsonValue::{ ptr, }
+  IJsonValue(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonValue` (`IsComInterface` alias).
 pub fn IJsonValue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonValue {
-  IJsonValue::{ ptr, }
+  IJsonValue(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonValue` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonValue::query(obj : @Win32Runtime.ComPtr) -> IJsonValue raise @Win32Runtime.Win32Failure {
-  IJsonValue::{ ptr: obj.query_interface(IJsonValue::iid()) }
+  IJsonValue(obj.query_interface(IJsonValue::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonValue::as_com(self : IJsonValue) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonValue::as_com_ptr(self : IJsonValue) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonValue with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -398,7 +397,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonValue with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonValue with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -413,13 +412,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonValue::cast(x : T) -> IJsonValue? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValue::query_as(self : IJsonValue) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValue::cast_as(self : IJsonValue) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -427,7 +426,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonValue::cast_as(self : IJsonValue) 
 ///|
 /// Release the interface pointer.
 pub fn IJsonValue::release(self : IJsonValue) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -436,7 +435,7 @@ pub fn IJsonValue::release(self : IJsonValue) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.valuetype>
 pub fn IJsonValue::value_type(self : IJsonValue) -> JsonValueType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   JsonValueType::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -447,7 +446,7 @@ pub fn IJsonValue::value_type(self : IJsonValue) -> JsonValueType raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.stringify>
 pub fn IJsonValue::stringify(self : IJsonValue) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -458,7 +457,7 @@ pub fn IJsonValue::stringify(self : IJsonValue) -> String raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getstring>
 pub fn IJsonValue::get_string(self : IJsonValue) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -469,7 +468,7 @@ pub fn IJsonValue::get_string(self : IJsonValue) -> String raise @Win32Runtime.W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getnumber>
 pub fn IJsonValue::get_number(self : IJsonValue) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
@@ -480,7 +479,7 @@ pub fn IJsonValue::get_number(self : IJsonValue) -> Double raise @Win32Runtime.W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getboolean>
 pub fn IJsonValue::get_boolean(self : IJsonValue) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -491,7 +490,7 @@ pub fn IJsonValue::get_boolean(self : IJsonValue) -> Bool raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getarray>
 pub fn IJsonValue::get_array(self : IJsonValue) -> IJsonArray raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonArray::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -502,10 +501,13 @@ pub fn IJsonValue::get_array(self : IJsonValue) -> IJsonArray raise @Win32Runtim
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvalue.getobject>
 pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonObject::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IJsonValue with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonObject
@@ -515,9 +517,7 @@ pub fn IJsonValue::get_object(self : IJsonValue) -> IJsonObject raise @Win32Runt
 /// `Windows.Data.Json.IJsonObject` {064e24dd-29c2-4f83-9ac1-9ee11578beb3}: an owned interface pointer.
 /// Represents a JSON object containing a collection of name and JsonValue pairs.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobject>
-pub struct IJsonObject {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonObject(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonObject`.
@@ -528,37 +528,37 @@ pub fn IJsonObject::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonObject` (no QueryInterface).
 pub fn IJsonObject::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonObject {
-  IJsonObject::{ ptr, }
+  IJsonObject(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonObject` (`IsComInterface` alias).
 pub fn IJsonObject::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonObject {
-  IJsonObject::{ ptr, }
+  IJsonObject(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonObject` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonObject::query(obj : @Win32Runtime.ComPtr) -> IJsonObject raise @Win32Runtime.Win32Failure {
-  IJsonObject::{ ptr: obj.query_interface(IJsonObject::iid()) }
+  IJsonObject(obj.query_interface(IJsonObject::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonObject::as_com(self : IJsonObject) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonObject::as_com_ptr(self : IJsonObject) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonObject with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -587,7 +587,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonObject with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonObject with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -602,13 +602,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonObject::cast(x : T) -> IJsonObject? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonObject::query_as(self : IJsonObject) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonObject::cast_as(self : IJsonObject) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -616,7 +616,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonObject::cast_as(self : IJsonObject
 ///|
 /// Release the interface pointer.
 pub fn IJsonObject::release(self : IJsonObject) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -627,7 +627,7 @@ pub fn IJsonObject::get_named_value(self : IJsonObject, name : String) -> IJsonV
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -640,7 +640,7 @@ pub fn IJsonObject::set_named_value(self : IJsonObject, name : String, value : I
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   defer @Win32Runtime.keep_alive_com(value.as_com())
-  let w_hr = self.ptr.call2(7, w_h0.raw_ptr(), value.as_com().raw())
+  let w_hr = self.0.call2(7, w_h0.raw_ptr(), value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -652,7 +652,7 @@ pub fn IJsonObject::get_named_object(self : IJsonObject, name : String) -> IJson
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonObject::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -665,7 +665,7 @@ pub fn IJsonObject::get_named_array(self : IJsonObject, name : String) -> IJsonA
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(9, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonArray::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -678,7 +678,7 @@ pub fn IJsonObject::get_named_string(self : IJsonObject, name : String) -> Strin
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(10, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(10, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -691,7 +691,7 @@ pub fn IJsonObject::get_named_number(self : IJsonObject, name : String) -> Doubl
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(11, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(11, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
@@ -704,10 +704,13 @@ pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool
   let w_h0 = @Win32Runtime.HString::from_string(name)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(12, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(12, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
+
+///|
+pub extend IJsonObject with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonArrayStatics
@@ -717,9 +720,7 @@ pub fn IJsonObject::get_named_boolean(self : IJsonObject, name : String) -> Bool
 /// `Windows.Data.Json.IJsonArrayStatics` {db1434a9-e164-499f-93e2-8a8f49bb90ba}: an owned interface pointer.
 /// Represents a JSON array.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonarraystatics>
-pub struct IJsonArrayStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonArrayStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonArrayStatics`.
@@ -730,37 +731,37 @@ pub fn IJsonArrayStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonArrayStatics` (no QueryInterface).
 pub fn IJsonArrayStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonArrayStatics {
-  IJsonArrayStatics::{ ptr, }
+  IJsonArrayStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonArrayStatics` (`IsComInterface` alias).
 pub fn IJsonArrayStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonArrayStatics {
-  IJsonArrayStatics::{ ptr, }
+  IJsonArrayStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonArrayStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonArrayStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonArrayStatics raise @Win32Runtime.Win32Failure {
-  IJsonArrayStatics::{ ptr: obj.query_interface(IJsonArrayStatics::iid()) }
+  IJsonArrayStatics(obj.query_interface(IJsonArrayStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonArrayStatics::as_com(self : IJsonArrayStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonArrayStatics::as_com_ptr(self : IJsonArrayStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonArrayStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -789,7 +790,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonArrayStatics with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonArrayStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -804,13 +805,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonArrayStatics::cast(x : T) -> IJsonArrayS
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonArrayStatics::query_as(self : IJsonArrayStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonArrayStatics::cast_as(self : IJsonArrayStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -818,7 +819,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonArrayStatics::cast_as(self : IJson
 ///|
 /// Release the interface pointer.
 pub fn IJsonArrayStatics::release(self : IJsonArrayStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -829,7 +830,7 @@ pub fn IJsonArrayStatics::parse(self : IJsonArrayStatics, input : String) -> IJs
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonArray::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -843,11 +844,14 @@ pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) ->
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonArray::from_com(p))
   if w_out1[0] != b'\x00' { w_r0 } else { None }
 }
+
+///|
+pub extend IJsonArrayStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonValueStatics
@@ -857,9 +861,7 @@ pub fn IJsonArrayStatics::try_parse(self : IJsonArrayStatics, input : String) ->
 /// `Windows.Data.Json.IJsonValueStatics` {5f6b544a-2f53-48e1-91a3-f78b50a6345c}: an owned interface pointer.
 /// Implements the IJsonValue interface which represents a JSON value.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics>
-pub struct IJsonValueStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonValueStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonValueStatics`.
@@ -870,37 +872,37 @@ pub fn IJsonValueStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonValueStatics` (no QueryInterface).
 pub fn IJsonValueStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonValueStatics {
-  IJsonValueStatics::{ ptr, }
+  IJsonValueStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonValueStatics` (`IsComInterface` alias).
 pub fn IJsonValueStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonValueStatics {
-  IJsonValueStatics::{ ptr, }
+  IJsonValueStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonValueStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonValueStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonValueStatics raise @Win32Runtime.Win32Failure {
-  IJsonValueStatics::{ ptr: obj.query_interface(IJsonValueStatics::iid()) }
+  IJsonValueStatics(obj.query_interface(IJsonValueStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonValueStatics::as_com(self : IJsonValueStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonValueStatics::as_com_ptr(self : IJsonValueStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonValueStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -929,7 +931,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonValueStatics with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonValueStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -944,13 +946,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics::cast(x : T) -> IJsonValueS
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics::query_as(self : IJsonValueStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics::cast_as(self : IJsonValueStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -958,7 +960,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics::cast_as(self : IJson
 ///|
 /// Release the interface pointer.
 pub fn IJsonValueStatics::release(self : IJsonValueStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -969,7 +971,7 @@ pub fn IJsonValueStatics::parse(self : IJsonValueStatics, input : String) -> IJs
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -983,7 +985,7 @@ pub fn IJsonValueStatics::try_parse(self : IJsonValueStatics, input : String) ->
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonValue::from_com(p))
   if w_out1[0] != b'\x00' { w_r0 } else { None }
@@ -995,7 +997,7 @@ pub fn IJsonValueStatics::try_parse(self : IJsonValueStatics, input : String) ->
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.createbooleanvalue>
 pub fn IJsonValueStatics::create_boolean_value(self : IJsonValueStatics, input : Bool) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, (if input { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, (if input { 1UL } else { 0UL }), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1006,7 +1008,7 @@ pub fn IJsonValueStatics::create_boolean_value(self : IJsonValueStatics, input :
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics.createnumbervalue>
 pub fn IJsonValueStatics::create_number_value(self : IJsonValueStatics, input : Double) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.callf_i64(9, @Win32Runtime.f64_arg(input), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  let w_hr = self.0.callf_i64(9, @Win32Runtime.f64_arg(input), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1019,10 +1021,13 @@ pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : 
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(10, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(10, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IJsonValueStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonObjectStatics
@@ -1032,9 +1037,7 @@ pub fn IJsonValueStatics::create_string_value(self : IJsonValueStatics, input : 
 /// `Windows.Data.Json.IJsonObjectStatics` {2289f159-54de-45d8-abcc-22603fa066a0}: an owned interface pointer.
 /// Represents a JSON object containing a collection of name and JsonValue pairs.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonobjectstatics>
-pub struct IJsonObjectStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonObjectStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonObjectStatics`.
@@ -1045,37 +1048,37 @@ pub fn IJsonObjectStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonObjectStatics` (no QueryInterface).
 pub fn IJsonObjectStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonObjectStatics {
-  IJsonObjectStatics::{ ptr, }
+  IJsonObjectStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonObjectStatics` (`IsComInterface` alias).
 pub fn IJsonObjectStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonObjectStatics {
-  IJsonObjectStatics::{ ptr, }
+  IJsonObjectStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonObjectStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonObjectStatics::query(obj : @Win32Runtime.ComPtr) -> IJsonObjectStatics raise @Win32Runtime.Win32Failure {
-  IJsonObjectStatics::{ ptr: obj.query_interface(IJsonObjectStatics::iid()) }
+  IJsonObjectStatics(obj.query_interface(IJsonObjectStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonObjectStatics::as_com(self : IJsonObjectStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonObjectStatics::as_com_ptr(self : IJsonObjectStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonObjectStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1104,7 +1107,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonObjectStatics with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonObjectStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1119,13 +1122,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonObjectStatics::cast(x : T) -> IJsonObjec
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonObjectStatics::query_as(self : IJsonObjectStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonObjectStatics::cast_as(self : IJsonObjectStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1133,7 +1136,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonObjectStatics::cast_as(self : IJso
 ///|
 /// Release the interface pointer.
 pub fn IJsonObjectStatics::release(self : IJsonObjectStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1144,7 +1147,7 @@ pub fn IJsonObjectStatics::parse(self : IJsonObjectStatics, input : String) -> I
   let w_h0 = @Win32Runtime.HString::from_string(input)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonObject::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1158,11 +1161,14 @@ pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) 
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(7, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IJsonObject::from_com(p))
   if w_out1[0] != b'\x00' { w_r0 } else { None }
 }
+
+///|
+pub extend IJsonObjectStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Data.Json.IJsonValueStatics2
@@ -1172,9 +1178,7 @@ pub fn IJsonObjectStatics::try_parse(self : IJsonObjectStatics, input : String) 
 /// `Windows.Data.Json.IJsonValueStatics2` {1d9ecbe4-3fe8-4335-8392-93d8e36865f0}: an owned interface pointer.
 /// Implements the IJsonValue interface which represents a JSON value.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2>
-pub struct IJsonValueStatics2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IJsonValueStatics2(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IJsonValueStatics2`.
@@ -1185,37 +1189,37 @@ pub fn IJsonValueStatics2::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IJsonValueStatics2` (no QueryInterface).
 pub fn IJsonValueStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IJsonValueStatics2 {
-  IJsonValueStatics2::{ ptr, }
+  IJsonValueStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IJsonValueStatics2` (`IsComInterface` alias).
 pub fn IJsonValueStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IJsonValueStatics2 {
-  IJsonValueStatics2::{ ptr, }
+  IJsonValueStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IJsonValueStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IJsonValueStatics2::query(obj : @Win32Runtime.ComPtr) -> IJsonValueStatics2 raise @Win32Runtime.Win32Failure {
-  IJsonValueStatics2::{ ptr: obj.query_interface(IJsonValueStatics2::iid()) }
+  IJsonValueStatics2(obj.query_interface(IJsonValueStatics2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IJsonValueStatics2::as_com(self : IJsonValueStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IJsonValueStatics2::as_com_ptr(self : IJsonValueStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IJsonValueStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1244,7 +1248,7 @@ pub impl @Win32Runtime.IsComInterface for IJsonValueStatics2 with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IJsonValueStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1259,13 +1263,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics2::cast(x : T) -> IJsonValue
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics2::query_as(self : IJsonValueStatics2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics2::cast_as(self : IJsonValueStatics2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1273,7 +1277,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics2::cast_as(self : IJso
 ///|
 /// Release the interface pointer.
 pub fn IJsonValueStatics2::release(self : IJsonValueStatics2) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1282,10 +1286,13 @@ pub fn IJsonValueStatics2::release(self : IJsonValueStatics2) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.data.json.ijsonvaluestatics2.createnullvalue>
 pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IJsonValueStatics2 with @Win32Runtime.AsComPtr::{tap}
 
 // generic Windows.Foundation.Collections.IVector`1 {913337e9-11a1-4345-a3a2-4e7f956e222d}: unconfigured instances are returned as ComPtr;
 // IID = @Win32Runtime.winrt_parameterized_iid(generic IID, [arg sigs]).
@@ -1298,9 +1305,7 @@ pub fn IJsonValueStatics2::create_null_value(self : IJsonValueStatics2) -> IJson
 /// `Windows.Foundation.Collections.IVector`1<Windows.Data.Json.IJsonValue>` (`pinterface({913337e9-11a1-4345-a3a2-4e7f956e222d};{a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e})`): an owned interface pointer.
 /// Represents a random-access collection of elements.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector`1>
-pub struct IVector_IJsonValue {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IVector_IJsonValue(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IVector`1`.
@@ -1311,37 +1316,37 @@ pub fn IVector_IJsonValue::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IVector`1` (no QueryInterface).
 pub fn IVector_IJsonValue::from_com(ptr : @Win32Runtime.ComPtr) -> IVector_IJsonValue {
-  IVector_IJsonValue::{ ptr, }
+  IVector_IJsonValue(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVector`1` (`IsComInterface` alias).
 pub fn IVector_IJsonValue::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVector_IJsonValue {
-  IVector_IJsonValue::{ ptr, }
+  IVector_IJsonValue(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVector`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVector_IJsonValue::query(obj : @Win32Runtime.ComPtr) -> IVector_IJsonValue raise @Win32Runtime.Win32Failure {
-  IVector_IJsonValue::{ ptr: obj.query_interface(IVector_IJsonValue::iid()) }
+  IVector_IJsonValue(obj.query_interface(IVector_IJsonValue::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVector_IJsonValue::as_com(self : IVector_IJsonValue) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IVector_IJsonValue::as_com_ptr(self : IVector_IJsonValue) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IVector_IJsonValue with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1370,7 +1375,7 @@ pub impl @Win32Runtime.IsComInterface for IVector_IJsonValue with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IVector_IJsonValue with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1385,13 +1390,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IVector_IJsonValue::cast(x : T) -> IVector_IJ
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IVector_IJsonValue::query_as(self : IVector_IJsonValue) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IVector_IJsonValue::cast_as(self : IVector_IJsonValue) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1399,7 +1404,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IVector_IJsonValue::cast_as(self : IVec
 ///|
 /// Release the interface pointer.
 pub fn IVector_IJsonValue::release(self : IVector_IJsonValue) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1409,7 +1414,7 @@ pub fn IVector_IJsonValue::release(self : IVector_IJsonValue) -> Unit {
 #alias("_[_]")
 pub fn IVector_IJsonValue::get_at(self : IVector_IJsonValue, index : UInt) -> IJsonValue raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IJsonValue::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1420,7 +1425,7 @@ pub fn IVector_IJsonValue::get_at(self : IVector_IJsonValue, index : UInt) -> IJ
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size>
 pub fn IVector_IJsonValue::size(self : IVector_IJsonValue) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1431,7 +1436,7 @@ pub fn IVector_IJsonValue::size(self : IVector_IJsonValue) -> UInt raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.getview>
 pub fn IVector_IJsonValue::get_view(self : IVector_IJsonValue) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1451,7 +1456,7 @@ pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValu
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(9, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(9, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
   if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
@@ -1464,7 +1469,7 @@ pub fn IVector_IJsonValue::index_of(self : IVector_IJsonValue, value : IJsonValu
 #alias("_[_]=_")
 pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
-  let w_hr = self.ptr.call2(10, index.to_uint64(), value.as_com().raw())
+  let w_hr = self.0.call2(10, index.to_uint64(), value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1474,7 +1479,7 @@ pub fn IVector_IJsonValue::set_at(self : IVector_IJsonValue, index : UInt, value
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.insertat>
 pub fn IVector_IJsonValue::insert_at(self : IVector_IJsonValue, index : UInt, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
-  let w_hr = self.ptr.call2(11, index.to_uint64(), value.as_com().raw())
+  let w_hr = self.0.call2(11, index.to_uint64(), value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1483,7 +1488,7 @@ pub fn IVector_IJsonValue::insert_at(self : IVector_IJsonValue, index : UInt, va
 /// Removes the item at the specified index in the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeat>
 pub fn IVector_IJsonValue::remove_at(self : IVector_IJsonValue, index : UInt) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(12, index.to_uint64())
+  let w_hr = self.0.call1(12, index.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1493,7 +1498,7 @@ pub fn IVector_IJsonValue::remove_at(self : IVector_IJsonValue, index : UInt) ->
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.append>
 pub fn IVector_IJsonValue::append(self : IVector_IJsonValue, value : IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(value.as_com())
-  let w_hr = self.ptr.call1(13, value.as_com().raw())
+  let w_hr = self.0.call1(13, value.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1502,7 +1507,7 @@ pub fn IVector_IJsonValue::append(self : IVector_IJsonValue, value : IJsonValue)
 /// Removes the last item from the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.removeatend>
 pub fn IVector_IJsonValue::remove_at_end(self : IVector_IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(14)
+  let w_hr = self.0.call0(14)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1511,7 +1516,7 @@ pub fn IVector_IJsonValue::remove_at_end(self : IVector_IJsonValue) -> Unit rais
 /// Removes all items from the vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.clear>
 pub fn IVector_IJsonValue::clear(self : IVector_IJsonValue) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(15)
+  let w_hr = self.0.call0(15)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1522,7 +1527,7 @@ pub fn IVector_IJsonValue::clear(self : IVector_IJsonValue) -> Unit raise @Win32
 pub fn IVector_IJsonValue::get_many(self : IVector_IJsonValue, start_index : UInt, items : Array[IJsonValue?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(16, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(16, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8)).map(p => IJsonValue::from_com(p))
@@ -1541,7 +1546,7 @@ pub fn IVector_IJsonValue::replace_all(self : IVector_IJsonValue, items : ArrayV
     @Win32Runtime.write_u64_le(w_a0, w_i * 8, w_e.as_com().raw())
   }
   defer @Win32Runtime.keep_alive_fixed(w_a0)
-  let w_hr = self.ptr.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
+  let w_hr = self.0.call2(17, items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1561,6 +1566,9 @@ pub fn IVector_IJsonValue::to_array(self : IVector_IJsonValue) -> Array[IJsonVal
 pub fn IVector_IJsonValue::iter(self : IVector_IJsonValue) -> Iter[IJsonValue] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
+
+///|
+pub extend IVector_IJsonValue with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.Data.Json.JsonArray

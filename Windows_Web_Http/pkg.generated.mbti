@@ -36,9 +36,7 @@ pub fn http_string_content_factory() -> IHttpStringContentFactory raise @Win32Ru
 // Errors
 
 // Types and methods
-pub struct IHttpBufferContentFactory {
-  // private fields
-}
+pub struct IHttpBufferContentFactory(@Win32Runtime.ComPtr)
 pub fn IHttpBufferContentFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IHttpBufferContentFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IHttpBufferContentFactory::cast(T) -> Self?
@@ -55,13 +53,12 @@ pub fn IHttpBufferContentFactory::iid() -> @Win32Runtime.Guid
 pub fn IHttpBufferContentFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IHttpBufferContentFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IHttpBufferContentFactory::release(Self) -> Unit
+pub fn IHttpBufferContentFactory::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IHttpBufferContentFactory
 pub impl @Win32Runtime.ComInterface for IHttpBufferContentFactory
 pub impl @Win32Runtime.IsComInterface for IHttpBufferContentFactory
 
-pub struct IHttpContent {
-  // private fields
-}
+pub struct IHttpContent(@Win32Runtime.ComPtr)
 pub fn IHttpContent::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IHttpContent::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub async fn IHttpContent::buffer_all_async(Self, on_progress? : (UInt64) -> Unit) -> UInt64
@@ -93,6 +90,7 @@ pub fn IHttpContent::read_as_string_async_completed_handler_iid() -> @Win32Runti
 pub fn IHttpContent::read_as_string_async_result_iid() -> @Win32Runtime.Guid
 pub fn IHttpContent::read_as_string_op(Self) -> @Win32Runtime.AsyncOperationWithProgress[String, UInt64] raise @Win32Runtime.Win32Failure
 pub fn IHttpContent::release(Self) -> Unit
+pub fn IHttpContent::tap(Self, (Self) -> Unit) -> Self
 pub fn IHttpContent::try_compute_length(Self) -> UInt64? raise @Win32Runtime.Win32Failure
 pub async fn IHttpContent::write_to_stream_async(Self, @Windows_Storage_Streams.IOutputStream, on_progress? : (UInt64) -> Unit) -> UInt64
 pub fn IHttpContent::write_to_stream_async_completed_handler_iid() -> @Win32Runtime.Guid
@@ -102,9 +100,7 @@ pub impl @Win32Runtime.AsComPtr for IHttpContent
 pub impl @Win32Runtime.ComInterface for IHttpContent
 pub impl @Win32Runtime.IsComInterface for IHttpContent
 
-pub struct IHttpStreamContentFactory {
-  // private fields
-}
+pub struct IHttpStreamContentFactory(@Win32Runtime.ComPtr)
 pub fn IHttpStreamContentFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IHttpStreamContentFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IHttpStreamContentFactory::cast(T) -> Self?
@@ -120,13 +116,12 @@ pub fn IHttpStreamContentFactory::iid() -> @Win32Runtime.Guid
 pub fn IHttpStreamContentFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IHttpStreamContentFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IHttpStreamContentFactory::release(Self) -> Unit
+pub fn IHttpStreamContentFactory::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IHttpStreamContentFactory
 pub impl @Win32Runtime.ComInterface for IHttpStreamContentFactory
 pub impl @Win32Runtime.IsComInterface for IHttpStreamContentFactory
 
-pub struct IHttpStringContentFactory {
-  // private fields
-}
+pub struct IHttpStringContentFactory(@Win32Runtime.ComPtr)
 pub fn IHttpStringContentFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IHttpStringContentFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IHttpStringContentFactory::cast(T) -> Self?
@@ -144,6 +139,7 @@ pub fn IHttpStringContentFactory::iid() -> @Win32Runtime.Guid
 pub fn IHttpStringContentFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IHttpStringContentFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IHttpStringContentFactory::release(Self) -> Unit
+pub fn IHttpStringContentFactory::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IHttpStringContentFactory
 pub impl @Win32Runtime.ComInterface for IHttpStringContentFactory
 pub impl @Win32Runtime.IsComInterface for IHttpStringContentFactory

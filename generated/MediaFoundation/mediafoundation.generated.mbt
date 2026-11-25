@@ -651,21 +651,19 @@ pub fn iid_imf_attributes() -> @Win32Runtime.Guid {
 /// COM interface `IMFAttributes` (inherits `IUnknown`).
 /// Provides a generic way to store key/value pairs on an object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nn-mfobjects-imfattributes>
-pub struct IMFAttributes {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFAttributes(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFAttributes` (no QueryInterface).
 pub fn IMFAttributes::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFAttributes {
-  { ptr, }
+  IMFAttributes(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFAttributes::from_raw(raw : UInt64) -> IMFAttributes? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFAttributes(ptr))
     None => None
   }
 }
@@ -673,19 +671,19 @@ pub fn IMFAttributes::from_raw(raw : UInt64) -> IMFAttributes? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFAttributes::as_com_ptr(self : IMFAttributes) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFAttributes::raw_ptr(self : IMFAttributes) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFAttributes::release(self : IMFAttributes) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -697,7 +695,7 @@ pub fn IMFAttributes::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFAttributes`.
 pub fn IMFAttributes::query(obj : @Win32Runtime.ComPtr) -> IMFAttributes raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFAttributes::iid()) }
+  IMFAttributes(obj.query_interface(IMFAttributes::iid()))
 }
 
 ///|
@@ -726,36 +724,36 @@ pub impl @Win32Runtime.IsComInterface for IMFAttributes with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFAttributes with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFAttributes with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFAttributes::query_interface(self : IMFAttributes, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFAttributes::cast(self : IMFAttributes) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::query_as(self : IMFAttributes) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::cast_as(self : IMFAttributes) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -763,13 +761,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::cast_as(self : IMFAttrib
 ///|
 /// vtable[0]: `IMFAttributes::QueryInterface`
 pub fn IMFAttributes::query_interface_v0(self : IMFAttributes, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFAttributes::AddRef`
 pub fn IMFAttributes::add_ref(self : IMFAttributes) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFAttributes::release()
@@ -779,7 +777,7 @@ pub fn IMFAttributes::add_ref(self : IMFAttributes) -> UInt32 {
 /// Retrieves the value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getitem>
 pub fn IMFAttributes::get_item(self : IMFAttributes, guid_key : UInt64, p_value : UInt64) -> Int32 {
-  self.ptr.call2(3, guid_key, p_value)
+  self.0.call2(3, guid_key, p_value)
 }
 
 ///|
@@ -793,7 +791,7 @@ pub fn IMFAttributes::get_item_checked(self : IMFAttributes, guid_key : UInt64, 
 /// Retrieves the data type of the value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getitemtype>
 pub fn IMFAttributes::get_item_type(self : IMFAttributes, guid_key : UInt64, p_type : UInt64) -> Int32 {
-  self.ptr.call2(4, guid_key, p_type)
+  self.0.call2(4, guid_key, p_type)
 }
 
 ///|
@@ -810,7 +808,7 @@ pub fn IMFAttributes::get_item_type_checked(self : IMFAttributes, guid_key : UIn
 /// Queries whether a stored attribute value equals to a specified PROPVARIANT.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-compareitem>
 pub fn IMFAttributes::compare_item(self : IMFAttributes, guid_key : UInt64, value : UInt64, pb_result : UInt64) -> Int32 {
-  self.ptr.call3(5, guid_key, value, pb_result)
+  self.0.call3(5, guid_key, value, pb_result)
 }
 
 ///|
@@ -827,7 +825,7 @@ pub fn IMFAttributes::compare_item_checked(self : IMFAttributes, guid_key : UInt
 /// Compares the attributes on this object with the attributes on another object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-compare>
 pub fn IMFAttributes::compare(self : IMFAttributes, p_theirs : UInt64, match_type : Int32, pb_result : UInt64) -> Int32 {
-  self.ptr.call3(6, p_theirs, match_type.to_int64().reinterpret_as_uint64(), pb_result)
+  self.0.call3(6, p_theirs, match_type.to_int64().reinterpret_as_uint64(), pb_result)
 }
 
 ///|
@@ -845,7 +843,7 @@ pub fn IMFAttributes::compare_checked(self : IMFAttributes, p_theirs : IMFAttrib
 /// Retrieves a UINT32 value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getuint32>
 pub fn IMFAttributes::get_uint32(self : IMFAttributes, guid_key : UInt64, pun_value : UInt64) -> Int32 {
-  self.ptr.call2(7, guid_key, pun_value)
+  self.0.call2(7, guid_key, pun_value)
 }
 
 ///|
@@ -862,7 +860,7 @@ pub fn IMFAttributes::get_uint32_checked(self : IMFAttributes, guid_key : UInt64
 /// Retrieves a UINT64 value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getuint64>
 pub fn IMFAttributes::get_uint64(self : IMFAttributes, guid_key : UInt64, pun_value : UInt64) -> Int32 {
-  self.ptr.call2(8, guid_key, pun_value)
+  self.0.call2(8, guid_key, pun_value)
 }
 
 ///|
@@ -879,7 +877,7 @@ pub fn IMFAttributes::get_uint64_checked(self : IMFAttributes, guid_key : UInt64
 /// Retrieves a double value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getdouble>
 pub fn IMFAttributes::get_double(self : IMFAttributes, guid_key : UInt64, pf_value : UInt64) -> Int32 {
-  self.ptr.call2(9, guid_key, pf_value)
+  self.0.call2(9, guid_key, pf_value)
 }
 
 ///|
@@ -896,7 +894,7 @@ pub fn IMFAttributes::get_double_checked(self : IMFAttributes, guid_key : UInt64
 /// Retrieves a GUID value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getguid>
 pub fn IMFAttributes::get_guid(self : IMFAttributes, guid_key : UInt64, pguid_value : UInt64) -> Int32 {
-  self.ptr.call2(10, guid_key, pguid_value)
+  self.0.call2(10, guid_key, pguid_value)
 }
 
 ///|
@@ -910,7 +908,7 @@ pub fn IMFAttributes::get_guid_checked(self : IMFAttributes, guid_key : UInt64, 
 /// Retrieves the length of a string value associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getstringlength>
 pub fn IMFAttributes::get_string_length(self : IMFAttributes, guid_key : UInt64, pcch_length : UInt64) -> Int32 {
-  self.ptr.call2(11, guid_key, pcch_length)
+  self.0.call2(11, guid_key, pcch_length)
 }
 
 ///|
@@ -927,7 +925,7 @@ pub fn IMFAttributes::get_string_length_checked(self : IMFAttributes, guid_key :
 /// Retrieves a wide-character string associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getstring>
 pub fn IMFAttributes::get_string(self : IMFAttributes, guid_key : UInt64, pwsz_value : UInt64, cch_buf_size : UInt32, pcch_length : UInt64) -> Int32 {
-  self.ptr.call4(12, guid_key, pwsz_value, cch_buf_size.to_uint64(), pcch_length)
+  self.0.call4(12, guid_key, pwsz_value, cch_buf_size.to_uint64(), pcch_length)
 }
 
 ///|
@@ -941,7 +939,7 @@ pub fn IMFAttributes::get_string_checked(self : IMFAttributes, guid_key : UInt64
 /// Gets a wide-character string associated with a key. This method allocates the memory for the string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getallocatedstring>
 pub fn IMFAttributes::get_allocated_string(self : IMFAttributes, guid_key : UInt64, ppwsz_value : UInt64, pcch_length : UInt64) -> Int32 {
-  self.ptr.call3(13, guid_key, ppwsz_value, pcch_length)
+  self.0.call3(13, guid_key, ppwsz_value, pcch_length)
 }
 
 ///|
@@ -958,7 +956,7 @@ pub fn IMFAttributes::get_allocated_string_checked(self : IMFAttributes, guid_ke
 /// Retrieves the length of a byte array associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getblobsize>
 pub fn IMFAttributes::get_blob_size(self : IMFAttributes, guid_key : UInt64, pcb_blob_size : UInt64) -> Int32 {
-  self.ptr.call2(14, guid_key, pcb_blob_size)
+  self.0.call2(14, guid_key, pcb_blob_size)
 }
 
 ///|
@@ -975,7 +973,7 @@ pub fn IMFAttributes::get_blob_size_checked(self : IMFAttributes, guid_key : UIn
 /// Retrieves a byte array associated with a key. This method copies the array into a caller-allocated buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getblob>
 pub fn IMFAttributes::get_blob(self : IMFAttributes, guid_key : UInt64, p_buf : UInt64, cb_buf_size : UInt32, pcb_blob_size : UInt64) -> Int32 {
-  self.ptr.call4(15, guid_key, p_buf, cb_buf_size.to_uint64(), pcb_blob_size)
+  self.0.call4(15, guid_key, p_buf, cb_buf_size.to_uint64(), pcb_blob_size)
 }
 
 ///|
@@ -989,7 +987,7 @@ pub fn IMFAttributes::get_blob_checked(self : IMFAttributes, guid_key : UInt64, 
 /// Retrieves a byte array associated with a key. This method allocates the memory for the array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getallocatedblob>
 pub fn IMFAttributes::get_allocated_blob(self : IMFAttributes, guid_key : UInt64, pp_buf : UInt64, pcb_size : UInt64) -> Int32 {
-  self.ptr.call3(16, guid_key, pp_buf, pcb_size)
+  self.0.call3(16, guid_key, pp_buf, pcb_size)
 }
 
 ///|
@@ -1006,7 +1004,7 @@ pub fn IMFAttributes::get_allocated_blob_checked(self : IMFAttributes, guid_key 
 /// Retrieves an interface pointer associated with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getunknown>
 pub fn IMFAttributes::get_unknown(self : IMFAttributes, guid_key : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(17, guid_key, riid, ppv)
+  self.0.call3(17, guid_key, riid, ppv)
 }
 
 ///|
@@ -1023,7 +1021,7 @@ pub fn IMFAttributes::get_unknown_checked(self : IMFAttributes, guid_key : UInt6
 /// Adds an attribute value with a specified key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setitem>
 pub fn IMFAttributes::set_item(self : IMFAttributes, guid_key : UInt64, value : UInt64) -> Int32 {
-  self.ptr.call2(18, guid_key, value)
+  self.0.call2(18, guid_key, value)
 }
 
 ///|
@@ -1037,7 +1035,7 @@ pub fn IMFAttributes::set_item_checked(self : IMFAttributes, guid_key : UInt64, 
 /// Removes a key/value pair from the object's attribute list.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-deleteitem>
 pub fn IMFAttributes::delete_item(self : IMFAttributes, guid_key : UInt64) -> Int32 {
-  self.ptr.call1(19, guid_key)
+  self.0.call1(19, guid_key)
 }
 
 ///|
@@ -1051,7 +1049,7 @@ pub fn IMFAttributes::delete_item_checked(self : IMFAttributes, guid_key : UInt6
 /// Removes all key/value pairs from the object's attribute list.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-deleteallitems>
 pub fn IMFAttributes::delete_all_items(self : IMFAttributes) -> Int32 {
-  self.ptr.call0(20)
+  self.0.call0(20)
 }
 
 ///|
@@ -1065,7 +1063,7 @@ pub fn IMFAttributes::delete_all_items_checked(self : IMFAttributes) -> Unit rai
 /// Associates a UINT32 value with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setuint32>
 pub fn IMFAttributes::set_uint32(self : IMFAttributes, guid_key : UInt64, un_value : UInt32) -> Int32 {
-  self.ptr.call2(21, guid_key, un_value.to_uint64())
+  self.0.call2(21, guid_key, un_value.to_uint64())
 }
 
 ///|
@@ -1079,7 +1077,7 @@ pub fn IMFAttributes::set_uint32_checked(self : IMFAttributes, guid_key : UInt64
 /// Associates a UINT64 value with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setuint64>
 pub fn IMFAttributes::set_uint64(self : IMFAttributes, guid_key : UInt64, un_value : UInt64) -> Int32 {
-  self.ptr.call2(22, guid_key, un_value)
+  self.0.call2(22, guid_key, un_value)
 }
 
 ///|
@@ -1093,7 +1091,7 @@ pub fn IMFAttributes::set_uint64_checked(self : IMFAttributes, guid_key : UInt64
 /// Associates a double value with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setdouble>
 pub fn IMFAttributes::set_double(self : IMFAttributes, guid_key : UInt64, f_value : Double) -> Int32 {
-  self.ptr.callf_i64(23, guid_key, @Win32Runtime.f64_arg(f_value), 0UL, 0UL, 0UL, 0UL, 2).to_int()
+  self.0.callf_i64(23, guid_key, @Win32Runtime.f64_arg(f_value), 0UL, 0UL, 0UL, 0UL, 2).to_int()
 }
 
 ///|
@@ -1107,7 +1105,7 @@ pub fn IMFAttributes::set_double_checked(self : IMFAttributes, guid_key : UInt64
 /// Associates a GUID value with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setguid>
 pub fn IMFAttributes::set_guid(self : IMFAttributes, guid_key : UInt64, guid_value : UInt64) -> Int32 {
-  self.ptr.call2(24, guid_key, guid_value)
+  self.0.call2(24, guid_key, guid_value)
 }
 
 ///|
@@ -1121,7 +1119,7 @@ pub fn IMFAttributes::set_guid_checked(self : IMFAttributes, guid_key : UInt64, 
 /// Associates a wide-character string with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setstring>
 pub fn IMFAttributes::set_string(self : IMFAttributes, guid_key : UInt64, wsz_value : UInt64) -> Int32 {
-  self.ptr.call2(25, guid_key, wsz_value)
+  self.0.call2(25, guid_key, wsz_value)
 }
 
 ///|
@@ -1137,7 +1135,7 @@ pub fn IMFAttributes::set_string_checked(self : IMFAttributes, guid_key : UInt64
 /// Associates a byte array with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setblob>
 pub fn IMFAttributes::set_blob(self : IMFAttributes, guid_key : UInt64, p_buf : UInt64, cb_buf_size : UInt32) -> Int32 {
-  self.ptr.call3(26, guid_key, p_buf, cb_buf_size.to_uint64())
+  self.0.call3(26, guid_key, p_buf, cb_buf_size.to_uint64())
 }
 
 ///|
@@ -1151,7 +1149,7 @@ pub fn IMFAttributes::set_blob_checked(self : IMFAttributes, guid_key : UInt64, 
 /// Associates an IUnknown pointer with a key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-setunknown>
 pub fn IMFAttributes::set_unknown(self : IMFAttributes, guid_key : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(27, guid_key, p_unknown)
+  self.0.call2(27, guid_key, p_unknown)
 }
 
 ///|
@@ -1165,7 +1163,7 @@ pub fn IMFAttributes::set_unknown_checked(self : IMFAttributes, guid_key : UInt6
 /// Locks the attribute store so that no other thread can access it.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-lockstore>
 pub fn IMFAttributes::lock_store(self : IMFAttributes) -> Int32 {
-  self.ptr.call0(28)
+  self.0.call0(28)
 }
 
 ///|
@@ -1179,7 +1177,7 @@ pub fn IMFAttributes::lock_store_checked(self : IMFAttributes) -> Unit raise @Wi
 /// Unlocks the attribute store after a call to the IMFAttributes::LockStore method. While the object is unlocked, multiple threads can access the object's attributes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-unlockstore>
 pub fn IMFAttributes::unlock_store(self : IMFAttributes) -> Int32 {
-  self.ptr.call0(29)
+  self.0.call0(29)
 }
 
 ///|
@@ -1193,7 +1191,7 @@ pub fn IMFAttributes::unlock_store_checked(self : IMFAttributes) -> Unit raise @
 /// Retrieves the number of attributes that are set on this object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getcount>
 pub fn IMFAttributes::get_count(self : IMFAttributes, pc_items : UInt64) -> Int32 {
-  self.ptr.call1(30, pc_items)
+  self.0.call1(30, pc_items)
 }
 
 ///|
@@ -1210,7 +1208,7 @@ pub fn IMFAttributes::get_count_checked(self : IMFAttributes) -> UInt32 raise @W
 /// Retrieves an attribute at the specified index.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-getitembyindex>
 pub fn IMFAttributes::get_item_by_index(self : IMFAttributes, un_index : UInt32, pguid_key : UInt64, p_value : UInt64) -> Int32 {
-  self.ptr.call3(31, un_index.to_uint64(), pguid_key, p_value)
+  self.0.call3(31, un_index.to_uint64(), pguid_key, p_value)
 }
 
 ///|
@@ -1224,7 +1222,7 @@ pub fn IMFAttributes::get_item_by_index_checked(self : IMFAttributes, un_index :
 /// Copies all of the attributes from this object into another attribute store.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfattributes-copyallitems>
 pub fn IMFAttributes::copy_all_items(self : IMFAttributes, p_dest : UInt64) -> Int32 {
-  self.ptr.call1(32, p_dest)
+  self.0.call1(32, p_dest)
 }
 
 ///|
@@ -1233,6 +1231,9 @@ pub fn IMFAttributes::copy_all_items_checked(self : IMFAttributes, p_dest : IMFA
   defer @Win32Runtime.keep_alive_com(p_dest.as_com_ptr())
   @Win32Runtime.check_hresult(self.copy_all_items(p_dest.raw_ptr()))
 }
+
+///|
+pub extend IMFAttributes with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFDXGIDeviceManager` = `{eb533d5d-2db6-40f8-97a9-494692014f07}`.
@@ -1256,21 +1257,19 @@ pub fn iid_imfdxgi_device_manager() -> @Win32Runtime.Guid {
 /// COM interface `IMFDXGIDeviceManager` (inherits `IUnknown`).
 /// Enables two threads to share the same Microsoft Direct3D 11 device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nn-mfobjects-imfdxgidevicemanager>
-pub struct IMFDXGIDeviceManager {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFDXGIDeviceManager(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFDXGIDeviceManager` (no QueryInterface).
 pub fn IMFDXGIDeviceManager::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFDXGIDeviceManager {
-  { ptr, }
+  IMFDXGIDeviceManager(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFDXGIDeviceManager::from_raw(raw : UInt64) -> IMFDXGIDeviceManager? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFDXGIDeviceManager(ptr))
     None => None
   }
 }
@@ -1278,19 +1277,19 @@ pub fn IMFDXGIDeviceManager::from_raw(raw : UInt64) -> IMFDXGIDeviceManager? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFDXGIDeviceManager::as_com_ptr(self : IMFDXGIDeviceManager) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFDXGIDeviceManager::raw_ptr(self : IMFDXGIDeviceManager) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFDXGIDeviceManager::release(self : IMFDXGIDeviceManager) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1302,7 +1301,7 @@ pub fn IMFDXGIDeviceManager::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFDXGIDeviceManager`.
 pub fn IMFDXGIDeviceManager::query(obj : @Win32Runtime.ComPtr) -> IMFDXGIDeviceManager raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFDXGIDeviceManager::iid()) }
+  IMFDXGIDeviceManager(obj.query_interface(IMFDXGIDeviceManager::iid()))
 }
 
 ///|
@@ -1331,36 +1330,36 @@ pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFDXGIDeviceManager with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFDXGIDeviceManager::query_interface(self : IMFDXGIDeviceManager, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFDXGIDeviceManager::cast(self : IMFDXGIDeviceManager) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::query_as(self : IMFDXGIDeviceManager) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::cast_as(self : IMFDXGIDeviceManager) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1368,13 +1367,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::cast_as(self : IM
 ///|
 /// vtable[0]: `IMFDXGIDeviceManager::QueryInterface`
 pub fn IMFDXGIDeviceManager::query_interface_v0(self : IMFDXGIDeviceManager, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFDXGIDeviceManager::AddRef`
 pub fn IMFDXGIDeviceManager::add_ref(self : IMFDXGIDeviceManager) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFDXGIDeviceManager::release()
@@ -1384,7 +1383,7 @@ pub fn IMFDXGIDeviceManager::add_ref(self : IMFDXGIDeviceManager) -> UInt32 {
 /// Closes a Microsoft Direct3D device handle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-closedevicehandle>
 pub fn IMFDXGIDeviceManager::close_device_handle(self : IMFDXGIDeviceManager, h_device : UInt64) -> Int32 {
-  self.ptr.call1(3, h_device)
+  self.0.call1(3, h_device)
 }
 
 ///|
@@ -1398,7 +1397,7 @@ pub fn IMFDXGIDeviceManager::close_device_handle_checked(self : IMFDXGIDeviceMan
 /// Queries the Microsoft Direct3D device for an interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-getvideoservice>
 pub fn IMFDXGIDeviceManager::get_video_service(self : IMFDXGIDeviceManager, h_device : UInt64, riid : UInt64, pp_service : UInt64) -> Int32 {
-  self.ptr.call3(4, h_device, riid, pp_service)
+  self.0.call3(4, h_device, riid, pp_service)
 }
 
 ///|
@@ -1415,7 +1414,7 @@ pub fn IMFDXGIDeviceManager::get_video_service_checked(self : IMFDXGIDeviceManag
 /// Gives the caller exclusive access to the Microsoft Direct3D device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-lockdevice>
 pub fn IMFDXGIDeviceManager::lock_device(self : IMFDXGIDeviceManager, h_device : UInt64, riid : UInt64, pp_unk_device : UInt64, f_block : Int32) -> Int32 {
-  self.ptr.call4(5, h_device, riid, pp_unk_device, f_block.to_int64().reinterpret_as_uint64())
+  self.0.call4(5, h_device, riid, pp_unk_device, f_block.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1432,7 +1431,7 @@ pub fn IMFDXGIDeviceManager::lock_device_checked(self : IMFDXGIDeviceManager, h_
 /// Gets a handle to the Microsoft Direct3D device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-opendevicehandle>
 pub fn IMFDXGIDeviceManager::open_device_handle(self : IMFDXGIDeviceManager, ph_device : UInt64) -> Int32 {
-  self.ptr.call1(6, ph_device)
+  self.0.call1(6, ph_device)
 }
 
 ///|
@@ -1449,7 +1448,7 @@ pub fn IMFDXGIDeviceManager::open_device_handle_checked(self : IMFDXGIDeviceMana
 /// Sets the Microsoft Direct3D device or notifies the device manager that the Direct3D device was reset.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-resetdevice>
 pub fn IMFDXGIDeviceManager::reset_device(self : IMFDXGIDeviceManager, p_unk_device : UInt64, reset_token : UInt32) -> Int32 {
-  self.ptr.call2(7, p_unk_device, reset_token.to_uint64())
+  self.0.call2(7, p_unk_device, reset_token.to_uint64())
 }
 
 ///|
@@ -1463,7 +1462,7 @@ pub fn IMFDXGIDeviceManager::reset_device_checked(self : IMFDXGIDeviceManager, p
 /// Tests whether a Microsoft Direct3D device handle is valid.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-testdevice>
 pub fn IMFDXGIDeviceManager::test_device(self : IMFDXGIDeviceManager, h_device : UInt64) -> Int32 {
-  self.ptr.call1(8, h_device)
+  self.0.call1(8, h_device)
 }
 
 ///|
@@ -1477,7 +1476,7 @@ pub fn IMFDXGIDeviceManager::test_device_checked(self : IMFDXGIDeviceManager, h_
 /// Unlocks the Microsoft Direct3D device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-unlockdevice>
 pub fn IMFDXGIDeviceManager::unlock_device(self : IMFDXGIDeviceManager, h_device : UInt64, f_save_state : Int32) -> Int32 {
-  self.ptr.call2(9, h_device, f_save_state.to_int64().reinterpret_as_uint64())
+  self.0.call2(9, h_device, f_save_state.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1485,6 +1484,9 @@ pub fn IMFDXGIDeviceManager::unlock_device(self : IMFDXGIDeviceManager, h_device
 pub fn IMFDXGIDeviceManager::unlock_device_checked(self : IMFDXGIDeviceManager, h_device : UInt64, f_save_state : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.unlock_device(h_device, if f_save_state { 1 } else { 0 }))
 }
+
+///|
+pub extend IMFDXGIDeviceManager with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaBuffer` = `{045fa593-8799-42b8-bc8d-8968c6453507}`.
@@ -1508,21 +1510,19 @@ pub fn iid_imf_media_buffer() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaBuffer` (inherits `IUnknown`).
 /// Represents a block of memory that contains media data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nn-mfobjects-imfmediabuffer>
-pub struct IMFMediaBuffer {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaBuffer(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaBuffer` (no QueryInterface).
 pub fn IMFMediaBuffer::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaBuffer {
-  { ptr, }
+  IMFMediaBuffer(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaBuffer::from_raw(raw : UInt64) -> IMFMediaBuffer? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaBuffer(ptr))
     None => None
   }
 }
@@ -1530,19 +1530,19 @@ pub fn IMFMediaBuffer::from_raw(raw : UInt64) -> IMFMediaBuffer? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaBuffer::as_com_ptr(self : IMFMediaBuffer) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaBuffer::raw_ptr(self : IMFMediaBuffer) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaBuffer::release(self : IMFMediaBuffer) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1554,7 +1554,7 @@ pub fn IMFMediaBuffer::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaBuffer`.
 pub fn IMFMediaBuffer::query(obj : @Win32Runtime.ComPtr) -> IMFMediaBuffer raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaBuffer::iid()) }
+  IMFMediaBuffer(obj.query_interface(IMFMediaBuffer::iid()))
 }
 
 ///|
@@ -1583,36 +1583,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaBuffer with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaBuffer::query_interface(self : IMFMediaBuffer, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaBuffer::cast(self : IMFMediaBuffer) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::query_as(self : IMFMediaBuffer) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::cast_as(self : IMFMediaBuffer) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1620,13 +1620,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::cast_as(self : IMFMedia
 ///|
 /// vtable[0]: `IMFMediaBuffer::QueryInterface`
 pub fn IMFMediaBuffer::query_interface_v0(self : IMFMediaBuffer, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaBuffer::AddRef`
 pub fn IMFMediaBuffer::add_ref(self : IMFMediaBuffer) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaBuffer::release()
@@ -1636,7 +1636,7 @@ pub fn IMFMediaBuffer::add_ref(self : IMFMediaBuffer) -> UInt32 {
 /// Gives the caller access to the memory in the buffer, for reading or writing.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediabuffer-lock>
 pub fn IMFMediaBuffer::lock(self : IMFMediaBuffer, ppb_buffer : UInt64, pcb_max_length : UInt64, pcb_current_length : UInt64) -> Int32 {
-  self.ptr.call3(3, ppb_buffer, pcb_max_length, pcb_current_length)
+  self.0.call3(3, ppb_buffer, pcb_max_length, pcb_current_length)
 }
 
 ///|
@@ -1650,7 +1650,7 @@ pub fn IMFMediaBuffer::lock_checked(self : IMFMediaBuffer, ppb_buffer : UInt64, 
 /// Unlocks a buffer that was previously locked. Call this method once for every call to IMFMediaBuffer::Lock.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediabuffer-unlock>
 pub fn IMFMediaBuffer::unlock(self : IMFMediaBuffer) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -1664,7 +1664,7 @@ pub fn IMFMediaBuffer::unlock_checked(self : IMFMediaBuffer) -> Unit raise @Win3
 /// Retrieves the length of the valid data in the buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediabuffer-getcurrentlength>
 pub fn IMFMediaBuffer::get_current_length(self : IMFMediaBuffer, pcb_current_length : UInt64) -> Int32 {
-  self.ptr.call1(5, pcb_current_length)
+  self.0.call1(5, pcb_current_length)
 }
 
 ///|
@@ -1681,7 +1681,7 @@ pub fn IMFMediaBuffer::get_current_length_checked(self : IMFMediaBuffer) -> UInt
 /// Sets the length of the valid data in the buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediabuffer-setcurrentlength>
 pub fn IMFMediaBuffer::set_current_length(self : IMFMediaBuffer, cb_current_length : UInt32) -> Int32 {
-  self.ptr.call1(6, cb_current_length.to_uint64())
+  self.0.call1(6, cb_current_length.to_uint64())
 }
 
 ///|
@@ -1695,7 +1695,7 @@ pub fn IMFMediaBuffer::set_current_length_checked(self : IMFMediaBuffer, cb_curr
 /// Retrieves the allocated size of the buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediabuffer-getmaxlength>
 pub fn IMFMediaBuffer::get_max_length(self : IMFMediaBuffer, pcb_max_length : UInt64) -> Int32 {
-  self.ptr.call1(7, pcb_max_length)
+  self.0.call1(7, pcb_max_length)
 }
 
 ///|
@@ -1706,6 +1706,9 @@ pub fn IMFMediaBuffer::get_max_length_checked(self : IMFMediaBuffer) -> UInt32 r
   @Win32Runtime.check_hresult(self.get_max_length(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IMFMediaBuffer with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaEngine` = `{98a1b0bb-03eb-4935-ae7c-93c1fa0e1c93}`.
@@ -1729,21 +1732,19 @@ pub fn iid_imf_media_engine() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaEngine` (inherits `IUnknown`).
 /// Enables an application to play audio or video files.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nn-mfmediaengine-imfmediaengine>
-pub struct IMFMediaEngine {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaEngine(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaEngine` (no QueryInterface).
 pub fn IMFMediaEngine::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaEngine {
-  { ptr, }
+  IMFMediaEngine(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaEngine::from_raw(raw : UInt64) -> IMFMediaEngine? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaEngine(ptr))
     None => None
   }
 }
@@ -1751,19 +1752,19 @@ pub fn IMFMediaEngine::from_raw(raw : UInt64) -> IMFMediaEngine? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaEngine::as_com_ptr(self : IMFMediaEngine) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaEngine::raw_ptr(self : IMFMediaEngine) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaEngine::release(self : IMFMediaEngine) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1775,7 +1776,7 @@ pub fn IMFMediaEngine::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaEngine`.
 pub fn IMFMediaEngine::query(obj : @Win32Runtime.ComPtr) -> IMFMediaEngine raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaEngine::iid()) }
+  IMFMediaEngine(obj.query_interface(IMFMediaEngine::iid()))
 }
 
 ///|
@@ -1804,36 +1805,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaEngine with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaEngine with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngine with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaEngine::query_interface(self : IMFMediaEngine, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngine::cast(self : IMFMediaEngine) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::query_as(self : IMFMediaEngine) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::cast_as(self : IMFMediaEngine) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1841,13 +1842,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::cast_as(self : IMFMedia
 ///|
 /// vtable[0]: `IMFMediaEngine::QueryInterface`
 pub fn IMFMediaEngine::query_interface_v0(self : IMFMediaEngine, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaEngine::AddRef`
 pub fn IMFMediaEngine::add_ref(self : IMFMediaEngine) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaEngine::release()
@@ -1857,7 +1858,7 @@ pub fn IMFMediaEngine::add_ref(self : IMFMediaEngine) -> UInt32 {
 /// Gets the most recent error status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-geterror>
 pub fn IMFMediaEngine::get_error(self : IMFMediaEngine, pp_error : UInt64) -> Int32 {
-  self.ptr.call1(3, pp_error)
+  self.0.call1(3, pp_error)
 }
 
 ///|
@@ -1874,7 +1875,7 @@ pub fn IMFMediaEngine::get_error_checked(self : IMFMediaEngine) -> @Win32Runtime
 /// Sets the current error code.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-seterrorcode>
 pub fn IMFMediaEngine::set_error_code(self : IMFMediaEngine, error : Int32) -> Int32 {
-  self.ptr.call1(4, error.to_int64().reinterpret_as_uint64())
+  self.0.call1(4, error.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1888,7 +1889,7 @@ pub fn IMFMediaEngine::set_error_code_checked(self : IMFMediaEngine, error : Int
 /// Sets a list of media sources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setsourceelements>
 pub fn IMFMediaEngine::set_source_elements(self : IMFMediaEngine, p_src_elements : UInt64) -> Int32 {
-  self.ptr.call1(5, p_src_elements)
+  self.0.call1(5, p_src_elements)
 }
 
 ///|
@@ -1902,7 +1903,7 @@ pub fn IMFMediaEngine::set_source_elements_checked(self : IMFMediaEngine, p_src_
 /// Sets the URL of a media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setsource>
 pub fn IMFMediaEngine::set_source(self : IMFMediaEngine, p_url : UInt64) -> Int32 {
-  self.ptr.call1(6, p_url)
+  self.0.call1(6, p_url)
 }
 
 ///|
@@ -1916,7 +1917,7 @@ pub fn IMFMediaEngine::set_source_checked(self : IMFMediaEngine, p_url : UInt64)
 /// Gets the URL of the current media resource, or an empty string if no media resource is present.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getcurrentsource>
 pub fn IMFMediaEngine::get_current_source(self : IMFMediaEngine, pp_url : UInt64) -> Int32 {
-  self.ptr.call1(7, pp_url)
+  self.0.call1(7, pp_url)
 }
 
 ///|
@@ -1930,7 +1931,7 @@ pub fn IMFMediaEngine::get_current_source_checked(self : IMFMediaEngine, pp_url 
 /// Gets the current network state of the media engine.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getnetworkstate>
 pub fn IMFMediaEngine::get_network_state(self : IMFMediaEngine) -> UInt32 {
-  self.ptr.call0(8).reinterpret_as_uint()
+  self.0.call0(8).reinterpret_as_uint()
 }
 
 ///|
@@ -1938,7 +1939,7 @@ pub fn IMFMediaEngine::get_network_state(self : IMFMediaEngine) -> UInt32 {
 /// Gets the preload flag.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getpreload>
 pub fn IMFMediaEngine::get_preload(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(9)
+  self.0.call0(9)
 }
 
 ///|
@@ -1946,7 +1947,7 @@ pub fn IMFMediaEngine::get_preload(self : IMFMediaEngine) -> Int32 {
 /// Sets the preload flag.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setpreload>
 pub fn IMFMediaEngine::set_preload(self : IMFMediaEngine, preload : Int32) -> Int32 {
-  self.ptr.call1(10, preload.to_int64().reinterpret_as_uint64())
+  self.0.call1(10, preload.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1960,7 +1961,7 @@ pub fn IMFMediaEngine::set_preload_checked(self : IMFMediaEngine, preload : Int3
 /// Queries how much resource data the media engine has buffered.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getbuffered>
 pub fn IMFMediaEngine::get_buffered(self : IMFMediaEngine, pp_buffered : UInt64) -> Int32 {
-  self.ptr.call1(11, pp_buffered)
+  self.0.call1(11, pp_buffered)
 }
 
 ///|
@@ -1977,7 +1978,7 @@ pub fn IMFMediaEngine::get_buffered_checked(self : IMFMediaEngine) -> @Win32Runt
 /// Loads the current media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-load>
 pub fn IMFMediaEngine::load(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(12)
+  self.0.call0(12)
 }
 
 ///|
@@ -1991,7 +1992,7 @@ pub fn IMFMediaEngine::load_checked(self : IMFMediaEngine) -> Unit raise @Win32R
 /// Queries how likely it is that the Media Engine can play a specified type of media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-canplaytype>
 pub fn IMFMediaEngine::can_play_type(self : IMFMediaEngine, type_ : UInt64, p_answer : UInt64) -> Int32 {
-  self.ptr.call2(13, type_, p_answer)
+  self.0.call2(13, type_, p_answer)
 }
 
 ///|
@@ -2008,7 +2009,7 @@ pub fn IMFMediaEngine::can_play_type_checked(self : IMFMediaEngine, type_ : UInt
 /// Gets the ready state, which indicates whether the current media resource can be rendered.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getreadystate>
 pub fn IMFMediaEngine::get_ready_state(self : IMFMediaEngine) -> UInt32 {
-  self.ptr.call0(14).reinterpret_as_uint()
+  self.0.call0(14).reinterpret_as_uint()
 }
 
 ///|
@@ -2016,7 +2017,7 @@ pub fn IMFMediaEngine::get_ready_state(self : IMFMediaEngine) -> UInt32 {
 /// Queries whether the Media Engine is currently seeking to a new playback position.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-isseeking>
 pub fn IMFMediaEngine::is_seeking(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(15)
+  self.0.call0(15)
 }
 
 ///|
@@ -2024,7 +2025,7 @@ pub fn IMFMediaEngine::is_seeking(self : IMFMediaEngine) -> Int32 {
 /// Gets the current playback position. (IMFMediaEngine.GetCurrentTime)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getcurrenttime>
 pub fn IMFMediaEngine::get_current_time(self : IMFMediaEngine) -> Double {
-  self.ptr.callf_f64(16, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(16, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -2032,7 +2033,7 @@ pub fn IMFMediaEngine::get_current_time(self : IMFMediaEngine) -> Double {
 /// Seeks to a new playback position.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setcurrenttime>
 pub fn IMFMediaEngine::set_current_time(self : IMFMediaEngine, seek_time : Double) -> Int32 {
-  self.ptr.callf_i64(17, @Win32Runtime.f64_arg(seek_time), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(17, @Win32Runtime.f64_arg(seek_time), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2046,7 +2047,7 @@ pub fn IMFMediaEngine::set_current_time_checked(self : IMFMediaEngine, seek_time
 /// Gets the initial playback position.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getstarttime>
 pub fn IMFMediaEngine::get_start_time(self : IMFMediaEngine) -> Double {
-  self.ptr.callf_f64(18, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(18, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -2054,7 +2055,7 @@ pub fn IMFMediaEngine::get_start_time(self : IMFMediaEngine) -> Double {
 /// Gets the duration of the media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getduration>
 pub fn IMFMediaEngine::get_duration(self : IMFMediaEngine) -> Double {
-  self.ptr.callf_f64(19, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(19, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -2062,7 +2063,7 @@ pub fn IMFMediaEngine::get_duration(self : IMFMediaEngine) -> Double {
 /// Queries whether playback is currently paused.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-ispaused>
 pub fn IMFMediaEngine::is_paused(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(20)
+  self.0.call0(20)
 }
 
 ///|
@@ -2070,7 +2071,7 @@ pub fn IMFMediaEngine::is_paused(self : IMFMediaEngine) -> Int32 {
 /// Gets the default playback rate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getdefaultplaybackrate>
 pub fn IMFMediaEngine::get_default_playback_rate(self : IMFMediaEngine) -> Double {
-  self.ptr.callf_f64(21, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(21, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -2078,7 +2079,7 @@ pub fn IMFMediaEngine::get_default_playback_rate(self : IMFMediaEngine) -> Doubl
 /// Sets the default playback rate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setdefaultplaybackrate>
 pub fn IMFMediaEngine::set_default_playback_rate(self : IMFMediaEngine, rate : Double) -> Int32 {
-  self.ptr.callf_i64(22, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(22, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2092,7 +2093,7 @@ pub fn IMFMediaEngine::set_default_playback_rate_checked(self : IMFMediaEngine, 
 /// Gets the current playback rate. (IMFMediaEngine.GetPlaybackRate)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getplaybackrate>
 pub fn IMFMediaEngine::get_playback_rate(self : IMFMediaEngine) -> Double {
-  self.ptr.callf_f64(23, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(23, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -2100,7 +2101,7 @@ pub fn IMFMediaEngine::get_playback_rate(self : IMFMediaEngine) -> Double {
 /// Sets the current playback rate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setplaybackrate>
 pub fn IMFMediaEngine::set_playback_rate(self : IMFMediaEngine, rate : Double) -> Int32 {
-  self.ptr.callf_i64(24, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(24, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2114,7 +2115,7 @@ pub fn IMFMediaEngine::set_playback_rate_checked(self : IMFMediaEngine, rate : D
 /// Gets the time ranges that have been rendered.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getplayed>
 pub fn IMFMediaEngine::get_played(self : IMFMediaEngine, pp_played : UInt64) -> Int32 {
-  self.ptr.call1(25, pp_played)
+  self.0.call1(25, pp_played)
 }
 
 ///|
@@ -2131,7 +2132,7 @@ pub fn IMFMediaEngine::get_played_checked(self : IMFMediaEngine) -> @Win32Runtim
 /// Gets the time ranges to which the Media Engine can currently seek.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getseekable>
 pub fn IMFMediaEngine::get_seekable(self : IMFMediaEngine, pp_seekable : UInt64) -> Int32 {
-  self.ptr.call1(26, pp_seekable)
+  self.0.call1(26, pp_seekable)
 }
 
 ///|
@@ -2148,7 +2149,7 @@ pub fn IMFMediaEngine::get_seekable_checked(self : IMFMediaEngine) -> @Win32Runt
 /// Queries whether playback has ended.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-isended>
 pub fn IMFMediaEngine::is_ended(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(27)
+  self.0.call0(27)
 }
 
 ///|
@@ -2156,7 +2157,7 @@ pub fn IMFMediaEngine::is_ended(self : IMFMediaEngine) -> Int32 {
 /// Queries whether the Media Engine automatically begins playback.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getautoplay>
 pub fn IMFMediaEngine::get_auto_play(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(28)
+  self.0.call0(28)
 }
 
 ///|
@@ -2164,7 +2165,7 @@ pub fn IMFMediaEngine::get_auto_play(self : IMFMediaEngine) -> Int32 {
 /// Specifies whether the Media Engine automatically begins playback.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setautoplay>
 pub fn IMFMediaEngine::set_auto_play(self : IMFMediaEngine, auto_play : Int32) -> Int32 {
-  self.ptr.call1(29, auto_play.to_int64().reinterpret_as_uint64())
+  self.0.call1(29, auto_play.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2178,7 +2179,7 @@ pub fn IMFMediaEngine::set_auto_play_checked(self : IMFMediaEngine, auto_play : 
 /// Queries whether the Media Engine will loop playback.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getloop>
 pub fn IMFMediaEngine::get_loop(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(30)
+  self.0.call0(30)
 }
 
 ///|
@@ -2186,7 +2187,7 @@ pub fn IMFMediaEngine::get_loop(self : IMFMediaEngine) -> Int32 {
 /// Specifies whether the Media Engine loops playback.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setloop>
 pub fn IMFMediaEngine::set_loop(self : IMFMediaEngine, loop_ : Int32) -> Int32 {
-  self.ptr.call1(31, loop_.to_int64().reinterpret_as_uint64())
+  self.0.call1(31, loop_.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2200,7 +2201,7 @@ pub fn IMFMediaEngine::set_loop_checked(self : IMFMediaEngine, loop_ : Bool) -> 
 /// Starts playback. (IMFMediaEngine.Play)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-play>
 pub fn IMFMediaEngine::play(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(32)
+  self.0.call0(32)
 }
 
 ///|
@@ -2214,7 +2215,7 @@ pub fn IMFMediaEngine::play_checked(self : IMFMediaEngine) -> Unit raise @Win32R
 /// Pauses playback. (IMFMediaEngine.Pause)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-pause>
 pub fn IMFMediaEngine::pause(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(33)
+  self.0.call0(33)
 }
 
 ///|
@@ -2228,7 +2229,7 @@ pub fn IMFMediaEngine::pause_checked(self : IMFMediaEngine) -> Unit raise @Win32
 /// Queries whether the audio is muted. (IMFMediaEngine.GetMuted)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getmuted>
 pub fn IMFMediaEngine::get_muted(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(34)
+  self.0.call0(34)
 }
 
 ///|
@@ -2236,7 +2237,7 @@ pub fn IMFMediaEngine::get_muted(self : IMFMediaEngine) -> Int32 {
 /// Mutes or unmutes the audio. (IMFMediaEngine.SetMuted)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setmuted>
 pub fn IMFMediaEngine::set_muted(self : IMFMediaEngine, muted : Int32) -> Int32 {
-  self.ptr.call1(35, muted.to_int64().reinterpret_as_uint64())
+  self.0.call1(35, muted.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2250,7 +2251,7 @@ pub fn IMFMediaEngine::set_muted_checked(self : IMFMediaEngine, muted : Bool) ->
 /// Gets the audio volume level.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getvolume>
 pub fn IMFMediaEngine::get_volume(self : IMFMediaEngine) -> Double {
-  self.ptr.callf_f64(36, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(36, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -2258,7 +2259,7 @@ pub fn IMFMediaEngine::get_volume(self : IMFMediaEngine) -> Double {
 /// Sets the audio volume level.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-setvolume>
 pub fn IMFMediaEngine::set_volume(self : IMFMediaEngine, volume : Double) -> Int32 {
-  self.ptr.callf_i64(37, @Win32Runtime.f64_arg(volume), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(37, @Win32Runtime.f64_arg(volume), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2272,7 +2273,7 @@ pub fn IMFMediaEngine::set_volume_checked(self : IMFMediaEngine, volume : Double
 /// Queries whether the current media resource contains a video stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-hasvideo>
 pub fn IMFMediaEngine::has_video(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(38)
+  self.0.call0(38)
 }
 
 ///|
@@ -2280,7 +2281,7 @@ pub fn IMFMediaEngine::has_video(self : IMFMediaEngine) -> Int32 {
 /// Queries whether the current media resource contains an audio stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-hasaudio>
 pub fn IMFMediaEngine::has_audio(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(39)
+  self.0.call0(39)
 }
 
 ///|
@@ -2288,7 +2289,7 @@ pub fn IMFMediaEngine::has_audio(self : IMFMediaEngine) -> Int32 {
 /// Gets the size of the video frame, adjusted for aspect ratio.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getnativevideosize>
 pub fn IMFMediaEngine::get_native_video_size(self : IMFMediaEngine, cx : UInt64, cy : UInt64) -> Int32 {
-  self.ptr.call2(40, cx, cy)
+  self.0.call2(40, cx, cy)
 }
 
 ///|
@@ -2302,7 +2303,7 @@ pub fn IMFMediaEngine::get_native_video_size_checked(self : IMFMediaEngine, cx? 
 /// Gets the picture aspect ratio of the video stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-getvideoaspectratio>
 pub fn IMFMediaEngine::get_video_aspect_ratio(self : IMFMediaEngine, cx : UInt64, cy : UInt64) -> Int32 {
-  self.ptr.call2(41, cx, cy)
+  self.0.call2(41, cx, cy)
 }
 
 ///|
@@ -2316,7 +2317,7 @@ pub fn IMFMediaEngine::get_video_aspect_ratio_checked(self : IMFMediaEngine, cx?
 /// Shuts down the Media Engine and releases the resources it is using.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-shutdown>
 pub fn IMFMediaEngine::shutdown(self : IMFMediaEngine) -> Int32 {
-  self.ptr.call0(42)
+  self.0.call0(42)
 }
 
 ///|
@@ -2330,7 +2331,7 @@ pub fn IMFMediaEngine::shutdown_checked(self : IMFMediaEngine) -> Unit raise @Wi
 /// Copies the current video frame to a DXGI surface or WIC bitmap.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-transfervideoframe>
 pub fn IMFMediaEngine::transfer_video_frame(self : IMFMediaEngine, p_dst_surf : UInt64, p_src : UInt64, p_dst : UInt64, p_border_clr : UInt64) -> Int32 {
-  self.ptr.call4(43, p_dst_surf, p_src, p_dst, p_border_clr)
+  self.0.call4(43, p_dst_surf, p_src, p_dst, p_border_clr)
 }
 
 ///|
@@ -2344,7 +2345,7 @@ pub fn IMFMediaEngine::transfer_video_frame_checked(self : IMFMediaEngine, p_dst
 /// Queries the Media Engine to find out whether a new video frame is ready.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengine-onvideostreamtick>
 pub fn IMFMediaEngine::on_video_stream_tick(self : IMFMediaEngine, p_pts : UInt64) -> Int32 {
-  self.ptr.call1(44, p_pts)
+  self.0.call1(44, p_pts)
 }
 
 ///|
@@ -2355,6 +2356,9 @@ pub fn IMFMediaEngine::on_video_stream_tick_checked(self : IMFMediaEngine) -> In
   @Win32Runtime.check_hresult(self.on_video_stream_tick(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IMFMediaEngine with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaEngineClassFactory` = `{4d645ace-26aa-4688-9be1-df3516990b93}`.
@@ -2378,21 +2382,19 @@ pub fn iid_imf_media_engine_class_factory() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaEngineClassFactory` (inherits `IUnknown`).
 /// Creates an instance of the Media Engine.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nn-mfmediaengine-imfmediaengineclassfactory>
-pub struct IMFMediaEngineClassFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaEngineClassFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaEngineClassFactory` (no QueryInterface).
 pub fn IMFMediaEngineClassFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaEngineClassFactory {
-  { ptr, }
+  IMFMediaEngineClassFactory(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaEngineClassFactory::from_raw(raw : UInt64) -> IMFMediaEngineClassFactory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaEngineClassFactory(ptr))
     None => None
   }
 }
@@ -2400,19 +2402,19 @@ pub fn IMFMediaEngineClassFactory::from_raw(raw : UInt64) -> IMFMediaEngineClass
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaEngineClassFactory::as_com_ptr(self : IMFMediaEngineClassFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaEngineClassFactory::raw_ptr(self : IMFMediaEngineClassFactory) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaEngineClassFactory::release(self : IMFMediaEngineClassFactory) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2424,7 +2426,7 @@ pub fn IMFMediaEngineClassFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaEngineClassFactory`.
 pub fn IMFMediaEngineClassFactory::query(obj : @Win32Runtime.ComPtr) -> IMFMediaEngineClassFactory raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaEngineClassFactory::iid()) }
+  IMFMediaEngineClassFactory(obj.query_interface(IMFMediaEngineClassFactory::iid()))
 }
 
 ///|
@@ -2453,36 +2455,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory with from_c
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineClassFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaEngineClassFactory::query_interface(self : IMFMediaEngineClassFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineClassFactory::cast(self : IMFMediaEngineClassFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::query_as(self : IMFMediaEngineClassFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::cast_as(self : IMFMediaEngineClassFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2490,13 +2492,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::cast_as(sel
 ///|
 /// vtable[0]: `IMFMediaEngineClassFactory::QueryInterface`
 pub fn IMFMediaEngineClassFactory::query_interface_v0(self : IMFMediaEngineClassFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaEngineClassFactory::AddRef`
 pub fn IMFMediaEngineClassFactory::add_ref(self : IMFMediaEngineClassFactory) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaEngineClassFactory::release()
@@ -2506,7 +2508,7 @@ pub fn IMFMediaEngineClassFactory::add_ref(self : IMFMediaEngineClassFactory) ->
 /// Creates a new instance of the Media Engine.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineclassfactory-createinstance>
 pub fn IMFMediaEngineClassFactory::create_instance(self : IMFMediaEngineClassFactory, dw_flags : UInt32, p_attr : UInt64, pp_player : UInt64) -> Int32 {
-  self.ptr.call3(3, dw_flags.to_uint64(), p_attr, pp_player)
+  self.0.call3(3, dw_flags.to_uint64(), p_attr, pp_player)
 }
 
 ///|
@@ -2524,7 +2526,7 @@ pub fn IMFMediaEngineClassFactory::create_instance_checked(self : IMFMediaEngine
 /// Creates a time range object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineclassfactory-createtimerange>
 pub fn IMFMediaEngineClassFactory::create_time_range(self : IMFMediaEngineClassFactory, pp_time_range : UInt64) -> Int32 {
-  self.ptr.call1(4, pp_time_range)
+  self.0.call1(4, pp_time_range)
 }
 
 ///|
@@ -2541,7 +2543,7 @@ pub fn IMFMediaEngineClassFactory::create_time_range_checked(self : IMFMediaEngi
 /// Creates a media error object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineclassfactory-createerror>
 pub fn IMFMediaEngineClassFactory::create_error(self : IMFMediaEngineClassFactory, pp_error : UInt64) -> Int32 {
-  self.ptr.call1(5, pp_error)
+  self.0.call1(5, pp_error)
 }
 
 ///|
@@ -2552,6 +2554,9 @@ pub fn IMFMediaEngineClassFactory::create_error_checked(self : IMFMediaEngineCla
   @Win32Runtime.check_hresult(self.create_error(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IMFMediaEngineClassFactory with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaEngineEx` = `{83015ead-b1e6-40d0-a98a-37145ffe1ad1}`.
@@ -2575,21 +2580,19 @@ pub fn iid_imf_media_engine_ex() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaEngineEx` (inherits `IMFMediaEngine`).
 /// Extends the IMFMediaEngine interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nn-mfmediaengine-imfmediaengineex>
-pub struct IMFMediaEngineEx {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaEngineEx(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaEngineEx` (no QueryInterface).
 pub fn IMFMediaEngineEx::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaEngineEx {
-  { ptr, }
+  IMFMediaEngineEx(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaEngineEx::from_raw(raw : UInt64) -> IMFMediaEngineEx? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaEngineEx(ptr))
     None => None
   }
 }
@@ -2597,19 +2600,19 @@ pub fn IMFMediaEngineEx::from_raw(raw : UInt64) -> IMFMediaEngineEx? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaEngineEx::as_com_ptr(self : IMFMediaEngineEx) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaEngineEx::raw_ptr(self : IMFMediaEngineEx) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaEngineEx::release(self : IMFMediaEngineEx) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2621,7 +2624,7 @@ pub fn IMFMediaEngineEx::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaEngineEx`.
 pub fn IMFMediaEngineEx::query(obj : @Win32Runtime.ComPtr) -> IMFMediaEngineEx raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaEngineEx::iid()) }
+  IMFMediaEngineEx(obj.query_interface(IMFMediaEngineEx::iid()))
 }
 
 ///|
@@ -2650,36 +2653,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineEx with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaEngineEx::query_interface(self : IMFMediaEngineEx, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineEx::cast(self : IMFMediaEngineEx) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::query_as(self : IMFMediaEngineEx) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::cast_as(self : IMFMediaEngineEx) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2687,19 +2690,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::cast_as(self : IMFMed
 ///|
 /// Upcast `IMFMediaEngineEx` to its base interface `IMFMediaEngine` (increments refcount).
 pub fn IMFMediaEngineEx::to_imf_media_engine(self : IMFMediaEngineEx) -> IMFMediaEngine {
-  IMFMediaEngine::from_com_ptr(self.ptr.clone())
+  IMFMediaEngine::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IMFMediaEngineEx::QueryInterface`
 pub fn IMFMediaEngineEx::query_interface_v0(self : IMFMediaEngineEx, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaEngineEx::AddRef`
 pub fn IMFMediaEngineEx::add_ref(self : IMFMediaEngineEx) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaEngineEx::release()
@@ -2707,7 +2710,7 @@ pub fn IMFMediaEngineEx::add_ref(self : IMFMediaEngineEx) -> UInt32 {
 ///|
 /// vtable[3]: `IMFMediaEngineEx::GetError`
 pub fn IMFMediaEngineEx::get_error(self : IMFMediaEngineEx, pp_error : UInt64) -> Int32 {
-  self.ptr.call1(3, pp_error)
+  self.0.call1(3, pp_error)
 }
 
 ///|
@@ -2722,7 +2725,7 @@ pub fn IMFMediaEngineEx::get_error_checked(self : IMFMediaEngineEx) -> @Win32Run
 ///|
 /// vtable[4]: `IMFMediaEngineEx::SetErrorCode`
 pub fn IMFMediaEngineEx::set_error_code(self : IMFMediaEngineEx, error : Int32) -> Int32 {
-  self.ptr.call1(4, error.to_int64().reinterpret_as_uint64())
+  self.0.call1(4, error.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2734,7 +2737,7 @@ pub fn IMFMediaEngineEx::set_error_code_checked(self : IMFMediaEngineEx, error :
 ///|
 /// vtable[5]: `IMFMediaEngineEx::SetSourceElements`
 pub fn IMFMediaEngineEx::set_source_elements(self : IMFMediaEngineEx, p_src_elements : UInt64) -> Int32 {
-  self.ptr.call1(5, p_src_elements)
+  self.0.call1(5, p_src_elements)
 }
 
 ///|
@@ -2746,7 +2749,7 @@ pub fn IMFMediaEngineEx::set_source_elements_checked(self : IMFMediaEngineEx, p_
 ///|
 /// vtable[6]: `IMFMediaEngineEx::SetSource`
 pub fn IMFMediaEngineEx::set_source(self : IMFMediaEngineEx, p_url : UInt64) -> Int32 {
-  self.ptr.call1(6, p_url)
+  self.0.call1(6, p_url)
 }
 
 ///|
@@ -2758,7 +2761,7 @@ pub fn IMFMediaEngineEx::set_source_checked(self : IMFMediaEngineEx, p_url : UIn
 ///|
 /// vtable[7]: `IMFMediaEngineEx::GetCurrentSource`
 pub fn IMFMediaEngineEx::get_current_source(self : IMFMediaEngineEx, pp_url : UInt64) -> Int32 {
-  self.ptr.call1(7, pp_url)
+  self.0.call1(7, pp_url)
 }
 
 ///|
@@ -2770,19 +2773,19 @@ pub fn IMFMediaEngineEx::get_current_source_checked(self : IMFMediaEngineEx, pp_
 ///|
 /// vtable[8]: `IMFMediaEngineEx::GetNetworkState`
 pub fn IMFMediaEngineEx::get_network_state(self : IMFMediaEngineEx) -> UInt32 {
-  self.ptr.call0(8).reinterpret_as_uint()
+  self.0.call0(8).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[9]: `IMFMediaEngineEx::GetPreload`
 pub fn IMFMediaEngineEx::get_preload(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(9)
+  self.0.call0(9)
 }
 
 ///|
 /// vtable[10]: `IMFMediaEngineEx::SetPreload`
 pub fn IMFMediaEngineEx::set_preload(self : IMFMediaEngineEx, preload : Int32) -> Int32 {
-  self.ptr.call1(10, preload.to_int64().reinterpret_as_uint64())
+  self.0.call1(10, preload.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2794,7 +2797,7 @@ pub fn IMFMediaEngineEx::set_preload_checked(self : IMFMediaEngineEx, preload : 
 ///|
 /// vtable[11]: `IMFMediaEngineEx::GetBuffered`
 pub fn IMFMediaEngineEx::get_buffered(self : IMFMediaEngineEx, pp_buffered : UInt64) -> Int32 {
-  self.ptr.call1(11, pp_buffered)
+  self.0.call1(11, pp_buffered)
 }
 
 ///|
@@ -2809,7 +2812,7 @@ pub fn IMFMediaEngineEx::get_buffered_checked(self : IMFMediaEngineEx) -> @Win32
 ///|
 /// vtable[12]: `IMFMediaEngineEx::Load`
 pub fn IMFMediaEngineEx::load(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(12)
+  self.0.call0(12)
 }
 
 ///|
@@ -2821,7 +2824,7 @@ pub fn IMFMediaEngineEx::load_checked(self : IMFMediaEngineEx) -> Unit raise @Wi
 ///|
 /// vtable[13]: `IMFMediaEngineEx::CanPlayType`
 pub fn IMFMediaEngineEx::can_play_type(self : IMFMediaEngineEx, type_ : UInt64, p_answer : UInt64) -> Int32 {
-  self.ptr.call2(13, type_, p_answer)
+  self.0.call2(13, type_, p_answer)
 }
 
 ///|
@@ -2836,25 +2839,25 @@ pub fn IMFMediaEngineEx::can_play_type_checked(self : IMFMediaEngineEx, type_ : 
 ///|
 /// vtable[14]: `IMFMediaEngineEx::GetReadyState`
 pub fn IMFMediaEngineEx::get_ready_state(self : IMFMediaEngineEx) -> UInt32 {
-  self.ptr.call0(14).reinterpret_as_uint()
+  self.0.call0(14).reinterpret_as_uint()
 }
 
 ///|
 /// vtable[15]: `IMFMediaEngineEx::IsSeeking`
 pub fn IMFMediaEngineEx::is_seeking(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(15)
+  self.0.call0(15)
 }
 
 ///|
 /// vtable[16]: `IMFMediaEngineEx::GetCurrentTime`
 pub fn IMFMediaEngineEx::get_current_time(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(16, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(16, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[17]: `IMFMediaEngineEx::SetCurrentTime`
 pub fn IMFMediaEngineEx::set_current_time(self : IMFMediaEngineEx, seek_time : Double) -> Int32 {
-  self.ptr.callf_i64(17, @Win32Runtime.f64_arg(seek_time), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(17, @Win32Runtime.f64_arg(seek_time), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2866,31 +2869,31 @@ pub fn IMFMediaEngineEx::set_current_time_checked(self : IMFMediaEngineEx, seek_
 ///|
 /// vtable[18]: `IMFMediaEngineEx::GetStartTime`
 pub fn IMFMediaEngineEx::get_start_time(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(18, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(18, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[19]: `IMFMediaEngineEx::GetDuration`
 pub fn IMFMediaEngineEx::get_duration(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(19, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(19, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[20]: `IMFMediaEngineEx::IsPaused`
 pub fn IMFMediaEngineEx::is_paused(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(20)
+  self.0.call0(20)
 }
 
 ///|
 /// vtable[21]: `IMFMediaEngineEx::GetDefaultPlaybackRate`
 pub fn IMFMediaEngineEx::get_default_playback_rate(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(21, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(21, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[22]: `IMFMediaEngineEx::SetDefaultPlaybackRate`
 pub fn IMFMediaEngineEx::set_default_playback_rate(self : IMFMediaEngineEx, rate : Double) -> Int32 {
-  self.ptr.callf_i64(22, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(22, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2902,13 +2905,13 @@ pub fn IMFMediaEngineEx::set_default_playback_rate_checked(self : IMFMediaEngine
 ///|
 /// vtable[23]: `IMFMediaEngineEx::GetPlaybackRate`
 pub fn IMFMediaEngineEx::get_playback_rate(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(23, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(23, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[24]: `IMFMediaEngineEx::SetPlaybackRate`
 pub fn IMFMediaEngineEx::set_playback_rate(self : IMFMediaEngineEx, rate : Double) -> Int32 {
-  self.ptr.callf_i64(24, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(24, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2920,7 +2923,7 @@ pub fn IMFMediaEngineEx::set_playback_rate_checked(self : IMFMediaEngineEx, rate
 ///|
 /// vtable[25]: `IMFMediaEngineEx::GetPlayed`
 pub fn IMFMediaEngineEx::get_played(self : IMFMediaEngineEx, pp_played : UInt64) -> Int32 {
-  self.ptr.call1(25, pp_played)
+  self.0.call1(25, pp_played)
 }
 
 ///|
@@ -2935,7 +2938,7 @@ pub fn IMFMediaEngineEx::get_played_checked(self : IMFMediaEngineEx) -> @Win32Ru
 ///|
 /// vtable[26]: `IMFMediaEngineEx::GetSeekable`
 pub fn IMFMediaEngineEx::get_seekable(self : IMFMediaEngineEx, pp_seekable : UInt64) -> Int32 {
-  self.ptr.call1(26, pp_seekable)
+  self.0.call1(26, pp_seekable)
 }
 
 ///|
@@ -2950,19 +2953,19 @@ pub fn IMFMediaEngineEx::get_seekable_checked(self : IMFMediaEngineEx) -> @Win32
 ///|
 /// vtable[27]: `IMFMediaEngineEx::IsEnded`
 pub fn IMFMediaEngineEx::is_ended(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(27)
+  self.0.call0(27)
 }
 
 ///|
 /// vtable[28]: `IMFMediaEngineEx::GetAutoPlay`
 pub fn IMFMediaEngineEx::get_auto_play(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(28)
+  self.0.call0(28)
 }
 
 ///|
 /// vtable[29]: `IMFMediaEngineEx::SetAutoPlay`
 pub fn IMFMediaEngineEx::set_auto_play(self : IMFMediaEngineEx, auto_play : Int32) -> Int32 {
-  self.ptr.call1(29, auto_play.to_int64().reinterpret_as_uint64())
+  self.0.call1(29, auto_play.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2974,13 +2977,13 @@ pub fn IMFMediaEngineEx::set_auto_play_checked(self : IMFMediaEngineEx, auto_pla
 ///|
 /// vtable[30]: `IMFMediaEngineEx::GetLoop`
 pub fn IMFMediaEngineEx::get_loop(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(30)
+  self.0.call0(30)
 }
 
 ///|
 /// vtable[31]: `IMFMediaEngineEx::SetLoop`
 pub fn IMFMediaEngineEx::set_loop(self : IMFMediaEngineEx, loop_ : Int32) -> Int32 {
-  self.ptr.call1(31, loop_.to_int64().reinterpret_as_uint64())
+  self.0.call1(31, loop_.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2992,7 +2995,7 @@ pub fn IMFMediaEngineEx::set_loop_checked(self : IMFMediaEngineEx, loop_ : Bool)
 ///|
 /// vtable[32]: `IMFMediaEngineEx::Play`
 pub fn IMFMediaEngineEx::play(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(32)
+  self.0.call0(32)
 }
 
 ///|
@@ -3004,7 +3007,7 @@ pub fn IMFMediaEngineEx::play_checked(self : IMFMediaEngineEx) -> Unit raise @Wi
 ///|
 /// vtable[33]: `IMFMediaEngineEx::Pause`
 pub fn IMFMediaEngineEx::pause(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(33)
+  self.0.call0(33)
 }
 
 ///|
@@ -3016,13 +3019,13 @@ pub fn IMFMediaEngineEx::pause_checked(self : IMFMediaEngineEx) -> Unit raise @W
 ///|
 /// vtable[34]: `IMFMediaEngineEx::GetMuted`
 pub fn IMFMediaEngineEx::get_muted(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(34)
+  self.0.call0(34)
 }
 
 ///|
 /// vtable[35]: `IMFMediaEngineEx::SetMuted`
 pub fn IMFMediaEngineEx::set_muted(self : IMFMediaEngineEx, muted : Int32) -> Int32 {
-  self.ptr.call1(35, muted.to_int64().reinterpret_as_uint64())
+  self.0.call1(35, muted.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3034,13 +3037,13 @@ pub fn IMFMediaEngineEx::set_muted_checked(self : IMFMediaEngineEx, muted : Bool
 ///|
 /// vtable[36]: `IMFMediaEngineEx::GetVolume`
 pub fn IMFMediaEngineEx::get_volume(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(36, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(36, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
 /// vtable[37]: `IMFMediaEngineEx::SetVolume`
 pub fn IMFMediaEngineEx::set_volume(self : IMFMediaEngineEx, volume : Double) -> Int32 {
-  self.ptr.callf_i64(37, @Win32Runtime.f64_arg(volume), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(37, @Win32Runtime.f64_arg(volume), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3052,19 +3055,19 @@ pub fn IMFMediaEngineEx::set_volume_checked(self : IMFMediaEngineEx, volume : Do
 ///|
 /// vtable[38]: `IMFMediaEngineEx::HasVideo`
 pub fn IMFMediaEngineEx::has_video(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(38)
+  self.0.call0(38)
 }
 
 ///|
 /// vtable[39]: `IMFMediaEngineEx::HasAudio`
 pub fn IMFMediaEngineEx::has_audio(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(39)
+  self.0.call0(39)
 }
 
 ///|
 /// vtable[40]: `IMFMediaEngineEx::GetNativeVideoSize`
 pub fn IMFMediaEngineEx::get_native_video_size(self : IMFMediaEngineEx, cx : UInt64, cy : UInt64) -> Int32 {
-  self.ptr.call2(40, cx, cy)
+  self.0.call2(40, cx, cy)
 }
 
 ///|
@@ -3076,7 +3079,7 @@ pub fn IMFMediaEngineEx::get_native_video_size_checked(self : IMFMediaEngineEx, 
 ///|
 /// vtable[41]: `IMFMediaEngineEx::GetVideoAspectRatio`
 pub fn IMFMediaEngineEx::get_video_aspect_ratio(self : IMFMediaEngineEx, cx : UInt64, cy : UInt64) -> Int32 {
-  self.ptr.call2(41, cx, cy)
+  self.0.call2(41, cx, cy)
 }
 
 ///|
@@ -3088,7 +3091,7 @@ pub fn IMFMediaEngineEx::get_video_aspect_ratio_checked(self : IMFMediaEngineEx,
 ///|
 /// vtable[42]: `IMFMediaEngineEx::Shutdown`
 pub fn IMFMediaEngineEx::shutdown(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(42)
+  self.0.call0(42)
 }
 
 ///|
@@ -3100,7 +3103,7 @@ pub fn IMFMediaEngineEx::shutdown_checked(self : IMFMediaEngineEx) -> Unit raise
 ///|
 /// vtable[43]: `IMFMediaEngineEx::TransferVideoFrame`
 pub fn IMFMediaEngineEx::transfer_video_frame(self : IMFMediaEngineEx, p_dst_surf : UInt64, p_src : UInt64, p_dst : UInt64, p_border_clr : UInt64) -> Int32 {
-  self.ptr.call4(43, p_dst_surf, p_src, p_dst, p_border_clr)
+  self.0.call4(43, p_dst_surf, p_src, p_dst, p_border_clr)
 }
 
 ///|
@@ -3112,7 +3115,7 @@ pub fn IMFMediaEngineEx::transfer_video_frame_checked(self : IMFMediaEngineEx, p
 ///|
 /// vtable[44]: `IMFMediaEngineEx::OnVideoStreamTick`
 pub fn IMFMediaEngineEx::on_video_stream_tick(self : IMFMediaEngineEx, p_pts : UInt64) -> Int32 {
-  self.ptr.call1(44, p_pts)
+  self.0.call1(44, p_pts)
 }
 
 ///|
@@ -3129,7 +3132,7 @@ pub fn IMFMediaEngineEx::on_video_stream_tick_checked(self : IMFMediaEngineEx) -
 /// Opens a media resource from a byte stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setsourcefrombytestream>
 pub fn IMFMediaEngineEx::set_source_from_byte_stream(self : IMFMediaEngineEx, p_byte_stream : UInt64, p_url : UInt64) -> Int32 {
-  self.ptr.call2(45, p_byte_stream, p_url)
+  self.0.call2(45, p_byte_stream, p_url)
 }
 
 ///|
@@ -3143,7 +3146,7 @@ pub fn IMFMediaEngineEx::set_source_from_byte_stream_checked(self : IMFMediaEngi
 /// Gets a playback statistic from the Media Engine.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getstatistics>
 pub fn IMFMediaEngineEx::get_statistics(self : IMFMediaEngineEx, statistic_id : Int32, p_statistic : UInt64) -> Int32 {
-  self.ptr.call2(46, statistic_id.to_int64().reinterpret_as_uint64(), p_statistic)
+  self.0.call2(46, statistic_id.to_int64().reinterpret_as_uint64(), p_statistic)
 }
 
 ///|
@@ -3157,7 +3160,7 @@ pub fn IMFMediaEngineEx::get_statistics_checked(self : IMFMediaEngineEx, statist
 /// Updates the source rectangle, destination rectangle, and border color for the video.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-updatevideostream>
 pub fn IMFMediaEngineEx::update_video_stream(self : IMFMediaEngineEx, p_src : UInt64, p_dst : UInt64, p_border_clr : UInt64) -> Int32 {
-  self.ptr.call3(47, p_src, p_dst, p_border_clr)
+  self.0.call3(47, p_src, p_dst, p_border_clr)
 }
 
 ///|
@@ -3171,7 +3174,7 @@ pub fn IMFMediaEngineEx::update_video_stream_checked(self : IMFMediaEngineEx, p_
 /// Gets the audio balance.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getbalance>
 pub fn IMFMediaEngineEx::get_balance(self : IMFMediaEngineEx) -> Double {
-  self.ptr.callf_f64(48, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
+  self.0.callf_f64(48, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)
 }
 
 ///|
@@ -3179,7 +3182,7 @@ pub fn IMFMediaEngineEx::get_balance(self : IMFMediaEngineEx) -> Double {
 /// Sets the audio balance. (IMFMediaEngineEx.SetBalance)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setbalance>
 pub fn IMFMediaEngineEx::set_balance(self : IMFMediaEngineEx, balance : Double) -> Int32 {
-  self.ptr.callf_i64(49, @Win32Runtime.f64_arg(balance), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(49, @Win32Runtime.f64_arg(balance), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3193,7 +3196,7 @@ pub fn IMFMediaEngineEx::set_balance_checked(self : IMFMediaEngineEx, balance : 
 /// Queries whether the Media Engine can play at a specified playback rate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-isplaybackratesupported>
 pub fn IMFMediaEngineEx::is_playback_rate_supported(self : IMFMediaEngineEx, rate : Double) -> Int32 {
-  self.ptr.callf_i64(50, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(50, @Win32Runtime.f64_arg(rate), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3201,7 +3204,7 @@ pub fn IMFMediaEngineEx::is_playback_rate_supported(self : IMFMediaEngineEx, rat
 /// Steps forward or backward one frame.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-framestep>
 pub fn IMFMediaEngineEx::frame_step(self : IMFMediaEngineEx, forward : Int32) -> Int32 {
-  self.ptr.call1(51, forward.to_int64().reinterpret_as_uint64())
+  self.0.call1(51, forward.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3215,7 +3218,7 @@ pub fn IMFMediaEngineEx::frame_step_checked(self : IMFMediaEngineEx, forward : B
 /// Gets various flags that describe the media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getresourcecharacteristics>
 pub fn IMFMediaEngineEx::get_resource_characteristics(self : IMFMediaEngineEx, p_characteristics : UInt64) -> Int32 {
-  self.ptr.call1(52, p_characteristics)
+  self.0.call1(52, p_characteristics)
 }
 
 ///|
@@ -3232,7 +3235,7 @@ pub fn IMFMediaEngineEx::get_resource_characteristics_checked(self : IMFMediaEng
 /// Gets a presentation attribute from the media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getpresentationattribute>
 pub fn IMFMediaEngineEx::get_presentation_attribute(self : IMFMediaEngineEx, guid_mf_attribute : UInt64, pv_value : UInt64) -> Int32 {
-  self.ptr.call2(53, guid_mf_attribute, pv_value)
+  self.0.call2(53, guid_mf_attribute, pv_value)
 }
 
 ///|
@@ -3246,7 +3249,7 @@ pub fn IMFMediaEngineEx::get_presentation_attribute_checked(self : IMFMediaEngin
 /// Gets the number of streams in the media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getnumberofstreams>
 pub fn IMFMediaEngineEx::get_number_of_streams(self : IMFMediaEngineEx, pdw_stream_count : UInt64) -> Int32 {
-  self.ptr.call1(54, pdw_stream_count)
+  self.0.call1(54, pdw_stream_count)
 }
 
 ///|
@@ -3263,7 +3266,7 @@ pub fn IMFMediaEngineEx::get_number_of_streams_checked(self : IMFMediaEngineEx) 
 /// Gets a stream-level attribute from the media resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getstreamattribute>
 pub fn IMFMediaEngineEx::get_stream_attribute(self : IMFMediaEngineEx, dw_stream_index : UInt32, guid_mf_attribute : UInt64, pv_value : UInt64) -> Int32 {
-  self.ptr.call3(55, dw_stream_index.to_uint64(), guid_mf_attribute, pv_value)
+  self.0.call3(55, dw_stream_index.to_uint64(), guid_mf_attribute, pv_value)
 }
 
 ///|
@@ -3277,7 +3280,7 @@ pub fn IMFMediaEngineEx::get_stream_attribute_checked(self : IMFMediaEngineEx, d
 /// Queries whether a stream is selected to play. (IMFMediaEngineEx.GetStreamSelection)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getstreamselection>
 pub fn IMFMediaEngineEx::get_stream_selection(self : IMFMediaEngineEx, dw_stream_index : UInt32, p_enabled : UInt64) -> Int32 {
-  self.ptr.call2(56, dw_stream_index.to_uint64(), p_enabled)
+  self.0.call2(56, dw_stream_index.to_uint64(), p_enabled)
 }
 
 ///|
@@ -3294,7 +3297,7 @@ pub fn IMFMediaEngineEx::get_stream_selection_checked(self : IMFMediaEngineEx, d
 /// Selects or deselects a stream for playback.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setstreamselection>
 pub fn IMFMediaEngineEx::set_stream_selection(self : IMFMediaEngineEx, dw_stream_index : UInt32, enabled : Int32) -> Int32 {
-  self.ptr.call2(57, dw_stream_index.to_uint64(), enabled.to_int64().reinterpret_as_uint64())
+  self.0.call2(57, dw_stream_index.to_uint64(), enabled.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3308,7 +3311,7 @@ pub fn IMFMediaEngineEx::set_stream_selection_checked(self : IMFMediaEngineEx, d
 /// Applies the stream selections from previous calls to SetStreamSelection.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-applystreamselections>
 pub fn IMFMediaEngineEx::apply_stream_selections(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(58)
+  self.0.call0(58)
 }
 
 ///|
@@ -3322,7 +3325,7 @@ pub fn IMFMediaEngineEx::apply_stream_selections_checked(self : IMFMediaEngineEx
 /// Queries whether the media resource contains protected content.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-isprotected>
 pub fn IMFMediaEngineEx::is_protected(self : IMFMediaEngineEx, p_protected : UInt64) -> Int32 {
-  self.ptr.call1(59, p_protected)
+  self.0.call1(59, p_protected)
 }
 
 ///|
@@ -3339,7 +3342,7 @@ pub fn IMFMediaEngineEx::is_protected_checked(self : IMFMediaEngineEx) -> Bool r
 /// Inserts a video effect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-insertvideoeffect>
 pub fn IMFMediaEngineEx::insert_video_effect(self : IMFMediaEngineEx, p_effect : UInt64, f_optional : Int32) -> Int32 {
-  self.ptr.call2(60, p_effect, f_optional.to_int64().reinterpret_as_uint64())
+  self.0.call2(60, p_effect, f_optional.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3353,7 +3356,7 @@ pub fn IMFMediaEngineEx::insert_video_effect_checked(self : IMFMediaEngineEx, p_
 /// Inserts an audio effect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-insertaudioeffect>
 pub fn IMFMediaEngineEx::insert_audio_effect(self : IMFMediaEngineEx, p_effect : UInt64, f_optional : Int32) -> Int32 {
-  self.ptr.call2(61, p_effect, f_optional.to_int64().reinterpret_as_uint64())
+  self.0.call2(61, p_effect, f_optional.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3367,7 +3370,7 @@ pub fn IMFMediaEngineEx::insert_audio_effect_checked(self : IMFMediaEngineEx, p_
 /// Removes all audio and video effects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-removealleffects>
 pub fn IMFMediaEngineEx::remove_all_effects(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(62)
+  self.0.call0(62)
 }
 
 ///|
@@ -3381,7 +3384,7 @@ pub fn IMFMediaEngineEx::remove_all_effects_checked(self : IMFMediaEngineEx) -> 
 /// Specifies a presentation time when the Media Engine will send a marker event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-settimelinemarkertimer>
 pub fn IMFMediaEngineEx::set_timeline_marker_timer(self : IMFMediaEngineEx, time_to_fire : Double) -> Int32 {
-  self.ptr.callf_i64(63, @Win32Runtime.f64_arg(time_to_fire), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(63, @Win32Runtime.f64_arg(time_to_fire), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3395,7 +3398,7 @@ pub fn IMFMediaEngineEx::set_timeline_marker_timer_checked(self : IMFMediaEngine
 /// Gets the time of the next timeline marker, if any.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-gettimelinemarkertimer>
 pub fn IMFMediaEngineEx::get_timeline_marker_timer(self : IMFMediaEngineEx, p_time_to_fire : UInt64) -> Int32 {
-  self.ptr.call1(64, p_time_to_fire)
+  self.0.call1(64, p_time_to_fire)
 }
 
 ///|
@@ -3412,7 +3415,7 @@ pub fn IMFMediaEngineEx::get_timeline_marker_timer_checked(self : IMFMediaEngine
 /// Cancels the next pending timeline marker.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-canceltimelinemarkertimer>
 pub fn IMFMediaEngineEx::cancel_timeline_marker_timer(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(65)
+  self.0.call0(65)
 }
 
 ///|
@@ -3426,7 +3429,7 @@ pub fn IMFMediaEngineEx::cancel_timeline_marker_timer_checked(self : IMFMediaEng
 /// Queries whether the media resource contains stereoscopic 3D video.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-isstereo3d>
 pub fn IMFMediaEngineEx::is_stereo3d(self : IMFMediaEngineEx) -> Int32 {
-  self.ptr.call0(66)
+  self.0.call0(66)
 }
 
 ///|
@@ -3434,7 +3437,7 @@ pub fn IMFMediaEngineEx::is_stereo3d(self : IMFMediaEngineEx) -> Int32 {
 /// For stereoscopic 3D video, gets the layout of the two views within a video frame.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getstereo3dframepackingmode>
 pub fn IMFMediaEngineEx::get_stereo3d_frame_packing_mode(self : IMFMediaEngineEx, pack_mode : UInt64) -> Int32 {
-  self.ptr.call1(67, pack_mode)
+  self.0.call1(67, pack_mode)
 }
 
 ///|
@@ -3451,7 +3454,7 @@ pub fn IMFMediaEngineEx::get_stereo3d_frame_packing_mode_checked(self : IMFMedia
 /// For stereoscopic 3D video, sets the layout of the two views within a video frame.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setstereo3dframepackingmode>
 pub fn IMFMediaEngineEx::set_stereo3d_frame_packing_mode(self : IMFMediaEngineEx, pack_mode : Int32) -> Int32 {
-  self.ptr.call1(68, pack_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(68, pack_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3465,7 +3468,7 @@ pub fn IMFMediaEngineEx::set_stereo3d_frame_packing_mode_checked(self : IMFMedia
 /// For stereoscopic 3D video, queries how the Media Engine renders the 3D video content.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getstereo3drendermode>
 pub fn IMFMediaEngineEx::get_stereo3d_render_mode(self : IMFMediaEngineEx, output_type : UInt64) -> Int32 {
-  self.ptr.call1(69, output_type)
+  self.0.call1(69, output_type)
 }
 
 ///|
@@ -3482,7 +3485,7 @@ pub fn IMFMediaEngineEx::get_stereo3d_render_mode_checked(self : IMFMediaEngineE
 /// For stereoscopic 3D video, specifies how the Media Engine renders the 3D video content.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setstereo3drendermode>
 pub fn IMFMediaEngineEx::set_stereo3d_render_mode(self : IMFMediaEngineEx, output_type : Int32) -> Int32 {
-  self.ptr.call1(70, output_type.to_int64().reinterpret_as_uint64())
+  self.0.call1(70, output_type.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3496,7 +3499,7 @@ pub fn IMFMediaEngineEx::set_stereo3d_render_mode_checked(self : IMFMediaEngineE
 /// Enables or disables windowless swap-chain mode.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-enablewindowlessswapchainmode>
 pub fn IMFMediaEngineEx::enable_windowless_swapchain_mode(self : IMFMediaEngineEx, f_enable : Int32) -> Int32 {
-  self.ptr.call1(71, f_enable.to_int64().reinterpret_as_uint64())
+  self.0.call1(71, f_enable.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3510,7 +3513,7 @@ pub fn IMFMediaEngineEx::enable_windowless_swapchain_mode_checked(self : IMFMedi
 /// Gets a handle to the windowless swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getvideoswapchainhandle>
 pub fn IMFMediaEngineEx::get_video_swapchain_handle(self : IMFMediaEngineEx, ph_swapchain : UInt64) -> Int32 {
-  self.ptr.call1(72, ph_swapchain)
+  self.0.call1(72, ph_swapchain)
 }
 
 ///|
@@ -3527,7 +3530,7 @@ pub fn IMFMediaEngineEx::get_video_swapchain_handle_checked(self : IMFMediaEngin
 /// Enables or disables mirroring of the video.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-enablehorizontalmirrormode>
 pub fn IMFMediaEngineEx::enable_horizontal_mirror_mode(self : IMFMediaEngineEx, f_enable : Int32) -> Int32 {
-  self.ptr.call1(73, f_enable.to_int64().reinterpret_as_uint64())
+  self.0.call1(73, f_enable.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3541,7 +3544,7 @@ pub fn IMFMediaEngineEx::enable_horizontal_mirror_mode_checked(self : IMFMediaEn
 /// Gets the audio stream category used for the next call to SetSource or Load.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getaudiostreamcategory>
 pub fn IMFMediaEngineEx::get_audio_stream_category(self : IMFMediaEngineEx, p_category : UInt64) -> Int32 {
-  self.ptr.call1(74, p_category)
+  self.0.call1(74, p_category)
 }
 
 ///|
@@ -3558,7 +3561,7 @@ pub fn IMFMediaEngineEx::get_audio_stream_category_checked(self : IMFMediaEngine
 /// Sets the audio stream category for the next call to SetSource or Load.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setaudiostreamcategory>
 pub fn IMFMediaEngineEx::set_audio_stream_category(self : IMFMediaEngineEx, category : UInt32) -> Int32 {
-  self.ptr.call1(75, category.to_uint64())
+  self.0.call1(75, category.to_uint64())
 }
 
 ///|
@@ -3572,7 +3575,7 @@ pub fn IMFMediaEngineEx::set_audio_stream_category_checked(self : IMFMediaEngine
 /// Gets the audio device endpoint role used for the next call to SetSource or Load.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getaudioendpointrole>
 pub fn IMFMediaEngineEx::get_audio_endpoint_role(self : IMFMediaEngineEx, p_role : UInt64) -> Int32 {
-  self.ptr.call1(76, p_role)
+  self.0.call1(76, p_role)
 }
 
 ///|
@@ -3589,7 +3592,7 @@ pub fn IMFMediaEngineEx::get_audio_endpoint_role_checked(self : IMFMediaEngineEx
 /// Sets the audio device endpoint used for the next call to SetSource or Load.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setaudioendpointrole>
 pub fn IMFMediaEngineEx::set_audio_endpoint_role(self : IMFMediaEngineEx, role : UInt32) -> Int32 {
-  self.ptr.call1(77, role.to_uint64())
+  self.0.call1(77, role.to_uint64())
 }
 
 ///|
@@ -3603,7 +3606,7 @@ pub fn IMFMediaEngineEx::set_audio_endpoint_role_checked(self : IMFMediaEngineEx
 /// Gets the real time mode used for the next call to SetSource or Load.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-getrealtimemode>
 pub fn IMFMediaEngineEx::get_real_time_mode(self : IMFMediaEngineEx, pf_enabled : UInt64) -> Int32 {
-  self.ptr.call1(78, pf_enabled)
+  self.0.call1(78, pf_enabled)
 }
 
 ///|
@@ -3620,7 +3623,7 @@ pub fn IMFMediaEngineEx::get_real_time_mode_checked(self : IMFMediaEngineEx) -> 
 /// Sets the real time mode used for the next call to SetSource or Load.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setrealtimemode>
 pub fn IMFMediaEngineEx::set_real_time_mode(self : IMFMediaEngineEx, f_enable : Int32) -> Int32 {
-  self.ptr.call1(79, f_enable.to_int64().reinterpret_as_uint64())
+  self.0.call1(79, f_enable.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3634,7 +3637,7 @@ pub fn IMFMediaEngineEx::set_real_time_mode_checked(self : IMFMediaEngineEx, f_e
 /// Seeks to a new playback position using the specified MF_MEDIA_ENGINE_SEEK_MODE.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-setcurrenttimeex>
 pub fn IMFMediaEngineEx::set_current_time_ex(self : IMFMediaEngineEx, seek_time : Double, seek_mode : Int32) -> Int32 {
-  self.ptr.callf_i64(80, @Win32Runtime.f64_arg(seek_time), seek_mode.to_int64().reinterpret_as_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(80, @Win32Runtime.f64_arg(seek_time), seek_mode.to_int64().reinterpret_as_uint64(), 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3648,7 +3651,7 @@ pub fn IMFMediaEngineEx::set_current_time_ex_checked(self : IMFMediaEngineEx, se
 /// Enables or disables the time update timer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaengineex-enabletimeupdatetimer>
 pub fn IMFMediaEngineEx::enable_time_update_timer(self : IMFMediaEngineEx, f_enable_timer : Int32) -> Int32 {
-  self.ptr.call1(81, f_enable_timer.to_int64().reinterpret_as_uint64())
+  self.0.call1(81, f_enable_timer.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3656,6 +3659,9 @@ pub fn IMFMediaEngineEx::enable_time_update_timer(self : IMFMediaEngineEx, f_ena
 pub fn IMFMediaEngineEx::enable_time_update_timer_checked(self : IMFMediaEngineEx, f_enable_timer : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.enable_time_update_timer(if f_enable_timer { 1 } else { 0 }))
 }
+
+///|
+pub extend IMFMediaEngineEx with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaEngineNotify` = `{fee7c112-e776-42b5-9bbf-0048524e2bd5}`.
@@ -3679,21 +3685,19 @@ pub fn iid_imf_media_engine_notify() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaEngineNotify` (inherits `IUnknown`).
 /// Callback interface for the IMFMediaEngine interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nn-mfmediaengine-imfmediaenginenotify>
-pub struct IMFMediaEngineNotify {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaEngineNotify(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaEngineNotify` (no QueryInterface).
 pub fn IMFMediaEngineNotify::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaEngineNotify {
-  { ptr, }
+  IMFMediaEngineNotify(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaEngineNotify::from_raw(raw : UInt64) -> IMFMediaEngineNotify? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaEngineNotify(ptr))
     None => None
   }
 }
@@ -3701,19 +3705,19 @@ pub fn IMFMediaEngineNotify::from_raw(raw : UInt64) -> IMFMediaEngineNotify? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaEngineNotify::as_com_ptr(self : IMFMediaEngineNotify) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaEngineNotify::raw_ptr(self : IMFMediaEngineNotify) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaEngineNotify::release(self : IMFMediaEngineNotify) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3725,7 +3729,7 @@ pub fn IMFMediaEngineNotify::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaEngineNotify`.
 pub fn IMFMediaEngineNotify::query(obj : @Win32Runtime.ComPtr) -> IMFMediaEngineNotify raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaEngineNotify::iid()) }
+  IMFMediaEngineNotify(obj.query_interface(IMFMediaEngineNotify::iid()))
 }
 
 ///|
@@ -3754,36 +3758,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaEngineNotify with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaEngineNotify::query_interface(self : IMFMediaEngineNotify, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineNotify::cast(self : IMFMediaEngineNotify) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::query_as(self : IMFMediaEngineNotify) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::cast_as(self : IMFMediaEngineNotify) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3791,13 +3795,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::cast_as(self : IM
 ///|
 /// vtable[0]: `IMFMediaEngineNotify::QueryInterface`
 pub fn IMFMediaEngineNotify::query_interface_v0(self : IMFMediaEngineNotify, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaEngineNotify::AddRef`
 pub fn IMFMediaEngineNotify::add_ref(self : IMFMediaEngineNotify) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaEngineNotify::release()
@@ -3807,7 +3811,7 @@ pub fn IMFMediaEngineNotify::add_ref(self : IMFMediaEngineNotify) -> UInt32 {
 /// Notifies the application when a playback event occurs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfmediaengine/nf-mfmediaengine-imfmediaenginenotify-eventnotify>
 pub fn IMFMediaEngineNotify::event_notify(self : IMFMediaEngineNotify, event : UInt32, param1 : UInt64, param2 : UInt32) -> Int32 {
-  self.ptr.call3(3, event.to_uint64(), param1, param2.to_uint64())
+  self.0.call3(3, event.to_uint64(), param1, param2.to_uint64())
 }
 
 ///|
@@ -3815,6 +3819,9 @@ pub fn IMFMediaEngineNotify::event_notify(self : IMFMediaEngineNotify, event : U
 pub fn IMFMediaEngineNotify::event_notify_checked(self : IMFMediaEngineNotify, event : UInt32, param1 : UInt64, param2 : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.event_notify(event, param1, param2))
 }
+
+///|
+pub extend IMFMediaEngineNotify with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaSource` = `{279a808d-aec7-40c8-9c6b-a6b492c78a66}`.
@@ -3838,21 +3845,19 @@ pub fn iid_imf_media_source() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaSource` (inherits `IMFMediaEventGenerator`).
 /// Implemented by media source objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nn-mfidl-imfmediasource>
-pub struct IMFMediaSource {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaSource(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaSource` (no QueryInterface).
 pub fn IMFMediaSource::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaSource {
-  { ptr, }
+  IMFMediaSource(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaSource::from_raw(raw : UInt64) -> IMFMediaSource? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaSource(ptr))
     None => None
   }
 }
@@ -3860,19 +3865,19 @@ pub fn IMFMediaSource::from_raw(raw : UInt64) -> IMFMediaSource? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaSource::as_com_ptr(self : IMFMediaSource) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaSource::raw_ptr(self : IMFMediaSource) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaSource::release(self : IMFMediaSource) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3884,7 +3889,7 @@ pub fn IMFMediaSource::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaSource`.
 pub fn IMFMediaSource::query(obj : @Win32Runtime.ComPtr) -> IMFMediaSource raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaSource::iid()) }
+  IMFMediaSource(obj.query_interface(IMFMediaSource::iid()))
 }
 
 ///|
@@ -3913,36 +3918,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaSource with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaSource with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaSource with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaSource::query_interface(self : IMFMediaSource, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaSource::cast(self : IMFMediaSource) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::query_as(self : IMFMediaSource) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::cast_as(self : IMFMediaSource) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3950,13 +3955,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::cast_as(self : IMFMedia
 ///|
 /// vtable[0]: `IMFMediaSource::QueryInterface`
 pub fn IMFMediaSource::query_interface_v0(self : IMFMediaSource, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaSource::AddRef`
 pub fn IMFMediaSource::add_ref(self : IMFMediaSource) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaSource::release()
@@ -3964,7 +3969,7 @@ pub fn IMFMediaSource::add_ref(self : IMFMediaSource) -> UInt32 {
 ///|
 /// vtable[3]: `IMFMediaSource::GetEvent`
 pub fn IMFMediaSource::get_event(self : IMFMediaSource, dw_flags : UInt32, pp_event : UInt64) -> Int32 {
-  self.ptr.call2(3, dw_flags.to_uint64(), pp_event)
+  self.0.call2(3, dw_flags.to_uint64(), pp_event)
 }
 
 ///|
@@ -3979,7 +3984,7 @@ pub fn IMFMediaSource::get_event_checked(self : IMFMediaSource, dw_flags : UInt3
 ///|
 /// vtable[4]: `IMFMediaSource::BeginGetEvent`
 pub fn IMFMediaSource::begin_get_event(self : IMFMediaSource, p_callback : UInt64, punk_state : UInt64) -> Int32 {
-  self.ptr.call2(4, p_callback, punk_state)
+  self.0.call2(4, p_callback, punk_state)
 }
 
 ///|
@@ -3991,7 +3996,7 @@ pub fn IMFMediaSource::begin_get_event_checked(self : IMFMediaSource, p_callback
 ///|
 /// vtable[5]: `IMFMediaSource::EndGetEvent`
 pub fn IMFMediaSource::end_get_event(self : IMFMediaSource, p_result : UInt64, pp_event : UInt64) -> Int32 {
-  self.ptr.call2(5, p_result, pp_event)
+  self.0.call2(5, p_result, pp_event)
 }
 
 ///|
@@ -4006,7 +4011,7 @@ pub fn IMFMediaSource::end_get_event_checked(self : IMFMediaSource, p_result : U
 ///|
 /// vtable[6]: `IMFMediaSource::QueueEvent`
 pub fn IMFMediaSource::queue_event(self : IMFMediaSource, met : UInt32, guid_extended_type : UInt64, hr_status : Int32, pv_value : UInt64) -> Int32 {
-  self.ptr.call4(6, met.to_uint64(), guid_extended_type, hr_status.to_int64().reinterpret_as_uint64(), pv_value)
+  self.0.call4(6, met.to_uint64(), guid_extended_type, hr_status.to_int64().reinterpret_as_uint64(), pv_value)
 }
 
 ///|
@@ -4020,7 +4025,7 @@ pub fn IMFMediaSource::queue_event_checked(self : IMFMediaSource, met : UInt32, 
 /// Retrieves the characteristics of the media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nf-mfidl-imfmediasource-getcharacteristics>
 pub fn IMFMediaSource::get_characteristics(self : IMFMediaSource, pdw_characteristics : UInt64) -> Int32 {
-  self.ptr.call1(7, pdw_characteristics)
+  self.0.call1(7, pdw_characteristics)
 }
 
 ///|
@@ -4037,7 +4042,7 @@ pub fn IMFMediaSource::get_characteristics_checked(self : IMFMediaSource) -> UIn
 /// Retrieves a copy of the media source's presentation descriptor. Applications use the presentation descriptor to select streams and to get information about the source content.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nf-mfidl-imfmediasource-createpresentationdescriptor>
 pub fn IMFMediaSource::create_presentation_descriptor(self : IMFMediaSource, pp_presentation_descriptor : UInt64) -> Int32 {
-  self.ptr.call1(8, pp_presentation_descriptor)
+  self.0.call1(8, pp_presentation_descriptor)
 }
 
 ///|
@@ -4054,7 +4059,7 @@ pub fn IMFMediaSource::create_presentation_descriptor_checked(self : IMFMediaSou
 /// Starts, seeks, or restarts the media source by specifying where to start playback.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nf-mfidl-imfmediasource-start>
 pub fn IMFMediaSource::start(self : IMFMediaSource, p_presentation_descriptor : UInt64, pguid_time_format : UInt64, pvar_start_position : UInt64) -> Int32 {
-  self.ptr.call3(9, p_presentation_descriptor, pguid_time_format, pvar_start_position)
+  self.0.call3(9, p_presentation_descriptor, pguid_time_format, pvar_start_position)
 }
 
 ///|
@@ -4068,7 +4073,7 @@ pub fn IMFMediaSource::start_checked(self : IMFMediaSource, p_presentation_descr
 /// Stops all active streams in the media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nf-mfidl-imfmediasource-stop>
 pub fn IMFMediaSource::stop(self : IMFMediaSource) -> Int32 {
-  self.ptr.call0(10)
+  self.0.call0(10)
 }
 
 ///|
@@ -4082,7 +4087,7 @@ pub fn IMFMediaSource::stop_checked(self : IMFMediaSource) -> Unit raise @Win32R
 /// Pauses all active streams in the media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nf-mfidl-imfmediasource-pause>
 pub fn IMFMediaSource::pause(self : IMFMediaSource) -> Int32 {
-  self.ptr.call0(11)
+  self.0.call0(11)
 }
 
 ///|
@@ -4096,7 +4101,7 @@ pub fn IMFMediaSource::pause_checked(self : IMFMediaSource) -> Unit raise @Win32
 /// Shuts down the media source and releases the resources it is using.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfidl/nf-mfidl-imfmediasource-shutdown>
 pub fn IMFMediaSource::shutdown(self : IMFMediaSource) -> Int32 {
-  self.ptr.call0(12)
+  self.0.call0(12)
 }
 
 ///|
@@ -4104,6 +4109,9 @@ pub fn IMFMediaSource::shutdown(self : IMFMediaSource) -> Int32 {
 pub fn IMFMediaSource::shutdown_checked(self : IMFMediaSource) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.shutdown())
 }
+
+///|
+pub extend IMFMediaSource with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFMediaType` = `{44ae0fa8-ea31-4109-8d2e-4cae4997c555}`.
@@ -4127,21 +4135,19 @@ pub fn iid_imf_media_type() -> @Win32Runtime.Guid {
 /// COM interface `IMFMediaType` (inherits `IMFAttributes`).
 /// Represents a description of a media format.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nn-mfobjects-imfmediatype>
-pub struct IMFMediaType {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFMediaType(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFMediaType` (no QueryInterface).
 pub fn IMFMediaType::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFMediaType {
-  { ptr, }
+  IMFMediaType(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFMediaType::from_raw(raw : UInt64) -> IMFMediaType? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFMediaType(ptr))
     None => None
   }
 }
@@ -4149,19 +4155,19 @@ pub fn IMFMediaType::from_raw(raw : UInt64) -> IMFMediaType? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFMediaType::as_com_ptr(self : IMFMediaType) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFMediaType::raw_ptr(self : IMFMediaType) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFMediaType::release(self : IMFMediaType) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4173,7 +4179,7 @@ pub fn IMFMediaType::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFMediaType`.
 pub fn IMFMediaType::query(obj : @Win32Runtime.ComPtr) -> IMFMediaType raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFMediaType::iid()) }
+  IMFMediaType(obj.query_interface(IMFMediaType::iid()))
 }
 
 ///|
@@ -4202,36 +4208,36 @@ pub impl @Win32Runtime.IsComInterface for IMFMediaType with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFMediaType with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFMediaType with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFMediaType::query_interface(self : IMFMediaType, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFMediaType::cast(self : IMFMediaType) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::query_as(self : IMFMediaType) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::cast_as(self : IMFMediaType) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4239,19 +4245,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::cast_as(self : IMFMediaTy
 ///|
 /// Upcast `IMFMediaType` to its base interface `IMFAttributes` (increments refcount).
 pub fn IMFMediaType::to_imf_attributes(self : IMFMediaType) -> IMFAttributes {
-  IMFAttributes::from_com_ptr(self.ptr.clone())
+  IMFAttributes::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IMFMediaType::QueryInterface`
 pub fn IMFMediaType::query_interface_v0(self : IMFMediaType, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFMediaType::AddRef`
 pub fn IMFMediaType::add_ref(self : IMFMediaType) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFMediaType::release()
@@ -4259,7 +4265,7 @@ pub fn IMFMediaType::add_ref(self : IMFMediaType) -> UInt32 {
 ///|
 /// vtable[3]: `IMFMediaType::GetItem`
 pub fn IMFMediaType::get_item(self : IMFMediaType, guid_key : UInt64, p_value : UInt64) -> Int32 {
-  self.ptr.call2(3, guid_key, p_value)
+  self.0.call2(3, guid_key, p_value)
 }
 
 ///|
@@ -4271,7 +4277,7 @@ pub fn IMFMediaType::get_item_checked(self : IMFMediaType, guid_key : UInt64, p_
 ///|
 /// vtable[4]: `IMFMediaType::GetItemType`
 pub fn IMFMediaType::get_item_type(self : IMFMediaType, guid_key : UInt64, p_type : UInt64) -> Int32 {
-  self.ptr.call2(4, guid_key, p_type)
+  self.0.call2(4, guid_key, p_type)
 }
 
 ///|
@@ -4286,7 +4292,7 @@ pub fn IMFMediaType::get_item_type_checked(self : IMFMediaType, guid_key : UInt6
 ///|
 /// vtable[5]: `IMFMediaType::CompareItem`
 pub fn IMFMediaType::compare_item(self : IMFMediaType, guid_key : UInt64, value : UInt64, pb_result : UInt64) -> Int32 {
-  self.ptr.call3(5, guid_key, value, pb_result)
+  self.0.call3(5, guid_key, value, pb_result)
 }
 
 ///|
@@ -4301,7 +4307,7 @@ pub fn IMFMediaType::compare_item_checked(self : IMFMediaType, guid_key : UInt64
 ///|
 /// vtable[6]: `IMFMediaType::Compare`
 pub fn IMFMediaType::compare(self : IMFMediaType, p_theirs : UInt64, match_type : Int32, pb_result : UInt64) -> Int32 {
-  self.ptr.call3(6, p_theirs, match_type.to_int64().reinterpret_as_uint64(), pb_result)
+  self.0.call3(6, p_theirs, match_type.to_int64().reinterpret_as_uint64(), pb_result)
 }
 
 ///|
@@ -4317,7 +4323,7 @@ pub fn IMFMediaType::compare_checked(self : IMFMediaType, p_theirs : IMFAttribut
 ///|
 /// vtable[7]: `IMFMediaType::GetUINT32`
 pub fn IMFMediaType::get_uint32(self : IMFMediaType, guid_key : UInt64, pun_value : UInt64) -> Int32 {
-  self.ptr.call2(7, guid_key, pun_value)
+  self.0.call2(7, guid_key, pun_value)
 }
 
 ///|
@@ -4332,7 +4338,7 @@ pub fn IMFMediaType::get_uint32_checked(self : IMFMediaType, guid_key : UInt64) 
 ///|
 /// vtable[8]: `IMFMediaType::GetUINT64`
 pub fn IMFMediaType::get_uint64(self : IMFMediaType, guid_key : UInt64, pun_value : UInt64) -> Int32 {
-  self.ptr.call2(8, guid_key, pun_value)
+  self.0.call2(8, guid_key, pun_value)
 }
 
 ///|
@@ -4347,7 +4353,7 @@ pub fn IMFMediaType::get_uint64_checked(self : IMFMediaType, guid_key : UInt64) 
 ///|
 /// vtable[9]: `IMFMediaType::GetDouble`
 pub fn IMFMediaType::get_double(self : IMFMediaType, guid_key : UInt64, pf_value : UInt64) -> Int32 {
-  self.ptr.call2(9, guid_key, pf_value)
+  self.0.call2(9, guid_key, pf_value)
 }
 
 ///|
@@ -4362,7 +4368,7 @@ pub fn IMFMediaType::get_double_checked(self : IMFMediaType, guid_key : UInt64) 
 ///|
 /// vtable[10]: `IMFMediaType::GetGUID`
 pub fn IMFMediaType::get_guid(self : IMFMediaType, guid_key : UInt64, pguid_value : UInt64) -> Int32 {
-  self.ptr.call2(10, guid_key, pguid_value)
+  self.0.call2(10, guid_key, pguid_value)
 }
 
 ///|
@@ -4374,7 +4380,7 @@ pub fn IMFMediaType::get_guid_checked(self : IMFMediaType, guid_key : UInt64, pg
 ///|
 /// vtable[11]: `IMFMediaType::GetStringLength`
 pub fn IMFMediaType::get_string_length(self : IMFMediaType, guid_key : UInt64, pcch_length : UInt64) -> Int32 {
-  self.ptr.call2(11, guid_key, pcch_length)
+  self.0.call2(11, guid_key, pcch_length)
 }
 
 ///|
@@ -4389,7 +4395,7 @@ pub fn IMFMediaType::get_string_length_checked(self : IMFMediaType, guid_key : U
 ///|
 /// vtable[12]: `IMFMediaType::GetString`
 pub fn IMFMediaType::get_string(self : IMFMediaType, guid_key : UInt64, pwsz_value : UInt64, cch_buf_size : UInt32, pcch_length : UInt64) -> Int32 {
-  self.ptr.call4(12, guid_key, pwsz_value, cch_buf_size.to_uint64(), pcch_length)
+  self.0.call4(12, guid_key, pwsz_value, cch_buf_size.to_uint64(), pcch_length)
 }
 
 ///|
@@ -4401,7 +4407,7 @@ pub fn IMFMediaType::get_string_checked(self : IMFMediaType, guid_key : UInt64, 
 ///|
 /// vtable[13]: `IMFMediaType::GetAllocatedString`
 pub fn IMFMediaType::get_allocated_string(self : IMFMediaType, guid_key : UInt64, ppwsz_value : UInt64, pcch_length : UInt64) -> Int32 {
-  self.ptr.call3(13, guid_key, ppwsz_value, pcch_length)
+  self.0.call3(13, guid_key, ppwsz_value, pcch_length)
 }
 
 ///|
@@ -4416,7 +4422,7 @@ pub fn IMFMediaType::get_allocated_string_checked(self : IMFMediaType, guid_key 
 ///|
 /// vtable[14]: `IMFMediaType::GetBlobSize`
 pub fn IMFMediaType::get_blob_size(self : IMFMediaType, guid_key : UInt64, pcb_blob_size : UInt64) -> Int32 {
-  self.ptr.call2(14, guid_key, pcb_blob_size)
+  self.0.call2(14, guid_key, pcb_blob_size)
 }
 
 ///|
@@ -4431,7 +4437,7 @@ pub fn IMFMediaType::get_blob_size_checked(self : IMFMediaType, guid_key : UInt6
 ///|
 /// vtable[15]: `IMFMediaType::GetBlob`
 pub fn IMFMediaType::get_blob(self : IMFMediaType, guid_key : UInt64, p_buf : UInt64, cb_buf_size : UInt32, pcb_blob_size : UInt64) -> Int32 {
-  self.ptr.call4(15, guid_key, p_buf, cb_buf_size.to_uint64(), pcb_blob_size)
+  self.0.call4(15, guid_key, p_buf, cb_buf_size.to_uint64(), pcb_blob_size)
 }
 
 ///|
@@ -4443,7 +4449,7 @@ pub fn IMFMediaType::get_blob_checked(self : IMFMediaType, guid_key : UInt64, p_
 ///|
 /// vtable[16]: `IMFMediaType::GetAllocatedBlob`
 pub fn IMFMediaType::get_allocated_blob(self : IMFMediaType, guid_key : UInt64, pp_buf : UInt64, pcb_size : UInt64) -> Int32 {
-  self.ptr.call3(16, guid_key, pp_buf, pcb_size)
+  self.0.call3(16, guid_key, pp_buf, pcb_size)
 }
 
 ///|
@@ -4458,7 +4464,7 @@ pub fn IMFMediaType::get_allocated_blob_checked(self : IMFMediaType, guid_key : 
 ///|
 /// vtable[17]: `IMFMediaType::GetUnknown`
 pub fn IMFMediaType::get_unknown(self : IMFMediaType, guid_key : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(17, guid_key, riid, ppv)
+  self.0.call3(17, guid_key, riid, ppv)
 }
 
 ///|
@@ -4473,7 +4479,7 @@ pub fn IMFMediaType::get_unknown_checked(self : IMFMediaType, guid_key : UInt64,
 ///|
 /// vtable[18]: `IMFMediaType::SetItem`
 pub fn IMFMediaType::set_item(self : IMFMediaType, guid_key : UInt64, value : UInt64) -> Int32 {
-  self.ptr.call2(18, guid_key, value)
+  self.0.call2(18, guid_key, value)
 }
 
 ///|
@@ -4485,7 +4491,7 @@ pub fn IMFMediaType::set_item_checked(self : IMFMediaType, guid_key : UInt64, va
 ///|
 /// vtable[19]: `IMFMediaType::DeleteItem`
 pub fn IMFMediaType::delete_item(self : IMFMediaType, guid_key : UInt64) -> Int32 {
-  self.ptr.call1(19, guid_key)
+  self.0.call1(19, guid_key)
 }
 
 ///|
@@ -4497,7 +4503,7 @@ pub fn IMFMediaType::delete_item_checked(self : IMFMediaType, guid_key : UInt64)
 ///|
 /// vtable[20]: `IMFMediaType::DeleteAllItems`
 pub fn IMFMediaType::delete_all_items(self : IMFMediaType) -> Int32 {
-  self.ptr.call0(20)
+  self.0.call0(20)
 }
 
 ///|
@@ -4509,7 +4515,7 @@ pub fn IMFMediaType::delete_all_items_checked(self : IMFMediaType) -> Unit raise
 ///|
 /// vtable[21]: `IMFMediaType::SetUINT32`
 pub fn IMFMediaType::set_uint32(self : IMFMediaType, guid_key : UInt64, un_value : UInt32) -> Int32 {
-  self.ptr.call2(21, guid_key, un_value.to_uint64())
+  self.0.call2(21, guid_key, un_value.to_uint64())
 }
 
 ///|
@@ -4521,7 +4527,7 @@ pub fn IMFMediaType::set_uint32_checked(self : IMFMediaType, guid_key : UInt64, 
 ///|
 /// vtable[22]: `IMFMediaType::SetUINT64`
 pub fn IMFMediaType::set_uint64(self : IMFMediaType, guid_key : UInt64, un_value : UInt64) -> Int32 {
-  self.ptr.call2(22, guid_key, un_value)
+  self.0.call2(22, guid_key, un_value)
 }
 
 ///|
@@ -4533,7 +4539,7 @@ pub fn IMFMediaType::set_uint64_checked(self : IMFMediaType, guid_key : UInt64, 
 ///|
 /// vtable[23]: `IMFMediaType::SetDouble`
 pub fn IMFMediaType::set_double(self : IMFMediaType, guid_key : UInt64, f_value : Double) -> Int32 {
-  self.ptr.callf_i64(23, guid_key, @Win32Runtime.f64_arg(f_value), 0UL, 0UL, 0UL, 0UL, 2).to_int()
+  self.0.callf_i64(23, guid_key, @Win32Runtime.f64_arg(f_value), 0UL, 0UL, 0UL, 0UL, 2).to_int()
 }
 
 ///|
@@ -4545,7 +4551,7 @@ pub fn IMFMediaType::set_double_checked(self : IMFMediaType, guid_key : UInt64, 
 ///|
 /// vtable[24]: `IMFMediaType::SetGUID`
 pub fn IMFMediaType::set_guid(self : IMFMediaType, guid_key : UInt64, guid_value : UInt64) -> Int32 {
-  self.ptr.call2(24, guid_key, guid_value)
+  self.0.call2(24, guid_key, guid_value)
 }
 
 ///|
@@ -4557,7 +4563,7 @@ pub fn IMFMediaType::set_guid_checked(self : IMFMediaType, guid_key : UInt64, gu
 ///|
 /// vtable[25]: `IMFMediaType::SetString`
 pub fn IMFMediaType::set_string(self : IMFMediaType, guid_key : UInt64, wsz_value : UInt64) -> Int32 {
-  self.ptr.call2(25, guid_key, wsz_value)
+  self.0.call2(25, guid_key, wsz_value)
 }
 
 ///|
@@ -4571,7 +4577,7 @@ pub fn IMFMediaType::set_string_checked(self : IMFMediaType, guid_key : UInt64, 
 ///|
 /// vtable[26]: `IMFMediaType::SetBlob`
 pub fn IMFMediaType::set_blob(self : IMFMediaType, guid_key : UInt64, p_buf : UInt64, cb_buf_size : UInt32) -> Int32 {
-  self.ptr.call3(26, guid_key, p_buf, cb_buf_size.to_uint64())
+  self.0.call3(26, guid_key, p_buf, cb_buf_size.to_uint64())
 }
 
 ///|
@@ -4583,7 +4589,7 @@ pub fn IMFMediaType::set_blob_checked(self : IMFMediaType, guid_key : UInt64, p_
 ///|
 /// vtable[27]: `IMFMediaType::SetUnknown`
 pub fn IMFMediaType::set_unknown(self : IMFMediaType, guid_key : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(27, guid_key, p_unknown)
+  self.0.call2(27, guid_key, p_unknown)
 }
 
 ///|
@@ -4595,7 +4601,7 @@ pub fn IMFMediaType::set_unknown_checked(self : IMFMediaType, guid_key : UInt64,
 ///|
 /// vtable[28]: `IMFMediaType::LockStore`
 pub fn IMFMediaType::lock_store(self : IMFMediaType) -> Int32 {
-  self.ptr.call0(28)
+  self.0.call0(28)
 }
 
 ///|
@@ -4607,7 +4613,7 @@ pub fn IMFMediaType::lock_store_checked(self : IMFMediaType) -> Unit raise @Win3
 ///|
 /// vtable[29]: `IMFMediaType::UnlockStore`
 pub fn IMFMediaType::unlock_store(self : IMFMediaType) -> Int32 {
-  self.ptr.call0(29)
+  self.0.call0(29)
 }
 
 ///|
@@ -4619,7 +4625,7 @@ pub fn IMFMediaType::unlock_store_checked(self : IMFMediaType) -> Unit raise @Wi
 ///|
 /// vtable[30]: `IMFMediaType::GetCount`
 pub fn IMFMediaType::get_count(self : IMFMediaType, pc_items : UInt64) -> Int32 {
-  self.ptr.call1(30, pc_items)
+  self.0.call1(30, pc_items)
 }
 
 ///|
@@ -4634,7 +4640,7 @@ pub fn IMFMediaType::get_count_checked(self : IMFMediaType) -> UInt32 raise @Win
 ///|
 /// vtable[31]: `IMFMediaType::GetItemByIndex`
 pub fn IMFMediaType::get_item_by_index(self : IMFMediaType, un_index : UInt32, pguid_key : UInt64, p_value : UInt64) -> Int32 {
-  self.ptr.call3(31, un_index.to_uint64(), pguid_key, p_value)
+  self.0.call3(31, un_index.to_uint64(), pguid_key, p_value)
 }
 
 ///|
@@ -4646,7 +4652,7 @@ pub fn IMFMediaType::get_item_by_index_checked(self : IMFMediaType, un_index : U
 ///|
 /// vtable[32]: `IMFMediaType::CopyAllItems`
 pub fn IMFMediaType::copy_all_items(self : IMFMediaType, p_dest : UInt64) -> Int32 {
-  self.ptr.call1(32, p_dest)
+  self.0.call1(32, p_dest)
 }
 
 ///|
@@ -4661,7 +4667,7 @@ pub fn IMFMediaType::copy_all_items_checked(self : IMFMediaType, p_dest : IMFAtt
 /// Gets the major type of the format.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediatype-getmajortype>
 pub fn IMFMediaType::get_major_type(self : IMFMediaType, pguid_major_type : UInt64) -> Int32 {
-  self.ptr.call1(33, pguid_major_type)
+  self.0.call1(33, pguid_major_type)
 }
 
 ///|
@@ -4675,7 +4681,7 @@ pub fn IMFMediaType::get_major_type_checked(self : IMFMediaType, pguid_major_typ
 /// Queries whether the media type is a temporally compressed format.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediatype-iscompressedformat>
 pub fn IMFMediaType::is_compressed_format(self : IMFMediaType, pf_compressed : UInt64) -> Int32 {
-  self.ptr.call1(34, pf_compressed)
+  self.0.call1(34, pf_compressed)
 }
 
 ///|
@@ -4692,7 +4698,7 @@ pub fn IMFMediaType::is_compressed_format_checked(self : IMFMediaType) -> Bool r
 /// Compares two media types and determines whether they are identical. If they are not identical, the method indicates how the two formats differ.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfmediatype-isequal>
 pub fn IMFMediaType::is_equal(self : IMFMediaType, p_i_media_type : UInt64, pdw_flags : UInt64) -> Int32 {
-  self.ptr.call2(35, p_i_media_type, pdw_flags)
+  self.0.call2(35, p_i_media_type, pdw_flags)
 }
 
 ///|
@@ -4712,7 +4718,7 @@ pub fn IMFMediaType::is_equal_checked(self : IMFMediaType, p_i_media_type : IMFM
 /// `guid_representation`: `Guid` by value (16 bytes, passed as a pointer to a fresh copy).
 pub fn IMFMediaType::get_representation(self : IMFMediaType, guid_representation : Bytes, ppv_representation : UInt64) -> Int32 {
   let guid_representation_copy = @Win32Runtime.struct_copy(guid_representation, 16)
-  let result = self.ptr.call2(36, @Win32Runtime.bytes_ptr(guid_representation_copy), ppv_representation)
+  let result = self.0.call2(36, @Win32Runtime.bytes_ptr(guid_representation_copy), ppv_representation)
   @Win32Runtime.keep_alive(guid_representation_copy)
   result
 }
@@ -4733,7 +4739,7 @@ pub fn IMFMediaType::get_representation_checked(self : IMFMediaType, guid_repres
 /// `guid_representation`: `Guid` by value (16 bytes, passed as a pointer to a fresh copy).
 pub fn IMFMediaType::free_representation(self : IMFMediaType, guid_representation : Bytes, pv_representation : UInt64) -> Int32 {
   let guid_representation_copy = @Win32Runtime.struct_copy(guid_representation, 16)
-  let result = self.ptr.call2(37, @Win32Runtime.bytes_ptr(guid_representation_copy), pv_representation)
+  let result = self.0.call2(37, @Win32Runtime.bytes_ptr(guid_representation_copy), pv_representation)
   @Win32Runtime.keep_alive(guid_representation_copy)
   result
 }
@@ -4743,6 +4749,9 @@ pub fn IMFMediaType::free_representation(self : IMFMediaType, guid_representatio
 pub fn IMFMediaType::free_representation_checked(self : IMFMediaType, guid_representation : Bytes, pv_representation : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.free_representation(guid_representation, pv_representation))
 }
+
+///|
+pub extend IMFMediaType with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFSample` = `{c40a00f2-b93a-4d80-ae8c-5a1c634f58e4}`.
@@ -4766,21 +4775,19 @@ pub fn iid_imf_sample() -> @Win32Runtime.Guid {
 /// COM interface `IMFSample` (inherits `IMFAttributes`).
 /// Represents a media sample, which is a container object for media data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nn-mfobjects-imfsample>
-pub struct IMFSample {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFSample(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFSample` (no QueryInterface).
 pub fn IMFSample::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFSample {
-  { ptr, }
+  IMFSample(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFSample::from_raw(raw : UInt64) -> IMFSample? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFSample(ptr))
     None => None
   }
 }
@@ -4788,19 +4795,19 @@ pub fn IMFSample::from_raw(raw : UInt64) -> IMFSample? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFSample::as_com_ptr(self : IMFSample) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFSample::raw_ptr(self : IMFSample) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFSample::release(self : IMFSample) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4812,7 +4819,7 @@ pub fn IMFSample::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFSample`.
 pub fn IMFSample::query(obj : @Win32Runtime.ComPtr) -> IMFSample raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFSample::iid()) }
+  IMFSample(obj.query_interface(IMFSample::iid()))
 }
 
 ///|
@@ -4841,36 +4848,36 @@ pub impl @Win32Runtime.IsComInterface for IMFSample with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFSample with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFSample with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFSample::query_interface(self : IMFSample, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFSample::cast(self : IMFSample) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFSample::query_as(self : IMFSample) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFSample::cast_as(self : IMFSample) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4878,19 +4885,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFSample::cast_as(self : IMFSample) ->
 ///|
 /// Upcast `IMFSample` to its base interface `IMFAttributes` (increments refcount).
 pub fn IMFSample::to_imf_attributes(self : IMFSample) -> IMFAttributes {
-  IMFAttributes::from_com_ptr(self.ptr.clone())
+  IMFAttributes::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IMFSample::QueryInterface`
 pub fn IMFSample::query_interface_v0(self : IMFSample, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFSample::AddRef`
 pub fn IMFSample::add_ref(self : IMFSample) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFSample::release()
@@ -4898,7 +4905,7 @@ pub fn IMFSample::add_ref(self : IMFSample) -> UInt32 {
 ///|
 /// vtable[3]: `IMFSample::GetItem`
 pub fn IMFSample::get_item(self : IMFSample, guid_key : UInt64, p_value : UInt64) -> Int32 {
-  self.ptr.call2(3, guid_key, p_value)
+  self.0.call2(3, guid_key, p_value)
 }
 
 ///|
@@ -4910,7 +4917,7 @@ pub fn IMFSample::get_item_checked(self : IMFSample, guid_key : UInt64, p_value?
 ///|
 /// vtable[4]: `IMFSample::GetItemType`
 pub fn IMFSample::get_item_type(self : IMFSample, guid_key : UInt64, p_type : UInt64) -> Int32 {
-  self.ptr.call2(4, guid_key, p_type)
+  self.0.call2(4, guid_key, p_type)
 }
 
 ///|
@@ -4925,7 +4932,7 @@ pub fn IMFSample::get_item_type_checked(self : IMFSample, guid_key : UInt64) -> 
 ///|
 /// vtable[5]: `IMFSample::CompareItem`
 pub fn IMFSample::compare_item(self : IMFSample, guid_key : UInt64, value : UInt64, pb_result : UInt64) -> Int32 {
-  self.ptr.call3(5, guid_key, value, pb_result)
+  self.0.call3(5, guid_key, value, pb_result)
 }
 
 ///|
@@ -4940,7 +4947,7 @@ pub fn IMFSample::compare_item_checked(self : IMFSample, guid_key : UInt64, valu
 ///|
 /// vtable[6]: `IMFSample::Compare`
 pub fn IMFSample::compare(self : IMFSample, p_theirs : UInt64, match_type : Int32, pb_result : UInt64) -> Int32 {
-  self.ptr.call3(6, p_theirs, match_type.to_int64().reinterpret_as_uint64(), pb_result)
+  self.0.call3(6, p_theirs, match_type.to_int64().reinterpret_as_uint64(), pb_result)
 }
 
 ///|
@@ -4956,7 +4963,7 @@ pub fn IMFSample::compare_checked(self : IMFSample, p_theirs : IMFAttributes, ma
 ///|
 /// vtable[7]: `IMFSample::GetUINT32`
 pub fn IMFSample::get_uint32(self : IMFSample, guid_key : UInt64, pun_value : UInt64) -> Int32 {
-  self.ptr.call2(7, guid_key, pun_value)
+  self.0.call2(7, guid_key, pun_value)
 }
 
 ///|
@@ -4971,7 +4978,7 @@ pub fn IMFSample::get_uint32_checked(self : IMFSample, guid_key : UInt64) -> UIn
 ///|
 /// vtable[8]: `IMFSample::GetUINT64`
 pub fn IMFSample::get_uint64(self : IMFSample, guid_key : UInt64, pun_value : UInt64) -> Int32 {
-  self.ptr.call2(8, guid_key, pun_value)
+  self.0.call2(8, guid_key, pun_value)
 }
 
 ///|
@@ -4986,7 +4993,7 @@ pub fn IMFSample::get_uint64_checked(self : IMFSample, guid_key : UInt64) -> UIn
 ///|
 /// vtable[9]: `IMFSample::GetDouble`
 pub fn IMFSample::get_double(self : IMFSample, guid_key : UInt64, pf_value : UInt64) -> Int32 {
-  self.ptr.call2(9, guid_key, pf_value)
+  self.0.call2(9, guid_key, pf_value)
 }
 
 ///|
@@ -5001,7 +5008,7 @@ pub fn IMFSample::get_double_checked(self : IMFSample, guid_key : UInt64) -> Dou
 ///|
 /// vtable[10]: `IMFSample::GetGUID`
 pub fn IMFSample::get_guid(self : IMFSample, guid_key : UInt64, pguid_value : UInt64) -> Int32 {
-  self.ptr.call2(10, guid_key, pguid_value)
+  self.0.call2(10, guid_key, pguid_value)
 }
 
 ///|
@@ -5013,7 +5020,7 @@ pub fn IMFSample::get_guid_checked(self : IMFSample, guid_key : UInt64, pguid_va
 ///|
 /// vtable[11]: `IMFSample::GetStringLength`
 pub fn IMFSample::get_string_length(self : IMFSample, guid_key : UInt64, pcch_length : UInt64) -> Int32 {
-  self.ptr.call2(11, guid_key, pcch_length)
+  self.0.call2(11, guid_key, pcch_length)
 }
 
 ///|
@@ -5028,7 +5035,7 @@ pub fn IMFSample::get_string_length_checked(self : IMFSample, guid_key : UInt64)
 ///|
 /// vtable[12]: `IMFSample::GetString`
 pub fn IMFSample::get_string(self : IMFSample, guid_key : UInt64, pwsz_value : UInt64, cch_buf_size : UInt32, pcch_length : UInt64) -> Int32 {
-  self.ptr.call4(12, guid_key, pwsz_value, cch_buf_size.to_uint64(), pcch_length)
+  self.0.call4(12, guid_key, pwsz_value, cch_buf_size.to_uint64(), pcch_length)
 }
 
 ///|
@@ -5040,7 +5047,7 @@ pub fn IMFSample::get_string_checked(self : IMFSample, guid_key : UInt64, pwsz_v
 ///|
 /// vtable[13]: `IMFSample::GetAllocatedString`
 pub fn IMFSample::get_allocated_string(self : IMFSample, guid_key : UInt64, ppwsz_value : UInt64, pcch_length : UInt64) -> Int32 {
-  self.ptr.call3(13, guid_key, ppwsz_value, pcch_length)
+  self.0.call3(13, guid_key, ppwsz_value, pcch_length)
 }
 
 ///|
@@ -5055,7 +5062,7 @@ pub fn IMFSample::get_allocated_string_checked(self : IMFSample, guid_key : UInt
 ///|
 /// vtable[14]: `IMFSample::GetBlobSize`
 pub fn IMFSample::get_blob_size(self : IMFSample, guid_key : UInt64, pcb_blob_size : UInt64) -> Int32 {
-  self.ptr.call2(14, guid_key, pcb_blob_size)
+  self.0.call2(14, guid_key, pcb_blob_size)
 }
 
 ///|
@@ -5070,7 +5077,7 @@ pub fn IMFSample::get_blob_size_checked(self : IMFSample, guid_key : UInt64) -> 
 ///|
 /// vtable[15]: `IMFSample::GetBlob`
 pub fn IMFSample::get_blob(self : IMFSample, guid_key : UInt64, p_buf : UInt64, cb_buf_size : UInt32, pcb_blob_size : UInt64) -> Int32 {
-  self.ptr.call4(15, guid_key, p_buf, cb_buf_size.to_uint64(), pcb_blob_size)
+  self.0.call4(15, guid_key, p_buf, cb_buf_size.to_uint64(), pcb_blob_size)
 }
 
 ///|
@@ -5082,7 +5089,7 @@ pub fn IMFSample::get_blob_checked(self : IMFSample, guid_key : UInt64, p_buf : 
 ///|
 /// vtable[16]: `IMFSample::GetAllocatedBlob`
 pub fn IMFSample::get_allocated_blob(self : IMFSample, guid_key : UInt64, pp_buf : UInt64, pcb_size : UInt64) -> Int32 {
-  self.ptr.call3(16, guid_key, pp_buf, pcb_size)
+  self.0.call3(16, guid_key, pp_buf, pcb_size)
 }
 
 ///|
@@ -5097,7 +5104,7 @@ pub fn IMFSample::get_allocated_blob_checked(self : IMFSample, guid_key : UInt64
 ///|
 /// vtable[17]: `IMFSample::GetUnknown`
 pub fn IMFSample::get_unknown(self : IMFSample, guid_key : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(17, guid_key, riid, ppv)
+  self.0.call3(17, guid_key, riid, ppv)
 }
 
 ///|
@@ -5112,7 +5119,7 @@ pub fn IMFSample::get_unknown_checked(self : IMFSample, guid_key : UInt64, riid 
 ///|
 /// vtable[18]: `IMFSample::SetItem`
 pub fn IMFSample::set_item(self : IMFSample, guid_key : UInt64, value : UInt64) -> Int32 {
-  self.ptr.call2(18, guid_key, value)
+  self.0.call2(18, guid_key, value)
 }
 
 ///|
@@ -5124,7 +5131,7 @@ pub fn IMFSample::set_item_checked(self : IMFSample, guid_key : UInt64, value : 
 ///|
 /// vtable[19]: `IMFSample::DeleteItem`
 pub fn IMFSample::delete_item(self : IMFSample, guid_key : UInt64) -> Int32 {
-  self.ptr.call1(19, guid_key)
+  self.0.call1(19, guid_key)
 }
 
 ///|
@@ -5136,7 +5143,7 @@ pub fn IMFSample::delete_item_checked(self : IMFSample, guid_key : UInt64) -> Un
 ///|
 /// vtable[20]: `IMFSample::DeleteAllItems`
 pub fn IMFSample::delete_all_items(self : IMFSample) -> Int32 {
-  self.ptr.call0(20)
+  self.0.call0(20)
 }
 
 ///|
@@ -5148,7 +5155,7 @@ pub fn IMFSample::delete_all_items_checked(self : IMFSample) -> Unit raise @Win3
 ///|
 /// vtable[21]: `IMFSample::SetUINT32`
 pub fn IMFSample::set_uint32(self : IMFSample, guid_key : UInt64, un_value : UInt32) -> Int32 {
-  self.ptr.call2(21, guid_key, un_value.to_uint64())
+  self.0.call2(21, guid_key, un_value.to_uint64())
 }
 
 ///|
@@ -5160,7 +5167,7 @@ pub fn IMFSample::set_uint32_checked(self : IMFSample, guid_key : UInt64, un_val
 ///|
 /// vtable[22]: `IMFSample::SetUINT64`
 pub fn IMFSample::set_uint64(self : IMFSample, guid_key : UInt64, un_value : UInt64) -> Int32 {
-  self.ptr.call2(22, guid_key, un_value)
+  self.0.call2(22, guid_key, un_value)
 }
 
 ///|
@@ -5172,7 +5179,7 @@ pub fn IMFSample::set_uint64_checked(self : IMFSample, guid_key : UInt64, un_val
 ///|
 /// vtable[23]: `IMFSample::SetDouble`
 pub fn IMFSample::set_double(self : IMFSample, guid_key : UInt64, f_value : Double) -> Int32 {
-  self.ptr.callf_i64(23, guid_key, @Win32Runtime.f64_arg(f_value), 0UL, 0UL, 0UL, 0UL, 2).to_int()
+  self.0.callf_i64(23, guid_key, @Win32Runtime.f64_arg(f_value), 0UL, 0UL, 0UL, 0UL, 2).to_int()
 }
 
 ///|
@@ -5184,7 +5191,7 @@ pub fn IMFSample::set_double_checked(self : IMFSample, guid_key : UInt64, f_valu
 ///|
 /// vtable[24]: `IMFSample::SetGUID`
 pub fn IMFSample::set_guid(self : IMFSample, guid_key : UInt64, guid_value : UInt64) -> Int32 {
-  self.ptr.call2(24, guid_key, guid_value)
+  self.0.call2(24, guid_key, guid_value)
 }
 
 ///|
@@ -5196,7 +5203,7 @@ pub fn IMFSample::set_guid_checked(self : IMFSample, guid_key : UInt64, guid_val
 ///|
 /// vtable[25]: `IMFSample::SetString`
 pub fn IMFSample::set_string(self : IMFSample, guid_key : UInt64, wsz_value : UInt64) -> Int32 {
-  self.ptr.call2(25, guid_key, wsz_value)
+  self.0.call2(25, guid_key, wsz_value)
 }
 
 ///|
@@ -5210,7 +5217,7 @@ pub fn IMFSample::set_string_checked(self : IMFSample, guid_key : UInt64, wsz_va
 ///|
 /// vtable[26]: `IMFSample::SetBlob`
 pub fn IMFSample::set_blob(self : IMFSample, guid_key : UInt64, p_buf : UInt64, cb_buf_size : UInt32) -> Int32 {
-  self.ptr.call3(26, guid_key, p_buf, cb_buf_size.to_uint64())
+  self.0.call3(26, guid_key, p_buf, cb_buf_size.to_uint64())
 }
 
 ///|
@@ -5222,7 +5229,7 @@ pub fn IMFSample::set_blob_checked(self : IMFSample, guid_key : UInt64, p_buf : 
 ///|
 /// vtable[27]: `IMFSample::SetUnknown`
 pub fn IMFSample::set_unknown(self : IMFSample, guid_key : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(27, guid_key, p_unknown)
+  self.0.call2(27, guid_key, p_unknown)
 }
 
 ///|
@@ -5234,7 +5241,7 @@ pub fn IMFSample::set_unknown_checked(self : IMFSample, guid_key : UInt64, p_unk
 ///|
 /// vtable[28]: `IMFSample::LockStore`
 pub fn IMFSample::lock_store(self : IMFSample) -> Int32 {
-  self.ptr.call0(28)
+  self.0.call0(28)
 }
 
 ///|
@@ -5246,7 +5253,7 @@ pub fn IMFSample::lock_store_checked(self : IMFSample) -> Unit raise @Win32Runti
 ///|
 /// vtable[29]: `IMFSample::UnlockStore`
 pub fn IMFSample::unlock_store(self : IMFSample) -> Int32 {
-  self.ptr.call0(29)
+  self.0.call0(29)
 }
 
 ///|
@@ -5258,7 +5265,7 @@ pub fn IMFSample::unlock_store_checked(self : IMFSample) -> Unit raise @Win32Run
 ///|
 /// vtable[30]: `IMFSample::GetCount`
 pub fn IMFSample::get_count(self : IMFSample, pc_items : UInt64) -> Int32 {
-  self.ptr.call1(30, pc_items)
+  self.0.call1(30, pc_items)
 }
 
 ///|
@@ -5273,7 +5280,7 @@ pub fn IMFSample::get_count_checked(self : IMFSample) -> UInt32 raise @Win32Runt
 ///|
 /// vtable[31]: `IMFSample::GetItemByIndex`
 pub fn IMFSample::get_item_by_index(self : IMFSample, un_index : UInt32, pguid_key : UInt64, p_value : UInt64) -> Int32 {
-  self.ptr.call3(31, un_index.to_uint64(), pguid_key, p_value)
+  self.0.call3(31, un_index.to_uint64(), pguid_key, p_value)
 }
 
 ///|
@@ -5285,7 +5292,7 @@ pub fn IMFSample::get_item_by_index_checked(self : IMFSample, un_index : UInt32,
 ///|
 /// vtable[32]: `IMFSample::CopyAllItems`
 pub fn IMFSample::copy_all_items(self : IMFSample, p_dest : UInt64) -> Int32 {
-  self.ptr.call1(32, p_dest)
+  self.0.call1(32, p_dest)
 }
 
 ///|
@@ -5300,7 +5307,7 @@ pub fn IMFSample::copy_all_items_checked(self : IMFSample, p_dest : IMFAttribute
 /// Retrieves flags associated with the sample.Currently no flags are defined.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-getsampleflags>
 pub fn IMFSample::get_sample_flags(self : IMFSample, pdw_sample_flags : UInt64) -> Int32 {
-  self.ptr.call1(33, pdw_sample_flags)
+  self.0.call1(33, pdw_sample_flags)
 }
 
 ///|
@@ -5317,7 +5324,7 @@ pub fn IMFSample::get_sample_flags_checked(self : IMFSample) -> UInt32 raise @Wi
 /// Sets flags associated with the sample.Currently no flags are defined.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-setsampleflags>
 pub fn IMFSample::set_sample_flags(self : IMFSample, dw_sample_flags : UInt32) -> Int32 {
-  self.ptr.call1(34, dw_sample_flags.to_uint64())
+  self.0.call1(34, dw_sample_flags.to_uint64())
 }
 
 ///|
@@ -5331,7 +5338,7 @@ pub fn IMFSample::set_sample_flags_checked(self : IMFSample, dw_sample_flags : U
 /// Retrieves the presentation time of the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-getsampletime>
 pub fn IMFSample::get_sample_time(self : IMFSample, phns_sample_time : UInt64) -> Int32 {
-  self.ptr.call1(35, phns_sample_time)
+  self.0.call1(35, phns_sample_time)
 }
 
 ///|
@@ -5348,7 +5355,7 @@ pub fn IMFSample::get_sample_time_checked(self : IMFSample) -> Int64 raise @Win3
 /// Sets the presentation time of the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-setsampletime>
 pub fn IMFSample::set_sample_time(self : IMFSample, hns_sample_time : Int64) -> Int32 {
-  self.ptr.call1(36, hns_sample_time.reinterpret_as_uint64())
+  self.0.call1(36, hns_sample_time.reinterpret_as_uint64())
 }
 
 ///|
@@ -5362,7 +5369,7 @@ pub fn IMFSample::set_sample_time_checked(self : IMFSample, hns_sample_time : In
 /// Retrieves the duration of the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-getsampleduration>
 pub fn IMFSample::get_sample_duration(self : IMFSample, phns_sample_duration : UInt64) -> Int32 {
-  self.ptr.call1(37, phns_sample_duration)
+  self.0.call1(37, phns_sample_duration)
 }
 
 ///|
@@ -5379,7 +5386,7 @@ pub fn IMFSample::get_sample_duration_checked(self : IMFSample) -> Int64 raise @
 /// Sets the duration of the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-setsampleduration>
 pub fn IMFSample::set_sample_duration(self : IMFSample, hns_sample_duration : Int64) -> Int32 {
-  self.ptr.call1(38, hns_sample_duration.reinterpret_as_uint64())
+  self.0.call1(38, hns_sample_duration.reinterpret_as_uint64())
 }
 
 ///|
@@ -5393,7 +5400,7 @@ pub fn IMFSample::set_sample_duration_checked(self : IMFSample, hns_sample_durat
 /// Retrieves the number of buffers in the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-getbuffercount>
 pub fn IMFSample::get_buffer_count(self : IMFSample, pdw_buffer_count : UInt64) -> Int32 {
-  self.ptr.call1(39, pdw_buffer_count)
+  self.0.call1(39, pdw_buffer_count)
 }
 
 ///|
@@ -5410,7 +5417,7 @@ pub fn IMFSample::get_buffer_count_checked(self : IMFSample) -> UInt32 raise @Wi
 /// Gets a buffer from the sample, by index.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-getbufferbyindex>
 pub fn IMFSample::get_buffer_by_index(self : IMFSample, dw_index : UInt32, pp_buffer : UInt64) -> Int32 {
-  self.ptr.call2(40, dw_index.to_uint64(), pp_buffer)
+  self.0.call2(40, dw_index.to_uint64(), pp_buffer)
 }
 
 ///|
@@ -5427,7 +5434,7 @@ pub fn IMFSample::get_buffer_by_index_checked(self : IMFSample, dw_index : UInt3
 /// Converts a sample with multiple buffers into a sample with a single buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-converttocontiguousbuffer>
 pub fn IMFSample::convert_to_contiguous_buffer(self : IMFSample, pp_buffer : UInt64) -> Int32 {
-  self.ptr.call1(41, pp_buffer)
+  self.0.call1(41, pp_buffer)
 }
 
 ///|
@@ -5444,7 +5451,7 @@ pub fn IMFSample::convert_to_contiguous_buffer_checked(self : IMFSample) -> IMFM
 /// Adds a buffer to the end of the list of buffers in the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-addbuffer>
 pub fn IMFSample::add_buffer(self : IMFSample, p_buffer : UInt64) -> Int32 {
-  self.ptr.call1(42, p_buffer)
+  self.0.call1(42, p_buffer)
 }
 
 ///|
@@ -5459,7 +5466,7 @@ pub fn IMFSample::add_buffer_checked(self : IMFSample, p_buffer : IMFMediaBuffer
 /// Removes a buffer at a specified index from the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-removebufferbyindex>
 pub fn IMFSample::remove_buffer_by_index(self : IMFSample, dw_index : UInt32) -> Int32 {
-  self.ptr.call1(43, dw_index.to_uint64())
+  self.0.call1(43, dw_index.to_uint64())
 }
 
 ///|
@@ -5473,7 +5480,7 @@ pub fn IMFSample::remove_buffer_by_index_checked(self : IMFSample, dw_index : UI
 /// Removes all of the buffers from the sample.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-removeallbuffers>
 pub fn IMFSample::remove_all_buffers(self : IMFSample) -> Int32 {
-  self.ptr.call0(44)
+  self.0.call0(44)
 }
 
 ///|
@@ -5487,7 +5494,7 @@ pub fn IMFSample::remove_all_buffers_checked(self : IMFSample) -> Unit raise @Wi
 /// Retrieves the total length of the valid data in all of the buffers in the sample. The length is calculated as the sum of the values retrieved by the IMFMediaBuffer::GetCurrentLength method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-gettotallength>
 pub fn IMFSample::get_total_length(self : IMFSample, pcb_total_length : UInt64) -> Int32 {
-  self.ptr.call1(45, pcb_total_length)
+  self.0.call1(45, pcb_total_length)
 }
 
 ///|
@@ -5504,7 +5511,7 @@ pub fn IMFSample::get_total_length_checked(self : IMFSample) -> UInt32 raise @Wi
 /// Copies the sample data to a buffer. This method concatenates the valid data from all of the buffers of the sample, in order.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfobjects/nf-mfobjects-imfsample-copytobuffer>
 pub fn IMFSample::copy_to_buffer(self : IMFSample, p_buffer : UInt64) -> Int32 {
-  self.ptr.call1(46, p_buffer)
+  self.0.call1(46, p_buffer)
 }
 
 ///|
@@ -5513,6 +5520,9 @@ pub fn IMFSample::copy_to_buffer_checked(self : IMFSample, p_buffer : IMFMediaBu
   defer @Win32Runtime.keep_alive_com(p_buffer.as_com_ptr())
   @Win32Runtime.check_hresult(self.copy_to_buffer(p_buffer.raw_ptr()))
 }
+
+///|
+pub extend IMFSample with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMFSourceReader` = `{70ae66f2-c809-4e4f-8915-bdcb406b7993}`.
@@ -5536,21 +5546,19 @@ pub fn iid_imf_source_reader() -> @Win32Runtime.Guid {
 /// COM interface `IMFSourceReader` (inherits `IUnknown`).
 /// Implemented by the Microsoft Media Foundation source reader object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nn-mfreadwrite-imfsourcereader>
-pub struct IMFSourceReader {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMFSourceReader(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMFSourceReader` (no QueryInterface).
 pub fn IMFSourceReader::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMFSourceReader {
-  { ptr, }
+  IMFSourceReader(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMFSourceReader::from_raw(raw : UInt64) -> IMFSourceReader? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMFSourceReader(ptr))
     None => None
   }
 }
@@ -5558,19 +5566,19 @@ pub fn IMFSourceReader::from_raw(raw : UInt64) -> IMFSourceReader? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMFSourceReader::as_com_ptr(self : IMFSourceReader) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMFSourceReader::raw_ptr(self : IMFSourceReader) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMFSourceReader::release(self : IMFSourceReader) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -5582,7 +5590,7 @@ pub fn IMFSourceReader::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMFSourceReader`.
 pub fn IMFSourceReader::query(obj : @Win32Runtime.ComPtr) -> IMFSourceReader raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMFSourceReader::iid()) }
+  IMFSourceReader(obj.query_interface(IMFSourceReader::iid()))
 }
 
 ///|
@@ -5611,36 +5619,36 @@ pub impl @Win32Runtime.IsComInterface for IMFSourceReader with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMFSourceReader with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMFSourceReader with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMFSourceReader::query_interface(self : IMFSourceReader, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMFSourceReader::cast(self : IMFSourceReader) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::query_as(self : IMFSourceReader) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::cast_as(self : IMFSourceReader) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5648,13 +5656,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::cast_as(self : IMFSour
 ///|
 /// vtable[0]: `IMFSourceReader::QueryInterface`
 pub fn IMFSourceReader::query_interface_v0(self : IMFSourceReader, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMFSourceReader::AddRef`
 pub fn IMFSourceReader::add_ref(self : IMFSourceReader) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMFSourceReader::release()
@@ -5664,7 +5672,7 @@ pub fn IMFSourceReader::add_ref(self : IMFSourceReader) -> UInt32 {
 /// Queries whether a stream is selected.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-getstreamselection>
 pub fn IMFSourceReader::get_stream_selection(self : IMFSourceReader, dw_stream_index : UInt32, pf_selected : UInt64) -> Int32 {
-  self.ptr.call2(3, dw_stream_index.to_uint64(), pf_selected)
+  self.0.call2(3, dw_stream_index.to_uint64(), pf_selected)
 }
 
 ///|
@@ -5681,7 +5689,7 @@ pub fn IMFSourceReader::get_stream_selection_checked(self : IMFSourceReader, dw_
 /// Selects or deselects one or more streams.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-setstreamselection>
 pub fn IMFSourceReader::set_stream_selection(self : IMFSourceReader, dw_stream_index : UInt32, f_selected : Int32) -> Int32 {
-  self.ptr.call2(4, dw_stream_index.to_uint64(), f_selected.to_int64().reinterpret_as_uint64())
+  self.0.call2(4, dw_stream_index.to_uint64(), f_selected.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5695,7 +5703,7 @@ pub fn IMFSourceReader::set_stream_selection_checked(self : IMFSourceReader, dw_
 /// Gets a format that is supported natively by the media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-getnativemediatype>
 pub fn IMFSourceReader::get_native_media_type(self : IMFSourceReader, dw_stream_index : UInt32, dw_media_type_index : UInt32, pp_media_type : UInt64) -> Int32 {
-  self.ptr.call3(5, dw_stream_index.to_uint64(), dw_media_type_index.to_uint64(), pp_media_type)
+  self.0.call3(5, dw_stream_index.to_uint64(), dw_media_type_index.to_uint64(), pp_media_type)
 }
 
 ///|
@@ -5712,7 +5720,7 @@ pub fn IMFSourceReader::get_native_media_type_checked(self : IMFSourceReader, dw
 /// Gets the current media type for a stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-getcurrentmediatype>
 pub fn IMFSourceReader::get_current_media_type(self : IMFSourceReader, dw_stream_index : UInt32, pp_media_type : UInt64) -> Int32 {
-  self.ptr.call2(6, dw_stream_index.to_uint64(), pp_media_type)
+  self.0.call2(6, dw_stream_index.to_uint64(), pp_media_type)
 }
 
 ///|
@@ -5729,7 +5737,7 @@ pub fn IMFSourceReader::get_current_media_type_checked(self : IMFSourceReader, d
 /// Sets the media type for a stream.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-setcurrentmediatype>
 pub fn IMFSourceReader::set_current_media_type(self : IMFSourceReader, dw_stream_index : UInt32, pdw_reserved : UInt64, p_media_type : UInt64) -> Int32 {
-  self.ptr.call3(7, dw_stream_index.to_uint64(), pdw_reserved, p_media_type)
+  self.0.call3(7, dw_stream_index.to_uint64(), pdw_reserved, p_media_type)
 }
 
 ///|
@@ -5744,7 +5752,7 @@ pub fn IMFSourceReader::set_current_media_type_checked(self : IMFSourceReader, d
 /// Seeks to a new position in the media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-setcurrentposition>
 pub fn IMFSourceReader::set_current_position(self : IMFSourceReader, guid_time_format : UInt64, var_position : UInt64) -> Int32 {
-  self.ptr.call2(8, guid_time_format, var_position)
+  self.0.call2(8, guid_time_format, var_position)
 }
 
 ///|
@@ -5758,7 +5766,7 @@ pub fn IMFSourceReader::set_current_position_checked(self : IMFSourceReader, gui
 /// Reads the next sample from the media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-readsample>
 pub fn IMFSourceReader::read_sample(self : IMFSourceReader, dw_stream_index : UInt32, dw_control_flags : UInt32, pdw_actual_stream_index : UInt64, pdw_stream_flags : UInt64, pll_timestamp : UInt64, pp_sample : UInt64) -> Int32 {
-  self.ptr.call6(9, dw_stream_index.to_uint64(), dw_control_flags.to_uint64(), pdw_actual_stream_index, pdw_stream_flags, pll_timestamp, pp_sample)
+  self.0.call6(9, dw_stream_index.to_uint64(), dw_control_flags.to_uint64(), pdw_actual_stream_index, pdw_stream_flags, pll_timestamp, pp_sample)
 }
 
 ///|
@@ -5775,7 +5783,7 @@ pub fn IMFSourceReader::read_sample_checked(self : IMFSourceReader, dw_stream_in
 /// Flushes one or more streams. (IMFSourceReader.Flush)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-flush>
 pub fn IMFSourceReader::flush(self : IMFSourceReader, dw_stream_index : UInt32) -> Int32 {
-  self.ptr.call1(10, dw_stream_index.to_uint64())
+  self.0.call1(10, dw_stream_index.to_uint64())
 }
 
 ///|
@@ -5789,7 +5797,7 @@ pub fn IMFSourceReader::flush_checked(self : IMFSourceReader, dw_stream_index : 
 /// Queries the underlying media source or decoder for an interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-getserviceforstream>
 pub fn IMFSourceReader::get_service_for_stream(self : IMFSourceReader, dw_stream_index : UInt32, guid_service : UInt64, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call4(11, dw_stream_index.to_uint64(), guid_service, riid, ppv_object)
+  self.0.call4(11, dw_stream_index.to_uint64(), guid_service, riid, ppv_object)
 }
 
 ///|
@@ -5806,7 +5814,7 @@ pub fn IMFSourceReader::get_service_for_stream_checked(self : IMFSourceReader, d
 /// Gets an attribute from the underlying media source.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mfreadwrite/nf-mfreadwrite-imfsourcereader-getpresentationattribute>
 pub fn IMFSourceReader::get_presentation_attribute(self : IMFSourceReader, dw_stream_index : UInt32, guid_attribute : UInt64, pvar_attribute : UInt64) -> Int32 {
-  self.ptr.call3(12, dw_stream_index.to_uint64(), guid_attribute, pvar_attribute)
+  self.0.call3(12, dw_stream_index.to_uint64(), guid_attribute, pvar_attribute)
 }
 
 ///|
@@ -5814,6 +5822,9 @@ pub fn IMFSourceReader::get_presentation_attribute(self : IMFSourceReader, dw_st
 pub fn IMFSourceReader::get_presentation_attribute_checked(self : IMFSourceReader, dw_stream_index : UInt32, guid_attribute : UInt64, pvar_attribute : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_presentation_attribute(dw_stream_index, guid_attribute, pvar_attribute))
 }
+
+///|
+pub extend IMFSourceReader with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// MoonBit implementation callbacks for Win32 COM interface `IMFMediaEngineNotify`.

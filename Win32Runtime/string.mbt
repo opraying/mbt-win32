@@ -96,13 +96,17 @@ pub fn from_wide_fixed(b : FixedArray[Byte]) -> String {
 
 ///|
 /// `from_cstr` (NUL-terminated UTF-8) over a caller buffer filled by a
-/// wrapper's `[Out] PSTR` parameter.
+/// wrapper's `[Out] PSTR` parameter (decodes directly without allocating an
+/// intermediate `Bytes` copy).
 pub fn from_cstr_fixed(b : FixedArray[Byte]) -> String {
   let mut n = 0
   while n < b.length() && b[n] != b'\x00' {
     n = n + 1
   }
-  from_cstr_slice(Bytes::makei(n, i => b[i]), n)
+  if n <= 0 {
+    return ""
+  }
+  decode_utf8_lossy(n, i => b[i])
 }
 
 ///|
@@ -113,15 +117,20 @@ pub fn from_cstr_slice(b : Bytes, len : Int) -> String {
   if n <= 0 {
     return ""
   }
+  decode_utf8_lossy(n, i => b[i])
+}
+
+///|
+fn decode_utf8_lossy(n : Int, byte_at : (Int) -> Byte) -> String {
   let sb = StringBuilder()
   let mut i = 0
   while i < n {
-    let b0 = b[i].to_int()
+    let b0 = byte_at(i).to_int()
     if b0 < 0x80 {
       sb.write_char(Int::unsafe_to_char(b0))
       i = i + 1
     } else if (b0 & 0xE0) == 0xC0 && i + 1 < n {
-      let b1 = b[i + 1].to_int()
+      let b1 = byte_at(i + 1).to_int()
       if (b1 & 0xC0) == 0x80 {
         let cp = ((b0 & 0x1F) << 6) | (b1 & 0x3F)
         sb.write_char(Int::unsafe_to_char(cp))
@@ -131,8 +140,8 @@ pub fn from_cstr_slice(b : Bytes, len : Int) -> String {
         i = i + 1
       }
     } else if (b0 & 0xF0) == 0xE0 && i + 2 < n {
-      let b1 = b[i + 1].to_int()
-      let b2 = b[i + 2].to_int()
+      let b1 = byte_at(i + 1).to_int()
+      let b2 = byte_at(i + 2).to_int()
       if (b1 & 0xC0) == 0x80 && (b2 & 0xC0) == 0x80 {
         let cp = ((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F)
         sb.write_char(Int::unsafe_to_char(cp))
@@ -142,9 +151,9 @@ pub fn from_cstr_slice(b : Bytes, len : Int) -> String {
         i = i + 1
       }
     } else if (b0 & 0xF8) == 0xF0 && i + 3 < n {
-      let b1 = b[i + 1].to_int()
-      let b2 = b[i + 2].to_int()
-      let b3 = b[i + 3].to_int()
+      let b1 = byte_at(i + 1).to_int()
+      let b2 = byte_at(i + 2).to_int()
+      let b3 = byte_at(i + 3).to_int()
       if (b1 & 0xC0) == 0x80 && (b2 & 0xC0) == 0x80 && (b3 & 0xC0) == 0x80 {
         let cp = ((b0 & 0x07) << 18) |
           ((b1 & 0x3F) << 12) |

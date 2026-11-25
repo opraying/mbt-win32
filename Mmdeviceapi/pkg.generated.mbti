@@ -243,9 +243,7 @@ pub struct AudioEndpointInfo {
   state : UInt32
 }
 
-pub struct IMMDevice {
-  // private fields
-}
+pub struct IMMDevice(@Win32Runtime.ComPtr)
 pub fn IMMDevice::activate(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
 pub fn IMMDevice::activate_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMMDevice::activate_interface(Self, @Win32Runtime.Guid, ctx? : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -276,13 +274,12 @@ pub fn IMMDevice::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDevice::raw_ptr(Self) -> UInt64
 pub fn IMMDevice::release(Self) -> UInt32
 pub fn IMMDevice::state(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMMDevice::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IMMDevice
 pub impl @Win32Runtime.ComInterface for IMMDevice
 pub impl @Win32Runtime.IsComInterface for IMMDevice
 
-pub struct IMMDeviceCollection {
-  // private fields
-}
+pub struct IMMDeviceCollection(@Win32Runtime.ComPtr)
 pub fn IMMDeviceCollection::add_ref(Self) -> UInt32
 pub fn IMMDeviceCollection::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IMMDeviceCollection::at(Self, UInt32) -> IMMDevice raise @Win32Runtime.Win32Failure
@@ -306,13 +303,12 @@ pub fn IMMDeviceCollection::query_interface(Self, @Win32Runtime.Guid) -> @Win32R
 pub fn IMMDeviceCollection::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMDeviceCollection::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceCollection::release(Self) -> UInt32
+pub fn IMMDeviceCollection::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IMMDeviceCollection
 pub impl @Win32Runtime.ComInterface for IMMDeviceCollection
 pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection
 
-pub struct IMMDeviceEnumerator {
-  // private fields
-}
+pub struct IMMDeviceEnumerator(@Win32Runtime.ComPtr)
 pub fn IMMDeviceEnumerator::add_ref(Self) -> UInt32
 pub fn IMMDeviceEnumerator::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMMDeviceEnumerator::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -341,15 +337,14 @@ pub fn IMMDeviceEnumerator::raw_ptr(Self) -> UInt64
 pub fn IMMDeviceEnumerator::register_endpoint_notification_callback(Self, UInt64) -> Int32
 pub fn IMMDeviceEnumerator::register_endpoint_notification_callback_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMMDeviceEnumerator::release(Self) -> UInt32
+pub fn IMMDeviceEnumerator::tap(Self, (Self) -> Unit) -> Self
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(Self, UInt64) -> Int32
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IMMDeviceEnumerator
 pub impl @Win32Runtime.ComInterface for IMMDeviceEnumerator
 pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator
 
-pub struct IMMEndpoint {
-  // private fields
-}
+pub struct IMMEndpoint(@Win32Runtime.ComPtr)
 pub fn IMMEndpoint::add_ref(Self) -> UInt32
 pub fn IMMEndpoint::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IMMEndpoint::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -369,13 +364,12 @@ pub fn IMMEndpoint::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.C
 pub fn IMMEndpoint::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IMMEndpoint::raw_ptr(Self) -> UInt64
 pub fn IMMEndpoint::release(Self) -> UInt32
+pub fn IMMEndpoint::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IMMEndpoint
 pub impl @Win32Runtime.ComInterface for IMMEndpoint
 pub impl @Win32Runtime.IsComInterface for IMMEndpoint
 
-pub struct IPropertyStore {
-  // private fields
-}
+pub struct IPropertyStore(@Win32Runtime.ComPtr)
 pub fn IPropertyStore::add_ref(Self) -> UInt32
 pub fn IPropertyStore::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IPropertyStore::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -404,6 +398,7 @@ pub fn IPropertyStore::raw_ptr(Self) -> UInt64
 pub fn IPropertyStore::release(Self) -> UInt32
 pub fn IPropertyStore::set_value(Self, UInt64, UInt64) -> Int32
 pub fn IPropertyStore::set_value_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPropertyStore::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IPropertyStore
 pub impl @Win32Runtime.ComInterface for IPropertyStore
 pub impl @Win32Runtime.IsComInterface for IPropertyStore

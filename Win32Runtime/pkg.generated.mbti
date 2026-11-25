@@ -313,6 +313,8 @@ pub fn ptr_read_wide_cstr(UInt64, max_units? : Int32) -> String
 
 pub fn ptr_write_bytes(UInt64, Bytes) -> Unit
 
+pub fn ptr_write_bytes_view(UInt64, BytesView) -> Unit
+
 pub fn ptr_write_u16(UInt64, UInt16) -> Unit
 
 pub fn ptr_write_u32(UInt64, UInt32) -> Unit
@@ -421,6 +423,8 @@ pub fn succeeded(Int32) -> Bool
 
 pub fn system_is_dark_mode() -> Bool
 
+pub fn[T] tap(T, (T) -> Unit raise?) -> T raise?
+
 pub fn thread_exit_code(OwnedHandle) -> UInt32 raise Win32Failure
 
 pub fn to_cstr(String) -> Bytes
@@ -432,6 +436,8 @@ pub fn unregister_subclassproc(UInt64, UInt64) -> Unit
 pub fn unregister_wndproc(UInt64) -> Unit
 
 pub fn[T] unwrap_hresult(Result[T, Int32]) -> T raise Win32Failure
+
+pub fn[T] unwrap_or_raise(Result[T, UInt32]) -> T raise Win32Failure
 
 pub fn[T] unwrap_win32(Result[T, UInt32]) -> T raise Win32Failure
 
@@ -664,6 +670,7 @@ pub fn ComObject::is_closed(Self) -> Bool
 pub fn ComObject::new(ArrayView[Guid], ArrayView[(FixedArray[UInt64]) -> Unit raise Win32Failure], inspectable? : Bool, class_name? : String, fp_masks? : ArrayView[Int32]) -> Self raise Win32Failure
 pub fn ComObject::new_multi(ArrayView[ComInterfaceSpec], class_name? : String) -> Self raise Win32Failure
 pub fn ComObject::ref_count(Self) -> Int32
+pub fn ComObject::tap(Self, (Self) -> Unit) -> Self
 pub impl AsComPtr for ComObject
 
 pub type ComPtr
@@ -700,6 +707,7 @@ pub fn ComPtr::query_interface(Self, Guid) -> Self raise Win32Failure
 pub fn[T : IsComInterface] ComPtr::query_interface_as(Self) -> T raise Win32Failure
 pub fn ComPtr::raw(Self) -> UInt64
 pub fn ComPtr::release(Self) -> UInt32
+pub fn ComPtr::tap(Self, (Self) -> Unit) -> Self
 pub fn ComPtr::to_repr(Self) -> @debug.Repr
 pub fn ComPtr::to_string(Self) -> String
 pub impl Eq for ComPtr
@@ -1047,6 +1055,7 @@ pub type WndProc = (UInt64, UInt32, UInt64, UInt64) -> Int64
 // Traits
 pub(open) trait AsComPtr {
   fn as_com_ptr(Self) -> ComPtr
+  fn tap(Self, (Self) -> Unit) -> Self = _
 }
 
 pub(open) trait ComInterface {

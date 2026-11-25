@@ -54,9 +54,7 @@ pub fn json_value_statics2() -> IJsonValueStatics2 raise @Win32Runtime.Win32Fail
 // Errors
 
 // Types and methods
-pub struct IJsonArray {
-  // private fields
-}
+pub struct IJsonArray(@Win32Runtime.ComPtr)
 pub fn IJsonArray::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonArray::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonArray::cast(T) -> Self?
@@ -76,13 +74,12 @@ pub fn IJsonArray::iid() -> @Win32Runtime.Guid
 pub fn IJsonArray::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IJsonArray::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonArray::release(Self) -> Unit
+pub fn IJsonArray::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IJsonArray
 pub impl @Win32Runtime.ComInterface for IJsonArray
 pub impl @Win32Runtime.IsComInterface for IJsonArray
 
-pub struct IJsonArrayStatics {
-  // private fields
-}
+pub struct IJsonArrayStatics(@Win32Runtime.ComPtr)
 pub fn IJsonArrayStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonArrayStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonArrayStatics::cast(T) -> Self?
@@ -98,14 +95,13 @@ pub fn IJsonArrayStatics::parse(Self, String) -> IJsonArray raise @Win32Runtime.
 pub fn IJsonArrayStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IJsonArrayStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonArrayStatics::release(Self) -> Unit
+pub fn IJsonArrayStatics::tap(Self, (Self) -> Unit) -> Self
 pub fn IJsonArrayStatics::try_parse(Self, String) -> IJsonArray? raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IJsonArrayStatics
 pub impl @Win32Runtime.ComInterface for IJsonArrayStatics
 pub impl @Win32Runtime.IsComInterface for IJsonArrayStatics
 
-pub struct IJsonObject {
-  // private fields
-}
+pub struct IJsonObject(@Win32Runtime.ComPtr)
 pub fn IJsonObject::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonObject::cast(T) -> Self?
@@ -127,13 +123,12 @@ pub fn IJsonObject::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win3
 pub fn[T : @Win32Runtime.IsComInterface] IJsonObject::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonObject::release(Self) -> Unit
 pub fn IJsonObject::set_named_value(Self, String, IJsonValue) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IJsonObject::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IJsonObject
 pub impl @Win32Runtime.ComInterface for IJsonObject
 pub impl @Win32Runtime.IsComInterface for IJsonObject
 
-pub struct IJsonObjectStatics {
-  // private fields
-}
+pub struct IJsonObjectStatics(@Win32Runtime.ComPtr)
 pub fn IJsonObjectStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonObjectStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonObjectStatics::cast(T) -> Self?
@@ -149,14 +144,13 @@ pub fn IJsonObjectStatics::parse(Self, String) -> IJsonObject raise @Win32Runtim
 pub fn IJsonObjectStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IJsonObjectStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonObjectStatics::release(Self) -> Unit
+pub fn IJsonObjectStatics::tap(Self, (Self) -> Unit) -> Self
 pub fn IJsonObjectStatics::try_parse(Self, String) -> IJsonObject? raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IJsonObjectStatics
 pub impl @Win32Runtime.ComInterface for IJsonObjectStatics
 pub impl @Win32Runtime.IsComInterface for IJsonObjectStatics
 
-pub struct IJsonValue {
-  // private fields
-}
+pub struct IJsonValue(@Win32Runtime.ComPtr)
 pub fn IJsonValue::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonValue::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonValue::cast(T) -> Self?
@@ -177,14 +171,13 @@ pub fn IJsonValue::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValue::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonValue::release(Self) -> Unit
 pub fn IJsonValue::stringify(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IJsonValue::tap(Self, (Self) -> Unit) -> Self
 pub fn IJsonValue::value_type(Self) -> JsonValueType raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IJsonValue
 pub impl @Win32Runtime.ComInterface for IJsonValue
 pub impl @Win32Runtime.IsComInterface for IJsonValue
 
-pub struct IJsonValueStatics {
-  // private fields
-}
+pub struct IJsonValueStatics(@Win32Runtime.ComPtr)
 pub fn IJsonValueStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonValueStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics::cast(T) -> Self?
@@ -203,14 +196,13 @@ pub fn IJsonValueStatics::parse(Self, String) -> IJsonValue raise @Win32Runtime.
 pub fn IJsonValueStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonValueStatics::release(Self) -> Unit
+pub fn IJsonValueStatics::tap(Self, (Self) -> Unit) -> Self
 pub fn IJsonValueStatics::try_parse(Self, String) -> IJsonValue? raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IJsonValueStatics
 pub impl @Win32Runtime.ComInterface for IJsonValueStatics
 pub impl @Win32Runtime.IsComInterface for IJsonValueStatics
 
-pub struct IJsonValueStatics2 {
-  // private fields
-}
+pub struct IJsonValueStatics2(@Win32Runtime.ComPtr)
 pub fn IJsonValueStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IJsonValueStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IJsonValueStatics2::cast(T) -> Self?
@@ -226,13 +218,12 @@ pub fn IJsonValueStatics2::iid() -> @Win32Runtime.Guid
 pub fn IJsonValueStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IJsonValueStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IJsonValueStatics2::release(Self) -> Unit
+pub fn IJsonValueStatics2::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IJsonValueStatics2
 pub impl @Win32Runtime.ComInterface for IJsonValueStatics2
 pub impl @Win32Runtime.IsComInterface for IJsonValueStatics2
 
-pub struct IVector_IJsonValue {
-  // private fields
-}
+pub struct IVector_IJsonValue(@Win32Runtime.ComPtr)
 pub fn IVector_IJsonValue::append(Self, IJsonValue) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_IJsonValue::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVector_IJsonValue::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -263,6 +254,7 @@ pub fn IVector_IJsonValue::replace_all(Self, ArrayView[IJsonValue]) -> Unit rais
 #alias("_[_]=_")
 pub fn IVector_IJsonValue::set_at(Self, UInt32, IJsonValue) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IVector_IJsonValue::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVector_IJsonValue::tap(Self, (Self) -> Unit) -> Self
 pub fn IVector_IJsonValue::to_array(Self) -> Array[IJsonValue] raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IVector_IJsonValue
 pub impl @Win32Runtime.ComInterface for IVector_IJsonValue

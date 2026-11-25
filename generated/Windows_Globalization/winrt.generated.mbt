@@ -168,9 +168,7 @@ pub extend DayOfWeek with Show::{output, to_string}
 /// `Windows.Globalization.ICalendar` {ca30221d-86d9-40fb-a26b-d44eb7cf08ea}: an owned interface pointer.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar>
-pub struct ICalendar {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ICalendar(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ICalendar`.
@@ -181,37 +179,37 @@ pub fn ICalendar::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ICalendar` (no QueryInterface).
 pub fn ICalendar::from_com(ptr : @Win32Runtime.ComPtr) -> ICalendar {
-  ICalendar::{ ptr, }
+  ICalendar(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ICalendar` (`IsComInterface` alias).
 pub fn ICalendar::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICalendar {
-  ICalendar::{ ptr, }
+  ICalendar(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ICalendar` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICalendar::query(obj : @Win32Runtime.ComPtr) -> ICalendar raise @Win32Runtime.Win32Failure {
-  ICalendar::{ ptr: obj.query_interface(ICalendar::iid()) }
+  ICalendar(obj.query_interface(ICalendar::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICalendar::as_com(self : ICalendar) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ICalendar::as_com_ptr(self : ICalendar) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ICalendar with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -240,7 +238,7 @@ pub impl @Win32Runtime.IsComInterface for ICalendar with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ICalendar with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -255,13 +253,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ICalendar::cast(x : T) -> ICalendar? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ICalendar::query_as(self : ICalendar) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ICalendar::cast_as(self : ICalendar) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -269,7 +267,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ICalendar::cast_as(self : ICalendar) ->
 ///|
 /// Release the interface pointer.
 pub fn ICalendar::release(self : ICalendar) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -278,7 +276,7 @@ pub fn ICalendar::release(self : ICalendar) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.clone>
 pub fn ICalendar::clone(self : ICalendar) -> ICalendar raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ICalendar::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -288,7 +286,7 @@ pub fn ICalendar::clone(self : ICalendar) -> ICalendar raise @Win32Runtime.Win32
 /// Sets the components of this Calendar object to the earliest DateTime supported.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.settomin>
 pub fn ICalendar::set_to_min(self : ICalendar) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(7)
+  let w_hr = self.0.call0(7)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -297,7 +295,7 @@ pub fn ICalendar::set_to_min(self : ICalendar) -> Unit raise @Win32Runtime.Win32
 /// Sets the components of this Calendar object to the latest DateTime supported.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.settomax>
 pub fn ICalendar::set_to_max(self : ICalendar) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(8)
+  let w_hr = self.0.call0(8)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -307,7 +305,7 @@ pub fn ICalendar::set_to_max(self : ICalendar) -> Unit raise @Win32Runtime.Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.languages>
 pub fn ICalendar::languages(self : ICalendar) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
@@ -325,7 +323,7 @@ pub fn ICalendar::languages_result_iid() -> @Win32Runtime.Guid {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numeralsystem>
 pub fn ICalendar::numeral_system(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -337,7 +335,7 @@ pub fn ICalendar::numeral_system(self : ICalendar) -> String raise @Win32Runtime
 pub fn ICalendar::set_numeral_system(self : ICalendar, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(11, w_h0.raw_ptr())
+  let w_hr = self.0.call1(11, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -347,7 +345,7 @@ pub fn ICalendar::set_numeral_system(self : ICalendar, value : String) -> Unit r
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.getcalendarsystem>
 pub fn ICalendar::get_calendar_system(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -359,7 +357,7 @@ pub fn ICalendar::get_calendar_system(self : ICalendar) -> String raise @Win32Ru
 pub fn ICalendar::change_calendar_system(self : ICalendar, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(13, w_h0.raw_ptr())
+  let w_hr = self.0.call1(13, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -369,7 +367,7 @@ pub fn ICalendar::change_calendar_system(self : ICalendar, value : String) -> Un
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.getclock>
 pub fn ICalendar::get_clock(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -381,7 +379,7 @@ pub fn ICalendar::get_clock(self : ICalendar) -> String raise @Win32Runtime.Win3
 pub fn ICalendar::change_clock(self : ICalendar, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(15, w_h0.raw_ptr())
+  let w_hr = self.0.call1(15, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -391,7 +389,7 @@ pub fn ICalendar::change_clock(self : ICalendar, value : String) -> Unit raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.getdatetime>
 pub fn ICalendar::get_date_time(self : ICalendar) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -401,7 +399,7 @@ pub fn ICalendar::get_date_time(self : ICalendar) -> Int64 raise @Win32Runtime.W
 /// Sets all the date and time fields to the date and time represented by the DateTime parameter.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.setdatetime>
 pub fn ICalendar::set_date_time(self : ICalendar, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(17, value.reinterpret_as_uint64())
+  let w_hr = self.0.call1(17, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -410,7 +408,7 @@ pub fn ICalendar::set_date_time(self : ICalendar, value : Int64) -> Unit raise @
 /// Sets the components of this Calendar object to the current DateTime.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.settonow>
 pub fn ICalendar::set_to_now(self : ICalendar) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call0(18)
+  let w_hr = self.0.call0(18)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -420,7 +418,7 @@ pub fn ICalendar::set_to_now(self : ICalendar) -> Unit raise @Win32Runtime.Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstera>
 pub fn ICalendar::first_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -431,7 +429,7 @@ pub fn ICalendar::first_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Fa
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastera>
 pub fn ICalendar::last_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -442,7 +440,7 @@ pub fn ICalendar::last_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Fai
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberoferas>
 pub fn ICalendar::number_of_eras(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -453,7 +451,7 @@ pub fn ICalendar::number_of_eras(self : ICalendar) -> Int raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.era>
 pub fn ICalendar::era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -463,7 +461,7 @@ pub fn ICalendar::era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure 
 /// Gets or sets the era.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.era>
 pub fn ICalendar::set_era(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(23, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(23, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -472,7 +470,7 @@ pub fn ICalendar::set_era(self : ICalendar, value : Int) -> Unit raise @Win32Run
 /// Increments or decrements the era.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.adderas>
 pub fn ICalendar::add_eras(self : ICalendar, eras : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(24, eras.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(24, eras.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -482,7 +480,7 @@ pub fn ICalendar::add_eras(self : ICalendar, eras : Int) -> Unit raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.eraasstring>
 fn ICalendar::era_as_string_slot25(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -493,7 +491,7 @@ fn ICalendar::era_as_string_slot25(self : ICalendar) -> String raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.eraasstring>
 fn ICalendar::era_as_string_slot26(self : ICalendar, ideal_length : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(26, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(26, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -517,7 +515,7 @@ pub fn ICalendar::era_as_string(self : ICalendar, ideal_length? : Int) -> String
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstyearinthisera>
 pub fn ICalendar::first_year_in_this_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(27, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(27, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -528,7 +526,7 @@ pub fn ICalendar::first_year_in_this_era(self : ICalendar) -> Int raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastyearinthisera>
 pub fn ICalendar::last_year_in_this_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(28, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(28, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -539,7 +537,7 @@ pub fn ICalendar::last_year_in_this_era(self : ICalendar) -> Int raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofyearsinthisera>
 pub fn ICalendar::number_of_years_in_this_era(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(29, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(29, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -550,7 +548,7 @@ pub fn ICalendar::number_of_years_in_this_era(self : ICalendar) -> Int raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.year>
 pub fn ICalendar::year(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -560,7 +558,7 @@ pub fn ICalendar::year(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure
 /// Gets or sets the year.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.year>
 pub fn ICalendar::set_year(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(31, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(31, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -569,7 +567,7 @@ pub fn ICalendar::set_year(self : ICalendar, value : Int) -> Unit raise @Win32Ru
 /// Increments or decrements the year.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addyears>
 pub fn ICalendar::add_years(self : ICalendar, years : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(32, years.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(32, years.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -579,7 +577,7 @@ pub fn ICalendar::add_years(self : ICalendar, years : Int) -> Unit raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.yearasstring>
 pub fn ICalendar::year_as_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(33, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(33, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -590,7 +588,7 @@ pub fn ICalendar::year_as_string(self : ICalendar) -> String raise @Win32Runtime
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.yearastruncatedstring>
 pub fn ICalendar::year_as_truncated_string(self : ICalendar, remaining_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(34, remaining_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(34, remaining_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -601,7 +599,7 @@ pub fn ICalendar::year_as_truncated_string(self : ICalendar, remaining_digits : 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.yearaspaddedstring>
 pub fn ICalendar::year_as_padded_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(35, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(35, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -612,7 +610,7 @@ pub fn ICalendar::year_as_padded_string(self : ICalendar, min_digits : Int) -> S
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstmonthinthisyear>
 pub fn ICalendar::first_month_in_this_year(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(36, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(36, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -623,7 +621,7 @@ pub fn ICalendar::first_month_in_this_year(self : ICalendar) -> Int raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastmonthinthisyear>
 pub fn ICalendar::last_month_in_this_year(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(37, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(37, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -634,7 +632,7 @@ pub fn ICalendar::last_month_in_this_year(self : ICalendar) -> Int raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofmonthsinthisyear>
 pub fn ICalendar::number_of_months_in_this_year(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(38, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(38, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -645,7 +643,7 @@ pub fn ICalendar::number_of_months_in_this_year(self : ICalendar) -> Int raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.month>
 pub fn ICalendar::month(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(39, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(39, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -655,7 +653,7 @@ pub fn ICalendar::month(self : ICalendar) -> Int raise @Win32Runtime.Win32Failur
 /// Gets or sets the month.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.month>
 pub fn ICalendar::set_month(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(40, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(40, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -664,7 +662,7 @@ pub fn ICalendar::set_month(self : ICalendar, value : Int) -> Unit raise @Win32R
 /// Increments or decrements the month.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addmonths>
 pub fn ICalendar::add_months(self : ICalendar, months : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(41, months.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(41, months.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -674,7 +672,7 @@ pub fn ICalendar::add_months(self : ICalendar, months : Int) -> Unit raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.monthasstring>
 fn ICalendar::month_as_string_slot42(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(42, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(42, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -685,7 +683,7 @@ fn ICalendar::month_as_string_slot42(self : ICalendar) -> String raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.monthasstring>
 fn ICalendar::month_as_string_slot43(self : ICalendar, ideal_length : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(43, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(43, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -709,7 +707,7 @@ pub fn ICalendar::month_as_string(self : ICalendar, ideal_length? : Int) -> Stri
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.monthassolostring>
 fn ICalendar::month_as_solo_string_slot44(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(44, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(44, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -720,7 +718,7 @@ fn ICalendar::month_as_solo_string_slot44(self : ICalendar) -> String raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.monthassolostring>
 fn ICalendar::month_as_solo_string_slot45(self : ICalendar, ideal_length : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(45, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(45, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -744,7 +742,7 @@ pub fn ICalendar::month_as_solo_string(self : ICalendar, ideal_length? : Int) ->
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.monthasnumericstring>
 pub fn ICalendar::month_as_numeric_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(46, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(46, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -755,7 +753,7 @@ pub fn ICalendar::month_as_numeric_string(self : ICalendar) -> String raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.monthaspaddednumericstring>
 pub fn ICalendar::month_as_padded_numeric_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(47, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(47, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -765,7 +763,7 @@ pub fn ICalendar::month_as_padded_numeric_string(self : ICalendar, min_digits : 
 /// Increments or decrements the day by the specified number of weeks.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addweeks>
 pub fn ICalendar::add_weeks(self : ICalendar, weeks : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(48, weeks.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(48, weeks.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -775,7 +773,7 @@ pub fn ICalendar::add_weeks(self : ICalendar, weeks : Int) -> Unit raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstdayinthismonth>
 pub fn ICalendar::first_day_in_this_month(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(49, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(49, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -786,7 +784,7 @@ pub fn ICalendar::first_day_in_this_month(self : ICalendar) -> Int raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastdayinthismonth>
 pub fn ICalendar::last_day_in_this_month(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(50, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(50, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -797,7 +795,7 @@ pub fn ICalendar::last_day_in_this_month(self : ICalendar) -> Int raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofdaysinthismonth>
 pub fn ICalendar::number_of_days_in_this_month(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(51, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(51, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -808,7 +806,7 @@ pub fn ICalendar::number_of_days_in_this_month(self : ICalendar) -> Int raise @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.day>
 pub fn ICalendar::day(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(52, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(52, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -818,7 +816,7 @@ pub fn ICalendar::day(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure 
 /// Gets or sets the day.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.day>
 pub fn ICalendar::set_day(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(53, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(53, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -827,7 +825,7 @@ pub fn ICalendar::set_day(self : ICalendar, value : Int) -> Unit raise @Win32Run
 /// Increments or decrements the day.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.adddays>
 pub fn ICalendar::add_days(self : ICalendar, days : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(54, days.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(54, days.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -837,7 +835,7 @@ pub fn ICalendar::add_days(self : ICalendar, days : Int) -> Unit raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayasstring>
 pub fn ICalendar::day_as_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(55, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(55, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -848,7 +846,7 @@ pub fn ICalendar::day_as_string(self : ICalendar) -> String raise @Win32Runtime.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayaspaddedstring>
 pub fn ICalendar::day_as_padded_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(56, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(56, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -859,7 +857,7 @@ pub fn ICalendar::day_as_padded_string(self : ICalendar, min_digits : Int) -> St
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayofweek>
 pub fn ICalendar::day_of_week(self : ICalendar) -> DayOfWeek raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(57, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(57, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   DayOfWeek::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -870,7 +868,7 @@ pub fn ICalendar::day_of_week(self : ICalendar) -> DayOfWeek raise @Win32Runtime
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayofweekasstring>
 fn ICalendar::day_of_week_as_string_slot58(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(58, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(58, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -881,7 +879,7 @@ fn ICalendar::day_of_week_as_string_slot58(self : ICalendar) -> String raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayofweekasstring>
 fn ICalendar::day_of_week_as_string_slot59(self : ICalendar, ideal_length : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(59, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(59, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -905,7 +903,7 @@ pub fn ICalendar::day_of_week_as_string(self : ICalendar, ideal_length? : Int) -
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayofweekassolostring>
 fn ICalendar::day_of_week_as_solo_string_slot60(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(60, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(60, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -916,7 +914,7 @@ fn ICalendar::day_of_week_as_solo_string_slot60(self : ICalendar) -> String rais
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.dayofweekassolostring>
 fn ICalendar::day_of_week_as_solo_string_slot61(self : ICalendar, ideal_length : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(61, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(61, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -940,7 +938,7 @@ pub fn ICalendar::day_of_week_as_solo_string(self : ICalendar, ideal_length? : I
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstperiodinthisday>
 pub fn ICalendar::first_period_in_this_day(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(62, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(62, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -951,7 +949,7 @@ pub fn ICalendar::first_period_in_this_day(self : ICalendar) -> Int raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastperiodinthisday>
 pub fn ICalendar::last_period_in_this_day(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(63, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(63, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -962,7 +960,7 @@ pub fn ICalendar::last_period_in_this_day(self : ICalendar) -> Int raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofperiodsinthisday>
 pub fn ICalendar::number_of_periods_in_this_day(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(64, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(64, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -973,7 +971,7 @@ pub fn ICalendar::number_of_periods_in_this_day(self : ICalendar) -> Int raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.period>
 pub fn ICalendar::period(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(65, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(65, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -983,7 +981,7 @@ pub fn ICalendar::period(self : ICalendar) -> Int raise @Win32Runtime.Win32Failu
 /// Gets or sets the period of the current day.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.period>
 pub fn ICalendar::set_period(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(66, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(66, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -992,7 +990,7 @@ pub fn ICalendar::set_period(self : ICalendar, value : Int) -> Unit raise @Win32
 /// Increments or decrements the period.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addperiods>
 pub fn ICalendar::add_periods(self : ICalendar, periods : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(67, periods.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(67, periods.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1002,7 +1000,7 @@ pub fn ICalendar::add_periods(self : ICalendar, periods : Int) -> Unit raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.periodasstring>
 fn ICalendar::period_as_string_slot68(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(68, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(68, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1013,7 +1011,7 @@ fn ICalendar::period_as_string_slot68(self : ICalendar) -> String raise @Win32Ru
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.periodasstring>
 fn ICalendar::period_as_string_slot69(self : ICalendar, ideal_length : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(69, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(69, ideal_length.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1037,7 +1035,7 @@ pub fn ICalendar::period_as_string(self : ICalendar, ideal_length? : Int) -> Str
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firsthourinthisperiod>
 pub fn ICalendar::first_hour_in_this_period(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(70, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(70, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1048,7 +1046,7 @@ pub fn ICalendar::first_hour_in_this_period(self : ICalendar) -> Int raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lasthourinthisperiod>
 pub fn ICalendar::last_hour_in_this_period(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(71, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(71, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1059,7 +1057,7 @@ pub fn ICalendar::last_hour_in_this_period(self : ICalendar) -> Int raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofhoursinthisperiod>
 pub fn ICalendar::number_of_hours_in_this_period(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(72, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(72, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1070,7 +1068,7 @@ pub fn ICalendar::number_of_hours_in_this_period(self : ICalendar) -> Int raise 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.hour>
 pub fn ICalendar::hour(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(73, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(73, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1080,7 +1078,7 @@ pub fn ICalendar::hour(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure
 /// Gets or sets the hour.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.hour>
 pub fn ICalendar::set_hour(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(74, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(74, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1089,7 +1087,7 @@ pub fn ICalendar::set_hour(self : ICalendar, value : Int) -> Unit raise @Win32Ru
 /// Increments or decrements the hour.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addhours>
 pub fn ICalendar::add_hours(self : ICalendar, hours : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(75, hours.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(75, hours.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1099,7 +1097,7 @@ pub fn ICalendar::add_hours(self : ICalendar, hours : Int) -> Unit raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.hourasstring>
 pub fn ICalendar::hour_as_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(76, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(76, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1110,7 +1108,7 @@ pub fn ICalendar::hour_as_string(self : ICalendar) -> String raise @Win32Runtime
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.houraspaddedstring>
 pub fn ICalendar::hour_as_padded_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(77, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(77, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1121,7 +1119,7 @@ pub fn ICalendar::hour_as_padded_string(self : ICalendar, min_digits : Int) -> S
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.minute>
 pub fn ICalendar::minute(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(78, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(78, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1131,7 +1129,7 @@ pub fn ICalendar::minute(self : ICalendar) -> Int raise @Win32Runtime.Win32Failu
 /// Gets or sets the minute.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.minute>
 pub fn ICalendar::set_minute(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(79, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(79, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1140,7 +1138,7 @@ pub fn ICalendar::set_minute(self : ICalendar, value : Int) -> Unit raise @Win32
 /// Increments or decrements the minute.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addminutes>
 pub fn ICalendar::add_minutes(self : ICalendar, minutes : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(80, minutes.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(80, minutes.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1150,7 +1148,7 @@ pub fn ICalendar::add_minutes(self : ICalendar, minutes : Int) -> Unit raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.minuteasstring>
 pub fn ICalendar::minute_as_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(81, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(81, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1161,7 +1159,7 @@ pub fn ICalendar::minute_as_string(self : ICalendar) -> String raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.minuteaspaddedstring>
 pub fn ICalendar::minute_as_padded_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(82, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(82, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1172,7 +1170,7 @@ pub fn ICalendar::minute_as_padded_string(self : ICalendar, min_digits : Int) ->
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.second>
 pub fn ICalendar::second(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(83, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(83, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1182,7 +1180,7 @@ pub fn ICalendar::second(self : ICalendar) -> Int raise @Win32Runtime.Win32Failu
 /// Gets or sets the second.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.second>
 pub fn ICalendar::set_second(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(84, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(84, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1191,7 +1189,7 @@ pub fn ICalendar::set_second(self : ICalendar, value : Int) -> Unit raise @Win32
 /// Increments or decrements the second.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addseconds>
 pub fn ICalendar::add_seconds(self : ICalendar, seconds : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(85, seconds.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(85, seconds.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1201,7 +1199,7 @@ pub fn ICalendar::add_seconds(self : ICalendar, seconds : Int) -> Unit raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.secondasstring>
 pub fn ICalendar::second_as_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(86, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(86, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1212,7 +1210,7 @@ pub fn ICalendar::second_as_string(self : ICalendar) -> String raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.secondaspaddedstring>
 pub fn ICalendar::second_as_padded_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(87, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(87, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1223,7 +1221,7 @@ pub fn ICalendar::second_as_padded_string(self : ICalendar, min_digits : Int) ->
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.nanosecond>
 pub fn ICalendar::nanosecond(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(88, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(88, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1233,7 +1231,7 @@ pub fn ICalendar::nanosecond(self : ICalendar) -> Int raise @Win32Runtime.Win32F
 /// Gets or sets the nanosecond.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.nanosecond>
 pub fn ICalendar::set_nanosecond(self : ICalendar, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(89, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(89, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1242,7 +1240,7 @@ pub fn ICalendar::set_nanosecond(self : ICalendar, value : Int) -> Unit raise @W
 /// Increments or decrements the nanosecond.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.addnanoseconds>
 pub fn ICalendar::add_nanoseconds(self : ICalendar, nanoseconds : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(90, nanoseconds.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(90, nanoseconds.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1252,7 +1250,7 @@ pub fn ICalendar::add_nanoseconds(self : ICalendar, nanoseconds : Int) -> Unit r
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.nanosecondasstring>
 pub fn ICalendar::nanosecond_as_string(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(91, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(91, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1263,7 +1261,7 @@ pub fn ICalendar::nanosecond_as_string(self : ICalendar) -> String raise @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.nanosecondaspaddedstring>
 pub fn ICalendar::nanosecond_as_padded_string(self : ICalendar, min_digits : Int) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(92, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(92, min_digits.reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1275,7 +1273,7 @@ pub fn ICalendar::nanosecond_as_padded_string(self : ICalendar, min_digits : Int
 pub fn ICalendar::compare(self : ICalendar, other : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(other.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(93, other.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(93, other.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1286,7 +1284,7 @@ pub fn ICalendar::compare(self : ICalendar, other : ICalendar) -> Int raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.comparedatetime>
 pub fn ICalendar::compare_date_time(self : ICalendar, other : Int64) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(94, other.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(94, other.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1297,7 +1295,7 @@ pub fn ICalendar::compare_date_time(self : ICalendar, other : Int64) -> Int rais
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.copyto>
 pub fn ICalendar::copy_to(self : ICalendar, other : ICalendar) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(other.as_com())
-  let w_hr = self.ptr.call1(95, other.as_com().raw())
+  let w_hr = self.0.call1(95, other.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1307,7 +1305,7 @@ pub fn ICalendar::copy_to(self : ICalendar, other : ICalendar) -> Unit raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstminuteinthishour>
 pub fn ICalendar::first_minute_in_this_hour(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(96, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(96, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1318,7 +1316,7 @@ pub fn ICalendar::first_minute_in_this_hour(self : ICalendar) -> Int raise @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastminuteinthishour>
 pub fn ICalendar::last_minute_in_this_hour(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(97, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(97, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1329,7 +1327,7 @@ pub fn ICalendar::last_minute_in_this_hour(self : ICalendar) -> Int raise @Win32
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofminutesinthishour>
 pub fn ICalendar::number_of_minutes_in_this_hour(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(98, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(98, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1340,7 +1338,7 @@ pub fn ICalendar::number_of_minutes_in_this_hour(self : ICalendar) -> Int raise 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.firstsecondinthisminute>
 pub fn ICalendar::first_second_in_this_minute(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(99, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(99, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1351,7 +1349,7 @@ pub fn ICalendar::first_second_in_this_minute(self : ICalendar) -> Int raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.lastsecondinthisminute>
 pub fn ICalendar::last_second_in_this_minute(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(100, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(100, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1362,7 +1360,7 @@ pub fn ICalendar::last_second_in_this_minute(self : ICalendar) -> Int raise @Win
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.numberofsecondsinthisminute>
 pub fn ICalendar::number_of_seconds_in_this_minute(self : ICalendar) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(101, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(101, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -1373,7 +1371,7 @@ pub fn ICalendar::number_of_seconds_in_this_minute(self : ICalendar) -> Int rais
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.resolvedlanguage>
 pub fn ICalendar::resolved_language(self : ICalendar) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(102, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(102, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1384,10 +1382,13 @@ pub fn ICalendar::resolved_language(self : ICalendar) -> String raise @Win32Runt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendar.isdaylightsavingtime>
 pub fn ICalendar::is_daylight_saving_time(self : ICalendar) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(103, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(103, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
+
+///|
+pub extend ICalendar with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ILanguage
@@ -1397,9 +1398,7 @@ pub fn ICalendar::is_daylight_saving_time(self : ICalendar) -> Bool raise @Win32
 /// `Windows.Globalization.ILanguage` {ea79a752-f7c2-4265-b1bd-c4dec4e4f080}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage>
-pub struct ILanguage {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ILanguage(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ILanguage`.
@@ -1410,37 +1409,37 @@ pub fn ILanguage::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ILanguage` (no QueryInterface).
 pub fn ILanguage::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguage {
-  ILanguage::{ ptr, }
+  ILanguage(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ILanguage` (`IsComInterface` alias).
 pub fn ILanguage::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguage {
-  ILanguage::{ ptr, }
+  ILanguage(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ILanguage` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguage::query(obj : @Win32Runtime.ComPtr) -> ILanguage raise @Win32Runtime.Win32Failure {
-  ILanguage::{ ptr: obj.query_interface(ILanguage::iid()) }
+  ILanguage(obj.query_interface(ILanguage::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguage::as_com(self : ILanguage) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ILanguage::as_com_ptr(self : ILanguage) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ILanguage with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1469,7 +1468,7 @@ pub impl @Win32Runtime.IsComInterface for ILanguage with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ILanguage with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1484,13 +1483,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguage::cast(x : T) -> ILanguage? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguage::query_as(self : ILanguage) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguage::cast_as(self : ILanguage) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1498,7 +1497,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ILanguage::cast_as(self : ILanguage) ->
 ///|
 /// Release the interface pointer.
 pub fn ILanguage::release(self : ILanguage) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1507,7 +1506,7 @@ pub fn ILanguage::release(self : ILanguage) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage.languagetag>
 pub fn ILanguage::language_tag(self : ILanguage) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1518,7 +1517,7 @@ pub fn ILanguage::language_tag(self : ILanguage) -> String raise @Win32Runtime.W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage.displayname>
 pub fn ILanguage::display_name(self : ILanguage) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1529,7 +1528,7 @@ pub fn ILanguage::display_name(self : ILanguage) -> String raise @Win32Runtime.W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage.nativename>
 pub fn ILanguage::native_name(self : ILanguage) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -1540,10 +1539,13 @@ pub fn ILanguage::native_name(self : ILanguage) -> String raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguage.script>
 pub fn ILanguage::script(self : ILanguage) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend ILanguage with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ICalendarFactory
@@ -1553,9 +1555,7 @@ pub fn ILanguage::script(self : ILanguage) -> String raise @Win32Runtime.Win32Fa
 /// `Windows.Globalization.ICalendarFactory` {83f58412-e56b-4c75-a66e-0f63d57758a6}: an owned interface pointer.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory>
-pub struct ICalendarFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ICalendarFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ICalendarFactory`.
@@ -1566,37 +1566,37 @@ pub fn ICalendarFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ICalendarFactory` (no QueryInterface).
 pub fn ICalendarFactory::from_com(ptr : @Win32Runtime.ComPtr) -> ICalendarFactory {
-  ICalendarFactory::{ ptr, }
+  ICalendarFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ICalendarFactory` (`IsComInterface` alias).
 pub fn ICalendarFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICalendarFactory {
-  ICalendarFactory::{ ptr, }
+  ICalendarFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ICalendarFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICalendarFactory::query(obj : @Win32Runtime.ComPtr) -> ICalendarFactory raise @Win32Runtime.Win32Failure {
-  ICalendarFactory::{ ptr: obj.query_interface(ICalendarFactory::iid()) }
+  ICalendarFactory(obj.query_interface(ICalendarFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICalendarFactory::as_com(self : ICalendarFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ICalendarFactory::as_com_ptr(self : ICalendarFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ICalendarFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1625,7 +1625,7 @@ pub impl @Win32Runtime.IsComInterface for ICalendarFactory with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ICalendarFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1640,13 +1640,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory::cast(x : T) -> ICalendarFac
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::query_as(self : ICalendarFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::cast_as(self : ICalendarFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1654,7 +1654,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory::cast_as(self : ICalen
 ///|
 /// Release the interface pointer.
 pub fn ICalendarFactory::release(self : ICalendarFactory) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1663,7 +1663,7 @@ pub fn ICalendarFactory::release(self : ICalendarFactory) -> Unit {
 pub fn ICalendarFactory::create_calendar_default_calendar_and_clock(self : ICalendarFactory, languages : @Win32Runtime.ComPtr) -> ICalendar raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(languages)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, languages.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, languages.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ICalendar::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1678,10 +1678,13 @@ pub fn ICalendarFactory::create_calendar(self : ICalendarFactory, languages : @W
   let w_h2 = @Win32Runtime.HString::from_string(clock)
   defer w_h2.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(7, languages.raw(), w_h1.raw_ptr(), w_h2.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(7, languages.raw(), w_h1.raw_ptr(), w_h2.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ICalendar::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend ICalendarFactory with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ILanguageFactory
@@ -1691,9 +1694,7 @@ pub fn ICalendarFactory::create_calendar(self : ICalendarFactory, languages : @W
 /// `Windows.Globalization.ILanguageFactory` {9b0252ac-0c27-44f8-b792-9793fb66c63e}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagefactory>
-pub struct ILanguageFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ILanguageFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ILanguageFactory`.
@@ -1704,37 +1705,37 @@ pub fn ILanguageFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ILanguageFactory` (no QueryInterface).
 pub fn ILanguageFactory::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageFactory {
-  ILanguageFactory::{ ptr, }
+  ILanguageFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ILanguageFactory` (`IsComInterface` alias).
 pub fn ILanguageFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageFactory {
-  ILanguageFactory::{ ptr, }
+  ILanguageFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ILanguageFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageFactory::query(obj : @Win32Runtime.ComPtr) -> ILanguageFactory raise @Win32Runtime.Win32Failure {
-  ILanguageFactory::{ ptr: obj.query_interface(ILanguageFactory::iid()) }
+  ILanguageFactory(obj.query_interface(ILanguageFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageFactory::as_com(self : ILanguageFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ILanguageFactory::as_com_ptr(self : ILanguageFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ILanguageFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1763,7 +1764,7 @@ pub impl @Win32Runtime.IsComInterface for ILanguageFactory with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ILanguageFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1778,13 +1779,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguageFactory::cast(x : T) -> ILanguageFac
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::query_as(self : ILanguageFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::cast_as(self : ILanguageFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1792,7 +1793,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ILanguageFactory::cast_as(self : ILangu
 ///|
 /// Release the interface pointer.
 pub fn ILanguageFactory::release(self : ILanguageFactory) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1802,10 +1803,13 @@ pub fn ILanguageFactory::create_language(self : ILanguageFactory, language_tag :
   let w_h0 = @Win32Runtime.HString::from_string(language_tag)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ILanguage::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend ILanguageFactory with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ILanguageStatics
@@ -1815,9 +1819,7 @@ pub fn ILanguageFactory::create_language(self : ILanguageFactory, language_tag :
 /// `Windows.Globalization.ILanguageStatics` {b23cd557-0865-46d4-89b8-d59be8990f0d}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics>
-pub struct ILanguageStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ILanguageStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ILanguageStatics`.
@@ -1828,37 +1830,37 @@ pub fn ILanguageStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ILanguageStatics` (no QueryInterface).
 pub fn ILanguageStatics::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics {
-  ILanguageStatics::{ ptr, }
+  ILanguageStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ILanguageStatics` (`IsComInterface` alias).
 pub fn ILanguageStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics {
-  ILanguageStatics::{ ptr, }
+  ILanguageStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ILanguageStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageStatics::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics raise @Win32Runtime.Win32Failure {
-  ILanguageStatics::{ ptr: obj.query_interface(ILanguageStatics::iid()) }
+  ILanguageStatics(obj.query_interface(ILanguageStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageStatics::as_com(self : ILanguageStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ILanguageStatics::as_com_ptr(self : ILanguageStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ILanguageStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1887,7 +1889,7 @@ pub impl @Win32Runtime.IsComInterface for ILanguageStatics with from_com_ptr(p) 
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ILanguageStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1902,13 +1904,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics::cast(x : T) -> ILanguageSta
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::query_as(self : ILanguageStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::cast_as(self : ILanguageStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1916,7 +1918,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics::cast_as(self : ILangu
 ///|
 /// Release the interface pointer.
 pub fn ILanguageStatics::release(self : ILanguageStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1927,7 +1929,7 @@ pub fn ILanguageStatics::is_well_formed(self : ILanguageStatics, language_tag : 
   let w_h0 = @Win32Runtime.HString::from_string(language_tag)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -1938,10 +1940,13 @@ pub fn ILanguageStatics::is_well_formed(self : ILanguageStatics, language_tag : 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics.currentinputmethodlanguagetag>
 pub fn ILanguageStatics::current_input_method_language_tag(self : ILanguageStatics) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend ILanguageStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ICalendarFactory2
@@ -1951,9 +1956,7 @@ pub fn ILanguageStatics::current_input_method_language_tag(self : ILanguageStati
 /// `Windows.Globalization.ICalendarFactory2` {b44b378c-ca7e-4590-9e72-ea2bec1a5115}: an owned interface pointer.
 /// Manipulates the representation of a DateTime within a given calendar and clock.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.icalendarfactory2>
-pub struct ICalendarFactory2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ICalendarFactory2(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ICalendarFactory2`.
@@ -1964,37 +1967,37 @@ pub fn ICalendarFactory2::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ICalendarFactory2` (no QueryInterface).
 pub fn ICalendarFactory2::from_com(ptr : @Win32Runtime.ComPtr) -> ICalendarFactory2 {
-  ICalendarFactory2::{ ptr, }
+  ICalendarFactory2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ICalendarFactory2` (`IsComInterface` alias).
 pub fn ICalendarFactory2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ICalendarFactory2 {
-  ICalendarFactory2::{ ptr, }
+  ICalendarFactory2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ICalendarFactory2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ICalendarFactory2::query(obj : @Win32Runtime.ComPtr) -> ICalendarFactory2 raise @Win32Runtime.Win32Failure {
-  ICalendarFactory2::{ ptr: obj.query_interface(ICalendarFactory2::iid()) }
+  ICalendarFactory2(obj.query_interface(ICalendarFactory2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ICalendarFactory2::as_com(self : ICalendarFactory2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ICalendarFactory2::as_com_ptr(self : ICalendarFactory2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ICalendarFactory2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2023,7 +2026,7 @@ pub impl @Win32Runtime.IsComInterface for ICalendarFactory2 with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ICalendarFactory2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2038,13 +2041,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ICalendarFactory2::cast(x : T) -> ICalendarFa
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::query_as(self : ICalendarFactory2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::cast_as(self : ICalendarFactory2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2052,7 +2055,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ICalendarFactory2::cast_as(self : ICale
 ///|
 /// Release the interface pointer.
 pub fn ICalendarFactory2::release(self : ICalendarFactory2) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2067,10 +2070,13 @@ pub fn ICalendarFactory2::create_calendar_with_time_zone(self : ICalendarFactory
   let w_h3 = @Win32Runtime.HString::from_string(time_zone_id)
   defer w_h3.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call5(6, languages.raw(), w_h1.raw_ptr(), w_h2.raw_ptr(), w_h3.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call5(6, languages.raw(), w_h1.raw_ptr(), w_h2.raw_ptr(), w_h3.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ICalendar::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend ICalendarFactory2 with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ILanguageStatics2
@@ -2080,9 +2086,7 @@ pub fn ICalendarFactory2::create_calendar_with_time_zone(self : ICalendarFactory
 /// `Windows.Globalization.ILanguageStatics2` {30199f6e-914b-4b2a-9d6e-e3b0e27dbe4f}: an owned interface pointer.
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics2>
-pub struct ILanguageStatics2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ILanguageStatics2(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ILanguageStatics2`.
@@ -2093,37 +2097,37 @@ pub fn ILanguageStatics2::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ILanguageStatics2` (no QueryInterface).
 pub fn ILanguageStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics2 {
-  ILanguageStatics2::{ ptr, }
+  ILanguageStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ILanguageStatics2` (`IsComInterface` alias).
 pub fn ILanguageStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics2 {
-  ILanguageStatics2::{ ptr, }
+  ILanguageStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `ILanguageStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn ILanguageStatics2::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics2 raise @Win32Runtime.Win32Failure {
-  ILanguageStatics2::{ ptr: obj.query_interface(ILanguageStatics2::iid()) }
+  ILanguageStatics2(obj.query_interface(ILanguageStatics2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageStatics2::as_com(self : ILanguageStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ILanguageStatics2::as_com_ptr(self : ILanguageStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ILanguageStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2152,7 +2156,7 @@ pub impl @Win32Runtime.IsComInterface for ILanguageStatics2 with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ILanguageStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2167,13 +2171,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics2::cast(x : T) -> ILanguageSt
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::query_as(self : ILanguageStatics2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::cast_as(self : ILanguageStatics2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2181,7 +2185,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics2::cast_as(self : ILang
 ///|
 /// Release the interface pointer.
 pub fn ILanguageStatics2::release(self : ILanguageStatics2) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2192,10 +2196,13 @@ pub fn ILanguageStatics2::try_set_input_method_language_tag(self : ILanguageStat
   let w_h0 = @Win32Runtime.HString::from_string(language_tag)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
+
+///|
+pub extend ILanguageStatics2 with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Globalization.ILanguageStatics3
@@ -2206,9 +2213,7 @@ pub fn ILanguageStatics2::try_set_input_method_language_tag(self : ILanguageStat
 /// A class that provides information related to BCP-47 language tags such as the language name and the script.
 /// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.ilanguagestatics3>
-pub struct ILanguageStatics3 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ILanguageStatics3(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `ILanguageStatics3`.
@@ -2219,13 +2224,13 @@ pub fn ILanguageStatics3::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `ILanguageStatics3` (no QueryInterface).
 pub fn ILanguageStatics3::from_com(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics3 {
-  ILanguageStatics3::{ ptr, }
+  ILanguageStatics3(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `ILanguageStatics3` (`IsComInterface` alias).
 pub fn ILanguageStatics3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageStatics3 {
-  ILanguageStatics3::{ ptr, }
+  ILanguageStatics3(ptr)
 }
 
 ///|
@@ -2233,7 +2238,7 @@ pub fn ILanguageStatics3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ILanguageS
 /// by the caller).
 pub fn ILanguageStatics3::query(obj : @Win32Runtime.ComPtr) -> ILanguageStatics3 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.require_api_contract("Windows.Foundation.UniversalApiContract", 10, 19041, api="Windows.Globalization.ILanguageStatics3")
-  ILanguageStatics3::{ ptr: obj.query_interface(ILanguageStatics3::iid()) }
+  ILanguageStatics3(obj.query_interface(ILanguageStatics3::iid()))
 }
 
 ///|
@@ -2245,18 +2250,18 @@ pub fn ILanguageStatics3::query_available() -> Bool {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ILanguageStatics3::as_com(self : ILanguageStatics3) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn ILanguageStatics3::as_com_ptr(self : ILanguageStatics3) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ILanguageStatics3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2285,7 +2290,7 @@ pub impl @Win32Runtime.IsComInterface for ILanguageStatics3 with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ILanguageStatics3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2300,13 +2305,13 @@ pub fn[T : @Win32Runtime.AsComPtr] ILanguageStatics3::cast(x : T) -> ILanguageSt
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::query_as(self : ILanguageStatics3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::cast_as(self : ILanguageStatics3) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2314,7 +2319,7 @@ pub fn[T : @Win32Runtime.IsComInterface] ILanguageStatics3::cast_as(self : ILang
 ///|
 /// Release the interface pointer.
 pub fn ILanguageStatics3::release(self : ILanguageStatics3) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2324,7 +2329,7 @@ pub fn ILanguageStatics3::release(self : ILanguageStatics3) -> Unit {
 pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags(self : ILanguageStatics3, language_tags : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(language_tags)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, language_tags.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, language_tags.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2336,6 +2341,9 @@ pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags_re
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0x913337E9U, 0x11A1, 0x4345, 0xA3A24E7F956E222DUL), ["string"])
 }
 
+///|
+pub extend ILanguageStatics3 with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Globalization.IApplicationLanguagesStatics
 // ---------------------------------------------------------------------------
@@ -2344,9 +2352,7 @@ pub fn ILanguageStatics3::get_mui_compatible_language_list_from_language_tags_re
 /// `Windows.Globalization.IApplicationLanguagesStatics` {75b40847-0a4c-4a92-9565-fd63c95f7aed}: an owned interface pointer.
 /// Specifies the language-related preferences that the app can use and maintain.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics>
-pub struct IApplicationLanguagesStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IApplicationLanguagesStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IApplicationLanguagesStatics`.
@@ -2357,37 +2363,37 @@ pub fn IApplicationLanguagesStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IApplicationLanguagesStatics` (no QueryInterface).
 pub fn IApplicationLanguagesStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics {
-  IApplicationLanguagesStatics::{ ptr, }
+  IApplicationLanguagesStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IApplicationLanguagesStatics` (`IsComInterface` alias).
 pub fn IApplicationLanguagesStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics {
-  IApplicationLanguagesStatics::{ ptr, }
+  IApplicationLanguagesStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IApplicationLanguagesStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IApplicationLanguagesStatics::query(obj : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics raise @Win32Runtime.Win32Failure {
-  IApplicationLanguagesStatics::{ ptr: obj.query_interface(IApplicationLanguagesStatics::iid()) }
+  IApplicationLanguagesStatics(obj.query_interface(IApplicationLanguagesStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IApplicationLanguagesStatics::as_com(self : IApplicationLanguagesStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IApplicationLanguagesStatics::as_com_ptr(self : IApplicationLanguagesStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IApplicationLanguagesStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2416,7 +2422,7 @@ pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics with from
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2431,13 +2437,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics::cast(x : T) -> 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::query_as(self : IApplicationLanguagesStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::cast_as(self : IApplicationLanguagesStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2445,7 +2451,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics::cast_as(s
 ///|
 /// Release the interface pointer.
 pub fn IApplicationLanguagesStatics::release(self : IApplicationLanguagesStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2454,7 +2460,7 @@ pub fn IApplicationLanguagesStatics::release(self : IApplicationLanguagesStatics
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics.primarylanguageoverride>
 pub fn IApplicationLanguagesStatics::primary_language_override(self : IApplicationLanguagesStatics) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -2466,7 +2472,7 @@ pub fn IApplicationLanguagesStatics::primary_language_override(self : IApplicati
 pub fn IApplicationLanguagesStatics::set_primary_language_override(self : IApplicationLanguagesStatics, value : String) -> Unit raise @Win32Runtime.Win32Failure {
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
-  let w_hr = self.ptr.call1(7, w_h0.raw_ptr())
+  let w_hr = self.0.call1(7, w_h0.raw_ptr())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -2476,7 +2482,7 @@ pub fn IApplicationLanguagesStatics::set_primary_language_override(self : IAppli
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics.languages>
 pub fn IApplicationLanguagesStatics::languages(self : IApplicationLanguagesStatics) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
@@ -2494,7 +2500,7 @@ pub fn IApplicationLanguagesStatics::languages_result_iid() -> @Win32Runtime.Gui
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics.manifestlanguages>
 pub fn IApplicationLanguagesStatics::manifest_languages(self : IApplicationLanguagesStatics) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
@@ -2506,6 +2512,9 @@ pub fn IApplicationLanguagesStatics::manifest_languages_result_iid() -> @Win32Ru
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
 }
 
+///|
+pub extend IApplicationLanguagesStatics with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Globalization.IApplicationLanguagesStatics2
 // ---------------------------------------------------------------------------
@@ -2514,9 +2523,7 @@ pub fn IApplicationLanguagesStatics::manifest_languages_result_iid() -> @Win32Ru
 /// `Windows.Globalization.IApplicationLanguagesStatics2` {1df0de4f-072b-4d7b-8f06-cb2db40f2bb5}: an owned interface pointer.
 /// Specifies the language-related preferences that the app can use and maintain.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.globalization.iapplicationlanguagesstatics2>
-pub struct IApplicationLanguagesStatics2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IApplicationLanguagesStatics2(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IApplicationLanguagesStatics2`.
@@ -2527,37 +2534,37 @@ pub fn IApplicationLanguagesStatics2::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IApplicationLanguagesStatics2` (no QueryInterface).
 pub fn IApplicationLanguagesStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics2 {
-  IApplicationLanguagesStatics2::{ ptr, }
+  IApplicationLanguagesStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IApplicationLanguagesStatics2` (`IsComInterface` alias).
 pub fn IApplicationLanguagesStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics2 {
-  IApplicationLanguagesStatics2::{ ptr, }
+  IApplicationLanguagesStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IApplicationLanguagesStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IApplicationLanguagesStatics2::query(obj : @Win32Runtime.ComPtr) -> IApplicationLanguagesStatics2 raise @Win32Runtime.Win32Failure {
-  IApplicationLanguagesStatics2::{ ptr: obj.query_interface(IApplicationLanguagesStatics2::iid()) }
+  IApplicationLanguagesStatics2(obj.query_interface(IApplicationLanguagesStatics2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IApplicationLanguagesStatics2::as_com(self : IApplicationLanguagesStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IApplicationLanguagesStatics2::as_com_ptr(self : IApplicationLanguagesStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IApplicationLanguagesStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2586,7 +2593,7 @@ pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics2 with fro
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IApplicationLanguagesStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2601,13 +2608,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IApplicationLanguagesStatics2::cast(x : T) ->
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::query_as(self : IApplicationLanguagesStatics2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::cast_as(self : IApplicationLanguagesStatics2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2615,7 +2622,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IApplicationLanguagesStatics2::cast_as(
 ///|
 /// Release the interface pointer.
 pub fn IApplicationLanguagesStatics2::release(self : IApplicationLanguagesStatics2) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2625,7 +2632,7 @@ pub fn IApplicationLanguagesStatics2::release(self : IApplicationLanguagesStatic
 pub fn IApplicationLanguagesStatics2::get_languages_for_user(self : IApplicationLanguagesStatics2, user : @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(user)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, user.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, user.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -2636,6 +2643,9 @@ pub fn IApplicationLanguagesStatics2::get_languages_for_user(self : IApplication
 pub fn IApplicationLanguagesStatics2::get_languages_for_user_result_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xBBE1FA4CU, 0xB0E3, 0x4583, 0xBAEF1F1B2E483E56UL), ["string"])
 }
+
+///|
+pub extend IApplicationLanguagesStatics2 with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.Globalization.Calendar

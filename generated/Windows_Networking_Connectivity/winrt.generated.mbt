@@ -377,9 +377,7 @@ pub extend NetworkConnectivityLevel with Show::{output, to_string}
 /// `Windows.Networking.Connectivity.IConnectionCost` {bad7d829-3416-4b10-a202-bac0b075bdae}: an owned interface pointer.
 /// Provides access to property values that indicate the current cost of a network connection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost>
-pub struct IConnectionCost {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IConnectionCost(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IConnectionCost`.
@@ -390,37 +388,37 @@ pub fn IConnectionCost::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IConnectionCost` (no QueryInterface).
 pub fn IConnectionCost::from_com(ptr : @Win32Runtime.ComPtr) -> IConnectionCost {
-  IConnectionCost::{ ptr, }
+  IConnectionCost(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IConnectionCost` (`IsComInterface` alias).
 pub fn IConnectionCost::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IConnectionCost {
-  IConnectionCost::{ ptr, }
+  IConnectionCost(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IConnectionCost` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IConnectionCost::query(obj : @Win32Runtime.ComPtr) -> IConnectionCost raise @Win32Runtime.Win32Failure {
-  IConnectionCost::{ ptr: obj.query_interface(IConnectionCost::iid()) }
+  IConnectionCost(obj.query_interface(IConnectionCost::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IConnectionCost::as_com(self : IConnectionCost) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IConnectionCost::as_com_ptr(self : IConnectionCost) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IConnectionCost with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -449,7 +447,7 @@ pub impl @Win32Runtime.IsComInterface for IConnectionCost with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IConnectionCost with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -464,13 +462,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IConnectionCost::cast(x : T) -> IConnectionCo
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::query_as(self : IConnectionCost) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::cast_as(self : IConnectionCost) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -478,7 +476,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::cast_as(self : IConnec
 ///|
 /// Release the interface pointer.
 pub fn IConnectionCost::release(self : IConnectionCost) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -487,7 +485,7 @@ pub fn IConnectionCost::release(self : IConnectionCost) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.networkcosttype>
 pub fn IConnectionCost::network_cost_type(self : IConnectionCost) -> NetworkCostType raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   NetworkCostType::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -498,7 +496,7 @@ pub fn IConnectionCost::network_cost_type(self : IConnectionCost) -> NetworkCost
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.roaming>
 pub fn IConnectionCost::roaming(self : IConnectionCost) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -509,7 +507,7 @@ pub fn IConnectionCost::roaming(self : IConnectionCost) -> Bool raise @Win32Runt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.overdatalimit>
 pub fn IConnectionCost::over_data_limit(self : IConnectionCost) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -520,10 +518,13 @@ pub fn IConnectionCost::over_data_limit(self : IConnectionCost) -> Bool raise @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectioncost.approachingdatalimit>
 pub fn IConnectionCost::approaching_data_limit(self : IConnectionCost) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
+
+///|
+pub extend IConnectionCost with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Networking.Connectivity.IConnectionProfile
@@ -533,9 +534,7 @@ pub fn IConnectionCost::approaching_data_limit(self : IConnectionCost) -> Bool r
 /// `Windows.Networking.Connectivity.IConnectionProfile` {71ba143c-598e-49d0-84eb-8febaedcc195}: an owned interface pointer.
 /// Represents a network connection, which includes either the currently connected network or prior network connections. Provides information about the connection status and connectivity statistics.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile>
-pub struct IConnectionProfile {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IConnectionProfile(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IConnectionProfile`.
@@ -546,37 +545,37 @@ pub fn IConnectionProfile::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IConnectionProfile` (no QueryInterface).
 pub fn IConnectionProfile::from_com(ptr : @Win32Runtime.ComPtr) -> IConnectionProfile {
-  IConnectionProfile::{ ptr, }
+  IConnectionProfile(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IConnectionProfile` (`IsComInterface` alias).
 pub fn IConnectionProfile::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IConnectionProfile {
-  IConnectionProfile::{ ptr, }
+  IConnectionProfile(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IConnectionProfile` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IConnectionProfile::query(obj : @Win32Runtime.ComPtr) -> IConnectionProfile raise @Win32Runtime.Win32Failure {
-  IConnectionProfile::{ ptr: obj.query_interface(IConnectionProfile::iid()) }
+  IConnectionProfile(obj.query_interface(IConnectionProfile::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IConnectionProfile::as_com(self : IConnectionProfile) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IConnectionProfile::as_com_ptr(self : IConnectionProfile) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IConnectionProfile with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -605,7 +604,7 @@ pub impl @Win32Runtime.IsComInterface for IConnectionProfile with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IConnectionProfile with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -620,13 +619,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IConnectionProfile::cast(x : T) -> IConnectio
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::query_as(self : IConnectionProfile) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::cast_as(self : IConnectionProfile) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -634,7 +633,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::cast_as(self : ICon
 ///|
 /// Release the interface pointer.
 pub fn IConnectionProfile::release(self : IConnectionProfile) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -643,7 +642,7 @@ pub fn IConnectionProfile::release(self : IConnectionProfile) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.profilename>
 pub fn IConnectionProfile::profile_name(self : IConnectionProfile) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -654,7 +653,7 @@ pub fn IConnectionProfile::profile_name(self : IConnectionProfile) -> String rai
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getnetworkconnectivitylevel>
 pub fn IConnectionProfile::get_network_connectivity_level(self : IConnectionProfile) -> NetworkConnectivityLevel raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   NetworkConnectivityLevel::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -665,7 +664,7 @@ pub fn IConnectionProfile::get_network_connectivity_level(self : IConnectionProf
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getnetworknames>
 pub fn IConnectionProfile::get_network_names(self : IConnectionProfile) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -683,7 +682,7 @@ pub fn IConnectionProfile::get_network_names_result_iid() -> @Win32Runtime.Guid 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getconnectioncost>
 pub fn IConnectionProfile::get_connection_cost(self : IConnectionProfile) -> IConnectionCost raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IConnectionCost::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -694,7 +693,7 @@ pub fn IConnectionProfile::get_connection_cost(self : IConnectionProfile) -> ICo
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getdataplanstatus>
 pub fn IConnectionProfile::get_data_plan_status(self : IConnectionProfile) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -705,7 +704,7 @@ pub fn IConnectionProfile::get_data_plan_status(self : IConnectionProfile) -> @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.networkadapter>
 pub fn IConnectionProfile::network_adapter(self : IConnectionProfile) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
@@ -716,7 +715,7 @@ pub fn IConnectionProfile::network_adapter(self : IConnectionProfile) -> @Win32R
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getlocalusage>
 fn IConnectionProfile::get_local_usage_slot12(self : IConnectionProfile, start_time : Int64, end_time : Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(12, start_time.reinterpret_as_uint64(), end_time.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(12, start_time.reinterpret_as_uint64(), end_time.reinterpret_as_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -727,7 +726,7 @@ fn IConnectionProfile::get_local_usage_slot12(self : IConnectionProfile, start_t
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.getlocalusage>
 fn IConnectionProfile::get_local_usage_slot13(self : IConnectionProfile, start_time : Int64, end_time : Int64, states : RoamingStates) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(13, start_time.reinterpret_as_uint64(), end_time.reinterpret_as_uint64(), states.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(13, start_time.reinterpret_as_uint64(), end_time.reinterpret_as_uint64(), states.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -751,10 +750,13 @@ pub fn IConnectionProfile::get_local_usage(self : IConnectionProfile, start_time
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.iconnectionprofile.networksecuritysettings>
 pub fn IConnectionProfile::network_security_settings(self : IConnectionProfile) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt_opt(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IConnectionProfile with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Networking.Connectivity.INetworkInformationStatics
@@ -764,9 +766,7 @@ pub fn IConnectionProfile::network_security_settings(self : IConnectionProfile) 
 /// `Windows.Networking.Connectivity.INetworkInformationStatics` {5074f851-950d-4165-9c15-365619481eea}: an owned interface pointer.
 /// Provides access to network connection information for the local machine.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics>
-pub struct INetworkInformationStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct INetworkInformationStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `INetworkInformationStatics`.
@@ -777,37 +777,37 @@ pub fn INetworkInformationStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `INetworkInformationStatics` (no QueryInterface).
 pub fn INetworkInformationStatics::from_com(ptr : @Win32Runtime.ComPtr) -> INetworkInformationStatics {
-  INetworkInformationStatics::{ ptr, }
+  INetworkInformationStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `INetworkInformationStatics` (`IsComInterface` alias).
 pub fn INetworkInformationStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> INetworkInformationStatics {
-  INetworkInformationStatics::{ ptr, }
+  INetworkInformationStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `INetworkInformationStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn INetworkInformationStatics::query(obj : @Win32Runtime.ComPtr) -> INetworkInformationStatics raise @Win32Runtime.Win32Failure {
-  INetworkInformationStatics::{ ptr: obj.query_interface(INetworkInformationStatics::iid()) }
+  INetworkInformationStatics(obj.query_interface(INetworkInformationStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn INetworkInformationStatics::as_com(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn INetworkInformationStatics::as_com_ptr(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -836,7 +836,7 @@ pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics with from_c
 
 ///|
 pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -851,13 +851,13 @@ pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics::cast(x : T) -> IN
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::query_as(self : INetworkInformationStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::cast_as(self : INetworkInformationStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -865,7 +865,7 @@ pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::cast_as(sel
 ///|
 /// Release the interface pointer.
 pub fn INetworkInformationStatics::release(self : INetworkInformationStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -874,7 +874,7 @@ pub fn INetworkInformationStatics::release(self : INetworkInformationStatics) ->
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getconnectionprofiles>
 pub fn INetworkInformationStatics::get_connection_profiles(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -892,7 +892,7 @@ pub fn INetworkInformationStatics::get_connection_profiles_result_iid() -> @Win3
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getinternetconnectionprofile>
 pub fn INetworkInformationStatics::get_internet_connection_profile(self : INetworkInformationStatics) -> IConnectionProfile raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IConnectionProfile::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -903,7 +903,7 @@ pub fn INetworkInformationStatics::get_internet_connection_profile(self : INetwo
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.getlanidentifiers>
 pub fn INetworkInformationStatics::get_lan_identifiers(self : INetworkInformationStatics) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(8, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -921,7 +921,7 @@ pub fn INetworkInformationStatics::get_lan_identifiers_result_iid() -> @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.gethostnames>
 pub fn INetworkInformationStatics::get_host_names(self : INetworkInformationStatics) -> IVectorView_HostName raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IVectorView_HostName::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -940,7 +940,7 @@ pub fn INetworkInformationStatics::get_host_names_result_iid() -> @Win32Runtime.
 pub fn INetworkInformationStatics::get_proxy_configuration_op(self : INetworkInformationStatics, uri : @Windows_Foundation.IUriRuntimeClass) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(uri.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(10, uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(10, uri.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["rc(Windows.Networking.Connectivity.ProxyConfiguration;{ef3a60b4-9004-4dd6-b7d8-b3e502f4aad0})"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
@@ -977,7 +977,7 @@ pub fn INetworkInformationStatics::get_proxy_configuration_async_completed_handl
 pub fn INetworkInformationStatics::get_sorted_endpoint_pairs(self : INetworkInformationStatics, destination_list : @Win32Runtime.ComPtr, sort_options : UInt) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(destination_list)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(11, destination_list.raw(), sort_options.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(11, destination_list.raw(), sort_options.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -996,7 +996,7 @@ pub fn INetworkInformationStatics::get_sorted_endpoint_pairs_result_iid() -> @Wi
 pub fn INetworkInformationStatics::add_network_status_changed(self : INetworkInformationStatics, network_status_handler : @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(network_status_handler)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(12, network_status_handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(12, network_status_handler.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -1006,9 +1006,12 @@ pub fn INetworkInformationStatics::add_network_status_changed(self : INetworkInf
 /// Occurs when the network status changes for a connection.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics.networkstatuschanged>
 pub fn INetworkInformationStatics::remove_network_status_changed(self : INetworkInformationStatics, event_cookie : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(13, event_cookie.reinterpret_as_uint64())
+  let w_hr = self.0.call1(13, event_cookie.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend INetworkInformationStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Networking.Connectivity.INetworkInformationStatics2
@@ -1018,9 +1021,7 @@ pub fn INetworkInformationStatics::remove_network_status_changed(self : INetwork
 /// `Windows.Networking.Connectivity.INetworkInformationStatics2` {459ced14-2832-49b6-ba6e-e265f04786a8}: an owned interface pointer.
 /// Provides access to network connection information for the local machine.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.networking.connectivity.inetworkinformationstatics2>
-pub struct INetworkInformationStatics2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct INetworkInformationStatics2(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `INetworkInformationStatics2`.
@@ -1031,37 +1032,37 @@ pub fn INetworkInformationStatics2::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `INetworkInformationStatics2` (no QueryInterface).
 pub fn INetworkInformationStatics2::from_com(ptr : @Win32Runtime.ComPtr) -> INetworkInformationStatics2 {
-  INetworkInformationStatics2::{ ptr, }
+  INetworkInformationStatics2(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `INetworkInformationStatics2` (`IsComInterface` alias).
 pub fn INetworkInformationStatics2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> INetworkInformationStatics2 {
-  INetworkInformationStatics2::{ ptr, }
+  INetworkInformationStatics2(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `INetworkInformationStatics2` (new reference; `obj` stays owned
 /// by the caller).
 pub fn INetworkInformationStatics2::query(obj : @Win32Runtime.ComPtr) -> INetworkInformationStatics2 raise @Win32Runtime.Win32Failure {
-  INetworkInformationStatics2::{ ptr: obj.query_interface(INetworkInformationStatics2::iid()) }
+  INetworkInformationStatics2(obj.query_interface(INetworkInformationStatics2::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn INetworkInformationStatics2::as_com(self : INetworkInformationStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn INetworkInformationStatics2::as_com_ptr(self : INetworkInformationStatics2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1090,7 +1091,7 @@ pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2 with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1105,13 +1106,13 @@ pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics2::cast(x : T) -> I
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::query_as(self : INetworkInformationStatics2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::cast_as(self : INetworkInformationStatics2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1119,7 +1120,7 @@ pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::cast_as(se
 ///|
 /// Release the interface pointer.
 pub fn INetworkInformationStatics2::release(self : INetworkInformationStatics2) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1129,7 +1130,7 @@ pub fn INetworkInformationStatics2::release(self : INetworkInformationStatics2) 
 pub fn INetworkInformationStatics2::find_connection_profiles_op(self : INetworkInformationStatics2, p_profile_filter : @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(p_profile_filter)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, p_profile_filter.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, p_profile_filter.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"]), completed_slot=6, results_slot=8, result_size=8, w_b => winrt_adopt(winrt_out_u64(w_b)))
 }
@@ -1159,6 +1160,9 @@ pub fn INetworkInformationStatics2::find_connection_profiles_async_completed_han
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.Connectivity.ConnectionProfile;{71ba143c-598e-49d0-84eb-8febaedcc195}))"])
 }
 
+///|
+pub extend INetworkInformationStatics2 with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Foundation.Collections.IVectorView`1<Windows.Networking.HostName>
 // ---------------------------------------------------------------------------
@@ -1167,9 +1171,7 @@ pub fn INetworkInformationStatics2::find_connection_profiles_async_completed_han
 /// `Windows.Foundation.Collections.IVectorView`1<Windows.Networking.HostName>` (`pinterface({bbe1fa4c-b0e3-4583-baef-1f1b2e483e56};rc(Windows.Networking.HostName;{bf8ecaad-ed96-49a7-9084-d416cae88dcb}))`): an owned interface pointer.
 /// Represents an immutable view into a vector.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview`1>
-pub struct IVectorView_HostName {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IVectorView_HostName(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IVectorView`1`.
@@ -1180,37 +1182,37 @@ pub fn IVectorView_HostName::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (no QueryInterface).
 pub fn IVectorView_HostName::from_com(ptr : @Win32Runtime.ComPtr) -> IVectorView_HostName {
-  IVectorView_HostName::{ ptr, }
+  IVectorView_HostName(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IVectorView`1` (`IsComInterface` alias).
 pub fn IVectorView_HostName::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IVectorView_HostName {
-  IVectorView_HostName::{ ptr, }
+  IVectorView_HostName(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IVectorView`1` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IVectorView_HostName::query(obj : @Win32Runtime.ComPtr) -> IVectorView_HostName raise @Win32Runtime.Win32Failure {
-  IVectorView_HostName::{ ptr: obj.query_interface(IVectorView_HostName::iid()) }
+  IVectorView_HostName(obj.query_interface(IVectorView_HostName::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IVectorView_HostName::as_com(self : IVectorView_HostName) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IVectorView_HostName::as_com_ptr(self : IVectorView_HostName) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IVectorView_HostName with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1239,7 +1241,7 @@ pub impl @Win32Runtime.IsComInterface for IVectorView_HostName with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IVectorView_HostName with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1254,13 +1256,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IVectorView_HostName::cast(x : T) -> IVectorV
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::query_as(self : IVectorView_HostName) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::cast_as(self : IVectorView_HostName) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1268,7 +1270,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::cast_as(self : IV
 ///|
 /// Release the interface pointer.
 pub fn IVectorView_HostName::release(self : IVectorView_HostName) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1278,7 +1280,7 @@ pub fn IVectorView_HostName::release(self : IVectorView_HostName) -> Unit {
 #alias("_[_]")
 pub fn IVectorView_HostName::get_at(self : IVectorView_HostName, index : UInt) -> @Windows_Networking.IHostName raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, index.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Windows_Networking.IHostName::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1289,7 +1291,7 @@ pub fn IVectorView_HostName::get_at(self : IVectorView_HostName, index : UInt) -
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivectorview-1.size>
 pub fn IVectorView_HostName::size(self : IVectorView_HostName) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1302,7 +1304,7 @@ pub fn IVectorView_HostName::index_of(self : IVectorView_HostName, value : @Wind
   defer @Win32Runtime.keep_alive_com(value.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
   let w_out1 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(8, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
+  let w_hr = self.0.call3(8, value.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0), @Win32Runtime.fixed_bytes_ptr(w_out1))
   @Win32Runtime.check_hresult(w_hr)
   let w_r0 = @Win32Runtime.read_u32_le_fixed(w_out0, 0)
   if w_out1[0] != b'\x00' { Some(w_r0) } else { None }
@@ -1315,7 +1317,7 @@ pub fn IVectorView_HostName::index_of(self : IVectorView_HostName, value : @Wind
 pub fn IVectorView_HostName::get_many(self : IVectorView_HostName, start_index : UInt, items : Array[@Windows_Networking.IHostName?]) -> UInt raise @Win32Runtime.Win32Failure {
   let w_f1 = FixedArray::make(items.length() * 8, b'\x00')
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(9, start_index.to_uint64(), items.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f1), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < items.length(); w_i = w_i + 1 {
     items[w_i] = @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_f1, w_i * 8)).map(p => @Windows_Networking.IHostName::from_com(p))
@@ -1339,6 +1341,9 @@ pub fn IVectorView_HostName::to_array(self : IVectorView_HostName) -> Array[@Win
 pub fn IVectorView_HostName::iter(self : IVectorView_HostName) -> Iter[@Windows_Networking.IHostName] raise @Win32Runtime.Win32Failure {
   self.to_array().iter()
 }
+
+///|
+pub extend IVectorView_HostName with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.Networking.Connectivity.ConnectionCost

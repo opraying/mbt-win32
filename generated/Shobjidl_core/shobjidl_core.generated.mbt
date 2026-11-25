@@ -493,21 +493,19 @@ pub fn iid_i_file_dialog() -> @Win32Runtime.Guid {
 /// COM interface `IFileDialog` (inherits `IModalWindow`).
 /// Exposes methods that initialize, show, and get results from the common file dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifiledialog>
-pub struct IFileDialog {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IFileDialog(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IFileDialog` (no QueryInterface).
 pub fn IFileDialog::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileDialog {
-  { ptr, }
+  IFileDialog(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IFileDialog::from_raw(raw : UInt64) -> IFileDialog? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IFileDialog(ptr))
     None => None
   }
 }
@@ -515,19 +513,19 @@ pub fn IFileDialog::from_raw(raw : UInt64) -> IFileDialog? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IFileDialog::as_com_ptr(self : IFileDialog) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IFileDialog::raw_ptr(self : IFileDialog) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IFileDialog::release(self : IFileDialog) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -539,7 +537,7 @@ pub fn IFileDialog::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IFileDialog`.
 pub fn IFileDialog::query(obj : @Win32Runtime.ComPtr) -> IFileDialog raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IFileDialog::iid()) }
+  IFileDialog(obj.query_interface(IFileDialog::iid()))
 }
 
 ///|
@@ -568,36 +566,36 @@ pub impl @Win32Runtime.IsComInterface for IFileDialog with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IFileDialog with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IFileDialog with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IFileDialog::query_interface(self : IFileDialog, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IFileDialog::cast(self : IFileDialog) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::query_as(self : IFileDialog) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::cast_as(self : IFileDialog) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -605,19 +603,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::cast_as(self : IFileDialog
 ///|
 /// Upcast `IFileDialog` to its base interface `IModalWindow` (increments refcount).
 pub fn IFileDialog::to_i_modal_window(self : IFileDialog) -> IModalWindow {
-  IModalWindow::from_com_ptr(self.ptr.clone())
+  IModalWindow::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IFileDialog::QueryInterface`
 pub fn IFileDialog::query_interface_v0(self : IFileDialog, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IFileDialog::AddRef`
 pub fn IFileDialog::add_ref(self : IFileDialog) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IFileDialog::release()
@@ -625,7 +623,7 @@ pub fn IFileDialog::add_ref(self : IFileDialog) -> UInt32 {
 ///|
 /// vtable[3]: `IFileDialog::Show`
 pub fn IFileDialog::show(self : IFileDialog, hwnd_owner : UInt64) -> Int32 {
-  self.ptr.call1(3, hwnd_owner)
+  self.0.call1(3, hwnd_owner)
 }
 
 ///|
@@ -639,7 +637,7 @@ pub fn IFileDialog::show_checked(self : IFileDialog, hwnd_owner : UInt64) -> Uni
 /// Sets the file types that the dialog can open or save.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfiletypes>
 pub fn IFileDialog::set_file_types(self : IFileDialog, c_file_types : UInt32, rg_filter_spec : UInt64) -> Int32 {
-  self.ptr.call2(4, c_file_types.to_uint64(), rg_filter_spec)
+  self.0.call2(4, c_file_types.to_uint64(), rg_filter_spec)
 }
 
 ///|
@@ -653,7 +651,7 @@ pub fn IFileDialog::set_file_types_checked(self : IFileDialog, c_file_types : UI
 /// Sets the file type that appears as selected in the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfiletypeindex>
 pub fn IFileDialog::set_file_type_index(self : IFileDialog, i_file_type : UInt32) -> Int32 {
-  self.ptr.call1(5, i_file_type.to_uint64())
+  self.0.call1(5, i_file_type.to_uint64())
 }
 
 ///|
@@ -667,7 +665,7 @@ pub fn IFileDialog::set_file_type_index_checked(self : IFileDialog, i_file_type 
 /// Gets the currently selected file type.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getfiletypeindex>
 pub fn IFileDialog::get_file_type_index(self : IFileDialog, pi_file_type : UInt64) -> Int32 {
-  self.ptr.call1(6, pi_file_type)
+  self.0.call1(6, pi_file_type)
 }
 
 ///|
@@ -684,7 +682,7 @@ pub fn IFileDialog::get_file_type_index_checked(self : IFileDialog) -> UInt32 ra
 /// Assigns an event handler that listens for events coming from the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-advise>
 pub fn IFileDialog::advise(self : IFileDialog, pfde : UInt64, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call2(7, pfde, pdw_cookie)
+  self.0.call2(7, pfde, pdw_cookie)
 }
 
 ///|
@@ -701,7 +699,7 @@ pub fn IFileDialog::advise_checked(self : IFileDialog, pfde : UInt64) -> UInt32 
 /// Removes an event handler that was attached through the IFileDialog::Advise method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-unadvise>
 pub fn IFileDialog::unadvise(self : IFileDialog, dw_cookie : UInt32) -> Int32 {
-  self.ptr.call1(8, dw_cookie.to_uint64())
+  self.0.call1(8, dw_cookie.to_uint64())
 }
 
 ///|
@@ -715,7 +713,7 @@ pub fn IFileDialog::unadvise_checked(self : IFileDialog, dw_cookie : UInt32) -> 
 /// Sets flags to control the behavior of the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setoptions>
 pub fn IFileDialog::set_options(self : IFileDialog, fos : UInt32) -> Int32 {
-  self.ptr.call1(9, fos.to_uint64())
+  self.0.call1(9, fos.to_uint64())
 }
 
 ///|
@@ -729,7 +727,7 @@ pub fn IFileDialog::set_options_checked(self : IFileDialog, fos : UInt32) -> Uni
 /// Gets the current flags that are set to control dialog behavior.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getoptions>
 pub fn IFileDialog::get_options(self : IFileDialog, pfos : UInt64) -> Int32 {
-  self.ptr.call1(10, pfos)
+  self.0.call1(10, pfos)
 }
 
 ///|
@@ -746,7 +744,7 @@ pub fn IFileDialog::get_options_checked(self : IFileDialog) -> UInt32 raise @Win
 /// Sets the folder used as a default if there is not a recently used folder value available.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setdefaultfolder>
 pub fn IFileDialog::set_default_folder(self : IFileDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(11, psi)
+  self.0.call1(11, psi)
 }
 
 ///|
@@ -761,7 +759,7 @@ pub fn IFileDialog::set_default_folder_checked(self : IFileDialog, psi : IShellI
 /// Sets a folder that is always selected when the dialog is opened, regardless of previous user action.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfolder>
 pub fn IFileDialog::set_folder(self : IFileDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(12, psi)
+  self.0.call1(12, psi)
 }
 
 ///|
@@ -776,7 +774,7 @@ pub fn IFileDialog::set_folder_checked(self : IFileDialog, psi : IShellItem) -> 
 /// Gets either the folder currently selected in the dialog, or, if the dialog is not currently displayed, the folder that is to be selected when the dialog is opened.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getfolder>
 pub fn IFileDialog::get_folder(self : IFileDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(13, ppsi)
+  self.0.call1(13, ppsi)
 }
 
 ///|
@@ -793,7 +791,7 @@ pub fn IFileDialog::get_folder_checked(self : IFileDialog) -> IShellItem raise @
 /// Gets the user's current selection in the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getcurrentselection>
 pub fn IFileDialog::get_current_selection(self : IFileDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(14, ppsi)
+  self.0.call1(14, ppsi)
 }
 
 ///|
@@ -810,7 +808,7 @@ pub fn IFileDialog::get_current_selection_checked(self : IFileDialog) -> IShellI
 /// Sets the file name that appears in the File name edit box when that dialog box is opened.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfilename>
 pub fn IFileDialog::set_file_name(self : IFileDialog, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(15, psz_name)
+  self.0.call1(15, psz_name)
 }
 
 ///|
@@ -826,7 +824,7 @@ pub fn IFileDialog::set_file_name_checked(self : IFileDialog, psz_name : String)
 /// Retrieves the text currently entered in the dialog's File name edit box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getfilename>
 pub fn IFileDialog::get_file_name(self : IFileDialog, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(16, psz_name)
+  self.0.call1(16, psz_name)
 }
 
 ///|
@@ -840,7 +838,7 @@ pub fn IFileDialog::get_file_name_checked(self : IFileDialog, psz_name : UInt64)
 /// Sets the title of the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-settitle>
 pub fn IFileDialog::set_title(self : IFileDialog, psz_title : UInt64) -> Int32 {
-  self.ptr.call1(17, psz_title)
+  self.0.call1(17, psz_title)
 }
 
 ///|
@@ -856,7 +854,7 @@ pub fn IFileDialog::set_title_checked(self : IFileDialog, psz_title : String) ->
 /// Sets the text of the Open or Save button.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setokbuttonlabel>
 pub fn IFileDialog::set_ok_button_label(self : IFileDialog, psz_text : UInt64) -> Int32 {
-  self.ptr.call1(18, psz_text)
+  self.0.call1(18, psz_text)
 }
 
 ///|
@@ -872,7 +870,7 @@ pub fn IFileDialog::set_ok_button_label_checked(self : IFileDialog, psz_text : S
 /// Sets the text of the label next to the file name edit box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfilenamelabel>
 pub fn IFileDialog::set_file_name_label(self : IFileDialog, psz_label : UInt64) -> Int32 {
-  self.ptr.call1(19, psz_label)
+  self.0.call1(19, psz_label)
 }
 
 ///|
@@ -888,7 +886,7 @@ pub fn IFileDialog::set_file_name_label_checked(self : IFileDialog, psz_label : 
 /// Gets the choice that the user made in the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-getresult>
 pub fn IFileDialog::get_result(self : IFileDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(20, ppsi)
+  self.0.call1(20, ppsi)
 }
 
 ///|
@@ -905,7 +903,7 @@ pub fn IFileDialog::get_result_checked(self : IFileDialog) -> IShellItem raise @
 /// Adds a folder to the list of places available for the user to open or save items.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-addplace>
 pub fn IFileDialog::add_place(self : IFileDialog, psi : UInt64, fdap : Int32) -> Int32 {
-  self.ptr.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
+  self.0.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -920,7 +918,7 @@ pub fn IFileDialog::add_place_checked(self : IFileDialog, psi : IShellItem, fdap
 /// Sets the default extension to be added to file names.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setdefaultextension>
 pub fn IFileDialog::set_default_extension(self : IFileDialog, psz_default_extension : UInt64) -> Int32 {
-  self.ptr.call1(22, psz_default_extension)
+  self.0.call1(22, psz_default_extension)
 }
 
 ///|
@@ -936,7 +934,7 @@ pub fn IFileDialog::set_default_extension_checked(self : IFileDialog, psz_defaul
 /// Closes the dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-close>
 pub fn IFileDialog::close(self : IFileDialog, hr : Int32) -> Int32 {
-  self.ptr.call1(23, hr.to_int64().reinterpret_as_uint64())
+  self.0.call1(23, hr.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -950,7 +948,7 @@ pub fn IFileDialog::close_checked(self : IFileDialog, hr : Int32) -> Unit raise 
 /// Enables a calling application to associate a GUID with a dialog's persisted state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setclientguid>
 pub fn IFileDialog::set_client_guid(self : IFileDialog, guid : UInt64) -> Int32 {
-  self.ptr.call1(24, guid)
+  self.0.call1(24, guid)
 }
 
 ///|
@@ -964,7 +962,7 @@ pub fn IFileDialog::set_client_guid_checked(self : IFileDialog, guid : UInt64) -
 /// Instructs the dialog to clear all persisted state information.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-clearclientdata>
 pub fn IFileDialog::clear_client_data(self : IFileDialog) -> Int32 {
-  self.ptr.call0(25)
+  self.0.call0(25)
 }
 
 ///|
@@ -978,7 +976,7 @@ pub fn IFileDialog::clear_client_data_checked(self : IFileDialog) -> Unit raise 
 /// SetFilter is no longer available for use as of Windows 7.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifiledialog-setfilter>
 pub fn IFileDialog::set_filter(self : IFileDialog, p_filter : UInt64) -> Int32 {
-  self.ptr.call1(26, p_filter)
+  self.0.call1(26, p_filter)
 }
 
 ///|
@@ -986,6 +984,9 @@ pub fn IFileDialog::set_filter(self : IFileDialog, p_filter : UInt64) -> Int32 {
 pub fn IFileDialog::set_filter_checked(self : IFileDialog, p_filter : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_filter(p_filter))
 }
+
+///|
+pub extend IFileDialog with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IFileOpenDialog` = `{d57c7288-d4ad-4768-be02-9d969532d960}`.
@@ -1009,21 +1010,19 @@ pub fn iid_i_file_open_dialog() -> @Win32Runtime.Guid {
 /// COM interface `IFileOpenDialog` (inherits `IFileDialog`).
 /// Extends the IFileDialog interface by adding methods specific to the open dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifileopendialog>
-pub struct IFileOpenDialog {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IFileOpenDialog(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IFileOpenDialog` (no QueryInterface).
 pub fn IFileOpenDialog::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileOpenDialog {
-  { ptr, }
+  IFileOpenDialog(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IFileOpenDialog::from_raw(raw : UInt64) -> IFileOpenDialog? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IFileOpenDialog(ptr))
     None => None
   }
 }
@@ -1031,19 +1030,19 @@ pub fn IFileOpenDialog::from_raw(raw : UInt64) -> IFileOpenDialog? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IFileOpenDialog::as_com_ptr(self : IFileOpenDialog) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IFileOpenDialog::raw_ptr(self : IFileOpenDialog) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IFileOpenDialog::release(self : IFileOpenDialog) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1055,7 +1054,7 @@ pub fn IFileOpenDialog::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IFileOpenDialog`.
 pub fn IFileOpenDialog::query(obj : @Win32Runtime.ComPtr) -> IFileOpenDialog raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IFileOpenDialog::iid()) }
+  IFileOpenDialog(obj.query_interface(IFileOpenDialog::iid()))
 }
 
 ///|
@@ -1084,36 +1083,36 @@ pub impl @Win32Runtime.IsComInterface for IFileOpenDialog with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IFileOpenDialog with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IFileOpenDialog with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IFileOpenDialog::query_interface(self : IFileOpenDialog, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IFileOpenDialog::cast(self : IFileOpenDialog) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::query_as(self : IFileOpenDialog) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::cast_as(self : IFileOpenDialog) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1121,19 +1120,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::cast_as(self : IFileOp
 ///|
 /// Upcast `IFileOpenDialog` to its base interface `IFileDialog` (increments refcount).
 pub fn IFileOpenDialog::to_i_file_dialog(self : IFileOpenDialog) -> IFileDialog {
-  IFileDialog::from_com_ptr(self.ptr.clone())
+  IFileDialog::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IFileOpenDialog::QueryInterface`
 pub fn IFileOpenDialog::query_interface_v0(self : IFileOpenDialog, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IFileOpenDialog::AddRef`
 pub fn IFileOpenDialog::add_ref(self : IFileOpenDialog) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IFileOpenDialog::release()
@@ -1141,7 +1140,7 @@ pub fn IFileOpenDialog::add_ref(self : IFileOpenDialog) -> UInt32 {
 ///|
 /// vtable[3]: `IFileOpenDialog::Show`
 pub fn IFileOpenDialog::show(self : IFileOpenDialog, hwnd_owner : UInt64) -> Int32 {
-  self.ptr.call1(3, hwnd_owner)
+  self.0.call1(3, hwnd_owner)
 }
 
 ///|
@@ -1153,7 +1152,7 @@ pub fn IFileOpenDialog::show_checked(self : IFileOpenDialog, hwnd_owner : UInt64
 ///|
 /// vtable[4]: `IFileOpenDialog::SetFileTypes`
 pub fn IFileOpenDialog::set_file_types(self : IFileOpenDialog, c_file_types : UInt32, rg_filter_spec : UInt64) -> Int32 {
-  self.ptr.call2(4, c_file_types.to_uint64(), rg_filter_spec)
+  self.0.call2(4, c_file_types.to_uint64(), rg_filter_spec)
 }
 
 ///|
@@ -1165,7 +1164,7 @@ pub fn IFileOpenDialog::set_file_types_checked(self : IFileOpenDialog, c_file_ty
 ///|
 /// vtable[5]: `IFileOpenDialog::SetFileTypeIndex`
 pub fn IFileOpenDialog::set_file_type_index(self : IFileOpenDialog, i_file_type : UInt32) -> Int32 {
-  self.ptr.call1(5, i_file_type.to_uint64())
+  self.0.call1(5, i_file_type.to_uint64())
 }
 
 ///|
@@ -1177,7 +1176,7 @@ pub fn IFileOpenDialog::set_file_type_index_checked(self : IFileOpenDialog, i_fi
 ///|
 /// vtable[6]: `IFileOpenDialog::GetFileTypeIndex`
 pub fn IFileOpenDialog::get_file_type_index(self : IFileOpenDialog, pi_file_type : UInt64) -> Int32 {
-  self.ptr.call1(6, pi_file_type)
+  self.0.call1(6, pi_file_type)
 }
 
 ///|
@@ -1192,7 +1191,7 @@ pub fn IFileOpenDialog::get_file_type_index_checked(self : IFileOpenDialog) -> U
 ///|
 /// vtable[7]: `IFileOpenDialog::Advise`
 pub fn IFileOpenDialog::advise(self : IFileOpenDialog, pfde : UInt64, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call2(7, pfde, pdw_cookie)
+  self.0.call2(7, pfde, pdw_cookie)
 }
 
 ///|
@@ -1207,7 +1206,7 @@ pub fn IFileOpenDialog::advise_checked(self : IFileOpenDialog, pfde : UInt64) ->
 ///|
 /// vtable[8]: `IFileOpenDialog::Unadvise`
 pub fn IFileOpenDialog::unadvise(self : IFileOpenDialog, dw_cookie : UInt32) -> Int32 {
-  self.ptr.call1(8, dw_cookie.to_uint64())
+  self.0.call1(8, dw_cookie.to_uint64())
 }
 
 ///|
@@ -1219,7 +1218,7 @@ pub fn IFileOpenDialog::unadvise_checked(self : IFileOpenDialog, dw_cookie : UIn
 ///|
 /// vtable[9]: `IFileOpenDialog::SetOptions`
 pub fn IFileOpenDialog::set_options(self : IFileOpenDialog, fos : UInt32) -> Int32 {
-  self.ptr.call1(9, fos.to_uint64())
+  self.0.call1(9, fos.to_uint64())
 }
 
 ///|
@@ -1231,7 +1230,7 @@ pub fn IFileOpenDialog::set_options_checked(self : IFileOpenDialog, fos : UInt32
 ///|
 /// vtable[10]: `IFileOpenDialog::GetOptions`
 pub fn IFileOpenDialog::get_options(self : IFileOpenDialog, pfos : UInt64) -> Int32 {
-  self.ptr.call1(10, pfos)
+  self.0.call1(10, pfos)
 }
 
 ///|
@@ -1246,7 +1245,7 @@ pub fn IFileOpenDialog::get_options_checked(self : IFileOpenDialog) -> UInt32 ra
 ///|
 /// vtable[11]: `IFileOpenDialog::SetDefaultFolder`
 pub fn IFileOpenDialog::set_default_folder(self : IFileOpenDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(11, psi)
+  self.0.call1(11, psi)
 }
 
 ///|
@@ -1259,7 +1258,7 @@ pub fn IFileOpenDialog::set_default_folder_checked(self : IFileOpenDialog, psi :
 ///|
 /// vtable[12]: `IFileOpenDialog::SetFolder`
 pub fn IFileOpenDialog::set_folder(self : IFileOpenDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(12, psi)
+  self.0.call1(12, psi)
 }
 
 ///|
@@ -1272,7 +1271,7 @@ pub fn IFileOpenDialog::set_folder_checked(self : IFileOpenDialog, psi : IShellI
 ///|
 /// vtable[13]: `IFileOpenDialog::GetFolder`
 pub fn IFileOpenDialog::get_folder(self : IFileOpenDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(13, ppsi)
+  self.0.call1(13, ppsi)
 }
 
 ///|
@@ -1287,7 +1286,7 @@ pub fn IFileOpenDialog::get_folder_checked(self : IFileOpenDialog) -> IShellItem
 ///|
 /// vtable[14]: `IFileOpenDialog::GetCurrentSelection`
 pub fn IFileOpenDialog::get_current_selection(self : IFileOpenDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(14, ppsi)
+  self.0.call1(14, ppsi)
 }
 
 ///|
@@ -1302,7 +1301,7 @@ pub fn IFileOpenDialog::get_current_selection_checked(self : IFileOpenDialog) ->
 ///|
 /// vtable[15]: `IFileOpenDialog::SetFileName`
 pub fn IFileOpenDialog::set_file_name(self : IFileOpenDialog, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(15, psz_name)
+  self.0.call1(15, psz_name)
 }
 
 ///|
@@ -1316,7 +1315,7 @@ pub fn IFileOpenDialog::set_file_name_checked(self : IFileOpenDialog, psz_name :
 ///|
 /// vtable[16]: `IFileOpenDialog::GetFileName`
 pub fn IFileOpenDialog::get_file_name(self : IFileOpenDialog, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(16, psz_name)
+  self.0.call1(16, psz_name)
 }
 
 ///|
@@ -1328,7 +1327,7 @@ pub fn IFileOpenDialog::get_file_name_checked(self : IFileOpenDialog, psz_name :
 ///|
 /// vtable[17]: `IFileOpenDialog::SetTitle`
 pub fn IFileOpenDialog::set_title(self : IFileOpenDialog, psz_title : UInt64) -> Int32 {
-  self.ptr.call1(17, psz_title)
+  self.0.call1(17, psz_title)
 }
 
 ///|
@@ -1342,7 +1341,7 @@ pub fn IFileOpenDialog::set_title_checked(self : IFileOpenDialog, psz_title : St
 ///|
 /// vtable[18]: `IFileOpenDialog::SetOkButtonLabel`
 pub fn IFileOpenDialog::set_ok_button_label(self : IFileOpenDialog, psz_text : UInt64) -> Int32 {
-  self.ptr.call1(18, psz_text)
+  self.0.call1(18, psz_text)
 }
 
 ///|
@@ -1356,7 +1355,7 @@ pub fn IFileOpenDialog::set_ok_button_label_checked(self : IFileOpenDialog, psz_
 ///|
 /// vtable[19]: `IFileOpenDialog::SetFileNameLabel`
 pub fn IFileOpenDialog::set_file_name_label(self : IFileOpenDialog, psz_label : UInt64) -> Int32 {
-  self.ptr.call1(19, psz_label)
+  self.0.call1(19, psz_label)
 }
 
 ///|
@@ -1370,7 +1369,7 @@ pub fn IFileOpenDialog::set_file_name_label_checked(self : IFileOpenDialog, psz_
 ///|
 /// vtable[20]: `IFileOpenDialog::GetResult`
 pub fn IFileOpenDialog::get_result(self : IFileOpenDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(20, ppsi)
+  self.0.call1(20, ppsi)
 }
 
 ///|
@@ -1385,7 +1384,7 @@ pub fn IFileOpenDialog::get_result_checked(self : IFileOpenDialog) -> IShellItem
 ///|
 /// vtable[21]: `IFileOpenDialog::AddPlace`
 pub fn IFileOpenDialog::add_place(self : IFileOpenDialog, psi : UInt64, fdap : Int32) -> Int32 {
-  self.ptr.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
+  self.0.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1398,7 +1397,7 @@ pub fn IFileOpenDialog::add_place_checked(self : IFileOpenDialog, psi : IShellIt
 ///|
 /// vtable[22]: `IFileOpenDialog::SetDefaultExtension`
 pub fn IFileOpenDialog::set_default_extension(self : IFileOpenDialog, psz_default_extension : UInt64) -> Int32 {
-  self.ptr.call1(22, psz_default_extension)
+  self.0.call1(22, psz_default_extension)
 }
 
 ///|
@@ -1412,7 +1411,7 @@ pub fn IFileOpenDialog::set_default_extension_checked(self : IFileOpenDialog, ps
 ///|
 /// vtable[23]: `IFileOpenDialog::Close`
 pub fn IFileOpenDialog::close(self : IFileOpenDialog, hr : Int32) -> Int32 {
-  self.ptr.call1(23, hr.to_int64().reinterpret_as_uint64())
+  self.0.call1(23, hr.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1424,7 +1423,7 @@ pub fn IFileOpenDialog::close_checked(self : IFileOpenDialog, hr : Int32) -> Uni
 ///|
 /// vtable[24]: `IFileOpenDialog::SetClientGuid`
 pub fn IFileOpenDialog::set_client_guid(self : IFileOpenDialog, guid : UInt64) -> Int32 {
-  self.ptr.call1(24, guid)
+  self.0.call1(24, guid)
 }
 
 ///|
@@ -1436,7 +1435,7 @@ pub fn IFileOpenDialog::set_client_guid_checked(self : IFileOpenDialog, guid : U
 ///|
 /// vtable[25]: `IFileOpenDialog::ClearClientData`
 pub fn IFileOpenDialog::clear_client_data(self : IFileOpenDialog) -> Int32 {
-  self.ptr.call0(25)
+  self.0.call0(25)
 }
 
 ///|
@@ -1448,7 +1447,7 @@ pub fn IFileOpenDialog::clear_client_data_checked(self : IFileOpenDialog) -> Uni
 ///|
 /// vtable[26]: `IFileOpenDialog::SetFilter`
 pub fn IFileOpenDialog::set_filter(self : IFileOpenDialog, p_filter : UInt64) -> Int32 {
-  self.ptr.call1(26, p_filter)
+  self.0.call1(26, p_filter)
 }
 
 ///|
@@ -1462,7 +1461,7 @@ pub fn IFileOpenDialog::set_filter_checked(self : IFileOpenDialog, p_filter : UI
 /// Gets the user's choices in a dialog that allows multiple selection.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileopendialog-getresults>
 pub fn IFileOpenDialog::get_results(self : IFileOpenDialog, ppenum : UInt64) -> Int32 {
-  self.ptr.call1(27, ppenum)
+  self.0.call1(27, ppenum)
 }
 
 ///|
@@ -1479,7 +1478,7 @@ pub fn IFileOpenDialog::get_results_checked(self : IFileOpenDialog) -> IShellIte
 /// Gets the currently selected items in the dialog. These items may be items selected in the view, or text selected in the file name edit box.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileopendialog-getselecteditems>
 pub fn IFileOpenDialog::get_selected_items(self : IFileOpenDialog, ppsai : UInt64) -> Int32 {
-  self.ptr.call1(28, ppsai)
+  self.0.call1(28, ppsai)
 }
 
 ///|
@@ -1490,6 +1489,9 @@ pub fn IFileOpenDialog::get_selected_items_checked(self : IFileOpenDialog) -> IS
   @Win32Runtime.check_hresult(self.get_selected_items(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IShellItemArray::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IFileOpenDialog with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IFileOperation` = `{947aab5f-0a5c-4c13-b4d6-4bf7836fc9f8}`.
@@ -1513,21 +1515,19 @@ pub fn iid_i_file_operation() -> @Win32Runtime.Guid {
 /// COM interface `IFileOperation` (inherits `IUnknown`).
 /// Exposes methods to copy, move, rename, create, and delete Shell items as well as methods to provide progress and error dialogs. This interface replaces the SHFileOperation function.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifileoperation>
-pub struct IFileOperation {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IFileOperation(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IFileOperation` (no QueryInterface).
 pub fn IFileOperation::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileOperation {
-  { ptr, }
+  IFileOperation(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IFileOperation::from_raw(raw : UInt64) -> IFileOperation? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IFileOperation(ptr))
     None => None
   }
 }
@@ -1535,19 +1535,19 @@ pub fn IFileOperation::from_raw(raw : UInt64) -> IFileOperation? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IFileOperation::as_com_ptr(self : IFileOperation) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IFileOperation::raw_ptr(self : IFileOperation) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IFileOperation::release(self : IFileOperation) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1559,7 +1559,7 @@ pub fn IFileOperation::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IFileOperation`.
 pub fn IFileOperation::query(obj : @Win32Runtime.ComPtr) -> IFileOperation raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IFileOperation::iid()) }
+  IFileOperation(obj.query_interface(IFileOperation::iid()))
 }
 
 ///|
@@ -1588,36 +1588,36 @@ pub impl @Win32Runtime.IsComInterface for IFileOperation with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IFileOperation with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IFileOperation with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IFileOperation::query_interface(self : IFileOperation, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IFileOperation::cast(self : IFileOperation) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::query_as(self : IFileOperation) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::cast_as(self : IFileOperation) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1625,13 +1625,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::cast_as(self : IFileOpe
 ///|
 /// vtable[0]: `IFileOperation::QueryInterface`
 pub fn IFileOperation::query_interface_v0(self : IFileOperation, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IFileOperation::AddRef`
 pub fn IFileOperation::add_ref(self : IFileOperation) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IFileOperation::release()
@@ -1641,7 +1641,7 @@ pub fn IFileOperation::add_ref(self : IFileOperation) -> UInt32 {
 /// Enables a handler to provide status and error information for all operations.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-advise>
 pub fn IFileOperation::advise(self : IFileOperation, pfops : UInt64, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call2(3, pfops, pdw_cookie)
+  self.0.call2(3, pfops, pdw_cookie)
 }
 
 ///|
@@ -1658,7 +1658,7 @@ pub fn IFileOperation::advise_checked(self : IFileOperation, pfops : UInt64) -> 
 /// Terminates an advisory connection previously established through IFileOperation::Advise.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-unadvise>
 pub fn IFileOperation::unadvise(self : IFileOperation, dw_cookie : UInt32) -> Int32 {
-  self.ptr.call1(4, dw_cookie.to_uint64())
+  self.0.call1(4, dw_cookie.to_uint64())
 }
 
 ///|
@@ -1672,7 +1672,7 @@ pub fn IFileOperation::unadvise_checked(self : IFileOperation, dw_cookie : UInt3
 /// Sets parameters for the current operation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setoperationflags>
 pub fn IFileOperation::set_operation_flags(self : IFileOperation, dw_operation_flags : UInt32) -> Int32 {
-  self.ptr.call1(5, dw_operation_flags.to_uint64())
+  self.0.call1(5, dw_operation_flags.to_uint64())
 }
 
 ///|
@@ -1686,7 +1686,7 @@ pub fn IFileOperation::set_operation_flags_checked(self : IFileOperation, dw_ope
 /// Not implemented. (IFileOperation.SetProgressMessage)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setprogressmessage>
 pub fn IFileOperation::set_progress_message(self : IFileOperation, psz_message : UInt64) -> Int32 {
-  self.ptr.call1(6, psz_message)
+  self.0.call1(6, psz_message)
 }
 
 ///|
@@ -1702,7 +1702,7 @@ pub fn IFileOperation::set_progress_message_checked(self : IFileOperation, psz_m
 /// Specifies a dialog box used to display the progress of the operation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setprogressdialog>
 pub fn IFileOperation::set_progress_dialog(self : IFileOperation, popd : UInt64) -> Int32 {
-  self.ptr.call1(7, popd)
+  self.0.call1(7, popd)
 }
 
 ///|
@@ -1716,7 +1716,7 @@ pub fn IFileOperation::set_progress_dialog_checked(self : IFileOperation, popd :
 /// Declares a set of properties and values to be set on an item or items.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setproperties>
 pub fn IFileOperation::set_properties(self : IFileOperation, pproparray : UInt64) -> Int32 {
-  self.ptr.call1(8, pproparray)
+  self.0.call1(8, pproparray)
 }
 
 ///|
@@ -1730,7 +1730,7 @@ pub fn IFileOperation::set_properties_checked(self : IFileOperation, pproparray 
 /// Sets the parent or owner window for progress and dialog windows.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setownerwindow>
 pub fn IFileOperation::set_owner_window(self : IFileOperation, hwnd_owner : UInt64) -> Int32 {
-  self.ptr.call1(9, hwnd_owner)
+  self.0.call1(9, hwnd_owner)
 }
 
 ///|
@@ -1744,7 +1744,7 @@ pub fn IFileOperation::set_owner_window_checked(self : IFileOperation, hwnd_owne
 /// Declares a single item whose property values are to be set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-applypropertiestoitem>
 pub fn IFileOperation::apply_properties_to_item(self : IFileOperation, psi_item : UInt64) -> Int32 {
-  self.ptr.call1(10, psi_item)
+  self.0.call1(10, psi_item)
 }
 
 ///|
@@ -1759,7 +1759,7 @@ pub fn IFileOperation::apply_properties_to_item_checked(self : IFileOperation, p
 /// Declares a set of items for which to apply a common set of property values.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-applypropertiestoitems>
 pub fn IFileOperation::apply_properties_to_items(self : IFileOperation, punk_items : UInt64) -> Int32 {
-  self.ptr.call1(11, punk_items)
+  self.0.call1(11, punk_items)
 }
 
 ///|
@@ -1773,7 +1773,7 @@ pub fn IFileOperation::apply_properties_to_items_checked(self : IFileOperation, 
 /// Declares a single item that is to be given a new display name.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-renameitem>
 pub fn IFileOperation::rename_item(self : IFileOperation, psi_item : UInt64, psz_new_name : UInt64, pfops_item : UInt64) -> Int32 {
-  self.ptr.call3(12, psi_item, psz_new_name, pfops_item)
+  self.0.call3(12, psi_item, psz_new_name, pfops_item)
 }
 
 ///|
@@ -1790,7 +1790,7 @@ pub fn IFileOperation::rename_item_checked(self : IFileOperation, psi_item : ISh
 /// Declares a set of items that are to be given a new display name. All items are given the same name.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-renameitems>
 pub fn IFileOperation::rename_items(self : IFileOperation, p_unk_items : UInt64, psz_new_name : UInt64) -> Int32 {
-  self.ptr.call2(13, p_unk_items, psz_new_name)
+  self.0.call2(13, p_unk_items, psz_new_name)
 }
 
 ///|
@@ -1806,7 +1806,7 @@ pub fn IFileOperation::rename_items_checked(self : IFileOperation, p_unk_items :
 /// Declares a single item that is to be moved to a specified destination.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-moveitem>
 pub fn IFileOperation::move_item(self : IFileOperation, psi_item : UInt64, psi_destination_folder : UInt64, psz_new_name : UInt64, pfops_item : UInt64) -> Int32 {
-  self.ptr.call4(14, psi_item, psi_destination_folder, psz_new_name, pfops_item)
+  self.0.call4(14, psi_item, psi_destination_folder, psz_new_name, pfops_item)
 }
 
 ///|
@@ -1824,7 +1824,7 @@ pub fn IFileOperation::move_item_checked(self : IFileOperation, psi_item : IShel
 /// Declares a set of items that are to be moved to a specified destination.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-moveitems>
 pub fn IFileOperation::move_items(self : IFileOperation, punk_items : UInt64, psi_destination_folder : UInt64) -> Int32 {
-  self.ptr.call2(15, punk_items, psi_destination_folder)
+  self.0.call2(15, punk_items, psi_destination_folder)
 }
 
 ///|
@@ -1839,7 +1839,7 @@ pub fn IFileOperation::move_items_checked(self : IFileOperation, punk_items : UI
 /// Declares a single item that is to be copied to a specified destination.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-copyitem>
 pub fn IFileOperation::copy_item(self : IFileOperation, psi_item : UInt64, psi_destination_folder : UInt64, psz_copy_name : UInt64, pfops_item : UInt64) -> Int32 {
-  self.ptr.call4(16, psi_item, psi_destination_folder, psz_copy_name, pfops_item)
+  self.0.call4(16, psi_item, psi_destination_folder, psz_copy_name, pfops_item)
 }
 
 ///|
@@ -1857,7 +1857,7 @@ pub fn IFileOperation::copy_item_checked(self : IFileOperation, psi_item : IShel
 /// Declares a set of items that are to be copied to a specified destination.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-copyitems>
 pub fn IFileOperation::copy_items(self : IFileOperation, punk_items : UInt64, psi_destination_folder : UInt64) -> Int32 {
-  self.ptr.call2(17, punk_items, psi_destination_folder)
+  self.0.call2(17, punk_items, psi_destination_folder)
 }
 
 ///|
@@ -1872,7 +1872,7 @@ pub fn IFileOperation::copy_items_checked(self : IFileOperation, punk_items : UI
 /// Declares a single item that is to be deleted.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-deleteitem>
 pub fn IFileOperation::delete_item(self : IFileOperation, psi_item : UInt64, pfops_item : UInt64) -> Int32 {
-  self.ptr.call2(18, psi_item, pfops_item)
+  self.0.call2(18, psi_item, pfops_item)
 }
 
 ///|
@@ -1887,7 +1887,7 @@ pub fn IFileOperation::delete_item_checked(self : IFileOperation, psi_item : ISh
 /// Declares a set of items that are to be deleted.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-deleteitems>
 pub fn IFileOperation::delete_items(self : IFileOperation, punk_items : UInt64) -> Int32 {
-  self.ptr.call1(19, punk_items)
+  self.0.call1(19, punk_items)
 }
 
 ///|
@@ -1901,7 +1901,7 @@ pub fn IFileOperation::delete_items_checked(self : IFileOperation, punk_items : 
 /// Declares a new item that is to be created in a specified location.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-newitem>
 pub fn IFileOperation::new_item(self : IFileOperation, psi_destination_folder : UInt64, dw_file_attributes : UInt32, psz_name : UInt64, psz_template_name : UInt64, pfops_item : UInt64) -> Int32 {
-  self.ptr.call5(20, psi_destination_folder, dw_file_attributes.to_uint64(), psz_name, psz_template_name, pfops_item)
+  self.0.call5(20, psi_destination_folder, dw_file_attributes.to_uint64(), psz_name, psz_template_name, pfops_item)
 }
 
 ///|
@@ -1920,7 +1920,7 @@ pub fn IFileOperation::new_item_checked(self : IFileOperation, psi_destination_f
 /// Executes all selected operations.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-performoperations>
 pub fn IFileOperation::perform_operations(self : IFileOperation) -> Int32 {
-  self.ptr.call0(21)
+  self.0.call0(21)
 }
 
 ///|
@@ -1934,7 +1934,7 @@ pub fn IFileOperation::perform_operations_checked(self : IFileOperation) -> Unit
 /// Gets a value that states whether any file operations initiated by a call to IFileOperation::PerformOperations were stopped before they were complete. The operations could be stopped either by user action or silently by the system.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-getanyoperationsaborted>
 pub fn IFileOperation::get_any_operations_aborted(self : IFileOperation, pf_any_operations_aborted : UInt64) -> Int32 {
-  self.ptr.call1(22, pf_any_operations_aborted)
+  self.0.call1(22, pf_any_operations_aborted)
 }
 
 ///|
@@ -1945,6 +1945,9 @@ pub fn IFileOperation::get_any_operations_aborted_checked(self : IFileOperation)
   @Win32Runtime.check_hresult(self.get_any_operations_aborted(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IFileOperation with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IFileSaveDialog` = `{84bccd23-5fde-4cdb-aea4-af64b83d78ab}`.
@@ -1968,21 +1971,19 @@ pub fn iid_i_file_save_dialog() -> @Win32Runtime.Guid {
 /// COM interface `IFileSaveDialog` (inherits `IFileDialog`).
 /// Extends the IFileDialog interface by adding methods specific to the save dialog, which include those that provide support for the collection of metadata to be persisted with the file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ifilesavedialog>
-pub struct IFileSaveDialog {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IFileSaveDialog(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IFileSaveDialog` (no QueryInterface).
 pub fn IFileSaveDialog::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IFileSaveDialog {
-  { ptr, }
+  IFileSaveDialog(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IFileSaveDialog::from_raw(raw : UInt64) -> IFileSaveDialog? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IFileSaveDialog(ptr))
     None => None
   }
 }
@@ -1990,19 +1991,19 @@ pub fn IFileSaveDialog::from_raw(raw : UInt64) -> IFileSaveDialog? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IFileSaveDialog::as_com_ptr(self : IFileSaveDialog) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IFileSaveDialog::raw_ptr(self : IFileSaveDialog) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IFileSaveDialog::release(self : IFileSaveDialog) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2014,7 +2015,7 @@ pub fn IFileSaveDialog::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IFileSaveDialog`.
 pub fn IFileSaveDialog::query(obj : @Win32Runtime.ComPtr) -> IFileSaveDialog raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IFileSaveDialog::iid()) }
+  IFileSaveDialog(obj.query_interface(IFileSaveDialog::iid()))
 }
 
 ///|
@@ -2043,36 +2044,36 @@ pub impl @Win32Runtime.IsComInterface for IFileSaveDialog with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IFileSaveDialog with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IFileSaveDialog with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IFileSaveDialog::query_interface(self : IFileSaveDialog, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IFileSaveDialog::cast(self : IFileSaveDialog) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::query_as(self : IFileSaveDialog) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::cast_as(self : IFileSaveDialog) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2080,19 +2081,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::cast_as(self : IFileSa
 ///|
 /// Upcast `IFileSaveDialog` to its base interface `IFileDialog` (increments refcount).
 pub fn IFileSaveDialog::to_i_file_dialog(self : IFileSaveDialog) -> IFileDialog {
-  IFileDialog::from_com_ptr(self.ptr.clone())
+  IFileDialog::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IFileSaveDialog::QueryInterface`
 pub fn IFileSaveDialog::query_interface_v0(self : IFileSaveDialog, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IFileSaveDialog::AddRef`
 pub fn IFileSaveDialog::add_ref(self : IFileSaveDialog) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IFileSaveDialog::release()
@@ -2100,7 +2101,7 @@ pub fn IFileSaveDialog::add_ref(self : IFileSaveDialog) -> UInt32 {
 ///|
 /// vtable[3]: `IFileSaveDialog::Show`
 pub fn IFileSaveDialog::show(self : IFileSaveDialog, hwnd_owner : UInt64) -> Int32 {
-  self.ptr.call1(3, hwnd_owner)
+  self.0.call1(3, hwnd_owner)
 }
 
 ///|
@@ -2112,7 +2113,7 @@ pub fn IFileSaveDialog::show_checked(self : IFileSaveDialog, hwnd_owner : UInt64
 ///|
 /// vtable[4]: `IFileSaveDialog::SetFileTypes`
 pub fn IFileSaveDialog::set_file_types(self : IFileSaveDialog, c_file_types : UInt32, rg_filter_spec : UInt64) -> Int32 {
-  self.ptr.call2(4, c_file_types.to_uint64(), rg_filter_spec)
+  self.0.call2(4, c_file_types.to_uint64(), rg_filter_spec)
 }
 
 ///|
@@ -2124,7 +2125,7 @@ pub fn IFileSaveDialog::set_file_types_checked(self : IFileSaveDialog, c_file_ty
 ///|
 /// vtable[5]: `IFileSaveDialog::SetFileTypeIndex`
 pub fn IFileSaveDialog::set_file_type_index(self : IFileSaveDialog, i_file_type : UInt32) -> Int32 {
-  self.ptr.call1(5, i_file_type.to_uint64())
+  self.0.call1(5, i_file_type.to_uint64())
 }
 
 ///|
@@ -2136,7 +2137,7 @@ pub fn IFileSaveDialog::set_file_type_index_checked(self : IFileSaveDialog, i_fi
 ///|
 /// vtable[6]: `IFileSaveDialog::GetFileTypeIndex`
 pub fn IFileSaveDialog::get_file_type_index(self : IFileSaveDialog, pi_file_type : UInt64) -> Int32 {
-  self.ptr.call1(6, pi_file_type)
+  self.0.call1(6, pi_file_type)
 }
 
 ///|
@@ -2151,7 +2152,7 @@ pub fn IFileSaveDialog::get_file_type_index_checked(self : IFileSaveDialog) -> U
 ///|
 /// vtable[7]: `IFileSaveDialog::Advise`
 pub fn IFileSaveDialog::advise(self : IFileSaveDialog, pfde : UInt64, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call2(7, pfde, pdw_cookie)
+  self.0.call2(7, pfde, pdw_cookie)
 }
 
 ///|
@@ -2166,7 +2167,7 @@ pub fn IFileSaveDialog::advise_checked(self : IFileSaveDialog, pfde : UInt64) ->
 ///|
 /// vtable[8]: `IFileSaveDialog::Unadvise`
 pub fn IFileSaveDialog::unadvise(self : IFileSaveDialog, dw_cookie : UInt32) -> Int32 {
-  self.ptr.call1(8, dw_cookie.to_uint64())
+  self.0.call1(8, dw_cookie.to_uint64())
 }
 
 ///|
@@ -2178,7 +2179,7 @@ pub fn IFileSaveDialog::unadvise_checked(self : IFileSaveDialog, dw_cookie : UIn
 ///|
 /// vtable[9]: `IFileSaveDialog::SetOptions`
 pub fn IFileSaveDialog::set_options(self : IFileSaveDialog, fos : UInt32) -> Int32 {
-  self.ptr.call1(9, fos.to_uint64())
+  self.0.call1(9, fos.to_uint64())
 }
 
 ///|
@@ -2190,7 +2191,7 @@ pub fn IFileSaveDialog::set_options_checked(self : IFileSaveDialog, fos : UInt32
 ///|
 /// vtable[10]: `IFileSaveDialog::GetOptions`
 pub fn IFileSaveDialog::get_options(self : IFileSaveDialog, pfos : UInt64) -> Int32 {
-  self.ptr.call1(10, pfos)
+  self.0.call1(10, pfos)
 }
 
 ///|
@@ -2205,7 +2206,7 @@ pub fn IFileSaveDialog::get_options_checked(self : IFileSaveDialog) -> UInt32 ra
 ///|
 /// vtable[11]: `IFileSaveDialog::SetDefaultFolder`
 pub fn IFileSaveDialog::set_default_folder(self : IFileSaveDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(11, psi)
+  self.0.call1(11, psi)
 }
 
 ///|
@@ -2218,7 +2219,7 @@ pub fn IFileSaveDialog::set_default_folder_checked(self : IFileSaveDialog, psi :
 ///|
 /// vtable[12]: `IFileSaveDialog::SetFolder`
 pub fn IFileSaveDialog::set_folder(self : IFileSaveDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(12, psi)
+  self.0.call1(12, psi)
 }
 
 ///|
@@ -2231,7 +2232,7 @@ pub fn IFileSaveDialog::set_folder_checked(self : IFileSaveDialog, psi : IShellI
 ///|
 /// vtable[13]: `IFileSaveDialog::GetFolder`
 pub fn IFileSaveDialog::get_folder(self : IFileSaveDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(13, ppsi)
+  self.0.call1(13, ppsi)
 }
 
 ///|
@@ -2246,7 +2247,7 @@ pub fn IFileSaveDialog::get_folder_checked(self : IFileSaveDialog) -> IShellItem
 ///|
 /// vtable[14]: `IFileSaveDialog::GetCurrentSelection`
 pub fn IFileSaveDialog::get_current_selection(self : IFileSaveDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(14, ppsi)
+  self.0.call1(14, ppsi)
 }
 
 ///|
@@ -2261,7 +2262,7 @@ pub fn IFileSaveDialog::get_current_selection_checked(self : IFileSaveDialog) ->
 ///|
 /// vtable[15]: `IFileSaveDialog::SetFileName`
 pub fn IFileSaveDialog::set_file_name(self : IFileSaveDialog, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(15, psz_name)
+  self.0.call1(15, psz_name)
 }
 
 ///|
@@ -2275,7 +2276,7 @@ pub fn IFileSaveDialog::set_file_name_checked(self : IFileSaveDialog, psz_name :
 ///|
 /// vtable[16]: `IFileSaveDialog::GetFileName`
 pub fn IFileSaveDialog::get_file_name(self : IFileSaveDialog, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(16, psz_name)
+  self.0.call1(16, psz_name)
 }
 
 ///|
@@ -2287,7 +2288,7 @@ pub fn IFileSaveDialog::get_file_name_checked(self : IFileSaveDialog, psz_name :
 ///|
 /// vtable[17]: `IFileSaveDialog::SetTitle`
 pub fn IFileSaveDialog::set_title(self : IFileSaveDialog, psz_title : UInt64) -> Int32 {
-  self.ptr.call1(17, psz_title)
+  self.0.call1(17, psz_title)
 }
 
 ///|
@@ -2301,7 +2302,7 @@ pub fn IFileSaveDialog::set_title_checked(self : IFileSaveDialog, psz_title : St
 ///|
 /// vtable[18]: `IFileSaveDialog::SetOkButtonLabel`
 pub fn IFileSaveDialog::set_ok_button_label(self : IFileSaveDialog, psz_text : UInt64) -> Int32 {
-  self.ptr.call1(18, psz_text)
+  self.0.call1(18, psz_text)
 }
 
 ///|
@@ -2315,7 +2316,7 @@ pub fn IFileSaveDialog::set_ok_button_label_checked(self : IFileSaveDialog, psz_
 ///|
 /// vtable[19]: `IFileSaveDialog::SetFileNameLabel`
 pub fn IFileSaveDialog::set_file_name_label(self : IFileSaveDialog, psz_label : UInt64) -> Int32 {
-  self.ptr.call1(19, psz_label)
+  self.0.call1(19, psz_label)
 }
 
 ///|
@@ -2329,7 +2330,7 @@ pub fn IFileSaveDialog::set_file_name_label_checked(self : IFileSaveDialog, psz_
 ///|
 /// vtable[20]: `IFileSaveDialog::GetResult`
 pub fn IFileSaveDialog::get_result(self : IFileSaveDialog, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(20, ppsi)
+  self.0.call1(20, ppsi)
 }
 
 ///|
@@ -2344,7 +2345,7 @@ pub fn IFileSaveDialog::get_result_checked(self : IFileSaveDialog) -> IShellItem
 ///|
 /// vtable[21]: `IFileSaveDialog::AddPlace`
 pub fn IFileSaveDialog::add_place(self : IFileSaveDialog, psi : UInt64, fdap : Int32) -> Int32 {
-  self.ptr.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
+  self.0.call2(21, psi, fdap.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2357,7 +2358,7 @@ pub fn IFileSaveDialog::add_place_checked(self : IFileSaveDialog, psi : IShellIt
 ///|
 /// vtable[22]: `IFileSaveDialog::SetDefaultExtension`
 pub fn IFileSaveDialog::set_default_extension(self : IFileSaveDialog, psz_default_extension : UInt64) -> Int32 {
-  self.ptr.call1(22, psz_default_extension)
+  self.0.call1(22, psz_default_extension)
 }
 
 ///|
@@ -2371,7 +2372,7 @@ pub fn IFileSaveDialog::set_default_extension_checked(self : IFileSaveDialog, ps
 ///|
 /// vtable[23]: `IFileSaveDialog::Close`
 pub fn IFileSaveDialog::close(self : IFileSaveDialog, hr : Int32) -> Int32 {
-  self.ptr.call1(23, hr.to_int64().reinterpret_as_uint64())
+  self.0.call1(23, hr.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2383,7 +2384,7 @@ pub fn IFileSaveDialog::close_checked(self : IFileSaveDialog, hr : Int32) -> Uni
 ///|
 /// vtable[24]: `IFileSaveDialog::SetClientGuid`
 pub fn IFileSaveDialog::set_client_guid(self : IFileSaveDialog, guid : UInt64) -> Int32 {
-  self.ptr.call1(24, guid)
+  self.0.call1(24, guid)
 }
 
 ///|
@@ -2395,7 +2396,7 @@ pub fn IFileSaveDialog::set_client_guid_checked(self : IFileSaveDialog, guid : U
 ///|
 /// vtable[25]: `IFileSaveDialog::ClearClientData`
 pub fn IFileSaveDialog::clear_client_data(self : IFileSaveDialog) -> Int32 {
-  self.ptr.call0(25)
+  self.0.call0(25)
 }
 
 ///|
@@ -2407,7 +2408,7 @@ pub fn IFileSaveDialog::clear_client_data_checked(self : IFileSaveDialog) -> Uni
 ///|
 /// vtable[26]: `IFileSaveDialog::SetFilter`
 pub fn IFileSaveDialog::set_filter(self : IFileSaveDialog, p_filter : UInt64) -> Int32 {
-  self.ptr.call1(26, p_filter)
+  self.0.call1(26, p_filter)
 }
 
 ///|
@@ -2421,7 +2422,7 @@ pub fn IFileSaveDialog::set_filter_checked(self : IFileSaveDialog, p_filter : UI
 /// Sets an item to be used as the initial entry in a Save As dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifilesavedialog-setsaveasitem>
 pub fn IFileSaveDialog::set_save_as_item(self : IFileSaveDialog, psi : UInt64) -> Int32 {
-  self.ptr.call1(27, psi)
+  self.0.call1(27, psi)
 }
 
 ///|
@@ -2436,7 +2437,7 @@ pub fn IFileSaveDialog::set_save_as_item_checked(self : IFileSaveDialog, psi : I
 /// Provides a property store that defines the default values to be used for the item being saved.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifilesavedialog-setproperties>
 pub fn IFileSaveDialog::set_properties(self : IFileSaveDialog, p_store : UInt64) -> Int32 {
-  self.ptr.call1(28, p_store)
+  self.0.call1(28, p_store)
 }
 
 ///|
@@ -2450,7 +2451,7 @@ pub fn IFileSaveDialog::set_properties_checked(self : IFileSaveDialog, p_store :
 /// Specifies which properties will be collected in the save dialog.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifilesavedialog-setcollectedproperties>
 pub fn IFileSaveDialog::set_collected_properties(self : IFileSaveDialog, p_list : UInt64, f_append_default : Int32) -> Int32 {
-  self.ptr.call2(29, p_list, f_append_default.to_int64().reinterpret_as_uint64())
+  self.0.call2(29, p_list, f_append_default.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2464,7 +2465,7 @@ pub fn IFileSaveDialog::set_collected_properties_checked(self : IFileSaveDialog,
 /// Retrieves the set of property values for a saved item or an item in the process of being saved.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifilesavedialog-getproperties>
 pub fn IFileSaveDialog::get_properties(self : IFileSaveDialog, pp_store : UInt64) -> Int32 {
-  self.ptr.call1(30, pp_store)
+  self.0.call1(30, pp_store)
 }
 
 ///|
@@ -2481,7 +2482,7 @@ pub fn IFileSaveDialog::get_properties_checked(self : IFileSaveDialog) -> @Win32
 /// Applies a set of properties to an item using the Shell's copy engine.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifilesavedialog-applyproperties>
 pub fn IFileSaveDialog::apply_properties(self : IFileSaveDialog, psi : UInt64, p_store : UInt64, hwnd : UInt64, p_sink : UInt64) -> Int32 {
-  self.ptr.call4(31, psi, p_store, hwnd, p_sink)
+  self.0.call4(31, psi, p_store, hwnd, p_sink)
 }
 
 ///|
@@ -2490,6 +2491,9 @@ pub fn IFileSaveDialog::apply_properties_checked(self : IFileSaveDialog, psi : I
   defer @Win32Runtime.keep_alive_com(psi.as_com_ptr())
   @Win32Runtime.check_hresult(self.apply_properties(psi.raw_ptr(), p_store, hwnd, p_sink))
 }
+
+///|
+pub extend IFileSaveDialog with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IModalWindow` = `{b4db1657-70d7-485e-8e3e-6fcb5a5c1802}`.
@@ -2513,21 +2517,19 @@ pub fn iid_i_modal_window() -> @Win32Runtime.Guid {
 /// COM interface `IModalWindow` (inherits `IUnknown`).
 /// Exposes a method that represents a modal window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-imodalwindow>
-pub struct IModalWindow {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IModalWindow(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IModalWindow` (no QueryInterface).
 pub fn IModalWindow::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IModalWindow {
-  { ptr, }
+  IModalWindow(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IModalWindow::from_raw(raw : UInt64) -> IModalWindow? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IModalWindow(ptr))
     None => None
   }
 }
@@ -2535,19 +2537,19 @@ pub fn IModalWindow::from_raw(raw : UInt64) -> IModalWindow? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IModalWindow::as_com_ptr(self : IModalWindow) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IModalWindow::raw_ptr(self : IModalWindow) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IModalWindow::release(self : IModalWindow) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2559,7 +2561,7 @@ pub fn IModalWindow::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IModalWindow`.
 pub fn IModalWindow::query(obj : @Win32Runtime.ComPtr) -> IModalWindow raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IModalWindow::iid()) }
+  IModalWindow(obj.query_interface(IModalWindow::iid()))
 }
 
 ///|
@@ -2588,36 +2590,36 @@ pub impl @Win32Runtime.IsComInterface for IModalWindow with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IModalWindow with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IModalWindow with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IModalWindow::query_interface(self : IModalWindow, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IModalWindow::cast(self : IModalWindow) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::query_as(self : IModalWindow) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::cast_as(self : IModalWindow) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2625,13 +2627,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::cast_as(self : IModalWind
 ///|
 /// vtable[0]: `IModalWindow::QueryInterface`
 pub fn IModalWindow::query_interface_v0(self : IModalWindow, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IModalWindow::AddRef`
 pub fn IModalWindow::add_ref(self : IModalWindow) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IModalWindow::release()
@@ -2641,7 +2643,7 @@ pub fn IModalWindow::add_ref(self : IModalWindow) -> UInt32 {
 /// Launches the modal window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-imodalwindow-show>
 pub fn IModalWindow::show(self : IModalWindow, hwnd_owner : UInt64) -> Int32 {
-  self.ptr.call1(3, hwnd_owner)
+  self.0.call1(3, hwnd_owner)
 }
 
 ///|
@@ -2649,6 +2651,9 @@ pub fn IModalWindow::show(self : IModalWindow, hwnd_owner : UInt64) -> Int32 {
 pub fn IModalWindow::show_checked(self : IModalWindow, hwnd_owner : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.show(hwnd_owner))
 }
+
+///|
+pub extend IModalWindow with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IShellItem` = `{43826d1e-e718-42ee-bc55-a1e261c37bfe}`.
@@ -2672,21 +2677,19 @@ pub fn iid_i_shell_item() -> @Win32Runtime.Guid {
 /// COM interface `IShellItem` (inherits `IUnknown`).
 /// Exposes methods that retrieve information about a Shell item. IShellItem and IShellItem2 are the preferred representations of items in any new code.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishellitem>
-pub struct IShellItem {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IShellItem(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IShellItem` (no QueryInterface).
 pub fn IShellItem::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IShellItem {
-  { ptr, }
+  IShellItem(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IShellItem::from_raw(raw : UInt64) -> IShellItem? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IShellItem(ptr))
     None => None
   }
 }
@@ -2694,19 +2697,19 @@ pub fn IShellItem::from_raw(raw : UInt64) -> IShellItem? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IShellItem::as_com_ptr(self : IShellItem) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IShellItem::raw_ptr(self : IShellItem) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IShellItem::release(self : IShellItem) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2718,7 +2721,7 @@ pub fn IShellItem::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IShellItem`.
 pub fn IShellItem::query(obj : @Win32Runtime.ComPtr) -> IShellItem raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IShellItem::iid()) }
+  IShellItem(obj.query_interface(IShellItem::iid()))
 }
 
 ///|
@@ -2747,36 +2750,36 @@ pub impl @Win32Runtime.IsComInterface for IShellItem with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IShellItem with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellItem with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IShellItem::query_interface(self : IShellItem, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellItem::cast(self : IShellItem) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IShellItem::query_as(self : IShellItem) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IShellItem::cast_as(self : IShellItem) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2784,13 +2787,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IShellItem::cast_as(self : IShellItem) 
 ///|
 /// vtable[0]: `IShellItem::QueryInterface`
 pub fn IShellItem::query_interface_v0(self : IShellItem, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IShellItem::AddRef`
 pub fn IShellItem::add_ref(self : IShellItem) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IShellItem::release()
@@ -2800,7 +2803,7 @@ pub fn IShellItem::add_ref(self : IShellItem) -> UInt32 {
 /// Binds to a handler for an item as specified by the handler ID value (BHID).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-bindtohandler>
 pub fn IShellItem::bind_to_handler(self : IShellItem, pbc : UInt64, bhid : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call4(3, pbc, bhid, riid, ppv)
+  self.0.call4(3, pbc, bhid, riid, ppv)
 }
 
 ///|
@@ -2817,7 +2820,7 @@ pub fn IShellItem::bind_to_handler_checked(self : IShellItem, pbc : UInt64, bhid
 /// Gets the parent of an IShellItem object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-getparent>
 pub fn IShellItem::get_parent(self : IShellItem, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(4, ppsi)
+  self.0.call1(4, ppsi)
 }
 
 ///|
@@ -2834,7 +2837,7 @@ pub fn IShellItem::get_parent_checked(self : IShellItem) -> IShellItem raise @Wi
 /// Gets the display name of the IShellItem object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-getdisplayname>
 pub fn IShellItem::get_display_name(self : IShellItem, sigdn_name : Int32, ppsz_name : UInt64) -> Int32 {
-  self.ptr.call2(5, sigdn_name.to_int64().reinterpret_as_uint64(), ppsz_name)
+  self.0.call2(5, sigdn_name.to_int64().reinterpret_as_uint64(), ppsz_name)
 }
 
 ///|
@@ -2848,7 +2851,7 @@ pub fn IShellItem::get_display_name_checked(self : IShellItem, sigdn_name : Int3
 /// Gets a requested set of attributes of the IShellItem object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-getattributes>
 pub fn IShellItem::get_attributes(self : IShellItem, sfgao_mask : UInt32, psfgao_attribs : UInt64) -> Int32 {
-  self.ptr.call2(6, sfgao_mask.to_uint64(), psfgao_attribs)
+  self.0.call2(6, sfgao_mask.to_uint64(), psfgao_attribs)
 }
 
 ///|
@@ -2865,7 +2868,7 @@ pub fn IShellItem::get_attributes_checked(self : IShellItem, sfgao_mask : UInt32
 /// Compares two IShellItem objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem-compare>
 pub fn IShellItem::compare(self : IShellItem, psi : UInt64, hint : UInt32, pi_order : UInt64) -> Int32 {
-  self.ptr.call3(7, psi, hint.to_uint64(), pi_order)
+  self.0.call3(7, psi, hint.to_uint64(), pi_order)
 }
 
 ///|
@@ -2877,6 +2880,9 @@ pub fn IShellItem::compare_checked(self : IShellItem, psi : IShellItem, hint : U
   @Win32Runtime.check_hresult(self.compare(psi.raw_ptr(), hint, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IShellItem with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IShellItem2` = `{7e9fb0d3-919f-4307-ab2e-9b1860310c93}`.
@@ -2900,21 +2906,19 @@ pub fn iid_i_shell_item2() -> @Win32Runtime.Guid {
 /// COM interface `IShellItem2` (inherits `IShellItem`).
 /// Extends IShellItem with methods that retrieve various property values of the item. IShellItem and IShellItem2 are the preferred representations of items in any new code.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishellitem2>
-pub struct IShellItem2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IShellItem2(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IShellItem2` (no QueryInterface).
 pub fn IShellItem2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IShellItem2 {
-  { ptr, }
+  IShellItem2(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IShellItem2::from_raw(raw : UInt64) -> IShellItem2? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IShellItem2(ptr))
     None => None
   }
 }
@@ -2922,19 +2926,19 @@ pub fn IShellItem2::from_raw(raw : UInt64) -> IShellItem2? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IShellItem2::as_com_ptr(self : IShellItem2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IShellItem2::raw_ptr(self : IShellItem2) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IShellItem2::release(self : IShellItem2) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2946,7 +2950,7 @@ pub fn IShellItem2::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IShellItem2`.
 pub fn IShellItem2::query(obj : @Win32Runtime.ComPtr) -> IShellItem2 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IShellItem2::iid()) }
+  IShellItem2(obj.query_interface(IShellItem2::iid()))
 }
 
 ///|
@@ -2975,36 +2979,36 @@ pub impl @Win32Runtime.IsComInterface for IShellItem2 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IShellItem2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellItem2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IShellItem2::query_interface(self : IShellItem2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellItem2::cast(self : IShellItem2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::query_as(self : IShellItem2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::cast_as(self : IShellItem2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3012,19 +3016,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::cast_as(self : IShellItem2
 ///|
 /// Upcast `IShellItem2` to its base interface `IShellItem` (increments refcount).
 pub fn IShellItem2::to_i_shell_item(self : IShellItem2) -> IShellItem {
-  IShellItem::from_com_ptr(self.ptr.clone())
+  IShellItem::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IShellItem2::QueryInterface`
 pub fn IShellItem2::query_interface_v0(self : IShellItem2, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IShellItem2::AddRef`
 pub fn IShellItem2::add_ref(self : IShellItem2) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IShellItem2::release()
@@ -3032,7 +3036,7 @@ pub fn IShellItem2::add_ref(self : IShellItem2) -> UInt32 {
 ///|
 /// vtable[3]: `IShellItem2::BindToHandler`
 pub fn IShellItem2::bind_to_handler(self : IShellItem2, pbc : UInt64, bhid : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call4(3, pbc, bhid, riid, ppv)
+  self.0.call4(3, pbc, bhid, riid, ppv)
 }
 
 ///|
@@ -3047,7 +3051,7 @@ pub fn IShellItem2::bind_to_handler_checked(self : IShellItem2, pbc : UInt64, bh
 ///|
 /// vtable[4]: `IShellItem2::GetParent`
 pub fn IShellItem2::get_parent(self : IShellItem2, ppsi : UInt64) -> Int32 {
-  self.ptr.call1(4, ppsi)
+  self.0.call1(4, ppsi)
 }
 
 ///|
@@ -3062,7 +3066,7 @@ pub fn IShellItem2::get_parent_checked(self : IShellItem2) -> IShellItem raise @
 ///|
 /// vtable[5]: `IShellItem2::GetDisplayName`
 pub fn IShellItem2::get_display_name(self : IShellItem2, sigdn_name : Int32, ppsz_name : UInt64) -> Int32 {
-  self.ptr.call2(5, sigdn_name.to_int64().reinterpret_as_uint64(), ppsz_name)
+  self.0.call2(5, sigdn_name.to_int64().reinterpret_as_uint64(), ppsz_name)
 }
 
 ///|
@@ -3074,7 +3078,7 @@ pub fn IShellItem2::get_display_name_checked(self : IShellItem2, sigdn_name : In
 ///|
 /// vtable[6]: `IShellItem2::GetAttributes`
 pub fn IShellItem2::get_attributes(self : IShellItem2, sfgao_mask : UInt32, psfgao_attribs : UInt64) -> Int32 {
-  self.ptr.call2(6, sfgao_mask.to_uint64(), psfgao_attribs)
+  self.0.call2(6, sfgao_mask.to_uint64(), psfgao_attribs)
 }
 
 ///|
@@ -3089,7 +3093,7 @@ pub fn IShellItem2::get_attributes_checked(self : IShellItem2, sfgao_mask : UInt
 ///|
 /// vtable[7]: `IShellItem2::Compare`
 pub fn IShellItem2::compare(self : IShellItem2, psi : UInt64, hint : UInt32, pi_order : UInt64) -> Int32 {
-  self.ptr.call3(7, psi, hint.to_uint64(), pi_order)
+  self.0.call3(7, psi, hint.to_uint64(), pi_order)
 }
 
 ///|
@@ -3107,7 +3111,7 @@ pub fn IShellItem2::compare_checked(self : IShellItem2, psi : IShellItem, hint :
 /// Gets a property store object for specified property store flags.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getpropertystore>
 pub fn IShellItem2::get_property_store(self : IShellItem2, flags : Int32, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(8, flags.to_int64().reinterpret_as_uint64(), riid, ppv)
+  self.0.call3(8, flags.to_int64().reinterpret_as_uint64(), riid, ppv)
 }
 
 ///|
@@ -3124,7 +3128,7 @@ pub fn IShellItem2::get_property_store_checked(self : IShellItem2, flags : Int32
 /// Uses the specified ICreateObject instead of CoCreateInstance to create an instance of the property handler associated with the Shell item on which this method is called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getpropertystorewithcreateobject>
 pub fn IShellItem2::get_property_store_with_create_object(self : IShellItem2, flags : Int32, punk_create_object : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call4(9, flags.to_int64().reinterpret_as_uint64(), punk_create_object, riid, ppv)
+  self.0.call4(9, flags.to_int64().reinterpret_as_uint64(), punk_create_object, riid, ppv)
 }
 
 ///|
@@ -3141,7 +3145,7 @@ pub fn IShellItem2::get_property_store_with_create_object_checked(self : IShellI
 /// Gets property store object for specified property keys.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getpropertystoreforkeys>
 pub fn IShellItem2::get_property_store_for_keys(self : IShellItem2, rg_keys : UInt64, c_keys : UInt32, flags : Int32, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call5(10, rg_keys, c_keys.to_uint64(), flags.to_int64().reinterpret_as_uint64(), riid, ppv)
+  self.0.call5(10, rg_keys, c_keys.to_uint64(), flags.to_int64().reinterpret_as_uint64(), riid, ppv)
 }
 
 ///|
@@ -3158,7 +3162,7 @@ pub fn IShellItem2::get_property_store_for_keys_checked(self : IShellItem2, rg_k
 /// Gets a property description list object given a reference to a property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getpropertydescriptionlist>
 pub fn IShellItem2::get_property_description_list(self : IShellItem2, key_type : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(11, key_type, riid, ppv)
+  self.0.call3(11, key_type, riid, ppv)
 }
 
 ///|
@@ -3175,7 +3179,7 @@ pub fn IShellItem2::get_property_description_list_checked(self : IShellItem2, ke
 /// Ensures that any cached information in this item is updated.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-update>
 pub fn IShellItem2::update(self : IShellItem2, pbc : UInt64) -> Int32 {
-  self.ptr.call1(12, pbc)
+  self.0.call1(12, pbc)
 }
 
 ///|
@@ -3189,7 +3193,7 @@ pub fn IShellItem2::update_checked(self : IShellItem2, pbc : UInt64) -> Unit rai
 /// Gets a PROPVARIANT structure from a specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getproperty>
 pub fn IShellItem2::get_property(self : IShellItem2, key : UInt64, ppropvar : UInt64) -> Int32 {
-  self.ptr.call2(13, key, ppropvar)
+  self.0.call2(13, key, ppropvar)
 }
 
 ///|
@@ -3203,7 +3207,7 @@ pub fn IShellItem2::get_property_checked(self : IShellItem2, key : UInt64, pprop
 /// Gets the class identifier (CLSID) value of specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getclsid>
 pub fn IShellItem2::get_clsid(self : IShellItem2, key : UInt64, pclsid : UInt64) -> Int32 {
-  self.ptr.call2(14, key, pclsid)
+  self.0.call2(14, key, pclsid)
 }
 
 ///|
@@ -3217,7 +3221,7 @@ pub fn IShellItem2::get_clsid_checked(self : IShellItem2, key : UInt64, pclsid :
 /// Gets the date and time value of a specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getfiletime>
 pub fn IShellItem2::get_file_time(self : IShellItem2, key : UInt64, pft : UInt64) -> Int32 {
-  self.ptr.call2(15, key, pft)
+  self.0.call2(15, key, pft)
 }
 
 ///|
@@ -3231,7 +3235,7 @@ pub fn IShellItem2::get_file_time_checked(self : IShellItem2, key : UInt64, pft 
 /// Gets the Int32 value of specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getint32>
 pub fn IShellItem2::get_int32(self : IShellItem2, key : UInt64, pi : UInt64) -> Int32 {
-  self.ptr.call2(16, key, pi)
+  self.0.call2(16, key, pi)
 }
 
 ///|
@@ -3248,7 +3252,7 @@ pub fn IShellItem2::get_int32_checked(self : IShellItem2, key : UInt64) -> Int32
 /// Gets the string value of a specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getstring>
 pub fn IShellItem2::get_string(self : IShellItem2, key : UInt64, ppsz : UInt64) -> Int32 {
-  self.ptr.call2(17, key, ppsz)
+  self.0.call2(17, key, ppsz)
 }
 
 ///|
@@ -3262,7 +3266,7 @@ pub fn IShellItem2::get_string_checked(self : IShellItem2, key : UInt64, ppsz : 
 /// Gets the UInt32 value of a specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getuint32>
 pub fn IShellItem2::get_u_int32(self : IShellItem2, key : UInt64, pui : UInt64) -> Int32 {
-  self.ptr.call2(18, key, pui)
+  self.0.call2(18, key, pui)
 }
 
 ///|
@@ -3279,7 +3283,7 @@ pub fn IShellItem2::get_u_int32_checked(self : IShellItem2, key : UInt64) -> UIn
 /// Gets the UInt64 value of a specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getuint64>
 pub fn IShellItem2::get_u_int64(self : IShellItem2, key : UInt64, pull : UInt64) -> Int32 {
-  self.ptr.call2(19, key, pull)
+  self.0.call2(19, key, pull)
 }
 
 ///|
@@ -3296,7 +3300,7 @@ pub fn IShellItem2::get_u_int64_checked(self : IShellItem2, key : UInt64) -> UIn
 /// Gets the boolean value of a specified property key.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitem2-getbool>
 pub fn IShellItem2::get_bool(self : IShellItem2, key : UInt64, pf : UInt64) -> Int32 {
-  self.ptr.call2(20, key, pf)
+  self.0.call2(20, key, pf)
 }
 
 ///|
@@ -3307,6 +3311,9 @@ pub fn IShellItem2::get_bool_checked(self : IShellItem2, key : UInt64) -> Bool r
   @Win32Runtime.check_hresult(self.get_bool(key, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IShellItem2 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IShellItemArray` = `{b63ea76d-1f85-456f-a19c-48159efa858b}`.
@@ -3330,21 +3337,19 @@ pub fn iid_i_shell_item_array() -> @Win32Runtime.Guid {
 /// COM interface `IShellItemArray` (inherits `IUnknown`).
 /// Exposes methods that create and manipulate Shell item arrays.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishellitemarray>
-pub struct IShellItemArray {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IShellItemArray(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IShellItemArray` (no QueryInterface).
 pub fn IShellItemArray::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IShellItemArray {
-  { ptr, }
+  IShellItemArray(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IShellItemArray::from_raw(raw : UInt64) -> IShellItemArray? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IShellItemArray(ptr))
     None => None
   }
 }
@@ -3352,19 +3357,19 @@ pub fn IShellItemArray::from_raw(raw : UInt64) -> IShellItemArray? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IShellItemArray::as_com_ptr(self : IShellItemArray) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IShellItemArray::raw_ptr(self : IShellItemArray) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IShellItemArray::release(self : IShellItemArray) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3376,7 +3381,7 @@ pub fn IShellItemArray::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IShellItemArray`.
 pub fn IShellItemArray::query(obj : @Win32Runtime.ComPtr) -> IShellItemArray raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IShellItemArray::iid()) }
+  IShellItemArray(obj.query_interface(IShellItemArray::iid()))
 }
 
 ///|
@@ -3405,36 +3410,36 @@ pub impl @Win32Runtime.IsComInterface for IShellItemArray with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IShellItemArray with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellItemArray with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IShellItemArray::query_interface(self : IShellItemArray, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellItemArray::cast(self : IShellItemArray) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::query_as(self : IShellItemArray) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::cast_as(self : IShellItemArray) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3442,13 +3447,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::cast_as(self : IShellI
 ///|
 /// vtable[0]: `IShellItemArray::QueryInterface`
 pub fn IShellItemArray::query_interface_v0(self : IShellItemArray, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IShellItemArray::AddRef`
 pub fn IShellItemArray::add_ref(self : IShellItemArray) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IShellItemArray::release()
@@ -3458,7 +3463,7 @@ pub fn IShellItemArray::add_ref(self : IShellItemArray) -> UInt32 {
 /// Binds to an object by means of the specified handler.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-bindtohandler>
 pub fn IShellItemArray::bind_to_handler(self : IShellItemArray, pbc : UInt64, bhid : UInt64, riid : UInt64, ppv_out : UInt64) -> Int32 {
-  self.ptr.call4(3, pbc, bhid, riid, ppv_out)
+  self.0.call4(3, pbc, bhid, riid, ppv_out)
 }
 
 ///|
@@ -3475,7 +3480,7 @@ pub fn IShellItemArray::bind_to_handler_checked(self : IShellItemArray, pbc : UI
 /// Gets a property store.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-getpropertystore>
 pub fn IShellItemArray::get_property_store(self : IShellItemArray, flags : Int32, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(4, flags.to_int64().reinterpret_as_uint64(), riid, ppv)
+  self.0.call3(4, flags.to_int64().reinterpret_as_uint64(), riid, ppv)
 }
 
 ///|
@@ -3492,7 +3497,7 @@ pub fn IShellItemArray::get_property_store_checked(self : IShellItemArray, flags
 /// Gets a property description list for the items in the shell item array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-getpropertydescriptionlist>
 pub fn IShellItemArray::get_property_description_list(self : IShellItemArray, key_type : UInt64, riid : UInt64, ppv : UInt64) -> Int32 {
-  self.ptr.call3(5, key_type, riid, ppv)
+  self.0.call3(5, key_type, riid, ppv)
 }
 
 ///|
@@ -3509,7 +3514,7 @@ pub fn IShellItemArray::get_property_description_list_checked(self : IShellItemA
 /// Gets the attributes of the set of items contained in an IShellItemArray.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-getattributes>
 pub fn IShellItemArray::get_attributes(self : IShellItemArray, attrib_flags : Int32, sfgao_mask : UInt32, psfgao_attribs : UInt64) -> Int32 {
-  self.ptr.call3(6, attrib_flags.to_int64().reinterpret_as_uint64(), sfgao_mask.to_uint64(), psfgao_attribs)
+  self.0.call3(6, attrib_flags.to_int64().reinterpret_as_uint64(), sfgao_mask.to_uint64(), psfgao_attribs)
 }
 
 ///|
@@ -3526,7 +3531,7 @@ pub fn IShellItemArray::get_attributes_checked(self : IShellItemArray, attrib_fl
 /// Gets the number of items in the given IShellItem array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-getcount>
 pub fn IShellItemArray::get_count(self : IShellItemArray, pdw_num_items : UInt64) -> Int32 {
-  self.ptr.call1(7, pdw_num_items)
+  self.0.call1(7, pdw_num_items)
 }
 
 ///|
@@ -3543,7 +3548,7 @@ pub fn IShellItemArray::get_count_checked(self : IShellItemArray) -> UInt32 rais
 /// Gets the item at the given index in the IShellItemArray.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-getitemat>
 pub fn IShellItemArray::get_item_at(self : IShellItemArray, dw_index : UInt32, ppsi : UInt64) -> Int32 {
-  self.ptr.call2(8, dw_index.to_uint64(), ppsi)
+  self.0.call2(8, dw_index.to_uint64(), ppsi)
 }
 
 ///|
@@ -3560,7 +3565,7 @@ pub fn IShellItemArray::get_item_at_checked(self : IShellItemArray, dw_index : U
 /// Gets an enumerator of the items in the array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemarray-enumitems>
 pub fn IShellItemArray::enum_items(self : IShellItemArray, ppenum_shell_items : UInt64) -> Int32 {
-  self.ptr.call1(9, ppenum_shell_items)
+  self.0.call1(9, ppenum_shell_items)
 }
 
 ///|
@@ -3571,6 +3576,9 @@ pub fn IShellItemArray::enum_items_checked(self : IShellItemArray) -> @Win32Runt
   @Win32Runtime.check_hresult(self.enum_items(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IShellItemArray with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IShellLinkW` = `{000214f9-0000-0000-c000-000000000046}`.
@@ -3594,21 +3602,19 @@ pub fn iid_i_shell_link_w() -> @Win32Runtime.Guid {
 /// COM interface `IShellLinkW` (inherits `IUnknown`).
 /// Exposes methods that create, modify, and resolve Shell links. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ishelllinkw>
-pub struct IShellLinkW {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IShellLinkW(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IShellLinkW` (no QueryInterface).
 pub fn IShellLinkW::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IShellLinkW {
-  { ptr, }
+  IShellLinkW(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IShellLinkW::from_raw(raw : UInt64) -> IShellLinkW? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IShellLinkW(ptr))
     None => None
   }
 }
@@ -3616,19 +3622,19 @@ pub fn IShellLinkW::from_raw(raw : UInt64) -> IShellLinkW? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IShellLinkW::as_com_ptr(self : IShellLinkW) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IShellLinkW::raw_ptr(self : IShellLinkW) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IShellLinkW::release(self : IShellLinkW) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3640,7 +3646,7 @@ pub fn IShellLinkW::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IShellLinkW`.
 pub fn IShellLinkW::query(obj : @Win32Runtime.ComPtr) -> IShellLinkW raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IShellLinkW::iid()) }
+  IShellLinkW(obj.query_interface(IShellLinkW::iid()))
 }
 
 ///|
@@ -3669,36 +3675,36 @@ pub impl @Win32Runtime.IsComInterface for IShellLinkW with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IShellLinkW with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IShellLinkW with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IShellLinkW::query_interface(self : IShellLinkW, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IShellLinkW::cast(self : IShellLinkW) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::query_as(self : IShellLinkW) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::cast_as(self : IShellLinkW) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3706,13 +3712,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::cast_as(self : IShellLinkW
 ///|
 /// vtable[0]: `IShellLinkW::QueryInterface`
 pub fn IShellLinkW::query_interface_v0(self : IShellLinkW, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IShellLinkW::AddRef`
 pub fn IShellLinkW::add_ref(self : IShellLinkW) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IShellLinkW::release()
@@ -3722,7 +3728,7 @@ pub fn IShellLinkW::add_ref(self : IShellLinkW) -> UInt32 {
 /// Gets the path and file name of the target of a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getpath>
 pub fn IShellLinkW::get_path(self : IShellLinkW, psz_file : UInt64, cch : Int32, pfd : UInt64, f_flags : UInt32) -> Int32 {
-  self.ptr.call4(3, psz_file, cch.to_int64().reinterpret_as_uint64(), pfd, f_flags.to_uint64())
+  self.0.call4(3, psz_file, cch.to_int64().reinterpret_as_uint64(), pfd, f_flags.to_uint64())
 }
 
 ///|
@@ -3736,7 +3742,7 @@ pub fn IShellLinkW::get_path_checked(self : IShellLinkW, psz_file : UInt64, cch 
 /// Gets the list of item identifiers for the target of a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getidlist>
 pub fn IShellLinkW::get_id_list(self : IShellLinkW, ppidl : UInt64) -> Int32 {
-  self.ptr.call1(4, ppidl)
+  self.0.call1(4, ppidl)
 }
 
 ///|
@@ -3750,7 +3756,7 @@ pub fn IShellLinkW::get_id_list_checked(self : IShellLinkW, ppidl : UInt64) -> U
 /// Sets the pointer to an item identifier list (PIDL) for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setidlist>
 pub fn IShellLinkW::set_id_list(self : IShellLinkW, pidl : UInt64) -> Int32 {
-  self.ptr.call1(5, pidl)
+  self.0.call1(5, pidl)
 }
 
 ///|
@@ -3764,7 +3770,7 @@ pub fn IShellLinkW::set_id_list_checked(self : IShellLinkW, pidl : UInt64) -> Un
 /// Gets the description string for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getdescription>
 pub fn IShellLinkW::get_description(self : IShellLinkW, psz_name : UInt64, cch : Int32) -> Int32 {
-  self.ptr.call2(6, psz_name, cch.to_int64().reinterpret_as_uint64())
+  self.0.call2(6, psz_name, cch.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3778,7 +3784,7 @@ pub fn IShellLinkW::get_description_checked(self : IShellLinkW, psz_name : UInt6
 /// Sets the description for a Shell link object. The description can be any application-defined string. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setdescription>
 pub fn IShellLinkW::set_description(self : IShellLinkW, psz_name : UInt64) -> Int32 {
-  self.ptr.call1(7, psz_name)
+  self.0.call1(7, psz_name)
 }
 
 ///|
@@ -3794,7 +3800,7 @@ pub fn IShellLinkW::set_description_checked(self : IShellLinkW, psz_name : Strin
 /// Gets the name of the working directory for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getworkingdirectory>
 pub fn IShellLinkW::get_working_directory(self : IShellLinkW, psz_dir : UInt64, cch : Int32) -> Int32 {
-  self.ptr.call2(8, psz_dir, cch.to_int64().reinterpret_as_uint64())
+  self.0.call2(8, psz_dir, cch.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3808,7 +3814,7 @@ pub fn IShellLinkW::get_working_directory_checked(self : IShellLinkW, psz_dir : 
 /// Sets the name of the working directory for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setworkingdirectory>
 pub fn IShellLinkW::set_working_directory(self : IShellLinkW, psz_dir : UInt64) -> Int32 {
-  self.ptr.call1(9, psz_dir)
+  self.0.call1(9, psz_dir)
 }
 
 ///|
@@ -3824,7 +3830,7 @@ pub fn IShellLinkW::set_working_directory_checked(self : IShellLinkW, psz_dir : 
 /// Gets the command-line arguments associated with a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getarguments>
 pub fn IShellLinkW::get_arguments(self : IShellLinkW, psz_args : UInt64, cch : Int32) -> Int32 {
-  self.ptr.call2(10, psz_args, cch.to_int64().reinterpret_as_uint64())
+  self.0.call2(10, psz_args, cch.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3838,7 +3844,7 @@ pub fn IShellLinkW::get_arguments_checked(self : IShellLinkW, psz_args : UInt64,
 /// Sets the command-line arguments for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setarguments>
 pub fn IShellLinkW::set_arguments(self : IShellLinkW, psz_args : UInt64) -> Int32 {
-  self.ptr.call1(11, psz_args)
+  self.0.call1(11, psz_args)
 }
 
 ///|
@@ -3854,7 +3860,7 @@ pub fn IShellLinkW::set_arguments_checked(self : IShellLinkW, psz_args : String)
 /// Gets the keyboard shortcut (hot key) for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-gethotkey>
 pub fn IShellLinkW::get_hotkey(self : IShellLinkW, pw_hotkey : UInt64) -> Int32 {
-  self.ptr.call1(12, pw_hotkey)
+  self.0.call1(12, pw_hotkey)
 }
 
 ///|
@@ -3871,7 +3877,7 @@ pub fn IShellLinkW::get_hotkey_checked(self : IShellLinkW) -> UInt16 raise @Win3
 /// Sets a keyboard shortcut (hot key) for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-sethotkey>
 pub fn IShellLinkW::set_hotkey(self : IShellLinkW, w_hotkey : UInt16) -> Int32 {
-  self.ptr.call1(13, w_hotkey.to_uint64())
+  self.0.call1(13, w_hotkey.to_uint64())
 }
 
 ///|
@@ -3885,7 +3891,7 @@ pub fn IShellLinkW::set_hotkey_checked(self : IShellLinkW, w_hotkey : UInt16) ->
 /// Gets the show command for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-getshowcmd>
 pub fn IShellLinkW::get_show_cmd(self : IShellLinkW, pi_show_cmd : UInt64) -> Int32 {
-  self.ptr.call1(14, pi_show_cmd)
+  self.0.call1(14, pi_show_cmd)
 }
 
 ///|
@@ -3902,7 +3908,7 @@ pub fn IShellLinkW::get_show_cmd_checked(self : IShellLinkW) -> Int32 raise @Win
 /// Sets the show command for a Shell link object. The show command sets the initial show state of the window. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setshowcmd>
 pub fn IShellLinkW::set_show_cmd(self : IShellLinkW, i_show_cmd : Int32) -> Int32 {
-  self.ptr.call1(15, i_show_cmd.to_int64().reinterpret_as_uint64())
+  self.0.call1(15, i_show_cmd.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3916,7 +3922,7 @@ pub fn IShellLinkW::set_show_cmd_checked(self : IShellLinkW, i_show_cmd : Int32)
 /// Gets the location (path and index) of the icon for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-geticonlocation>
 pub fn IShellLinkW::get_icon_location(self : IShellLinkW, psz_icon_path : UInt64, cch : Int32, pi_icon : UInt64) -> Int32 {
-  self.ptr.call3(16, psz_icon_path, cch.to_int64().reinterpret_as_uint64(), pi_icon)
+  self.0.call3(16, psz_icon_path, cch.to_int64().reinterpret_as_uint64(), pi_icon)
 }
 
 ///|
@@ -3933,7 +3939,7 @@ pub fn IShellLinkW::get_icon_location_checked(self : IShellLinkW, psz_icon_path 
 /// Sets the location (path and index) of the icon for a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-seticonlocation>
 pub fn IShellLinkW::set_icon_location(self : IShellLinkW, psz_icon_path : UInt64, i_icon : Int32) -> Int32 {
-  self.ptr.call2(17, psz_icon_path, i_icon.to_int64().reinterpret_as_uint64())
+  self.0.call2(17, psz_icon_path, i_icon.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3949,7 +3955,7 @@ pub fn IShellLinkW::set_icon_location_checked(self : IShellLinkW, psz_icon_path 
 /// Sets the relative path to the Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setrelativepath>
 pub fn IShellLinkW::set_relative_path(self : IShellLinkW, psz_path_rel : UInt64, dw_reserved : UInt32) -> Int32 {
-  self.ptr.call2(18, psz_path_rel, dw_reserved.to_uint64())
+  self.0.call2(18, psz_path_rel, dw_reserved.to_uint64())
 }
 
 ///|
@@ -3965,7 +3971,7 @@ pub fn IShellLinkW::set_relative_path_checked(self : IShellLinkW, psz_path_rel :
 /// Attempts to find the target of a Shell link, even if it has been moved or renamed. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-resolve>
 pub fn IShellLinkW::resolve(self : IShellLinkW, hwnd : UInt64, f_flags : UInt32) -> Int32 {
-  self.ptr.call2(19, hwnd, f_flags.to_uint64())
+  self.0.call2(19, hwnd, f_flags.to_uint64())
 }
 
 ///|
@@ -3979,7 +3985,7 @@ pub fn IShellLinkW::resolve_checked(self : IShellLinkW, hwnd : UInt64, f_flags :
 /// Sets the path and file name for the target of a Shell link object. (Unicode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setpath>
 pub fn IShellLinkW::set_path(self : IShellLinkW, psz_file : UInt64) -> Int32 {
-  self.ptr.call1(20, psz_file)
+  self.0.call1(20, psz_file)
 }
 
 ///|
@@ -3989,4 +3995,7 @@ pub fn IShellLinkW::set_path_checked(self : IShellLinkW, psz_file : String) -> U
   defer @Win32Runtime.keep_alive(w_str_0)
   @Win32Runtime.check_hresult(self.set_path(@Win32Runtime.wide_cstr_ptr(w_str_0)))
 }
+
+///|
+pub extend IShellLinkW with @Win32Runtime.AsComPtr::{tap}
 

@@ -236,10 +236,30 @@ test "ComObject: GetRuntimeClassName from GIL-released worker and AsComPtr" {
     inspectable=true,
     class_name="Test.WorkerClassName",
   )
-  // AsComPtr works on both ComObject and ComPtr
+  // AsComPtr works on both ComObject and ComPtr, including tap()
   let cp_from_obj : ComPtr = AsComPtr::as_com_ptr(obj)
   let cp_from_ptr : ComPtr = AsComPtr::as_com_ptr(cp_from_obj)
   assert_eq(cp_from_obj.raw(), cp_from_ptr.raw())
+  let tapped : Ref[UInt64] = { val: 0UL }
+  let same_ptr = cp_from_ptr.tap(fn(p) { tapped.val = p.raw() })
+  assert_eq(tapped.val, cp_from_ptr.raw())
+  assert_eq(same_ptr.raw(), cp_from_ptr.raw())
+  let obj_tapped : Ref[Bool] = { val: false }
+  let same_obj = obj.tap(fn(o) { obj_tapped.val = !o.is_closed() })
+  assert_true(obj_tapped.val)
+  assert_eq(same_obj.as_com_ptr().raw(), cp_from_obj.raw())
+  let tap_err = try {
+    ignore(
+      tap(cp_from_ptr, fn(_) -> Unit raise Win32Failure {
+        raise_win32_error(5U)
+      }),
+    )
+    false
+  } catch {
+    Win32ErrorCode(5U) => true
+    _ => false
+  }
+  assert_true(tap_err)
   let p = obj.com().query_interface(iid)
   let out = FixedArray::make(8, b'\x00')
   let p_clone = p.clone()

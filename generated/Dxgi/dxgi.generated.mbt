@@ -1137,21 +1137,19 @@ pub fn iid_idxgi_adapter() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIAdapter` (inherits `IDXGIObject`).
 /// The IDXGIAdapter interface represents a display subsystem (including one or more GPUs, DACs and video memory).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter>
-pub struct IDXGIAdapter {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIAdapter(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIAdapter` (no QueryInterface).
 pub fn IDXGIAdapter::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIAdapter {
-  { ptr, }
+  IDXGIAdapter(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIAdapter::from_raw(raw : UInt64) -> IDXGIAdapter? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIAdapter(ptr))
     None => None
   }
 }
@@ -1159,19 +1157,19 @@ pub fn IDXGIAdapter::from_raw(raw : UInt64) -> IDXGIAdapter? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIAdapter::as_com_ptr(self : IDXGIAdapter) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIAdapter::raw_ptr(self : IDXGIAdapter) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIAdapter::release(self : IDXGIAdapter) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1183,7 +1181,7 @@ pub fn IDXGIAdapter::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIAdapter`.
 pub fn IDXGIAdapter::query(obj : @Win32Runtime.ComPtr) -> IDXGIAdapter raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIAdapter::iid()) }
+  IDXGIAdapter(obj.query_interface(IDXGIAdapter::iid()))
 }
 
 ///|
@@ -1212,36 +1210,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIAdapter with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIAdapter with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIAdapter::query_interface(self : IDXGIAdapter, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter::cast(self : IDXGIAdapter) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::query_as(self : IDXGIAdapter) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::cast_as(self : IDXGIAdapter) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1249,19 +1247,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter::cast_as(self : IDXGIAdapt
 ///|
 /// Upcast `IDXGIAdapter` to its base interface `IDXGIObject` (increments refcount).
 pub fn IDXGIAdapter::to_idxgi_object(self : IDXGIAdapter) -> IDXGIObject {
-  IDXGIObject::from_com_ptr(self.ptr.clone())
+  IDXGIObject::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIAdapter::QueryInterface`
 pub fn IDXGIAdapter::query_interface_v0(self : IDXGIAdapter, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIAdapter::AddRef`
 pub fn IDXGIAdapter::add_ref(self : IDXGIAdapter) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIAdapter::release()
@@ -1269,7 +1267,7 @@ pub fn IDXGIAdapter::add_ref(self : IDXGIAdapter) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIAdapter::SetPrivateData`
 pub fn IDXGIAdapter::set_private_data(self : IDXGIAdapter, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -1281,7 +1279,7 @@ pub fn IDXGIAdapter::set_private_data_checked(self : IDXGIAdapter, name : UInt64
 ///|
 /// vtable[4]: `IDXGIAdapter::SetPrivateDataInterface`
 pub fn IDXGIAdapter::set_private_data_interface(self : IDXGIAdapter, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -1293,7 +1291,7 @@ pub fn IDXGIAdapter::set_private_data_interface_checked(self : IDXGIAdapter, nam
 ///|
 /// vtable[5]: `IDXGIAdapter::GetPrivateData`
 pub fn IDXGIAdapter::get_private_data(self : IDXGIAdapter, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -1305,7 +1303,7 @@ pub fn IDXGIAdapter::get_private_data_checked(self : IDXGIAdapter, name : UInt64
 ///|
 /// vtable[6]: `IDXGIAdapter::GetParent`
 pub fn IDXGIAdapter::get_parent(self : IDXGIAdapter, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -1322,7 +1320,7 @@ pub fn IDXGIAdapter::get_parent_checked(self : IDXGIAdapter, riid : UInt64) -> @
 /// Enumerate adapter (video card) outputs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-enumoutputs>
 pub fn IDXGIAdapter::enum_outputs(self : IDXGIAdapter, output : UInt32, pp_output : UInt64) -> Int32 {
-  self.ptr.call2(7, output.to_uint64(), pp_output)
+  self.0.call2(7, output.to_uint64(), pp_output)
 }
 
 ///|
@@ -1339,7 +1337,7 @@ pub fn IDXGIAdapter::enum_outputs_checked(self : IDXGIAdapter, output : UInt32) 
 /// Gets a DXGI 1.0 description of an adapter (or video card).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-getdesc>
 pub fn IDXGIAdapter::get_desc(self : IDXGIAdapter, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(8, p_desc)
+  self.0.call1(8, p_desc)
 }
 
 ///|
@@ -1353,7 +1351,7 @@ pub fn IDXGIAdapter::get_desc_checked(self : IDXGIAdapter, p_desc : UInt64) -> U
 /// Checks whether the system supports a device interface for a graphics component.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-checkinterfacesupport>
 pub fn IDXGIAdapter::check_interface_support(self : IDXGIAdapter, interface_name : UInt64, p_umd_version : UInt64) -> Int32 {
-  self.ptr.call2(9, interface_name, p_umd_version)
+  self.0.call2(9, interface_name, p_umd_version)
 }
 
 ///|
@@ -1364,6 +1362,9 @@ pub fn IDXGIAdapter::check_interface_support_checked(self : IDXGIAdapter, interf
   @Win32Runtime.check_hresult(self.check_interface_support(interface_name, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i64_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IDXGIAdapter with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIAdapter1` = `{29038f61-3839-4626-91fd-086879011a05}`.
@@ -1387,21 +1388,19 @@ pub fn iid_idxgi_adapter1() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIAdapter1` (inherits `IDXGIAdapter`).
 /// The IDXGIAdapter1 interface represents a display sub-system (including one or more GPU's, DACs and video memory).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter1>
-pub struct IDXGIAdapter1 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIAdapter1(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIAdapter1` (no QueryInterface).
 pub fn IDXGIAdapter1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIAdapter1 {
-  { ptr, }
+  IDXGIAdapter1(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIAdapter1::from_raw(raw : UInt64) -> IDXGIAdapter1? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIAdapter1(ptr))
     None => None
   }
 }
@@ -1409,19 +1408,19 @@ pub fn IDXGIAdapter1::from_raw(raw : UInt64) -> IDXGIAdapter1? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIAdapter1::as_com_ptr(self : IDXGIAdapter1) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIAdapter1::raw_ptr(self : IDXGIAdapter1) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIAdapter1::release(self : IDXGIAdapter1) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1433,7 +1432,7 @@ pub fn IDXGIAdapter1::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIAdapter1`.
 pub fn IDXGIAdapter1::query(obj : @Win32Runtime.ComPtr) -> IDXGIAdapter1 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIAdapter1::iid()) }
+  IDXGIAdapter1(obj.query_interface(IDXGIAdapter1::iid()))
 }
 
 ///|
@@ -1462,36 +1461,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIAdapter1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIAdapter1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIAdapter1::query_interface(self : IDXGIAdapter1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIAdapter1::cast(self : IDXGIAdapter1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::query_as(self : IDXGIAdapter1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::cast_as(self : IDXGIAdapter1) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1499,19 +1498,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIAdapter1::cast_as(self : IDXGIAdap
 ///|
 /// Upcast `IDXGIAdapter1` to its base interface `IDXGIAdapter` (increments refcount).
 pub fn IDXGIAdapter1::to_idxgi_adapter(self : IDXGIAdapter1) -> IDXGIAdapter {
-  IDXGIAdapter::from_com_ptr(self.ptr.clone())
+  IDXGIAdapter::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIAdapter1::QueryInterface`
 pub fn IDXGIAdapter1::query_interface_v0(self : IDXGIAdapter1, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIAdapter1::AddRef`
 pub fn IDXGIAdapter1::add_ref(self : IDXGIAdapter1) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIAdapter1::release()
@@ -1519,7 +1518,7 @@ pub fn IDXGIAdapter1::add_ref(self : IDXGIAdapter1) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIAdapter1::SetPrivateData`
 pub fn IDXGIAdapter1::set_private_data(self : IDXGIAdapter1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -1531,7 +1530,7 @@ pub fn IDXGIAdapter1::set_private_data_checked(self : IDXGIAdapter1, name : UInt
 ///|
 /// vtable[4]: `IDXGIAdapter1::SetPrivateDataInterface`
 pub fn IDXGIAdapter1::set_private_data_interface(self : IDXGIAdapter1, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -1543,7 +1542,7 @@ pub fn IDXGIAdapter1::set_private_data_interface_checked(self : IDXGIAdapter1, n
 ///|
 /// vtable[5]: `IDXGIAdapter1::GetPrivateData`
 pub fn IDXGIAdapter1::get_private_data(self : IDXGIAdapter1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -1555,7 +1554,7 @@ pub fn IDXGIAdapter1::get_private_data_checked(self : IDXGIAdapter1, name : UInt
 ///|
 /// vtable[6]: `IDXGIAdapter1::GetParent`
 pub fn IDXGIAdapter1::get_parent(self : IDXGIAdapter1, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -1570,7 +1569,7 @@ pub fn IDXGIAdapter1::get_parent_checked(self : IDXGIAdapter1, riid : UInt64) ->
 ///|
 /// vtable[7]: `IDXGIAdapter1::EnumOutputs`
 pub fn IDXGIAdapter1::enum_outputs(self : IDXGIAdapter1, output : UInt32, pp_output : UInt64) -> Int32 {
-  self.ptr.call2(7, output.to_uint64(), pp_output)
+  self.0.call2(7, output.to_uint64(), pp_output)
 }
 
 ///|
@@ -1585,7 +1584,7 @@ pub fn IDXGIAdapter1::enum_outputs_checked(self : IDXGIAdapter1, output : UInt32
 ///|
 /// vtable[8]: `IDXGIAdapter1::GetDesc`
 pub fn IDXGIAdapter1::get_desc(self : IDXGIAdapter1, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(8, p_desc)
+  self.0.call1(8, p_desc)
 }
 
 ///|
@@ -1597,7 +1596,7 @@ pub fn IDXGIAdapter1::get_desc_checked(self : IDXGIAdapter1, p_desc : UInt64) ->
 ///|
 /// vtable[9]: `IDXGIAdapter1::CheckInterfaceSupport`
 pub fn IDXGIAdapter1::check_interface_support(self : IDXGIAdapter1, interface_name : UInt64, p_umd_version : UInt64) -> Int32 {
-  self.ptr.call2(9, interface_name, p_umd_version)
+  self.0.call2(9, interface_name, p_umd_version)
 }
 
 ///|
@@ -1614,7 +1613,7 @@ pub fn IDXGIAdapter1::check_interface_support_checked(self : IDXGIAdapter1, inte
 /// Gets a DXGI 1.1 description of an adapter (or video card).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter1-getdesc1>
 pub fn IDXGIAdapter1::get_desc1(self : IDXGIAdapter1, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(10, p_desc)
+  self.0.call1(10, p_desc)
 }
 
 ///|
@@ -1622,6 +1621,9 @@ pub fn IDXGIAdapter1::get_desc1(self : IDXGIAdapter1, p_desc : UInt64) -> Int32 
 pub fn IDXGIAdapter1::get_desc1_checked(self : IDXGIAdapter1, p_desc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_desc1(p_desc))
 }
+
+///|
+pub extend IDXGIAdapter1 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIDevice` = `{54ec77fa-1377-44e6-8c32-88fd5f44c84c}`.
@@ -1645,21 +1647,19 @@ pub fn iid_idxgi_device() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIDevice` (inherits `IDXGIObject`).
 /// An IDXGIDevice interface implements a derived class for DXGI objects that produce image data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgidevice>
-pub struct IDXGIDevice {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIDevice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIDevice` (no QueryInterface).
 pub fn IDXGIDevice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIDevice {
-  { ptr, }
+  IDXGIDevice(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIDevice::from_raw(raw : UInt64) -> IDXGIDevice? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIDevice(ptr))
     None => None
   }
 }
@@ -1667,19 +1667,19 @@ pub fn IDXGIDevice::from_raw(raw : UInt64) -> IDXGIDevice? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIDevice::as_com_ptr(self : IDXGIDevice) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIDevice::raw_ptr(self : IDXGIDevice) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIDevice::release(self : IDXGIDevice) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1691,7 +1691,7 @@ pub fn IDXGIDevice::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIDevice`.
 pub fn IDXGIDevice::query(obj : @Win32Runtime.ComPtr) -> IDXGIDevice raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIDevice::iid()) }
+  IDXGIDevice(obj.query_interface(IDXGIDevice::iid()))
 }
 
 ///|
@@ -1720,36 +1720,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIDevice with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIDevice::query_interface(self : IDXGIDevice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice::cast(self : IDXGIDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::query_as(self : IDXGIDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::cast_as(self : IDXGIDevice) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1757,19 +1757,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice::cast_as(self : IDXGIDevice
 ///|
 /// Upcast `IDXGIDevice` to its base interface `IDXGIObject` (increments refcount).
 pub fn IDXGIDevice::to_idxgi_object(self : IDXGIDevice) -> IDXGIObject {
-  IDXGIObject::from_com_ptr(self.ptr.clone())
+  IDXGIObject::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIDevice::QueryInterface`
 pub fn IDXGIDevice::query_interface_v0(self : IDXGIDevice, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIDevice::AddRef`
 pub fn IDXGIDevice::add_ref(self : IDXGIDevice) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIDevice::release()
@@ -1777,7 +1777,7 @@ pub fn IDXGIDevice::add_ref(self : IDXGIDevice) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIDevice::SetPrivateData`
 pub fn IDXGIDevice::set_private_data(self : IDXGIDevice, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -1789,7 +1789,7 @@ pub fn IDXGIDevice::set_private_data_checked(self : IDXGIDevice, name : UInt64, 
 ///|
 /// vtable[4]: `IDXGIDevice::SetPrivateDataInterface`
 pub fn IDXGIDevice::set_private_data_interface(self : IDXGIDevice, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -1801,7 +1801,7 @@ pub fn IDXGIDevice::set_private_data_interface_checked(self : IDXGIDevice, name 
 ///|
 /// vtable[5]: `IDXGIDevice::GetPrivateData`
 pub fn IDXGIDevice::get_private_data(self : IDXGIDevice, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -1813,7 +1813,7 @@ pub fn IDXGIDevice::get_private_data_checked(self : IDXGIDevice, name : UInt64, 
 ///|
 /// vtable[6]: `IDXGIDevice::GetParent`
 pub fn IDXGIDevice::get_parent(self : IDXGIDevice, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -1830,7 +1830,7 @@ pub fn IDXGIDevice::get_parent_checked(self : IDXGIDevice, riid : UInt64) -> @Wi
 /// Returns the adapter for the specified device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-getadapter>
 pub fn IDXGIDevice::get_adapter(self : IDXGIDevice, p_adapter : UInt64) -> Int32 {
-  self.ptr.call1(7, p_adapter)
+  self.0.call1(7, p_adapter)
 }
 
 ///|
@@ -1847,7 +1847,7 @@ pub fn IDXGIDevice::get_adapter_checked(self : IDXGIDevice) -> IDXGIAdapter rais
 /// Returns a surface. This method is used internally and you should not call it directly in your application.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-createsurface>
 pub fn IDXGIDevice::create_surface(self : IDXGIDevice, p_desc : UInt64, num_surfaces : UInt32, usage : UInt32, p_shared_resource : UInt64, pp_surface : UInt64) -> Int32 {
-  self.ptr.call5(8, p_desc, num_surfaces.to_uint64(), usage.to_uint64(), p_shared_resource, pp_surface)
+  self.0.call5(8, p_desc, num_surfaces.to_uint64(), usage.to_uint64(), p_shared_resource, pp_surface)
 }
 
 ///|
@@ -1861,7 +1861,7 @@ pub fn IDXGIDevice::create_surface_checked(self : IDXGIDevice, p_desc : UInt64, 
 /// Gets the residency status of an array of resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-queryresourceresidency>
 pub fn IDXGIDevice::query_resource_residency(self : IDXGIDevice, pp_resources : UInt64, p_residency_status : UInt64, num_resources : UInt32) -> Int32 {
-  self.ptr.call3(9, pp_resources, p_residency_status, num_resources.to_uint64())
+  self.0.call3(9, pp_resources, p_residency_status, num_resources.to_uint64())
 }
 
 ///|
@@ -1875,7 +1875,7 @@ pub fn IDXGIDevice::query_resource_residency_checked(self : IDXGIDevice, pp_reso
 /// Sets the GPU thread priority.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-setgputhreadpriority>
 pub fn IDXGIDevice::set_gpu_thread_priority(self : IDXGIDevice, priority : Int32) -> Int32 {
-  self.ptr.call1(10, priority.to_int64().reinterpret_as_uint64())
+  self.0.call1(10, priority.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -1889,7 +1889,7 @@ pub fn IDXGIDevice::set_gpu_thread_priority_checked(self : IDXGIDevice, priority
 /// Gets the GPU thread priority.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-getgputhreadpriority>
 pub fn IDXGIDevice::get_gpu_thread_priority(self : IDXGIDevice, p_priority : UInt64) -> Int32 {
-  self.ptr.call1(11, p_priority)
+  self.0.call1(11, p_priority)
 }
 
 ///|
@@ -1900,6 +1900,9 @@ pub fn IDXGIDevice::get_gpu_thread_priority_checked(self : IDXGIDevice) -> Int32
   @Win32Runtime.check_hresult(self.get_gpu_thread_priority(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IDXGIDevice with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIDevice1` = `{77db970f-6276-48ba-ba28-070143b4392c}`.
@@ -1923,21 +1926,19 @@ pub fn iid_idxgi_device1() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIDevice1` (inherits `IDXGIDevice`).
 /// An IDXGIDevice1 interface implements a derived class for DXGI objects that produce image data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgidevice1>
-pub struct IDXGIDevice1 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIDevice1(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIDevice1` (no QueryInterface).
 pub fn IDXGIDevice1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIDevice1 {
-  { ptr, }
+  IDXGIDevice1(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIDevice1::from_raw(raw : UInt64) -> IDXGIDevice1? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIDevice1(ptr))
     None => None
   }
 }
@@ -1945,19 +1946,19 @@ pub fn IDXGIDevice1::from_raw(raw : UInt64) -> IDXGIDevice1? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIDevice1::as_com_ptr(self : IDXGIDevice1) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIDevice1::raw_ptr(self : IDXGIDevice1) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIDevice1::release(self : IDXGIDevice1) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1969,7 +1970,7 @@ pub fn IDXGIDevice1::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIDevice1`.
 pub fn IDXGIDevice1::query(obj : @Win32Runtime.ComPtr) -> IDXGIDevice1 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIDevice1::iid()) }
+  IDXGIDevice1(obj.query_interface(IDXGIDevice1::iid()))
 }
 
 ///|
@@ -1998,36 +1999,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIDevice1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIDevice1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIDevice1::query_interface(self : IDXGIDevice1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIDevice1::cast(self : IDXGIDevice1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::query_as(self : IDXGIDevice1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::cast_as(self : IDXGIDevice1) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2035,19 +2036,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIDevice1::cast_as(self : IDXGIDevic
 ///|
 /// Upcast `IDXGIDevice1` to its base interface `IDXGIDevice` (increments refcount).
 pub fn IDXGIDevice1::to_idxgi_device(self : IDXGIDevice1) -> IDXGIDevice {
-  IDXGIDevice::from_com_ptr(self.ptr.clone())
+  IDXGIDevice::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIDevice1::QueryInterface`
 pub fn IDXGIDevice1::query_interface_v0(self : IDXGIDevice1, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIDevice1::AddRef`
 pub fn IDXGIDevice1::add_ref(self : IDXGIDevice1) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIDevice1::release()
@@ -2055,7 +2056,7 @@ pub fn IDXGIDevice1::add_ref(self : IDXGIDevice1) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIDevice1::SetPrivateData`
 pub fn IDXGIDevice1::set_private_data(self : IDXGIDevice1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -2067,7 +2068,7 @@ pub fn IDXGIDevice1::set_private_data_checked(self : IDXGIDevice1, name : UInt64
 ///|
 /// vtable[4]: `IDXGIDevice1::SetPrivateDataInterface`
 pub fn IDXGIDevice1::set_private_data_interface(self : IDXGIDevice1, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -2079,7 +2080,7 @@ pub fn IDXGIDevice1::set_private_data_interface_checked(self : IDXGIDevice1, nam
 ///|
 /// vtable[5]: `IDXGIDevice1::GetPrivateData`
 pub fn IDXGIDevice1::get_private_data(self : IDXGIDevice1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -2091,7 +2092,7 @@ pub fn IDXGIDevice1::get_private_data_checked(self : IDXGIDevice1, name : UInt64
 ///|
 /// vtable[6]: `IDXGIDevice1::GetParent`
 pub fn IDXGIDevice1::get_parent(self : IDXGIDevice1, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -2106,7 +2107,7 @@ pub fn IDXGIDevice1::get_parent_checked(self : IDXGIDevice1, riid : UInt64) -> @
 ///|
 /// vtable[7]: `IDXGIDevice1::GetAdapter`
 pub fn IDXGIDevice1::get_adapter(self : IDXGIDevice1, p_adapter : UInt64) -> Int32 {
-  self.ptr.call1(7, p_adapter)
+  self.0.call1(7, p_adapter)
 }
 
 ///|
@@ -2121,7 +2122,7 @@ pub fn IDXGIDevice1::get_adapter_checked(self : IDXGIDevice1) -> IDXGIAdapter ra
 ///|
 /// vtable[8]: `IDXGIDevice1::CreateSurface`
 pub fn IDXGIDevice1::create_surface(self : IDXGIDevice1, p_desc : UInt64, num_surfaces : UInt32, usage : UInt32, p_shared_resource : UInt64, pp_surface : UInt64) -> Int32 {
-  self.ptr.call5(8, p_desc, num_surfaces.to_uint64(), usage.to_uint64(), p_shared_resource, pp_surface)
+  self.0.call5(8, p_desc, num_surfaces.to_uint64(), usage.to_uint64(), p_shared_resource, pp_surface)
 }
 
 ///|
@@ -2133,7 +2134,7 @@ pub fn IDXGIDevice1::create_surface_checked(self : IDXGIDevice1, p_desc : UInt64
 ///|
 /// vtable[9]: `IDXGIDevice1::QueryResourceResidency`
 pub fn IDXGIDevice1::query_resource_residency(self : IDXGIDevice1, pp_resources : UInt64, p_residency_status : UInt64, num_resources : UInt32) -> Int32 {
-  self.ptr.call3(9, pp_resources, p_residency_status, num_resources.to_uint64())
+  self.0.call3(9, pp_resources, p_residency_status, num_resources.to_uint64())
 }
 
 ///|
@@ -2145,7 +2146,7 @@ pub fn IDXGIDevice1::query_resource_residency_checked(self : IDXGIDevice1, pp_re
 ///|
 /// vtable[10]: `IDXGIDevice1::SetGPUThreadPriority`
 pub fn IDXGIDevice1::set_gpu_thread_priority(self : IDXGIDevice1, priority : Int32) -> Int32 {
-  self.ptr.call1(10, priority.to_int64().reinterpret_as_uint64())
+  self.0.call1(10, priority.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -2157,7 +2158,7 @@ pub fn IDXGIDevice1::set_gpu_thread_priority_checked(self : IDXGIDevice1, priori
 ///|
 /// vtable[11]: `IDXGIDevice1::GetGPUThreadPriority`
 pub fn IDXGIDevice1::get_gpu_thread_priority(self : IDXGIDevice1, p_priority : UInt64) -> Int32 {
-  self.ptr.call1(11, p_priority)
+  self.0.call1(11, p_priority)
 }
 
 ///|
@@ -2174,7 +2175,7 @@ pub fn IDXGIDevice1::get_gpu_thread_priority_checked(self : IDXGIDevice1) -> Int
 /// Sets the number of frames that the system is allowed to queue for rendering.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-setmaximumframelatency>
 pub fn IDXGIDevice1::set_maximum_frame_latency(self : IDXGIDevice1, max_latency : UInt32) -> Int32 {
-  self.ptr.call1(12, max_latency.to_uint64())
+  self.0.call1(12, max_latency.to_uint64())
 }
 
 ///|
@@ -2188,7 +2189,7 @@ pub fn IDXGIDevice1::set_maximum_frame_latency_checked(self : IDXGIDevice1, max_
 /// Gets the number of frames that the system is allowed to queue for rendering.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-getmaximumframelatency>
 pub fn IDXGIDevice1::get_maximum_frame_latency(self : IDXGIDevice1, p_max_latency : UInt64) -> Int32 {
-  self.ptr.call1(13, p_max_latency)
+  self.0.call1(13, p_max_latency)
 }
 
 ///|
@@ -2199,6 +2200,9 @@ pub fn IDXGIDevice1::get_maximum_frame_latency_checked(self : IDXGIDevice1) -> U
   @Win32Runtime.check_hresult(self.get_maximum_frame_latency(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IDXGIDevice1 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIFactory` = `{7b7166ec-21c7-44ae-b21a-c9ae321ae369}`.
@@ -2222,21 +2226,19 @@ pub fn iid_idxgi_factory() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIFactory` (inherits `IDXGIObject`).
 /// An IDXGIFactory interface implements methods for generating DXGI objects (which handle full screen transitions).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory>
-pub struct IDXGIFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIFactory` (no QueryInterface).
 pub fn IDXGIFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIFactory {
-  { ptr, }
+  IDXGIFactory(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIFactory::from_raw(raw : UInt64) -> IDXGIFactory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIFactory(ptr))
     None => None
   }
 }
@@ -2244,19 +2246,19 @@ pub fn IDXGIFactory::from_raw(raw : UInt64) -> IDXGIFactory? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIFactory::as_com_ptr(self : IDXGIFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIFactory::raw_ptr(self : IDXGIFactory) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIFactory::release(self : IDXGIFactory) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2268,7 +2270,7 @@ pub fn IDXGIFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIFactory`.
 pub fn IDXGIFactory::query(obj : @Win32Runtime.ComPtr) -> IDXGIFactory raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIFactory::iid()) }
+  IDXGIFactory(obj.query_interface(IDXGIFactory::iid()))
 }
 
 ///|
@@ -2297,36 +2299,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIFactory with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIFactory::query_interface(self : IDXGIFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory::cast(self : IDXGIFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::query_as(self : IDXGIFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::cast_as(self : IDXGIFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2334,19 +2336,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory::cast_as(self : IDXGIFacto
 ///|
 /// Upcast `IDXGIFactory` to its base interface `IDXGIObject` (increments refcount).
 pub fn IDXGIFactory::to_idxgi_object(self : IDXGIFactory) -> IDXGIObject {
-  IDXGIObject::from_com_ptr(self.ptr.clone())
+  IDXGIObject::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIFactory::QueryInterface`
 pub fn IDXGIFactory::query_interface_v0(self : IDXGIFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIFactory::AddRef`
 pub fn IDXGIFactory::add_ref(self : IDXGIFactory) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIFactory::release()
@@ -2354,7 +2356,7 @@ pub fn IDXGIFactory::add_ref(self : IDXGIFactory) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIFactory::SetPrivateData`
 pub fn IDXGIFactory::set_private_data(self : IDXGIFactory, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -2366,7 +2368,7 @@ pub fn IDXGIFactory::set_private_data_checked(self : IDXGIFactory, name : UInt64
 ///|
 /// vtable[4]: `IDXGIFactory::SetPrivateDataInterface`
 pub fn IDXGIFactory::set_private_data_interface(self : IDXGIFactory, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -2378,7 +2380,7 @@ pub fn IDXGIFactory::set_private_data_interface_checked(self : IDXGIFactory, nam
 ///|
 /// vtable[5]: `IDXGIFactory::GetPrivateData`
 pub fn IDXGIFactory::get_private_data(self : IDXGIFactory, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -2390,7 +2392,7 @@ pub fn IDXGIFactory::get_private_data_checked(self : IDXGIFactory, name : UInt64
 ///|
 /// vtable[6]: `IDXGIFactory::GetParent`
 pub fn IDXGIFactory::get_parent(self : IDXGIFactory, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -2407,7 +2409,7 @@ pub fn IDXGIFactory::get_parent_checked(self : IDXGIFactory, riid : UInt64) -> @
 /// Enumerates the adapters (video cards).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-enumadapters>
 pub fn IDXGIFactory::enum_adapters(self : IDXGIFactory, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(7, adapter.to_uint64(), pp_adapter)
+  self.0.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
@@ -2424,7 +2426,7 @@ pub fn IDXGIFactory::enum_adapters_checked(self : IDXGIFactory, adapter : UInt32
 /// Allows DXGI to monitor an application's message queue for the alt-enter key sequence (which causes the application to switch from windowed to full screen or vice versa).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-makewindowassociation>
 pub fn IDXGIFactory::make_window_association(self : IDXGIFactory, window_handle : UInt64, flags : UInt32) -> Int32 {
-  self.ptr.call2(8, window_handle, flags.to_uint64())
+  self.0.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
@@ -2438,7 +2440,7 @@ pub fn IDXGIFactory::make_window_association_checked(self : IDXGIFactory, window
 /// Get the window through which the user controls the transition to and from full screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-getwindowassociation>
 pub fn IDXGIFactory::get_window_association(self : IDXGIFactory, p_window_handle : UInt64) -> Int32 {
-  self.ptr.call1(9, p_window_handle)
+  self.0.call1(9, p_window_handle)
 }
 
 ///|
@@ -2455,7 +2457,7 @@ pub fn IDXGIFactory::get_window_association_checked(self : IDXGIFactory) -> @Win
 /// Creates a swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createswapchain>
 pub fn IDXGIFactory::create_swap_chain(self : IDXGIFactory, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.ptr.call3(10, p_device, p_desc, pp_swap_chain)
+  self.0.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
@@ -2474,7 +2476,7 @@ pub fn IDXGIFactory::create_swap_chain_checked(self : IDXGIFactory, p_device : U
 /// Create an adapter interface that represents a software adapter.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createsoftwareadapter>
 pub fn IDXGIFactory::create_software_adapter(self : IDXGIFactory, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(11, module_, pp_adapter)
+  self.0.call2(11, module_, pp_adapter)
 }
 
 ///|
@@ -2485,6 +2487,9 @@ pub fn IDXGIFactory::create_software_adapter_checked(self : IDXGIFactory, module
   @Win32Runtime.check_hresult(self.create_software_adapter(module_, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDXGIAdapter::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDXGIFactory with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIFactory1` = `{770aae78-f26f-4dba-a829-253c83d1b387}`.
@@ -2508,21 +2513,19 @@ pub fn iid_idxgi_factory1() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIFactory1` (inherits `IDXGIFactory`).
 /// The IDXGIFactory1 interface implements methods for generating DXGI objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory1>
-pub struct IDXGIFactory1 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIFactory1(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIFactory1` (no QueryInterface).
 pub fn IDXGIFactory1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIFactory1 {
-  { ptr, }
+  IDXGIFactory1(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIFactory1::from_raw(raw : UInt64) -> IDXGIFactory1? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIFactory1(ptr))
     None => None
   }
 }
@@ -2530,19 +2533,19 @@ pub fn IDXGIFactory1::from_raw(raw : UInt64) -> IDXGIFactory1? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIFactory1::as_com_ptr(self : IDXGIFactory1) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIFactory1::raw_ptr(self : IDXGIFactory1) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIFactory1::release(self : IDXGIFactory1) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2554,7 +2557,7 @@ pub fn IDXGIFactory1::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIFactory1`.
 pub fn IDXGIFactory1::query(obj : @Win32Runtime.ComPtr) -> IDXGIFactory1 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIFactory1::iid()) }
+  IDXGIFactory1(obj.query_interface(IDXGIFactory1::iid()))
 }
 
 ///|
@@ -2583,36 +2586,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIFactory1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIFactory1::query_interface(self : IDXGIFactory1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory1::cast(self : IDXGIFactory1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::query_as(self : IDXGIFactory1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::cast_as(self : IDXGIFactory1) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2620,19 +2623,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory1::cast_as(self : IDXGIFact
 ///|
 /// Upcast `IDXGIFactory1` to its base interface `IDXGIFactory` (increments refcount).
 pub fn IDXGIFactory1::to_idxgi_factory(self : IDXGIFactory1) -> IDXGIFactory {
-  IDXGIFactory::from_com_ptr(self.ptr.clone())
+  IDXGIFactory::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIFactory1::QueryInterface`
 pub fn IDXGIFactory1::query_interface_v0(self : IDXGIFactory1, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIFactory1::AddRef`
 pub fn IDXGIFactory1::add_ref(self : IDXGIFactory1) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIFactory1::release()
@@ -2640,7 +2643,7 @@ pub fn IDXGIFactory1::add_ref(self : IDXGIFactory1) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIFactory1::SetPrivateData`
 pub fn IDXGIFactory1::set_private_data(self : IDXGIFactory1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -2652,7 +2655,7 @@ pub fn IDXGIFactory1::set_private_data_checked(self : IDXGIFactory1, name : UInt
 ///|
 /// vtable[4]: `IDXGIFactory1::SetPrivateDataInterface`
 pub fn IDXGIFactory1::set_private_data_interface(self : IDXGIFactory1, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -2664,7 +2667,7 @@ pub fn IDXGIFactory1::set_private_data_interface_checked(self : IDXGIFactory1, n
 ///|
 /// vtable[5]: `IDXGIFactory1::GetPrivateData`
 pub fn IDXGIFactory1::get_private_data(self : IDXGIFactory1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -2676,7 +2679,7 @@ pub fn IDXGIFactory1::get_private_data_checked(self : IDXGIFactory1, name : UInt
 ///|
 /// vtable[6]: `IDXGIFactory1::GetParent`
 pub fn IDXGIFactory1::get_parent(self : IDXGIFactory1, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -2691,7 +2694,7 @@ pub fn IDXGIFactory1::get_parent_checked(self : IDXGIFactory1, riid : UInt64) ->
 ///|
 /// vtable[7]: `IDXGIFactory1::EnumAdapters`
 pub fn IDXGIFactory1::enum_adapters(self : IDXGIFactory1, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(7, adapter.to_uint64(), pp_adapter)
+  self.0.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
@@ -2706,7 +2709,7 @@ pub fn IDXGIFactory1::enum_adapters_checked(self : IDXGIFactory1, adapter : UInt
 ///|
 /// vtable[8]: `IDXGIFactory1::MakeWindowAssociation`
 pub fn IDXGIFactory1::make_window_association(self : IDXGIFactory1, window_handle : UInt64, flags : UInt32) -> Int32 {
-  self.ptr.call2(8, window_handle, flags.to_uint64())
+  self.0.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
@@ -2718,7 +2721,7 @@ pub fn IDXGIFactory1::make_window_association_checked(self : IDXGIFactory1, wind
 ///|
 /// vtable[9]: `IDXGIFactory1::GetWindowAssociation`
 pub fn IDXGIFactory1::get_window_association(self : IDXGIFactory1, p_window_handle : UInt64) -> Int32 {
-  self.ptr.call1(9, p_window_handle)
+  self.0.call1(9, p_window_handle)
 }
 
 ///|
@@ -2733,7 +2736,7 @@ pub fn IDXGIFactory1::get_window_association_checked(self : IDXGIFactory1) -> @W
 ///|
 /// vtable[10]: `IDXGIFactory1::CreateSwapChain`
 pub fn IDXGIFactory1::create_swap_chain(self : IDXGIFactory1, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.ptr.call3(10, p_device, p_desc, pp_swap_chain)
+  self.0.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
@@ -2750,7 +2753,7 @@ pub fn IDXGIFactory1::create_swap_chain_checked(self : IDXGIFactory1, p_device :
 ///|
 /// vtable[11]: `IDXGIFactory1::CreateSoftwareAdapter`
 pub fn IDXGIFactory1::create_software_adapter(self : IDXGIFactory1, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(11, module_, pp_adapter)
+  self.0.call2(11, module_, pp_adapter)
 }
 
 ///|
@@ -2767,7 +2770,7 @@ pub fn IDXGIFactory1::create_software_adapter_checked(self : IDXGIFactory1, modu
 /// Enumerates both adapters (video cards) with or without outputs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-enumadapters1>
 pub fn IDXGIFactory1::enum_adapters1(self : IDXGIFactory1, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(12, adapter.to_uint64(), pp_adapter)
+  self.0.call2(12, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
@@ -2784,8 +2787,11 @@ pub fn IDXGIFactory1::enum_adapters1_checked(self : IDXGIFactory1, adapter : UIn
 /// Informs an application of the possible need to re-enumerate adapters.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-iscurrent>
 pub fn IDXGIFactory1::is_current(self : IDXGIFactory1) -> Int32 {
-  self.ptr.call0(13)
+  self.0.call0(13)
 }
+
+///|
+pub extend IDXGIFactory1 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIFactory2` = `{50c83a1c-e072-4c48-87b0-3630fa36a6d0}`.
@@ -2809,21 +2815,19 @@ pub fn iid_idxgi_factory2() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIFactory2` (inherits `IDXGIFactory1`).
 /// The IDXGIFactory2 interface includes methods to create a newer version swap chain with more features than IDXGISwapChain and to monitor stereoscopic 3D capabilities.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgifactory2>
-pub struct IDXGIFactory2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIFactory2(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIFactory2` (no QueryInterface).
 pub fn IDXGIFactory2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIFactory2 {
-  { ptr, }
+  IDXGIFactory2(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIFactory2::from_raw(raw : UInt64) -> IDXGIFactory2? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIFactory2(ptr))
     None => None
   }
 }
@@ -2831,19 +2835,19 @@ pub fn IDXGIFactory2::from_raw(raw : UInt64) -> IDXGIFactory2? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIFactory2::as_com_ptr(self : IDXGIFactory2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIFactory2::raw_ptr(self : IDXGIFactory2) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIFactory2::release(self : IDXGIFactory2) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2855,7 +2859,7 @@ pub fn IDXGIFactory2::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIFactory2`.
 pub fn IDXGIFactory2::query(obj : @Win32Runtime.ComPtr) -> IDXGIFactory2 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIFactory2::iid()) }
+  IDXGIFactory2(obj.query_interface(IDXGIFactory2::iid()))
 }
 
 ///|
@@ -2884,36 +2888,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIFactory2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIFactory2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIFactory2::query_interface(self : IDXGIFactory2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIFactory2::cast(self : IDXGIFactory2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::query_as(self : IDXGIFactory2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::cast_as(self : IDXGIFactory2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2921,19 +2925,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIFactory2::cast_as(self : IDXGIFact
 ///|
 /// Upcast `IDXGIFactory2` to its base interface `IDXGIFactory1` (increments refcount).
 pub fn IDXGIFactory2::to_idxgi_factory1(self : IDXGIFactory2) -> IDXGIFactory1 {
-  IDXGIFactory1::from_com_ptr(self.ptr.clone())
+  IDXGIFactory1::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIFactory2::QueryInterface`
 pub fn IDXGIFactory2::query_interface_v0(self : IDXGIFactory2, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIFactory2::AddRef`
 pub fn IDXGIFactory2::add_ref(self : IDXGIFactory2) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIFactory2::release()
@@ -2941,7 +2945,7 @@ pub fn IDXGIFactory2::add_ref(self : IDXGIFactory2) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIFactory2::SetPrivateData`
 pub fn IDXGIFactory2::set_private_data(self : IDXGIFactory2, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -2953,7 +2957,7 @@ pub fn IDXGIFactory2::set_private_data_checked(self : IDXGIFactory2, name : UInt
 ///|
 /// vtable[4]: `IDXGIFactory2::SetPrivateDataInterface`
 pub fn IDXGIFactory2::set_private_data_interface(self : IDXGIFactory2, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -2965,7 +2969,7 @@ pub fn IDXGIFactory2::set_private_data_interface_checked(self : IDXGIFactory2, n
 ///|
 /// vtable[5]: `IDXGIFactory2::GetPrivateData`
 pub fn IDXGIFactory2::get_private_data(self : IDXGIFactory2, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -2977,7 +2981,7 @@ pub fn IDXGIFactory2::get_private_data_checked(self : IDXGIFactory2, name : UInt
 ///|
 /// vtable[6]: `IDXGIFactory2::GetParent`
 pub fn IDXGIFactory2::get_parent(self : IDXGIFactory2, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -2992,7 +2996,7 @@ pub fn IDXGIFactory2::get_parent_checked(self : IDXGIFactory2, riid : UInt64) ->
 ///|
 /// vtable[7]: `IDXGIFactory2::EnumAdapters`
 pub fn IDXGIFactory2::enum_adapters(self : IDXGIFactory2, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(7, adapter.to_uint64(), pp_adapter)
+  self.0.call2(7, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
@@ -3007,7 +3011,7 @@ pub fn IDXGIFactory2::enum_adapters_checked(self : IDXGIFactory2, adapter : UInt
 ///|
 /// vtable[8]: `IDXGIFactory2::MakeWindowAssociation`
 pub fn IDXGIFactory2::make_window_association(self : IDXGIFactory2, window_handle : UInt64, flags : UInt32) -> Int32 {
-  self.ptr.call2(8, window_handle, flags.to_uint64())
+  self.0.call2(8, window_handle, flags.to_uint64())
 }
 
 ///|
@@ -3019,7 +3023,7 @@ pub fn IDXGIFactory2::make_window_association_checked(self : IDXGIFactory2, wind
 ///|
 /// vtable[9]: `IDXGIFactory2::GetWindowAssociation`
 pub fn IDXGIFactory2::get_window_association(self : IDXGIFactory2, p_window_handle : UInt64) -> Int32 {
-  self.ptr.call1(9, p_window_handle)
+  self.0.call1(9, p_window_handle)
 }
 
 ///|
@@ -3034,7 +3038,7 @@ pub fn IDXGIFactory2::get_window_association_checked(self : IDXGIFactory2) -> @W
 ///|
 /// vtable[10]: `IDXGIFactory2::CreateSwapChain`
 pub fn IDXGIFactory2::create_swap_chain(self : IDXGIFactory2, p_device : UInt64, p_desc : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.ptr.call3(10, p_device, p_desc, pp_swap_chain)
+  self.0.call3(10, p_device, p_desc, pp_swap_chain)
 }
 
 ///|
@@ -3051,7 +3055,7 @@ pub fn IDXGIFactory2::create_swap_chain_checked(self : IDXGIFactory2, p_device :
 ///|
 /// vtable[11]: `IDXGIFactory2::CreateSoftwareAdapter`
 pub fn IDXGIFactory2::create_software_adapter(self : IDXGIFactory2, module_ : UInt64, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(11, module_, pp_adapter)
+  self.0.call2(11, module_, pp_adapter)
 }
 
 ///|
@@ -3066,7 +3070,7 @@ pub fn IDXGIFactory2::create_software_adapter_checked(self : IDXGIFactory2, modu
 ///|
 /// vtable[12]: `IDXGIFactory2::EnumAdapters1`
 pub fn IDXGIFactory2::enum_adapters1(self : IDXGIFactory2, adapter : UInt32, pp_adapter : UInt64) -> Int32 {
-  self.ptr.call2(12, adapter.to_uint64(), pp_adapter)
+  self.0.call2(12, adapter.to_uint64(), pp_adapter)
 }
 
 ///|
@@ -3081,7 +3085,7 @@ pub fn IDXGIFactory2::enum_adapters1_checked(self : IDXGIFactory2, adapter : UIn
 ///|
 /// vtable[13]: `IDXGIFactory2::IsCurrent`
 pub fn IDXGIFactory2::is_current(self : IDXGIFactory2) -> Int32 {
-  self.ptr.call0(13)
+  self.0.call0(13)
 }
 
 ///|
@@ -3089,7 +3093,7 @@ pub fn IDXGIFactory2::is_current(self : IDXGIFactory2) -> Int32 {
 /// Determines whether to use stereo mode.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-iswindowedstereoenabled>
 pub fn IDXGIFactory2::is_windowed_stereo_enabled(self : IDXGIFactory2) -> Int32 {
-  self.ptr.call0(14)
+  self.0.call0(14)
 }
 
 ///|
@@ -3097,7 +3101,7 @@ pub fn IDXGIFactory2::is_windowed_stereo_enabled(self : IDXGIFactory2) -> Int32 
 /// Creates a swap chain that is associated with an HWND handle to the output window for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforhwnd>
 pub fn IDXGIFactory2::create_swap_chain_for_hwnd(self : IDXGIFactory2, p_device : UInt64, h_wnd : UInt64, p_desc : UInt64, p_fullscreen_desc : UInt64, p_restrict_to_output : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.ptr.call6(15, p_device, h_wnd, p_desc, p_fullscreen_desc, p_restrict_to_output, pp_swap_chain)
+  self.0.call6(15, p_device, h_wnd, p_desc, p_fullscreen_desc, p_restrict_to_output, pp_swap_chain)
 }
 
 ///|
@@ -3117,7 +3121,7 @@ pub fn IDXGIFactory2::create_swap_chain_for_hwnd_checked(self : IDXGIFactory2, p
 /// Creates a swap chain that is associated with the CoreWindow object for the output window for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforcorewindow>
 pub fn IDXGIFactory2::create_swap_chain_for_core_window(self : IDXGIFactory2, p_device : UInt64, p_window : UInt64, p_desc : UInt64, p_restrict_to_output : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.ptr.call5(16, p_device, p_window, p_desc, p_restrict_to_output, pp_swap_chain)
+  self.0.call5(16, p_device, p_window, p_desc, p_restrict_to_output, pp_swap_chain)
 }
 
 ///|
@@ -3137,7 +3141,7 @@ pub fn IDXGIFactory2::create_swap_chain_for_core_window_checked(self : IDXGIFact
 /// Identifies the adapter on which a shared resource object was created.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-getsharedresourceadapterluid>
 pub fn IDXGIFactory2::get_shared_resource_adapter_luid(self : IDXGIFactory2, h_resource : UInt64, p_luid : UInt64) -> Int32 {
-  self.ptr.call2(17, h_resource, p_luid)
+  self.0.call2(17, h_resource, p_luid)
 }
 
 ///|
@@ -3151,7 +3155,7 @@ pub fn IDXGIFactory2::get_shared_resource_adapter_luid_checked(self : IDXGIFacto
 /// Registers an application window to receive notification messages of changes of stereo status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerstereostatuswindow>
 pub fn IDXGIFactory2::register_stereo_status_window(self : IDXGIFactory2, window_handle : UInt64, w_msg : UInt32, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call3(18, window_handle, w_msg.to_uint64(), pdw_cookie)
+  self.0.call3(18, window_handle, w_msg.to_uint64(), pdw_cookie)
 }
 
 ///|
@@ -3168,7 +3172,7 @@ pub fn IDXGIFactory2::register_stereo_status_window_checked(self : IDXGIFactory2
 /// Registers to receive notification of changes in stereo status by using event signaling.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerstereostatusevent>
 pub fn IDXGIFactory2::register_stereo_status_event(self : IDXGIFactory2, h_event : UInt64, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call2(19, h_event, pdw_cookie)
+  self.0.call2(19, h_event, pdw_cookie)
 }
 
 ///|
@@ -3185,7 +3189,7 @@ pub fn IDXGIFactory2::register_stereo_status_event_checked(self : IDXGIFactory2,
 /// Unregisters a window or an event to stop it from receiving notification when stereo status changes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-unregisterstereostatus>
 pub fn IDXGIFactory2::unregister_stereo_status(self : IDXGIFactory2, dw_cookie : UInt32) -> Unit {
-  ignore(self.ptr.call1(20, dw_cookie.to_uint64()))
+  ignore(self.0.call1(20, dw_cookie.to_uint64()))
 }
 
 ///|
@@ -3193,7 +3197,7 @@ pub fn IDXGIFactory2::unregister_stereo_status(self : IDXGIFactory2, dw_cookie :
 /// Registers an application window to receive notification messages of changes of occlusion status.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerocclusionstatuswindow>
 pub fn IDXGIFactory2::register_occlusion_status_window(self : IDXGIFactory2, window_handle : UInt64, w_msg : UInt32, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call3(21, window_handle, w_msg.to_uint64(), pdw_cookie)
+  self.0.call3(21, window_handle, w_msg.to_uint64(), pdw_cookie)
 }
 
 ///|
@@ -3210,7 +3214,7 @@ pub fn IDXGIFactory2::register_occlusion_status_window_checked(self : IDXGIFacto
 /// Registers to receive notification of changes in occlusion status by using event signaling.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerocclusionstatusevent>
 pub fn IDXGIFactory2::register_occlusion_status_event(self : IDXGIFactory2, h_event : UInt64, pdw_cookie : UInt64) -> Int32 {
-  self.ptr.call2(22, h_event, pdw_cookie)
+  self.0.call2(22, h_event, pdw_cookie)
 }
 
 ///|
@@ -3227,7 +3231,7 @@ pub fn IDXGIFactory2::register_occlusion_status_event_checked(self : IDXGIFactor
 /// Unregisters a window or an event to stop it from receiving notification when occlusion status changes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-unregisterocclusionstatus>
 pub fn IDXGIFactory2::unregister_occlusion_status(self : IDXGIFactory2, dw_cookie : UInt32) -> Unit {
-  ignore(self.ptr.call1(23, dw_cookie.to_uint64()))
+  ignore(self.0.call1(23, dw_cookie.to_uint64()))
 }
 
 ///|
@@ -3235,7 +3239,7 @@ pub fn IDXGIFactory2::unregister_occlusion_status(self : IDXGIFactory2, dw_cooki
 /// Creates a swap chain that you can use to send Direct3D content into the DirectComposition API or a Xaml framework to compose in a window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforcomposition>
 pub fn IDXGIFactory2::create_swap_chain_for_composition(self : IDXGIFactory2, p_device : UInt64, p_desc : UInt64, p_restrict_to_output : UInt64, pp_swap_chain : UInt64) -> Int32 {
-  self.ptr.call4(24, p_device, p_desc, p_restrict_to_output, pp_swap_chain)
+  self.0.call4(24, p_device, p_desc, p_restrict_to_output, pp_swap_chain)
 }
 
 ///|
@@ -3249,6 +3253,9 @@ pub fn IDXGIFactory2::create_swap_chain_for_composition_checked(self : IDXGIFact
   @Win32Runtime.check_hresult(self.create_swap_chain_for_composition(p_device, @Win32Runtime.bytes_ptr(w_in_1), p_restrict_to_output.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDXGISwapChain1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDXGIFactory2 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIObject` = `{aec22fb8-76f3-4639-9be0-28eb43a67a2e}`.
@@ -3272,21 +3279,19 @@ pub fn iid_idxgi_object() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIObject` (inherits `IUnknown`).
 /// An IDXGIObject interface is a base interface for all DXGI objects; IDXGIObject supports associating caller-defined (private data) with an object and retrieval of an interface to the parent object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiobject>
-pub struct IDXGIObject {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIObject(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIObject` (no QueryInterface).
 pub fn IDXGIObject::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIObject {
-  { ptr, }
+  IDXGIObject(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIObject::from_raw(raw : UInt64) -> IDXGIObject? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIObject(ptr))
     None => None
   }
 }
@@ -3294,19 +3299,19 @@ pub fn IDXGIObject::from_raw(raw : UInt64) -> IDXGIObject? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIObject::as_com_ptr(self : IDXGIObject) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIObject::raw_ptr(self : IDXGIObject) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIObject::release(self : IDXGIObject) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3318,7 +3323,7 @@ pub fn IDXGIObject::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIObject`.
 pub fn IDXGIObject::query(obj : @Win32Runtime.ComPtr) -> IDXGIObject raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIObject::iid()) }
+  IDXGIObject(obj.query_interface(IDXGIObject::iid()))
 }
 
 ///|
@@ -3347,36 +3352,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIObject with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIObject with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIObject with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIObject::query_interface(self : IDXGIObject, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIObject::cast(self : IDXGIObject) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::query_as(self : IDXGIObject) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::cast_as(self : IDXGIObject) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3384,13 +3389,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIObject::cast_as(self : IDXGIObject
 ///|
 /// vtable[0]: `IDXGIObject::QueryInterface`
 pub fn IDXGIObject::query_interface_v0(self : IDXGIObject, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIObject::AddRef`
 pub fn IDXGIObject::add_ref(self : IDXGIObject) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIObject::release()
@@ -3400,7 +3405,7 @@ pub fn IDXGIObject::add_ref(self : IDXGIObject) -> UInt32 {
 /// Sets application-defined data to the object and associates that data with a GUID.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedata>
 pub fn IDXGIObject::set_private_data(self : IDXGIObject, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -3414,7 +3419,7 @@ pub fn IDXGIObject::set_private_data_checked(self : IDXGIObject, name : UInt64, 
 /// Set an interface in the object's private data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedatainterface>
 pub fn IDXGIObject::set_private_data_interface(self : IDXGIObject, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -3428,7 +3433,7 @@ pub fn IDXGIObject::set_private_data_interface_checked(self : IDXGIObject, name 
 /// Get a pointer to the object's data.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getprivatedata>
 pub fn IDXGIObject::get_private_data(self : IDXGIObject, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -3442,7 +3447,7 @@ pub fn IDXGIObject::get_private_data_checked(self : IDXGIObject, name : UInt64, 
 /// Gets the parent of the object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getparent>
 pub fn IDXGIObject::get_parent(self : IDXGIObject, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -3453,6 +3458,9 @@ pub fn IDXGIObject::get_parent_checked(self : IDXGIObject, riid : UInt64) -> @Wi
   @Win32Runtime.check_hresult(self.get_parent(riid, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDXGIObject with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGIOutput` = `{ae02eedb-c735-4690-8d52-5a8dc20213aa}`.
@@ -3476,21 +3484,19 @@ pub fn iid_idxgi_output() -> @Win32Runtime.Guid {
 /// COM interface `IDXGIOutput` (inherits `IDXGIObject`).
 /// An IDXGIOutput interface represents an adapter output (such as a monitor).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgioutput>
-pub struct IDXGIOutput {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGIOutput(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGIOutput` (no QueryInterface).
 pub fn IDXGIOutput::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGIOutput {
-  { ptr, }
+  IDXGIOutput(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGIOutput::from_raw(raw : UInt64) -> IDXGIOutput? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGIOutput(ptr))
     None => None
   }
 }
@@ -3498,19 +3504,19 @@ pub fn IDXGIOutput::from_raw(raw : UInt64) -> IDXGIOutput? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGIOutput::as_com_ptr(self : IDXGIOutput) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGIOutput::raw_ptr(self : IDXGIOutput) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGIOutput::release(self : IDXGIOutput) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3522,7 +3528,7 @@ pub fn IDXGIOutput::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGIOutput`.
 pub fn IDXGIOutput::query(obj : @Win32Runtime.ComPtr) -> IDXGIOutput raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGIOutput::iid()) }
+  IDXGIOutput(obj.query_interface(IDXGIOutput::iid()))
 }
 
 ///|
@@ -3551,36 +3557,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGIOutput with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGIOutput with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGIOutput with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGIOutput::query_interface(self : IDXGIOutput, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGIOutput::cast(self : IDXGIOutput) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::query_as(self : IDXGIOutput) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::cast_as(self : IDXGIOutput) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3588,19 +3594,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGIOutput::cast_as(self : IDXGIOutput
 ///|
 /// Upcast `IDXGIOutput` to its base interface `IDXGIObject` (increments refcount).
 pub fn IDXGIOutput::to_idxgi_object(self : IDXGIOutput) -> IDXGIObject {
-  IDXGIObject::from_com_ptr(self.ptr.clone())
+  IDXGIObject::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGIOutput::QueryInterface`
 pub fn IDXGIOutput::query_interface_v0(self : IDXGIOutput, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGIOutput::AddRef`
 pub fn IDXGIOutput::add_ref(self : IDXGIOutput) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGIOutput::release()
@@ -3608,7 +3614,7 @@ pub fn IDXGIOutput::add_ref(self : IDXGIOutput) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGIOutput::SetPrivateData`
 pub fn IDXGIOutput::set_private_data(self : IDXGIOutput, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -3620,7 +3626,7 @@ pub fn IDXGIOutput::set_private_data_checked(self : IDXGIOutput, name : UInt64, 
 ///|
 /// vtable[4]: `IDXGIOutput::SetPrivateDataInterface`
 pub fn IDXGIOutput::set_private_data_interface(self : IDXGIOutput, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -3632,7 +3638,7 @@ pub fn IDXGIOutput::set_private_data_interface_checked(self : IDXGIOutput, name 
 ///|
 /// vtable[5]: `IDXGIOutput::GetPrivateData`
 pub fn IDXGIOutput::get_private_data(self : IDXGIOutput, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -3644,7 +3650,7 @@ pub fn IDXGIOutput::get_private_data_checked(self : IDXGIOutput, name : UInt64, 
 ///|
 /// vtable[6]: `IDXGIOutput::GetParent`
 pub fn IDXGIOutput::get_parent(self : IDXGIOutput, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -3661,7 +3667,7 @@ pub fn IDXGIOutput::get_parent_checked(self : IDXGIOutput, riid : UInt64) -> @Wi
 /// Get a description of the output.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdesc>
 pub fn IDXGIOutput::get_desc(self : IDXGIOutput, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(7, p_desc)
+  self.0.call1(7, p_desc)
 }
 
 ///|
@@ -3675,7 +3681,7 @@ pub fn IDXGIOutput::get_desc_checked(self : IDXGIOutput, p_desc : UInt64) -> Uni
 /// Gets the display modes that match the requested format and other input options. (IDXGIOutput.GetDisplayModeList)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdisplaymodelist>
 pub fn IDXGIOutput::get_display_mode_list(self : IDXGIOutput, enum_format : Int32, flags : UInt32, p_num_modes : UInt64, p_desc : UInt64) -> Int32 {
-  self.ptr.call4(8, enum_format.to_int64().reinterpret_as_uint64(), flags.to_uint64(), p_num_modes, p_desc)
+  self.0.call4(8, enum_format.to_int64().reinterpret_as_uint64(), flags.to_uint64(), p_num_modes, p_desc)
 }
 
 ///|
@@ -3689,7 +3695,7 @@ pub fn IDXGIOutput::get_display_mode_list_checked(self : IDXGIOutput, enum_forma
 /// Finds the display mode that most closely matches the requested display mode. (IDXGIOutput.FindClosestMatchingMode)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-findclosestmatchingmode>
 pub fn IDXGIOutput::find_closest_matching_mode(self : IDXGIOutput, p_mode_to_match : UInt64, p_closest_match : UInt64, p_concerned_device : UInt64) -> Int32 {
-  self.ptr.call3(9, p_mode_to_match, p_closest_match, p_concerned_device)
+  self.0.call3(9, p_mode_to_match, p_closest_match, p_concerned_device)
 }
 
 ///|
@@ -3708,7 +3714,7 @@ pub fn IDXGIOutput::find_closest_matching_mode_checked(self : IDXGIOutput, p_mod
 /// Halt a thread until the next vertical blank occurs.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-waitforvblank>
 pub fn IDXGIOutput::wait_for_v_blank(self : IDXGIOutput) -> Int32 {
-  self.ptr.call0(10)
+  self.0.call0(10)
 }
 
 ///|
@@ -3722,7 +3728,7 @@ pub fn IDXGIOutput::wait_for_v_blank_checked(self : IDXGIOutput) -> Unit raise @
 /// Takes ownership of an output.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-takeownership>
 pub fn IDXGIOutput::take_ownership(self : IDXGIOutput, p_device : UInt64, exclusive : Int32) -> Int32 {
-  self.ptr.call2(11, p_device, exclusive.to_int64().reinterpret_as_uint64())
+  self.0.call2(11, p_device, exclusive.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3736,7 +3742,7 @@ pub fn IDXGIOutput::take_ownership_checked(self : IDXGIOutput, p_device : UInt64
 /// Releases ownership of the output.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-releaseownership>
 pub fn IDXGIOutput::release_ownership(self : IDXGIOutput) -> Unit {
-  ignore(self.ptr.call0(12))
+  ignore(self.0.call0(12))
 }
 
 ///|
@@ -3744,7 +3750,7 @@ pub fn IDXGIOutput::release_ownership(self : IDXGIOutput) -> Unit {
 /// Gets a description of the gamma-control capabilities.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getgammacontrolcapabilities>
 pub fn IDXGIOutput::get_gamma_control_capabilities(self : IDXGIOutput, p_gamma_caps : UInt64) -> Int32 {
-  self.ptr.call1(13, p_gamma_caps)
+  self.0.call1(13, p_gamma_caps)
 }
 
 ///|
@@ -3758,7 +3764,7 @@ pub fn IDXGIOutput::get_gamma_control_capabilities_checked(self : IDXGIOutput, p
 /// Sets the gamma controls.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-setgammacontrol>
 pub fn IDXGIOutput::set_gamma_control(self : IDXGIOutput, p_array : UInt64) -> Int32 {
-  self.ptr.call1(14, p_array)
+  self.0.call1(14, p_array)
 }
 
 ///|
@@ -3772,7 +3778,7 @@ pub fn IDXGIOutput::set_gamma_control_checked(self : IDXGIOutput, p_array : UInt
 /// Gets the gamma control settings.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getgammacontrol>
 pub fn IDXGIOutput::get_gamma_control(self : IDXGIOutput, p_array : UInt64) -> Int32 {
-  self.ptr.call1(15, p_array)
+  self.0.call1(15, p_array)
 }
 
 ///|
@@ -3786,7 +3792,7 @@ pub fn IDXGIOutput::get_gamma_control_checked(self : IDXGIOutput, p_array : UInt
 /// Changes the display mode.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-setdisplaysurface>
 pub fn IDXGIOutput::set_display_surface(self : IDXGIOutput, p_scanout_surface : UInt64) -> Int32 {
-  self.ptr.call1(16, p_scanout_surface)
+  self.0.call1(16, p_scanout_surface)
 }
 
 ///|
@@ -3801,7 +3807,7 @@ pub fn IDXGIOutput::set_display_surface_checked(self : IDXGIOutput, p_scanout_su
 /// Gets a copy of the current display surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdisplaysurfacedata>
 pub fn IDXGIOutput::get_display_surface_data(self : IDXGIOutput, p_destination : UInt64) -> Int32 {
-  self.ptr.call1(17, p_destination)
+  self.0.call1(17, p_destination)
 }
 
 ///|
@@ -3816,7 +3822,7 @@ pub fn IDXGIOutput::get_display_surface_data_checked(self : IDXGIOutput, p_desti
 /// Gets statistics about recently rendered frames.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getframestatistics>
 pub fn IDXGIOutput::get_frame_statistics(self : IDXGIOutput, p_stats : UInt64) -> Int32 {
-  self.ptr.call1(18, p_stats)
+  self.0.call1(18, p_stats)
 }
 
 ///|
@@ -3824,6 +3830,9 @@ pub fn IDXGIOutput::get_frame_statistics(self : IDXGIOutput, p_stats : UInt64) -
 pub fn IDXGIOutput::get_frame_statistics_checked(self : IDXGIOutput, p_stats : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.get_frame_statistics(p_stats))
 }
+
+///|
+pub extend IDXGIOutput with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGISurface` = `{cafcb56c-6ac3-4889-bf47-9e23bbd260ec}`.
@@ -3847,21 +3856,19 @@ pub fn iid_idxgi_surface() -> @Win32Runtime.Guid {
 /// COM interface `IDXGISurface` (inherits `IDXGIDeviceSubObject`).
 /// The IDXGISurface interface implements methods for image-data objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgisurface>
-pub struct IDXGISurface {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGISurface(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISurface` (no QueryInterface).
 pub fn IDXGISurface::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISurface {
-  { ptr, }
+  IDXGISurface(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGISurface::from_raw(raw : UInt64) -> IDXGISurface? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGISurface(ptr))
     None => None
   }
 }
@@ -3869,19 +3876,19 @@ pub fn IDXGISurface::from_raw(raw : UInt64) -> IDXGISurface? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGISurface::as_com_ptr(self : IDXGISurface) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGISurface::raw_ptr(self : IDXGISurface) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGISurface::release(self : IDXGISurface) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3893,7 +3900,7 @@ pub fn IDXGISurface::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGISurface`.
 pub fn IDXGISurface::query(obj : @Win32Runtime.ComPtr) -> IDXGISurface raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGISurface::iid()) }
+  IDXGISurface(obj.query_interface(IDXGISurface::iid()))
 }
 
 ///|
@@ -3922,36 +3929,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGISurface with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGISurface with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISurface with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGISurface::query_interface(self : IDXGISurface, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISurface::cast(self : IDXGISurface) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::query_as(self : IDXGISurface) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::cast_as(self : IDXGISurface) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3959,13 +3966,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGISurface::cast_as(self : IDXGISurfa
 ///|
 /// vtable[0]: `IDXGISurface::QueryInterface`
 pub fn IDXGISurface::query_interface_v0(self : IDXGISurface, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGISurface::AddRef`
 pub fn IDXGISurface::add_ref(self : IDXGISurface) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGISurface::release()
@@ -3973,7 +3980,7 @@ pub fn IDXGISurface::add_ref(self : IDXGISurface) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGISurface::SetPrivateData`
 pub fn IDXGISurface::set_private_data(self : IDXGISurface, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -3985,7 +3992,7 @@ pub fn IDXGISurface::set_private_data_checked(self : IDXGISurface, name : UInt64
 ///|
 /// vtable[4]: `IDXGISurface::SetPrivateDataInterface`
 pub fn IDXGISurface::set_private_data_interface(self : IDXGISurface, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -3997,7 +4004,7 @@ pub fn IDXGISurface::set_private_data_interface_checked(self : IDXGISurface, nam
 ///|
 /// vtable[5]: `IDXGISurface::GetPrivateData`
 pub fn IDXGISurface::get_private_data(self : IDXGISurface, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -4009,7 +4016,7 @@ pub fn IDXGISurface::get_private_data_checked(self : IDXGISurface, name : UInt64
 ///|
 /// vtable[6]: `IDXGISurface::GetParent`
 pub fn IDXGISurface::get_parent(self : IDXGISurface, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -4024,7 +4031,7 @@ pub fn IDXGISurface::get_parent_checked(self : IDXGISurface, riid : UInt64) -> @
 ///|
 /// vtable[7]: `IDXGISurface::GetDevice`
 pub fn IDXGISurface::get_device(self : IDXGISurface, riid : UInt64, pp_device : UInt64) -> Int32 {
-  self.ptr.call2(7, riid, pp_device)
+  self.0.call2(7, riid, pp_device)
 }
 
 ///|
@@ -4041,7 +4048,7 @@ pub fn IDXGISurface::get_device_checked(self : IDXGISurface, riid : UInt64) -> @
 /// Get a description of the surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-getdesc>
 pub fn IDXGISurface::get_desc(self : IDXGISurface, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(8, p_desc)
+  self.0.call1(8, p_desc)
 }
 
 ///|
@@ -4055,7 +4062,7 @@ pub fn IDXGISurface::get_desc_checked(self : IDXGISurface, p_desc : UInt64) -> U
 /// Get a pointer to the data contained in the surface, and deny GPU access to the surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-map>
 pub fn IDXGISurface::map(self : IDXGISurface, p_locked_rect : UInt64, map_flags : UInt32) -> Int32 {
-  self.ptr.call2(9, p_locked_rect, map_flags.to_uint64())
+  self.0.call2(9, p_locked_rect, map_flags.to_uint64())
 }
 
 ///|
@@ -4069,7 +4076,7 @@ pub fn IDXGISurface::map_checked(self : IDXGISurface, p_locked_rect : UInt64, ma
 /// Invalidate the pointer to the surface retrieved by IDXGISurface::Map and re-enable GPU access to the resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-unmap>
 pub fn IDXGISurface::unmap(self : IDXGISurface) -> Int32 {
-  self.ptr.call0(10)
+  self.0.call0(10)
 }
 
 ///|
@@ -4077,6 +4084,9 @@ pub fn IDXGISurface::unmap(self : IDXGISurface) -> Int32 {
 pub fn IDXGISurface::unmap_checked(self : IDXGISurface) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.unmap())
 }
+
+///|
+pub extend IDXGISurface with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGISwapChain` = `{310d36a0-d2e7-4c0a-aa04-6a9d23b8886a}`.
@@ -4100,21 +4110,19 @@ pub fn iid_idxgi_swap_chain() -> @Win32Runtime.Guid {
 /// COM interface `IDXGISwapChain` (inherits `IDXGIDeviceSubObject`).
 /// An IDXGISwapChain interface implements one or more surfaces for storing rendered data before presenting it to an output.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiswapchain>
-pub struct IDXGISwapChain {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGISwapChain(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISwapChain` (no QueryInterface).
 pub fn IDXGISwapChain::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISwapChain {
-  { ptr, }
+  IDXGISwapChain(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGISwapChain::from_raw(raw : UInt64) -> IDXGISwapChain? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGISwapChain(ptr))
     None => None
   }
 }
@@ -4122,19 +4130,19 @@ pub fn IDXGISwapChain::from_raw(raw : UInt64) -> IDXGISwapChain? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGISwapChain::as_com_ptr(self : IDXGISwapChain) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGISwapChain::raw_ptr(self : IDXGISwapChain) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGISwapChain::release(self : IDXGISwapChain) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4146,7 +4154,7 @@ pub fn IDXGISwapChain::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGISwapChain`.
 pub fn IDXGISwapChain::query(obj : @Win32Runtime.ComPtr) -> IDXGISwapChain raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGISwapChain::iid()) }
+  IDXGISwapChain(obj.query_interface(IDXGISwapChain::iid()))
 }
 
 ///|
@@ -4175,36 +4183,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGISwapChain with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGISwapChain::query_interface(self : IDXGISwapChain, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain::cast(self : IDXGISwapChain) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::query_as(self : IDXGISwapChain) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::cast_as(self : IDXGISwapChain) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4212,13 +4220,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain::cast_as(self : IDXGISwa
 ///|
 /// vtable[0]: `IDXGISwapChain::QueryInterface`
 pub fn IDXGISwapChain::query_interface_v0(self : IDXGISwapChain, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGISwapChain::AddRef`
 pub fn IDXGISwapChain::add_ref(self : IDXGISwapChain) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGISwapChain::release()
@@ -4226,7 +4234,7 @@ pub fn IDXGISwapChain::add_ref(self : IDXGISwapChain) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGISwapChain::SetPrivateData`
 pub fn IDXGISwapChain::set_private_data(self : IDXGISwapChain, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -4238,7 +4246,7 @@ pub fn IDXGISwapChain::set_private_data_checked(self : IDXGISwapChain, name : UI
 ///|
 /// vtable[4]: `IDXGISwapChain::SetPrivateDataInterface`
 pub fn IDXGISwapChain::set_private_data_interface(self : IDXGISwapChain, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -4250,7 +4258,7 @@ pub fn IDXGISwapChain::set_private_data_interface_checked(self : IDXGISwapChain,
 ///|
 /// vtable[5]: `IDXGISwapChain::GetPrivateData`
 pub fn IDXGISwapChain::get_private_data(self : IDXGISwapChain, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -4262,7 +4270,7 @@ pub fn IDXGISwapChain::get_private_data_checked(self : IDXGISwapChain, name : UI
 ///|
 /// vtable[6]: `IDXGISwapChain::GetParent`
 pub fn IDXGISwapChain::get_parent(self : IDXGISwapChain, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -4277,7 +4285,7 @@ pub fn IDXGISwapChain::get_parent_checked(self : IDXGISwapChain, riid : UInt64) 
 ///|
 /// vtable[7]: `IDXGISwapChain::GetDevice`
 pub fn IDXGISwapChain::get_device(self : IDXGISwapChain, riid : UInt64, pp_device : UInt64) -> Int32 {
-  self.ptr.call2(7, riid, pp_device)
+  self.0.call2(7, riid, pp_device)
 }
 
 ///|
@@ -4294,7 +4302,7 @@ pub fn IDXGISwapChain::get_device_checked(self : IDXGISwapChain, riid : UInt64) 
 /// Presents a rendered image to the user.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present>
 pub fn IDXGISwapChain::present(self : IDXGISwapChain, sync_interval : UInt32, flags : UInt32) -> Int32 {
-  self.ptr.call2(8, sync_interval.to_uint64(), flags.to_uint64())
+  self.0.call2(8, sync_interval.to_uint64(), flags.to_uint64())
 }
 
 ///|
@@ -4308,7 +4316,7 @@ pub fn IDXGISwapChain::present_checked(self : IDXGISwapChain, sync_interval : UI
 /// Accesses one of the swap-chain's back buffers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getbuffer>
 pub fn IDXGISwapChain::get_buffer(self : IDXGISwapChain, buffer : UInt32, riid : UInt64, pp_surface : UInt64) -> Int32 {
-  self.ptr.call3(9, buffer.to_uint64(), riid, pp_surface)
+  self.0.call3(9, buffer.to_uint64(), riid, pp_surface)
 }
 
 ///|
@@ -4325,7 +4333,7 @@ pub fn IDXGISwapChain::get_buffer_checked(self : IDXGISwapChain, buffer : UInt32
 /// Sets the display state to windowed or full screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-setfullscreenstate>
 pub fn IDXGISwapChain::set_fullscreen_state(self : IDXGISwapChain, fullscreen : Int32, p_target : UInt64) -> Int32 {
-  self.ptr.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
+  self.0.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
 }
 
 ///|
@@ -4340,7 +4348,7 @@ pub fn IDXGISwapChain::set_fullscreen_state_checked(self : IDXGISwapChain, fulls
 /// Get the state associated with full-screen mode.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getfullscreenstate>
 pub fn IDXGISwapChain::get_fullscreen_state(self : IDXGISwapChain, p_fullscreen : UInt64, pp_target : UInt64) -> Int32 {
-  self.ptr.call2(11, p_fullscreen, pp_target)
+  self.0.call2(11, p_fullscreen, pp_target)
 }
 
 ///|
@@ -4357,7 +4365,7 @@ pub fn IDXGISwapChain::get_fullscreen_state_checked(self : IDXGISwapChain, p_ful
 /// Get a description of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getdesc>
 pub fn IDXGISwapChain::get_desc(self : IDXGISwapChain, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(12, p_desc)
+  self.0.call1(12, p_desc)
 }
 
 ///|
@@ -4374,7 +4382,7 @@ pub fn IDXGISwapChain::get_desc_checked(self : IDXGISwapChain) -> DXGI_SWAP_CHAI
 /// Changes the swap chain's back buffer size, format, and number of buffers. This should be called when the application window is resized.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-resizebuffers>
 pub fn IDXGISwapChain::resize_buffers(self : IDXGISwapChain, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Int32 {
-  self.ptr.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
+  self.0.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
 }
 
 ///|
@@ -4388,7 +4396,7 @@ pub fn IDXGISwapChain::resize_buffers_checked(self : IDXGISwapChain, buffer_coun
 /// Resizes the output target.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-resizetarget>
 pub fn IDXGISwapChain::resize_target(self : IDXGISwapChain, p_new_target_parameters : UInt64) -> Int32 {
-  self.ptr.call1(14, p_new_target_parameters)
+  self.0.call1(14, p_new_target_parameters)
 }
 
 ///|
@@ -4404,7 +4412,7 @@ pub fn IDXGISwapChain::resize_target_checked(self : IDXGISwapChain, p_new_target
 /// Get the output (the display monitor) that contains the majority of the client area of the target window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getcontainingoutput>
 pub fn IDXGISwapChain::get_containing_output(self : IDXGISwapChain, pp_output : UInt64) -> Int32 {
-  self.ptr.call1(15, pp_output)
+  self.0.call1(15, pp_output)
 }
 
 ///|
@@ -4421,7 +4429,7 @@ pub fn IDXGISwapChain::get_containing_output_checked(self : IDXGISwapChain) -> I
 /// Gets performance statistics about the last render frame.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getframestatistics>
 pub fn IDXGISwapChain::get_frame_statistics(self : IDXGISwapChain, p_stats : UInt64) -> Int32 {
-  self.ptr.call1(16, p_stats)
+  self.0.call1(16, p_stats)
 }
 
 ///|
@@ -4435,7 +4443,7 @@ pub fn IDXGISwapChain::get_frame_statistics_checked(self : IDXGISwapChain, p_sta
 /// Gets the number of times that IDXGISwapChain::Present or IDXGISwapChain1::Present1 has been called.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getlastpresentcount>
 pub fn IDXGISwapChain::get_last_present_count(self : IDXGISwapChain, p_last_present_count : UInt64) -> Int32 {
-  self.ptr.call1(17, p_last_present_count)
+  self.0.call1(17, p_last_present_count)
 }
 
 ///|
@@ -4446,6 +4454,9 @@ pub fn IDXGISwapChain::get_last_present_count_checked(self : IDXGISwapChain) -> 
   @Win32Runtime.check_hresult(self.get_last_present_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IDXGISwapChain with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGISwapChain1` = `{790a45f7-0d42-4876-983a-0a55cfe6f4aa}`.
@@ -4469,21 +4480,19 @@ pub fn iid_idxgi_swap_chain1() -> @Win32Runtime.Guid {
 /// COM interface `IDXGISwapChain1` (inherits `IDXGISwapChain`).
 /// Provides presentation capabilities that are enhanced from IDXGISwapChain. These presentation capabilities consist of specifying dirty rectangles and scroll rectangle to optimize the presentation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgiswapchain1>
-pub struct IDXGISwapChain1 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGISwapChain1(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISwapChain1` (no QueryInterface).
 pub fn IDXGISwapChain1::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISwapChain1 {
-  { ptr, }
+  IDXGISwapChain1(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGISwapChain1::from_raw(raw : UInt64) -> IDXGISwapChain1? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGISwapChain1(ptr))
     None => None
   }
 }
@@ -4491,19 +4500,19 @@ pub fn IDXGISwapChain1::from_raw(raw : UInt64) -> IDXGISwapChain1? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGISwapChain1::as_com_ptr(self : IDXGISwapChain1) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGISwapChain1::raw_ptr(self : IDXGISwapChain1) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGISwapChain1::release(self : IDXGISwapChain1) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4515,7 +4524,7 @@ pub fn IDXGISwapChain1::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGISwapChain1`.
 pub fn IDXGISwapChain1::query(obj : @Win32Runtime.ComPtr) -> IDXGISwapChain1 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGISwapChain1::iid()) }
+  IDXGISwapChain1(obj.query_interface(IDXGISwapChain1::iid()))
 }
 
 ///|
@@ -4544,36 +4553,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGISwapChain1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain1 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGISwapChain1::query_interface(self : IDXGISwapChain1, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain1::cast(self : IDXGISwapChain1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::query_as(self : IDXGISwapChain1) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::cast_as(self : IDXGISwapChain1) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4581,19 +4590,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain1::cast_as(self : IDXGISw
 ///|
 /// Upcast `IDXGISwapChain1` to its base interface `IDXGISwapChain` (increments refcount).
 pub fn IDXGISwapChain1::to_idxgi_swap_chain(self : IDXGISwapChain1) -> IDXGISwapChain {
-  IDXGISwapChain::from_com_ptr(self.ptr.clone())
+  IDXGISwapChain::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDXGISwapChain1::QueryInterface`
 pub fn IDXGISwapChain1::query_interface_v0(self : IDXGISwapChain1, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGISwapChain1::AddRef`
 pub fn IDXGISwapChain1::add_ref(self : IDXGISwapChain1) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGISwapChain1::release()
@@ -4601,7 +4610,7 @@ pub fn IDXGISwapChain1::add_ref(self : IDXGISwapChain1) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGISwapChain1::SetPrivateData`
 pub fn IDXGISwapChain1::set_private_data(self : IDXGISwapChain1, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -4613,7 +4622,7 @@ pub fn IDXGISwapChain1::set_private_data_checked(self : IDXGISwapChain1, name : 
 ///|
 /// vtable[4]: `IDXGISwapChain1::SetPrivateDataInterface`
 pub fn IDXGISwapChain1::set_private_data_interface(self : IDXGISwapChain1, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -4625,7 +4634,7 @@ pub fn IDXGISwapChain1::set_private_data_interface_checked(self : IDXGISwapChain
 ///|
 /// vtable[5]: `IDXGISwapChain1::GetPrivateData`
 pub fn IDXGISwapChain1::get_private_data(self : IDXGISwapChain1, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -4637,7 +4646,7 @@ pub fn IDXGISwapChain1::get_private_data_checked(self : IDXGISwapChain1, name : 
 ///|
 /// vtable[6]: `IDXGISwapChain1::GetParent`
 pub fn IDXGISwapChain1::get_parent(self : IDXGISwapChain1, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -4652,7 +4661,7 @@ pub fn IDXGISwapChain1::get_parent_checked(self : IDXGISwapChain1, riid : UInt64
 ///|
 /// vtable[7]: `IDXGISwapChain1::GetDevice`
 pub fn IDXGISwapChain1::get_device(self : IDXGISwapChain1, riid : UInt64, pp_device : UInt64) -> Int32 {
-  self.ptr.call2(7, riid, pp_device)
+  self.0.call2(7, riid, pp_device)
 }
 
 ///|
@@ -4667,7 +4676,7 @@ pub fn IDXGISwapChain1::get_device_checked(self : IDXGISwapChain1, riid : UInt64
 ///|
 /// vtable[8]: `IDXGISwapChain1::Present`
 pub fn IDXGISwapChain1::present(self : IDXGISwapChain1, sync_interval : UInt32, flags : UInt32) -> Int32 {
-  self.ptr.call2(8, sync_interval.to_uint64(), flags.to_uint64())
+  self.0.call2(8, sync_interval.to_uint64(), flags.to_uint64())
 }
 
 ///|
@@ -4679,7 +4688,7 @@ pub fn IDXGISwapChain1::present_checked(self : IDXGISwapChain1, sync_interval : 
 ///|
 /// vtable[9]: `IDXGISwapChain1::GetBuffer`
 pub fn IDXGISwapChain1::get_buffer(self : IDXGISwapChain1, buffer : UInt32, riid : UInt64, pp_surface : UInt64) -> Int32 {
-  self.ptr.call3(9, buffer.to_uint64(), riid, pp_surface)
+  self.0.call3(9, buffer.to_uint64(), riid, pp_surface)
 }
 
 ///|
@@ -4694,7 +4703,7 @@ pub fn IDXGISwapChain1::get_buffer_checked(self : IDXGISwapChain1, buffer : UInt
 ///|
 /// vtable[10]: `IDXGISwapChain1::SetFullscreenState`
 pub fn IDXGISwapChain1::set_fullscreen_state(self : IDXGISwapChain1, fullscreen : Int32, p_target : UInt64) -> Int32 {
-  self.ptr.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
+  self.0.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
 }
 
 ///|
@@ -4707,7 +4716,7 @@ pub fn IDXGISwapChain1::set_fullscreen_state_checked(self : IDXGISwapChain1, ful
 ///|
 /// vtable[11]: `IDXGISwapChain1::GetFullscreenState`
 pub fn IDXGISwapChain1::get_fullscreen_state(self : IDXGISwapChain1, p_fullscreen : UInt64, pp_target : UInt64) -> Int32 {
-  self.ptr.call2(11, p_fullscreen, pp_target)
+  self.0.call2(11, p_fullscreen, pp_target)
 }
 
 ///|
@@ -4722,7 +4731,7 @@ pub fn IDXGISwapChain1::get_fullscreen_state_checked(self : IDXGISwapChain1, p_f
 ///|
 /// vtable[12]: `IDXGISwapChain1::GetDesc`
 pub fn IDXGISwapChain1::get_desc(self : IDXGISwapChain1, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(12, p_desc)
+  self.0.call1(12, p_desc)
 }
 
 ///|
@@ -4737,7 +4746,7 @@ pub fn IDXGISwapChain1::get_desc_checked(self : IDXGISwapChain1) -> DXGI_SWAP_CH
 ///|
 /// vtable[13]: `IDXGISwapChain1::ResizeBuffers`
 pub fn IDXGISwapChain1::resize_buffers(self : IDXGISwapChain1, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Int32 {
-  self.ptr.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
+  self.0.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
 }
 
 ///|
@@ -4749,7 +4758,7 @@ pub fn IDXGISwapChain1::resize_buffers_checked(self : IDXGISwapChain1, buffer_co
 ///|
 /// vtable[14]: `IDXGISwapChain1::ResizeTarget`
 pub fn IDXGISwapChain1::resize_target(self : IDXGISwapChain1, p_new_target_parameters : UInt64) -> Int32 {
-  self.ptr.call1(14, p_new_target_parameters)
+  self.0.call1(14, p_new_target_parameters)
 }
 
 ///|
@@ -4763,7 +4772,7 @@ pub fn IDXGISwapChain1::resize_target_checked(self : IDXGISwapChain1, p_new_targ
 ///|
 /// vtable[15]: `IDXGISwapChain1::GetContainingOutput`
 pub fn IDXGISwapChain1::get_containing_output(self : IDXGISwapChain1, pp_output : UInt64) -> Int32 {
-  self.ptr.call1(15, pp_output)
+  self.0.call1(15, pp_output)
 }
 
 ///|
@@ -4778,7 +4787,7 @@ pub fn IDXGISwapChain1::get_containing_output_checked(self : IDXGISwapChain1) ->
 ///|
 /// vtable[16]: `IDXGISwapChain1::GetFrameStatistics`
 pub fn IDXGISwapChain1::get_frame_statistics(self : IDXGISwapChain1, p_stats : UInt64) -> Int32 {
-  self.ptr.call1(16, p_stats)
+  self.0.call1(16, p_stats)
 }
 
 ///|
@@ -4790,7 +4799,7 @@ pub fn IDXGISwapChain1::get_frame_statistics_checked(self : IDXGISwapChain1, p_s
 ///|
 /// vtable[17]: `IDXGISwapChain1::GetLastPresentCount`
 pub fn IDXGISwapChain1::get_last_present_count(self : IDXGISwapChain1, p_last_present_count : UInt64) -> Int32 {
-  self.ptr.call1(17, p_last_present_count)
+  self.0.call1(17, p_last_present_count)
 }
 
 ///|
@@ -4807,7 +4816,7 @@ pub fn IDXGISwapChain1::get_last_present_count_checked(self : IDXGISwapChain1) -
 /// Gets a description of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getdesc1>
 pub fn IDXGISwapChain1::get_desc1(self : IDXGISwapChain1, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(18, p_desc)
+  self.0.call1(18, p_desc)
 }
 
 ///|
@@ -4824,7 +4833,7 @@ pub fn IDXGISwapChain1::get_desc1_checked(self : IDXGISwapChain1) -> DXGI_SWAP_C
 /// Gets a description of a full-screen swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getfullscreendesc>
 pub fn IDXGISwapChain1::get_fullscreen_desc(self : IDXGISwapChain1, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(19, p_desc)
+  self.0.call1(19, p_desc)
 }
 
 ///|
@@ -4838,7 +4847,7 @@ pub fn IDXGISwapChain1::get_fullscreen_desc_checked(self : IDXGISwapChain1, p_de
 /// Retrieves the underlying HWND for this swap-chain object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-gethwnd>
 pub fn IDXGISwapChain1::get_hwnd(self : IDXGISwapChain1, p_hwnd : UInt64) -> Int32 {
-  self.ptr.call1(20, p_hwnd)
+  self.0.call1(20, p_hwnd)
 }
 
 ///|
@@ -4855,7 +4864,7 @@ pub fn IDXGISwapChain1::get_hwnd_checked(self : IDXGISwapChain1) -> @Win32Runtim
 /// Retrieves the underlying CoreWindow object for this swap-chain object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getcorewindow>
 pub fn IDXGISwapChain1::get_core_window(self : IDXGISwapChain1, refiid : UInt64, pp_unk : UInt64) -> Int32 {
-  self.ptr.call2(21, refiid, pp_unk)
+  self.0.call2(21, refiid, pp_unk)
 }
 
 ///|
@@ -4872,7 +4881,7 @@ pub fn IDXGISwapChain1::get_core_window_checked(self : IDXGISwapChain1, refiid :
 /// Presents a frame on the display screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-present1>
 pub fn IDXGISwapChain1::present1(self : IDXGISwapChain1, sync_interval : UInt32, present_flags : UInt32, p_present_parameters : UInt64) -> Int32 {
-  self.ptr.call3(22, sync_interval.to_uint64(), present_flags.to_uint64(), p_present_parameters)
+  self.0.call3(22, sync_interval.to_uint64(), present_flags.to_uint64(), p_present_parameters)
 }
 
 ///|
@@ -4886,7 +4895,7 @@ pub fn IDXGISwapChain1::present1_checked(self : IDXGISwapChain1, sync_interval :
 /// Determines whether a swap chain supports “temporary mono.”
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-istemporarymonosupported>
 pub fn IDXGISwapChain1::is_temporary_mono_supported(self : IDXGISwapChain1) -> Int32 {
-  self.ptr.call0(23)
+  self.0.call0(23)
 }
 
 ///|
@@ -4894,7 +4903,7 @@ pub fn IDXGISwapChain1::is_temporary_mono_supported(self : IDXGISwapChain1) -> I
 /// Gets the output (the display monitor) to which you can restrict the contents of a present operation.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getrestricttooutput>
 pub fn IDXGISwapChain1::get_restrict_to_output(self : IDXGISwapChain1, pp_restrict_to_output : UInt64) -> Int32 {
-  self.ptr.call1(24, pp_restrict_to_output)
+  self.0.call1(24, pp_restrict_to_output)
 }
 
 ///|
@@ -4911,7 +4920,7 @@ pub fn IDXGISwapChain1::get_restrict_to_output_checked(self : IDXGISwapChain1) -
 /// Changes the background color of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-setbackgroundcolor>
 pub fn IDXGISwapChain1::set_background_color(self : IDXGISwapChain1, p_color : UInt64) -> Int32 {
-  self.ptr.call1(25, p_color)
+  self.0.call1(25, p_color)
 }
 
 ///|
@@ -4925,7 +4934,7 @@ pub fn IDXGISwapChain1::set_background_color_checked(self : IDXGISwapChain1, p_c
 /// Retrieves the background color of the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getbackgroundcolor>
 pub fn IDXGISwapChain1::get_background_color(self : IDXGISwapChain1, p_color : UInt64) -> Int32 {
-  self.ptr.call1(26, p_color)
+  self.0.call1(26, p_color)
 }
 
 ///|
@@ -4939,7 +4948,7 @@ pub fn IDXGISwapChain1::get_background_color_checked(self : IDXGISwapChain1, p_c
 /// Sets the rotation of the back buffers for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-setrotation>
 pub fn IDXGISwapChain1::set_rotation(self : IDXGISwapChain1, rotation : Int32) -> Int32 {
-  self.ptr.call1(27, rotation.to_int64().reinterpret_as_uint64())
+  self.0.call1(27, rotation.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -4953,7 +4962,7 @@ pub fn IDXGISwapChain1::set_rotation_checked(self : IDXGISwapChain1, rotation : 
 /// Gets the rotation of the back buffers for the swap chain.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getrotation>
 pub fn IDXGISwapChain1::get_rotation(self : IDXGISwapChain1, p_rotation : UInt64) -> Int32 {
-  self.ptr.call1(28, p_rotation)
+  self.0.call1(28, p_rotation)
 }
 
 ///|
@@ -4964,6 +4973,9 @@ pub fn IDXGISwapChain1::get_rotation_checked(self : IDXGISwapChain1) -> Int32 ra
   @Win32Runtime.check_hresult(self.get_rotation(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IDXGISwapChain1 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDXGISwapChain3` = `{94d99bdb-f1f8-4ab0-b236-7da0170edab1}`.
@@ -4987,21 +4999,19 @@ pub fn iid_idxgi_swap_chain3() -> @Win32Runtime.Guid {
 /// COM interface `IDXGISwapChain3` (inherits `IDXGISwapChain2`).
 /// Extends IDXGISwapChain2 with methods to support getting the index of the swap chain's current back buffer and support for color space.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nn-dxgi1_4-idxgiswapchain3>
-pub struct IDXGISwapChain3 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDXGISwapChain3(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDXGISwapChain3` (no QueryInterface).
 pub fn IDXGISwapChain3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDXGISwapChain3 {
-  { ptr, }
+  IDXGISwapChain3(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDXGISwapChain3::from_raw(raw : UInt64) -> IDXGISwapChain3? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDXGISwapChain3(ptr))
     None => None
   }
 }
@@ -5009,19 +5019,19 @@ pub fn IDXGISwapChain3::from_raw(raw : UInt64) -> IDXGISwapChain3? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDXGISwapChain3::as_com_ptr(self : IDXGISwapChain3) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDXGISwapChain3::raw_ptr(self : IDXGISwapChain3) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDXGISwapChain3::release(self : IDXGISwapChain3) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -5033,7 +5043,7 @@ pub fn IDXGISwapChain3::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDXGISwapChain3`.
 pub fn IDXGISwapChain3::query(obj : @Win32Runtime.ComPtr) -> IDXGISwapChain3 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDXGISwapChain3::iid()) }
+  IDXGISwapChain3(obj.query_interface(IDXGISwapChain3::iid()))
 }
 
 ///|
@@ -5062,36 +5072,36 @@ pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDXGISwapChain3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDXGISwapChain3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDXGISwapChain3::query_interface(self : IDXGISwapChain3, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDXGISwapChain3::cast(self : IDXGISwapChain3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::query_as(self : IDXGISwapChain3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::cast_as(self : IDXGISwapChain3) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5099,13 +5109,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDXGISwapChain3::cast_as(self : IDXGISw
 ///|
 /// vtable[0]: `IDXGISwapChain3::QueryInterface`
 pub fn IDXGISwapChain3::query_interface_v0(self : IDXGISwapChain3, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDXGISwapChain3::AddRef`
 pub fn IDXGISwapChain3::add_ref(self : IDXGISwapChain3) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDXGISwapChain3::release()
@@ -5113,7 +5123,7 @@ pub fn IDXGISwapChain3::add_ref(self : IDXGISwapChain3) -> UInt32 {
 ///|
 /// vtable[3]: `IDXGISwapChain3::SetPrivateData`
 pub fn IDXGISwapChain3::set_private_data(self : IDXGISwapChain3, name : UInt64, data_size : UInt32, p_data : UInt64) -> Int32 {
-  self.ptr.call3(3, name, data_size.to_uint64(), p_data)
+  self.0.call3(3, name, data_size.to_uint64(), p_data)
 }
 
 ///|
@@ -5125,7 +5135,7 @@ pub fn IDXGISwapChain3::set_private_data_checked(self : IDXGISwapChain3, name : 
 ///|
 /// vtable[4]: `IDXGISwapChain3::SetPrivateDataInterface`
 pub fn IDXGISwapChain3::set_private_data_interface(self : IDXGISwapChain3, name : UInt64, p_unknown : UInt64) -> Int32 {
-  self.ptr.call2(4, name, p_unknown)
+  self.0.call2(4, name, p_unknown)
 }
 
 ///|
@@ -5137,7 +5147,7 @@ pub fn IDXGISwapChain3::set_private_data_interface_checked(self : IDXGISwapChain
 ///|
 /// vtable[5]: `IDXGISwapChain3::GetPrivateData`
 pub fn IDXGISwapChain3::get_private_data(self : IDXGISwapChain3, name : UInt64, p_data_size : UInt64, p_data : UInt64) -> Int32 {
-  self.ptr.call3(5, name, p_data_size, p_data)
+  self.0.call3(5, name, p_data_size, p_data)
 }
 
 ///|
@@ -5149,7 +5159,7 @@ pub fn IDXGISwapChain3::get_private_data_checked(self : IDXGISwapChain3, name : 
 ///|
 /// vtable[6]: `IDXGISwapChain3::GetParent`
 pub fn IDXGISwapChain3::get_parent(self : IDXGISwapChain3, riid : UInt64, pp_parent : UInt64) -> Int32 {
-  self.ptr.call2(6, riid, pp_parent)
+  self.0.call2(6, riid, pp_parent)
 }
 
 ///|
@@ -5164,7 +5174,7 @@ pub fn IDXGISwapChain3::get_parent_checked(self : IDXGISwapChain3, riid : UInt64
 ///|
 /// vtable[7]: `IDXGISwapChain3::GetDevice`
 pub fn IDXGISwapChain3::get_device(self : IDXGISwapChain3, riid : UInt64, pp_device : UInt64) -> Int32 {
-  self.ptr.call2(7, riid, pp_device)
+  self.0.call2(7, riid, pp_device)
 }
 
 ///|
@@ -5179,7 +5189,7 @@ pub fn IDXGISwapChain3::get_device_checked(self : IDXGISwapChain3, riid : UInt64
 ///|
 /// vtable[8]: `IDXGISwapChain3::Present`
 pub fn IDXGISwapChain3::present(self : IDXGISwapChain3, sync_interval : UInt32, flags : UInt32) -> Int32 {
-  self.ptr.call2(8, sync_interval.to_uint64(), flags.to_uint64())
+  self.0.call2(8, sync_interval.to_uint64(), flags.to_uint64())
 }
 
 ///|
@@ -5191,7 +5201,7 @@ pub fn IDXGISwapChain3::present_checked(self : IDXGISwapChain3, sync_interval : 
 ///|
 /// vtable[9]: `IDXGISwapChain3::GetBuffer`
 pub fn IDXGISwapChain3::get_buffer(self : IDXGISwapChain3, buffer : UInt32, riid : UInt64, pp_surface : UInt64) -> Int32 {
-  self.ptr.call3(9, buffer.to_uint64(), riid, pp_surface)
+  self.0.call3(9, buffer.to_uint64(), riid, pp_surface)
 }
 
 ///|
@@ -5206,7 +5216,7 @@ pub fn IDXGISwapChain3::get_buffer_checked(self : IDXGISwapChain3, buffer : UInt
 ///|
 /// vtable[10]: `IDXGISwapChain3::SetFullscreenState`
 pub fn IDXGISwapChain3::set_fullscreen_state(self : IDXGISwapChain3, fullscreen : Int32, p_target : UInt64) -> Int32 {
-  self.ptr.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
+  self.0.call2(10, fullscreen.to_int64().reinterpret_as_uint64(), p_target)
 }
 
 ///|
@@ -5219,7 +5229,7 @@ pub fn IDXGISwapChain3::set_fullscreen_state_checked(self : IDXGISwapChain3, ful
 ///|
 /// vtable[11]: `IDXGISwapChain3::GetFullscreenState`
 pub fn IDXGISwapChain3::get_fullscreen_state(self : IDXGISwapChain3, p_fullscreen : UInt64, pp_target : UInt64) -> Int32 {
-  self.ptr.call2(11, p_fullscreen, pp_target)
+  self.0.call2(11, p_fullscreen, pp_target)
 }
 
 ///|
@@ -5234,7 +5244,7 @@ pub fn IDXGISwapChain3::get_fullscreen_state_checked(self : IDXGISwapChain3, p_f
 ///|
 /// vtable[12]: `IDXGISwapChain3::GetDesc`
 pub fn IDXGISwapChain3::get_desc(self : IDXGISwapChain3, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(12, p_desc)
+  self.0.call1(12, p_desc)
 }
 
 ///|
@@ -5249,7 +5259,7 @@ pub fn IDXGISwapChain3::get_desc_checked(self : IDXGISwapChain3) -> DXGI_SWAP_CH
 ///|
 /// vtable[13]: `IDXGISwapChain3::ResizeBuffers`
 pub fn IDXGISwapChain3::resize_buffers(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, new_format : Int32, swap_chain_flags : UInt32) -> Int32 {
-  self.ptr.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
+  self.0.call5(13, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), new_format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64())
 }
 
 ///|
@@ -5261,7 +5271,7 @@ pub fn IDXGISwapChain3::resize_buffers_checked(self : IDXGISwapChain3, buffer_co
 ///|
 /// vtable[14]: `IDXGISwapChain3::ResizeTarget`
 pub fn IDXGISwapChain3::resize_target(self : IDXGISwapChain3, p_new_target_parameters : UInt64) -> Int32 {
-  self.ptr.call1(14, p_new_target_parameters)
+  self.0.call1(14, p_new_target_parameters)
 }
 
 ///|
@@ -5275,7 +5285,7 @@ pub fn IDXGISwapChain3::resize_target_checked(self : IDXGISwapChain3, p_new_targ
 ///|
 /// vtable[15]: `IDXGISwapChain3::GetContainingOutput`
 pub fn IDXGISwapChain3::get_containing_output(self : IDXGISwapChain3, pp_output : UInt64) -> Int32 {
-  self.ptr.call1(15, pp_output)
+  self.0.call1(15, pp_output)
 }
 
 ///|
@@ -5290,7 +5300,7 @@ pub fn IDXGISwapChain3::get_containing_output_checked(self : IDXGISwapChain3) ->
 ///|
 /// vtable[16]: `IDXGISwapChain3::GetFrameStatistics`
 pub fn IDXGISwapChain3::get_frame_statistics(self : IDXGISwapChain3, p_stats : UInt64) -> Int32 {
-  self.ptr.call1(16, p_stats)
+  self.0.call1(16, p_stats)
 }
 
 ///|
@@ -5302,7 +5312,7 @@ pub fn IDXGISwapChain3::get_frame_statistics_checked(self : IDXGISwapChain3, p_s
 ///|
 /// vtable[17]: `IDXGISwapChain3::GetLastPresentCount`
 pub fn IDXGISwapChain3::get_last_present_count(self : IDXGISwapChain3, p_last_present_count : UInt64) -> Int32 {
-  self.ptr.call1(17, p_last_present_count)
+  self.0.call1(17, p_last_present_count)
 }
 
 ///|
@@ -5317,7 +5327,7 @@ pub fn IDXGISwapChain3::get_last_present_count_checked(self : IDXGISwapChain3) -
 ///|
 /// vtable[18]: `IDXGISwapChain3::GetDesc1`
 pub fn IDXGISwapChain3::get_desc1(self : IDXGISwapChain3, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(18, p_desc)
+  self.0.call1(18, p_desc)
 }
 
 ///|
@@ -5332,7 +5342,7 @@ pub fn IDXGISwapChain3::get_desc1_checked(self : IDXGISwapChain3) -> DXGI_SWAP_C
 ///|
 /// vtable[19]: `IDXGISwapChain3::GetFullscreenDesc`
 pub fn IDXGISwapChain3::get_fullscreen_desc(self : IDXGISwapChain3, p_desc : UInt64) -> Int32 {
-  self.ptr.call1(19, p_desc)
+  self.0.call1(19, p_desc)
 }
 
 ///|
@@ -5344,7 +5354,7 @@ pub fn IDXGISwapChain3::get_fullscreen_desc_checked(self : IDXGISwapChain3, p_de
 ///|
 /// vtable[20]: `IDXGISwapChain3::GetHwnd`
 pub fn IDXGISwapChain3::get_hwnd(self : IDXGISwapChain3, p_hwnd : UInt64) -> Int32 {
-  self.ptr.call1(20, p_hwnd)
+  self.0.call1(20, p_hwnd)
 }
 
 ///|
@@ -5359,7 +5369,7 @@ pub fn IDXGISwapChain3::get_hwnd_checked(self : IDXGISwapChain3) -> @Win32Runtim
 ///|
 /// vtable[21]: `IDXGISwapChain3::GetCoreWindow`
 pub fn IDXGISwapChain3::get_core_window(self : IDXGISwapChain3, refiid : UInt64, pp_unk : UInt64) -> Int32 {
-  self.ptr.call2(21, refiid, pp_unk)
+  self.0.call2(21, refiid, pp_unk)
 }
 
 ///|
@@ -5374,7 +5384,7 @@ pub fn IDXGISwapChain3::get_core_window_checked(self : IDXGISwapChain3, refiid :
 ///|
 /// vtable[22]: `IDXGISwapChain3::Present1`
 pub fn IDXGISwapChain3::present1(self : IDXGISwapChain3, sync_interval : UInt32, present_flags : UInt32, p_present_parameters : UInt64) -> Int32 {
-  self.ptr.call3(22, sync_interval.to_uint64(), present_flags.to_uint64(), p_present_parameters)
+  self.0.call3(22, sync_interval.to_uint64(), present_flags.to_uint64(), p_present_parameters)
 }
 
 ///|
@@ -5386,13 +5396,13 @@ pub fn IDXGISwapChain3::present1_checked(self : IDXGISwapChain3, sync_interval :
 ///|
 /// vtable[23]: `IDXGISwapChain3::IsTemporaryMonoSupported`
 pub fn IDXGISwapChain3::is_temporary_mono_supported(self : IDXGISwapChain3) -> Int32 {
-  self.ptr.call0(23)
+  self.0.call0(23)
 }
 
 ///|
 /// vtable[24]: `IDXGISwapChain3::GetRestrictToOutput`
 pub fn IDXGISwapChain3::get_restrict_to_output(self : IDXGISwapChain3, pp_restrict_to_output : UInt64) -> Int32 {
-  self.ptr.call1(24, pp_restrict_to_output)
+  self.0.call1(24, pp_restrict_to_output)
 }
 
 ///|
@@ -5407,7 +5417,7 @@ pub fn IDXGISwapChain3::get_restrict_to_output_checked(self : IDXGISwapChain3) -
 ///|
 /// vtable[25]: `IDXGISwapChain3::SetBackgroundColor`
 pub fn IDXGISwapChain3::set_background_color(self : IDXGISwapChain3, p_color : UInt64) -> Int32 {
-  self.ptr.call1(25, p_color)
+  self.0.call1(25, p_color)
 }
 
 ///|
@@ -5419,7 +5429,7 @@ pub fn IDXGISwapChain3::set_background_color_checked(self : IDXGISwapChain3, p_c
 ///|
 /// vtable[26]: `IDXGISwapChain3::GetBackgroundColor`
 pub fn IDXGISwapChain3::get_background_color(self : IDXGISwapChain3, p_color : UInt64) -> Int32 {
-  self.ptr.call1(26, p_color)
+  self.0.call1(26, p_color)
 }
 
 ///|
@@ -5431,7 +5441,7 @@ pub fn IDXGISwapChain3::get_background_color_checked(self : IDXGISwapChain3, p_c
 ///|
 /// vtable[27]: `IDXGISwapChain3::SetRotation`
 pub fn IDXGISwapChain3::set_rotation(self : IDXGISwapChain3, rotation : Int32) -> Int32 {
-  self.ptr.call1(27, rotation.to_int64().reinterpret_as_uint64())
+  self.0.call1(27, rotation.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5443,7 +5453,7 @@ pub fn IDXGISwapChain3::set_rotation_checked(self : IDXGISwapChain3, rotation : 
 ///|
 /// vtable[28]: `IDXGISwapChain3::GetRotation`
 pub fn IDXGISwapChain3::get_rotation(self : IDXGISwapChain3, p_rotation : UInt64) -> Int32 {
-  self.ptr.call1(28, p_rotation)
+  self.0.call1(28, p_rotation)
 }
 
 ///|
@@ -5458,7 +5468,7 @@ pub fn IDXGISwapChain3::get_rotation_checked(self : IDXGISwapChain3) -> Int32 ra
 ///|
 /// vtable[29]: `IDXGISwapChain3::SetSourceSize`
 pub fn IDXGISwapChain3::set_source_size(self : IDXGISwapChain3, width : UInt32, height : UInt32) -> Int32 {
-  self.ptr.call2(29, width.to_uint64(), height.to_uint64())
+  self.0.call2(29, width.to_uint64(), height.to_uint64())
 }
 
 ///|
@@ -5470,7 +5480,7 @@ pub fn IDXGISwapChain3::set_source_size_checked(self : IDXGISwapChain3, width : 
 ///|
 /// vtable[30]: `IDXGISwapChain3::GetSourceSize`
 pub fn IDXGISwapChain3::get_source_size(self : IDXGISwapChain3, p_width : UInt64, p_height : UInt64) -> Int32 {
-  self.ptr.call2(30, p_width, p_height)
+  self.0.call2(30, p_width, p_height)
 }
 
 ///|
@@ -5487,7 +5497,7 @@ pub fn IDXGISwapChain3::get_source_size_checked(self : IDXGISwapChain3) -> (UInt
 ///|
 /// vtable[31]: `IDXGISwapChain3::SetMaximumFrameLatency`
 pub fn IDXGISwapChain3::set_maximum_frame_latency(self : IDXGISwapChain3, max_latency : UInt32) -> Int32 {
-  self.ptr.call1(31, max_latency.to_uint64())
+  self.0.call1(31, max_latency.to_uint64())
 }
 
 ///|
@@ -5499,7 +5509,7 @@ pub fn IDXGISwapChain3::set_maximum_frame_latency_checked(self : IDXGISwapChain3
 ///|
 /// vtable[32]: `IDXGISwapChain3::GetMaximumFrameLatency`
 pub fn IDXGISwapChain3::get_maximum_frame_latency(self : IDXGISwapChain3, p_max_latency : UInt64) -> Int32 {
-  self.ptr.call1(32, p_max_latency)
+  self.0.call1(32, p_max_latency)
 }
 
 ///|
@@ -5514,13 +5524,13 @@ pub fn IDXGISwapChain3::get_maximum_frame_latency_checked(self : IDXGISwapChain3
 ///|
 /// vtable[33]: `IDXGISwapChain3::GetFrameLatencyWaitableObject`
 pub fn IDXGISwapChain3::get_frame_latency_waitable_object(self : IDXGISwapChain3) -> UInt64 {
-  self.ptr.callf_i64(33, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()
+  self.0.callf_i64(33, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()
 }
 
 ///|
 /// vtable[34]: `IDXGISwapChain3::SetMatrixTransform`
 pub fn IDXGISwapChain3::set_matrix_transform(self : IDXGISwapChain3, p_matrix : UInt64) -> Int32 {
-  self.ptr.call1(34, p_matrix)
+  self.0.call1(34, p_matrix)
 }
 
 ///|
@@ -5532,7 +5542,7 @@ pub fn IDXGISwapChain3::set_matrix_transform_checked(self : IDXGISwapChain3, p_m
 ///|
 /// vtable[35]: `IDXGISwapChain3::GetMatrixTransform`
 pub fn IDXGISwapChain3::get_matrix_transform(self : IDXGISwapChain3, p_matrix : UInt64) -> Int32 {
-  self.ptr.call1(35, p_matrix)
+  self.0.call1(35, p_matrix)
 }
 
 ///|
@@ -5546,7 +5556,7 @@ pub fn IDXGISwapChain3::get_matrix_transform_checked(self : IDXGISwapChain3, p_m
 /// Gets the index of the swap chain's current back buffer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-getcurrentbackbufferindex>
 pub fn IDXGISwapChain3::get_current_back_buffer_index(self : IDXGISwapChain3) -> UInt32 {
-  self.ptr.call0(36).reinterpret_as_uint()
+  self.0.call0(36).reinterpret_as_uint()
 }
 
 ///|
@@ -5554,7 +5564,7 @@ pub fn IDXGISwapChain3::get_current_back_buffer_index(self : IDXGISwapChain3) ->
 /// Checks the swap chain's support for color space.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-checkcolorspacesupport>
 pub fn IDXGISwapChain3::check_color_space_support(self : IDXGISwapChain3, color_space : Int32, p_color_space_support : UInt64) -> Int32 {
-  self.ptr.call2(37, color_space.to_int64().reinterpret_as_uint64(), p_color_space_support)
+  self.0.call2(37, color_space.to_int64().reinterpret_as_uint64(), p_color_space_support)
 }
 
 ///|
@@ -5571,7 +5581,7 @@ pub fn IDXGISwapChain3::check_color_space_support_checked(self : IDXGISwapChain3
 /// Sets the color space used by the swap chain. (IDXGISwapChain3.SetColorSpace1)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-setcolorspace1>
 pub fn IDXGISwapChain3::set_color_space1(self : IDXGISwapChain3, color_space : Int32) -> Int32 {
-  self.ptr.call1(38, color_space.to_int64().reinterpret_as_uint64())
+  self.0.call1(38, color_space.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5585,7 +5595,7 @@ pub fn IDXGISwapChain3::set_color_space1_checked(self : IDXGISwapChain3, color_s
 /// Changes the swap chain's back buffer size, format, and number of buffers, where the swap chain was created using a D3D12 command queue as an input device. This should be called when the application window is resized.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-resizebuffers1>
 pub fn IDXGISwapChain3::resize_buffers1(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, format : Int32, swap_chain_flags : UInt32, p_creation_node_mask : UInt64, pp_present_queue : UInt64) -> Int32 {
-  self.ptr.call7(39, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64(), p_creation_node_mask, pp_present_queue)
+  self.0.call7(39, buffer_count.to_uint64(), width.to_uint64(), height.to_uint64(), format.to_int64().reinterpret_as_uint64(), swap_chain_flags.to_uint64(), p_creation_node_mask, pp_present_queue)
 }
 
 ///|
@@ -5593,4 +5603,7 @@ pub fn IDXGISwapChain3::resize_buffers1(self : IDXGISwapChain3, buffer_count : U
 pub fn IDXGISwapChain3::resize_buffers1_checked(self : IDXGISwapChain3, buffer_count : UInt32, width : UInt32, height : UInt32, format : Int32, swap_chain_flags : UInt32, p_creation_node_mask : UInt64, pp_present_queue : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.resize_buffers1(buffer_count, width, height, format, swap_chain_flags, p_creation_node_mask, pp_present_queue))
 }
+
+///|
+pub extend IDXGISwapChain3 with @Win32Runtime.AsComPtr::{tap}
 

@@ -35,12 +35,7 @@ extern "C" fn win32_ptr_write_u32_ffi(addr : UInt64, v : UInt32) -> Unit = "win3
 extern "C" fn win32_ptr_write_u64_ffi(addr : UInt64, v : UInt64) -> Unit = "win32_ptr_write_u64"
 
 ///|
-#borrow(dst)
-extern "C" fn win32_ptr_copy_to_bytes_ffi(
-  src : UInt64,
-  dst : FixedArray[Byte],
-  len : Int,
-) -> Unit = "win32_ptr_copy_to_bytes"
+extern "C" fn win32_ptr_read_bytes_ffi(src : UInt64, len : Int) -> Bytes = "win32_ptr_read_bytes"
 
 ///|
 #borrow(src)
@@ -49,6 +44,15 @@ extern "C" fn win32_ptr_copy_from_bytes_ffi(
   src : Bytes,
   len : Int,
 ) -> Unit = "win32_ptr_copy_from_bytes"
+
+///|
+#borrow(data)
+extern "C" fn win32_ptr_copy_from_bytes_slice_ffi(
+  dst : UInt64,
+  data : Bytes,
+  offset : Int,
+  len : Int,
+) -> Unit = "win32_ptr_copy_from_bytes_slice"
 
 ///|
 /// Prevent the compiler from dropping `b` before this point.
@@ -140,15 +144,13 @@ pub fn ptr_write_u64(addr : UInt64, v : UInt64) -> Unit {
 }
 
 ///|
-/// Copy `len` bytes from raw address `src` into a fresh `Bytes`.
+/// Copy `len` bytes from raw address `src` into a fresh `Bytes` (single allocation).
 /// Returns empty `Bytes` if `src == 0` or `len <= 0`.
 pub fn ptr_read_bytes(src : UInt64, len : Int) -> Bytes {
   if src == 0UL || len <= 0 {
-    return Bytes::make(0, b'\x00')
+    return b""
   }
-  let buf = FixedArray::make(len, b'\x00')
-  win32_ptr_copy_to_bytes_ffi(src, buf, len)
-  Bytes::from_array(buf)
+  win32_ptr_read_bytes_ffi(src, len)
 }
 
 ///|
@@ -158,6 +160,17 @@ pub fn ptr_write_bytes(dst : UInt64, src : Bytes) -> Unit {
     return
   }
   win32_ptr_copy_from_bytes_ffi(dst, src, src.length())
+}
+
+///|
+/// Copy `src.length()` bytes from `src` (`BytesView`) to raw address `dst`
+/// without allocating an intermediate `Bytes`.
+pub fn ptr_write_bytes_view(dst : UInt64, src : BytesView) -> Unit {
+  let len = src.length()
+  if dst == 0UL || len <= 0 {
+    return
+  }
+  win32_ptr_copy_from_bytes_slice_ffi(dst, src.data(), src.start_offset(), len)
 }
 
 ///|

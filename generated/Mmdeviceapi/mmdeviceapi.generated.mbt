@@ -331,21 +331,19 @@ pub fn iid_imm_device() -> @Win32Runtime.Guid {
 /// COM interface `IMMDevice` (inherits `IUnknown`).
 /// The IMMDevice interface encapsulates the generic features of a multimedia device resource.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevice>
-pub struct IMMDevice {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMMDevice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMMDevice` (no QueryInterface).
 pub fn IMMDevice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMDevice {
-  { ptr, }
+  IMMDevice(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMDevice::from_raw(raw : UInt64) -> IMMDevice? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMMDevice(ptr))
     None => None
   }
 }
@@ -353,19 +351,19 @@ pub fn IMMDevice::from_raw(raw : UInt64) -> IMMDevice? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMDevice::as_com_ptr(self : IMMDevice) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMDevice::raw_ptr(self : IMMDevice) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMDevice::release(self : IMMDevice) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -377,7 +375,7 @@ pub fn IMMDevice::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMMDevice`.
 pub fn IMMDevice::query(obj : @Win32Runtime.ComPtr) -> IMMDevice raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMMDevice::iid()) }
+  IMMDevice(obj.query_interface(IMMDevice::iid()))
 }
 
 ///|
@@ -406,36 +404,36 @@ pub impl @Win32Runtime.IsComInterface for IMMDevice with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMMDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMMDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMMDevice::query_interface(self : IMMDevice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMMDevice::cast(self : IMMDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMMDevice::query_as(self : IMMDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMMDevice::cast_as(self : IMMDevice) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -443,13 +441,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMMDevice::cast_as(self : IMMDevice) ->
 ///|
 /// vtable[0]: `IMMDevice::QueryInterface`
 pub fn IMMDevice::query_interface_v0(self : IMMDevice, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMMDevice::AddRef`
 pub fn IMMDevice::add_ref(self : IMMDevice) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMMDevice::release()
@@ -459,7 +457,7 @@ pub fn IMMDevice::add_ref(self : IMMDevice) -> UInt32 {
 /// The Activate method creates a COM object with the specified interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-activate>
 pub fn IMMDevice::activate(self : IMMDevice, iid : UInt64, dw_cls_ctx : UInt32, p_activation_params : UInt64, pp_interface : UInt64) -> Int32 {
-  self.ptr.call4(3, iid, dw_cls_ctx.to_uint64(), p_activation_params, pp_interface)
+  self.0.call4(3, iid, dw_cls_ctx.to_uint64(), p_activation_params, pp_interface)
 }
 
 ///|
@@ -476,7 +474,7 @@ pub fn IMMDevice::activate_checked(self : IMMDevice, iid : UInt64, dw_cls_ctx : 
 /// The OpenPropertyStore method retrieves an interface to the device's property store.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-openpropertystore>
 pub fn IMMDevice::open_property_store(self : IMMDevice, stgm_access : UInt32, pp_properties : UInt64) -> Int32 {
-  self.ptr.call2(4, stgm_access.to_uint64(), pp_properties)
+  self.0.call2(4, stgm_access.to_uint64(), pp_properties)
 }
 
 ///|
@@ -493,7 +491,7 @@ pub fn IMMDevice::open_property_store_checked(self : IMMDevice, stgm_access : UI
 /// The GetId method retrieves an endpoint ID string that identifies the audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-getid>
 pub fn IMMDevice::get_id(self : IMMDevice, ppstr_id : UInt64) -> Int32 {
-  self.ptr.call1(5, ppstr_id)
+  self.0.call1(5, ppstr_id)
 }
 
 ///|
@@ -507,7 +505,7 @@ pub fn IMMDevice::get_id_checked(self : IMMDevice, ppstr_id : UInt64) -> Unit ra
 /// The GetState method retrieves the current device state.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-getstate>
 pub fn IMMDevice::get_state(self : IMMDevice, pdw_state : UInt64) -> Int32 {
-  self.ptr.call1(6, pdw_state)
+  self.0.call1(6, pdw_state)
 }
 
 ///|
@@ -518,6 +516,9 @@ pub fn IMMDevice::get_state_checked(self : IMMDevice) -> UInt32 raise @Win32Runt
   @Win32Runtime.check_hresult(self.get_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IMMDevice with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMMDeviceCollection` = `{0bd7a1be-7a1a-44db-8397-cc5392387b5e}`.
@@ -541,21 +542,19 @@ pub fn iid_imm_device_collection() -> @Win32Runtime.Guid {
 /// COM interface `IMMDeviceCollection` (inherits `IUnknown`).
 /// The IMMDeviceCollection interface represents a collection of multimedia device resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevicecollection>
-pub struct IMMDeviceCollection {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMMDeviceCollection(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMMDeviceCollection` (no QueryInterface).
 pub fn IMMDeviceCollection::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMDeviceCollection {
-  { ptr, }
+  IMMDeviceCollection(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMDeviceCollection::from_raw(raw : UInt64) -> IMMDeviceCollection? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMMDeviceCollection(ptr))
     None => None
   }
 }
@@ -563,19 +562,19 @@ pub fn IMMDeviceCollection::from_raw(raw : UInt64) -> IMMDeviceCollection? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMDeviceCollection::as_com_ptr(self : IMMDeviceCollection) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMDeviceCollection::raw_ptr(self : IMMDeviceCollection) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMDeviceCollection::release(self : IMMDeviceCollection) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -587,7 +586,7 @@ pub fn IMMDeviceCollection::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMMDeviceCollection`.
 pub fn IMMDeviceCollection::query(obj : @Win32Runtime.ComPtr) -> IMMDeviceCollection raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMMDeviceCollection::iid()) }
+  IMMDeviceCollection(obj.query_interface(IMMDeviceCollection::iid()))
 }
 
 ///|
@@ -616,36 +615,36 @@ pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMMDeviceCollection with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMMDeviceCollection with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMMDeviceCollection::query_interface(self : IMMDeviceCollection, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMMDeviceCollection::cast(self : IMMDeviceCollection) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceCollection::query_as(self : IMMDeviceCollection) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceCollection::cast_as(self : IMMDeviceCollection) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -653,13 +652,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceCollection::cast_as(self : IMM
 ///|
 /// vtable[0]: `IMMDeviceCollection::QueryInterface`
 pub fn IMMDeviceCollection::query_interface_v0(self : IMMDeviceCollection, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMMDeviceCollection::AddRef`
 pub fn IMMDeviceCollection::add_ref(self : IMMDeviceCollection) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMMDeviceCollection::release()
@@ -669,7 +668,7 @@ pub fn IMMDeviceCollection::add_ref(self : IMMDeviceCollection) -> UInt32 {
 /// The GetCount method retrieves a count of the devices in the device collection.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevicecollection-getcount>
 pub fn IMMDeviceCollection::get_count(self : IMMDeviceCollection, pc_devices : UInt64) -> Int32 {
-  self.ptr.call1(3, pc_devices)
+  self.0.call1(3, pc_devices)
 }
 
 ///|
@@ -686,7 +685,7 @@ pub fn IMMDeviceCollection::get_count_checked(self : IMMDeviceCollection) -> UIn
 /// The Item method retrieves a pointer to the specified item in the device collection.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevicecollection-item>
 pub fn IMMDeviceCollection::item(self : IMMDeviceCollection, n_device : UInt32, pp_device : UInt64) -> Int32 {
-  self.ptr.call2(4, n_device.to_uint64(), pp_device)
+  self.0.call2(4, n_device.to_uint64(), pp_device)
 }
 
 ///|
@@ -697,6 +696,9 @@ pub fn IMMDeviceCollection::item_checked(self : IMMDeviceCollection, n_device : 
   @Win32Runtime.check_hresult(self.item(n_device, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IMMDevice::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IMMDeviceCollection with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMMDeviceEnumerator` = `{a95664d2-9614-4f35-a746-de8db63617e6}`.
@@ -720,21 +722,19 @@ pub fn iid_imm_device_enumerator() -> @Win32Runtime.Guid {
 /// COM interface `IMMDeviceEnumerator` (inherits `IUnknown`).
 /// The IMMDeviceEnumerator interface provides methods for enumerating multimedia device resources.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdeviceenumerator>
-pub struct IMMDeviceEnumerator {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMMDeviceEnumerator(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMMDeviceEnumerator` (no QueryInterface).
 pub fn IMMDeviceEnumerator::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMDeviceEnumerator {
-  { ptr, }
+  IMMDeviceEnumerator(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMDeviceEnumerator::from_raw(raw : UInt64) -> IMMDeviceEnumerator? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMMDeviceEnumerator(ptr))
     None => None
   }
 }
@@ -742,19 +742,19 @@ pub fn IMMDeviceEnumerator::from_raw(raw : UInt64) -> IMMDeviceEnumerator? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMDeviceEnumerator::as_com_ptr(self : IMMDeviceEnumerator) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMDeviceEnumerator::raw_ptr(self : IMMDeviceEnumerator) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMDeviceEnumerator::release(self : IMMDeviceEnumerator) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -766,7 +766,7 @@ pub fn IMMDeviceEnumerator::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMMDeviceEnumerator`.
 pub fn IMMDeviceEnumerator::query(obj : @Win32Runtime.ComPtr) -> IMMDeviceEnumerator raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMMDeviceEnumerator::iid()) }
+  IMMDeviceEnumerator(obj.query_interface(IMMDeviceEnumerator::iid()))
 }
 
 ///|
@@ -795,36 +795,36 @@ pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMMDeviceEnumerator with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMMDeviceEnumerator with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMMDeviceEnumerator::query_interface(self : IMMDeviceEnumerator, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMMDeviceEnumerator::cast(self : IMMDeviceEnumerator) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceEnumerator::query_as(self : IMMDeviceEnumerator) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceEnumerator::cast_as(self : IMMDeviceEnumerator) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -832,13 +832,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMMDeviceEnumerator::cast_as(self : IMM
 ///|
 /// vtable[0]: `IMMDeviceEnumerator::QueryInterface`
 pub fn IMMDeviceEnumerator::query_interface_v0(self : IMMDeviceEnumerator, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMMDeviceEnumerator::AddRef`
 pub fn IMMDeviceEnumerator::add_ref(self : IMMDeviceEnumerator) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMMDeviceEnumerator::release()
@@ -848,7 +848,7 @@ pub fn IMMDeviceEnumerator::add_ref(self : IMMDeviceEnumerator) -> UInt32 {
 /// The EnumAudioEndpoints method generates a collection of audio endpoint devices that meet the specified criteria.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-enumaudioendpoints>
 pub fn IMMDeviceEnumerator::enum_audio_endpoints(self : IMMDeviceEnumerator, data_flow : Int32, dw_state_mask : UInt32, pp_devices : UInt64) -> Int32 {
-  self.ptr.call3(3, data_flow.to_int64().reinterpret_as_uint64(), dw_state_mask.to_uint64(), pp_devices)
+  self.0.call3(3, data_flow.to_int64().reinterpret_as_uint64(), dw_state_mask.to_uint64(), pp_devices)
 }
 
 ///|
@@ -865,7 +865,7 @@ pub fn IMMDeviceEnumerator::enum_audio_endpoints_checked(self : IMMDeviceEnumera
 /// The GetDefaultAudioEndpoint method retrieves the default audio endpoint for the specified data-flow direction and role.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-getdefaultaudioendpoint>
 pub fn IMMDeviceEnumerator::get_default_audio_endpoint(self : IMMDeviceEnumerator, data_flow : Int32, role : Int32, pp_endpoint : UInt64) -> Int32 {
-  self.ptr.call3(4, data_flow.to_int64().reinterpret_as_uint64(), role.to_int64().reinterpret_as_uint64(), pp_endpoint)
+  self.0.call3(4, data_flow.to_int64().reinterpret_as_uint64(), role.to_int64().reinterpret_as_uint64(), pp_endpoint)
 }
 
 ///|
@@ -882,7 +882,7 @@ pub fn IMMDeviceEnumerator::get_default_audio_endpoint_checked(self : IMMDeviceE
 /// The GetDevice method retrieves an audio endpoint device that is identified by an endpoint ID string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-getdevice>
 pub fn IMMDeviceEnumerator::get_device(self : IMMDeviceEnumerator, pwstr_id : UInt64, pp_device : UInt64) -> Int32 {
-  self.ptr.call2(5, pwstr_id, pp_device)
+  self.0.call2(5, pwstr_id, pp_device)
 }
 
 ///|
@@ -901,7 +901,7 @@ pub fn IMMDeviceEnumerator::get_device_checked(self : IMMDeviceEnumerator, pwstr
 /// The RegisterEndpointNotificationCallback method registers a client's notification callback interface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-registerendpointnotificationcallback>
 pub fn IMMDeviceEnumerator::register_endpoint_notification_callback(self : IMMDeviceEnumerator, p_client : UInt64) -> Int32 {
-  self.ptr.call1(6, p_client)
+  self.0.call1(6, p_client)
 }
 
 ///|
@@ -915,7 +915,7 @@ pub fn IMMDeviceEnumerator::register_endpoint_notification_callback_checked(self
 /// The UnregisterEndpointNotificationCallback method deletes the registration of a notification interface that the client registered in a previous call to the IMMDeviceEnumerator::RegisterEndpointNotificationCallback method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-unregisterendpointnotificationcallback>
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(self : IMMDeviceEnumerator, p_client : UInt64) -> Int32 {
-  self.ptr.call1(7, p_client)
+  self.0.call1(7, p_client)
 }
 
 ///|
@@ -923,6 +923,9 @@ pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback(self : IMM
 pub fn IMMDeviceEnumerator::unregister_endpoint_notification_callback_checked(self : IMMDeviceEnumerator, p_client : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.unregister_endpoint_notification_callback(p_client))
 }
+
+///|
+pub extend IMMDeviceEnumerator with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IMMEndpoint` = `{1be09788-6894-4089-8586-9a2a6c265ac5}`.
@@ -946,21 +949,19 @@ pub fn iid_imm_endpoint() -> @Win32Runtime.Guid {
 /// COM interface `IMMEndpoint` (inherits `IUnknown`).
 /// The IMMEndpoint interface represents an audio endpoint device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immendpoint>
-pub struct IMMEndpoint {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IMMEndpoint(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IMMEndpoint` (no QueryInterface).
 pub fn IMMEndpoint::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IMMEndpoint {
-  { ptr, }
+  IMMEndpoint(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IMMEndpoint::from_raw(raw : UInt64) -> IMMEndpoint? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IMMEndpoint(ptr))
     None => None
   }
 }
@@ -968,19 +969,19 @@ pub fn IMMEndpoint::from_raw(raw : UInt64) -> IMMEndpoint? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IMMEndpoint::as_com_ptr(self : IMMEndpoint) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IMMEndpoint::raw_ptr(self : IMMEndpoint) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IMMEndpoint::release(self : IMMEndpoint) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -992,7 +993,7 @@ pub fn IMMEndpoint::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IMMEndpoint`.
 pub fn IMMEndpoint::query(obj : @Win32Runtime.ComPtr) -> IMMEndpoint raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IMMEndpoint::iid()) }
+  IMMEndpoint(obj.query_interface(IMMEndpoint::iid()))
 }
 
 ///|
@@ -1021,36 +1022,36 @@ pub impl @Win32Runtime.IsComInterface for IMMEndpoint with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IMMEndpoint with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IMMEndpoint with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IMMEndpoint::query_interface(self : IMMEndpoint, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IMMEndpoint::cast(self : IMMEndpoint) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IMMEndpoint::query_as(self : IMMEndpoint) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IMMEndpoint::cast_as(self : IMMEndpoint) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1058,13 +1059,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IMMEndpoint::cast_as(self : IMMEndpoint
 ///|
 /// vtable[0]: `IMMEndpoint::QueryInterface`
 pub fn IMMEndpoint::query_interface_v0(self : IMMEndpoint, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IMMEndpoint::AddRef`
 pub fn IMMEndpoint::add_ref(self : IMMEndpoint) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IMMEndpoint::release()
@@ -1074,7 +1075,7 @@ pub fn IMMEndpoint::add_ref(self : IMMEndpoint) -> UInt32 {
 /// The GetDataFlow method indicates whether the audio endpoint device is a rendering device or a capture device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immendpoint-getdataflow>
 pub fn IMMEndpoint::get_data_flow(self : IMMEndpoint, p_data_flow : UInt64) -> Int32 {
-  self.ptr.call1(3, p_data_flow)
+  self.0.call1(3, p_data_flow)
 }
 
 ///|
@@ -1085,6 +1086,9 @@ pub fn IMMEndpoint::get_data_flow_checked(self : IMMEndpoint) -> Int32 raise @Wi
   @Win32Runtime.check_hresult(self.get_data_flow(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IMMEndpoint with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IPropertyStore` = `{886d8eeb-8cf2-4446-8d02-cdba1dbdcf99}`.
@@ -1108,21 +1112,19 @@ pub fn iid_i_property_store() -> @Win32Runtime.Guid {
 /// COM interface `IPropertyStore` (inherits `IUnknown`).
 /// This interface exposes methods used to enumerate and manipulate property values.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystore>
-pub struct IPropertyStore {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IPropertyStore(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IPropertyStore` (no QueryInterface).
 pub fn IPropertyStore::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IPropertyStore {
-  { ptr, }
+  IPropertyStore(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IPropertyStore::from_raw(raw : UInt64) -> IPropertyStore? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IPropertyStore(ptr))
     None => None
   }
 }
@@ -1130,19 +1132,19 @@ pub fn IPropertyStore::from_raw(raw : UInt64) -> IPropertyStore? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IPropertyStore::as_com_ptr(self : IPropertyStore) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IPropertyStore::raw_ptr(self : IPropertyStore) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IPropertyStore::release(self : IPropertyStore) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1154,7 +1156,7 @@ pub fn IPropertyStore::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IPropertyStore`.
 pub fn IPropertyStore::query(obj : @Win32Runtime.ComPtr) -> IPropertyStore raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IPropertyStore::iid()) }
+  IPropertyStore(obj.query_interface(IPropertyStore::iid()))
 }
 
 ///|
@@ -1183,36 +1185,36 @@ pub impl @Win32Runtime.IsComInterface for IPropertyStore with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IPropertyStore with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IPropertyStore with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IPropertyStore::query_interface(self : IPropertyStore, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IPropertyStore::cast(self : IPropertyStore) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertyStore::query_as(self : IPropertyStore) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IPropertyStore::cast_as(self : IPropertyStore) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1220,13 +1222,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IPropertyStore::cast_as(self : IPropert
 ///|
 /// vtable[0]: `IPropertyStore::QueryInterface`
 pub fn IPropertyStore::query_interface_v0(self : IPropertyStore, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IPropertyStore::AddRef`
 pub fn IPropertyStore::add_ref(self : IPropertyStore) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IPropertyStore::release()
@@ -1236,7 +1238,7 @@ pub fn IPropertyStore::add_ref(self : IPropertyStore) -> UInt32 {
 /// This method returns a count of the number of properties that are attached to the file.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getcount>
 pub fn IPropertyStore::get_count(self : IPropertyStore, c_props : UInt64) -> Int32 {
-  self.ptr.call1(3, c_props)
+  self.0.call1(3, c_props)
 }
 
 ///|
@@ -1253,7 +1255,7 @@ pub fn IPropertyStore::get_count_checked(self : IPropertyStore) -> UInt32 raise 
 /// Gets a property key from the property array of an item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getat>
 pub fn IPropertyStore::get_at(self : IPropertyStore, i_prop : UInt32, pkey : UInt64) -> Int32 {
-  self.ptr.call2(4, i_prop.to_uint64(), pkey)
+  self.0.call2(4, i_prop.to_uint64(), pkey)
 }
 
 ///|
@@ -1267,7 +1269,7 @@ pub fn IPropertyStore::get_at_checked(self : IPropertyStore, i_prop : UInt32, pk
 /// This method retrieves the data for a specific property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getvalue>
 pub fn IPropertyStore::get_value(self : IPropertyStore, key : UInt64, pv : UInt64) -> Int32 {
-  self.ptr.call2(5, key, pv)
+  self.0.call2(5, key, pv)
 }
 
 ///|
@@ -1281,7 +1283,7 @@ pub fn IPropertyStore::get_value_checked(self : IPropertyStore, key : UInt64, pv
 /// This method sets a property value or replaces or removes an existing value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-setvalue>
 pub fn IPropertyStore::set_value(self : IPropertyStore, key : UInt64, propvar : UInt64) -> Int32 {
-  self.ptr.call2(6, key, propvar)
+  self.0.call2(6, key, propvar)
 }
 
 ///|
@@ -1295,7 +1297,7 @@ pub fn IPropertyStore::set_value_checked(self : IPropertyStore, key : UInt64, pr
 /// After a change has been made, this method saves the changes.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-commit>
 pub fn IPropertyStore::commit(self : IPropertyStore) -> Int32 {
-  self.ptr.call0(7)
+  self.0.call0(7)
 }
 
 ///|
@@ -1303,4 +1305,7 @@ pub fn IPropertyStore::commit(self : IPropertyStore) -> Int32 {
 pub fn IPropertyStore::commit_checked(self : IPropertyStore) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.commit())
 }
+
+///|
+pub extend IPropertyStore with @Win32Runtime.AsComPtr::{tap}
 

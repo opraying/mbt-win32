@@ -349,9 +349,7 @@ pub extend InputStreamOptions with Show::{output, to_string}
 /// `Windows.Storage.Streams.IBuffer` {905a0fe0-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
 /// Represents a referenced array of bytes used by byte stream read and write interfaces. Buffer is the class implementation of this interface.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer>
-pub struct IBuffer {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IBuffer(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IBuffer`.
@@ -362,37 +360,37 @@ pub fn IBuffer::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IBuffer` (no QueryInterface).
 pub fn IBuffer::from_com(ptr : @Win32Runtime.ComPtr) -> IBuffer {
-  IBuffer::{ ptr, }
+  IBuffer(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IBuffer` (`IsComInterface` alias).
 pub fn IBuffer::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IBuffer {
-  IBuffer::{ ptr, }
+  IBuffer(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IBuffer` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IBuffer::query(obj : @Win32Runtime.ComPtr) -> IBuffer raise @Win32Runtime.Win32Failure {
-  IBuffer::{ ptr: obj.query_interface(IBuffer::iid()) }
+  IBuffer(obj.query_interface(IBuffer::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IBuffer::as_com(self : IBuffer) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IBuffer::as_com_ptr(self : IBuffer) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IBuffer with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -421,7 +419,7 @@ pub impl @Win32Runtime.IsComInterface for IBuffer with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IBuffer with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -436,13 +434,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IBuffer::cast(x : T) -> IBuffer? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IBuffer::query_as(self : IBuffer) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IBuffer::cast_as(self : IBuffer) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -450,7 +448,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IBuffer::cast_as(self : IBuffer) -> T? 
 ///|
 /// Release the interface pointer.
 pub fn IBuffer::release(self : IBuffer) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -459,7 +457,7 @@ pub fn IBuffer::release(self : IBuffer) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer.capacity>
 pub fn IBuffer::capacity(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -470,7 +468,7 @@ pub fn IBuffer::capacity(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failur
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer.length>
 pub fn IBuffer::length(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -480,9 +478,12 @@ pub fn IBuffer::length(self : IBuffer) -> UInt raise @Win32Runtime.Win32Failure 
 /// Gets the number of bytes currently in use in the buffer.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibuffer.length>
 pub fn IBuffer::set_length(self : IBuffer, value : UInt) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(8, value.to_uint64())
+  let w_hr = self.0.call1(8, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
+
+///|
+pub extend IBuffer with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IDataReader
@@ -492,9 +493,7 @@ pub fn IBuffer::set_length(self : IBuffer, value : UInt) -> Unit raise @Win32Run
 /// `Windows.Storage.Streams.IDataReader` {e2b50029-b4c1-4314-a4b8-fb813a2f275e}: an owned interface pointer.
 /// Provides read access to an input stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader>
-pub struct IDataReader {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDataReader(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IDataReader`.
@@ -505,37 +504,37 @@ pub fn IDataReader::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IDataReader` (no QueryInterface).
 pub fn IDataReader::from_com(ptr : @Win32Runtime.ComPtr) -> IDataReader {
-  IDataReader::{ ptr, }
+  IDataReader(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDataReader` (`IsComInterface` alias).
 pub fn IDataReader::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDataReader {
-  IDataReader::{ ptr, }
+  IDataReader(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDataReader` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDataReader::query(obj : @Win32Runtime.ComPtr) -> IDataReader raise @Win32Runtime.Win32Failure {
-  IDataReader::{ ptr: obj.query_interface(IDataReader::iid()) }
+  IDataReader(obj.query_interface(IDataReader::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDataReader::as_com(self : IDataReader) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IDataReader::as_com_ptr(self : IDataReader) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDataReader with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -564,7 +563,7 @@ pub impl @Win32Runtime.IsComInterface for IDataReader with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDataReader with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -579,13 +578,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataReader::cast(x : T) -> IDataReader? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDataReader::query_as(self : IDataReader) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDataReader::cast_as(self : IDataReader) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -593,7 +592,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IDataReader::cast_as(self : IDataReader
 ///|
 /// Release the interface pointer.
 pub fn IDataReader::release(self : IDataReader) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -602,7 +601,7 @@ pub fn IDataReader::release(self : IDataReader) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.unconsumedbufferlength>
 pub fn IDataReader::unconsumed_buffer_length(self : IDataReader) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -613,7 +612,7 @@ pub fn IDataReader::unconsumed_buffer_length(self : IDataReader) -> UInt raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.unicodeencoding>
 pub fn IDataReader::unicode_encoding(self : IDataReader) -> UnicodeEncoding raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   UnicodeEncoding::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -623,7 +622,7 @@ pub fn IDataReader::unicode_encoding(self : IDataReader) -> UnicodeEncoding rais
 /// Gets or sets the Unicode character encoding for the input stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.unicodeencoding>
 pub fn IDataReader::set_unicode_encoding(self : IDataReader, value : UnicodeEncoding) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(8, value.to_int().reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(8, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -633,7 +632,7 @@ pub fn IDataReader::set_unicode_encoding(self : IDataReader, value : UnicodeEnco
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.byteorder>
 pub fn IDataReader::byte_order(self : IDataReader) -> ByteOrder raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ByteOrder::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -643,7 +642,7 @@ pub fn IDataReader::byte_order(self : IDataReader) -> ByteOrder raise @Win32Runt
 /// Gets or sets the byte order of the data in the input stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.byteorder>
 pub fn IDataReader::set_byte_order(self : IDataReader, value : ByteOrder) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(10, value.to_int().reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(10, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -653,7 +652,7 @@ pub fn IDataReader::set_byte_order(self : IDataReader, value : ByteOrder) -> Uni
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.inputstreamoptions>
 pub fn IDataReader::input_stream_options(self : IDataReader) -> InputStreamOptions raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(11, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   InputStreamOptions::from_bits(@Win32Runtime.read_u32_le_fixed(w_out0, 0))
 }
@@ -663,7 +662,7 @@ pub fn IDataReader::input_stream_options(self : IDataReader) -> InputStreamOptio
 /// Gets or sets the read options for the input stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.inputstreamoptions>
 pub fn IDataReader::set_input_stream_options(self : IDataReader, value : InputStreamOptions) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(12, value.bits().to_uint64())
+  let w_hr = self.0.call1(12, value.bits().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -673,7 +672,7 @@ pub fn IDataReader::set_input_stream_options(self : IDataReader, value : InputSt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readbyte>
 pub fn IDataReader::read_byte(self : IDataReader) -> Byte raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0]
 }
@@ -684,7 +683,7 @@ pub fn IDataReader::read_byte(self : IDataReader) -> Byte raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readbytes>
 pub fn IDataReader::read_bytes(self : IDataReader, value : Array[Byte]) -> Unit raise @Win32Runtime.Win32Failure {
   let w_f0 = FixedArray::make(value.length() * 1, b'\x00')
-  let w_hr = self.ptr.call2(14, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0))
+  let w_hr = self.0.call2(14, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_f0))
   @Win32Runtime.check_hresult(w_hr)
   for w_i = 0; w_i < value.length(); w_i = w_i + 1 {
     value[w_i] = w_f0[w_i * 1]
@@ -697,7 +696,7 @@ pub fn IDataReader::read_bytes(self : IDataReader, value : Array[Byte]) -> Unit 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readbuffer>
 pub fn IDataReader::read_buffer(self : IDataReader, length : UInt) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(15, length.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(15, length.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IBuffer::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -708,7 +707,7 @@ pub fn IDataReader::read_buffer(self : IDataReader, length : UInt) -> IBuffer ra
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readboolean>
 pub fn IDataReader::read_boolean(self : IDataReader) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(16, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -719,7 +718,7 @@ pub fn IDataReader::read_boolean(self : IDataReader) -> Bool raise @Win32Runtime
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readguid>
 pub fn IDataReader::read_guid(self : IDataReader) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(16, b'\x00')
-  let w_hr = self.ptr.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(17, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_guid_at_fixed(w_out0, 0)
 }
@@ -730,7 +729,7 @@ pub fn IDataReader::read_guid(self : IDataReader) -> @Win32Runtime.Guid raise @W
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readint16>
 pub fn IDataReader::read_int16(self : IDataReader) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(18, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i16_le_fixed(w_out0, 0)
 }
@@ -741,7 +740,7 @@ pub fn IDataReader::read_int16(self : IDataReader) -> Int raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readint32>
 pub fn IDataReader::read_int32(self : IDataReader) -> Int raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(19, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i32_le_fixed(w_out0, 0)
 }
@@ -752,7 +751,7 @@ pub fn IDataReader::read_int32(self : IDataReader) -> Int raise @Win32Runtime.Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readint64>
 pub fn IDataReader::read_int64(self : IDataReader) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(20, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -763,7 +762,7 @@ pub fn IDataReader::read_int64(self : IDataReader) -> Int64 raise @Win32Runtime.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readuint16>
 pub fn IDataReader::read_u_int16(self : IDataReader) -> UInt16 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(21, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u16_le_fixed(w_out0, 0)
 }
@@ -774,7 +773,7 @@ pub fn IDataReader::read_u_int16(self : IDataReader) -> UInt16 raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readuint32>
 pub fn IDataReader::read_u_int32(self : IDataReader) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(22, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -785,7 +784,7 @@ pub fn IDataReader::read_u_int32(self : IDataReader) -> UInt raise @Win32Runtime
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readuint64>
 pub fn IDataReader::read_u_int64(self : IDataReader) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(23, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(23, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0)
 }
@@ -796,7 +795,7 @@ pub fn IDataReader::read_u_int64(self : IDataReader) -> UInt64 raise @Win32Runti
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readsingle>
 pub fn IDataReader::read_single(self : IDataReader) -> Float raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(24, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(24, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(w_out0, 0))
 }
@@ -807,7 +806,7 @@ pub fn IDataReader::read_single(self : IDataReader) -> Float raise @Win32Runtime
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readdouble>
 pub fn IDataReader::read_double(self : IDataReader) -> Double raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(25, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0).reinterpret_as_double()
 }
@@ -818,7 +817,7 @@ pub fn IDataReader::read_double(self : IDataReader) -> Double raise @Win32Runtim
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readstring>
 pub fn IDataReader::read_string(self : IDataReader, code_unit_count : UInt) -> String raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(26, code_unit_count.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(26, code_unit_count.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_take_string(winrt_out_u64(w_out0))
 }
@@ -829,7 +828,7 @@ pub fn IDataReader::read_string(self : IDataReader, code_unit_count : UInt) -> S
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readdatetime>
 pub fn IDataReader::read_date_time(self : IDataReader) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(27, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(27, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -840,7 +839,7 @@ pub fn IDataReader::read_date_time(self : IDataReader) -> Int64 raise @Win32Runt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.readtimespan>
 pub fn IDataReader::read_time_span(self : IDataReader) -> Int64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(28, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(28, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_i64_le_fixed(w_out0, 0)
 }
@@ -851,7 +850,7 @@ pub fn IDataReader::read_time_span(self : IDataReader) -> Int64 raise @Win32Runt
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.loadasync>
 pub fn IDataReader::load_async(self : IDataReader, count : UInt) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(29, count.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(29, count.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -862,7 +861,7 @@ pub fn IDataReader::load_async(self : IDataReader, count : UInt) -> @Win32Runtim
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.detachbuffer>
 pub fn IDataReader::detach_buffer(self : IDataReader) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IBuffer::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -873,10 +872,13 @@ pub fn IDataReader::detach_buffer(self : IDataReader) -> IBuffer raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareader.detachstream>
 pub fn IDataReader::detach_stream(self : IDataReader) -> IInputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(31, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(31, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IInputStream::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IDataReader with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IDataWriter
@@ -886,9 +888,7 @@ pub fn IDataReader::detach_stream(self : IDataReader) -> IInputStream raise @Win
 /// `Windows.Storage.Streams.IDataWriter` {64b89265-d341-4922-b38a-dd4af8808c4e}: an owned interface pointer.
 /// Provides write access to an output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter>
-pub struct IDataWriter {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDataWriter(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IDataWriter`.
@@ -899,37 +899,37 @@ pub fn IDataWriter::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IDataWriter` (no QueryInterface).
 pub fn IDataWriter::from_com(ptr : @Win32Runtime.ComPtr) -> IDataWriter {
-  IDataWriter::{ ptr, }
+  IDataWriter(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDataWriter` (`IsComInterface` alias).
 pub fn IDataWriter::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDataWriter {
-  IDataWriter::{ ptr, }
+  IDataWriter(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDataWriter` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDataWriter::query(obj : @Win32Runtime.ComPtr) -> IDataWriter raise @Win32Runtime.Win32Failure {
-  IDataWriter::{ ptr: obj.query_interface(IDataWriter::iid()) }
+  IDataWriter(obj.query_interface(IDataWriter::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDataWriter::as_com(self : IDataWriter) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IDataWriter::as_com_ptr(self : IDataWriter) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDataWriter with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -958,7 +958,7 @@ pub impl @Win32Runtime.IsComInterface for IDataWriter with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDataWriter with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -973,13 +973,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataWriter::cast(x : T) -> IDataWriter? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDataWriter::query_as(self : IDataWriter) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDataWriter::cast_as(self : IDataWriter) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -987,7 +987,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IDataWriter::cast_as(self : IDataWriter
 ///|
 /// Release the interface pointer.
 pub fn IDataWriter::release(self : IDataWriter) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -996,7 +996,7 @@ pub fn IDataWriter::release(self : IDataWriter) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.unstoredbufferlength>
 pub fn IDataWriter::unstored_buffer_length(self : IDataWriter) -> UInt raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1007,7 +1007,7 @@ pub fn IDataWriter::unstored_buffer_length(self : IDataWriter) -> UInt raise @Wi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.unicodeencoding>
 pub fn IDataWriter::unicode_encoding(self : IDataWriter) -> UnicodeEncoding raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   UnicodeEncoding::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -1017,7 +1017,7 @@ pub fn IDataWriter::unicode_encoding(self : IDataWriter) -> UnicodeEncoding rais
 /// Gets or sets the Unicode character encoding for the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.unicodeencoding>
 pub fn IDataWriter::set_unicode_encoding(self : IDataWriter, value : UnicodeEncoding) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(8, value.to_int().reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(8, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1027,7 +1027,7 @@ pub fn IDataWriter::set_unicode_encoding(self : IDataWriter, value : UnicodeEnco
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.byteorder>
 pub fn IDataWriter::byte_order(self : IDataWriter) -> ByteOrder raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(9, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   ByteOrder::from_int(@Win32Runtime.read_i32_le_fixed(w_out0, 0))
 }
@@ -1037,7 +1037,7 @@ pub fn IDataWriter::byte_order(self : IDataWriter) -> ByteOrder raise @Win32Runt
 /// Gets or sets the byte order of the data in the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.byteorder>
 pub fn IDataWriter::set_byte_order(self : IDataWriter, value : ByteOrder) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(10, value.to_int().reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(10, value.to_int().reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1046,7 +1046,7 @@ pub fn IDataWriter::set_byte_order(self : IDataWriter, value : ByteOrder) -> Uni
 /// Writes a byte value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebyte>
 pub fn IDataWriter::write_byte(self : IDataWriter, value : Byte) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(11, value.to_uint64())
+  let w_hr = self.0.call1(11, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1056,7 +1056,7 @@ pub fn IDataWriter::write_byte(self : IDataWriter, value : Byte) -> Unit raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebytes>
 pub fn IDataWriter::write_bytes(self : IDataWriter, value : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive(value)
-  let w_hr = self.ptr.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(value))
+  let w_hr = self.0.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(value))
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1066,7 +1066,7 @@ pub fn IDataWriter::write_bytes(self : IDataWriter, value : Bytes) -> Unit raise
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebuffer>
 fn IDataWriter::write_buffer_slot13(self : IDataWriter, buffer : IBuffer) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
-  let w_hr = self.ptr.call1(13, buffer.as_com().raw())
+  let w_hr = self.0.call1(13, buffer.as_com().raw())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1076,7 +1076,7 @@ fn IDataWriter::write_buffer_slot13(self : IDataWriter, buffer : IBuffer) -> Uni
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writebuffer>
 fn IDataWriter::write_buffer_slot14(self : IDataWriter, buffer : IBuffer, start : UInt, count : UInt) -> Unit raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
-  let w_hr = self.ptr.call3(14, buffer.as_com().raw(), start.to_uint64(), count.to_uint64())
+  let w_hr = self.0.call3(14, buffer.as_com().raw(), start.to_uint64(), count.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1099,7 +1099,7 @@ pub fn IDataWriter::write_buffer(self : IDataWriter, buffer : IBuffer, start? : 
 /// Writes a Boolean value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeboolean>
 pub fn IDataWriter::write_boolean(self : IDataWriter, value : Bool) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(15, (if value { 1UL } else { 0UL }))
+  let w_hr = self.0.call1(15, (if value { 1UL } else { 0UL }))
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1110,7 +1110,7 @@ pub fn IDataWriter::write_boolean(self : IDataWriter, value : Bool) -> Unit rais
 pub fn IDataWriter::write_guid(self : IDataWriter, value : @Win32Runtime.Guid) -> Unit raise @Win32Runtime.Win32Failure {
   let w_b0 = value.to_bytes()
   defer @Win32Runtime.keep_alive(w_b0)
-  let w_hr = self.ptr.call1(16, @Win32Runtime.bytes_ptr(w_b0))
+  let w_hr = self.0.call1(16, @Win32Runtime.bytes_ptr(w_b0))
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1119,7 +1119,7 @@ pub fn IDataWriter::write_guid(self : IDataWriter, value : @Win32Runtime.Guid) -
 /// Writes a 16-bit integer value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeint16>
 pub fn IDataWriter::write_int16(self : IDataWriter, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(17, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(17, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1128,7 +1128,7 @@ pub fn IDataWriter::write_int16(self : IDataWriter, value : Int) -> Unit raise @
 /// Writes a 32-bit integer value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeint32>
 pub fn IDataWriter::write_int32(self : IDataWriter, value : Int) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(18, value.reinterpret_as_uint().to_uint64())
+  let w_hr = self.0.call1(18, value.reinterpret_as_uint().to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1137,7 +1137,7 @@ pub fn IDataWriter::write_int32(self : IDataWriter, value : Int) -> Unit raise @
 /// Writes a 64-bit integer value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeint64>
 pub fn IDataWriter::write_int64(self : IDataWriter, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(19, value.reinterpret_as_uint64())
+  let w_hr = self.0.call1(19, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1146,7 +1146,7 @@ pub fn IDataWriter::write_int64(self : IDataWriter, value : Int64) -> Unit raise
 /// Writes a 16-bit unsigned integer value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeuint16>
 pub fn IDataWriter::write_u_int16(self : IDataWriter, value : UInt16) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(20, value.to_uint64())
+  let w_hr = self.0.call1(20, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1155,7 +1155,7 @@ pub fn IDataWriter::write_u_int16(self : IDataWriter, value : UInt16) -> Unit ra
 /// Writes a 32-bit unsigned integer value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeuint32>
 pub fn IDataWriter::write_u_int32(self : IDataWriter, value : UInt) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(21, value.to_uint64())
+  let w_hr = self.0.call1(21, value.to_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1164,7 +1164,7 @@ pub fn IDataWriter::write_u_int32(self : IDataWriter, value : UInt) -> Unit rais
 /// Writes a 64-bit unsigned integer value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writeuint64>
 pub fn IDataWriter::write_u_int64(self : IDataWriter, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(22, value)
+  let w_hr = self.0.call1(22, value)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1173,7 +1173,7 @@ pub fn IDataWriter::write_u_int64(self : IDataWriter, value : UInt64) -> Unit ra
 /// Write a floating-point value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writesingle>
 pub fn IDataWriter::write_single(self : IDataWriter, value : Float) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.callf_i64(23, @Win32Runtime.f32_arg(value), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  let w_hr = self.0.callf_i64(23, @Win32Runtime.f32_arg(value), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1182,7 +1182,7 @@ pub fn IDataWriter::write_single(self : IDataWriter, value : Float) -> Unit rais
 /// Writes a floating-point value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writedouble>
 pub fn IDataWriter::write_double(self : IDataWriter, value : Double) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.callf_i64(24, @Win32Runtime.f64_arg(value), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  let w_hr = self.0.callf_i64(24, @Win32Runtime.f64_arg(value), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1191,7 +1191,7 @@ pub fn IDataWriter::write_double(self : IDataWriter, value : Double) -> Unit rai
 /// Writes a date and time value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writedatetime>
 pub fn IDataWriter::write_date_time(self : IDataWriter, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(25, value.reinterpret_as_uint64())
+  let w_hr = self.0.call1(25, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1200,7 +1200,7 @@ pub fn IDataWriter::write_date_time(self : IDataWriter, value : Int64) -> Unit r
 /// Writes a time interval value to the output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.writetimespan>
 pub fn IDataWriter::write_time_span(self : IDataWriter, value : Int64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(26, value.reinterpret_as_uint64())
+  let w_hr = self.0.call1(26, value.reinterpret_as_uint64())
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -1212,7 +1212,7 @@ pub fn IDataWriter::write_string(self : IDataWriter, value : String) -> UInt rai
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(27, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(27, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1225,7 +1225,7 @@ pub fn IDataWriter::measure_string(self : IDataWriter, value : String) -> UInt r
   let w_h0 = @Win32Runtime.HString::from_string(value)
   defer w_h0.delete()
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(28, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(28, w_h0.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u32_le_fixed(w_out0, 0)
 }
@@ -1236,7 +1236,7 @@ pub fn IDataWriter::measure_string(self : IDataWriter, value : String) -> UInt r
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.storeasync>
 pub fn IDataWriter::store_async(self : IDataWriter) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(29, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(29, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
@@ -1247,7 +1247,7 @@ pub fn IDataWriter::store_async(self : IDataWriter) -> @Win32Runtime.ComPtr rais
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.flushasync>
 pub fn IDataWriter::flush_op(self : IDataWriter) -> @Win32Runtime.AsyncOperation[Bool] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(30, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"]), completed_slot=6, results_slot=8, result_size=8, w_b => w_b[0] != b'\x00')
 }
@@ -1283,7 +1283,7 @@ pub fn IDataWriter::flush_async_completed_handler_iid() -> @Win32Runtime.Guid {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.detachbuffer>
 pub fn IDataWriter::detach_buffer(self : IDataWriter) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(31, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(31, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IBuffer::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1294,10 +1294,13 @@ pub fn IDataWriter::detach_buffer(self : IDataWriter) -> IBuffer raise @Win32Run
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriter.detachstream>
 pub fn IDataWriter::detach_stream(self : IDataWriter) -> IOutputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(32, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(32, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IOutputStream::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IDataWriter with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IInputStream
@@ -1307,9 +1310,7 @@ pub fn IDataWriter::detach_stream(self : IDataWriter) -> IOutputStream raise @Wi
 /// `Windows.Storage.Streams.IInputStream` {905a0fe2-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
 /// Represents a sequential stream of bytes to be read.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.iinputstream>
-pub struct IInputStream {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IInputStream(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IInputStream`.
@@ -1320,37 +1321,37 @@ pub fn IInputStream::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IInputStream` (no QueryInterface).
 pub fn IInputStream::from_com(ptr : @Win32Runtime.ComPtr) -> IInputStream {
-  IInputStream::{ ptr, }
+  IInputStream(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IInputStream` (`IsComInterface` alias).
 pub fn IInputStream::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IInputStream {
-  IInputStream::{ ptr, }
+  IInputStream(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IInputStream` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IInputStream::query(obj : @Win32Runtime.ComPtr) -> IInputStream raise @Win32Runtime.Win32Failure {
-  IInputStream::{ ptr: obj.query_interface(IInputStream::iid()) }
+  IInputStream(obj.query_interface(IInputStream::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IInputStream::as_com(self : IInputStream) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IInputStream::as_com_ptr(self : IInputStream) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IInputStream with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1379,7 +1380,7 @@ pub impl @Win32Runtime.IsComInterface for IInputStream with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IInputStream with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1394,13 +1395,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IInputStream::cast(x : T) -> IInputStream? {
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IInputStream::query_as(self : IInputStream) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IInputStream::cast_as(self : IInputStream) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1408,7 +1409,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IInputStream::cast_as(self : IInputStre
 ///|
 /// Release the interface pointer.
 pub fn IInputStream::release(self : IInputStream) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1418,7 +1419,7 @@ pub fn IInputStream::release(self : IInputStream) -> Unit {
 pub fn IInputStream::read_op(self : IInputStream, buffer : IBuffer, count : UInt, options : InputStreamOptions) -> @Win32Runtime.AsyncOperationWithProgress[IBuffer, UInt] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(6, buffer.as_com().raw(), count.to_uint64(), options.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(6, buffer.as_com().raw(), count.to_uint64(), options.bits().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"]), result_size=8, w_b => IBuffer::from_com(winrt_adopt(winrt_out_u64(w_b))), v => v.to_uint())
 }
@@ -1451,6 +1452,9 @@ pub fn IInputStream::read_async_completed_handler_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["{905a0fe0-bc53-11df-8c49-001e4fc686da}", "u4"])
 }
 
+///|
+pub extend IInputStream with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IOutputStream
 // ---------------------------------------------------------------------------
@@ -1459,9 +1463,7 @@ pub fn IInputStream::read_async_completed_handler_iid() -> @Win32Runtime.Guid {
 /// `Windows.Storage.Streams.IOutputStream` {905a0fe6-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
 /// Represents a sequential stream of bytes to be written.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ioutputstream>
-pub struct IOutputStream {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IOutputStream(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IOutputStream`.
@@ -1472,37 +1474,37 @@ pub fn IOutputStream::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IOutputStream` (no QueryInterface).
 pub fn IOutputStream::from_com(ptr : @Win32Runtime.ComPtr) -> IOutputStream {
-  IOutputStream::{ ptr, }
+  IOutputStream(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IOutputStream` (`IsComInterface` alias).
 pub fn IOutputStream::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IOutputStream {
-  IOutputStream::{ ptr, }
+  IOutputStream(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IOutputStream` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IOutputStream::query(obj : @Win32Runtime.ComPtr) -> IOutputStream raise @Win32Runtime.Win32Failure {
-  IOutputStream::{ ptr: obj.query_interface(IOutputStream::iid()) }
+  IOutputStream(obj.query_interface(IOutputStream::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IOutputStream::as_com(self : IOutputStream) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IOutputStream::as_com_ptr(self : IOutputStream) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IOutputStream with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1531,7 +1533,7 @@ pub impl @Win32Runtime.IsComInterface for IOutputStream with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IOutputStream with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1546,13 +1548,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IOutputStream::cast(x : T) -> IOutputStream? 
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IOutputStream::query_as(self : IOutputStream) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IOutputStream::cast_as(self : IOutputStream) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1560,7 +1562,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IOutputStream::cast_as(self : IOutputSt
 ///|
 /// Release the interface pointer.
 pub fn IOutputStream::release(self : IOutputStream) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1570,7 +1572,7 @@ pub fn IOutputStream::release(self : IOutputStream) -> Unit {
 pub fn IOutputStream::write_op(self : IOutputStream, buffer : IBuffer) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u4", "u4"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u4", "u4"]), result_size=8, w_b => @Win32Runtime.read_u32_le_fixed(w_b, 0), v => v.to_uint())
 }
@@ -1609,7 +1611,7 @@ pub fn IOutputStream::write_async_completed_handler_iid() -> @Win32Runtime.Guid 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ioutputstream.flushasync>
 pub fn IOutputStream::flush_op(self : IOutputStream) -> @Win32Runtime.AsyncOperation[Bool] raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(7, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperation::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"]), completed_slot=6, results_slot=8, result_size=8, w_b => w_b[0] != b'\x00')
 }
@@ -1639,6 +1641,9 @@ pub fn IOutputStream::flush_async_completed_handler_iid() -> @Win32Runtime.Guid 
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xFCDCF02CU, 0xE5D8, 0x4478, 0x915A4D90B74B83A5UL), ["b1"])
 }
 
+///|
+pub extend IOutputStream with @Win32Runtime.AsComPtr::{tap}
+
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IBufferFactory
 // ---------------------------------------------------------------------------
@@ -1647,9 +1652,7 @@ pub fn IOutputStream::flush_async_completed_handler_iid() -> @Win32Runtime.Guid 
 /// `Windows.Storage.Streams.IBufferFactory` {71af914d-c10f-484b-bc50-14bc623b3a27}: an owned interface pointer.
 /// Provides a default implementation of the IBuffer interface and its related interfaces.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferfactory>
-pub struct IBufferFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IBufferFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IBufferFactory`.
@@ -1660,37 +1663,37 @@ pub fn IBufferFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IBufferFactory` (no QueryInterface).
 pub fn IBufferFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IBufferFactory {
-  IBufferFactory::{ ptr, }
+  IBufferFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IBufferFactory` (`IsComInterface` alias).
 pub fn IBufferFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IBufferFactory {
-  IBufferFactory::{ ptr, }
+  IBufferFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IBufferFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IBufferFactory::query(obj : @Win32Runtime.ComPtr) -> IBufferFactory raise @Win32Runtime.Win32Failure {
-  IBufferFactory::{ ptr: obj.query_interface(IBufferFactory::iid()) }
+  IBufferFactory(obj.query_interface(IBufferFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IBufferFactory::as_com(self : IBufferFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IBufferFactory::as_com_ptr(self : IBufferFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IBufferFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1719,7 +1722,7 @@ pub impl @Win32Runtime.IsComInterface for IBufferFactory with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IBufferFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1734,13 +1737,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IBufferFactory::cast(x : T) -> IBufferFactory
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IBufferFactory::query_as(self : IBufferFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IBufferFactory::cast_as(self : IBufferFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1748,7 +1751,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IBufferFactory::cast_as(self : IBufferF
 ///|
 /// Release the interface pointer.
 pub fn IBufferFactory::release(self : IBufferFactory) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1756,10 +1759,13 @@ pub fn IBufferFactory::release(self : IBufferFactory) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferfactory.create>
 pub fn IBufferFactory::create(self : IBufferFactory, capacity : UInt) -> IBuffer raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, capacity.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, capacity.to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IBuffer::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IBufferFactory with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IBufferStatics
@@ -1769,9 +1775,7 @@ pub fn IBufferFactory::create(self : IBufferFactory, capacity : UInt) -> IBuffer
 /// `Windows.Storage.Streams.IBufferStatics` {e901e65b-d716-475a-a90a-af7229b1e741}: an owned interface pointer.
 /// Provides a default implementation of the IBuffer interface and its related interfaces.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.ibufferstatics>
-pub struct IBufferStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IBufferStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IBufferStatics`.
@@ -1782,37 +1786,37 @@ pub fn IBufferStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IBufferStatics` (no QueryInterface).
 pub fn IBufferStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IBufferStatics {
-  IBufferStatics::{ ptr, }
+  IBufferStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IBufferStatics` (`IsComInterface` alias).
 pub fn IBufferStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IBufferStatics {
-  IBufferStatics::{ ptr, }
+  IBufferStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IBufferStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IBufferStatics::query(obj : @Win32Runtime.ComPtr) -> IBufferStatics raise @Win32Runtime.Win32Failure {
-  IBufferStatics::{ ptr: obj.query_interface(IBufferStatics::iid()) }
+  IBufferStatics(obj.query_interface(IBufferStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IBufferStatics::as_com(self : IBufferStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IBufferStatics::as_com_ptr(self : IBufferStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IBufferStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1841,7 +1845,7 @@ pub impl @Win32Runtime.IsComInterface for IBufferStatics with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IBufferStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1856,13 +1860,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IBufferStatics::cast(x : T) -> IBufferStatics
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IBufferStatics::query_as(self : IBufferStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IBufferStatics::cast_as(self : IBufferStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1870,7 +1874,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IBufferStatics::cast_as(self : IBufferS
 ///|
 /// Release the interface pointer.
 pub fn IBufferStatics::release(self : IBufferStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -1880,7 +1884,7 @@ pub fn IBufferStatics::release(self : IBufferStatics) -> Unit {
 pub fn IBufferStatics::create_copy_from_memory_buffer(self : IBufferStatics, input : @Win32Runtime.ComPtr) -> IBuffer raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input)
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, input.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, input.raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IBuffer::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -1892,10 +1896,13 @@ pub fn IBufferStatics::create_copy_from_memory_buffer(self : IBufferStatics, inp
 pub fn IBufferStatics::create_memory_buffer_over_i_buffer(self : IBufferStatics, input : IBuffer) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(7, input.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(7, input.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   winrt_adopt(winrt_out_u64(w_out0))
 }
+
+///|
+pub extend IBufferStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IDataReaderFactory
@@ -1905,9 +1912,7 @@ pub fn IBufferStatics::create_memory_buffer_over_i_buffer(self : IBufferStatics,
 /// `Windows.Storage.Streams.IDataReaderFactory` {d7527847-57da-4e15-914c-06806699a098}: an owned interface pointer.
 /// Reads data from an input stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareaderfactory>
-pub struct IDataReaderFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDataReaderFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IDataReaderFactory`.
@@ -1918,37 +1923,37 @@ pub fn IDataReaderFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IDataReaderFactory` (no QueryInterface).
 pub fn IDataReaderFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IDataReaderFactory {
-  IDataReaderFactory::{ ptr, }
+  IDataReaderFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDataReaderFactory` (`IsComInterface` alias).
 pub fn IDataReaderFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDataReaderFactory {
-  IDataReaderFactory::{ ptr, }
+  IDataReaderFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDataReaderFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDataReaderFactory::query(obj : @Win32Runtime.ComPtr) -> IDataReaderFactory raise @Win32Runtime.Win32Failure {
-  IDataReaderFactory::{ ptr: obj.query_interface(IDataReaderFactory::iid()) }
+  IDataReaderFactory(obj.query_interface(IDataReaderFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDataReaderFactory::as_com(self : IDataReaderFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IDataReaderFactory::as_com_ptr(self : IDataReaderFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDataReaderFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1977,7 +1982,7 @@ pub impl @Win32Runtime.IsComInterface for IDataReaderFactory with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDataReaderFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -1992,13 +1997,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataReaderFactory::cast(x : T) -> IDataReade
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDataReaderFactory::query_as(self : IDataReaderFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDataReaderFactory::cast_as(self : IDataReaderFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2006,7 +2011,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IDataReaderFactory::cast_as(self : IDat
 ///|
 /// Release the interface pointer.
 pub fn IDataReaderFactory::release(self : IDataReaderFactory) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2015,10 +2020,13 @@ pub fn IDataReaderFactory::release(self : IDataReaderFactory) -> Unit {
 pub fn IDataReaderFactory::create_data_reader(self : IDataReaderFactory, input_stream : IInputStream) -> IDataReader raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input_stream.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, input_stream.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, input_stream.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IDataReader::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IDataReaderFactory with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IDataReaderStatics
@@ -2028,9 +2036,7 @@ pub fn IDataReaderFactory::create_data_reader(self : IDataReaderFactory, input_s
 /// `Windows.Storage.Streams.IDataReaderStatics` {11fcbfc8-f93a-471b-b121-f379e349313c}: an owned interface pointer.
 /// Reads data from an input stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatareaderstatics>
-pub struct IDataReaderStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDataReaderStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IDataReaderStatics`.
@@ -2041,37 +2047,37 @@ pub fn IDataReaderStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IDataReaderStatics` (no QueryInterface).
 pub fn IDataReaderStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IDataReaderStatics {
-  IDataReaderStatics::{ ptr, }
+  IDataReaderStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDataReaderStatics` (`IsComInterface` alias).
 pub fn IDataReaderStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDataReaderStatics {
-  IDataReaderStatics::{ ptr, }
+  IDataReaderStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDataReaderStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDataReaderStatics::query(obj : @Win32Runtime.ComPtr) -> IDataReaderStatics raise @Win32Runtime.Win32Failure {
-  IDataReaderStatics::{ ptr: obj.query_interface(IDataReaderStatics::iid()) }
+  IDataReaderStatics(obj.query_interface(IDataReaderStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDataReaderStatics::as_com(self : IDataReaderStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IDataReaderStatics::as_com_ptr(self : IDataReaderStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDataReaderStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2100,7 +2106,7 @@ pub impl @Win32Runtime.IsComInterface for IDataReaderStatics with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDataReaderStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2115,13 +2121,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataReaderStatics::cast(x : T) -> IDataReade
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDataReaderStatics::query_as(self : IDataReaderStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDataReaderStatics::cast_as(self : IDataReaderStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2129,7 +2135,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IDataReaderStatics::cast_as(self : IDat
 ///|
 /// Release the interface pointer.
 pub fn IDataReaderStatics::release(self : IDataReaderStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2139,10 +2145,13 @@ pub fn IDataReaderStatics::release(self : IDataReaderStatics) -> Unit {
 pub fn IDataReaderStatics::from_buffer(self : IDataReaderStatics, buffer : IBuffer) -> IDataReader raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(buffer.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, buffer.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IDataReader::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IDataReaderStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IDataWriterFactory
@@ -2152,9 +2161,7 @@ pub fn IDataReaderStatics::from_buffer(self : IDataReaderStatics, buffer : IBuff
 /// `Windows.Storage.Streams.IDataWriterFactory` {338c67c2-8b84-4c2b-9c50-7b8767847a1f}: an owned interface pointer.
 /// Writes data to an output stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.idatawriterfactory>
-pub struct IDataWriterFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDataWriterFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IDataWriterFactory`.
@@ -2165,37 +2172,37 @@ pub fn IDataWriterFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IDataWriterFactory` (no QueryInterface).
 pub fn IDataWriterFactory::from_com(ptr : @Win32Runtime.ComPtr) -> IDataWriterFactory {
-  IDataWriterFactory::{ ptr, }
+  IDataWriterFactory(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IDataWriterFactory` (`IsComInterface` alias).
 pub fn IDataWriterFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDataWriterFactory {
-  IDataWriterFactory::{ ptr, }
+  IDataWriterFactory(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IDataWriterFactory` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IDataWriterFactory::query(obj : @Win32Runtime.ComPtr) -> IDataWriterFactory raise @Win32Runtime.Win32Failure {
-  IDataWriterFactory::{ ptr: obj.query_interface(IDataWriterFactory::iid()) }
+  IDataWriterFactory(obj.query_interface(IDataWriterFactory::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDataWriterFactory::as_com(self : IDataWriterFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IDataWriterFactory::as_com_ptr(self : IDataWriterFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDataWriterFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2224,7 +2231,7 @@ pub impl @Win32Runtime.IsComInterface for IDataWriterFactory with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDataWriterFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2239,13 +2246,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IDataWriterFactory::cast(x : T) -> IDataWrite
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDataWriterFactory::query_as(self : IDataWriterFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDataWriterFactory::cast_as(self : IDataWriterFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2253,7 +2260,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IDataWriterFactory::cast_as(self : IDat
 ///|
 /// Release the interface pointer.
 pub fn IDataWriterFactory::release(self : IDataWriterFactory) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2262,10 +2269,13 @@ pub fn IDataWriterFactory::release(self : IDataWriterFactory) -> Unit {
 pub fn IDataWriterFactory::create_data_writer(self : IDataWriterFactory, output_stream : IOutputStream) -> IDataWriter raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(output_stream.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(6, output_stream.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(6, output_stream.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IDataWriter::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
+
+///|
+pub extend IDataWriterFactory with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IRandomAccessStream
@@ -2275,9 +2285,7 @@ pub fn IDataWriterFactory::create_data_writer(self : IDataWriterFactory, output_
 /// `Windows.Storage.Streams.IRandomAccessStream` {905a0fe1-bc53-11df-8c49-001e4fc686da}: an owned interface pointer.
 /// Supports random access of data in input and output streams.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream>
-pub struct IRandomAccessStream {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRandomAccessStream(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IRandomAccessStream`.
@@ -2288,37 +2296,37 @@ pub fn IRandomAccessStream::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IRandomAccessStream` (no QueryInterface).
 pub fn IRandomAccessStream::from_com(ptr : @Win32Runtime.ComPtr) -> IRandomAccessStream {
-  IRandomAccessStream::{ ptr, }
+  IRandomAccessStream(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IRandomAccessStream` (`IsComInterface` alias).
 pub fn IRandomAccessStream::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRandomAccessStream {
-  IRandomAccessStream::{ ptr, }
+  IRandomAccessStream(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IRandomAccessStream` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IRandomAccessStream::query(obj : @Win32Runtime.ComPtr) -> IRandomAccessStream raise @Win32Runtime.Win32Failure {
-  IRandomAccessStream::{ ptr: obj.query_interface(IRandomAccessStream::iid()) }
+  IRandomAccessStream(obj.query_interface(IRandomAccessStream::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRandomAccessStream::as_com(self : IRandomAccessStream) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IRandomAccessStream::as_com_ptr(self : IRandomAccessStream) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRandomAccessStream with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2347,7 +2355,7 @@ pub impl @Win32Runtime.IsComInterface for IRandomAccessStream with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRandomAccessStream with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2362,13 +2370,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IRandomAccessStream::cast(x : T) -> IRandomAc
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStream::query_as(self : IRandomAccessStream) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStream::cast_as(self : IRandomAccessStream) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2376,7 +2384,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStream::cast_as(self : IRa
 ///|
 /// Release the interface pointer.
 pub fn IRandomAccessStream::release(self : IRandomAccessStream) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2385,7 +2393,7 @@ pub fn IRandomAccessStream::release(self : IRandomAccessStream) -> Unit {
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.size>
 pub fn IRandomAccessStream::size(self : IRandomAccessStream) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(6, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0)
 }
@@ -2395,7 +2403,7 @@ pub fn IRandomAccessStream::size(self : IRandomAccessStream) -> UInt64 raise @Wi
 /// Gets or sets the size of the random access stream.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.size>
 pub fn IRandomAccessStream::set_size(self : IRandomAccessStream, value : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(7, value)
+  let w_hr = self.0.call1(7, value)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -2405,7 +2413,7 @@ pub fn IRandomAccessStream::set_size(self : IRandomAccessStream, value : UInt64)
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.getinputstreamat>
 pub fn IRandomAccessStream::get_input_stream_at(self : IRandomAccessStream, position : UInt64) -> IInputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(8, position, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(8, position, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IInputStream::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -2416,7 +2424,7 @@ pub fn IRandomAccessStream::get_input_stream_at(self : IRandomAccessStream, posi
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.getoutputstreamat>
 pub fn IRandomAccessStream::get_output_stream_at(self : IRandomAccessStream, position : UInt64) -> IOutputStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call2(9, position, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call2(9, position, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IOutputStream::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -2427,7 +2435,7 @@ pub fn IRandomAccessStream::get_output_stream_at(self : IRandomAccessStream, pos
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.position>
 pub fn IRandomAccessStream::position(self : IRandomAccessStream) -> UInt64 raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.read_u64_le_fixed(w_out0, 0)
 }
@@ -2437,7 +2445,7 @@ pub fn IRandomAccessStream::position(self : IRandomAccessStream) -> UInt64 raise
 /// Sets the position of the stream to the specified value.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.seek>
 pub fn IRandomAccessStream::seek(self : IRandomAccessStream, position : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
-  let w_hr = self.ptr.call1(11, position)
+  let w_hr = self.0.call1(11, position)
   @Win32Runtime.check_hresult(w_hr)
 }
 
@@ -2447,7 +2455,7 @@ pub fn IRandomAccessStream::seek(self : IRandomAccessStream, position : UInt64) 
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.clonestream>
 pub fn IRandomAccessStream::clone_stream(self : IRandomAccessStream) -> IRandomAccessStream raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(12, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   IRandomAccessStream::from_com(winrt_adopt(winrt_out_u64(w_out0)))
 }
@@ -2458,7 +2466,7 @@ pub fn IRandomAccessStream::clone_stream(self : IRandomAccessStream) -> IRandomA
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.canread>
 pub fn IRandomAccessStream::can_read(self : IRandomAccessStream) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(13, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
@@ -2469,10 +2477,13 @@ pub fn IRandomAccessStream::can_read(self : IRandomAccessStream) -> Bool raise @
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstream.canwrite>
 pub fn IRandomAccessStream::can_write(self : IRandomAccessStream) -> Bool raise @Win32Runtime.Win32Failure {
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call1(14, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   w_out0[0] != b'\x00'
 }
+
+///|
+pub extend IRandomAccessStream with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // Windows.Storage.Streams.IRandomAccessStreamStatics
@@ -2482,9 +2493,7 @@ pub fn IRandomAccessStream::can_write(self : IRandomAccessStream) -> Bool raise 
 /// `Windows.Storage.Streams.IRandomAccessStreamStatics` {524cedcf-6e29-4ce5-9573-6b753db66c3a}: an owned interface pointer.
 /// Provides random access of data in input and output streams.
 /// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.streams.irandomaccessstreamstatics>
-pub struct IRandomAccessStreamStatics {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRandomAccessStreamStatics(@Win32Runtime.ComPtr)
 
 ///|
 /// IID of `IRandomAccessStreamStatics`.
@@ -2495,37 +2504,37 @@ pub fn IRandomAccessStreamStatics::iid() -> @Win32Runtime.Guid {
 ///|
 /// Adopt an owned pointer that already is a `IRandomAccessStreamStatics` (no QueryInterface).
 pub fn IRandomAccessStreamStatics::from_com(ptr : @Win32Runtime.ComPtr) -> IRandomAccessStreamStatics {
-  IRandomAccessStreamStatics::{ ptr, }
+  IRandomAccessStreamStatics(ptr)
 }
 
 ///|
 /// Adopt an owned pointer that already is a `IRandomAccessStreamStatics` (`IsComInterface` alias).
 pub fn IRandomAccessStreamStatics::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRandomAccessStreamStatics {
-  IRandomAccessStreamStatics::{ ptr, }
+  IRandomAccessStreamStatics(ptr)
 }
 
 ///|
 /// `QueryInterface` `obj` for `IRandomAccessStreamStatics` (new reference; `obj` stays owned
 /// by the caller).
 pub fn IRandomAccessStreamStatics::query(obj : @Win32Runtime.ComPtr) -> IRandomAccessStreamStatics raise @Win32Runtime.Win32Failure {
-  IRandomAccessStreamStatics::{ ptr: obj.query_interface(IRandomAccessStreamStatics::iid()) }
+  IRandomAccessStreamStatics(obj.query_interface(IRandomAccessStreamStatics::iid()))
 }
 
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRandomAccessStreamStatics::as_com(self : IRandomAccessStreamStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Expose the underlying `ComPtr` for generic casting.
 pub fn IRandomAccessStreamStatics::as_com_ptr(self : IRandomAccessStreamStatics) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRandomAccessStreamStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2554,7 +2563,7 @@ pub impl @Win32Runtime.IsComInterface for IRandomAccessStreamStatics with from_c
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRandomAccessStreamStatics with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
@@ -2569,13 +2578,13 @@ pub fn[T : @Win32Runtime.AsComPtr] IRandomAccessStreamStatics::cast(x : T) -> IR
 ///|
 /// Query this WinRT/COM interface for another typed interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStreamStatics::query_as(self : IRandomAccessStreamStatics) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this WinRT/COM interface for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStreamStatics::cast_as(self : IRandomAccessStreamStatics) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2583,7 +2592,7 @@ pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStreamStatics::cast_as(sel
 ///|
 /// Release the interface pointer.
 pub fn IRandomAccessStreamStatics::release(self : IRandomAccessStreamStatics) -> Unit {
-  ignore(self.ptr.release())
+  ignore(self.0.release())
 }
 
 ///|
@@ -2594,7 +2603,7 @@ fn IRandomAccessStreamStatics::copy_async_slot6(self : IRandomAccessStreamStatic
   defer @Win32Runtime.keep_alive_com(source.as_com())
   defer @Win32Runtime.keep_alive_com(destination.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(6, source.as_com().raw(), destination.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(6, source.as_com().raw(), destination.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
 }
@@ -2607,7 +2616,7 @@ fn IRandomAccessStreamStatics::copy_async_slot7(self : IRandomAccessStreamStatic
   defer @Win32Runtime.keep_alive_com(source.as_com())
   defer @Win32Runtime.keep_alive_com(destination.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call4(7, source.as_com().raw(), destination.as_com().raw(), bytes_to_copy, @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call4(7, source.as_com().raw(), destination.as_com().raw(), bytes_to_copy, @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
 }
@@ -2661,7 +2670,7 @@ pub fn IRandomAccessStreamStatics::copy_and_close_op(self : IRandomAccessStreamS
   defer @Win32Runtime.keep_alive_com(source.as_com())
   defer @Win32Runtime.keep_alive_com(destination.as_com())
   let w_out0 = FixedArray::make(8, b'\x00')
-  let w_hr = self.ptr.call3(8, source.as_com().raw(), destination.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
+  let w_hr = self.0.call3(8, source.as_com().raw(), destination.as_com().raw(), @Win32Runtime.fixed_bytes_ptr(w_out0))
   @Win32Runtime.check_hresult(w_hr)
   @Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(winrt_out_u64(w_out0)), handler_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"]), progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), ["u8", "u8"]), result_size=8, w_b => @Win32Runtime.read_u64_le_fixed(w_b, 0), v => v)
 }
@@ -2693,6 +2702,9 @@ pub fn IRandomAccessStreamStatics::copy_and_close_async_result_iid() -> @Win32Ru
 pub fn IRandomAccessStreamStatics::copy_and_close_async_completed_handler_iid() -> @Win32Runtime.Guid {
   @Win32Runtime.winrt_parameterized_iid(winrt_guid(0xE85DF41DU, 0x6AA7, 0x46E3, 0xA8E2F009D840C627UL), ["u8", "u8"])
 }
+
+///|
+pub extend IRandomAccessStreamStatics with @Win32Runtime.AsComPtr::{tap}
 
 // ---------------------------------------------------------------------------
 // runtime class Windows.Storage.Streams.Buffer

@@ -15,9 +15,7 @@ pub fn iid_i_persist_file() -> @Win32Runtime.Guid
 // Errors
 
 // Types and methods
-pub struct IPersistFile {
-  // private fields
-}
+pub struct IPersistFile(@Win32Runtime.ComPtr)
 pub fn IPersistFile::add_ref(Self) -> UInt32
 pub fn IPersistFile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IPersistFile::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -49,6 +47,7 @@ pub fn IPersistFile::save_checked(Self, String, Bool) -> Unit raise @Win32Runtim
 pub fn IPersistFile::save_completed(Self, UInt64) -> Int32
 pub fn IPersistFile::save_completed_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IPersistFile::save_to(Self, String, remember? : Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPersistFile::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IPersistFile
 pub impl @Win32Runtime.ComInterface for IPersistFile
 pub impl @Win32Runtime.IsComInterface for IPersistFile

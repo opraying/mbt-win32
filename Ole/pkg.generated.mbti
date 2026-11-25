@@ -165,9 +165,7 @@ pub fn FORMATETC::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
 pub fn FORMATETC::to_bytes(Self) -> Bytes
 pub fn FORMATETC::zero() -> Self
 
-pub struct IDataObject {
-  // private fields
-}
+pub struct IDataObject(@Win32Runtime.ComPtr)
 pub fn IDataObject::add_ref(Self) -> UInt32
 pub fn IDataObject::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDataObject::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -204,6 +202,7 @@ pub fn IDataObject::raw_ptr(Self) -> UInt64
 pub fn IDataObject::release(Self) -> UInt32
 pub fn IDataObject::set_data(Self, UInt64, UInt64, Int32) -> Int32
 pub fn IDataObject::set_data_checked(Self, FORMATETC, UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDataObject::tap(Self, (Self) -> Unit) -> Self
 pub fn IDataObject::vtable_spec(IDataObjectImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDataObject
 pub impl @Win32Runtime.ComInterface for IDataObject
@@ -222,9 +221,7 @@ pub(all) struct IDataObjectImpl {
 }
 pub fn IDataObjectImpl::default() -> Self
 
-pub struct IDropSource {
-  // private fields
-}
+pub struct IDropSource(@Win32Runtime.ComPtr)
 pub fn IDropSource::add_ref(Self) -> UInt32
 pub fn IDropSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDropSource::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -247,6 +244,7 @@ pub fn IDropSource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.C
 pub fn IDropSource::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDropSource::raw_ptr(Self) -> UInt64
 pub fn IDropSource::release(Self) -> UInt32
+pub fn IDropSource::tap(Self, (Self) -> Unit) -> Self
 pub fn IDropSource::vtable_spec(IDropSourceImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDropSource
 pub impl @Win32Runtime.ComInterface for IDropSource
@@ -258,9 +256,7 @@ pub(all) struct IDropSourceImpl {
 }
 pub fn IDropSourceImpl::default() -> Self
 
-pub struct IDropTarget {
-  // private fields
-}
+pub struct IDropTarget(@Win32Runtime.ComPtr)
 pub fn IDropTarget::add_ref(Self) -> UInt32
 pub fn IDropTarget::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IDropTarget::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -287,6 +283,7 @@ pub fn IDropTarget::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.C
 pub fn IDropTarget::query_interface_v0(Self, UInt64, UInt64) -> Int32
 pub fn IDropTarget::raw_ptr(Self) -> UInt64
 pub fn IDropTarget::release(Self) -> UInt32
+pub fn IDropTarget::tap(Self, (Self) -> Unit) -> Self
 pub fn IDropTarget::vtable_spec(IDropTargetImpl) -> @Win32Runtime.ComInterfaceSpec
 pub impl @Win32Runtime.AsComPtr for IDropTarget
 pub impl @Win32Runtime.ComInterface for IDropTarget
@@ -300,9 +297,7 @@ pub(all) struct IDropTargetImpl {
 }
 pub fn IDropTargetImpl::default() -> Self
 
-pub struct IEnumFORMATETC {
-  // private fields
-}
+pub struct IEnumFORMATETC(@Win32Runtime.ComPtr)
 pub fn IEnumFORMATETC::add_ref(Self) -> UInt32
 pub fn IEnumFORMATETC::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IEnumFORMATETC::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -328,13 +323,12 @@ pub fn IEnumFORMATETC::reset(Self) -> Int32
 pub fn IEnumFORMATETC::reset_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IEnumFORMATETC::skip(Self, UInt32) -> Int32
 pub fn IEnumFORMATETC::skip_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IEnumFORMATETC::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IEnumFORMATETC
 pub impl @Win32Runtime.ComInterface for IEnumFORMATETC
 pub impl @Win32Runtime.IsComInterface for IEnumFORMATETC
 
-pub struct ISequentialStream {
-  // private fields
-}
+pub struct ISequentialStream(@Win32Runtime.ComPtr)
 pub fn ISequentialStream::add_ref(Self) -> UInt32
 pub fn ISequentialStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] ISequentialStream::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -354,15 +348,14 @@ pub fn ISequentialStream::raw_ptr(Self) -> UInt64
 pub fn ISequentialStream::read(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ISequentialStream::read_checked(Self, UInt64, UInt32, pcb_read? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ISequentialStream::release(Self) -> UInt32
+pub fn ISequentialStream::tap(Self, (Self) -> Unit) -> Self
 pub fn ISequentialStream::write(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn ISequentialStream::write_checked(Self, UInt64, UInt32, pcb_written? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for ISequentialStream
 pub impl @Win32Runtime.ComInterface for ISequentialStream
 pub impl @Win32Runtime.IsComInterface for ISequentialStream
 
-pub struct IStream {
-  // private fields
-}
+pub struct IStream(@Win32Runtime.ComPtr)
 pub fn IStream::add_ref(Self) -> UInt32
 pub fn IStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.ComInterface] IStream::cast(Self) -> T raise @Win32Runtime.Win32Failure
@@ -399,6 +392,7 @@ pub fn IStream::set_size(Self, UInt64) -> Int32
 pub fn IStream::set_size_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IStream::stat(Self, UInt64, UInt32) -> Int32
 pub fn IStream::stat_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStream::tap(Self, (Self) -> Unit) -> Self
 pub fn IStream::to_i_sequential_stream(Self) -> ISequentialStream
 pub fn IStream::unlock_region(Self, UInt64, UInt64, UInt32) -> Int32
 pub fn IStream::unlock_region_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure

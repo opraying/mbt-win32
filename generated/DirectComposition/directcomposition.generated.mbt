@@ -456,21 +456,19 @@ pub fn iid_id_composition_clip() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionClip` (inherits `IUnknown`).
 /// Represents a clip object that is used to restrict the rendering of a visual subtree to a rectangular area.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionclip>
-pub struct IDCompositionClip {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionClip(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionClip` (no QueryInterface).
 pub fn IDCompositionClip::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionClip {
-  { ptr, }
+  IDCompositionClip(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionClip::from_raw(raw : UInt64) -> IDCompositionClip? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionClip(ptr))
     None => None
   }
 }
@@ -478,19 +476,19 @@ pub fn IDCompositionClip::from_raw(raw : UInt64) -> IDCompositionClip? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionClip::as_com_ptr(self : IDCompositionClip) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionClip::raw_ptr(self : IDCompositionClip) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionClip::release(self : IDCompositionClip) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -502,7 +500,7 @@ pub fn IDCompositionClip::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionClip`.
 pub fn IDCompositionClip::query(obj : @Win32Runtime.ComPtr) -> IDCompositionClip raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionClip::iid()) }
+  IDCompositionClip(obj.query_interface(IDCompositionClip::iid()))
 }
 
 ///|
@@ -531,36 +529,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionClip with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionClip with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionClip with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionClip::query_interface(self : IDCompositionClip, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionClip::cast(self : IDCompositionClip) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionClip::query_as(self : IDCompositionClip) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionClip::cast_as(self : IDCompositionClip) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -568,16 +566,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionClip::cast_as(self : IDCom
 ///|
 /// vtable[0]: `IDCompositionClip::QueryInterface`
 pub fn IDCompositionClip::query_interface_v0(self : IDCompositionClip, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionClip::AddRef`
 pub fn IDCompositionClip::add_ref(self : IDCompositionClip) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionClip::release()
+
+///|
+pub extend IDCompositionClip with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionDesktopDevice` = `{5f4633fe-1e08-4cb8-8c75-ce24333f5602}`.
@@ -601,21 +602,19 @@ pub fn iid_id_composition_desktop_device() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionDesktopDevice` (inherits `IDCompositionDevice2`).
 /// An application must use the IDCompositionDesktopDevice interface in order to use DirectComposition in a Win32 desktop application.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondesktopdevice>
-pub struct IDCompositionDesktopDevice {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionDesktopDevice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionDesktopDevice` (no QueryInterface).
 pub fn IDCompositionDesktopDevice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionDesktopDevice {
-  { ptr, }
+  IDCompositionDesktopDevice(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionDesktopDevice::from_raw(raw : UInt64) -> IDCompositionDesktopDevice? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionDesktopDevice(ptr))
     None => None
   }
 }
@@ -623,19 +622,19 @@ pub fn IDCompositionDesktopDevice::from_raw(raw : UInt64) -> IDCompositionDeskto
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionDesktopDevice::as_com_ptr(self : IDCompositionDesktopDevice) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionDesktopDevice::raw_ptr(self : IDCompositionDesktopDevice) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionDesktopDevice::release(self : IDCompositionDesktopDevice) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -647,7 +646,7 @@ pub fn IDCompositionDesktopDevice::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionDesktopDevice`.
 pub fn IDCompositionDesktopDevice::query(obj : @Win32Runtime.ComPtr) -> IDCompositionDesktopDevice raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionDesktopDevice::iid()) }
+  IDCompositionDesktopDevice(obj.query_interface(IDCompositionDesktopDevice::iid()))
 }
 
 ///|
@@ -676,36 +675,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionDesktopDevice with from_c
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionDesktopDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDesktopDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionDesktopDevice::query_interface(self : IDCompositionDesktopDevice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDesktopDevice::cast(self : IDCompositionDesktopDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDesktopDevice::query_as(self : IDCompositionDesktopDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDesktopDevice::cast_as(self : IDCompositionDesktopDevice) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -713,19 +712,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDesktopDevice::cast_as(sel
 ///|
 /// Upcast `IDCompositionDesktopDevice` to its base interface `IDCompositionDevice2` (increments refcount).
 pub fn IDCompositionDesktopDevice::to_id_composition_device2(self : IDCompositionDesktopDevice) -> IDCompositionDevice2 {
-  IDCompositionDevice2::from_com_ptr(self.ptr.clone())
+  IDCompositionDevice2::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionDesktopDevice::QueryInterface`
 pub fn IDCompositionDesktopDevice::query_interface_v0(self : IDCompositionDesktopDevice, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionDesktopDevice::AddRef`
 pub fn IDCompositionDesktopDevice::add_ref(self : IDCompositionDesktopDevice) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionDesktopDevice::release()
@@ -733,7 +732,7 @@ pub fn IDCompositionDesktopDevice::add_ref(self : IDCompositionDesktopDevice) ->
 ///|
 /// vtable[3]: `IDCompositionDesktopDevice::Commit`
 pub fn IDCompositionDesktopDevice::commit(self : IDCompositionDesktopDevice) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -745,7 +744,7 @@ pub fn IDCompositionDesktopDevice::commit_checked(self : IDCompositionDesktopDev
 ///|
 /// vtable[4]: `IDCompositionDesktopDevice::WaitForCommitCompletion`
 pub fn IDCompositionDesktopDevice::wait_for_commit_completion(self : IDCompositionDesktopDevice) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -757,7 +756,7 @@ pub fn IDCompositionDesktopDevice::wait_for_commit_completion_checked(self : IDC
 ///|
 /// vtable[5]: `IDCompositionDesktopDevice::GetFrameStatistics`
 pub fn IDCompositionDesktopDevice::get_frame_statistics(self : IDCompositionDesktopDevice, statistics : UInt64) -> Int32 {
-  self.ptr.call1(5, statistics)
+  self.0.call1(5, statistics)
 }
 
 ///|
@@ -769,7 +768,7 @@ pub fn IDCompositionDesktopDevice::get_frame_statistics_checked(self : IDComposi
 ///|
 /// vtable[6]: `IDCompositionDesktopDevice::CreateVisual`
 pub fn IDCompositionDesktopDevice::create_visual(self : IDCompositionDesktopDevice, visual : UInt64) -> Int32 {
-  self.ptr.call1(6, visual)
+  self.0.call1(6, visual)
 }
 
 ///|
@@ -784,7 +783,7 @@ pub fn IDCompositionDesktopDevice::create_visual_checked(self : IDCompositionDes
 ///|
 /// vtable[7]: `IDCompositionDesktopDevice::CreateSurfaceFactory`
 pub fn IDCompositionDesktopDevice::create_surface_factory(self : IDCompositionDesktopDevice, rendering_device : UInt64, surface_factory : UInt64) -> Int32 {
-  self.ptr.call2(7, rendering_device, surface_factory)
+  self.0.call2(7, rendering_device, surface_factory)
 }
 
 ///|
@@ -799,7 +798,7 @@ pub fn IDCompositionDesktopDevice::create_surface_factory_checked(self : IDCompo
 ///|
 /// vtable[8]: `IDCompositionDesktopDevice::CreateSurface`
 pub fn IDCompositionDesktopDevice::create_surface(self : IDCompositionDesktopDevice, width : UInt32, height : UInt32, pixel_format : Int32, alpha_mode : Int32, surface : UInt64) -> Int32 {
-  self.ptr.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
+  self.0.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
 }
 
 ///|
@@ -814,7 +813,7 @@ pub fn IDCompositionDesktopDevice::create_surface_checked(self : IDCompositionDe
 ///|
 /// vtable[9]: `IDCompositionDesktopDevice::CreateVirtualSurface`
 pub fn IDCompositionDesktopDevice::create_virtual_surface(self : IDCompositionDesktopDevice, initial_width : UInt32, initial_height : UInt32, pixel_format : Int32, alpha_mode : Int32, virtual_surface : UInt64) -> Int32 {
-  self.ptr.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
+  self.0.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
 }
 
 ///|
@@ -829,7 +828,7 @@ pub fn IDCompositionDesktopDevice::create_virtual_surface_checked(self : IDCompo
 ///|
 /// vtable[10]: `IDCompositionDesktopDevice::CreateTranslateTransform`
 pub fn IDCompositionDesktopDevice::create_translate_transform(self : IDCompositionDesktopDevice, translate_transform : UInt64) -> Int32 {
-  self.ptr.call1(10, translate_transform)
+  self.0.call1(10, translate_transform)
 }
 
 ///|
@@ -844,7 +843,7 @@ pub fn IDCompositionDesktopDevice::create_translate_transform_checked(self : IDC
 ///|
 /// vtable[11]: `IDCompositionDesktopDevice::CreateScaleTransform`
 pub fn IDCompositionDesktopDevice::create_scale_transform(self : IDCompositionDesktopDevice, scale_transform : UInt64) -> Int32 {
-  self.ptr.call1(11, scale_transform)
+  self.0.call1(11, scale_transform)
 }
 
 ///|
@@ -859,7 +858,7 @@ pub fn IDCompositionDesktopDevice::create_scale_transform_checked(self : IDCompo
 ///|
 /// vtable[12]: `IDCompositionDesktopDevice::CreateRotateTransform`
 pub fn IDCompositionDesktopDevice::create_rotate_transform(self : IDCompositionDesktopDevice, rotate_transform : UInt64) -> Int32 {
-  self.ptr.call1(12, rotate_transform)
+  self.0.call1(12, rotate_transform)
 }
 
 ///|
@@ -874,7 +873,7 @@ pub fn IDCompositionDesktopDevice::create_rotate_transform_checked(self : IDComp
 ///|
 /// vtable[13]: `IDCompositionDesktopDevice::CreateSkewTransform`
 pub fn IDCompositionDesktopDevice::create_skew_transform(self : IDCompositionDesktopDevice, skew_transform : UInt64) -> Int32 {
-  self.ptr.call1(13, skew_transform)
+  self.0.call1(13, skew_transform)
 }
 
 ///|
@@ -889,7 +888,7 @@ pub fn IDCompositionDesktopDevice::create_skew_transform_checked(self : IDCompos
 ///|
 /// vtable[14]: `IDCompositionDesktopDevice::CreateMatrixTransform`
 pub fn IDCompositionDesktopDevice::create_matrix_transform(self : IDCompositionDesktopDevice, matrix_transform : UInt64) -> Int32 {
-  self.ptr.call1(14, matrix_transform)
+  self.0.call1(14, matrix_transform)
 }
 
 ///|
@@ -904,7 +903,7 @@ pub fn IDCompositionDesktopDevice::create_matrix_transform_checked(self : IDComp
 ///|
 /// vtable[15]: `IDCompositionDesktopDevice::CreateTransformGroup`
 pub fn IDCompositionDesktopDevice::create_transform_group(self : IDCompositionDesktopDevice, transforms : UInt64, elements : UInt32, transform_group : UInt64) -> Int32 {
-  self.ptr.call3(15, transforms, elements.to_uint64(), transform_group)
+  self.0.call3(15, transforms, elements.to_uint64(), transform_group)
 }
 
 ///|
@@ -919,7 +918,7 @@ pub fn IDCompositionDesktopDevice::create_transform_group_checked(self : IDCompo
 ///|
 /// vtable[16]: `IDCompositionDesktopDevice::CreateTranslateTransform3D`
 pub fn IDCompositionDesktopDevice::create_translate_transform3d(self : IDCompositionDesktopDevice, translate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(16, translate_transform3d)
+  self.0.call1(16, translate_transform3d)
 }
 
 ///|
@@ -934,7 +933,7 @@ pub fn IDCompositionDesktopDevice::create_translate_transform3d_checked(self : I
 ///|
 /// vtable[17]: `IDCompositionDesktopDevice::CreateScaleTransform3D`
 pub fn IDCompositionDesktopDevice::create_scale_transform3d(self : IDCompositionDesktopDevice, scale_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(17, scale_transform3d)
+  self.0.call1(17, scale_transform3d)
 }
 
 ///|
@@ -949,7 +948,7 @@ pub fn IDCompositionDesktopDevice::create_scale_transform3d_checked(self : IDCom
 ///|
 /// vtable[18]: `IDCompositionDesktopDevice::CreateRotateTransform3D`
 pub fn IDCompositionDesktopDevice::create_rotate_transform3d(self : IDCompositionDesktopDevice, rotate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(18, rotate_transform3d)
+  self.0.call1(18, rotate_transform3d)
 }
 
 ///|
@@ -964,7 +963,7 @@ pub fn IDCompositionDesktopDevice::create_rotate_transform3d_checked(self : IDCo
 ///|
 /// vtable[19]: `IDCompositionDesktopDevice::CreateMatrixTransform3D`
 pub fn IDCompositionDesktopDevice::create_matrix_transform3d(self : IDCompositionDesktopDevice, matrix_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(19, matrix_transform3d)
+  self.0.call1(19, matrix_transform3d)
 }
 
 ///|
@@ -979,7 +978,7 @@ pub fn IDCompositionDesktopDevice::create_matrix_transform3d_checked(self : IDCo
 ///|
 /// vtable[20]: `IDCompositionDesktopDevice::CreateTransform3DGroup`
 pub fn IDCompositionDesktopDevice::create_transform3d_group(self : IDCompositionDesktopDevice, transforms3d : UInt64, elements : UInt32, transform3d_group : UInt64) -> Int32 {
-  self.ptr.call3(20, transforms3d, elements.to_uint64(), transform3d_group)
+  self.0.call3(20, transforms3d, elements.to_uint64(), transform3d_group)
 }
 
 ///|
@@ -994,7 +993,7 @@ pub fn IDCompositionDesktopDevice::create_transform3d_group_checked(self : IDCom
 ///|
 /// vtable[21]: `IDCompositionDesktopDevice::CreateEffectGroup`
 pub fn IDCompositionDesktopDevice::create_effect_group(self : IDCompositionDesktopDevice, effect_group : UInt64) -> Int32 {
-  self.ptr.call1(21, effect_group)
+  self.0.call1(21, effect_group)
 }
 
 ///|
@@ -1009,7 +1008,7 @@ pub fn IDCompositionDesktopDevice::create_effect_group_checked(self : IDComposit
 ///|
 /// vtable[22]: `IDCompositionDesktopDevice::CreateRectangleClip`
 pub fn IDCompositionDesktopDevice::create_rectangle_clip(self : IDCompositionDesktopDevice, clip : UInt64) -> Int32 {
-  self.ptr.call1(22, clip)
+  self.0.call1(22, clip)
 }
 
 ///|
@@ -1024,7 +1023,7 @@ pub fn IDCompositionDesktopDevice::create_rectangle_clip_checked(self : IDCompos
 ///|
 /// vtable[23]: `IDCompositionDesktopDevice::CreateAnimation`
 pub fn IDCompositionDesktopDevice::create_animation(self : IDCompositionDesktopDevice, animation : UInt64) -> Int32 {
-  self.ptr.call1(23, animation)
+  self.0.call1(23, animation)
 }
 
 ///|
@@ -1041,7 +1040,7 @@ pub fn IDCompositionDesktopDevice::create_animation_checked(self : IDComposition
 /// Creates a composition target object that is bound to the window that is represented by the specified window handle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondesktopdevice-createtargetforhwnd>
 pub fn IDCompositionDesktopDevice::create_target_for_hwnd(self : IDCompositionDesktopDevice, hwnd : UInt64, topmost : Int32, target : UInt64) -> Int32 {
-  self.ptr.call3(24, hwnd, topmost.to_int64().reinterpret_as_uint64(), target)
+  self.0.call3(24, hwnd, topmost.to_int64().reinterpret_as_uint64(), target)
 }
 
 ///|
@@ -1058,7 +1057,7 @@ pub fn IDCompositionDesktopDevice::create_target_for_hwnd_checked(self : IDCompo
 /// Creates a new composition surface object that wraps an existing composition surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondesktopdevice-createsurfacefromhandle>
 pub fn IDCompositionDesktopDevice::create_surface_from_handle(self : IDCompositionDesktopDevice, handle : UInt64, surface : UInt64) -> Int32 {
-  self.ptr.call2(25, handle, surface)
+  self.0.call2(25, handle, surface)
 }
 
 ///|
@@ -1075,7 +1074,7 @@ pub fn IDCompositionDesktopDevice::create_surface_from_handle_checked(self : IDC
 /// Creates a wrapper object that represents the rasterization of a layered window, and that can be associated with a visual for composition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondesktopdevice-createsurfacefromhwnd>
 pub fn IDCompositionDesktopDevice::create_surface_from_hwnd(self : IDCompositionDesktopDevice, hwnd : UInt64, surface : UInt64) -> Int32 {
-  self.ptr.call2(26, hwnd, surface)
+  self.0.call2(26, hwnd, surface)
 }
 
 ///|
@@ -1086,6 +1085,9 @@ pub fn IDCompositionDesktopDevice::create_surface_from_hwnd_checked(self : IDCom
   @Win32Runtime.check_hresult(self.create_surface_from_hwnd(hwnd, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDCompositionDesktopDevice with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionDevice` = `{c37ea93a-e7aa-450d-b16f-9746cb0407f3}`.
@@ -1109,21 +1111,19 @@ pub fn iid_id_composition_device() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionDevice` (inherits `IUnknown`).
 /// Serves as a factory for all other Microsoft DirectComposition objects and provides methods to control transactional composition. (IDCompositionDevice)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevice>
-pub struct IDCompositionDevice {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionDevice(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionDevice` (no QueryInterface).
 pub fn IDCompositionDevice::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionDevice {
-  { ptr, }
+  IDCompositionDevice(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionDevice::from_raw(raw : UInt64) -> IDCompositionDevice? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionDevice(ptr))
     None => None
   }
 }
@@ -1131,19 +1131,19 @@ pub fn IDCompositionDevice::from_raw(raw : UInt64) -> IDCompositionDevice? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionDevice::as_com_ptr(self : IDCompositionDevice) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionDevice::raw_ptr(self : IDCompositionDevice) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionDevice::release(self : IDCompositionDevice) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1155,7 +1155,7 @@ pub fn IDCompositionDevice::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionDevice`.
 pub fn IDCompositionDevice::query(obj : @Win32Runtime.ComPtr) -> IDCompositionDevice raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionDevice::iid()) }
+  IDCompositionDevice(obj.query_interface(IDCompositionDevice::iid()))
 }
 
 ///|
@@ -1184,36 +1184,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionDevice with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionDevice::query_interface(self : IDCompositionDevice, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDevice::cast(self : IDCompositionDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice::query_as(self : IDCompositionDevice) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice::cast_as(self : IDCompositionDevice) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1221,13 +1221,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice::cast_as(self : IDC
 ///|
 /// vtable[0]: `IDCompositionDevice::QueryInterface`
 pub fn IDCompositionDevice::query_interface_v0(self : IDCompositionDevice, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionDevice::AddRef`
 pub fn IDCompositionDevice::add_ref(self : IDCompositionDevice) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionDevice::release()
@@ -1237,7 +1237,7 @@ pub fn IDCompositionDevice::add_ref(self : IDCompositionDevice) -> UInt32 {
 /// Commits all DirectComposition commands that are pending on this device. (IDCompositionDevice.Commit)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-commit>
 pub fn IDCompositionDevice::commit(self : IDCompositionDevice) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -1251,7 +1251,7 @@ pub fn IDCompositionDevice::commit_checked(self : IDCompositionDevice) -> Unit r
 /// Waits for the composition engine to finish processing the previous call to the IDCompositionDevice::Commit method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-waitforcommitcompletion>
 pub fn IDCompositionDevice::wait_for_commit_completion(self : IDCompositionDevice) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -1265,7 +1265,7 @@ pub fn IDCompositionDevice::wait_for_commit_completion_checked(self : IDComposit
 /// The IDCompositionDevice::GetFrameStatistics method retrieves information from the composition engine about composition times and the frame rate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-getframestatistics>
 pub fn IDCompositionDevice::get_frame_statistics(self : IDCompositionDevice, statistics : UInt64) -> Int32 {
-  self.ptr.call1(5, statistics)
+  self.0.call1(5, statistics)
 }
 
 ///|
@@ -1279,7 +1279,7 @@ pub fn IDCompositionDevice::get_frame_statistics_checked(self : IDCompositionDev
 /// Creates a composition target object that is bound to the window that is represented by the specified window handle (HWND).
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtargetforhwnd>
 pub fn IDCompositionDevice::create_target_for_hwnd(self : IDCompositionDevice, hwnd : UInt64, topmost : Int32, target : UInt64) -> Int32 {
-  self.ptr.call3(6, hwnd, topmost.to_int64().reinterpret_as_uint64(), target)
+  self.0.call3(6, hwnd, topmost.to_int64().reinterpret_as_uint64(), target)
 }
 
 ///|
@@ -1296,7 +1296,7 @@ pub fn IDCompositionDevice::create_target_for_hwnd_checked(self : IDCompositionD
 /// The IDCompositionDevice::CreateVisual method creates a new visual object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createvisual>
 pub fn IDCompositionDevice::create_visual(self : IDCompositionDevice, visual : UInt64) -> Int32 {
-  self.ptr.call1(7, visual)
+  self.0.call1(7, visual)
 }
 
 ///|
@@ -1313,7 +1313,7 @@ pub fn IDCompositionDevice::create_visual_checked(self : IDCompositionDevice) ->
 /// The IDCompositionDevice::CreateSurface method creates an updatable surface object that can be associated with one or more visuals for composition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createsurface>
 pub fn IDCompositionDevice::create_surface(self : IDCompositionDevice, width : UInt32, height : UInt32, pixel_format : Int32, alpha_mode : Int32, surface : UInt64) -> Int32 {
-  self.ptr.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
+  self.0.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
 }
 
 ///|
@@ -1330,7 +1330,7 @@ pub fn IDCompositionDevice::create_surface_checked(self : IDCompositionDevice, w
 /// The IDCompositionDevice::CreateVirtualSurface method creates a sparsely populated surface that can be associated with one or more visuals for composition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createvirtualsurface>
 pub fn IDCompositionDevice::create_virtual_surface(self : IDCompositionDevice, initial_width : UInt32, initial_height : UInt32, pixel_format : Int32, alpha_mode : Int32, virtual_surface : UInt64) -> Int32 {
-  self.ptr.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
+  self.0.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
 }
 
 ///|
@@ -1347,7 +1347,7 @@ pub fn IDCompositionDevice::create_virtual_surface_checked(self : IDCompositionD
 /// The IDCompositionDevice::CreateSurfaceFromHandle method creates a new composition surface object that wraps an existing composition surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createsurfacefromhandle>
 pub fn IDCompositionDevice::create_surface_from_handle(self : IDCompositionDevice, handle : UInt64, surface : UInt64) -> Int32 {
-  self.ptr.call2(10, handle, surface)
+  self.0.call2(10, handle, surface)
 }
 
 ///|
@@ -1364,7 +1364,7 @@ pub fn IDCompositionDevice::create_surface_from_handle_checked(self : IDComposit
 /// The IDCompositionDevice::CreateSurfaceFromHwnd method creates a wrapper object that represents the rasterization of a layered window, and that can be associated with a visual for composition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createsurfacefromhwnd>
 pub fn IDCompositionDevice::create_surface_from_hwnd(self : IDCompositionDevice, hwnd : UInt64, surface : UInt64) -> Int32 {
-  self.ptr.call2(11, hwnd, surface)
+  self.0.call2(11, hwnd, surface)
 }
 
 ///|
@@ -1381,7 +1381,7 @@ pub fn IDCompositionDevice::create_surface_from_hwnd_checked(self : IDCompositio
 /// The IDCompositionDevice::CreateTranslateTransform method creates a 2D translation transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtranslatetransform>
 pub fn IDCompositionDevice::create_translate_transform(self : IDCompositionDevice, translate_transform : UInt64) -> Int32 {
-  self.ptr.call1(12, translate_transform)
+  self.0.call1(12, translate_transform)
 }
 
 ///|
@@ -1398,7 +1398,7 @@ pub fn IDCompositionDevice::create_translate_transform_checked(self : IDComposit
 /// The IDCompositionDevice::CreateScaleTransform method creates a 2D scale transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createscaletransform>
 pub fn IDCompositionDevice::create_scale_transform(self : IDCompositionDevice, scale_transform : UInt64) -> Int32 {
-  self.ptr.call1(13, scale_transform)
+  self.0.call1(13, scale_transform)
 }
 
 ///|
@@ -1415,7 +1415,7 @@ pub fn IDCompositionDevice::create_scale_transform_checked(self : IDCompositionD
 /// Creates a 2D rotation transform object. (IDCompositionDevice.CreateRotateTransform)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createrotatetransform>
 pub fn IDCompositionDevice::create_rotate_transform(self : IDCompositionDevice, rotate_transform : UInt64) -> Int32 {
-  self.ptr.call1(14, rotate_transform)
+  self.0.call1(14, rotate_transform)
 }
 
 ///|
@@ -1432,7 +1432,7 @@ pub fn IDCompositionDevice::create_rotate_transform_checked(self : IDComposition
 /// The IDCompositionDevice::CreateSkewTransform method creates a 2D skew transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createskewtransform>
 pub fn IDCompositionDevice::create_skew_transform(self : IDCompositionDevice, skew_transform : UInt64) -> Int32 {
-  self.ptr.call1(15, skew_transform)
+  self.0.call1(15, skew_transform)
 }
 
 ///|
@@ -1449,7 +1449,7 @@ pub fn IDCompositionDevice::create_skew_transform_checked(self : IDCompositionDe
 /// Creates a 2D 3-by-2 matrix transform object. (IDCompositionDevice.CreateMatrixTransform)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-creatematrixtransform>
 pub fn IDCompositionDevice::create_matrix_transform(self : IDCompositionDevice, matrix_transform : UInt64) -> Int32 {
-  self.ptr.call1(16, matrix_transform)
+  self.0.call1(16, matrix_transform)
 }
 
 ///|
@@ -1466,7 +1466,7 @@ pub fn IDCompositionDevice::create_matrix_transform_checked(self : IDComposition
 /// The IDCompositionDevice::CreateTransformGroup method creates a 2D transform group object that holds an array of 2D transform objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtransformgroup>
 pub fn IDCompositionDevice::create_transform_group(self : IDCompositionDevice, transforms : UInt64, elements : UInt32, transform_group : UInt64) -> Int32 {
-  self.ptr.call3(17, transforms, elements.to_uint64(), transform_group)
+  self.0.call3(17, transforms, elements.to_uint64(), transform_group)
 }
 
 ///|
@@ -1483,7 +1483,7 @@ pub fn IDCompositionDevice::create_transform_group_checked(self : IDCompositionD
 /// The IDCompositionDevice::CreateTranslateTransform3D method creates a 3D translation transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtranslatetransform3d>
 pub fn IDCompositionDevice::create_translate_transform3d(self : IDCompositionDevice, translate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(18, translate_transform3d)
+  self.0.call1(18, translate_transform3d)
 }
 
 ///|
@@ -1500,7 +1500,7 @@ pub fn IDCompositionDevice::create_translate_transform3d_checked(self : IDCompos
 /// The IDCompositionDevice::CreateScaleTransform3D method creates a 3D scale transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createscaletransform3d>
 pub fn IDCompositionDevice::create_scale_transform3d(self : IDCompositionDevice, scale_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(19, scale_transform3d)
+  self.0.call1(19, scale_transform3d)
 }
 
 ///|
@@ -1517,7 +1517,7 @@ pub fn IDCompositionDevice::create_scale_transform3d_checked(self : IDCompositio
 /// The CreateRotateTransform3D method in the IDCompositionDevice interface creates a 3D rotation transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createrotatetransform3d>
 pub fn IDCompositionDevice::create_rotate_transform3d(self : IDCompositionDevice, rotate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(20, rotate_transform3d)
+  self.0.call1(20, rotate_transform3d)
 }
 
 ///|
@@ -1534,7 +1534,7 @@ pub fn IDCompositionDevice::create_rotate_transform3d_checked(self : IDCompositi
 /// Creates a 3D 4-by-4 matrix transform object. (IDCompositionDevice.CreateMatrixTransform3D)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-creatematrixtransform3d>
 pub fn IDCompositionDevice::create_matrix_transform3d(self : IDCompositionDevice, matrix_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(21, matrix_transform3d)
+  self.0.call1(21, matrix_transform3d)
 }
 
 ///|
@@ -1551,7 +1551,7 @@ pub fn IDCompositionDevice::create_matrix_transform3d_checked(self : IDCompositi
 /// The IDCompositionDevice::CreateTransform3DGroup method creates a 3D transform group object that holds an array of 3D transform objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtransform3dgroup>
 pub fn IDCompositionDevice::create_transform3d_group(self : IDCompositionDevice, transforms3d : UInt64, elements : UInt32, transform3d_group : UInt64) -> Int32 {
-  self.ptr.call3(22, transforms3d, elements.to_uint64(), transform3d_group)
+  self.0.call3(22, transforms3d, elements.to_uint64(), transform3d_group)
 }
 
 ///|
@@ -1568,7 +1568,7 @@ pub fn IDCompositionDevice::create_transform3d_group_checked(self : IDCompositio
 /// Creates an object that represents multiple effects to be applied to a visual subtree. (IDCompositionDevice.CreateEffectGroup)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createeffectgroup>
 pub fn IDCompositionDevice::create_effect_group(self : IDCompositionDevice, effect_group : UInt64) -> Int32 {
-  self.ptr.call1(23, effect_group)
+  self.0.call1(23, effect_group)
 }
 
 ///|
@@ -1585,7 +1585,7 @@ pub fn IDCompositionDevice::create_effect_group_checked(self : IDCompositionDevi
 /// Creates a clip object that can be used to restrict the rendering of a visual subtree to a rectangular area. (IDCompositionDevice.CreateRectangleClip)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createrectangleclip>
 pub fn IDCompositionDevice::create_rectangle_clip(self : IDCompositionDevice, clip : UInt64) -> Int32 {
-  self.ptr.call1(24, clip)
+  self.0.call1(24, clip)
 }
 
 ///|
@@ -1602,7 +1602,7 @@ pub fn IDCompositionDevice::create_rectangle_clip_checked(self : IDCompositionDe
 /// Creates an animation object that is used to animate one or more scalar properties of one or more Microsoft DirectComposition objects. (IDCompositionDevice.CreateAnimation)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createanimation>
 pub fn IDCompositionDevice::create_animation(self : IDCompositionDevice, animation : UInt64) -> Int32 {
-  self.ptr.call1(25, animation)
+  self.0.call1(25, animation)
 }
 
 ///|
@@ -1619,7 +1619,7 @@ pub fn IDCompositionDevice::create_animation_checked(self : IDCompositionDevice)
 /// Determines whether the DirectComposition device object is still valid.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-checkdevicestate>
 pub fn IDCompositionDevice::check_device_state(self : IDCompositionDevice, pf_valid : UInt64) -> Int32 {
-  self.ptr.call1(26, pf_valid)
+  self.0.call1(26, pf_valid)
 }
 
 ///|
@@ -1630,6 +1630,9 @@ pub fn IDCompositionDevice::check_device_state_checked(self : IDCompositionDevic
   @Win32Runtime.check_hresult(self.check_device_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IDCompositionDevice with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionDevice2` = `{75f6468d-1b8e-447c-9bc6-75fea80b5b25}`.
@@ -1653,21 +1656,19 @@ pub fn iid_id_composition_device2() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionDevice2` (inherits `IUnknown`).
 /// Serves as a factory for all other Microsoft DirectComposition objects and provides methods to control transactional composition. (IDCompositionDevice2)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevice2>
-pub struct IDCompositionDevice2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionDevice2(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionDevice2` (no QueryInterface).
 pub fn IDCompositionDevice2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionDevice2 {
-  { ptr, }
+  IDCompositionDevice2(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionDevice2::from_raw(raw : UInt64) -> IDCompositionDevice2? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionDevice2(ptr))
     None => None
   }
 }
@@ -1675,19 +1676,19 @@ pub fn IDCompositionDevice2::from_raw(raw : UInt64) -> IDCompositionDevice2? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionDevice2::as_com_ptr(self : IDCompositionDevice2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionDevice2::raw_ptr(self : IDCompositionDevice2) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionDevice2::release(self : IDCompositionDevice2) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1699,7 +1700,7 @@ pub fn IDCompositionDevice2::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionDevice2`.
 pub fn IDCompositionDevice2::query(obj : @Win32Runtime.ComPtr) -> IDCompositionDevice2 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionDevice2::iid()) }
+  IDCompositionDevice2(obj.query_interface(IDCompositionDevice2::iid()))
 }
 
 ///|
@@ -1728,36 +1729,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionDevice2 with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionDevice2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionDevice2::query_interface(self : IDCompositionDevice2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDevice2::cast(self : IDCompositionDevice2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice2::query_as(self : IDCompositionDevice2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice2::cast_as(self : IDCompositionDevice2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1765,13 +1766,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice2::cast_as(self : ID
 ///|
 /// vtable[0]: `IDCompositionDevice2::QueryInterface`
 pub fn IDCompositionDevice2::query_interface_v0(self : IDCompositionDevice2, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionDevice2::AddRef`
 pub fn IDCompositionDevice2::add_ref(self : IDCompositionDevice2) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionDevice2::release()
@@ -1781,7 +1782,7 @@ pub fn IDCompositionDevice2::add_ref(self : IDCompositionDevice2) -> UInt32 {
 /// Commits all DirectComposition commands that are pending on this device. (IDCompositionDevice2.Commit)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-commit>
 pub fn IDCompositionDevice2::commit(self : IDCompositionDevice2) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -1795,7 +1796,7 @@ pub fn IDCompositionDevice2::commit_checked(self : IDCompositionDevice2) -> Unit
 /// Waits for the composition engine to finish processing the previous call to the IDCompositionDevice2::Commit method.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-waitforcommitcompletion>
 pub fn IDCompositionDevice2::wait_for_commit_completion(self : IDCompositionDevice2) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -1809,7 +1810,7 @@ pub fn IDCompositionDevice2::wait_for_commit_completion_checked(self : IDComposi
 /// Retrieves information from the composition engine about composition times and the frame rate.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-getframestatistics>
 pub fn IDCompositionDevice2::get_frame_statistics(self : IDCompositionDevice2, statistics : UInt64) -> Int32 {
-  self.ptr.call1(5, statistics)
+  self.0.call1(5, statistics)
 }
 
 ///|
@@ -1823,7 +1824,7 @@ pub fn IDCompositionDevice2::get_frame_statistics_checked(self : IDCompositionDe
 /// Creates a new visual object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createvisual>
 pub fn IDCompositionDevice2::create_visual(self : IDCompositionDevice2, visual : UInt64) -> Int32 {
-  self.ptr.call1(6, visual)
+  self.0.call1(6, visual)
 }
 
 ///|
@@ -1840,7 +1841,7 @@ pub fn IDCompositionDevice2::create_visual_checked(self : IDCompositionDevice2) 
 /// Creates a Microsoft DirectComposition surface factory object, which can be used to create other DirectComposition surface or virtual surface objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createsurfacefactory>
 pub fn IDCompositionDevice2::create_surface_factory(self : IDCompositionDevice2, rendering_device : UInt64, surface_factory : UInt64) -> Int32 {
-  self.ptr.call2(7, rendering_device, surface_factory)
+  self.0.call2(7, rendering_device, surface_factory)
 }
 
 ///|
@@ -1857,7 +1858,7 @@ pub fn IDCompositionDevice2::create_surface_factory_checked(self : IDComposition
 /// Creates an updateable surface object that can be associated with one or more visuals for composition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createsurface>
 pub fn IDCompositionDevice2::create_surface(self : IDCompositionDevice2, width : UInt32, height : UInt32, pixel_format : Int32, alpha_mode : Int32, surface : UInt64) -> Int32 {
-  self.ptr.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
+  self.0.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
 }
 
 ///|
@@ -1874,7 +1875,7 @@ pub fn IDCompositionDevice2::create_surface_checked(self : IDCompositionDevice2,
 /// Creates a sparsely populated surface that can be associated with one or more visuals for composition. (IDCompositionDevice2.CreateVirtualSurface)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createvirtualsurface>
 pub fn IDCompositionDevice2::create_virtual_surface(self : IDCompositionDevice2, initial_width : UInt32, initial_height : UInt32, pixel_format : Int32, alpha_mode : Int32, virtual_surface : UInt64) -> Int32 {
-  self.ptr.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
+  self.0.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
 }
 
 ///|
@@ -1891,7 +1892,7 @@ pub fn IDCompositionDevice2::create_virtual_surface_checked(self : IDComposition
 /// Creates a 2D translation transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtranslatetransform>
 pub fn IDCompositionDevice2::create_translate_transform(self : IDCompositionDevice2, translate_transform : UInt64) -> Int32 {
-  self.ptr.call1(10, translate_transform)
+  self.0.call1(10, translate_transform)
 }
 
 ///|
@@ -1908,7 +1909,7 @@ pub fn IDCompositionDevice2::create_translate_transform_checked(self : IDComposi
 /// Creates a 2D scale transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createscaletransform>
 pub fn IDCompositionDevice2::create_scale_transform(self : IDCompositionDevice2, scale_transform : UInt64) -> Int32 {
-  self.ptr.call1(11, scale_transform)
+  self.0.call1(11, scale_transform)
 }
 
 ///|
@@ -1925,7 +1926,7 @@ pub fn IDCompositionDevice2::create_scale_transform_checked(self : IDComposition
 /// Creates a 2D rotation transform object. (IDCompositionDevice2.CreateRotateTransform)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createrotatetransform>
 pub fn IDCompositionDevice2::create_rotate_transform(self : IDCompositionDevice2, rotate_transform : UInt64) -> Int32 {
-  self.ptr.call1(12, rotate_transform)
+  self.0.call1(12, rotate_transform)
 }
 
 ///|
@@ -1942,7 +1943,7 @@ pub fn IDCompositionDevice2::create_rotate_transform_checked(self : IDCompositio
 /// Creates a 2D skew transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createskewtransform>
 pub fn IDCompositionDevice2::create_skew_transform(self : IDCompositionDevice2, skew_transform : UInt64) -> Int32 {
-  self.ptr.call1(13, skew_transform)
+  self.0.call1(13, skew_transform)
 }
 
 ///|
@@ -1959,7 +1960,7 @@ pub fn IDCompositionDevice2::create_skew_transform_checked(self : IDCompositionD
 /// Creates a 2D 3-by-2 matrix transform object. (IDCompositionDevice2.CreateMatrixTransform)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-creatematrixtransform>
 pub fn IDCompositionDevice2::create_matrix_transform(self : IDCompositionDevice2, matrix_transform : UInt64) -> Int32 {
-  self.ptr.call1(14, matrix_transform)
+  self.0.call1(14, matrix_transform)
 }
 
 ///|
@@ -1976,7 +1977,7 @@ pub fn IDCompositionDevice2::create_matrix_transform_checked(self : IDCompositio
 /// Creates a 2D transform group object that holds an array of 2D transform objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtransformgroup>
 pub fn IDCompositionDevice2::create_transform_group(self : IDCompositionDevice2, transforms : UInt64, elements : UInt32, transform_group : UInt64) -> Int32 {
-  self.ptr.call3(15, transforms, elements.to_uint64(), transform_group)
+  self.0.call3(15, transforms, elements.to_uint64(), transform_group)
 }
 
 ///|
@@ -1993,7 +1994,7 @@ pub fn IDCompositionDevice2::create_transform_group_checked(self : IDComposition
 /// Creates a 3D translation transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtranslatetransform3d>
 pub fn IDCompositionDevice2::create_translate_transform3d(self : IDCompositionDevice2, translate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(16, translate_transform3d)
+  self.0.call1(16, translate_transform3d)
 }
 
 ///|
@@ -2010,7 +2011,7 @@ pub fn IDCompositionDevice2::create_translate_transform3d_checked(self : IDCompo
 /// Creates a 3D scale transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createscaletransform3d>
 pub fn IDCompositionDevice2::create_scale_transform3d(self : IDCompositionDevice2, scale_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(17, scale_transform3d)
+  self.0.call1(17, scale_transform3d)
 }
 
 ///|
@@ -2027,7 +2028,7 @@ pub fn IDCompositionDevice2::create_scale_transform3d_checked(self : IDCompositi
 /// Creates a 3D rotation transform object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createrotatetransform3d>
 pub fn IDCompositionDevice2::create_rotate_transform3d(self : IDCompositionDevice2, rotate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(18, rotate_transform3d)
+  self.0.call1(18, rotate_transform3d)
 }
 
 ///|
@@ -2044,7 +2045,7 @@ pub fn IDCompositionDevice2::create_rotate_transform3d_checked(self : IDComposit
 /// Creates a 3D 4-by-4 matrix transform object. (IDCompositionDevice2.CreateMatrixTransform3D)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-creatematrixtransform3d>
 pub fn IDCompositionDevice2::create_matrix_transform3d(self : IDCompositionDevice2, matrix_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(19, matrix_transform3d)
+  self.0.call1(19, matrix_transform3d)
 }
 
 ///|
@@ -2061,7 +2062,7 @@ pub fn IDCompositionDevice2::create_matrix_transform3d_checked(self : IDComposit
 /// Creates a 3D transform group object that holds an array of 3D transform objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtransform3dgroup>
 pub fn IDCompositionDevice2::create_transform3d_group(self : IDCompositionDevice2, transforms3d : UInt64, elements : UInt32, transform3d_group : UInt64) -> Int32 {
-  self.ptr.call3(20, transforms3d, elements.to_uint64(), transform3d_group)
+  self.0.call3(20, transforms3d, elements.to_uint64(), transform3d_group)
 }
 
 ///|
@@ -2078,7 +2079,7 @@ pub fn IDCompositionDevice2::create_transform3d_group_checked(self : IDCompositi
 /// Creates an object that represents multiple effects to be applied to a visual subtree. (IDCompositionDevice2.CreateEffectGroup)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createeffectgroup>
 pub fn IDCompositionDevice2::create_effect_group(self : IDCompositionDevice2, effect_group : UInt64) -> Int32 {
-  self.ptr.call1(21, effect_group)
+  self.0.call1(21, effect_group)
 }
 
 ///|
@@ -2095,7 +2096,7 @@ pub fn IDCompositionDevice2::create_effect_group_checked(self : IDCompositionDev
 /// Creates a clip object that can be used to restrict the rendering of a visual subtree to a rectangular area. (IDCompositionDevice2.CreateRectangleClip)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createrectangleclip>
 pub fn IDCompositionDevice2::create_rectangle_clip(self : IDCompositionDevice2, clip : UInt64) -> Int32 {
-  self.ptr.call1(22, clip)
+  self.0.call1(22, clip)
 }
 
 ///|
@@ -2112,7 +2113,7 @@ pub fn IDCompositionDevice2::create_rectangle_clip_checked(self : IDCompositionD
 /// Creates an animation object that is used to animate one or more scalar properties of one or more Microsoft DirectComposition objects. (IDCompositionDevice2.CreateAnimation)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createanimation>
 pub fn IDCompositionDevice2::create_animation(self : IDCompositionDevice2, animation : UInt64) -> Int32 {
-  self.ptr.call1(23, animation)
+  self.0.call1(23, animation)
 }
 
 ///|
@@ -2123,6 +2124,9 @@ pub fn IDCompositionDevice2::create_animation_checked(self : IDCompositionDevice
   @Win32Runtime.check_hresult(self.create_animation(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDCompositionDevice2 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionDevice3` = `{0987cb06-f916-48bf-8d35-ce7641781bd9}`.
@@ -2146,21 +2150,19 @@ pub fn iid_id_composition_device3() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionDevice3` (inherits `IDCompositionDevice2`).
 /// Serves as a factory for all other Microsoft DirectComposition objects and provides methods to control transactional composition. (IDCompositionDevice3)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevice3>
-pub struct IDCompositionDevice3 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionDevice3(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionDevice3` (no QueryInterface).
 pub fn IDCompositionDevice3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionDevice3 {
-  { ptr, }
+  IDCompositionDevice3(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionDevice3::from_raw(raw : UInt64) -> IDCompositionDevice3? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionDevice3(ptr))
     None => None
   }
 }
@@ -2168,19 +2170,19 @@ pub fn IDCompositionDevice3::from_raw(raw : UInt64) -> IDCompositionDevice3? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionDevice3::as_com_ptr(self : IDCompositionDevice3) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionDevice3::raw_ptr(self : IDCompositionDevice3) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionDevice3::release(self : IDCompositionDevice3) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2192,7 +2194,7 @@ pub fn IDCompositionDevice3::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionDevice3`.
 pub fn IDCompositionDevice3::query(obj : @Win32Runtime.ComPtr) -> IDCompositionDevice3 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionDevice3::iid()) }
+  IDCompositionDevice3(obj.query_interface(IDCompositionDevice3::iid()))
 }
 
 ///|
@@ -2221,36 +2223,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionDevice3 with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionDevice3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionDevice3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionDevice3::query_interface(self : IDCompositionDevice3, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionDevice3::cast(self : IDCompositionDevice3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice3::query_as(self : IDCompositionDevice3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice3::cast_as(self : IDCompositionDevice3) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2258,19 +2260,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionDevice3::cast_as(self : ID
 ///|
 /// Upcast `IDCompositionDevice3` to its base interface `IDCompositionDevice2` (increments refcount).
 pub fn IDCompositionDevice3::to_id_composition_device2(self : IDCompositionDevice3) -> IDCompositionDevice2 {
-  IDCompositionDevice2::from_com_ptr(self.ptr.clone())
+  IDCompositionDevice2::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionDevice3::QueryInterface`
 pub fn IDCompositionDevice3::query_interface_v0(self : IDCompositionDevice3, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionDevice3::AddRef`
 pub fn IDCompositionDevice3::add_ref(self : IDCompositionDevice3) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionDevice3::release()
@@ -2278,7 +2280,7 @@ pub fn IDCompositionDevice3::add_ref(self : IDCompositionDevice3) -> UInt32 {
 ///|
 /// vtable[3]: `IDCompositionDevice3::Commit`
 pub fn IDCompositionDevice3::commit(self : IDCompositionDevice3) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -2290,7 +2292,7 @@ pub fn IDCompositionDevice3::commit_checked(self : IDCompositionDevice3) -> Unit
 ///|
 /// vtable[4]: `IDCompositionDevice3::WaitForCommitCompletion`
 pub fn IDCompositionDevice3::wait_for_commit_completion(self : IDCompositionDevice3) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -2302,7 +2304,7 @@ pub fn IDCompositionDevice3::wait_for_commit_completion_checked(self : IDComposi
 ///|
 /// vtable[5]: `IDCompositionDevice3::GetFrameStatistics`
 pub fn IDCompositionDevice3::get_frame_statistics(self : IDCompositionDevice3, statistics : UInt64) -> Int32 {
-  self.ptr.call1(5, statistics)
+  self.0.call1(5, statistics)
 }
 
 ///|
@@ -2314,7 +2316,7 @@ pub fn IDCompositionDevice3::get_frame_statistics_checked(self : IDCompositionDe
 ///|
 /// vtable[6]: `IDCompositionDevice3::CreateVisual`
 pub fn IDCompositionDevice3::create_visual(self : IDCompositionDevice3, visual : UInt64) -> Int32 {
-  self.ptr.call1(6, visual)
+  self.0.call1(6, visual)
 }
 
 ///|
@@ -2329,7 +2331,7 @@ pub fn IDCompositionDevice3::create_visual_checked(self : IDCompositionDevice3) 
 ///|
 /// vtable[7]: `IDCompositionDevice3::CreateSurfaceFactory`
 pub fn IDCompositionDevice3::create_surface_factory(self : IDCompositionDevice3, rendering_device : UInt64, surface_factory : UInt64) -> Int32 {
-  self.ptr.call2(7, rendering_device, surface_factory)
+  self.0.call2(7, rendering_device, surface_factory)
 }
 
 ///|
@@ -2344,7 +2346,7 @@ pub fn IDCompositionDevice3::create_surface_factory_checked(self : IDComposition
 ///|
 /// vtable[8]: `IDCompositionDevice3::CreateSurface`
 pub fn IDCompositionDevice3::create_surface(self : IDCompositionDevice3, width : UInt32, height : UInt32, pixel_format : Int32, alpha_mode : Int32, surface : UInt64) -> Int32 {
-  self.ptr.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
+  self.0.call5(8, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
 }
 
 ///|
@@ -2359,7 +2361,7 @@ pub fn IDCompositionDevice3::create_surface_checked(self : IDCompositionDevice3,
 ///|
 /// vtable[9]: `IDCompositionDevice3::CreateVirtualSurface`
 pub fn IDCompositionDevice3::create_virtual_surface(self : IDCompositionDevice3, initial_width : UInt32, initial_height : UInt32, pixel_format : Int32, alpha_mode : Int32, virtual_surface : UInt64) -> Int32 {
-  self.ptr.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
+  self.0.call5(9, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
 }
 
 ///|
@@ -2374,7 +2376,7 @@ pub fn IDCompositionDevice3::create_virtual_surface_checked(self : IDComposition
 ///|
 /// vtable[10]: `IDCompositionDevice3::CreateTranslateTransform`
 pub fn IDCompositionDevice3::create_translate_transform(self : IDCompositionDevice3, translate_transform : UInt64) -> Int32 {
-  self.ptr.call1(10, translate_transform)
+  self.0.call1(10, translate_transform)
 }
 
 ///|
@@ -2389,7 +2391,7 @@ pub fn IDCompositionDevice3::create_translate_transform_checked(self : IDComposi
 ///|
 /// vtable[11]: `IDCompositionDevice3::CreateScaleTransform`
 pub fn IDCompositionDevice3::create_scale_transform(self : IDCompositionDevice3, scale_transform : UInt64) -> Int32 {
-  self.ptr.call1(11, scale_transform)
+  self.0.call1(11, scale_transform)
 }
 
 ///|
@@ -2404,7 +2406,7 @@ pub fn IDCompositionDevice3::create_scale_transform_checked(self : IDComposition
 ///|
 /// vtable[12]: `IDCompositionDevice3::CreateRotateTransform`
 pub fn IDCompositionDevice3::create_rotate_transform(self : IDCompositionDevice3, rotate_transform : UInt64) -> Int32 {
-  self.ptr.call1(12, rotate_transform)
+  self.0.call1(12, rotate_transform)
 }
 
 ///|
@@ -2419,7 +2421,7 @@ pub fn IDCompositionDevice3::create_rotate_transform_checked(self : IDCompositio
 ///|
 /// vtable[13]: `IDCompositionDevice3::CreateSkewTransform`
 pub fn IDCompositionDevice3::create_skew_transform(self : IDCompositionDevice3, skew_transform : UInt64) -> Int32 {
-  self.ptr.call1(13, skew_transform)
+  self.0.call1(13, skew_transform)
 }
 
 ///|
@@ -2434,7 +2436,7 @@ pub fn IDCompositionDevice3::create_skew_transform_checked(self : IDCompositionD
 ///|
 /// vtable[14]: `IDCompositionDevice3::CreateMatrixTransform`
 pub fn IDCompositionDevice3::create_matrix_transform(self : IDCompositionDevice3, matrix_transform : UInt64) -> Int32 {
-  self.ptr.call1(14, matrix_transform)
+  self.0.call1(14, matrix_transform)
 }
 
 ///|
@@ -2449,7 +2451,7 @@ pub fn IDCompositionDevice3::create_matrix_transform_checked(self : IDCompositio
 ///|
 /// vtable[15]: `IDCompositionDevice3::CreateTransformGroup`
 pub fn IDCompositionDevice3::create_transform_group(self : IDCompositionDevice3, transforms : UInt64, elements : UInt32, transform_group : UInt64) -> Int32 {
-  self.ptr.call3(15, transforms, elements.to_uint64(), transform_group)
+  self.0.call3(15, transforms, elements.to_uint64(), transform_group)
 }
 
 ///|
@@ -2464,7 +2466,7 @@ pub fn IDCompositionDevice3::create_transform_group_checked(self : IDComposition
 ///|
 /// vtable[16]: `IDCompositionDevice3::CreateTranslateTransform3D`
 pub fn IDCompositionDevice3::create_translate_transform3d(self : IDCompositionDevice3, translate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(16, translate_transform3d)
+  self.0.call1(16, translate_transform3d)
 }
 
 ///|
@@ -2479,7 +2481,7 @@ pub fn IDCompositionDevice3::create_translate_transform3d_checked(self : IDCompo
 ///|
 /// vtable[17]: `IDCompositionDevice3::CreateScaleTransform3D`
 pub fn IDCompositionDevice3::create_scale_transform3d(self : IDCompositionDevice3, scale_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(17, scale_transform3d)
+  self.0.call1(17, scale_transform3d)
 }
 
 ///|
@@ -2494,7 +2496,7 @@ pub fn IDCompositionDevice3::create_scale_transform3d_checked(self : IDCompositi
 ///|
 /// vtable[18]: `IDCompositionDevice3::CreateRotateTransform3D`
 pub fn IDCompositionDevice3::create_rotate_transform3d(self : IDCompositionDevice3, rotate_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(18, rotate_transform3d)
+  self.0.call1(18, rotate_transform3d)
 }
 
 ///|
@@ -2509,7 +2511,7 @@ pub fn IDCompositionDevice3::create_rotate_transform3d_checked(self : IDComposit
 ///|
 /// vtable[19]: `IDCompositionDevice3::CreateMatrixTransform3D`
 pub fn IDCompositionDevice3::create_matrix_transform3d(self : IDCompositionDevice3, matrix_transform3d : UInt64) -> Int32 {
-  self.ptr.call1(19, matrix_transform3d)
+  self.0.call1(19, matrix_transform3d)
 }
 
 ///|
@@ -2524,7 +2526,7 @@ pub fn IDCompositionDevice3::create_matrix_transform3d_checked(self : IDComposit
 ///|
 /// vtable[20]: `IDCompositionDevice3::CreateTransform3DGroup`
 pub fn IDCompositionDevice3::create_transform3d_group(self : IDCompositionDevice3, transforms3d : UInt64, elements : UInt32, transform3d_group : UInt64) -> Int32 {
-  self.ptr.call3(20, transforms3d, elements.to_uint64(), transform3d_group)
+  self.0.call3(20, transforms3d, elements.to_uint64(), transform3d_group)
 }
 
 ///|
@@ -2539,7 +2541,7 @@ pub fn IDCompositionDevice3::create_transform3d_group_checked(self : IDCompositi
 ///|
 /// vtable[21]: `IDCompositionDevice3::CreateEffectGroup`
 pub fn IDCompositionDevice3::create_effect_group(self : IDCompositionDevice3, effect_group : UInt64) -> Int32 {
-  self.ptr.call1(21, effect_group)
+  self.0.call1(21, effect_group)
 }
 
 ///|
@@ -2554,7 +2556,7 @@ pub fn IDCompositionDevice3::create_effect_group_checked(self : IDCompositionDev
 ///|
 /// vtable[22]: `IDCompositionDevice3::CreateRectangleClip`
 pub fn IDCompositionDevice3::create_rectangle_clip(self : IDCompositionDevice3, clip : UInt64) -> Int32 {
-  self.ptr.call1(22, clip)
+  self.0.call1(22, clip)
 }
 
 ///|
@@ -2569,7 +2571,7 @@ pub fn IDCompositionDevice3::create_rectangle_clip_checked(self : IDCompositionD
 ///|
 /// vtable[23]: `IDCompositionDevice3::CreateAnimation`
 pub fn IDCompositionDevice3::create_animation(self : IDCompositionDevice3, animation : UInt64) -> Int32 {
-  self.ptr.call1(23, animation)
+  self.0.call1(23, animation)
 }
 
 ///|
@@ -2586,7 +2588,7 @@ pub fn IDCompositionDevice3::create_animation_checked(self : IDCompositionDevice
 /// Creates an instance of IDCompositionGaussianBlurEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-creategaussianblureffect>
 pub fn IDCompositionDevice3::create_gaussian_blur_effect(self : IDCompositionDevice3, gaussian_blur_effect : UInt64) -> Int32 {
-  self.ptr.call1(24, gaussian_blur_effect)
+  self.0.call1(24, gaussian_blur_effect)
 }
 
 ///|
@@ -2603,7 +2605,7 @@ pub fn IDCompositionDevice3::create_gaussian_blur_effect_checked(self : IDCompos
 /// Creates an instance of IDCompositionBrightnessEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createbrightnesseffect>
 pub fn IDCompositionDevice3::create_brightness_effect(self : IDCompositionDevice3, brightness_effect : UInt64) -> Int32 {
-  self.ptr.call1(25, brightness_effect)
+  self.0.call1(25, brightness_effect)
 }
 
 ///|
@@ -2620,7 +2622,7 @@ pub fn IDCompositionDevice3::create_brightness_effect_checked(self : IDCompositi
 /// Creates an instance of IDCompositionColorMatrixEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createcolormatrixeffect>
 pub fn IDCompositionDevice3::create_color_matrix_effect(self : IDCompositionDevice3, color_matrix_effect : UInt64) -> Int32 {
-  self.ptr.call1(26, color_matrix_effect)
+  self.0.call1(26, color_matrix_effect)
 }
 
 ///|
@@ -2637,7 +2639,7 @@ pub fn IDCompositionDevice3::create_color_matrix_effect_checked(self : IDComposi
 /// Creates an instance of IDCompositionShadowEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createshadoweffect>
 pub fn IDCompositionDevice3::create_shadow_effect(self : IDCompositionDevice3, shadow_effect : UInt64) -> Int32 {
-  self.ptr.call1(27, shadow_effect)
+  self.0.call1(27, shadow_effect)
 }
 
 ///|
@@ -2654,7 +2656,7 @@ pub fn IDCompositionDevice3::create_shadow_effect_checked(self : IDCompositionDe
 /// Creates an instance of IDCompositionHueRotationEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createhuerotationeffect>
 pub fn IDCompositionDevice3::create_hue_rotation_effect(self : IDCompositionDevice3, hue_rotation_effect : UInt64) -> Int32 {
-  self.ptr.call1(28, hue_rotation_effect)
+  self.0.call1(28, hue_rotation_effect)
 }
 
 ///|
@@ -2671,7 +2673,7 @@ pub fn IDCompositionDevice3::create_hue_rotation_effect_checked(self : IDComposi
 /// Creates an instance of IDCompositionSaturationEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createsaturationeffect>
 pub fn IDCompositionDevice3::create_saturation_effect(self : IDCompositionDevice3, saturation_effect : UInt64) -> Int32 {
-  self.ptr.call1(29, saturation_effect)
+  self.0.call1(29, saturation_effect)
 }
 
 ///|
@@ -2688,7 +2690,7 @@ pub fn IDCompositionDevice3::create_saturation_effect_checked(self : IDCompositi
 /// Creates an instance of IDCompositionTurbulenceEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createturbulenceeffect>
 pub fn IDCompositionDevice3::create_turbulence_effect(self : IDCompositionDevice3, turbulence_effect : UInt64) -> Int32 {
-  self.ptr.call1(30, turbulence_effect)
+  self.0.call1(30, turbulence_effect)
 }
 
 ///|
@@ -2705,7 +2707,7 @@ pub fn IDCompositionDevice3::create_turbulence_effect_checked(self : IDCompositi
 /// Creates an instance of IDCompositionLinearTransferEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createlineartransfereffect>
 pub fn IDCompositionDevice3::create_linear_transfer_effect(self : IDCompositionDevice3, linear_transfer_effect : UInt64) -> Int32 {
-  self.ptr.call1(31, linear_transfer_effect)
+  self.0.call1(31, linear_transfer_effect)
 }
 
 ///|
@@ -2722,7 +2724,7 @@ pub fn IDCompositionDevice3::create_linear_transfer_effect_checked(self : IDComp
 /// Creates an instance of IDCompositionTableTransferEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createtabletransfereffect>
 pub fn IDCompositionDevice3::create_table_transfer_effect(self : IDCompositionDevice3, table_transfer_effect : UInt64) -> Int32 {
-  self.ptr.call1(32, table_transfer_effect)
+  self.0.call1(32, table_transfer_effect)
 }
 
 ///|
@@ -2739,7 +2741,7 @@ pub fn IDCompositionDevice3::create_table_transfer_effect_checked(self : IDCompo
 /// Creates an instance of IDCompositionCompositeEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createcompositeeffect>
 pub fn IDCompositionDevice3::create_composite_effect(self : IDCompositionDevice3, composite_effect : UInt64) -> Int32 {
-  self.ptr.call1(33, composite_effect)
+  self.0.call1(33, composite_effect)
 }
 
 ///|
@@ -2756,7 +2758,7 @@ pub fn IDCompositionDevice3::create_composite_effect_checked(self : IDCompositio
 /// Creates an instance of IDCompositionBlendEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createblendeffect>
 pub fn IDCompositionDevice3::create_blend_effect(self : IDCompositionDevice3, blend_effect : UInt64) -> Int32 {
-  self.ptr.call1(34, blend_effect)
+  self.0.call1(34, blend_effect)
 }
 
 ///|
@@ -2773,7 +2775,7 @@ pub fn IDCompositionDevice3::create_blend_effect_checked(self : IDCompositionDev
 /// Creates an instance of IDCompositionArithmeticCompositeEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createarithmeticcompositeeffect>
 pub fn IDCompositionDevice3::create_arithmetic_composite_effect(self : IDCompositionDevice3, arithmetic_composite_effect : UInt64) -> Int32 {
-  self.ptr.call1(35, arithmetic_composite_effect)
+  self.0.call1(35, arithmetic_composite_effect)
 }
 
 ///|
@@ -2790,7 +2792,7 @@ pub fn IDCompositionDevice3::create_arithmetic_composite_effect_checked(self : I
 /// Creates an instance of IDCompositionAffineTransform2DEffect.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createaffinetransform2deffect>
 pub fn IDCompositionDevice3::create_affine_transform2d_effect(self : IDCompositionDevice3, affine_transform2d_effect : UInt64) -> Int32 {
-  self.ptr.call1(36, affine_transform2d_effect)
+  self.0.call1(36, affine_transform2d_effect)
 }
 
 ///|
@@ -2801,6 +2803,9 @@ pub fn IDCompositionDevice3::create_affine_transform2d_effect_checked(self : IDC
   @Win32Runtime.check_hresult(self.create_affine_transform2d_effect(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDCompositionDevice3 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionEffect` = `{ec81b08f-bfcb-4e8d-b193-a915587999e8}`.
@@ -2824,21 +2829,19 @@ pub fn iid_id_composition_effect() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionEffect` (inherits `IUnknown`).
 /// Represents a bitmap effect that modifies the rasterization of a visual's subtree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositioneffect>
-pub struct IDCompositionEffect {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionEffect(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionEffect` (no QueryInterface).
 pub fn IDCompositionEffect::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionEffect {
-  { ptr, }
+  IDCompositionEffect(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionEffect::from_raw(raw : UInt64) -> IDCompositionEffect? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionEffect(ptr))
     None => None
   }
 }
@@ -2846,19 +2849,19 @@ pub fn IDCompositionEffect::from_raw(raw : UInt64) -> IDCompositionEffect? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionEffect::as_com_ptr(self : IDCompositionEffect) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionEffect::raw_ptr(self : IDCompositionEffect) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionEffect::release(self : IDCompositionEffect) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2870,7 +2873,7 @@ pub fn IDCompositionEffect::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionEffect`.
 pub fn IDCompositionEffect::query(obj : @Win32Runtime.ComPtr) -> IDCompositionEffect raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionEffect::iid()) }
+  IDCompositionEffect(obj.query_interface(IDCompositionEffect::iid()))
 }
 
 ///|
@@ -2899,36 +2902,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionEffect with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionEffect with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionEffect with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionEffect::query_interface(self : IDCompositionEffect, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionEffect::cast(self : IDCompositionEffect) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffect::query_as(self : IDCompositionEffect) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffect::cast_as(self : IDCompositionEffect) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2936,16 +2939,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffect::cast_as(self : IDC
 ///|
 /// vtable[0]: `IDCompositionEffect::QueryInterface`
 pub fn IDCompositionEffect::query_interface_v0(self : IDCompositionEffect, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionEffect::AddRef`
 pub fn IDCompositionEffect::add_ref(self : IDCompositionEffect) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionEffect::release()
+
+///|
+pub extend IDCompositionEffect with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionEffectGroup` = `{a7929a74-e6b2-4bd6-8b95-4040119ca34d}`.
@@ -2969,21 +2975,19 @@ pub fn iid_id_composition_effect_group() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionEffectGroup` (inherits `IDCompositionEffect`).
 /// Represents a group of bitmap effects that are applied together to modify the rasterization of a visual's subtree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositioneffectgroup>
-pub struct IDCompositionEffectGroup {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionEffectGroup(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionEffectGroup` (no QueryInterface).
 pub fn IDCompositionEffectGroup::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionEffectGroup {
-  { ptr, }
+  IDCompositionEffectGroup(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionEffectGroup::from_raw(raw : UInt64) -> IDCompositionEffectGroup? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionEffectGroup(ptr))
     None => None
   }
 }
@@ -2991,19 +2995,19 @@ pub fn IDCompositionEffectGroup::from_raw(raw : UInt64) -> IDCompositionEffectGr
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionEffectGroup::as_com_ptr(self : IDCompositionEffectGroup) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionEffectGroup::raw_ptr(self : IDCompositionEffectGroup) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionEffectGroup::release(self : IDCompositionEffectGroup) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3015,7 +3019,7 @@ pub fn IDCompositionEffectGroup::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionEffectGroup`.
 pub fn IDCompositionEffectGroup::query(obj : @Win32Runtime.ComPtr) -> IDCompositionEffectGroup raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionEffectGroup::iid()) }
+  IDCompositionEffectGroup(obj.query_interface(IDCompositionEffectGroup::iid()))
 }
 
 ///|
@@ -3044,36 +3048,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionEffectGroup with from_com
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionEffectGroup with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionEffectGroup with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionEffectGroup::query_interface(self : IDCompositionEffectGroup, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionEffectGroup::cast(self : IDCompositionEffectGroup) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffectGroup::query_as(self : IDCompositionEffectGroup) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffectGroup::cast_as(self : IDCompositionEffectGroup) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3081,19 +3085,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionEffectGroup::cast_as(self 
 ///|
 /// Upcast `IDCompositionEffectGroup` to its base interface `IDCompositionEffect` (increments refcount).
 pub fn IDCompositionEffectGroup::to_id_composition_effect(self : IDCompositionEffectGroup) -> IDCompositionEffect {
-  IDCompositionEffect::from_com_ptr(self.ptr.clone())
+  IDCompositionEffect::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionEffectGroup::QueryInterface`
 pub fn IDCompositionEffectGroup::query_interface_v0(self : IDCompositionEffectGroup, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionEffectGroup::AddRef`
 pub fn IDCompositionEffectGroup::add_ref(self : IDCompositionEffectGroup) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionEffectGroup::release()
@@ -3103,7 +3107,7 @@ pub fn IDCompositionEffectGroup::add_ref(self : IDCompositionEffectGroup) -> UIn
 /// Animates the value of the Opacity property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioneffectgroup-setopacity(idcompositionanimation)>
 pub fn IDCompositionEffectGroup::set_opacity(self : IDCompositionEffectGroup, animation : UInt64) -> Int32 {
-  self.ptr.call1(3, animation)
+  self.0.call1(3, animation)
 }
 
 ///|
@@ -3117,7 +3121,7 @@ pub fn IDCompositionEffectGroup::set_opacity_checked(self : IDCompositionEffectG
 /// Animates the value of the Opacity property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioneffectgroup-setopacity(idcompositionanimation)>
 pub fn IDCompositionEffectGroup::set_opacity_v4(self : IDCompositionEffectGroup, opacity : Float) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f32_arg(opacity), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f32_arg(opacity), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3131,7 +3135,7 @@ pub fn IDCompositionEffectGroup::set_opacity_v4_checked(self : IDCompositionEffe
 /// Sets the 3D transformation effect object that modifies the rasterization of the visuals that this effect group is applied to.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioneffectgroup-settransform3d>
 pub fn IDCompositionEffectGroup::set_transform3d(self : IDCompositionEffectGroup, transform3d : UInt64) -> Int32 {
-  self.ptr.call1(5, transform3d)
+  self.0.call1(5, transform3d)
 }
 
 ///|
@@ -3140,6 +3144,9 @@ pub fn IDCompositionEffectGroup::set_transform3d_checked(self : IDCompositionEff
   defer @Win32Runtime.keep_alive_com(transform3d.as_com_ptr())
   @Win32Runtime.check_hresult(self.set_transform3d(transform3d.raw_ptr()))
 }
+
+///|
+pub extend IDCompositionEffectGroup with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionGaussianBlurEffect` = `{45d4d0b7-1bd4-454e-8894-2bfa68443033}`.
@@ -3163,21 +3170,19 @@ pub fn iid_id_composition_gaussian_blur_effect() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionGaussianBlurEffect` (inherits `IDCompositionFilterEffect`).
 /// The Gaussian blur effect is used to blur an image by a Gaussian function, typically to reduce image noise and reduce detail.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiongaussianblureffect>
-pub struct IDCompositionGaussianBlurEffect {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionGaussianBlurEffect(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionGaussianBlurEffect` (no QueryInterface).
 pub fn IDCompositionGaussianBlurEffect::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionGaussianBlurEffect {
-  { ptr, }
+  IDCompositionGaussianBlurEffect(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionGaussianBlurEffect::from_raw(raw : UInt64) -> IDCompositionGaussianBlurEffect? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionGaussianBlurEffect(ptr))
     None => None
   }
 }
@@ -3185,19 +3190,19 @@ pub fn IDCompositionGaussianBlurEffect::from_raw(raw : UInt64) -> IDCompositionG
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionGaussianBlurEffect::as_com_ptr(self : IDCompositionGaussianBlurEffect) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionGaussianBlurEffect::raw_ptr(self : IDCompositionGaussianBlurEffect) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionGaussianBlurEffect::release(self : IDCompositionGaussianBlurEffect) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3209,7 +3214,7 @@ pub fn IDCompositionGaussianBlurEffect::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionGaussianBlurEffect`.
 pub fn IDCompositionGaussianBlurEffect::query(obj : @Win32Runtime.ComPtr) -> IDCompositionGaussianBlurEffect raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionGaussianBlurEffect::iid()) }
+  IDCompositionGaussianBlurEffect(obj.query_interface(IDCompositionGaussianBlurEffect::iid()))
 }
 
 ///|
@@ -3238,36 +3243,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionGaussianBlurEffect with f
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionGaussianBlurEffect with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionGaussianBlurEffect with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionGaussianBlurEffect::query_interface(self : IDCompositionGaussianBlurEffect, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionGaussianBlurEffect::cast(self : IDCompositionGaussianBlurEffect) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionGaussianBlurEffect::query_as(self : IDCompositionGaussianBlurEffect) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionGaussianBlurEffect::cast_as(self : IDCompositionGaussianBlurEffect) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3275,13 +3280,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionGaussianBlurEffect::cast_a
 ///|
 /// vtable[0]: `IDCompositionGaussianBlurEffect::QueryInterface`
 pub fn IDCompositionGaussianBlurEffect::query_interface_v0(self : IDCompositionGaussianBlurEffect, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionGaussianBlurEffect::AddRef`
 pub fn IDCompositionGaussianBlurEffect::add_ref(self : IDCompositionGaussianBlurEffect) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionGaussianBlurEffect::release()
@@ -3289,7 +3294,7 @@ pub fn IDCompositionGaussianBlurEffect::add_ref(self : IDCompositionGaussianBlur
 ///|
 /// vtable[3]: `IDCompositionGaussianBlurEffect::SetInput`
 pub fn IDCompositionGaussianBlurEffect::set_input(self : IDCompositionGaussianBlurEffect, index : UInt32, input : UInt64, flags : UInt32) -> Int32 {
-  self.ptr.call3(3, index.to_uint64(), input, flags.to_uint64())
+  self.0.call3(3, index.to_uint64(), input, flags.to_uint64())
 }
 
 ///|
@@ -3303,7 +3308,7 @@ pub fn IDCompositionGaussianBlurEffect::set_input_checked(self : IDCompositionGa
 /// The IDCompositionGaussianBlurEffect::SetStandardDeviation(float) method sets the amount of blur to be applied to the image.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiongaussianblureffect-setstandarddeviation(float)>
 pub fn IDCompositionGaussianBlurEffect::set_standard_deviation(self : IDCompositionGaussianBlurEffect, animation : UInt64) -> Int32 {
-  self.ptr.call1(4, animation)
+  self.0.call1(4, animation)
 }
 
 ///|
@@ -3317,7 +3322,7 @@ pub fn IDCompositionGaussianBlurEffect::set_standard_deviation_checked(self : ID
 /// The IDCompositionGaussianBlurEffect::SetStandardDeviation(float) method sets the amount of blur to be applied to the image.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiongaussianblureffect-setstandarddeviation(float)>
 pub fn IDCompositionGaussianBlurEffect::set_standard_deviation_v5(self : IDCompositionGaussianBlurEffect, amount : Float) -> Int32 {
-  self.ptr.callf_i64(5, @Win32Runtime.f32_arg(amount), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(5, @Win32Runtime.f32_arg(amount), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3331,7 +3336,7 @@ pub fn IDCompositionGaussianBlurEffect::set_standard_deviation_v5_checked(self :
 /// Sets the mode used to calculate the border of the image.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiongaussianblureffect-setbordermode>
 pub fn IDCompositionGaussianBlurEffect::set_border_mode(self : IDCompositionGaussianBlurEffect, mode : Int32) -> Int32 {
-  self.ptr.call1(6, mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(6, mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3339,6 +3344,9 @@ pub fn IDCompositionGaussianBlurEffect::set_border_mode(self : IDCompositionGaus
 pub fn IDCompositionGaussianBlurEffect::set_border_mode_checked(self : IDCompositionGaussianBlurEffect, mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_border_mode(mode))
 }
+
+///|
+pub extend IDCompositionGaussianBlurEffect with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionRectangleClip` = `{9842ad7d-d9cf-4908-aed7-48b51da5e7c2}`.
@@ -3362,21 +3370,19 @@ pub fn iid_id_composition_rectangle_clip() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionRectangleClip` (inherits `IDCompositionClip`).
 /// Represents a clip object that restricts the rendering of a visual subtree to the specified rectangular region. Optionally, the clip object may have rounded corners specified.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionrectangleclip>
-pub struct IDCompositionRectangleClip {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionRectangleClip(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionRectangleClip` (no QueryInterface).
 pub fn IDCompositionRectangleClip::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionRectangleClip {
-  { ptr, }
+  IDCompositionRectangleClip(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionRectangleClip::from_raw(raw : UInt64) -> IDCompositionRectangleClip? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionRectangleClip(ptr))
     None => None
   }
 }
@@ -3384,19 +3390,19 @@ pub fn IDCompositionRectangleClip::from_raw(raw : UInt64) -> IDCompositionRectan
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionRectangleClip::as_com_ptr(self : IDCompositionRectangleClip) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionRectangleClip::raw_ptr(self : IDCompositionRectangleClip) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionRectangleClip::release(self : IDCompositionRectangleClip) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3408,7 +3414,7 @@ pub fn IDCompositionRectangleClip::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionRectangleClip`.
 pub fn IDCompositionRectangleClip::query(obj : @Win32Runtime.ComPtr) -> IDCompositionRectangleClip raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionRectangleClip::iid()) }
+  IDCompositionRectangleClip(obj.query_interface(IDCompositionRectangleClip::iid()))
 }
 
 ///|
@@ -3437,36 +3443,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionRectangleClip with from_c
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionRectangleClip with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionRectangleClip with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionRectangleClip::query_interface(self : IDCompositionRectangleClip, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionRectangleClip::cast(self : IDCompositionRectangleClip) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionRectangleClip::query_as(self : IDCompositionRectangleClip) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionRectangleClip::cast_as(self : IDCompositionRectangleClip) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3474,19 +3480,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionRectangleClip::cast_as(sel
 ///|
 /// Upcast `IDCompositionRectangleClip` to its base interface `IDCompositionClip` (increments refcount).
 pub fn IDCompositionRectangleClip::to_id_composition_clip(self : IDCompositionRectangleClip) -> IDCompositionClip {
-  IDCompositionClip::from_com_ptr(self.ptr.clone())
+  IDCompositionClip::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionRectangleClip::QueryInterface`
 pub fn IDCompositionRectangleClip::query_interface_v0(self : IDCompositionRectangleClip, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionRectangleClip::AddRef`
 pub fn IDCompositionRectangleClip::add_ref(self : IDCompositionRectangleClip) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionRectangleClip::release()
@@ -3496,7 +3502,7 @@ pub fn IDCompositionRectangleClip::add_ref(self : IDCompositionRectangleClip) ->
 /// Changes the value of the Left property of a clip rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setleft(float)>
 pub fn IDCompositionRectangleClip::set_left(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(3, animation)
+  self.0.call1(3, animation)
 }
 
 ///|
@@ -3510,7 +3516,7 @@ pub fn IDCompositionRectangleClip::set_left_checked(self : IDCompositionRectangl
 /// Changes the value of the Left property of a clip rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setleft(float)>
 pub fn IDCompositionRectangleClip::set_left_v4(self : IDCompositionRectangleClip, left : Float) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f32_arg(left), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f32_arg(left), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3524,7 +3530,7 @@ pub fn IDCompositionRectangleClip::set_left_v4_checked(self : IDCompositionRecta
 /// Changes the value of the Top property of a clip rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-settop(float)>
 pub fn IDCompositionRectangleClip::set_top(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(5, animation)
+  self.0.call1(5, animation)
 }
 
 ///|
@@ -3538,7 +3544,7 @@ pub fn IDCompositionRectangleClip::set_top_checked(self : IDCompositionRectangle
 /// Changes the value of the Top property of a clip rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-settop(float)>
 pub fn IDCompositionRectangleClip::set_top_v6(self : IDCompositionRectangleClip, top : Float) -> Int32 {
-  self.ptr.callf_i64(6, @Win32Runtime.f32_arg(top), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(6, @Win32Runtime.f32_arg(top), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3552,7 +3558,7 @@ pub fn IDCompositionRectangleClip::set_top_v6_checked(self : IDCompositionRectan
 /// Animates the value of the Right property of a clip rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setright(idcompositionanimation)>
 pub fn IDCompositionRectangleClip::set_right(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(7, animation)
+  self.0.call1(7, animation)
 }
 
 ///|
@@ -3566,7 +3572,7 @@ pub fn IDCompositionRectangleClip::set_right_checked(self : IDCompositionRectang
 /// Animates the value of the Right property of a clip rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setright(idcompositionanimation)>
 pub fn IDCompositionRectangleClip::set_right_v8(self : IDCompositionRectangleClip, right : Float) -> Int32 {
-  self.ptr.callf_i64(8, @Win32Runtime.f32_arg(right), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(8, @Win32Runtime.f32_arg(right), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3580,7 +3586,7 @@ pub fn IDCompositionRectangleClip::set_right_v8_checked(self : IDCompositionRect
 /// Changes the value of the Bottom property of a clip object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setbottom(float)>
 pub fn IDCompositionRectangleClip::set_bottom(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(9, animation)
+  self.0.call1(9, animation)
 }
 
 ///|
@@ -3594,7 +3600,7 @@ pub fn IDCompositionRectangleClip::set_bottom_checked(self : IDCompositionRectan
 /// Changes the value of the Bottom property of a clip object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setbottom(float)>
 pub fn IDCompositionRectangleClip::set_bottom_v10(self : IDCompositionRectangleClip, bottom : Float) -> Int32 {
-  self.ptr.callf_i64(10, @Win32Runtime.f32_arg(bottom), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(10, @Win32Runtime.f32_arg(bottom), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3608,7 +3614,7 @@ pub fn IDCompositionRectangleClip::set_bottom_v10_checked(self : IDCompositionRe
 /// Changes or animates the value of the TopLeftRadiusX property of this clip. The TopLeftRadiusX property specifies the x radius of the ellipse that rounds the top-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusx>
 pub fn IDCompositionRectangleClip::set_top_left_radius_x(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(11, animation)
+  self.0.call1(11, animation)
 }
 
 ///|
@@ -3622,7 +3628,7 @@ pub fn IDCompositionRectangleClip::set_top_left_radius_x_checked(self : IDCompos
 /// Changes or animates the value of the TopLeftRadiusX property of this clip. The TopLeftRadiusX property specifies the x radius of the ellipse that rounds the top-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusx>
 pub fn IDCompositionRectangleClip::set_top_left_radius_x_v12(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(12, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(12, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3636,7 +3642,7 @@ pub fn IDCompositionRectangleClip::set_top_left_radius_x_v12_checked(self : IDCo
 /// Changes or animates the value of the TopLeftRadiusY property of this clip. The TopLeftRadiusY property specifies the y radius of the ellipse that rounds the top-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusy>
 pub fn IDCompositionRectangleClip::set_top_left_radius_y(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(13, animation)
+  self.0.call1(13, animation)
 }
 
 ///|
@@ -3650,7 +3656,7 @@ pub fn IDCompositionRectangleClip::set_top_left_radius_y_checked(self : IDCompos
 /// Changes or animates the value of the TopLeftRadiusY property of this clip. The TopLeftRadiusY property specifies the y radius of the ellipse that rounds the top-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusy>
 pub fn IDCompositionRectangleClip::set_top_left_radius_y_v14(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(14, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(14, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3664,7 +3670,7 @@ pub fn IDCompositionRectangleClip::set_top_left_radius_y_v14_checked(self : IDCo
 /// Changes or animates the value of the TopRightRadiusX property of this clip. The TopRightRadiusX property specifies the x radius of the ellipse that rounds the top-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusx>
 pub fn IDCompositionRectangleClip::set_top_right_radius_x(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(15, animation)
+  self.0.call1(15, animation)
 }
 
 ///|
@@ -3678,7 +3684,7 @@ pub fn IDCompositionRectangleClip::set_top_right_radius_x_checked(self : IDCompo
 /// Changes or animates the value of the TopRightRadiusX property of this clip. The TopRightRadiusX property specifies the x radius of the ellipse that rounds the top-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusx>
 pub fn IDCompositionRectangleClip::set_top_right_radius_x_v16(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(16, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(16, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3692,7 +3698,7 @@ pub fn IDCompositionRectangleClip::set_top_right_radius_x_v16_checked(self : IDC
 /// Changes or animates the value of the TopRightRadiusY property of this clip. The TopRightRadiusY property specifies the y radius of the ellipse that rounds the top-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusy>
 pub fn IDCompositionRectangleClip::set_top_right_radius_y(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(17, animation)
+  self.0.call1(17, animation)
 }
 
 ///|
@@ -3706,7 +3712,7 @@ pub fn IDCompositionRectangleClip::set_top_right_radius_y_checked(self : IDCompo
 /// Changes or animates the value of the TopRightRadiusY property of this clip. The TopRightRadiusY property specifies the y radius of the ellipse that rounds the top-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusy>
 pub fn IDCompositionRectangleClip::set_top_right_radius_y_v18(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(18, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(18, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3720,7 +3726,7 @@ pub fn IDCompositionRectangleClip::set_top_right_radius_y_v18_checked(self : IDC
 /// Changes or animates the value of the BottomLeftRadiusX property of this clip. The BottomLeftRadiusX property specifies the x radius of the ellipse that rounds the lower-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusx>
 pub fn IDCompositionRectangleClip::set_bottom_left_radius_x(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(19, animation)
+  self.0.call1(19, animation)
 }
 
 ///|
@@ -3734,7 +3740,7 @@ pub fn IDCompositionRectangleClip::set_bottom_left_radius_x_checked(self : IDCom
 /// Changes or animates the value of the BottomLeftRadiusX property of this clip. The BottomLeftRadiusX property specifies the x radius of the ellipse that rounds the lower-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusx>
 pub fn IDCompositionRectangleClip::set_bottom_left_radius_x_v20(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(20, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(20, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3748,7 +3754,7 @@ pub fn IDCompositionRectangleClip::set_bottom_left_radius_x_v20_checked(self : I
 /// Changes or animates the value of the BottomLeftRadiusY property of this clip. The BottomLeftRadiusY property specifies the y radius of the ellipse that rounds the lower-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusy>
 pub fn IDCompositionRectangleClip::set_bottom_left_radius_y(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(21, animation)
+  self.0.call1(21, animation)
 }
 
 ///|
@@ -3762,7 +3768,7 @@ pub fn IDCompositionRectangleClip::set_bottom_left_radius_y_checked(self : IDCom
 /// Changes or animates the value of the BottomLeftRadiusY property of this clip. The BottomLeftRadiusY property specifies the y radius of the ellipse that rounds the lower-left corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusy>
 pub fn IDCompositionRectangleClip::set_bottom_left_radius_y_v22(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(22, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(22, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3776,7 +3782,7 @@ pub fn IDCompositionRectangleClip::set_bottom_left_radius_y_v22_checked(self : I
 /// Changes or animates the value of the BottomRightRadiusX property of this clip. The BottomRightRadiusX property specifies the x radius of the ellipse that rounds the lower-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusx>
 pub fn IDCompositionRectangleClip::set_bottom_right_radius_x(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(23, animation)
+  self.0.call1(23, animation)
 }
 
 ///|
@@ -3790,7 +3796,7 @@ pub fn IDCompositionRectangleClip::set_bottom_right_radius_x_checked(self : IDCo
 /// Changes or animates the value of the BottomRightRadiusX property of this clip. The BottomRightRadiusX property specifies the x radius of the ellipse that rounds the lower-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusx>
 pub fn IDCompositionRectangleClip::set_bottom_right_radius_x_v24(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(24, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(24, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3804,7 +3810,7 @@ pub fn IDCompositionRectangleClip::set_bottom_right_radius_x_v24_checked(self : 
 /// Changes or animates the value of the BottomRightRadiusY property of this clip. The BottomRightRadiusY property specifies the y radius of the ellipse that rounds the lower-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusy>
 pub fn IDCompositionRectangleClip::set_bottom_right_radius_y(self : IDCompositionRectangleClip, animation : UInt64) -> Int32 {
-  self.ptr.call1(25, animation)
+  self.0.call1(25, animation)
 }
 
 ///|
@@ -3818,7 +3824,7 @@ pub fn IDCompositionRectangleClip::set_bottom_right_radius_y_checked(self : IDCo
 /// Changes or animates the value of the BottomRightRadiusY property of this clip. The BottomRightRadiusY property specifies the y radius of the ellipse that rounds the lower-right corner of the clip.
 /// Docs: <https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusy>
 pub fn IDCompositionRectangleClip::set_bottom_right_radius_y_v26(self : IDCompositionRectangleClip, radius : Float) -> Int32 {
-  self.ptr.callf_i64(26, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(26, @Win32Runtime.f32_arg(radius), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -3826,6 +3832,9 @@ pub fn IDCompositionRectangleClip::set_bottom_right_radius_y_v26(self : IDCompos
 pub fn IDCompositionRectangleClip::set_bottom_right_radius_y_v26_checked(self : IDCompositionRectangleClip, radius : Float) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_bottom_right_radius_y_v26(radius))
 }
+
+///|
+pub extend IDCompositionRectangleClip with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionSurface` = `{bb8a4953-2c99-4f5a-96f5-4819027fa3ac}`.
@@ -3849,21 +3858,19 @@ pub fn iid_id_composition_surface() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionSurface` (inherits `IUnknown`).
 /// Represents a physical bitmap that can be associated with a visual for composition in a visual tree. This interface can also be used to update the bitmap contents.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionsurface>
-pub struct IDCompositionSurface {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionSurface(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionSurface` (no QueryInterface).
 pub fn IDCompositionSurface::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionSurface {
-  { ptr, }
+  IDCompositionSurface(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionSurface::from_raw(raw : UInt64) -> IDCompositionSurface? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionSurface(ptr))
     None => None
   }
 }
@@ -3871,19 +3878,19 @@ pub fn IDCompositionSurface::from_raw(raw : UInt64) -> IDCompositionSurface? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionSurface::as_com_ptr(self : IDCompositionSurface) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionSurface::raw_ptr(self : IDCompositionSurface) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionSurface::release(self : IDCompositionSurface) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3895,7 +3902,7 @@ pub fn IDCompositionSurface::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionSurface`.
 pub fn IDCompositionSurface::query(obj : @Win32Runtime.ComPtr) -> IDCompositionSurface raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionSurface::iid()) }
+  IDCompositionSurface(obj.query_interface(IDCompositionSurface::iid()))
 }
 
 ///|
@@ -3924,36 +3931,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionSurface with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionSurface with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionSurface with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionSurface::query_interface(self : IDCompositionSurface, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionSurface::cast(self : IDCompositionSurface) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurface::query_as(self : IDCompositionSurface) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurface::cast_as(self : IDCompositionSurface) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3961,13 +3968,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurface::cast_as(self : ID
 ///|
 /// vtable[0]: `IDCompositionSurface::QueryInterface`
 pub fn IDCompositionSurface::query_interface_v0(self : IDCompositionSurface, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionSurface::AddRef`
 pub fn IDCompositionSurface::add_ref(self : IDCompositionSurface) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionSurface::release()
@@ -3977,7 +3984,7 @@ pub fn IDCompositionSurface::add_ref(self : IDCompositionSurface) -> UInt32 {
 /// Initiates drawing on this Microsoft DirectComposition surface object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-begindraw>
 pub fn IDCompositionSurface::begin_draw(self : IDCompositionSurface, update_rect : UInt64, iid : UInt64, update_object : UInt64, update_offset : UInt64) -> Int32 {
-  self.ptr.call4(3, update_rect, iid, update_object, update_offset)
+  self.0.call4(3, update_rect, iid, update_object, update_offset)
 }
 
 ///|
@@ -3994,7 +4001,7 @@ pub fn IDCompositionSurface::begin_draw_checked(self : IDCompositionSurface, upd
 /// Marks the end of drawing on this Microsoft DirectComposition surface object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-enddraw>
 pub fn IDCompositionSurface::end_draw(self : IDCompositionSurface) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -4008,7 +4015,7 @@ pub fn IDCompositionSurface::end_draw_checked(self : IDCompositionSurface) -> Un
 /// Suspends the drawing on this Microsoft DirectComposition surface object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-suspenddraw>
 pub fn IDCompositionSurface::suspend_draw(self : IDCompositionSurface) -> Int32 {
-  self.ptr.call0(5)
+  self.0.call0(5)
 }
 
 ///|
@@ -4022,7 +4029,7 @@ pub fn IDCompositionSurface::suspend_draw_checked(self : IDCompositionSurface) -
 /// Resumes drawing on this Microsoft DirectComposition surface object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-resumedraw>
 pub fn IDCompositionSurface::resume_draw(self : IDCompositionSurface) -> Int32 {
-  self.ptr.call0(6)
+  self.0.call0(6)
 }
 
 ///|
@@ -4036,7 +4043,7 @@ pub fn IDCompositionSurface::resume_draw_checked(self : IDCompositionSurface) ->
 /// Scrolls a rectangular area of a Microsoft DirectComposition logical surface.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-scroll>
 pub fn IDCompositionSurface::scroll(self : IDCompositionSurface, scroll_rect : UInt64, clip_rect : UInt64, offset_x : Int32, offset_y : Int32) -> Int32 {
-  self.ptr.call4(7, scroll_rect, clip_rect, offset_x.to_int64().reinterpret_as_uint64(), offset_y.to_int64().reinterpret_as_uint64())
+  self.0.call4(7, scroll_rect, clip_rect, offset_x.to_int64().reinterpret_as_uint64(), offset_y.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -4044,6 +4051,9 @@ pub fn IDCompositionSurface::scroll(self : IDCompositionSurface, scroll_rect : U
 pub fn IDCompositionSurface::scroll_checked(self : IDCompositionSurface, scroll_rect : UInt64, clip_rect : UInt64, offset_x : Int32, offset_y : Int32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.scroll(scroll_rect, clip_rect, offset_x, offset_y))
 }
+
+///|
+pub extend IDCompositionSurface with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionSurfaceFactory` = `{e334bc12-3937-4e02-85eb-fcf4eb30d2c8}`.
@@ -4067,21 +4077,19 @@ pub fn iid_id_composition_surface_factory() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionSurfaceFactory` (inherits `IUnknown`).
 /// Creates surface and virtual surface objects associated with an application-provided rendering device.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionsurfacefactory>
-pub struct IDCompositionSurfaceFactory {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionSurfaceFactory(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionSurfaceFactory` (no QueryInterface).
 pub fn IDCompositionSurfaceFactory::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionSurfaceFactory {
-  { ptr, }
+  IDCompositionSurfaceFactory(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionSurfaceFactory::from_raw(raw : UInt64) -> IDCompositionSurfaceFactory? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionSurfaceFactory(ptr))
     None => None
   }
 }
@@ -4089,19 +4097,19 @@ pub fn IDCompositionSurfaceFactory::from_raw(raw : UInt64) -> IDCompositionSurfa
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionSurfaceFactory::as_com_ptr(self : IDCompositionSurfaceFactory) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionSurfaceFactory::raw_ptr(self : IDCompositionSurfaceFactory) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionSurfaceFactory::release(self : IDCompositionSurfaceFactory) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4113,7 +4121,7 @@ pub fn IDCompositionSurfaceFactory::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionSurfaceFactory`.
 pub fn IDCompositionSurfaceFactory::query(obj : @Win32Runtime.ComPtr) -> IDCompositionSurfaceFactory raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionSurfaceFactory::iid()) }
+  IDCompositionSurfaceFactory(obj.query_interface(IDCompositionSurfaceFactory::iid()))
 }
 
 ///|
@@ -4142,36 +4150,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionSurfaceFactory with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionSurfaceFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionSurfaceFactory with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionSurfaceFactory::query_interface(self : IDCompositionSurfaceFactory, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionSurfaceFactory::cast(self : IDCompositionSurfaceFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurfaceFactory::query_as(self : IDCompositionSurfaceFactory) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurfaceFactory::cast_as(self : IDCompositionSurfaceFactory) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4179,13 +4187,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionSurfaceFactory::cast_as(se
 ///|
 /// vtable[0]: `IDCompositionSurfaceFactory::QueryInterface`
 pub fn IDCompositionSurfaceFactory::query_interface_v0(self : IDCompositionSurfaceFactory, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionSurfaceFactory::AddRef`
 pub fn IDCompositionSurfaceFactory::add_ref(self : IDCompositionSurfaceFactory) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionSurfaceFactory::release()
@@ -4195,7 +4203,7 @@ pub fn IDCompositionSurfaceFactory::add_ref(self : IDCompositionSurfaceFactory) 
 /// Creates a surface object that can be associated with one or more visuals for composition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurfacefactory-createsurface>
 pub fn IDCompositionSurfaceFactory::create_surface(self : IDCompositionSurfaceFactory, width : UInt32, height : UInt32, pixel_format : Int32, alpha_mode : Int32, surface : UInt64) -> Int32 {
-  self.ptr.call5(3, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
+  self.0.call5(3, width.to_uint64(), height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), surface)
 }
 
 ///|
@@ -4212,7 +4220,7 @@ pub fn IDCompositionSurfaceFactory::create_surface_checked(self : IDCompositionS
 /// Creates a sparsely populated surface that can be associated with one or more visuals for composition. (IDCompositionSurfaceFactory.CreateVirtualSurface)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurfacefactory-createvirtualsurface>
 pub fn IDCompositionSurfaceFactory::create_virtual_surface(self : IDCompositionSurfaceFactory, initial_width : UInt32, initial_height : UInt32, pixel_format : Int32, alpha_mode : Int32, virtual_surface : UInt64) -> Int32 {
-  self.ptr.call5(4, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
+  self.0.call5(4, initial_width.to_uint64(), initial_height.to_uint64(), pixel_format.to_int64().reinterpret_as_uint64(), alpha_mode.to_int64().reinterpret_as_uint64(), virtual_surface)
 }
 
 ///|
@@ -4223,6 +4231,9 @@ pub fn IDCompositionSurfaceFactory::create_virtual_surface_checked(self : IDComp
   @Win32Runtime.check_hresult(self.create_virtual_surface(initial_width, initial_height, pixel_format, alpha_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IDCompositionVirtualSurface::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IDCompositionSurfaceFactory with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionTarget` = `{eacdd04c-117e-4e17-88f4-d1b12b0e3d89}`.
@@ -4246,21 +4257,19 @@ pub fn iid_id_composition_target() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionTarget` (inherits `IUnknown`).
 /// Represents a binding between a Microsoft DirectComposition visual tree and a destination on top of which the visual tree should be composed.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontarget>
-pub struct IDCompositionTarget {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionTarget(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionTarget` (no QueryInterface).
 pub fn IDCompositionTarget::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionTarget {
-  { ptr, }
+  IDCompositionTarget(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionTarget::from_raw(raw : UInt64) -> IDCompositionTarget? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionTarget(ptr))
     None => None
   }
 }
@@ -4268,19 +4277,19 @@ pub fn IDCompositionTarget::from_raw(raw : UInt64) -> IDCompositionTarget? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionTarget::as_com_ptr(self : IDCompositionTarget) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionTarget::raw_ptr(self : IDCompositionTarget) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionTarget::release(self : IDCompositionTarget) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4292,7 +4301,7 @@ pub fn IDCompositionTarget::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionTarget`.
 pub fn IDCompositionTarget::query(obj : @Win32Runtime.ComPtr) -> IDCompositionTarget raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionTarget::iid()) }
+  IDCompositionTarget(obj.query_interface(IDCompositionTarget::iid()))
 }
 
 ///|
@@ -4321,36 +4330,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionTarget with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionTarget with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionTarget with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionTarget::query_interface(self : IDCompositionTarget, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionTarget::cast(self : IDCompositionTarget) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTarget::query_as(self : IDCompositionTarget) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTarget::cast_as(self : IDCompositionTarget) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4358,13 +4367,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTarget::cast_as(self : IDC
 ///|
 /// vtable[0]: `IDCompositionTarget::QueryInterface`
 pub fn IDCompositionTarget::query_interface_v0(self : IDCompositionTarget, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionTarget::AddRef`
 pub fn IDCompositionTarget::add_ref(self : IDCompositionTarget) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionTarget::release()
@@ -4374,7 +4383,7 @@ pub fn IDCompositionTarget::add_ref(self : IDCompositionTarget) -> UInt32 {
 /// Sets a visual object as the new root object of a visual tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontarget-setroot>
 pub fn IDCompositionTarget::set_root(self : IDCompositionTarget, visual : UInt64) -> Int32 {
-  self.ptr.call1(3, visual)
+  self.0.call1(3, visual)
 }
 
 ///|
@@ -4383,6 +4392,9 @@ pub fn IDCompositionTarget::set_root_checked(self : IDCompositionTarget, visual 
   defer @Win32Runtime.keep_alive_com(visual.as_com_ptr())
   @Win32Runtime.check_hresult(self.set_root(visual.raw_ptr()))
 }
+
+///|
+pub extend IDCompositionTarget with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionTransform` = `{fd55faa7-37e0-4c20-95d2-9be45bc33f55}`.
@@ -4406,21 +4418,19 @@ pub fn iid_id_composition_transform() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionTransform` (inherits `IDCompositionTransform3D`).
 /// Represents a 2D transformation that can be used to modify the coordinate space of a visual subtree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontransform>
-pub struct IDCompositionTransform {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionTransform(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionTransform` (no QueryInterface).
 pub fn IDCompositionTransform::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionTransform {
-  { ptr, }
+  IDCompositionTransform(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionTransform::from_raw(raw : UInt64) -> IDCompositionTransform? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionTransform(ptr))
     None => None
   }
 }
@@ -4428,19 +4438,19 @@ pub fn IDCompositionTransform::from_raw(raw : UInt64) -> IDCompositionTransform?
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionTransform::as_com_ptr(self : IDCompositionTransform) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionTransform::raw_ptr(self : IDCompositionTransform) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionTransform::release(self : IDCompositionTransform) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4452,7 +4462,7 @@ pub fn IDCompositionTransform::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionTransform`.
 pub fn IDCompositionTransform::query(obj : @Win32Runtime.ComPtr) -> IDCompositionTransform raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionTransform::iid()) }
+  IDCompositionTransform(obj.query_interface(IDCompositionTransform::iid()))
 }
 
 ///|
@@ -4481,36 +4491,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionTransform with from_com_p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionTransform with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionTransform with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionTransform::query_interface(self : IDCompositionTransform, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionTransform::cast(self : IDCompositionTransform) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform::query_as(self : IDCompositionTransform) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform::cast_as(self : IDCompositionTransform) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4518,22 +4528,25 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform::cast_as(self : 
 ///|
 /// Upcast `IDCompositionTransform` to its base interface `IDCompositionTransform3D` (increments refcount).
 pub fn IDCompositionTransform::to_id_composition_transform3d(self : IDCompositionTransform) -> IDCompositionTransform3D {
-  IDCompositionTransform3D::from_com_ptr(self.ptr.clone())
+  IDCompositionTransform3D::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionTransform::QueryInterface`
 pub fn IDCompositionTransform::query_interface_v0(self : IDCompositionTransform, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionTransform::AddRef`
 pub fn IDCompositionTransform::add_ref(self : IDCompositionTransform) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionTransform::release()
+
+///|
+pub extend IDCompositionTransform with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionTransform3D` = `{71185722-246b-41f2-aad1-0443f7f4bfc2}`.
@@ -4557,21 +4570,19 @@ pub fn iid_id_composition_transform3d() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionTransform3D` (inherits `IDCompositionEffect`).
 /// Represents a 3D transformation effect that can be used to modify the rasterization of a visual subtree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontransform3d>
-pub struct IDCompositionTransform3D {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionTransform3D(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionTransform3D` (no QueryInterface).
 pub fn IDCompositionTransform3D::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionTransform3D {
-  { ptr, }
+  IDCompositionTransform3D(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionTransform3D::from_raw(raw : UInt64) -> IDCompositionTransform3D? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionTransform3D(ptr))
     None => None
   }
 }
@@ -4579,19 +4590,19 @@ pub fn IDCompositionTransform3D::from_raw(raw : UInt64) -> IDCompositionTransfor
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionTransform3D::as_com_ptr(self : IDCompositionTransform3D) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionTransform3D::raw_ptr(self : IDCompositionTransform3D) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionTransform3D::release(self : IDCompositionTransform3D) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4603,7 +4614,7 @@ pub fn IDCompositionTransform3D::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionTransform3D`.
 pub fn IDCompositionTransform3D::query(obj : @Win32Runtime.ComPtr) -> IDCompositionTransform3D raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionTransform3D::iid()) }
+  IDCompositionTransform3D(obj.query_interface(IDCompositionTransform3D::iid()))
 }
 
 ///|
@@ -4632,36 +4643,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionTransform3D with from_com
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionTransform3D with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionTransform3D with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionTransform3D::query_interface(self : IDCompositionTransform3D, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionTransform3D::cast(self : IDCompositionTransform3D) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform3D::query_as(self : IDCompositionTransform3D) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform3D::cast_as(self : IDCompositionTransform3D) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4669,22 +4680,25 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionTransform3D::cast_as(self 
 ///|
 /// Upcast `IDCompositionTransform3D` to its base interface `IDCompositionEffect` (increments refcount).
 pub fn IDCompositionTransform3D::to_id_composition_effect(self : IDCompositionTransform3D) -> IDCompositionEffect {
-  IDCompositionEffect::from_com_ptr(self.ptr.clone())
+  IDCompositionEffect::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionTransform3D::QueryInterface`
 pub fn IDCompositionTransform3D::query_interface_v0(self : IDCompositionTransform3D, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionTransform3D::AddRef`
 pub fn IDCompositionTransform3D::add_ref(self : IDCompositionTransform3D) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionTransform3D::release()
+
+///|
+pub extend IDCompositionTransform3D with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionVirtualSurface` = `{ae471c51-5f53-4a24-8d3e-d0c39c30b3f0}`.
@@ -4708,21 +4722,19 @@ pub fn iid_id_composition_virtual_surface() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionVirtualSurface` (inherits `IDCompositionSurface`).
 /// Represents a sparsely allocated bitmap that can be associated with a visual for composition in a visual tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvirtualsurface>
-pub struct IDCompositionVirtualSurface {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionVirtualSurface(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionVirtualSurface` (no QueryInterface).
 pub fn IDCompositionVirtualSurface::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionVirtualSurface {
-  { ptr, }
+  IDCompositionVirtualSurface(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionVirtualSurface::from_raw(raw : UInt64) -> IDCompositionVirtualSurface? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionVirtualSurface(ptr))
     None => None
   }
 }
@@ -4730,19 +4742,19 @@ pub fn IDCompositionVirtualSurface::from_raw(raw : UInt64) -> IDCompositionVirtu
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionVirtualSurface::as_com_ptr(self : IDCompositionVirtualSurface) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionVirtualSurface::raw_ptr(self : IDCompositionVirtualSurface) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionVirtualSurface::release(self : IDCompositionVirtualSurface) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4754,7 +4766,7 @@ pub fn IDCompositionVirtualSurface::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionVirtualSurface`.
 pub fn IDCompositionVirtualSurface::query(obj : @Win32Runtime.ComPtr) -> IDCompositionVirtualSurface raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionVirtualSurface::iid()) }
+  IDCompositionVirtualSurface(obj.query_interface(IDCompositionVirtualSurface::iid()))
 }
 
 ///|
@@ -4783,36 +4795,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionVirtualSurface with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionVirtualSurface with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVirtualSurface with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionVirtualSurface::query_interface(self : IDCompositionVirtualSurface, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVirtualSurface::cast(self : IDCompositionVirtualSurface) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVirtualSurface::query_as(self : IDCompositionVirtualSurface) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVirtualSurface::cast_as(self : IDCompositionVirtualSurface) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4820,19 +4832,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVirtualSurface::cast_as(se
 ///|
 /// Upcast `IDCompositionVirtualSurface` to its base interface `IDCompositionSurface` (increments refcount).
 pub fn IDCompositionVirtualSurface::to_id_composition_surface(self : IDCompositionVirtualSurface) -> IDCompositionSurface {
-  IDCompositionSurface::from_com_ptr(self.ptr.clone())
+  IDCompositionSurface::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionVirtualSurface::QueryInterface`
 pub fn IDCompositionVirtualSurface::query_interface_v0(self : IDCompositionVirtualSurface, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionVirtualSurface::AddRef`
 pub fn IDCompositionVirtualSurface::add_ref(self : IDCompositionVirtualSurface) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionVirtualSurface::release()
@@ -4840,7 +4852,7 @@ pub fn IDCompositionVirtualSurface::add_ref(self : IDCompositionVirtualSurface) 
 ///|
 /// vtable[3]: `IDCompositionVirtualSurface::BeginDraw`
 pub fn IDCompositionVirtualSurface::begin_draw(self : IDCompositionVirtualSurface, update_rect : UInt64, iid : UInt64, update_object : UInt64, update_offset : UInt64) -> Int32 {
-  self.ptr.call4(3, update_rect, iid, update_object, update_offset)
+  self.0.call4(3, update_rect, iid, update_object, update_offset)
 }
 
 ///|
@@ -4855,7 +4867,7 @@ pub fn IDCompositionVirtualSurface::begin_draw_checked(self : IDCompositionVirtu
 ///|
 /// vtable[4]: `IDCompositionVirtualSurface::EndDraw`
 pub fn IDCompositionVirtualSurface::end_draw(self : IDCompositionVirtualSurface) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -4867,7 +4879,7 @@ pub fn IDCompositionVirtualSurface::end_draw_checked(self : IDCompositionVirtual
 ///|
 /// vtable[5]: `IDCompositionVirtualSurface::SuspendDraw`
 pub fn IDCompositionVirtualSurface::suspend_draw(self : IDCompositionVirtualSurface) -> Int32 {
-  self.ptr.call0(5)
+  self.0.call0(5)
 }
 
 ///|
@@ -4879,7 +4891,7 @@ pub fn IDCompositionVirtualSurface::suspend_draw_checked(self : IDCompositionVir
 ///|
 /// vtable[6]: `IDCompositionVirtualSurface::ResumeDraw`
 pub fn IDCompositionVirtualSurface::resume_draw(self : IDCompositionVirtualSurface) -> Int32 {
-  self.ptr.call0(6)
+  self.0.call0(6)
 }
 
 ///|
@@ -4891,7 +4903,7 @@ pub fn IDCompositionVirtualSurface::resume_draw_checked(self : IDCompositionVirt
 ///|
 /// vtable[7]: `IDCompositionVirtualSurface::Scroll`
 pub fn IDCompositionVirtualSurface::scroll(self : IDCompositionVirtualSurface, scroll_rect : UInt64, clip_rect : UInt64, offset_x : Int32, offset_y : Int32) -> Int32 {
-  self.ptr.call4(7, scroll_rect, clip_rect, offset_x.to_int64().reinterpret_as_uint64(), offset_y.to_int64().reinterpret_as_uint64())
+  self.0.call4(7, scroll_rect, clip_rect, offset_x.to_int64().reinterpret_as_uint64(), offset_y.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -4905,7 +4917,7 @@ pub fn IDCompositionVirtualSurface::scroll_checked(self : IDCompositionVirtualSu
 /// Changes the logical size of this virtual surface object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvirtualsurface-resize>
 pub fn IDCompositionVirtualSurface::resize(self : IDCompositionVirtualSurface, width : UInt32, height : UInt32) -> Int32 {
-  self.ptr.call2(8, width.to_uint64(), height.to_uint64())
+  self.0.call2(8, width.to_uint64(), height.to_uint64())
 }
 
 ///|
@@ -4919,7 +4931,7 @@ pub fn IDCompositionVirtualSurface::resize_checked(self : IDCompositionVirtualSu
 /// Discards pixels that fall outside of the specified trim rectangles.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvirtualsurface-trim>
 pub fn IDCompositionVirtualSurface::trim(self : IDCompositionVirtualSurface, rectangles : UInt64, count : UInt32) -> Int32 {
-  self.ptr.call2(9, rectangles, count.to_uint64())
+  self.0.call2(9, rectangles, count.to_uint64())
 }
 
 ///|
@@ -4927,6 +4939,9 @@ pub fn IDCompositionVirtualSurface::trim(self : IDCompositionVirtualSurface, rec
 pub fn IDCompositionVirtualSurface::trim_checked(self : IDCompositionVirtualSurface, rectangles : UInt64, count : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.trim(rectangles, count))
 }
+
+///|
+pub extend IDCompositionVirtualSurface with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionVisual` = `{4d93059d-097b-4651-9a60-f0f25116e2f3}`.
@@ -4950,21 +4965,19 @@ pub fn iid_id_composition_visual() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionVisual` (inherits `IUnknown`).
 /// Represents a Microsoft DirectComposition visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisual>
-pub struct IDCompositionVisual {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionVisual(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionVisual` (no QueryInterface).
 pub fn IDCompositionVisual::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionVisual {
-  { ptr, }
+  IDCompositionVisual(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionVisual::from_raw(raw : UInt64) -> IDCompositionVisual? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionVisual(ptr))
     None => None
   }
 }
@@ -4972,19 +4985,19 @@ pub fn IDCompositionVisual::from_raw(raw : UInt64) -> IDCompositionVisual? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionVisual::as_com_ptr(self : IDCompositionVisual) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionVisual::raw_ptr(self : IDCompositionVisual) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionVisual::release(self : IDCompositionVisual) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4996,7 +5009,7 @@ pub fn IDCompositionVisual::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionVisual`.
 pub fn IDCompositionVisual::query(obj : @Win32Runtime.ComPtr) -> IDCompositionVisual raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionVisual::iid()) }
+  IDCompositionVisual(obj.query_interface(IDCompositionVisual::iid()))
 }
 
 ///|
@@ -5025,36 +5038,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionVisual with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionVisual with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionVisual::query_interface(self : IDCompositionVisual, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual::cast(self : IDCompositionVisual) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual::query_as(self : IDCompositionVisual) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual::cast_as(self : IDCompositionVisual) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5062,13 +5075,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual::cast_as(self : IDC
 ///|
 /// vtable[0]: `IDCompositionVisual::QueryInterface`
 pub fn IDCompositionVisual::query_interface_v0(self : IDCompositionVisual, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionVisual::AddRef`
 pub fn IDCompositionVisual::add_ref(self : IDCompositionVisual) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionVisual::release()
@@ -5078,7 +5091,7 @@ pub fn IDCompositionVisual::add_ref(self : IDCompositionVisual) -> UInt32 {
 /// Changes the value of the OffsetX property of this visual. (overload 2/2)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsetx(idcompositionanimation)>
 pub fn IDCompositionVisual::set_offset_x(self : IDCompositionVisual, animation : UInt64) -> Int32 {
-  self.ptr.call1(3, animation)
+  self.0.call1(3, animation)
 }
 
 ///|
@@ -5092,7 +5105,7 @@ pub fn IDCompositionVisual::set_offset_x_checked(self : IDCompositionVisual, ani
 /// Changes the value of the OffsetX property of this visual. (overload 2/2)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsetx(idcompositionanimation)>
 pub fn IDCompositionVisual::set_offset_x_v4(self : IDCompositionVisual, offset_x : Float) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f32_arg(offset_x), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f32_arg(offset_x), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -5106,7 +5119,7 @@ pub fn IDCompositionVisual::set_offset_x_v4_checked(self : IDCompositionVisual, 
 /// Animates the value of the OffsetY property of this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsety(idcompositionanimation)>
 pub fn IDCompositionVisual::set_offset_y(self : IDCompositionVisual, animation : UInt64) -> Int32 {
-  self.ptr.call1(5, animation)
+  self.0.call1(5, animation)
 }
 
 ///|
@@ -5120,7 +5133,7 @@ pub fn IDCompositionVisual::set_offset_y_checked(self : IDCompositionVisual, ani
 /// Animates the value of the OffsetY property of this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsety(idcompositionanimation)>
 pub fn IDCompositionVisual::set_offset_y_v6(self : IDCompositionVisual, offset_y : Float) -> Int32 {
-  self.ptr.callf_i64(6, @Win32Runtime.f32_arg(offset_y), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(6, @Win32Runtime.f32_arg(offset_y), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -5134,7 +5147,7 @@ pub fn IDCompositionVisual::set_offset_y_v6_checked(self : IDCompositionVisual, 
 /// Sets the Transform property of this visual to the specified 3-by-2 transform matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-settransform(constd2d_matrix_3x2_f_)>
 pub fn IDCompositionVisual::set_transform(self : IDCompositionVisual, transform : UInt64) -> Int32 {
-  self.ptr.call1(7, transform)
+  self.0.call1(7, transform)
 }
 
 ///|
@@ -5149,7 +5162,7 @@ pub fn IDCompositionVisual::set_transform_checked(self : IDCompositionVisual, tr
 /// Sets the Transform property of this visual to the specified 3-by-2 transform matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-settransform(constd2d_matrix_3x2_f_)>
 pub fn IDCompositionVisual::set_transform_v8(self : IDCompositionVisual, matrix : UInt64) -> Int32 {
-  self.ptr.call1(8, matrix)
+  self.0.call1(8, matrix)
 }
 
 ///|
@@ -5163,7 +5176,7 @@ pub fn IDCompositionVisual::set_transform_v8_checked(self : IDCompositionVisual,
 /// Sets the TransformParent property of this visual. The TransformParent property establishes the coordinate system relative to which this visual is composed.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-settransformparent>
 pub fn IDCompositionVisual::set_transform_parent(self : IDCompositionVisual, visual : UInt64) -> Int32 {
-  self.ptr.call1(9, visual)
+  self.0.call1(9, visual)
 }
 
 ///|
@@ -5178,7 +5191,7 @@ pub fn IDCompositionVisual::set_transform_parent_checked(self : IDCompositionVis
 /// Sets the Effect property of this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-seteffect>
 pub fn IDCompositionVisual::set_effect(self : IDCompositionVisual, effect : UInt64) -> Int32 {
-  self.ptr.call1(10, effect)
+  self.0.call1(10, effect)
 }
 
 ///|
@@ -5193,7 +5206,7 @@ pub fn IDCompositionVisual::set_effect_checked(self : IDCompositionVisual, effec
 /// Sets the BitmapInterpolationMode property, which specifies the mode for Microsoft DirectComposition to use when interpolating pixels from bitmaps that are not axis-aligned or drawn exactly at scale.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setbitmapinterpolationmode>
 pub fn IDCompositionVisual::set_bitmap_interpolation_mode(self : IDCompositionVisual, interpolation_mode : Int32) -> Int32 {
-  self.ptr.call1(11, interpolation_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(11, interpolation_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5207,7 +5220,7 @@ pub fn IDCompositionVisual::set_bitmap_interpolation_mode_checked(self : IDCompo
 /// Sets the BorderMode property, which specifies how to compose the edges of bitmaps and clips associated with this visual, or with visuals in the subtree rooted at this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setbordermode>
 pub fn IDCompositionVisual::set_border_mode(self : IDCompositionVisual, border_mode : Int32) -> Int32 {
-  self.ptr.call1(12, border_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(12, border_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5221,7 +5234,7 @@ pub fn IDCompositionVisual::set_border_mode_checked(self : IDCompositionVisual, 
 /// Sets the Clip property of this visual to the specified rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setclip(constd2d_rect_f_)>
 pub fn IDCompositionVisual::set_clip(self : IDCompositionVisual, clip : UInt64) -> Int32 {
-  self.ptr.call1(13, clip)
+  self.0.call1(13, clip)
 }
 
 ///|
@@ -5236,7 +5249,7 @@ pub fn IDCompositionVisual::set_clip_checked(self : IDCompositionVisual, clip : 
 /// Sets the Clip property of this visual to the specified rectangle.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setclip(constd2d_rect_f_)>
 pub fn IDCompositionVisual::set_clip_v14(self : IDCompositionVisual, rect : UInt64) -> Int32 {
-  self.ptr.call1(14, rect)
+  self.0.call1(14, rect)
 }
 
 ///|
@@ -5250,7 +5263,7 @@ pub fn IDCompositionVisual::set_clip_v14_checked(self : IDCompositionVisual, rec
 /// Sets the Content property of this visual to the specified bitmap or window wrapper.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setcontent>
 pub fn IDCompositionVisual::set_content(self : IDCompositionVisual, content : UInt64) -> Int32 {
-  self.ptr.call1(15, content)
+  self.0.call1(15, content)
 }
 
 ///|
@@ -5264,7 +5277,7 @@ pub fn IDCompositionVisual::set_content_checked(self : IDCompositionVisual, cont
 /// Adds a new child visual to the children list of this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-addvisual>
 pub fn IDCompositionVisual::add_visual(self : IDCompositionVisual, visual : UInt64, insert_above : Int32, reference_visual : UInt64) -> Int32 {
-  self.ptr.call3(16, visual, insert_above.to_int64().reinterpret_as_uint64(), reference_visual)
+  self.0.call3(16, visual, insert_above.to_int64().reinterpret_as_uint64(), reference_visual)
 }
 
 ///|
@@ -5280,7 +5293,7 @@ pub fn IDCompositionVisual::add_visual_checked(self : IDCompositionVisual, visua
 /// Removes a child visual from the children list of this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-removevisual>
 pub fn IDCompositionVisual::remove_visual(self : IDCompositionVisual, visual : UInt64) -> Int32 {
-  self.ptr.call1(17, visual)
+  self.0.call1(17, visual)
 }
 
 ///|
@@ -5295,7 +5308,7 @@ pub fn IDCompositionVisual::remove_visual_checked(self : IDCompositionVisual, vi
 /// Removes all visuals from the children list of this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-removeallvisuals>
 pub fn IDCompositionVisual::remove_all_visuals(self : IDCompositionVisual) -> Int32 {
-  self.ptr.call0(18)
+  self.0.call0(18)
 }
 
 ///|
@@ -5309,7 +5322,7 @@ pub fn IDCompositionVisual::remove_all_visuals_checked(self : IDCompositionVisua
 /// Sets the blending mode for this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setcompositemode>
 pub fn IDCompositionVisual::set_composite_mode(self : IDCompositionVisual, composite_mode : Int32) -> Int32 {
-  self.ptr.call1(19, composite_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(19, composite_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5317,6 +5330,9 @@ pub fn IDCompositionVisual::set_composite_mode(self : IDCompositionVisual, compo
 pub fn IDCompositionVisual::set_composite_mode_checked(self : IDCompositionVisual, composite_mode : Int32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_composite_mode(composite_mode))
 }
+
+///|
+pub extend IDCompositionVisual with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionVisual2` = `{e8de1639-4331-4b26-bc5f-6a321d347a85}`.
@@ -5340,21 +5356,19 @@ pub fn iid_id_composition_visual2() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionVisual2` (inherits `IDCompositionVisual`).
 /// Represents one DirectComposition visual in a visual tree. (IDCompositionVisual2)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisual2>
-pub struct IDCompositionVisual2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionVisual2(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionVisual2` (no QueryInterface).
 pub fn IDCompositionVisual2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionVisual2 {
-  { ptr, }
+  IDCompositionVisual2(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionVisual2::from_raw(raw : UInt64) -> IDCompositionVisual2? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionVisual2(ptr))
     None => None
   }
 }
@@ -5362,19 +5376,19 @@ pub fn IDCompositionVisual2::from_raw(raw : UInt64) -> IDCompositionVisual2? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionVisual2::as_com_ptr(self : IDCompositionVisual2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionVisual2::raw_ptr(self : IDCompositionVisual2) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionVisual2::release(self : IDCompositionVisual2) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -5386,7 +5400,7 @@ pub fn IDCompositionVisual2::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionVisual2`.
 pub fn IDCompositionVisual2::query(obj : @Win32Runtime.ComPtr) -> IDCompositionVisual2 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionVisual2::iid()) }
+  IDCompositionVisual2(obj.query_interface(IDCompositionVisual2::iid()))
 }
 
 ///|
@@ -5415,36 +5429,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionVisual2 with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionVisual2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionVisual2::query_interface(self : IDCompositionVisual2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual2::cast(self : IDCompositionVisual2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual2::query_as(self : IDCompositionVisual2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual2::cast_as(self : IDCompositionVisual2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5452,19 +5466,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual2::cast_as(self : ID
 ///|
 /// Upcast `IDCompositionVisual2` to its base interface `IDCompositionVisual` (increments refcount).
 pub fn IDCompositionVisual2::to_id_composition_visual(self : IDCompositionVisual2) -> IDCompositionVisual {
-  IDCompositionVisual::from_com_ptr(self.ptr.clone())
+  IDCompositionVisual::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IDCompositionVisual2::QueryInterface`
 pub fn IDCompositionVisual2::query_interface_v0(self : IDCompositionVisual2, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionVisual2::AddRef`
 pub fn IDCompositionVisual2::add_ref(self : IDCompositionVisual2) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionVisual2::release()
@@ -5472,7 +5486,7 @@ pub fn IDCompositionVisual2::add_ref(self : IDCompositionVisual2) -> UInt32 {
 ///|
 /// vtable[3]: `IDCompositionVisual2::SetOffsetX`
 pub fn IDCompositionVisual2::set_offset_x(self : IDCompositionVisual2, animation : UInt64) -> Int32 {
-  self.ptr.call1(3, animation)
+  self.0.call1(3, animation)
 }
 
 ///|
@@ -5484,7 +5498,7 @@ pub fn IDCompositionVisual2::set_offset_x_checked(self : IDCompositionVisual2, a
 ///|
 /// vtable[4]: `IDCompositionVisual2::SetOffsetX`
 pub fn IDCompositionVisual2::set_offset_x_v4(self : IDCompositionVisual2, offset_x : Float) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f32_arg(offset_x), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f32_arg(offset_x), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -5496,7 +5510,7 @@ pub fn IDCompositionVisual2::set_offset_x_v4_checked(self : IDCompositionVisual2
 ///|
 /// vtable[5]: `IDCompositionVisual2::SetOffsetY`
 pub fn IDCompositionVisual2::set_offset_y(self : IDCompositionVisual2, animation : UInt64) -> Int32 {
-  self.ptr.call1(5, animation)
+  self.0.call1(5, animation)
 }
 
 ///|
@@ -5508,7 +5522,7 @@ pub fn IDCompositionVisual2::set_offset_y_checked(self : IDCompositionVisual2, a
 ///|
 /// vtable[6]: `IDCompositionVisual2::SetOffsetY`
 pub fn IDCompositionVisual2::set_offset_y_v6(self : IDCompositionVisual2, offset_y : Float) -> Int32 {
-  self.ptr.callf_i64(6, @Win32Runtime.f32_arg(offset_y), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(6, @Win32Runtime.f32_arg(offset_y), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -5520,7 +5534,7 @@ pub fn IDCompositionVisual2::set_offset_y_v6_checked(self : IDCompositionVisual2
 ///|
 /// vtable[7]: `IDCompositionVisual2::SetTransform`
 pub fn IDCompositionVisual2::set_transform(self : IDCompositionVisual2, transform : UInt64) -> Int32 {
-  self.ptr.call1(7, transform)
+  self.0.call1(7, transform)
 }
 
 ///|
@@ -5533,7 +5547,7 @@ pub fn IDCompositionVisual2::set_transform_checked(self : IDCompositionVisual2, 
 ///|
 /// vtable[8]: `IDCompositionVisual2::SetTransform`
 pub fn IDCompositionVisual2::set_transform_v8(self : IDCompositionVisual2, matrix : UInt64) -> Int32 {
-  self.ptr.call1(8, matrix)
+  self.0.call1(8, matrix)
 }
 
 ///|
@@ -5545,7 +5559,7 @@ pub fn IDCompositionVisual2::set_transform_v8_checked(self : IDCompositionVisual
 ///|
 /// vtable[9]: `IDCompositionVisual2::SetTransformParent`
 pub fn IDCompositionVisual2::set_transform_parent(self : IDCompositionVisual2, visual : UInt64) -> Int32 {
-  self.ptr.call1(9, visual)
+  self.0.call1(9, visual)
 }
 
 ///|
@@ -5558,7 +5572,7 @@ pub fn IDCompositionVisual2::set_transform_parent_checked(self : IDCompositionVi
 ///|
 /// vtable[10]: `IDCompositionVisual2::SetEffect`
 pub fn IDCompositionVisual2::set_effect(self : IDCompositionVisual2, effect : UInt64) -> Int32 {
-  self.ptr.call1(10, effect)
+  self.0.call1(10, effect)
 }
 
 ///|
@@ -5571,7 +5585,7 @@ pub fn IDCompositionVisual2::set_effect_checked(self : IDCompositionVisual2, eff
 ///|
 /// vtable[11]: `IDCompositionVisual2::SetBitmapInterpolationMode`
 pub fn IDCompositionVisual2::set_bitmap_interpolation_mode(self : IDCompositionVisual2, interpolation_mode : Int32) -> Int32 {
-  self.ptr.call1(11, interpolation_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(11, interpolation_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5583,7 +5597,7 @@ pub fn IDCompositionVisual2::set_bitmap_interpolation_mode_checked(self : IDComp
 ///|
 /// vtable[12]: `IDCompositionVisual2::SetBorderMode`
 pub fn IDCompositionVisual2::set_border_mode(self : IDCompositionVisual2, border_mode : Int32) -> Int32 {
-  self.ptr.call1(12, border_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(12, border_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5595,7 +5609,7 @@ pub fn IDCompositionVisual2::set_border_mode_checked(self : IDCompositionVisual2
 ///|
 /// vtable[13]: `IDCompositionVisual2::SetClip`
 pub fn IDCompositionVisual2::set_clip(self : IDCompositionVisual2, clip : UInt64) -> Int32 {
-  self.ptr.call1(13, clip)
+  self.0.call1(13, clip)
 }
 
 ///|
@@ -5608,7 +5622,7 @@ pub fn IDCompositionVisual2::set_clip_checked(self : IDCompositionVisual2, clip 
 ///|
 /// vtable[14]: `IDCompositionVisual2::SetClip`
 pub fn IDCompositionVisual2::set_clip_v14(self : IDCompositionVisual2, rect : UInt64) -> Int32 {
-  self.ptr.call1(14, rect)
+  self.0.call1(14, rect)
 }
 
 ///|
@@ -5620,7 +5634,7 @@ pub fn IDCompositionVisual2::set_clip_v14_checked(self : IDCompositionVisual2, r
 ///|
 /// vtable[15]: `IDCompositionVisual2::SetContent`
 pub fn IDCompositionVisual2::set_content(self : IDCompositionVisual2, content : UInt64) -> Int32 {
-  self.ptr.call1(15, content)
+  self.0.call1(15, content)
 }
 
 ///|
@@ -5632,7 +5646,7 @@ pub fn IDCompositionVisual2::set_content_checked(self : IDCompositionVisual2, co
 ///|
 /// vtable[16]: `IDCompositionVisual2::AddVisual`
 pub fn IDCompositionVisual2::add_visual(self : IDCompositionVisual2, visual : UInt64, insert_above : Int32, reference_visual : UInt64) -> Int32 {
-  self.ptr.call3(16, visual, insert_above.to_int64().reinterpret_as_uint64(), reference_visual)
+  self.0.call3(16, visual, insert_above.to_int64().reinterpret_as_uint64(), reference_visual)
 }
 
 ///|
@@ -5646,7 +5660,7 @@ pub fn IDCompositionVisual2::add_visual_checked(self : IDCompositionVisual2, vis
 ///|
 /// vtable[17]: `IDCompositionVisual2::RemoveVisual`
 pub fn IDCompositionVisual2::remove_visual(self : IDCompositionVisual2, visual : UInt64) -> Int32 {
-  self.ptr.call1(17, visual)
+  self.0.call1(17, visual)
 }
 
 ///|
@@ -5659,7 +5673,7 @@ pub fn IDCompositionVisual2::remove_visual_checked(self : IDCompositionVisual2, 
 ///|
 /// vtable[18]: `IDCompositionVisual2::RemoveAllVisuals`
 pub fn IDCompositionVisual2::remove_all_visuals(self : IDCompositionVisual2) -> Int32 {
-  self.ptr.call0(18)
+  self.0.call0(18)
 }
 
 ///|
@@ -5671,7 +5685,7 @@ pub fn IDCompositionVisual2::remove_all_visuals_checked(self : IDCompositionVisu
 ///|
 /// vtable[19]: `IDCompositionVisual2::SetCompositeMode`
 pub fn IDCompositionVisual2::set_composite_mode(self : IDCompositionVisual2, composite_mode : Int32) -> Int32 {
-  self.ptr.call1(19, composite_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(19, composite_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5685,7 +5699,7 @@ pub fn IDCompositionVisual2::set_composite_mode_checked(self : IDCompositionVisu
 /// Sets the opacity mode for this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual2-setopacitymode>
 pub fn IDCompositionVisual2::set_opacity_mode(self : IDCompositionVisual2, mode : Int32) -> Int32 {
-  self.ptr.call1(20, mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(20, mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5699,7 +5713,7 @@ pub fn IDCompositionVisual2::set_opacity_mode_checked(self : IDCompositionVisual
 /// Specifies whether or not surfaces that have 3D transformations applied to them should be displayed when facing away from the observer.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual2-setbackfacevisibility>
 pub fn IDCompositionVisual2::set_back_face_visibility(self : IDCompositionVisual2, visibility : Int32) -> Int32 {
-  self.ptr.call1(21, visibility.to_int64().reinterpret_as_uint64())
+  self.0.call1(21, visibility.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5707,6 +5721,9 @@ pub fn IDCompositionVisual2::set_back_face_visibility(self : IDCompositionVisual
 pub fn IDCompositionVisual2::set_back_face_visibility_checked(self : IDCompositionVisual2, visibility : Int32) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_back_face_visibility(visibility))
 }
+
+///|
+pub extend IDCompositionVisual2 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IDCompositionVisual3` = `{2775f462-b6c1-4015-b0be-b3e7d6a4976d}`.
@@ -5730,21 +5747,19 @@ pub fn iid_id_composition_visual3() -> @Win32Runtime.Guid {
 /// COM interface `IDCompositionVisual3` (inherits `IDCompositionVisualDebug`).
 /// Represents one DirectComposition visual in a visual tree. (IDCompositionVisual3)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisual3>
-pub struct IDCompositionVisual3 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IDCompositionVisual3(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IDCompositionVisual3` (no QueryInterface).
 pub fn IDCompositionVisual3::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IDCompositionVisual3 {
-  { ptr, }
+  IDCompositionVisual3(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IDCompositionVisual3::from_raw(raw : UInt64) -> IDCompositionVisual3? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IDCompositionVisual3(ptr))
     None => None
   }
 }
@@ -5752,19 +5767,19 @@ pub fn IDCompositionVisual3::from_raw(raw : UInt64) -> IDCompositionVisual3? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IDCompositionVisual3::as_com_ptr(self : IDCompositionVisual3) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IDCompositionVisual3::raw_ptr(self : IDCompositionVisual3) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IDCompositionVisual3::release(self : IDCompositionVisual3) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -5776,7 +5791,7 @@ pub fn IDCompositionVisual3::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IDCompositionVisual3`.
 pub fn IDCompositionVisual3::query(obj : @Win32Runtime.ComPtr) -> IDCompositionVisual3 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IDCompositionVisual3::iid()) }
+  IDCompositionVisual3(obj.query_interface(IDCompositionVisual3::iid()))
 }
 
 ///|
@@ -5805,36 +5820,36 @@ pub impl @Win32Runtime.IsComInterface for IDCompositionVisual3 with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IDCompositionVisual3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IDCompositionVisual3 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IDCompositionVisual3::query_interface(self : IDCompositionVisual3, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IDCompositionVisual3::cast(self : IDCompositionVisual3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual3::query_as(self : IDCompositionVisual3) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual3::cast_as(self : IDCompositionVisual3) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5842,13 +5857,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IDCompositionVisual3::cast_as(self : ID
 ///|
 /// vtable[0]: `IDCompositionVisual3::QueryInterface`
 pub fn IDCompositionVisual3::query_interface_v0(self : IDCompositionVisual3, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IDCompositionVisual3::AddRef`
 pub fn IDCompositionVisual3::add_ref(self : IDCompositionVisual3) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IDCompositionVisual3::release()
@@ -5856,7 +5871,7 @@ pub fn IDCompositionVisual3::add_ref(self : IDCompositionVisual3) -> UInt32 {
 ///|
 /// vtable[3]: `IDCompositionVisual3::SetOffsetX`
 pub fn IDCompositionVisual3::set_offset_x(self : IDCompositionVisual3, animation : UInt64) -> Int32 {
-  self.ptr.call1(3, animation)
+  self.0.call1(3, animation)
 }
 
 ///|
@@ -5868,7 +5883,7 @@ pub fn IDCompositionVisual3::set_offset_x_checked(self : IDCompositionVisual3, a
 ///|
 /// vtable[4]: `IDCompositionVisual3::SetOffsetX`
 pub fn IDCompositionVisual3::set_offset_x_v4(self : IDCompositionVisual3, offset_x : Float) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f32_arg(offset_x), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f32_arg(offset_x), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -5880,7 +5895,7 @@ pub fn IDCompositionVisual3::set_offset_x_v4_checked(self : IDCompositionVisual3
 ///|
 /// vtable[5]: `IDCompositionVisual3::SetOffsetY`
 pub fn IDCompositionVisual3::set_offset_y(self : IDCompositionVisual3, animation : UInt64) -> Int32 {
-  self.ptr.call1(5, animation)
+  self.0.call1(5, animation)
 }
 
 ///|
@@ -5892,7 +5907,7 @@ pub fn IDCompositionVisual3::set_offset_y_checked(self : IDCompositionVisual3, a
 ///|
 /// vtable[6]: `IDCompositionVisual3::SetOffsetY`
 pub fn IDCompositionVisual3::set_offset_y_v6(self : IDCompositionVisual3, offset_y : Float) -> Int32 {
-  self.ptr.callf_i64(6, @Win32Runtime.f32_arg(offset_y), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(6, @Win32Runtime.f32_arg(offset_y), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -5906,7 +5921,7 @@ pub fn IDCompositionVisual3::set_offset_y_v6_checked(self : IDCompositionVisual3
 /// Sets the Transform property of this visual to the specified 4-by-4 transform matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-settransform(constd2d_matrix_4x4_f_)>
 pub fn IDCompositionVisual3::set_transform(self : IDCompositionVisual3, transform : UInt64) -> Int32 {
-  self.ptr.call1(7, transform)
+  self.0.call1(7, transform)
 }
 
 ///|
@@ -5921,7 +5936,7 @@ pub fn IDCompositionVisual3::set_transform_checked(self : IDCompositionVisual3, 
 /// Sets the Transform property of this visual to the specified 4-by-4 transform matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-settransform(constd2d_matrix_4x4_f_)>
 pub fn IDCompositionVisual3::set_transform_v8(self : IDCompositionVisual3, matrix : UInt64) -> Int32 {
-  self.ptr.call1(8, matrix)
+  self.0.call1(8, matrix)
 }
 
 ///|
@@ -5933,7 +5948,7 @@ pub fn IDCompositionVisual3::set_transform_v8_checked(self : IDCompositionVisual
 ///|
 /// vtable[9]: `IDCompositionVisual3::SetTransformParent`
 pub fn IDCompositionVisual3::set_transform_parent(self : IDCompositionVisual3, visual : UInt64) -> Int32 {
-  self.ptr.call1(9, visual)
+  self.0.call1(9, visual)
 }
 
 ///|
@@ -5946,7 +5961,7 @@ pub fn IDCompositionVisual3::set_transform_parent_checked(self : IDCompositionVi
 ///|
 /// vtable[10]: `IDCompositionVisual3::SetEffect`
 pub fn IDCompositionVisual3::set_effect(self : IDCompositionVisual3, effect : UInt64) -> Int32 {
-  self.ptr.call1(10, effect)
+  self.0.call1(10, effect)
 }
 
 ///|
@@ -5959,7 +5974,7 @@ pub fn IDCompositionVisual3::set_effect_checked(self : IDCompositionVisual3, eff
 ///|
 /// vtable[11]: `IDCompositionVisual3::SetBitmapInterpolationMode`
 pub fn IDCompositionVisual3::set_bitmap_interpolation_mode(self : IDCompositionVisual3, interpolation_mode : Int32) -> Int32 {
-  self.ptr.call1(11, interpolation_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(11, interpolation_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5971,7 +5986,7 @@ pub fn IDCompositionVisual3::set_bitmap_interpolation_mode_checked(self : IDComp
 ///|
 /// vtable[12]: `IDCompositionVisual3::SetBorderMode`
 pub fn IDCompositionVisual3::set_border_mode(self : IDCompositionVisual3, border_mode : Int32) -> Int32 {
-  self.ptr.call1(12, border_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(12, border_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5983,7 +5998,7 @@ pub fn IDCompositionVisual3::set_border_mode_checked(self : IDCompositionVisual3
 ///|
 /// vtable[13]: `IDCompositionVisual3::SetClip`
 pub fn IDCompositionVisual3::set_clip(self : IDCompositionVisual3, clip : UInt64) -> Int32 {
-  self.ptr.call1(13, clip)
+  self.0.call1(13, clip)
 }
 
 ///|
@@ -5996,7 +6011,7 @@ pub fn IDCompositionVisual3::set_clip_checked(self : IDCompositionVisual3, clip 
 ///|
 /// vtable[14]: `IDCompositionVisual3::SetClip`
 pub fn IDCompositionVisual3::set_clip_v14(self : IDCompositionVisual3, rect : UInt64) -> Int32 {
-  self.ptr.call1(14, rect)
+  self.0.call1(14, rect)
 }
 
 ///|
@@ -6008,7 +6023,7 @@ pub fn IDCompositionVisual3::set_clip_v14_checked(self : IDCompositionVisual3, r
 ///|
 /// vtable[15]: `IDCompositionVisual3::SetContent`
 pub fn IDCompositionVisual3::set_content(self : IDCompositionVisual3, content : UInt64) -> Int32 {
-  self.ptr.call1(15, content)
+  self.0.call1(15, content)
 }
 
 ///|
@@ -6020,7 +6035,7 @@ pub fn IDCompositionVisual3::set_content_checked(self : IDCompositionVisual3, co
 ///|
 /// vtable[16]: `IDCompositionVisual3::AddVisual`
 pub fn IDCompositionVisual3::add_visual(self : IDCompositionVisual3, visual : UInt64, insert_above : Int32, reference_visual : UInt64) -> Int32 {
-  self.ptr.call3(16, visual, insert_above.to_int64().reinterpret_as_uint64(), reference_visual)
+  self.0.call3(16, visual, insert_above.to_int64().reinterpret_as_uint64(), reference_visual)
 }
 
 ///|
@@ -6034,7 +6049,7 @@ pub fn IDCompositionVisual3::add_visual_checked(self : IDCompositionVisual3, vis
 ///|
 /// vtable[17]: `IDCompositionVisual3::RemoveVisual`
 pub fn IDCompositionVisual3::remove_visual(self : IDCompositionVisual3, visual : UInt64) -> Int32 {
-  self.ptr.call1(17, visual)
+  self.0.call1(17, visual)
 }
 
 ///|
@@ -6047,7 +6062,7 @@ pub fn IDCompositionVisual3::remove_visual_checked(self : IDCompositionVisual3, 
 ///|
 /// vtable[18]: `IDCompositionVisual3::RemoveAllVisuals`
 pub fn IDCompositionVisual3::remove_all_visuals(self : IDCompositionVisual3) -> Int32 {
-  self.ptr.call0(18)
+  self.0.call0(18)
 }
 
 ///|
@@ -6059,7 +6074,7 @@ pub fn IDCompositionVisual3::remove_all_visuals_checked(self : IDCompositionVisu
 ///|
 /// vtable[19]: `IDCompositionVisual3::SetCompositeMode`
 pub fn IDCompositionVisual3::set_composite_mode(self : IDCompositionVisual3, composite_mode : Int32) -> Int32 {
-  self.ptr.call1(19, composite_mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(19, composite_mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -6071,7 +6086,7 @@ pub fn IDCompositionVisual3::set_composite_mode_checked(self : IDCompositionVisu
 ///|
 /// vtable[20]: `IDCompositionVisual3::SetOpacityMode`
 pub fn IDCompositionVisual3::set_opacity_mode(self : IDCompositionVisual3, mode : Int32) -> Int32 {
-  self.ptr.call1(20, mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(20, mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -6083,7 +6098,7 @@ pub fn IDCompositionVisual3::set_opacity_mode_checked(self : IDCompositionVisual
 ///|
 /// vtable[21]: `IDCompositionVisual3::SetBackFaceVisibility`
 pub fn IDCompositionVisual3::set_back_face_visibility(self : IDCompositionVisual3, visibility : Int32) -> Int32 {
-  self.ptr.call1(21, visibility.to_int64().reinterpret_as_uint64())
+  self.0.call1(21, visibility.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -6095,7 +6110,7 @@ pub fn IDCompositionVisual3::set_back_face_visibility_checked(self : IDCompositi
 ///|
 /// vtable[22]: `IDCompositionVisual3::EnableHeatMap`
 pub fn IDCompositionVisual3::enable_heat_map(self : IDCompositionVisual3, color : UInt64) -> Int32 {
-  self.ptr.call1(22, color)
+  self.0.call1(22, color)
 }
 
 ///|
@@ -6107,7 +6122,7 @@ pub fn IDCompositionVisual3::enable_heat_map_checked(self : IDCompositionVisual3
 ///|
 /// vtable[23]: `IDCompositionVisual3::DisableHeatMap`
 pub fn IDCompositionVisual3::disable_heat_map(self : IDCompositionVisual3) -> Int32 {
-  self.ptr.call0(23)
+  self.0.call0(23)
 }
 
 ///|
@@ -6119,7 +6134,7 @@ pub fn IDCompositionVisual3::disable_heat_map_checked(self : IDCompositionVisual
 ///|
 /// vtable[24]: `IDCompositionVisual3::EnableRedrawRegions`
 pub fn IDCompositionVisual3::enable_redraw_regions(self : IDCompositionVisual3) -> Int32 {
-  self.ptr.call0(24)
+  self.0.call0(24)
 }
 
 ///|
@@ -6131,7 +6146,7 @@ pub fn IDCompositionVisual3::enable_redraw_regions_checked(self : IDCompositionV
 ///|
 /// vtable[25]: `IDCompositionVisual3::DisableRedrawRegions`
 pub fn IDCompositionVisual3::disable_redraw_regions(self : IDCompositionVisual3) -> Int32 {
-  self.ptr.call0(25)
+  self.0.call0(25)
 }
 
 ///|
@@ -6145,7 +6160,7 @@ pub fn IDCompositionVisual3::disable_redraw_regions_checked(self : IDComposition
 /// Sets the depth mode property associated with this visual.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setdepthmode>
 pub fn IDCompositionVisual3::set_depth_mode(self : IDCompositionVisual3, mode : Int32) -> Int32 {
-  self.ptr.call1(26, mode.to_int64().reinterpret_as_uint64())
+  self.0.call1(26, mode.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -6159,7 +6174,7 @@ pub fn IDCompositionVisual3::set_depth_mode_checked(self : IDCompositionVisual3,
 /// Changes the value of OffsetZ property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setoffsetz(float)>
 pub fn IDCompositionVisual3::set_offset_z(self : IDCompositionVisual3, animation : UInt64) -> Int32 {
-  self.ptr.call1(27, animation)
+  self.0.call1(27, animation)
 }
 
 ///|
@@ -6173,7 +6188,7 @@ pub fn IDCompositionVisual3::set_offset_z_checked(self : IDCompositionVisual3, a
 /// Changes the value of OffsetZ property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setoffsetz(float)>
 pub fn IDCompositionVisual3::set_offset_z_v28(self : IDCompositionVisual3, offset_z : Float) -> Int32 {
-  self.ptr.callf_i64(28, @Win32Runtime.f32_arg(offset_z), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(28, @Win32Runtime.f32_arg(offset_z), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -6187,7 +6202,7 @@ pub fn IDCompositionVisual3::set_offset_z_v28_checked(self : IDCompositionVisual
 /// Animates the value of the visual's opacity property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setopacity(idcompositionanimation)>
 pub fn IDCompositionVisual3::set_opacity(self : IDCompositionVisual3, animation : UInt64) -> Int32 {
-  self.ptr.call1(29, animation)
+  self.0.call1(29, animation)
 }
 
 ///|
@@ -6201,7 +6216,7 @@ pub fn IDCompositionVisual3::set_opacity_checked(self : IDCompositionVisual3, an
 /// Animates the value of the visual's opacity property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setopacity(idcompositionanimation)>
 pub fn IDCompositionVisual3::set_opacity_v30(self : IDCompositionVisual3, opacity : Float) -> Int32 {
-  self.ptr.callf_i64(30, @Win32Runtime.f32_arg(opacity), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(30, @Win32Runtime.f32_arg(opacity), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -6215,7 +6230,7 @@ pub fn IDCompositionVisual3::set_opacity_v30_checked(self : IDCompositionVisual3
 /// Sets the Transform property of this visual to the specified 4-by-4 transform matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-settransform(constd2d_matrix_4x4_f_)>
 pub fn IDCompositionVisual3::set_transform_v31(self : IDCompositionVisual3, transform : UInt64) -> Int32 {
-  self.ptr.call1(31, transform)
+  self.0.call1(31, transform)
 }
 
 ///|
@@ -6230,7 +6245,7 @@ pub fn IDCompositionVisual3::set_transform_v31_checked(self : IDCompositionVisua
 /// Sets the Transform property of this visual to the specified 4-by-4 transform matrix.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-settransform(constd2d_matrix_4x4_f_)>
 pub fn IDCompositionVisual3::set_transform_v32(self : IDCompositionVisual3, matrix : UInt64) -> Int32 {
-  self.ptr.call1(32, matrix)
+  self.0.call1(32, matrix)
 }
 
 ///|
@@ -6244,7 +6259,7 @@ pub fn IDCompositionVisual3::set_transform_v32_checked(self : IDCompositionVisua
 /// Changes the value of the visual's Visible property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setvisible>
 pub fn IDCompositionVisual3::set_visible(self : IDCompositionVisual3, visible : Int32) -> Int32 {
-  self.ptr.call1(33, visible.to_int64().reinterpret_as_uint64())
+  self.0.call1(33, visible.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -6252,4 +6267,7 @@ pub fn IDCompositionVisual3::set_visible(self : IDCompositionVisual3, visible : 
 pub fn IDCompositionVisual3::set_visible_checked(self : IDCompositionVisual3, visible : Bool) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_visible(if visible { 1 } else { 0 }))
 }
+
+///|
+pub extend IDCompositionVisual3 with @Win32Runtime.AsComPtr::{tap}
 

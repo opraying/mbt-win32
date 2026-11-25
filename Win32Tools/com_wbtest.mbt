@@ -234,7 +234,12 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
   let mbt = emit_mbt(edge_ir, "Edge")
   assert_true(
     mbt.contains(
-      "pub fn IEdge::too_many(self : IEdge, a0 : UInt32, a1 : UInt32, a2 : UInt32, a3 : UInt32, a4 : UInt32, a5 : UInt32, a6 : UInt32) -> Int32 {\n  self.ptr.call7(3, a0.to_uint64(), a1.to_uint64(), a2.to_uint64(), a3.to_uint64(), a4.to_uint64(), a5.to_uint64(), a6.to_uint64())\n}",
+      "pub fn IEdge::too_many(self : IEdge, a0 : UInt32, a1 : UInt32, a2 : UInt32, a3 : UInt32, a4 : UInt32, a5 : UInt32, a6 : UInt32) -> Int32 {\n  self.0.call7(3, a0.to_uint64(), a1.to_uint64(), a2.to_uint64(), a3.to_uint64(), a4.to_uint64(), a5.to_uint64(), a6.to_uint64())\n}",
+    ),
+  )
+  assert_true(
+    mbt.contains(
+      "pub extend IEdge with @Win32Runtime.AsComPtr::{tap}",
     ),
   )
   assert_true(
@@ -341,20 +346,21 @@ test "winmd real extraction for IUnknown, IDXGIObject, IDXGIFactory, IDXGIFactor
   assert_true(mbt.contains("pub fn iid_id2d1_factory() -> @Win32Runtime.Guid"))
   assert_true(mbt.contains("0x770AAE78U"))
   assert_true(mbt.contains("0x06152247U"))
-  assert_true(mbt.contains("pub struct IDXGIFactory {\n  priv ptr : @Win32Runtime.ComPtr\n}"))
+  assert_true(mbt.contains("pub struct IDXGIFactory(@Win32Runtime.ComPtr)"))
   assert_true(mbt.contains("pub fn IDXGIFactory::from_com_ptr("))
   assert_true(mbt.contains("pub fn IDXGIFactory::from_raw("))
   assert_true(mbt.contains("pub fn IDXGIFactory::as_com_ptr("))
   assert_true(mbt.contains("pub fn IDXGIFactory::raw_ptr("))
   assert_true(mbt.contains("pub fn IDXGIFactory::release("))
+  assert_true(mbt.contains("pub extend IDXGIFactory with @Win32Runtime.AsComPtr::{tap}"))
   assert_true(mbt.contains("pub fn IDXGIFactory::enum_adapters("))
-  assert_true(mbt.contains("self.ptr.call2(7,"))
+  assert_true(mbt.contains("self.0.call2(7,"))
   assert_true(mbt.contains("pub fn IDXGIFactory1::enum_adapters1("))
-  assert_true(mbt.contains("self.ptr.call2(12,"))
-  assert_true(mbt.contains("pub fn IDXGIFactory1::is_current(self : IDXGIFactory1) -> Int32 {\n  self.ptr.call0(13)\n}"))
-  assert_true(mbt.contains("pub fn ID2D1Factory::reload_system_metrics(self : ID2D1Factory) -> Int32 {\n  self.ptr.call0(3)\n}"))
+  assert_true(mbt.contains("self.0.call2(12,"))
+  assert_true(mbt.contains("pub fn IDXGIFactory1::is_current(self : IDXGIFactory1) -> Int32 {\n  self.0.call0(13)\n}"))
+  assert_true(mbt.contains("pub fn ID2D1Factory::reload_system_metrics(self : ID2D1Factory) -> Int32 {\n  self.0.call0(3)\n}"))
   assert_true(mbt.contains("pub fn ID2D1Factory::get_desktop_dpi("))
-  assert_true(mbt.contains("ignore(self.ptr.call2(4,"))
+  assert_true(mbt.contains("ignore(self.0.call2(4,"))
   // Verify `module` keyword is escaped in CreateSoftwareAdapter (no [0035] warning).
   assert_true(
     mbt.contains(
@@ -566,4 +572,35 @@ test "winmd real extraction for IInspectable, IDXGIAdapter1, ID2D1Factory, IDWri
       }
     }
   }
+}
+
+///|
+test "COM emit omits tap from AsComPtr extend when interface already defines Tap" {
+  let ir : UnitIr = {
+    schema: "mbtwin-ir5",
+    source: "test",
+    methods: [],
+    struct_sizes: Map([]),
+    constants: [],
+    struct_offsets: [],
+    interfaces: [
+      {
+        name: "ITap",
+        ns: "Test",
+        guid: None,
+        base: "IUnknown",
+        methods: [{ slot: 3, name: "Tap", ret: ty_void(), params: [] }],
+      },
+    ],
+    doc_urls: Map([]),
+    last_error: Map([]),
+    min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
+  }
+  let mbt = emit_mbt(ir, "Tap")
+  assert_true(mbt.contains("pub fn ITap::tap(self : ITap) -> Unit"))
+  assert_false(mbt.contains("pub extend ITap with @Win32Runtime.AsComPtr::"))
 }

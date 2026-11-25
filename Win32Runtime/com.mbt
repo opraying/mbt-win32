@@ -928,6 +928,20 @@ pub fn PropertyKey::from_bytes(b : Bytes, off? : Int = 0) -> PropertyKey? {
 /// Trait implemented by COM/WinRT objects and wrappers exposing a borrowed `ComPtr`.
 pub(open) trait AsComPtr {
   as_com_ptr(Self) -> ComPtr
+  tap(Self, (Self) -> Unit) -> Self = _
+}
+
+///|
+impl AsComPtr with tap(self, f) {
+  f(self)
+  self
+}
+
+///|
+/// Side-effect chaining helper (supports `raise?` closures).
+pub fn[T] tap(x : T, f : (T) -> Unit raise?) -> T raise? {
+  f(x)
+  x
 }
 
 ///|
@@ -936,7 +950,7 @@ pub impl AsComPtr for ComPtr with as_com_ptr(self) {
 }
 
 ///|
-pub extend ComPtr with AsComPtr::{as_com_ptr}
+pub extend ComPtr with AsComPtr::{as_com_ptr, tap}
 
 ///|
 /// Trait implemented by generated COM interface wrappers to enable generic

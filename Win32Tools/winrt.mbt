@@ -16,7 +16,7 @@
 
 ///|
 /// Bump when `emit_winrt_mbt` output shape changes (busts WinRT emit stamps).
-pub const WINRT_EMIT_SCHEMA : String = "26"
+pub const WINRT_EMIT_SCHEMA : String = "27"
 
 ///|
 #borrow(path, ns, types_csv)
@@ -1707,11 +1707,11 @@ fn RtEmitter::emit_method(
         padded.push("0UL")
       }
       let f = if width == 6 { "callf_i64" } else { "callf12_i64" }
-      "self.ptr.\{f}(\{m.slot}, \{padded.join(", ")}, \{msk}).to_int()"
+      "self.0.\{f}(\{m.slot}, \{padded.join(", ")}, \{msk}).to_int()"
     } else if a.length() == 0 {
-      "self.ptr.call0(\{m.slot})"
+      "self.0.call0(\{m.slot})"
     } else {
-      "self.ptr.call\{a.length()}(\{m.slot}, \{a.join(", ")})"
+      "self.0.call\{a.length()}(\{m.slot}, \{a.join(", ")})"
     }
   }
   if has_hfa && arm64_args.length() <= 12 {
@@ -2000,9 +2000,7 @@ fn RtEmitter::emit_wrapper(
   self.out.write_string(doc_line(winrt_type_summary(td.ns, td.name)))
   self.since_doc(td.full_name())
   self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
-  self.line("pub struct \{wrapper} {")
-  self.line("  priv ptr : @Win32Runtime.ComPtr")
-  self.line("}")
+  self.line("pub struct \{wrapper}(@Win32Runtime.ComPtr)")
   self.line("")
   self.line("///|")
   self.line("/// IID of `\{td.name}`.")
@@ -2029,7 +2027,7 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn \{wrapper}::from_com(ptr : @Win32Runtime.ComPtr) -> \{wrapper} {",
   )
-  self.line("  \{wrapper}::{ ptr, }")
+  self.line("  \{wrapper}(ptr)")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2039,7 +2037,7 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn \{wrapper}::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> \{wrapper} {",
   )
-  self.line("  \{wrapper}::{ ptr, }")
+  self.line("  \{wrapper}(ptr)")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2054,7 +2052,7 @@ fn RtEmitter::emit_wrapper(
   if !guard_q.is_empty() {
     self.out.write_string(guard_q)
   }
-  self.line("  \{wrapper}::{ ptr: obj.query_interface(\{wrapper}::iid()) }")
+  self.line("  \{wrapper}(obj.query_interface(\{wrapper}::iid()))")
   self.line("}")
   if targs.is_empty() && self.contract_cond(td.full_name()) is Some(cond) {
     self.line("")
@@ -2070,7 +2068,7 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn \{wrapper}::as_com(self : \{wrapper}) -> @Win32Runtime.ComPtr {",
   )
-  self.line("  self.ptr")
+  self.line("  self.0")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2078,14 +2076,14 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn \{wrapper}::as_com_ptr(self : \{wrapper}) -> @Win32Runtime.ComPtr {",
   )
-  self.line("  self.ptr")
+  self.line("  self.0")
   self.line("}")
   self.line("")
   self.line("///|")
   self.line(
     "pub impl @Win32Runtime.AsComPtr for \{wrapper} with as_com_ptr(self) {",
   )
-  self.line("  self.ptr")
+  self.line("  self.0")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2126,7 +2124,7 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub impl @Win32Runtime.IsComInterface for \{wrapper} with as_com_ptr(self) {",
   )
-  self.line("  self.ptr")
+  self.line("  self.0")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2151,7 +2149,7 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn[T : @Win32Runtime.IsComInterface] \{wrapper}::query_as(self : \{wrapper}) -> T raise @Win32Runtime.Win32Failure {",
   )
-  self.line("  self.ptr.query_interface_as()")
+  self.line("  self.0.query_interface_as()")
   self.line("}")
   self.line("")
   self.line("///|")
@@ -2161,7 +2159,7 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn[T : @Win32Runtime.IsComInterface] \{wrapper}::cast_as(self : \{wrapper}) -> T? {",
   )
-  self.line("  try Some(self.ptr.query_interface_as()) catch {")
+  self.line("  try Some(self.0.query_interface_as()) catch {")
   self.line("    _ => None")
   self.line("  }")
   self.line("}")
@@ -2169,7 +2167,7 @@ fn RtEmitter::emit_wrapper(
   self.line("///|")
   self.line("/// Release the interface pointer.")
   self.line("pub fn \{wrapper}::release(self : \{wrapper}) -> Unit {")
-  self.line("  ignore(self.ptr.release())")
+  self.line("  ignore(self.0.release())")
   self.line("}")
   let taken : Map[String, Bool] = Map([])
   let emitted : Map[String, String] = Map([])
@@ -2227,6 +2225,13 @@ fn RtEmitter::emit_wrapper(
     }
   }
   self.emit_vector_iter(td, wrapper, emitted, taken)
+  if !taken.contains("tap") {
+    self.line("")
+    self.line("///|")
+    self.line(
+      "pub extend \{wrapper} with @Win32Runtime.AsComPtr::{tap}",
+    )
+  }
   if self.implement.contains(wrapper) {
     self.emit_implement(td, wrapper, targs, title)
   }

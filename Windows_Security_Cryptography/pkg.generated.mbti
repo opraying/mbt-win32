@@ -44,9 +44,7 @@ pub fn BinaryStringEncoding::to_repr(Self) -> @debug.Repr
 pub fn BinaryStringEncoding::to_string(Self) -> String
 pub impl Show for BinaryStringEncoding
 
-pub struct ICryptographicBufferStatics {
-  // private fields
-}
+pub struct ICryptographicBufferStatics(@Win32Runtime.ComPtr)
 pub fn ICryptographicBufferStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn ICryptographicBufferStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] ICryptographicBufferStatics::cast(T) -> Self?
@@ -74,6 +72,7 @@ pub fn ICryptographicBufferStatics::iid() -> @Win32Runtime.Guid
 pub fn ICryptographicBufferStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] ICryptographicBufferStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn ICryptographicBufferStatics::release(Self) -> Unit
+pub fn ICryptographicBufferStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for ICryptographicBufferStatics
 pub impl @Win32Runtime.ComInterface for ICryptographicBufferStatics
 pub impl @Win32Runtime.IsComInterface for ICryptographicBufferStatics

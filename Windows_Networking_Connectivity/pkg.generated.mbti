@@ -56,9 +56,7 @@ pub fn network_information_statics2() -> INetworkInformationStatics2 raise @Win3
 // Errors
 
 // Types and methods
-pub struct IConnectionCost {
-  // private fields
-}
+pub struct IConnectionCost(@Win32Runtime.ComPtr)
 pub fn IConnectionCost::approaching_data_limit(Self) -> Bool raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IConnectionCost::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -77,13 +75,12 @@ pub fn IConnectionCost::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.
 pub fn[T : @Win32Runtime.IsComInterface] IConnectionCost::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IConnectionCost::release(Self) -> Unit
 pub fn IConnectionCost::roaming(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IConnectionCost::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IConnectionCost
 pub impl @Win32Runtime.ComInterface for IConnectionCost
 pub impl @Win32Runtime.IsComInterface for IConnectionCost
 
-pub struct IConnectionProfile {
-  // private fields
-}
+pub struct IConnectionProfile(@Win32Runtime.ComPtr)
 pub fn IConnectionProfile::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IConnectionProfile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IConnectionProfile::cast(T) -> Self?
@@ -107,13 +104,12 @@ pub fn IConnectionProfile::profile_name(Self) -> String raise @Win32Runtime.Win3
 pub fn IConnectionProfile::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IConnectionProfile::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IConnectionProfile::release(Self) -> Unit
+pub fn IConnectionProfile::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IConnectionProfile
 pub impl @Win32Runtime.ComInterface for IConnectionProfile
 pub impl @Win32Runtime.IsComInterface for IConnectionProfile
 
-pub struct INetworkInformationStatics {
-  // private fields
-}
+pub struct INetworkInformationStatics(@Win32Runtime.ComPtr)
 pub fn INetworkInformationStatics::add_network_status_changed(Self, @Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn INetworkInformationStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -143,13 +139,12 @@ pub fn INetworkInformationStatics::query(@Win32Runtime.ComPtr) -> Self raise @Wi
 pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics::release(Self) -> Unit
 pub fn INetworkInformationStatics::remove_network_status_changed(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn INetworkInformationStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics
 pub impl @Win32Runtime.ComInterface for INetworkInformationStatics
 pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics
 
-pub struct INetworkInformationStatics2 {
-  // private fields
-}
+pub struct INetworkInformationStatics2(@Win32Runtime.ComPtr)
 pub fn INetworkInformationStatics2::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn INetworkInformationStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] INetworkInformationStatics2::cast(T) -> Self?
@@ -168,13 +163,12 @@ pub fn INetworkInformationStatics2::iid() -> @Win32Runtime.Guid
 pub fn INetworkInformationStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] INetworkInformationStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn INetworkInformationStatics2::release(Self) -> Unit
+pub fn INetworkInformationStatics2::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for INetworkInformationStatics2
 pub impl @Win32Runtime.ComInterface for INetworkInformationStatics2
 pub impl @Win32Runtime.IsComInterface for INetworkInformationStatics2
 
-pub struct IVectorView_HostName {
-  // private fields
-}
+pub struct IVectorView_HostName(@Win32Runtime.ComPtr)
 pub fn IVectorView_HostName::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IVectorView_HostName::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IVectorView_HostName::cast(T) -> Self?
@@ -195,6 +189,7 @@ pub fn IVectorView_HostName::query(@Win32Runtime.ComPtr) -> Self raise @Win32Run
 pub fn[T : @Win32Runtime.IsComInterface] IVectorView_HostName::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IVectorView_HostName::release(Self) -> Unit
 pub fn IVectorView_HostName::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IVectorView_HostName::tap(Self, (Self) -> Unit) -> Self
 pub fn IVectorView_HostName::to_array(Self) -> Array[@Windows_Networking.IHostName] raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IVectorView_HostName
 pub impl @Win32Runtime.ComInterface for IVectorView_HostName

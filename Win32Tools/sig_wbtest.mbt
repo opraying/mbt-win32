@@ -111,7 +111,7 @@ test "winmd WIR5 resolves typedef kinds, optional params, delegates and floats" 
   )
   assert_true(
     mbt.contains(
-      "self.ptr.callf_i64(16, rect, brush, @Win32Runtime.f32_arg(stroke_width), stroke_style, 0UL, 0UL, 4)",
+      "self.0.callf_i64(16, rect, brush, @Win32Runtime.f32_arg(stroke_width), stroke_style, 0UL, 0UL, 4)",
     ),
   )
   // r8 COM params: IWICBitmapFrameEncode::SetResolution(double, double).
@@ -247,27 +247,27 @@ test "COM emit routes r4/r8 and 64-bit returns through callf trampolines" {
   let mbt = emit_mbt(ir, "SigTest")
   assert_true(
     mbt.contains(
-      "pub fn IFoo::get_width(self : IFoo) -> Float {\n  self.ptr.callf_f32(3, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)\n}",
+      "pub fn IFoo::get_width(self : IFoo) -> Float {\n  self.0.callf_f32(3, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0)\n}",
     ),
   )
   assert_true(
     mbt.contains(
-      "pub fn IFoo::scale(self : IFoo, k : Double) -> Double {\n  self.ptr.callf_f64(4, @Win32Runtime.f64_arg(k), 0UL, 0UL, 0UL, 0UL, 0UL, 1)\n}",
+      "pub fn IFoo::scale(self : IFoo, k : Double) -> Double {\n  self.0.callf_f64(4, @Win32Runtime.f64_arg(k), 0UL, 0UL, 0UL, 0UL, 0UL, 1)\n}",
     ),
   )
   assert_true(
     mbt.contains(
-      "pub fn IFoo::handle(self : IFoo, n : UInt32) -> UInt64 {\n  self.ptr.callf_i64(5, n.to_uint64(), 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()\n}",
+      "pub fn IFoo::handle(self : IFoo, n : UInt32) -> UInt64 {\n  self.0.callf_i64(5, n.to_uint64(), 0UL, 0UL, 0UL, 0UL, 0UL, 0).reinterpret_as_uint64()\n}",
     ),
   )
   assert_true(
     mbt.contains(
-      "self.ptr.callf_i64(6, p, @Win32Runtime.f32_arg(opacity), 0UL, 0UL, 0UL, 0UL, 2).to_int()",
+      "self.0.callf_i64(6, p, @Win32Runtime.f32_arg(opacity), 0UL, 0UL, 0UL, 0UL, 2).to_int()",
     ),
   )
   // Integer-only / 32-bit return methods keep the call0..6 trampolines.
   assert_true(
-    mbt.contains("self.ptr.call1(7, e.to_int64().reinterpret_as_uint64())"),
+    mbt.contains("self.0.call1(7, e.to_int64().reinterpret_as_uint64())"),
   )
 }
 

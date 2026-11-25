@@ -1509,7 +1509,7 @@ fn emit_com_method(
       "f64" => "\{prefix}_f64"
       _ => "\{prefix}_i64"
     }
-    let mut s = "self.ptr.\{tramp}(\{m.slot}"
+    let mut s = "self.0.\{tramp}(\{m.slot}"
     let mut k = 0
     while k < width {
       s = s + ", " + (if k < n { arg_exprs[k] } else { "0UL" })
@@ -1517,7 +1517,7 @@ fn emit_com_method(
     }
     s + ", \{fp_mask})"
   } else {
-    let mut s = "self.ptr.call\{n}(\{m.slot}"
+    let mut s = "self.0.call\{n}(\{m.slot}"
     for ca in arg_exprs {
       s = s + ", " + ca
     }
@@ -1619,36 +1619,34 @@ fn emit_interface(
   if !doc_url.is_empty() {
     out = out + "/// Docs: <\{doc_url}>\n"
   }
-  out = out + "pub struct \{iface.name} {\n"
-  out = out + "  priv ptr : @Win32Runtime.ComPtr\n"
-  out = out + "}\n\n"
+  out = out + "pub struct \{iface.name}(@Win32Runtime.ComPtr)\n\n"
   out = out + "///|\n"
   out = out + "/// Adopt an owned `ComPtr` that already is a `\{iface.name}` (no QueryInterface).\n"
   out = out + "pub fn \{iface.name}::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> \{iface.name} {\n"
-  out = out + "  { ptr, }\n"
+  out = out + "  \{iface.name}(ptr)\n"
   out = out + "}\n\n"
   out = out + "///|\n"
   out = out + "/// Adopt a raw `+1` interface pointer (`None` for NULL).\n"
   out = out + "pub fn \{iface.name}::from_raw(raw : UInt64) -> \{iface.name}? {\n"
   out = out + "  match @Win32Runtime.ComPtr::from_raw(raw) {\n"
-  out = out + "    Some(ptr) => Some({ ptr, })\n"
+  out = out + "    Some(ptr) => Some(\{iface.name}(ptr))\n"
   out = out + "    None => None\n"
   out = out + "  }\n"
   out = out + "}\n\n"
   out = out + "///|\n"
   out = out + "/// The underlying `ComPtr` (still owned by `self`).\n"
   out = out + "pub fn \{iface.name}::as_com_ptr(self : \{iface.name}) -> @Win32Runtime.ComPtr {\n"
-  out = out + "  self.ptr\n"
+  out = out + "  self.0\n"
   out = out + "}\n\n"
   out = out + "///|\n"
   out = out + "/// Raw interface address (`0` once released); keep `self` alive while it is used.\n"
   out = out + "pub fn \{iface.name}::raw_ptr(self : \{iface.name}) -> UInt64 {\n"
-  out = out + "  self.ptr.raw()\n"
+  out = out + "  self.0.raw()\n"
   out = out + "}\n\n"
   out = out + "///|\n"
   out = out + "/// `IUnknown::Release` (idempotent; returns the new reference count).\n"
   out = out + "pub fn \{iface.name}::release(self : \{iface.name}) -> UInt32 {\n"
-  out = out + "  self.ptr.release()\n"
+  out = out + "  self.0.release()\n"
   out = out + "}\n"
   let seen_names : Map[String, Bool] = Map([
     ("from_com_ptr", true),
@@ -1667,30 +1665,30 @@ fn emit_interface(
     out = out + "\n///|\n/// IID of `\{iface.name}`.\n"
     out = out + "pub fn \{iface.name}::iid() -> @Win32Runtime.Guid {\n  iid_\{snake}()\n}\n"
     out = out + "\n///|\n/// `QueryInterface` `obj` for `\{iface.name}`.\n"
-    out = out + "pub fn \{iface.name}::query(obj : @Win32Runtime.ComPtr) -> \{iface.name} raise @Win32Runtime.Win32Failure {\n  { ptr: obj.query_interface(\{iface.name}::iid()) }\n}\n"
+    out = out + "pub fn \{iface.name}::query(obj : @Win32Runtime.ComPtr) -> \{iface.name} raise @Win32Runtime.Win32Failure {\n  \{iface.name}(obj.query_interface(\{iface.name}::iid()))\n}\n"
     out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_iid(_) {\n  \{iface.name}::iid()\n}\n"
     out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_from_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
     out = out + "\n///|\n#deprecated(\"use \{iface.name}::iid / \{iface.name}::from_com_ptr\")\npub extend \{iface.name} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}\n"
     out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with iid() {\n  \{iface.name}::iid()\n}\n"
     out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with from_com_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
   } else {
-    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.ptr\n}\n"
+    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
   }
   out = out + "\n///|\n/// `IUnknown::QueryInterface` for an arbitrary IID.\n"
-  out = out + "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.ptr.query_interface(iid)\n}\n"
+  out = out + "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.0.query_interface(iid)\n}\n"
   out = out + "\n///|\n/// Query this COM object for another typed COM interface `T`.\n"
-  out = out + "pub fn[T : @Win32Runtime.ComInterface] \{iface.name}::cast(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.ptr.query_as()\n}\n"
+  out = out + "pub fn[T : @Win32Runtime.ComInterface] \{iface.name}::cast(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.0.query_as()\n}\n"
   out = out + "\n///|\n/// Query this COM object for another typed COM interface `T : IsComInterface`.\n"
-  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::query_as(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.ptr.query_interface_as()\n}\n"
+  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::query_as(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.0.query_interface_as()\n}\n"
   out = out + "\n///|\n/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.\n"
-  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::cast_as(self : \{iface.name}) -> T? {\n  try Some(self.ptr.query_interface_as()) catch {\n    _ => None\n  }\n}\n"
+  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::cast_as(self : \{iface.name}) -> T? {\n  try Some(self.0.query_interface_as()) catch {\n    _ => None\n  }\n}\n"
   if !iface.base.is_empty() && iface_names.contains(iface.base) {
     let base_fn = "to_" + to_snake(iface.base)
     seen_names.set(base_fn, true)
     out = out + "\n///|\n/// Upcast `\{iface.name}` to its base interface `\{iface.base}` (increments refcount).\n"
-    out = out + "pub fn \{iface.name}::\{base_fn}(self : \{iface.name}) -> \{iface.base} {\n  \{iface.base}::from_com_ptr(self.ptr.clone())\n}\n"
+    out = out + "pub fn \{iface.name}::\{base_fn}(self : \{iface.name}) -> \{iface.base} {\n  \{iface.base}::from_com_ptr(self.0.clone())\n}\n"
   }
   for m in iface.methods {
     let before_names = seen_names.keys().collect()
@@ -1718,6 +1716,10 @@ fn emit_interface(
           )
       }
     }
+  }
+  if !seen_names.contains("tap") {
+    out = out +
+      "\n///|\npub extend \{iface.name} with @Win32Runtime.AsComPtr::{tap}\n"
   }
   out
 }

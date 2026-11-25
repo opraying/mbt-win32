@@ -58,9 +58,7 @@ pub fn xml_serialize(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Fa
 // Errors
 
 // Types and methods
-pub struct IXmlAttribute {
-  // private fields
-}
+pub struct IXmlAttribute(@Win32Runtime.ComPtr)
 pub fn IXmlAttribute::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlAttribute::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlAttribute::cast(T) -> Self?
@@ -78,14 +76,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IXmlAttribute::query_as(Self) -> T rais
 pub fn IXmlAttribute::release(Self) -> Unit
 pub fn IXmlAttribute::set_value(Self, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXmlAttribute::specified(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IXmlAttribute::tap(Self, (Self) -> Unit) -> Self
 pub fn IXmlAttribute::value(Self) -> String raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IXmlAttribute
 pub impl @Win32Runtime.ComInterface for IXmlAttribute
 pub impl @Win32Runtime.IsComInterface for IXmlAttribute
 
-pub struct IXmlDocument {
-  // private fields
-}
+pub struct IXmlDocument(@Win32Runtime.ComPtr)
 pub fn IXmlDocument::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocument::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlDocument::cast(T) -> Self?
@@ -117,13 +114,12 @@ pub fn IXmlDocument::import_node(Self, IXmlNode, Bool) -> IXmlNode raise @Win32R
 pub fn IXmlDocument::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IXmlDocument::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IXmlDocument::release(Self) -> Unit
+pub fn IXmlDocument::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlDocument
 pub impl @Win32Runtime.ComInterface for IXmlDocument
 pub impl @Win32Runtime.IsComInterface for IXmlDocument
 
-pub struct IXmlDocumentIO {
-  // private fields
-}
+pub struct IXmlDocumentIO(@Win32Runtime.ComPtr)
 pub fn IXmlDocumentIO::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocumentIO::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlDocumentIO::cast(T) -> Self?
@@ -142,13 +138,12 @@ pub fn IXmlDocumentIO::release(Self) -> Unit
 pub async fn IXmlDocumentIO::save_to_file_async(Self, @Win32Runtime.ComPtr) -> Unit
 pub fn IXmlDocumentIO::save_to_file_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IXmlDocumentIO::save_to_file_op(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
+pub fn IXmlDocumentIO::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlDocumentIO
 pub impl @Win32Runtime.ComInterface for IXmlDocumentIO
 pub impl @Win32Runtime.IsComInterface for IXmlDocumentIO
 
-pub struct IXmlDocumentStatics {
-  // private fields
-}
+pub struct IXmlDocumentStatics(@Win32Runtime.ComPtr)
 pub fn IXmlDocumentStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlDocumentStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlDocumentStatics::cast(T) -> Self?
@@ -171,13 +166,12 @@ pub fn IXmlDocumentStatics::load_from_uri_op(Self, @Win32Runtime.ComPtr, load_se
 pub fn IXmlDocumentStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IXmlDocumentStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IXmlDocumentStatics::release(Self) -> Unit
+pub fn IXmlDocumentStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlDocumentStatics
 pub impl @Win32Runtime.ComInterface for IXmlDocumentStatics
 pub impl @Win32Runtime.IsComInterface for IXmlDocumentStatics
 
-pub struct IXmlElement {
-  // private fields
-}
+pub struct IXmlElement(@Win32Runtime.ComPtr)
 pub fn IXmlElement::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlElement::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlElement::cast(T) -> Self?
@@ -205,13 +199,12 @@ pub fn IXmlElement::set_attribute_node(Self, IXmlAttribute) -> IXmlAttribute rai
 pub fn IXmlElement::set_attribute_node_ns(Self, IXmlAttribute) -> IXmlAttribute raise @Win32Runtime.Win32Failure
 pub fn IXmlElement::set_attribute_ns(Self, @Win32Runtime.ComPtr, String, String) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXmlElement::tag_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IXmlElement::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlElement
 pub impl @Win32Runtime.ComInterface for IXmlElement
 pub impl @Win32Runtime.IsComInterface for IXmlElement
 
-pub struct IXmlNamedNodeMap {
-  // private fields
-}
+pub struct IXmlNamedNodeMap(@Win32Runtime.ComPtr)
 pub fn IXmlNamedNodeMap::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNamedNodeMap::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlNamedNodeMap::cast(T) -> Self?
@@ -234,13 +227,12 @@ pub fn IXmlNamedNodeMap::remove_named_item(Self, String) -> IXmlNode raise @Win3
 pub fn IXmlNamedNodeMap::remove_named_item_ns(Self, @Win32Runtime.ComPtr, String) -> IXmlNode raise @Win32Runtime.Win32Failure
 pub fn IXmlNamedNodeMap::set_named_item(Self, IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure
 pub fn IXmlNamedNodeMap::set_named_item_ns(Self, IXmlNode) -> IXmlNode raise @Win32Runtime.Win32Failure
+pub fn IXmlNamedNodeMap::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlNamedNodeMap
 pub impl @Win32Runtime.ComInterface for IXmlNamedNodeMap
 pub impl @Win32Runtime.IsComInterface for IXmlNamedNodeMap
 
-pub struct IXmlNode {
-  // private fields
-}
+pub struct IXmlNode(@Win32Runtime.ComPtr)
 pub fn IXmlNode::append_child(Self, Self) -> Self raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNode::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -278,13 +270,12 @@ pub fn IXmlNode::remove_child(Self, Self) -> Self raise @Win32Runtime.Win32Failu
 pub fn IXmlNode::replace_child(Self, Self, Self) -> Self raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::set_node_value(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IXmlNode::set_prefix(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXmlNode::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlNode
 pub impl @Win32Runtime.ComInterface for IXmlNode
 pub impl @Win32Runtime.IsComInterface for IXmlNode
 
-pub struct IXmlNodeList {
-  // private fields
-}
+pub struct IXmlNodeList(@Win32Runtime.ComPtr)
 pub fn IXmlNodeList::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNodeList::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeList::cast(T) -> Self?
@@ -301,13 +292,12 @@ pub fn IXmlNodeList::length(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IXmlNodeList::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeList::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IXmlNodeList::release(Self) -> Unit
+pub fn IXmlNodeList::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlNodeList
 pub impl @Win32Runtime.ComInterface for IXmlNodeList
 pub impl @Win32Runtime.IsComInterface for IXmlNodeList
 
-pub struct IXmlNodeSelector {
-  // private fields
-}
+pub struct IXmlNodeSelector(@Win32Runtime.ComPtr)
 pub fn IXmlNodeSelector::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNodeSelector::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeSelector::cast(T) -> Self?
@@ -326,13 +316,12 @@ pub fn IXmlNodeSelector::select_nodes(Self, String) -> IXmlNodeList raise @Win32
 pub fn IXmlNodeSelector::select_nodes_ns(Self, String, @Win32Runtime.ComPtr) -> IXmlNodeList raise @Win32Runtime.Win32Failure
 pub fn IXmlNodeSelector::select_single_node(Self, String) -> IXmlNode raise @Win32Runtime.Win32Failure
 pub fn IXmlNodeSelector::select_single_node_ns(Self, String, @Win32Runtime.ComPtr) -> IXmlNode raise @Win32Runtime.Win32Failure
+pub fn IXmlNodeSelector::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlNodeSelector
 pub impl @Win32Runtime.ComInterface for IXmlNodeSelector
 pub impl @Win32Runtime.IsComInterface for IXmlNodeSelector
 
-pub struct IXmlNodeSerializer {
-  // private fields
-}
+pub struct IXmlNodeSerializer(@Win32Runtime.ComPtr)
 pub fn IXmlNodeSerializer::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlNodeSerializer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlNodeSerializer::cast(T) -> Self?
@@ -350,13 +339,12 @@ pub fn IXmlNodeSerializer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runti
 pub fn[T : @Win32Runtime.IsComInterface] IXmlNodeSerializer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IXmlNodeSerializer::release(Self) -> Unit
 pub fn IXmlNodeSerializer::set_inner_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXmlNodeSerializer::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlNodeSerializer
 pub impl @Win32Runtime.ComInterface for IXmlNodeSerializer
 pub impl @Win32Runtime.IsComInterface for IXmlNodeSerializer
 
-pub struct IXmlText {
-  // private fields
-}
+pub struct IXmlText(@Win32Runtime.ComPtr)
 pub fn IXmlText::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IXmlText::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IXmlText::cast(T) -> Self?
@@ -372,6 +360,7 @@ pub fn IXmlText::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Fa
 pub fn[T : @Win32Runtime.IsComInterface] IXmlText::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IXmlText::release(Self) -> Unit
 pub fn IXmlText::split_text(Self, UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn IXmlText::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IXmlText
 pub impl @Win32Runtime.ComInterface for IXmlText
 pub impl @Win32Runtime.IsComInterface for IXmlText

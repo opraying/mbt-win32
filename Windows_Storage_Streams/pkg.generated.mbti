@@ -2,6 +2,7 @@
 package "opraying/win32/Windows_Storage_Streams"
 
 import {
+  "moonbitlang/core/async/io",
   "moonbitlang/core/debug",
   "opraying/win32/Win32Runtime",
 }
@@ -90,9 +91,7 @@ pub fn ByteOrder::to_repr(Self) -> @debug.Repr
 pub fn ByteOrder::to_string(Self) -> String
 pub impl Show for ByteOrder
 
-pub struct IBuffer {
-  // private fields
-}
+pub struct IBuffer(@Win32Runtime.ComPtr)
 pub fn IBuffer::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IBuffer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IBuffer::capacity(Self) -> UInt32 raise @Win32Runtime.Win32Failure
@@ -110,13 +109,12 @@ pub fn IBuffer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Fai
 pub fn[T : @Win32Runtime.IsComInterface] IBuffer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IBuffer::release(Self) -> Unit
 pub fn IBuffer::set_length(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBuffer::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IBuffer
 pub impl @Win32Runtime.ComInterface for IBuffer
 pub impl @Win32Runtime.IsComInterface for IBuffer
 
-pub struct IBufferFactory {
-  // private fields
-}
+pub struct IBufferFactory(@Win32Runtime.ComPtr)
 pub fn IBufferFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IBufferFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IBufferFactory::cast(T) -> Self?
@@ -132,13 +130,12 @@ pub fn IBufferFactory::iid() -> @Win32Runtime.Guid
 pub fn IBufferFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IBufferFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IBufferFactory::release(Self) -> Unit
+pub fn IBufferFactory::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IBufferFactory
 pub impl @Win32Runtime.ComInterface for IBufferFactory
 pub impl @Win32Runtime.IsComInterface for IBufferFactory
 
-pub struct IBufferStatics {
-  // private fields
-}
+pub struct IBufferStatics(@Win32Runtime.ComPtr)
 pub fn IBufferStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IBufferStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IBufferStatics::cast(T) -> Self?
@@ -155,13 +152,12 @@ pub fn IBufferStatics::iid() -> @Win32Runtime.Guid
 pub fn IBufferStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IBufferStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IBufferStatics::release(Self) -> Unit
+pub fn IBufferStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IBufferStatics
 pub impl @Win32Runtime.ComInterface for IBufferStatics
 pub impl @Win32Runtime.IsComInterface for IBufferStatics
 
-pub struct IDataReader {
-  // private fields
-}
+pub struct IDataReader(@Win32Runtime.ComPtr)
 pub fn IDataReader::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IDataReader::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IDataReader::byte_order(Self) -> ByteOrder raise @Win32Runtime.Win32Failure
@@ -200,15 +196,14 @@ pub fn IDataReader::release(Self) -> Unit
 pub fn IDataReader::set_byte_order(Self, ByteOrder) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDataReader::set_input_stream_options(Self, InputStreamOptions) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDataReader::set_unicode_encoding(Self, UnicodeEncoding) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDataReader::tap(Self, (Self) -> Unit) -> Self
 pub fn IDataReader::unconsumed_buffer_length(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDataReader::unicode_encoding(Self) -> UnicodeEncoding raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDataReader
 pub impl @Win32Runtime.ComInterface for IDataReader
 pub impl @Win32Runtime.IsComInterface for IDataReader
 
-pub struct IDataReaderFactory {
-  // private fields
-}
+pub struct IDataReaderFactory(@Win32Runtime.ComPtr)
 pub fn IDataReaderFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IDataReaderFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IDataReaderFactory::cast(T) -> Self?
@@ -224,13 +219,12 @@ pub fn IDataReaderFactory::iid() -> @Win32Runtime.Guid
 pub fn IDataReaderFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IDataReaderFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDataReaderFactory::release(Self) -> Unit
+pub fn IDataReaderFactory::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDataReaderFactory
 pub impl @Win32Runtime.ComInterface for IDataReaderFactory
 pub impl @Win32Runtime.IsComInterface for IDataReaderFactory
 
-pub struct IDataReaderStatics {
-  // private fields
-}
+pub struct IDataReaderStatics(@Win32Runtime.ComPtr)
 pub fn IDataReaderStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IDataReaderStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IDataReaderStatics::cast(T) -> Self?
@@ -246,13 +240,12 @@ pub fn IDataReaderStatics::iid() -> @Win32Runtime.Guid
 pub fn IDataReaderStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IDataReaderStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDataReaderStatics::release(Self) -> Unit
+pub fn IDataReaderStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDataReaderStatics
 pub impl @Win32Runtime.ComInterface for IDataReaderStatics
 pub impl @Win32Runtime.IsComInterface for IDataReaderStatics
 
-pub struct IDataWriter {
-  // private fields
-}
+pub struct IDataWriter(@Win32Runtime.ComPtr)
 pub fn IDataWriter::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IDataWriter::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IDataWriter::byte_order(Self) -> ByteOrder raise @Win32Runtime.Win32Failure
@@ -278,6 +271,7 @@ pub fn IDataWriter::release(Self) -> Unit
 pub fn IDataWriter::set_byte_order(Self, ByteOrder) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDataWriter::set_unicode_encoding(Self, UnicodeEncoding) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDataWriter::store_async(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDataWriter::tap(Self, (Self) -> Unit) -> Self
 pub fn IDataWriter::unicode_encoding(Self) -> UnicodeEncoding raise @Win32Runtime.Win32Failure
 pub fn IDataWriter::unstored_buffer_length(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDataWriter::write_boolean(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
@@ -300,9 +294,7 @@ pub impl @Win32Runtime.AsComPtr for IDataWriter
 pub impl @Win32Runtime.ComInterface for IDataWriter
 pub impl @Win32Runtime.IsComInterface for IDataWriter
 
-pub struct IDataWriterFactory {
-  // private fields
-}
+pub struct IDataWriterFactory(@Win32Runtime.ComPtr)
 pub fn IDataWriterFactory::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IDataWriterFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IDataWriterFactory::cast(T) -> Self?
@@ -318,13 +310,12 @@ pub fn IDataWriterFactory::iid() -> @Win32Runtime.Guid
 pub fn IDataWriterFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IDataWriterFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IDataWriterFactory::release(Self) -> Unit
+pub fn IDataWriterFactory::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDataWriterFactory
 pub impl @Win32Runtime.ComInterface for IDataWriterFactory
 pub impl @Win32Runtime.IsComInterface for IDataWriterFactory
 
-pub struct IInputStream {
-  // private fields
-}
+pub struct IInputStream(@Win32Runtime.ComPtr)
 pub fn IInputStream::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IInputStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IInputStream::cast(T) -> Self?
@@ -343,13 +334,12 @@ pub fn IInputStream::read_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IInputStream::read_async_result_iid() -> @Win32Runtime.Guid
 pub fn IInputStream::read_op(Self, IBuffer, UInt32, InputStreamOptions) -> @Win32Runtime.AsyncOperationWithProgress[IBuffer, UInt32] raise @Win32Runtime.Win32Failure
 pub fn IInputStream::release(Self) -> Unit
+pub fn IInputStream::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IInputStream
 pub impl @Win32Runtime.ComInterface for IInputStream
 pub impl @Win32Runtime.IsComInterface for IInputStream
 
-pub struct IOutputStream {
-  // private fields
-}
+pub struct IOutputStream(@Win32Runtime.ComPtr)
 pub fn IOutputStream::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IOutputStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IOutputStream::cast(T) -> Self?
@@ -368,6 +358,7 @@ pub fn IOutputStream::iid() -> @Win32Runtime.Guid
 pub fn IOutputStream::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IOutputStream::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IOutputStream::release(Self) -> Unit
+pub fn IOutputStream::tap(Self, (Self) -> Unit) -> Self
 pub async fn IOutputStream::write_async(Self, IBuffer, on_progress? : (UInt32) -> Unit) -> UInt32
 pub fn IOutputStream::write_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IOutputStream::write_async_result_iid() -> @Win32Runtime.Guid
@@ -376,9 +367,7 @@ pub impl @Win32Runtime.AsComPtr for IOutputStream
 pub impl @Win32Runtime.ComInterface for IOutputStream
 pub impl @Win32Runtime.IsComInterface for IOutputStream
 
-pub struct IRandomAccessStream {
-  // private fields
-}
+pub struct IRandomAccessStream(@Win32Runtime.ComPtr)
 pub fn IRandomAccessStream::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IRandomAccessStream::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn IRandomAccessStream::can_read(Self) -> Bool raise @Win32Runtime.Win32Failure
@@ -402,13 +391,12 @@ pub fn IRandomAccessStream::release(Self) -> Unit
 pub fn IRandomAccessStream::seek(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IRandomAccessStream::set_size(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IRandomAccessStream::size(Self) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IRandomAccessStream::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IRandomAccessStream
 pub impl @Win32Runtime.ComInterface for IRandomAccessStream
 pub impl @Win32Runtime.IsComInterface for IRandomAccessStream
 
-pub struct IRandomAccessStreamStatics {
-  // private fields
-}
+pub struct IRandomAccessStreamStatics(@Win32Runtime.ComPtr)
 pub fn IRandomAccessStreamStatics::as_com(Self) -> @Win32Runtime.ComPtr
 pub fn IRandomAccessStreamStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
 pub fn[T : @Win32Runtime.AsComPtr] IRandomAccessStreamStatics::cast(T) -> Self?
@@ -431,6 +419,7 @@ pub fn IRandomAccessStreamStatics::iid() -> @Win32Runtime.Guid
 pub fn IRandomAccessStreamStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IRandomAccessStreamStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IRandomAccessStreamStatics::release(Self) -> Unit
+pub fn IRandomAccessStreamStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IRandomAccessStreamStatics
 pub impl @Win32Runtime.ComInterface for IRandomAccessStreamStatics
 pub impl @Win32Runtime.IsComInterface for IRandomAccessStreamStatics
@@ -478,6 +467,37 @@ pub fn UnicodeEncoding::to_int(Self) -> Int32
 pub fn UnicodeEncoding::to_repr(Self) -> @debug.Repr
 pub fn UnicodeEncoding::to_string(Self) -> String
 pub impl Show for UnicodeEncoding
+
+pub struct WinRtStreamReader {
+  // private fields
+}
+pub fn WinRtStreamReader::close(Self) -> Unit
+pub async fn WinRtStreamReader::drop_all(Self) -> Int64 raise @io.ReaderError
+pub async fn WinRtStreamReader::drop_exactly(Self, Int32) -> Unit raise @io.ReaderError
+pub fn WinRtStreamReader::new(IInputStream, chunk_size? : Int32) -> Self
+pub async fn WinRtStreamReader::peek(Self) -> BytesView? raise @io.ReaderError
+pub async fn WinRtStreamReader::peek_at_least(Self, Int32) -> BytesView raise @io.ReaderError
+pub async fn WinRtStreamReader::peek_exactly(Self, Int32) -> BytesView raise @io.ReaderError
+pub async fn WinRtStreamReader::peek_until(Self, BytesView, include_delimiter? : Bool) -> BytesView? raise @io.ReaderError
+pub async fn WinRtStreamReader::read(Self) -> Bytes? raise @io.ReaderError
+pub async fn WinRtStreamReader::read_all(Self) -> Bytes raise @io.ReaderError
+pub async fn WinRtStreamReader::read_at_least(Self, Int32) -> Bytes raise @io.ReaderError
+pub async fn WinRtStreamReader::read_exactly(Self, Int32) -> Bytes raise @io.ReaderError
+pub async fn WinRtStreamReader::read_into(Self, MutArrayView[Byte]) -> Int32 raise @io.ReaderError
+pub async fn WinRtStreamReader::read_until(Self, BytesView, include_delimiter? : Bool) -> Bytes? raise @io.ReaderError
+pub fn WinRtStreamReader::release(Self) -> Unit
+pub impl @io.BinaryReader for WinRtStreamReader
+
+pub struct WinRtStreamWriter {
+  // private fields
+}
+pub fn WinRtStreamWriter::close(Self) -> Unit
+pub async fn WinRtStreamWriter::flush_partial_data(Self) -> Unit
+pub fn WinRtStreamWriter::new(IOutputStream, chunk_size? : Int32) -> Self
+pub fn WinRtStreamWriter::release(Self) -> Unit
+pub async fn WinRtStreamWriter::write(Self, BytesView) -> Unit raise @io.WriterError
+pub async fn WinRtStreamWriter::write_reader(Self, &@io.BinaryReader) -> Unit
+pub impl @io.BinaryWriter for WinRtStreamWriter
 
 // Type aliases
 

@@ -348,7 +348,7 @@ pub impl AsComPtr for ComObject with as_com_ptr(self) {
 }
 
 ///|
-pub extend ComObject with AsComPtr::{as_com_ptr}
+pub extend ComObject with AsComPtr::{as_com_ptr, tap}
 
 ///|
 /// Native MoonBit-implemented COM objects still referenced (leak checks).

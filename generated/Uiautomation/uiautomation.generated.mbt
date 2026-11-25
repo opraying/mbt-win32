@@ -1439,21 +1439,19 @@ pub fn iid_i_expand_collapse_provider() -> @Win32Runtime.Guid {
 /// COM interface `IExpandCollapseProvider` (inherits `IUnknown`).
 /// Provides access to a control that visually expands to display content, and collapses to hide content.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iexpandcollapseprovider>
-pub struct IExpandCollapseProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IExpandCollapseProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IExpandCollapseProvider` (no QueryInterface).
 pub fn IExpandCollapseProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IExpandCollapseProvider {
-  { ptr, }
+  IExpandCollapseProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IExpandCollapseProvider::from_raw(raw : UInt64) -> IExpandCollapseProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IExpandCollapseProvider(ptr))
     None => None
   }
 }
@@ -1461,19 +1459,19 @@ pub fn IExpandCollapseProvider::from_raw(raw : UInt64) -> IExpandCollapseProvide
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IExpandCollapseProvider::as_com_ptr(self : IExpandCollapseProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IExpandCollapseProvider::raw_ptr(self : IExpandCollapseProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IExpandCollapseProvider::release(self : IExpandCollapseProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1485,7 +1483,7 @@ pub fn IExpandCollapseProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IExpandCollapseProvider`.
 pub fn IExpandCollapseProvider::query(obj : @Win32Runtime.ComPtr) -> IExpandCollapseProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IExpandCollapseProvider::iid()) }
+  IExpandCollapseProvider(obj.query_interface(IExpandCollapseProvider::iid()))
 }
 
 ///|
@@ -1514,36 +1512,36 @@ pub impl @Win32Runtime.IsComInterface for IExpandCollapseProvider with from_com_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IExpandCollapseProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IExpandCollapseProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IExpandCollapseProvider::query_interface(self : IExpandCollapseProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IExpandCollapseProvider::cast(self : IExpandCollapseProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::query_as(self : IExpandCollapseProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::cast_as(self : IExpandCollapseProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1551,13 +1549,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IExpandCollapseProvider::cast_as(self :
 ///|
 /// vtable[0]: `IExpandCollapseProvider::QueryInterface`
 pub fn IExpandCollapseProvider::query_interface_v0(self : IExpandCollapseProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IExpandCollapseProvider::AddRef`
 pub fn IExpandCollapseProvider::add_ref(self : IExpandCollapseProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IExpandCollapseProvider::release()
@@ -1567,7 +1565,7 @@ pub fn IExpandCollapseProvider::add_ref(self : IExpandCollapseProvider) -> UInt3
 /// Displays all child nodes, controls, or content of the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iexpandcollapseprovider-expand>
 pub fn IExpandCollapseProvider::expand(self : IExpandCollapseProvider) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -1581,7 +1579,7 @@ pub fn IExpandCollapseProvider::expand_checked(self : IExpandCollapseProvider) -
 /// Hides all child nodes, controls, or content of this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iexpandcollapseprovider-collapse>
 pub fn IExpandCollapseProvider::collapse(self : IExpandCollapseProvider) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -1595,7 +1593,7 @@ pub fn IExpandCollapseProvider::collapse_checked(self : IExpandCollapseProvider)
 /// Indicates the state, expanded or collapsed, of the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iexpandcollapseprovider-get_expandcollapsestate>
 pub fn IExpandCollapseProvider::get_expand_collapse_state(self : IExpandCollapseProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -1606,6 +1604,9 @@ pub fn IExpandCollapseProvider::get_expand_collapse_state_checked(self : IExpand
   @Win32Runtime.check_hresult(self.get_expand_collapse_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IExpandCollapseProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IGridItemProvider` = `{d02541f1-fb81-4d64-ae32-f520f8a6dbd1}`.
@@ -1629,21 +1630,19 @@ pub fn iid_i_grid_item_provider() -> @Win32Runtime.Guid {
 /// COM interface `IGridItemProvider` (inherits `IUnknown`).
 /// Provides access to individual child controls of containers that implement IGridProvider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-igriditemprovider>
-pub struct IGridItemProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IGridItemProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IGridItemProvider` (no QueryInterface).
 pub fn IGridItemProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IGridItemProvider {
-  { ptr, }
+  IGridItemProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IGridItemProvider::from_raw(raw : UInt64) -> IGridItemProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IGridItemProvider(ptr))
     None => None
   }
 }
@@ -1651,19 +1650,19 @@ pub fn IGridItemProvider::from_raw(raw : UInt64) -> IGridItemProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IGridItemProvider::as_com_ptr(self : IGridItemProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IGridItemProvider::raw_ptr(self : IGridItemProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IGridItemProvider::release(self : IGridItemProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1675,7 +1674,7 @@ pub fn IGridItemProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IGridItemProvider`.
 pub fn IGridItemProvider::query(obj : @Win32Runtime.ComPtr) -> IGridItemProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IGridItemProvider::iid()) }
+  IGridItemProvider(obj.query_interface(IGridItemProvider::iid()))
 }
 
 ///|
@@ -1704,36 +1703,36 @@ pub impl @Win32Runtime.IsComInterface for IGridItemProvider with from_com_ptr(p)
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IGridItemProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IGridItemProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IGridItemProvider::query_interface(self : IGridItemProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IGridItemProvider::cast(self : IGridItemProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::query_as(self : IGridItemProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::cast_as(self : IGridItemProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1741,13 +1740,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IGridItemProvider::cast_as(self : IGrid
 ///|
 /// vtable[0]: `IGridItemProvider::QueryInterface`
 pub fn IGridItemProvider::query_interface_v0(self : IGridItemProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IGridItemProvider::AddRef`
 pub fn IGridItemProvider::add_ref(self : IGridItemProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IGridItemProvider::release()
@@ -1757,7 +1756,7 @@ pub fn IGridItemProvider::add_ref(self : IGridItemProvider) -> UInt32 {
 /// Specifies the ordinal number of the row that contains this cell or item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igriditemprovider-get_row>
 pub fn IGridItemProvider::get_row(self : IGridItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(3, p_ret_val)
+  self.0.call1(3, p_ret_val)
 }
 
 ///|
@@ -1774,7 +1773,7 @@ pub fn IGridItemProvider::get_row_checked(self : IGridItemProvider) -> Int32 rai
 /// Specifies the ordinal number of the column that contains this cell or item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igriditemprovider-get_column>
 pub fn IGridItemProvider::get_column(self : IGridItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -1791,7 +1790,7 @@ pub fn IGridItemProvider::get_column_checked(self : IGridItemProvider) -> Int32 
 /// Specifies the number of rows spanned by this cell or item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igriditemprovider-get_rowspan>
 pub fn IGridItemProvider::get_row_span(self : IGridItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -1808,7 +1807,7 @@ pub fn IGridItemProvider::get_row_span_checked(self : IGridItemProvider) -> Int3
 /// Specifies the number of columns spanned by this cell or item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igriditemprovider-get_columnspan>
 pub fn IGridItemProvider::get_column_span(self : IGridItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -1825,7 +1824,7 @@ pub fn IGridItemProvider::get_column_span_checked(self : IGridItemProvider) -> I
 /// Specifies the UI Automation provider that implements IGridProvider and represents the container of this cell or item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igriditemprovider-get_containinggrid>
 pub fn IGridItemProvider::get_containing_grid(self : IGridItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(7, p_ret_val)
+  self.0.call1(7, p_ret_val)
 }
 
 ///|
@@ -1836,6 +1835,9 @@ pub fn IGridItemProvider::get_containing_grid_checked(self : IGridItemProvider) 
   @Win32Runtime.check_hresult(self.get_containing_grid(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IGridItemProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IGridProvider` = `{b17d6187-0907-464b-a168-0ef17a1572b1}`.
@@ -1859,21 +1861,19 @@ pub fn iid_i_grid_provider() -> @Win32Runtime.Guid {
 /// COM interface `IGridProvider` (inherits `IUnknown`).
 /// Provides access to controls that act as containers for a collection of child elements organized in a two-dimensional logical coordinate system that can be traversed (that is, a Microsoft UI Automation client can move to adjacent controls) by using the keyboard.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-igridprovider>
-pub struct IGridProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IGridProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IGridProvider` (no QueryInterface).
 pub fn IGridProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IGridProvider {
-  { ptr, }
+  IGridProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IGridProvider::from_raw(raw : UInt64) -> IGridProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IGridProvider(ptr))
     None => None
   }
 }
@@ -1881,19 +1881,19 @@ pub fn IGridProvider::from_raw(raw : UInt64) -> IGridProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IGridProvider::as_com_ptr(self : IGridProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IGridProvider::raw_ptr(self : IGridProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IGridProvider::release(self : IGridProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -1905,7 +1905,7 @@ pub fn IGridProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IGridProvider`.
 pub fn IGridProvider::query(obj : @Win32Runtime.ComPtr) -> IGridProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IGridProvider::iid()) }
+  IGridProvider(obj.query_interface(IGridProvider::iid()))
 }
 
 ///|
@@ -1934,36 +1934,36 @@ pub impl @Win32Runtime.IsComInterface for IGridProvider with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IGridProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IGridProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IGridProvider::query_interface(self : IGridProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IGridProvider::cast(self : IGridProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::query_as(self : IGridProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::cast_as(self : IGridProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -1971,13 +1971,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IGridProvider::cast_as(self : IGridProv
 ///|
 /// vtable[0]: `IGridProvider::QueryInterface`
 pub fn IGridProvider::query_interface_v0(self : IGridProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IGridProvider::AddRef`
 pub fn IGridProvider::add_ref(self : IGridProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IGridProvider::release()
@@ -1987,7 +1987,7 @@ pub fn IGridProvider::add_ref(self : IGridProvider) -> UInt32 {
 /// Retrieves the Microsoft UI Automation provider for the specified cell.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igridprovider-getitem>
 pub fn IGridProvider::get_item(self : IGridProvider, row : Int32, column : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call3(3, row.to_int64().reinterpret_as_uint64(), column.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call3(3, row.to_int64().reinterpret_as_uint64(), column.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -2004,7 +2004,7 @@ pub fn IGridProvider::get_item_checked(self : IGridProvider, row : Int32, column
 /// Specifies the total number of rows in the grid.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igridprovider-get_rowcount>
 pub fn IGridProvider::get_row_count(self : IGridProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -2021,7 +2021,7 @@ pub fn IGridProvider::get_row_count_checked(self : IGridProvider) -> Int32 raise
 /// Specifies the total number of columns in the grid.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-igridprovider-get_columncount>
 pub fn IGridProvider::get_column_count(self : IGridProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -2032,6 +2032,9 @@ pub fn IGridProvider::get_column_count_checked(self : IGridProvider) -> Int32 ra
   @Win32Runtime.check_hresult(self.get_column_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IGridProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IInvokeProvider` = `{54fcb24b-e18e-47a2-b4d3-eccbe77599a2}`.
@@ -2055,21 +2058,19 @@ pub fn iid_i_invoke_provider() -> @Win32Runtime.Guid {
 /// COM interface `IInvokeProvider` (inherits `IUnknown`).
 /// Provides access to controls that initiate or perform a single, unambiguous action and do not maintain state when activated.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iinvokeprovider>
-pub struct IInvokeProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IInvokeProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IInvokeProvider` (no QueryInterface).
 pub fn IInvokeProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IInvokeProvider {
-  { ptr, }
+  IInvokeProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IInvokeProvider::from_raw(raw : UInt64) -> IInvokeProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IInvokeProvider(ptr))
     None => None
   }
 }
@@ -2077,19 +2078,19 @@ pub fn IInvokeProvider::from_raw(raw : UInt64) -> IInvokeProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IInvokeProvider::as_com_ptr(self : IInvokeProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IInvokeProvider::raw_ptr(self : IInvokeProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IInvokeProvider::release(self : IInvokeProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2101,7 +2102,7 @@ pub fn IInvokeProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IInvokeProvider`.
 pub fn IInvokeProvider::query(obj : @Win32Runtime.ComPtr) -> IInvokeProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IInvokeProvider::iid()) }
+  IInvokeProvider(obj.query_interface(IInvokeProvider::iid()))
 }
 
 ///|
@@ -2130,36 +2131,36 @@ pub impl @Win32Runtime.IsComInterface for IInvokeProvider with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IInvokeProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IInvokeProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IInvokeProvider::query_interface(self : IInvokeProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IInvokeProvider::cast(self : IInvokeProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::query_as(self : IInvokeProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::cast_as(self : IInvokeProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2167,13 +2168,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IInvokeProvider::cast_as(self : IInvoke
 ///|
 /// vtable[0]: `IInvokeProvider::QueryInterface`
 pub fn IInvokeProvider::query_interface_v0(self : IInvokeProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IInvokeProvider::AddRef`
 pub fn IInvokeProvider::add_ref(self : IInvokeProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IInvokeProvider::release()
@@ -2183,7 +2184,7 @@ pub fn IInvokeProvider::add_ref(self : IInvokeProvider) -> UInt32 {
 /// Sends a request to activate a control and initiate its single, unambiguous action. (IInvokeProvider.Invoke)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iinvokeprovider-invoke>
 pub fn IInvokeProvider::invoke(self : IInvokeProvider) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -2191,6 +2192,9 @@ pub fn IInvokeProvider::invoke(self : IInvokeProvider) -> Int32 {
 pub fn IInvokeProvider::invoke_checked(self : IInvokeProvider) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.invoke())
 }
+
+///|
+pub extend IInvokeProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IRangeValueProvider` = `{36dc7aef-33e6-4691-afe1-2be7274b3d33}`.
@@ -2214,21 +2218,19 @@ pub fn iid_i_range_value_provider() -> @Win32Runtime.Guid {
 /// COM interface `IRangeValueProvider` (inherits `IUnknown`).
 /// Provides access to controls that can be set to a value within a range.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-irangevalueprovider>
-pub struct IRangeValueProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRangeValueProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IRangeValueProvider` (no QueryInterface).
 pub fn IRangeValueProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRangeValueProvider {
-  { ptr, }
+  IRangeValueProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IRangeValueProvider::from_raw(raw : UInt64) -> IRangeValueProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IRangeValueProvider(ptr))
     None => None
   }
 }
@@ -2236,19 +2238,19 @@ pub fn IRangeValueProvider::from_raw(raw : UInt64) -> IRangeValueProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRangeValueProvider::as_com_ptr(self : IRangeValueProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IRangeValueProvider::raw_ptr(self : IRangeValueProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IRangeValueProvider::release(self : IRangeValueProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2260,7 +2262,7 @@ pub fn IRangeValueProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IRangeValueProvider`.
 pub fn IRangeValueProvider::query(obj : @Win32Runtime.ComPtr) -> IRangeValueProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IRangeValueProvider::iid()) }
+  IRangeValueProvider(obj.query_interface(IRangeValueProvider::iid()))
 }
 
 ///|
@@ -2289,36 +2291,36 @@ pub impl @Win32Runtime.IsComInterface for IRangeValueProvider with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRangeValueProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRangeValueProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRangeValueProvider::query_interface(self : IRangeValueProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRangeValueProvider::cast(self : IRangeValueProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::query_as(self : IRangeValueProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::cast_as(self : IRangeValueProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2326,13 +2328,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IRangeValueProvider::cast_as(self : IRa
 ///|
 /// vtable[0]: `IRangeValueProvider::QueryInterface`
 pub fn IRangeValueProvider::query_interface_v0(self : IRangeValueProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IRangeValueProvider::AddRef`
 pub fn IRangeValueProvider::add_ref(self : IRangeValueProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IRangeValueProvider::release()
@@ -2342,7 +2344,7 @@ pub fn IRangeValueProvider::add_ref(self : IRangeValueProvider) -> UInt32 {
 /// Sets the value of the control. (IRangeValueProvider.SetValue)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-setvalue>
 pub fn IRangeValueProvider::set_value(self : IRangeValueProvider, val : Double) -> Int32 {
-  self.ptr.callf_i64(3, @Win32Runtime.f64_arg(val), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(3, @Win32Runtime.f64_arg(val), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -2356,7 +2358,7 @@ pub fn IRangeValueProvider::set_value_checked(self : IRangeValueProvider, val : 
 /// Specifies the value of the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-get_value>
 pub fn IRangeValueProvider::get_value(self : IRangeValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -2373,7 +2375,7 @@ pub fn IRangeValueProvider::get_value_checked(self : IRangeValueProvider) -> Dou
 /// Indicates whether the value of a control is read-only. (IRangeValueProvider.get_IsReadOnly)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-get_isreadonly>
 pub fn IRangeValueProvider::get_is_read_only(self : IRangeValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -2390,7 +2392,7 @@ pub fn IRangeValueProvider::get_is_read_only_checked(self : IRangeValueProvider)
 /// Specifies the maximum range value supported by the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-get_maximum>
 pub fn IRangeValueProvider::get_maximum(self : IRangeValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -2407,7 +2409,7 @@ pub fn IRangeValueProvider::get_maximum_checked(self : IRangeValueProvider) -> D
 /// Specifies the minimum range value supported by the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-get_minimum>
 pub fn IRangeValueProvider::get_minimum(self : IRangeValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(7, p_ret_val)
+  self.0.call1(7, p_ret_val)
 }
 
 ///|
@@ -2424,7 +2426,7 @@ pub fn IRangeValueProvider::get_minimum_checked(self : IRangeValueProvider) -> D
 /// Specifies the value that is added to or subtracted from the IRangeValueProvider::Value property when a large change is made, such as when the PAGE DOWN key is pressed.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-get_largechange>
 pub fn IRangeValueProvider::get_large_change(self : IRangeValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(8, p_ret_val)
+  self.0.call1(8, p_ret_val)
 }
 
 ///|
@@ -2441,7 +2443,7 @@ pub fn IRangeValueProvider::get_large_change_checked(self : IRangeValueProvider)
 /// Specifies the value that is added to or subtracted from the IRangeValueProvider::Value property when a small change is made, such as when an arrow key is pressed.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irangevalueprovider-get_smallchange>
 pub fn IRangeValueProvider::get_small_change(self : IRangeValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(9, p_ret_val)
+  self.0.call1(9, p_ret_val)
 }
 
 ///|
@@ -2452,6 +2454,9 @@ pub fn IRangeValueProvider::get_small_change_checked(self : IRangeValueProvider)
   @Win32Runtime.check_hresult(self.get_small_change(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_f64_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IRangeValueProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IRawElementProviderAdviseEvents` = `{a407b27b-0f6d-4427-9292-473c7bf93258}`.
@@ -2475,21 +2480,19 @@ pub fn iid_i_raw_element_provider_advise_events() -> @Win32Runtime.Guid {
 /// COM interface `IRawElementProviderAdviseEvents` (inherits `IUnknown`).
 /// Exposes methods that are called to notify the root element of a fragment when a Microsoft UI Automation client application begins or ends listening for events on that fragment.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-irawelementprovideradviseevents>
-pub struct IRawElementProviderAdviseEvents {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRawElementProviderAdviseEvents(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IRawElementProviderAdviseEvents` (no QueryInterface).
 pub fn IRawElementProviderAdviseEvents::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRawElementProviderAdviseEvents {
-  { ptr, }
+  IRawElementProviderAdviseEvents(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IRawElementProviderAdviseEvents::from_raw(raw : UInt64) -> IRawElementProviderAdviseEvents? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IRawElementProviderAdviseEvents(ptr))
     None => None
   }
 }
@@ -2497,19 +2500,19 @@ pub fn IRawElementProviderAdviseEvents::from_raw(raw : UInt64) -> IRawElementPro
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRawElementProviderAdviseEvents::as_com_ptr(self : IRawElementProviderAdviseEvents) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IRawElementProviderAdviseEvents::raw_ptr(self : IRawElementProviderAdviseEvents) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IRawElementProviderAdviseEvents::release(self : IRawElementProviderAdviseEvents) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2521,7 +2524,7 @@ pub fn IRawElementProviderAdviseEvents::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IRawElementProviderAdviseEvents`.
 pub fn IRawElementProviderAdviseEvents::query(obj : @Win32Runtime.ComPtr) -> IRawElementProviderAdviseEvents raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IRawElementProviderAdviseEvents::iid()) }
+  IRawElementProviderAdviseEvents(obj.query_interface(IRawElementProviderAdviseEvents::iid()))
 }
 
 ///|
@@ -2550,36 +2553,36 @@ pub impl @Win32Runtime.IsComInterface for IRawElementProviderAdviseEvents with f
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRawElementProviderAdviseEvents with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderAdviseEvents with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderAdviseEvents::query_interface(self : IRawElementProviderAdviseEvents, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderAdviseEvents::cast(self : IRawElementProviderAdviseEvents) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::query_as(self : IRawElementProviderAdviseEvents) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::cast_as(self : IRawElementProviderAdviseEvents) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2587,13 +2590,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderAdviseEvents::cast_a
 ///|
 /// vtable[0]: `IRawElementProviderAdviseEvents::QueryInterface`
 pub fn IRawElementProviderAdviseEvents::query_interface_v0(self : IRawElementProviderAdviseEvents, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IRawElementProviderAdviseEvents::AddRef`
 pub fn IRawElementProviderAdviseEvents::add_ref(self : IRawElementProviderAdviseEvents) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IRawElementProviderAdviseEvents::release()
@@ -2603,7 +2606,7 @@ pub fn IRawElementProviderAdviseEvents::add_ref(self : IRawElementProviderAdvise
 /// Notifies the Microsoft UI Automation provider when a UI Automation client begins listening for a specific event, including a property-changed event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovideradviseevents-adviseeventadded>
 pub fn IRawElementProviderAdviseEvents::advise_event_added(self : IRawElementProviderAdviseEvents, event_id : Int32, property_i_ds : UInt64) -> Int32 {
-  self.ptr.call2(3, event_id.to_int64().reinterpret_as_uint64(), property_i_ds)
+  self.0.call2(3, event_id.to_int64().reinterpret_as_uint64(), property_i_ds)
 }
 
 ///|
@@ -2617,7 +2620,7 @@ pub fn IRawElementProviderAdviseEvents::advise_event_added_checked(self : IRawEl
 /// Notifies the Microsoft UI Automation provider when a UI Automation client stops listening for a specific event, including a property-changed event.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovideradviseevents-adviseeventremoved>
 pub fn IRawElementProviderAdviseEvents::advise_event_removed(self : IRawElementProviderAdviseEvents, event_id : Int32, property_i_ds : UInt64) -> Int32 {
-  self.ptr.call2(4, event_id.to_int64().reinterpret_as_uint64(), property_i_ds)
+  self.0.call2(4, event_id.to_int64().reinterpret_as_uint64(), property_i_ds)
 }
 
 ///|
@@ -2625,6 +2628,9 @@ pub fn IRawElementProviderAdviseEvents::advise_event_removed(self : IRawElementP
 pub fn IRawElementProviderAdviseEvents::advise_event_removed_checked(self : IRawElementProviderAdviseEvents, event_id : Int32, property_i_ds : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.advise_event_removed(event_id, property_i_ds))
 }
+
+///|
+pub extend IRawElementProviderAdviseEvents with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IRawElementProviderFragment` = `{f7063da8-8359-439c-9297-bbc5299a7d87}`.
@@ -2648,21 +2654,19 @@ pub fn iid_i_raw_element_provider_fragment() -> @Win32Runtime.Guid {
 /// COM interface `IRawElementProviderFragment` (inherits `IUnknown`).
 /// Exposes methods and properties on UI elements that are part of a structure more than one level deep, such as a list box or list item. Implemented by Microsoft UI Automation provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-irawelementproviderfragment>
-pub struct IRawElementProviderFragment {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRawElementProviderFragment(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IRawElementProviderFragment` (no QueryInterface).
 pub fn IRawElementProviderFragment::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRawElementProviderFragment {
-  { ptr, }
+  IRawElementProviderFragment(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IRawElementProviderFragment::from_raw(raw : UInt64) -> IRawElementProviderFragment? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IRawElementProviderFragment(ptr))
     None => None
   }
 }
@@ -2670,19 +2674,19 @@ pub fn IRawElementProviderFragment::from_raw(raw : UInt64) -> IRawElementProvide
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRawElementProviderFragment::as_com_ptr(self : IRawElementProviderFragment) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IRawElementProviderFragment::raw_ptr(self : IRawElementProviderFragment) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IRawElementProviderFragment::release(self : IRawElementProviderFragment) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2694,7 +2698,7 @@ pub fn IRawElementProviderFragment::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IRawElementProviderFragment`.
 pub fn IRawElementProviderFragment::query(obj : @Win32Runtime.ComPtr) -> IRawElementProviderFragment raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IRawElementProviderFragment::iid()) }
+  IRawElementProviderFragment(obj.query_interface(IRawElementProviderFragment::iid()))
 }
 
 ///|
@@ -2723,36 +2727,36 @@ pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragment with from_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragment with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragment with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderFragment::query_interface(self : IRawElementProviderFragment, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragment::cast(self : IRawElementProviderFragment) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::query_as(self : IRawElementProviderFragment) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::cast_as(self : IRawElementProviderFragment) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2760,13 +2764,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragment::cast_as(se
 ///|
 /// vtable[0]: `IRawElementProviderFragment::QueryInterface`
 pub fn IRawElementProviderFragment::query_interface_v0(self : IRawElementProviderFragment, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IRawElementProviderFragment::AddRef`
 pub fn IRawElementProviderFragment::add_ref(self : IRawElementProviderFragment) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IRawElementProviderFragment::release()
@@ -2776,7 +2780,7 @@ pub fn IRawElementProviderFragment::add_ref(self : IRawElementProviderFragment) 
 /// Retrieves the Microsoft UI Automation element in a specified direction within the UI Automation tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragment-navigate>
 pub fn IRawElementProviderFragment::navigate(self : IRawElementProviderFragment, direction : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call2(3, direction.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call2(3, direction.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -2793,7 +2797,7 @@ pub fn IRawElementProviderFragment::navigate_checked(self : IRawElementProviderF
 /// Retrieves the runtime identifier of an element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragment-getruntimeid>
 pub fn IRawElementProviderFragment::get_runtime_id(self : IRawElementProviderFragment, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -2807,7 +2811,7 @@ pub fn IRawElementProviderFragment::get_runtime_id_checked(self : IRawElementPro
 /// Specifies the bounding rectangle of this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragment-get_boundingrectangle>
 pub fn IRawElementProviderFragment::get_bounding_rectangle(self : IRawElementProviderFragment, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -2824,7 +2828,7 @@ pub fn IRawElementProviderFragment::get_bounding_rectangle_checked(self : IRawEl
 /// Retrieves an array of root fragments that are embedded in the Microsoft UI Automation tree rooted at the current element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragment-getembeddedfragmentroots>
 pub fn IRawElementProviderFragment::get_embedded_fragment_roots(self : IRawElementProviderFragment, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -2838,7 +2842,7 @@ pub fn IRawElementProviderFragment::get_embedded_fragment_roots_checked(self : I
 /// Sets the focus to this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragment-setfocus>
 pub fn IRawElementProviderFragment::set_focus(self : IRawElementProviderFragment) -> Int32 {
-  self.ptr.call0(7)
+  self.0.call0(7)
 }
 
 ///|
@@ -2852,7 +2856,7 @@ pub fn IRawElementProviderFragment::set_focus_checked(self : IRawElementProvider
 /// Specifies the root node of the fragment.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragment-get_fragmentroot>
 pub fn IRawElementProviderFragment::get_fragment_root(self : IRawElementProviderFragment, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(8, p_ret_val)
+  self.0.call1(8, p_ret_val)
 }
 
 ///|
@@ -2863,6 +2867,9 @@ pub fn IRawElementProviderFragment::get_fragment_root_checked(self : IRawElement
   @Win32Runtime.check_hresult(self.get_fragment_root(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderFragmentRoot::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IRawElementProviderFragment with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IRawElementProviderFragmentRoot` = `{620ce2a5-ab8f-40a9-86cb-de3c75599b58}`.
@@ -2886,21 +2893,19 @@ pub fn iid_i_raw_element_provider_fragment_root() -> @Win32Runtime.Guid {
 /// COM interface `IRawElementProviderFragmentRoot` (inherits `IUnknown`).
 /// Exposes methods and properties on the root element in a fragment.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-irawelementproviderfragmentroot>
-pub struct IRawElementProviderFragmentRoot {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRawElementProviderFragmentRoot(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IRawElementProviderFragmentRoot` (no QueryInterface).
 pub fn IRawElementProviderFragmentRoot::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRawElementProviderFragmentRoot {
-  { ptr, }
+  IRawElementProviderFragmentRoot(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IRawElementProviderFragmentRoot::from_raw(raw : UInt64) -> IRawElementProviderFragmentRoot? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IRawElementProviderFragmentRoot(ptr))
     None => None
   }
 }
@@ -2908,19 +2913,19 @@ pub fn IRawElementProviderFragmentRoot::from_raw(raw : UInt64) -> IRawElementPro
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRawElementProviderFragmentRoot::as_com_ptr(self : IRawElementProviderFragmentRoot) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IRawElementProviderFragmentRoot::raw_ptr(self : IRawElementProviderFragmentRoot) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IRawElementProviderFragmentRoot::release(self : IRawElementProviderFragmentRoot) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -2932,7 +2937,7 @@ pub fn IRawElementProviderFragmentRoot::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IRawElementProviderFragmentRoot`.
 pub fn IRawElementProviderFragmentRoot::query(obj : @Win32Runtime.ComPtr) -> IRawElementProviderFragmentRoot raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IRawElementProviderFragmentRoot::iid()) }
+  IRawElementProviderFragmentRoot(obj.query_interface(IRawElementProviderFragmentRoot::iid()))
 }
 
 ///|
@@ -2961,36 +2966,36 @@ pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragmentRoot with f
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRawElementProviderFragmentRoot with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderFragmentRoot with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderFragmentRoot::query_interface(self : IRawElementProviderFragmentRoot, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderFragmentRoot::cast(self : IRawElementProviderFragmentRoot) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::query_as(self : IRawElementProviderFragmentRoot) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::cast_as(self : IRawElementProviderFragmentRoot) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -2998,13 +3003,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderFragmentRoot::cast_a
 ///|
 /// vtable[0]: `IRawElementProviderFragmentRoot::QueryInterface`
 pub fn IRawElementProviderFragmentRoot::query_interface_v0(self : IRawElementProviderFragmentRoot, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IRawElementProviderFragmentRoot::AddRef`
 pub fn IRawElementProviderFragmentRoot::add_ref(self : IRawElementProviderFragmentRoot) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IRawElementProviderFragmentRoot::release()
@@ -3014,7 +3019,7 @@ pub fn IRawElementProviderFragmentRoot::add_ref(self : IRawElementProviderFragme
 /// Retrieves the provider of the element that is at the specified point in this fragment.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragmentroot-elementproviderfrompoint>
 pub fn IRawElementProviderFragmentRoot::element_provider_from_point(self : IRawElementProviderFragmentRoot, x : Double, y : Double, p_ret_val : UInt64) -> Int32 {
-  self.ptr.callf_i64(3, @Win32Runtime.f64_arg(x), @Win32Runtime.f64_arg(y), p_ret_val, 0UL, 0UL, 0UL, 3).to_int()
+  self.0.callf_i64(3, @Win32Runtime.f64_arg(x), @Win32Runtime.f64_arg(y), p_ret_val, 0UL, 0UL, 0UL, 3).to_int()
 }
 
 ///|
@@ -3031,7 +3036,7 @@ pub fn IRawElementProviderFragmentRoot::element_provider_from_point_checked(self
 /// Retrieves the element in this fragment that has the input focus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementproviderfragmentroot-getfocus>
 pub fn IRawElementProviderFragmentRoot::get_focus(self : IRawElementProviderFragmentRoot, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -3042,6 +3047,9 @@ pub fn IRawElementProviderFragmentRoot::get_focus_checked(self : IRawElementProv
   @Win32Runtime.check_hresult(self.get_focus(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderFragment::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IRawElementProviderFragmentRoot with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IRawElementProviderSimple` = `{d6dd68d1-86fd-4332-8666-9abedea2d24c}`.
@@ -3065,21 +3073,19 @@ pub fn iid_i_raw_element_provider_simple() -> @Win32Runtime.Guid {
 /// COM interface `IRawElementProviderSimple` (inherits `IUnknown`).
 /// Defines methods and properties that expose simple UI elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-irawelementprovidersimple>
-pub struct IRawElementProviderSimple {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRawElementProviderSimple(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IRawElementProviderSimple` (no QueryInterface).
 pub fn IRawElementProviderSimple::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRawElementProviderSimple {
-  { ptr, }
+  IRawElementProviderSimple(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IRawElementProviderSimple::from_raw(raw : UInt64) -> IRawElementProviderSimple? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IRawElementProviderSimple(ptr))
     None => None
   }
 }
@@ -3087,19 +3093,19 @@ pub fn IRawElementProviderSimple::from_raw(raw : UInt64) -> IRawElementProviderS
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRawElementProviderSimple::as_com_ptr(self : IRawElementProviderSimple) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IRawElementProviderSimple::raw_ptr(self : IRawElementProviderSimple) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IRawElementProviderSimple::release(self : IRawElementProviderSimple) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3111,7 +3117,7 @@ pub fn IRawElementProviderSimple::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IRawElementProviderSimple`.
 pub fn IRawElementProviderSimple::query(obj : @Win32Runtime.ComPtr) -> IRawElementProviderSimple raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IRawElementProviderSimple::iid()) }
+  IRawElementProviderSimple(obj.query_interface(IRawElementProviderSimple::iid()))
 }
 
 ///|
@@ -3140,36 +3146,36 @@ pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple with from_co
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderSimple::query_interface(self : IRawElementProviderSimple, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple::cast(self : IRawElementProviderSimple) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::query_as(self : IRawElementProviderSimple) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::cast_as(self : IRawElementProviderSimple) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3177,13 +3183,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple::cast_as(self
 ///|
 /// vtable[0]: `IRawElementProviderSimple::QueryInterface`
 pub fn IRawElementProviderSimple::query_interface_v0(self : IRawElementProviderSimple, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IRawElementProviderSimple::AddRef`
 pub fn IRawElementProviderSimple::add_ref(self : IRawElementProviderSimple) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IRawElementProviderSimple::release()
@@ -3193,7 +3199,7 @@ pub fn IRawElementProviderSimple::add_ref(self : IRawElementProviderSimple) -> U
 /// Specifies the type of Microsoft UI Automation provider; for example, whether it is a client-side (proxy) or server-side provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovidersimple-get_provideroptions>
 pub fn IRawElementProviderSimple::get_provider_options(self : IRawElementProviderSimple, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(3, p_ret_val)
+  self.0.call1(3, p_ret_val)
 }
 
 ///|
@@ -3210,7 +3216,7 @@ pub fn IRawElementProviderSimple::get_provider_options_checked(self : IRawElemen
 /// Retrieves a pointer to an object that provides support for a control pattern on a Microsoft UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovidersimple-getpatternprovider>
 pub fn IRawElementProviderSimple::get_pattern_provider(self : IRawElementProviderSimple, pattern_id : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call2(4, pattern_id.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call2(4, pattern_id.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -3227,7 +3233,7 @@ pub fn IRawElementProviderSimple::get_pattern_provider_checked(self : IRawElemen
 /// Retrieves the value of a property supported by the Microsoft UI Automation provider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovidersimple-getpropertyvalue>
 pub fn IRawElementProviderSimple::get_property_value(self : IRawElementProviderSimple, property_id : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call2(5, property_id.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call2(5, property_id.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -3241,7 +3247,7 @@ pub fn IRawElementProviderSimple::get_property_value_checked(self : IRawElementP
 /// Specifies the host provider for this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovidersimple-get_hostrawelementprovider>
 pub fn IRawElementProviderSimple::get_host_raw_element_provider(self : IRawElementProviderSimple, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -3252,6 +3258,9 @@ pub fn IRawElementProviderSimple::get_host_raw_element_provider_checked(self : I
   @Win32Runtime.check_hresult(self.get_host_raw_element_provider(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IRawElementProviderSimple with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IRawElementProviderSimple2` = `{a0a839a9-8da1-4a82-806a-8e0d44e79f56}`.
@@ -3275,21 +3284,19 @@ pub fn iid_i_raw_element_provider_simple2() -> @Win32Runtime.Guid {
 /// COM interface `IRawElementProviderSimple2` (inherits `IRawElementProviderSimple`).
 /// Extends the IRawElementProviderSimple interface to enable programmatically invoking context menus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-irawelementprovidersimple2>
-pub struct IRawElementProviderSimple2 {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IRawElementProviderSimple2(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IRawElementProviderSimple2` (no QueryInterface).
 pub fn IRawElementProviderSimple2::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IRawElementProviderSimple2 {
-  { ptr, }
+  IRawElementProviderSimple2(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IRawElementProviderSimple2::from_raw(raw : UInt64) -> IRawElementProviderSimple2? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IRawElementProviderSimple2(ptr))
     None => None
   }
 }
@@ -3297,19 +3304,19 @@ pub fn IRawElementProviderSimple2::from_raw(raw : UInt64) -> IRawElementProvider
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IRawElementProviderSimple2::as_com_ptr(self : IRawElementProviderSimple2) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IRawElementProviderSimple2::raw_ptr(self : IRawElementProviderSimple2) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IRawElementProviderSimple2::release(self : IRawElementProviderSimple2) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3321,7 +3328,7 @@ pub fn IRawElementProviderSimple2::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IRawElementProviderSimple2`.
 pub fn IRawElementProviderSimple2::query(obj : @Win32Runtime.ComPtr) -> IRawElementProviderSimple2 raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IRawElementProviderSimple2::iid()) }
+  IRawElementProviderSimple2(obj.query_interface(IRawElementProviderSimple2::iid()))
 }
 
 ///|
@@ -3350,36 +3357,36 @@ pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple2 with from_c
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IRawElementProviderSimple2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IRawElementProviderSimple2 with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IRawElementProviderSimple2::query_interface(self : IRawElementProviderSimple2, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IRawElementProviderSimple2::cast(self : IRawElementProviderSimple2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::query_as(self : IRawElementProviderSimple2) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::cast_as(self : IRawElementProviderSimple2) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3387,19 +3394,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IRawElementProviderSimple2::cast_as(sel
 ///|
 /// Upcast `IRawElementProviderSimple2` to its base interface `IRawElementProviderSimple` (increments refcount).
 pub fn IRawElementProviderSimple2::to_i_raw_element_provider_simple(self : IRawElementProviderSimple2) -> IRawElementProviderSimple {
-  IRawElementProviderSimple::from_com_ptr(self.ptr.clone())
+  IRawElementProviderSimple::from_com_ptr(self.0.clone())
 }
 
 ///|
 /// vtable[0]: `IRawElementProviderSimple2::QueryInterface`
 pub fn IRawElementProviderSimple2::query_interface_v0(self : IRawElementProviderSimple2, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IRawElementProviderSimple2::AddRef`
 pub fn IRawElementProviderSimple2::add_ref(self : IRawElementProviderSimple2) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IRawElementProviderSimple2::release()
@@ -3407,7 +3414,7 @@ pub fn IRawElementProviderSimple2::add_ref(self : IRawElementProviderSimple2) ->
 ///|
 /// vtable[3]: `IRawElementProviderSimple2::get_ProviderOptions`
 pub fn IRawElementProviderSimple2::get_provider_options(self : IRawElementProviderSimple2, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(3, p_ret_val)
+  self.0.call1(3, p_ret_val)
 }
 
 ///|
@@ -3422,7 +3429,7 @@ pub fn IRawElementProviderSimple2::get_provider_options_checked(self : IRawEleme
 ///|
 /// vtable[4]: `IRawElementProviderSimple2::GetPatternProvider`
 pub fn IRawElementProviderSimple2::get_pattern_provider(self : IRawElementProviderSimple2, pattern_id : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call2(4, pattern_id.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call2(4, pattern_id.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -3437,7 +3444,7 @@ pub fn IRawElementProviderSimple2::get_pattern_provider_checked(self : IRawEleme
 ///|
 /// vtable[5]: `IRawElementProviderSimple2::GetPropertyValue`
 pub fn IRawElementProviderSimple2::get_property_value(self : IRawElementProviderSimple2, property_id : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call2(5, property_id.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call2(5, property_id.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -3449,7 +3456,7 @@ pub fn IRawElementProviderSimple2::get_property_value_checked(self : IRawElement
 ///|
 /// vtable[6]: `IRawElementProviderSimple2::get_HostRawElementProvider`
 pub fn IRawElementProviderSimple2::get_host_raw_element_provider(self : IRawElementProviderSimple2, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -3466,7 +3473,7 @@ pub fn IRawElementProviderSimple2::get_host_raw_element_provider_checked(self : 
 /// Programmatically invokes a context menu on the target element. (IRawElementProviderSimple2.ShowContextMenu)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-irawelementprovidersimple2-showcontextmenu>
 pub fn IRawElementProviderSimple2::show_context_menu(self : IRawElementProviderSimple2) -> Int32 {
-  self.ptr.call0(7)
+  self.0.call0(7)
 }
 
 ///|
@@ -3474,6 +3481,9 @@ pub fn IRawElementProviderSimple2::show_context_menu(self : IRawElementProviderS
 pub fn IRawElementProviderSimple2::show_context_menu_checked(self : IRawElementProviderSimple2) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.show_context_menu())
 }
+
+///|
+pub extend IRawElementProviderSimple2 with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IScrollItemProvider` = `{2360c714-4bf1-4b26-ba65-9b21316127eb}`.
@@ -3497,21 +3507,19 @@ pub fn iid_i_scroll_item_provider() -> @Win32Runtime.Guid {
 /// COM interface `IScrollItemProvider` (inherits `IUnknown`).
 /// Provides access to individual child controls of containers that implement IScrollProvider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iscrollitemprovider>
-pub struct IScrollItemProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IScrollItemProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IScrollItemProvider` (no QueryInterface).
 pub fn IScrollItemProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IScrollItemProvider {
-  { ptr, }
+  IScrollItemProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IScrollItemProvider::from_raw(raw : UInt64) -> IScrollItemProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IScrollItemProvider(ptr))
     None => None
   }
 }
@@ -3519,19 +3527,19 @@ pub fn IScrollItemProvider::from_raw(raw : UInt64) -> IScrollItemProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IScrollItemProvider::as_com_ptr(self : IScrollItemProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IScrollItemProvider::raw_ptr(self : IScrollItemProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IScrollItemProvider::release(self : IScrollItemProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3543,7 +3551,7 @@ pub fn IScrollItemProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IScrollItemProvider`.
 pub fn IScrollItemProvider::query(obj : @Win32Runtime.ComPtr) -> IScrollItemProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IScrollItemProvider::iid()) }
+  IScrollItemProvider(obj.query_interface(IScrollItemProvider::iid()))
 }
 
 ///|
@@ -3572,36 +3580,36 @@ pub impl @Win32Runtime.IsComInterface for IScrollItemProvider with from_com_ptr(
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IScrollItemProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IScrollItemProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IScrollItemProvider::query_interface(self : IScrollItemProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IScrollItemProvider::cast(self : IScrollItemProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::query_as(self : IScrollItemProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::cast_as(self : IScrollItemProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3609,13 +3617,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IScrollItemProvider::cast_as(self : ISc
 ///|
 /// vtable[0]: `IScrollItemProvider::QueryInterface`
 pub fn IScrollItemProvider::query_interface_v0(self : IScrollItemProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IScrollItemProvider::AddRef`
 pub fn IScrollItemProvider::add_ref(self : IScrollItemProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IScrollItemProvider::release()
@@ -3625,7 +3633,7 @@ pub fn IScrollItemProvider::add_ref(self : IScrollItemProvider) -> UInt32 {
 /// Scrolls the content area of a container object in order to display the control within the visible region (viewport) of the container.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollitemprovider-scrollintoview>
 pub fn IScrollItemProvider::scroll_into_view(self : IScrollItemProvider) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -3633,6 +3641,9 @@ pub fn IScrollItemProvider::scroll_into_view(self : IScrollItemProvider) -> Int3
 pub fn IScrollItemProvider::scroll_into_view_checked(self : IScrollItemProvider) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.scroll_into_view())
 }
+
+///|
+pub extend IScrollItemProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IScrollProvider` = `{b38b8077-1fc3-42a5-8cae-d40c2215055a}`.
@@ -3656,21 +3667,19 @@ pub fn iid_i_scroll_provider() -> @Win32Runtime.Guid {
 /// COM interface `IScrollProvider` (inherits `IUnknown`).
 /// Provides access to controls that act as scrollable containers for a collection of child objects.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iscrollprovider>
-pub struct IScrollProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IScrollProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IScrollProvider` (no QueryInterface).
 pub fn IScrollProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IScrollProvider {
-  { ptr, }
+  IScrollProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IScrollProvider::from_raw(raw : UInt64) -> IScrollProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IScrollProvider(ptr))
     None => None
   }
 }
@@ -3678,19 +3687,19 @@ pub fn IScrollProvider::from_raw(raw : UInt64) -> IScrollProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IScrollProvider::as_com_ptr(self : IScrollProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IScrollProvider::raw_ptr(self : IScrollProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IScrollProvider::release(self : IScrollProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3702,7 +3711,7 @@ pub fn IScrollProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IScrollProvider`.
 pub fn IScrollProvider::query(obj : @Win32Runtime.ComPtr) -> IScrollProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IScrollProvider::iid()) }
+  IScrollProvider(obj.query_interface(IScrollProvider::iid()))
 }
 
 ///|
@@ -3731,36 +3740,36 @@ pub impl @Win32Runtime.IsComInterface for IScrollProvider with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IScrollProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IScrollProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IScrollProvider::query_interface(self : IScrollProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IScrollProvider::cast(self : IScrollProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::query_as(self : IScrollProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::cast_as(self : IScrollProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -3768,13 +3777,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IScrollProvider::cast_as(self : IScroll
 ///|
 /// vtable[0]: `IScrollProvider::QueryInterface`
 pub fn IScrollProvider::query_interface_v0(self : IScrollProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IScrollProvider::AddRef`
 pub fn IScrollProvider::add_ref(self : IScrollProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IScrollProvider::release()
@@ -3784,7 +3793,7 @@ pub fn IScrollProvider::add_ref(self : IScrollProvider) -> UInt32 {
 /// Scrolls the visible region of the content area horizontally and vertically. (IScrollProvider.Scroll)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-scroll>
 pub fn IScrollProvider::scroll(self : IScrollProvider, horizontal_amount : Int32, vertical_amount : Int32) -> Int32 {
-  self.ptr.call2(3, horizontal_amount.to_int64().reinterpret_as_uint64(), vertical_amount.to_int64().reinterpret_as_uint64())
+  self.0.call2(3, horizontal_amount.to_int64().reinterpret_as_uint64(), vertical_amount.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -3798,7 +3807,7 @@ pub fn IScrollProvider::scroll_checked(self : IScrollProvider, horizontal_amount
 /// Sets the horizontal and vertical scroll position as a percentage of the total content area within the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-setscrollpercent>
 pub fn IScrollProvider::set_scroll_percent(self : IScrollProvider, horizontal_percent : Double, vertical_percent : Double) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f64_arg(horizontal_percent), @Win32Runtime.f64_arg(vertical_percent), 0UL, 0UL, 0UL, 0UL, 3).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f64_arg(horizontal_percent), @Win32Runtime.f64_arg(vertical_percent), 0UL, 0UL, 0UL, 0UL, 3).to_int()
 }
 
 ///|
@@ -3812,7 +3821,7 @@ pub fn IScrollProvider::set_scroll_percent_checked(self : IScrollProvider, horiz
 /// Specifies the horizontal scroll position.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-get_horizontalscrollpercent>
 pub fn IScrollProvider::get_horizontal_scroll_percent(self : IScrollProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -3829,7 +3838,7 @@ pub fn IScrollProvider::get_horizontal_scroll_percent_checked(self : IScrollProv
 /// Specifies the vertical scroll position.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-get_verticalscrollpercent>
 pub fn IScrollProvider::get_vertical_scroll_percent(self : IScrollProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -3846,7 +3855,7 @@ pub fn IScrollProvider::get_vertical_scroll_percent_checked(self : IScrollProvid
 /// Specifies the horizontal size of the viewable region.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-get_horizontalviewsize>
 pub fn IScrollProvider::get_horizontal_view_size(self : IScrollProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(7, p_ret_val)
+  self.0.call1(7, p_ret_val)
 }
 
 ///|
@@ -3863,7 +3872,7 @@ pub fn IScrollProvider::get_horizontal_view_size_checked(self : IScrollProvider)
 /// Specifies the vertical size of the viewable region.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-get_verticalviewsize>
 pub fn IScrollProvider::get_vertical_view_size(self : IScrollProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(8, p_ret_val)
+  self.0.call1(8, p_ret_val)
 }
 
 ///|
@@ -3880,7 +3889,7 @@ pub fn IScrollProvider::get_vertical_view_size_checked(self : IScrollProvider) -
 /// Indicates whether the control can scroll horizontally.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-get_horizontallyscrollable>
 pub fn IScrollProvider::get_horizontally_scrollable(self : IScrollProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(9, p_ret_val)
+  self.0.call1(9, p_ret_val)
 }
 
 ///|
@@ -3897,7 +3906,7 @@ pub fn IScrollProvider::get_horizontally_scrollable_checked(self : IScrollProvid
 /// Indicates whether the control can scroll vertically.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iscrollprovider-get_verticallyscrollable>
 pub fn IScrollProvider::get_vertically_scrollable(self : IScrollProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(10, p_ret_val)
+  self.0.call1(10, p_ret_val)
 }
 
 ///|
@@ -3908,6 +3917,9 @@ pub fn IScrollProvider::get_vertically_scrollable_checked(self : IScrollProvider
   @Win32Runtime.check_hresult(self.get_vertically_scrollable(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IScrollProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_ISelectionItemProvider` = `{2acad808-b2d4-452d-a407-91ff1ad167b2}`.
@@ -3931,21 +3943,19 @@ pub fn iid_i_selection_item_provider() -> @Win32Runtime.Guid {
 /// COM interface `ISelectionItemProvider` (inherits `IUnknown`).
 /// Provides access to individual, selectable child controls of containers that implement ISelectionProvider.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iselectionitemprovider>
-pub struct ISelectionItemProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ISelectionItemProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `ISelectionItemProvider` (no QueryInterface).
 pub fn ISelectionItemProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ISelectionItemProvider {
-  { ptr, }
+  ISelectionItemProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ISelectionItemProvider::from_raw(raw : UInt64) -> ISelectionItemProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(ISelectionItemProvider(ptr))
     None => None
   }
 }
@@ -3953,19 +3963,19 @@ pub fn ISelectionItemProvider::from_raw(raw : UInt64) -> ISelectionItemProvider?
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ISelectionItemProvider::as_com_ptr(self : ISelectionItemProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ISelectionItemProvider::raw_ptr(self : ISelectionItemProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ISelectionItemProvider::release(self : ISelectionItemProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -3977,7 +3987,7 @@ pub fn ISelectionItemProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `ISelectionItemProvider`.
 pub fn ISelectionItemProvider::query(obj : @Win32Runtime.ComPtr) -> ISelectionItemProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(ISelectionItemProvider::iid()) }
+  ISelectionItemProvider(obj.query_interface(ISelectionItemProvider::iid()))
 }
 
 ///|
@@ -4006,36 +4016,36 @@ pub impl @Win32Runtime.IsComInterface for ISelectionItemProvider with from_com_p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ISelectionItemProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ISelectionItemProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ISelectionItemProvider::query_interface(self : ISelectionItemProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ISelectionItemProvider::cast(self : ISelectionItemProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::query_as(self : ISelectionItemProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::cast_as(self : ISelectionItemProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4043,13 +4053,13 @@ pub fn[T : @Win32Runtime.IsComInterface] ISelectionItemProvider::cast_as(self : 
 ///|
 /// vtable[0]: `ISelectionItemProvider::QueryInterface`
 pub fn ISelectionItemProvider::query_interface_v0(self : ISelectionItemProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `ISelectionItemProvider::AddRef`
 pub fn ISelectionItemProvider::add_ref(self : ISelectionItemProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see ISelectionItemProvider::release()
@@ -4059,7 +4069,7 @@ pub fn ISelectionItemProvider::add_ref(self : ISelectionItemProvider) -> UInt32 
 /// Deselects any selected items and then selects the current element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionitemprovider-select>
 pub fn ISelectionItemProvider::select(self : ISelectionItemProvider) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -4073,7 +4083,7 @@ pub fn ISelectionItemProvider::select_checked(self : ISelectionItemProvider) -> 
 /// Adds the current element to the collection of selected items. (ISelectionItemProvider.AddToSelection)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionitemprovider-addtoselection>
 pub fn ISelectionItemProvider::add_to_selection(self : ISelectionItemProvider) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -4087,7 +4097,7 @@ pub fn ISelectionItemProvider::add_to_selection_checked(self : ISelectionItemPro
 /// Removes the current element from the collection of selected items.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionitemprovider-removefromselection>
 pub fn ISelectionItemProvider::remove_from_selection(self : ISelectionItemProvider) -> Int32 {
-  self.ptr.call0(5)
+  self.0.call0(5)
 }
 
 ///|
@@ -4101,7 +4111,7 @@ pub fn ISelectionItemProvider::remove_from_selection_checked(self : ISelectionIt
 /// Indicates whether an item is selected.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionitemprovider-get_isselected>
 pub fn ISelectionItemProvider::get_is_selected(self : ISelectionItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -4118,7 +4128,7 @@ pub fn ISelectionItemProvider::get_is_selected_checked(self : ISelectionItemProv
 /// Specifies the provider that implements ISelectionProvider and acts as the container for the calling object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionitemprovider-get_selectioncontainer>
 pub fn ISelectionItemProvider::get_selection_container(self : ISelectionItemProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(7, p_ret_val)
+  self.0.call1(7, p_ret_val)
 }
 
 ///|
@@ -4129,6 +4139,9 @@ pub fn ISelectionItemProvider::get_selection_container_checked(self : ISelection
   @Win32Runtime.check_hresult(self.get_selection_container(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IRawElementProviderSimple::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend ISelectionItemProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_ISelectionProvider` = `{fb8b03af-3bdf-48d4-bd36-1a65793be168}`.
@@ -4152,21 +4165,19 @@ pub fn iid_i_selection_provider() -> @Win32Runtime.Guid {
 /// COM interface `ISelectionProvider` (inherits `IUnknown`).
 /// Provides access to controls that act as containers for a collection of individual, selectable child items.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iselectionprovider>
-pub struct ISelectionProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ISelectionProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `ISelectionProvider` (no QueryInterface).
 pub fn ISelectionProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ISelectionProvider {
-  { ptr, }
+  ISelectionProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ISelectionProvider::from_raw(raw : UInt64) -> ISelectionProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(ISelectionProvider(ptr))
     None => None
   }
 }
@@ -4174,19 +4185,19 @@ pub fn ISelectionProvider::from_raw(raw : UInt64) -> ISelectionProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ISelectionProvider::as_com_ptr(self : ISelectionProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ISelectionProvider::raw_ptr(self : ISelectionProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ISelectionProvider::release(self : ISelectionProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4198,7 +4209,7 @@ pub fn ISelectionProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `ISelectionProvider`.
 pub fn ISelectionProvider::query(obj : @Win32Runtime.ComPtr) -> ISelectionProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(ISelectionProvider::iid()) }
+  ISelectionProvider(obj.query_interface(ISelectionProvider::iid()))
 }
 
 ///|
@@ -4227,36 +4238,36 @@ pub impl @Win32Runtime.IsComInterface for ISelectionProvider with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ISelectionProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ISelectionProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ISelectionProvider::query_interface(self : ISelectionProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ISelectionProvider::cast(self : ISelectionProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::query_as(self : ISelectionProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::cast_as(self : ISelectionProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4264,13 +4275,13 @@ pub fn[T : @Win32Runtime.IsComInterface] ISelectionProvider::cast_as(self : ISel
 ///|
 /// vtable[0]: `ISelectionProvider::QueryInterface`
 pub fn ISelectionProvider::query_interface_v0(self : ISelectionProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `ISelectionProvider::AddRef`
 pub fn ISelectionProvider::add_ref(self : ISelectionProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see ISelectionProvider::release()
@@ -4280,7 +4291,7 @@ pub fn ISelectionProvider::add_ref(self : ISelectionProvider) -> UInt32 {
 /// Retrieves a Microsoft UI Automation provider for each child element that is selected.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionprovider-getselection>
 pub fn ISelectionProvider::get_selection(self : ISelectionProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(3, p_ret_val)
+  self.0.call1(3, p_ret_val)
 }
 
 ///|
@@ -4294,7 +4305,7 @@ pub fn ISelectionProvider::get_selection_checked(self : ISelectionProvider, p_re
 /// Indicates whether the Microsoft UI Automation provider allows more than one child element to be selected concurrently.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionprovider-get_canselectmultiple>
 pub fn ISelectionProvider::get_can_select_multiple(self : ISelectionProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -4311,7 +4322,7 @@ pub fn ISelectionProvider::get_can_select_multiple_checked(self : ISelectionProv
 /// Indicates whether the Microsoft UI Automation provider requires at least one child element to be selected.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iselectionprovider-get_isselectionrequired>
 pub fn ISelectionProvider::get_is_selection_required(self : ISelectionProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -4322,6 +4333,9 @@ pub fn ISelectionProvider::get_is_selection_required_checked(self : ISelectionPr
   @Win32Runtime.check_hresult(self.get_is_selection_required(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend ISelectionProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IToggleProvider` = `{56d00bd0-c4f4-433c-a836-1a52a57e0892}`.
@@ -4345,21 +4359,19 @@ pub fn iid_i_toggle_provider() -> @Win32Runtime.Guid {
 /// COM interface `IToggleProvider` (inherits `IUnknown`).
 /// Provides access to controls that can cycle through a set of states and maintain a state after it is set.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-itoggleprovider>
-pub struct IToggleProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IToggleProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IToggleProvider` (no QueryInterface).
 pub fn IToggleProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IToggleProvider {
-  { ptr, }
+  IToggleProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IToggleProvider::from_raw(raw : UInt64) -> IToggleProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IToggleProvider(ptr))
     None => None
   }
 }
@@ -4367,19 +4379,19 @@ pub fn IToggleProvider::from_raw(raw : UInt64) -> IToggleProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IToggleProvider::as_com_ptr(self : IToggleProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IToggleProvider::raw_ptr(self : IToggleProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IToggleProvider::release(self : IToggleProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4391,7 +4403,7 @@ pub fn IToggleProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IToggleProvider`.
 pub fn IToggleProvider::query(obj : @Win32Runtime.ComPtr) -> IToggleProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IToggleProvider::iid()) }
+  IToggleProvider(obj.query_interface(IToggleProvider::iid()))
 }
 
 ///|
@@ -4420,36 +4432,36 @@ pub impl @Win32Runtime.IsComInterface for IToggleProvider with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IToggleProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IToggleProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IToggleProvider::query_interface(self : IToggleProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IToggleProvider::cast(self : IToggleProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::query_as(self : IToggleProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::cast_as(self : IToggleProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4457,13 +4469,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IToggleProvider::cast_as(self : IToggle
 ///|
 /// vtable[0]: `IToggleProvider::QueryInterface`
 pub fn IToggleProvider::query_interface_v0(self : IToggleProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IToggleProvider::AddRef`
 pub fn IToggleProvider::add_ref(self : IToggleProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IToggleProvider::release()
@@ -4473,7 +4485,7 @@ pub fn IToggleProvider::add_ref(self : IToggleProvider) -> UInt32 {
 /// Cycles through the toggle states of a control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itoggleprovider-toggle>
 pub fn IToggleProvider::toggle(self : IToggleProvider) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -4487,7 +4499,7 @@ pub fn IToggleProvider::toggle_checked(self : IToggleProvider) -> Unit raise @Wi
 /// Specifies the toggle state of the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itoggleprovider-get_togglestate>
 pub fn IToggleProvider::get_toggle_state(self : IToggleProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -4498,6 +4510,9 @@ pub fn IToggleProvider::get_toggle_state_checked(self : IToggleProvider) -> Int3
   @Win32Runtime.check_hresult(self.get_toggle_state(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
 }
+
+///|
+pub extend IToggleProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_ITransformProvider` = `{6829ddc4-4f91-4ffa-b86f-bd3e2987cb4c}`.
@@ -4521,21 +4536,19 @@ pub fn iid_i_transform_provider() -> @Win32Runtime.Guid {
 /// COM interface `ITransformProvider` (inherits `IUnknown`).
 /// Provides access to controls that can be moved, resized, and/or rotated within a two-dimensional space.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-itransformprovider>
-pub struct ITransformProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct ITransformProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `ITransformProvider` (no QueryInterface).
 pub fn ITransformProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> ITransformProvider {
-  { ptr, }
+  ITransformProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn ITransformProvider::from_raw(raw : UInt64) -> ITransformProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(ITransformProvider(ptr))
     None => None
   }
 }
@@ -4543,19 +4556,19 @@ pub fn ITransformProvider::from_raw(raw : UInt64) -> ITransformProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn ITransformProvider::as_com_ptr(self : ITransformProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn ITransformProvider::raw_ptr(self : ITransformProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn ITransformProvider::release(self : ITransformProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4567,7 +4580,7 @@ pub fn ITransformProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `ITransformProvider`.
 pub fn ITransformProvider::query(obj : @Win32Runtime.ComPtr) -> ITransformProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(ITransformProvider::iid()) }
+  ITransformProvider(obj.query_interface(ITransformProvider::iid()))
 }
 
 ///|
@@ -4596,36 +4609,36 @@ pub impl @Win32Runtime.IsComInterface for ITransformProvider with from_com_ptr(p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for ITransformProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for ITransformProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn ITransformProvider::query_interface(self : ITransformProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] ITransformProvider::cast(self : ITransformProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::query_as(self : ITransformProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::cast_as(self : ITransformProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4633,13 +4646,13 @@ pub fn[T : @Win32Runtime.IsComInterface] ITransformProvider::cast_as(self : ITra
 ///|
 /// vtable[0]: `ITransformProvider::QueryInterface`
 pub fn ITransformProvider::query_interface_v0(self : ITransformProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `ITransformProvider::AddRef`
 pub fn ITransformProvider::add_ref(self : ITransformProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see ITransformProvider::release()
@@ -4649,7 +4662,7 @@ pub fn ITransformProvider::add_ref(self : ITransformProvider) -> UInt32 {
 /// Moves the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itransformprovider-move>
 pub fn ITransformProvider::move_(self : ITransformProvider, x : Double, y : Double) -> Int32 {
-  self.ptr.callf_i64(3, @Win32Runtime.f64_arg(x), @Win32Runtime.f64_arg(y), 0UL, 0UL, 0UL, 0UL, 3).to_int()
+  self.0.callf_i64(3, @Win32Runtime.f64_arg(x), @Win32Runtime.f64_arg(y), 0UL, 0UL, 0UL, 0UL, 3).to_int()
 }
 
 ///|
@@ -4663,7 +4676,7 @@ pub fn ITransformProvider::move__checked(self : ITransformProvider, x : Double, 
 /// Resizes the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itransformprovider-resize>
 pub fn ITransformProvider::resize(self : ITransformProvider, width : Double, height : Double) -> Int32 {
-  self.ptr.callf_i64(4, @Win32Runtime.f64_arg(width), @Win32Runtime.f64_arg(height), 0UL, 0UL, 0UL, 0UL, 3).to_int()
+  self.0.callf_i64(4, @Win32Runtime.f64_arg(width), @Win32Runtime.f64_arg(height), 0UL, 0UL, 0UL, 0UL, 3).to_int()
 }
 
 ///|
@@ -4677,7 +4690,7 @@ pub fn ITransformProvider::resize_checked(self : ITransformProvider, width : Dou
 /// Rotates the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itransformprovider-rotate>
 pub fn ITransformProvider::rotate(self : ITransformProvider, degrees : Double) -> Int32 {
-  self.ptr.callf_i64(5, @Win32Runtime.f64_arg(degrees), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
+  self.0.callf_i64(5, @Win32Runtime.f64_arg(degrees), 0UL, 0UL, 0UL, 0UL, 0UL, 1).to_int()
 }
 
 ///|
@@ -4691,7 +4704,7 @@ pub fn ITransformProvider::rotate_checked(self : ITransformProvider, degrees : D
 /// Indicates whether the control can be moved.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itransformprovider-get_canmove>
 pub fn ITransformProvider::get_can_move(self : ITransformProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -4708,7 +4721,7 @@ pub fn ITransformProvider::get_can_move_checked(self : ITransformProvider) -> Bo
 /// Indicates whether the control can be resized.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itransformprovider-get_canresize>
 pub fn ITransformProvider::get_can_resize(self : ITransformProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(7, p_ret_val)
+  self.0.call1(7, p_ret_val)
 }
 
 ///|
@@ -4725,7 +4738,7 @@ pub fn ITransformProvider::get_can_resize_checked(self : ITransformProvider) -> 
 /// Indicates whether the control can be rotated.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-itransformprovider-get_canrotate>
 pub fn ITransformProvider::get_can_rotate(self : ITransformProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(8, p_ret_val)
+  self.0.call1(8, p_ret_val)
 }
 
 ///|
@@ -4736,6 +4749,9 @@ pub fn ITransformProvider::get_can_rotate_checked(self : ITransformProvider) -> 
   @Win32Runtime.check_hresult(self.get_can_rotate(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend ITransformProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IUIAutomation` = `{30cbe57d-d9d0-452a-ab13-7ac5ac4825ee}`.
@@ -4759,21 +4775,19 @@ pub fn iid_iui_automation() -> @Win32Runtime.Guid {
 /// COM interface `IUIAutomation` (inherits `IUnknown`).
 /// Exposes methods that enable Microsoft UI Automation client applications to discover, access, and filter UI Automation elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nn-uiautomationclient-iuiautomation>
-pub struct IUIAutomation {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUIAutomation(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IUIAutomation` (no QueryInterface).
 pub fn IUIAutomation::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUIAutomation {
-  { ptr, }
+  IUIAutomation(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IUIAutomation::from_raw(raw : UInt64) -> IUIAutomation? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IUIAutomation(ptr))
     None => None
   }
 }
@@ -4781,19 +4795,19 @@ pub fn IUIAutomation::from_raw(raw : UInt64) -> IUIAutomation? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUIAutomation::as_com_ptr(self : IUIAutomation) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IUIAutomation::raw_ptr(self : IUIAutomation) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IUIAutomation::release(self : IUIAutomation) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -4805,7 +4819,7 @@ pub fn IUIAutomation::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IUIAutomation`.
 pub fn IUIAutomation::query(obj : @Win32Runtime.ComPtr) -> IUIAutomation raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IUIAutomation::iid()) }
+  IUIAutomation(obj.query_interface(IUIAutomation::iid()))
 }
 
 ///|
@@ -4834,36 +4848,36 @@ pub impl @Win32Runtime.IsComInterface for IUIAutomation with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUIAutomation with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomation with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IUIAutomation::query_interface(self : IUIAutomation, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomation::cast(self : IUIAutomation) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::query_as(self : IUIAutomation) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::cast_as(self : IUIAutomation) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -4871,13 +4885,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IUIAutomation::cast_as(self : IUIAutoma
 ///|
 /// vtable[0]: `IUIAutomation::QueryInterface`
 pub fn IUIAutomation::query_interface_v0(self : IUIAutomation, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IUIAutomation::AddRef`
 pub fn IUIAutomation::add_ref(self : IUIAutomation) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IUIAutomation::release()
@@ -4887,7 +4901,7 @@ pub fn IUIAutomation::add_ref(self : IUIAutomation) -> UInt32 {
 /// Compares two UI Automation elements to determine whether they represent the same underlying UI element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-compareelements>
 pub fn IUIAutomation::compare_elements(self : IUIAutomation, el1 : UInt64, el2 : UInt64, are_same : UInt64) -> Int32 {
-  self.ptr.call3(3, el1, el2, are_same)
+  self.0.call3(3, el1, el2, are_same)
 }
 
 ///|
@@ -4906,7 +4920,7 @@ pub fn IUIAutomation::compare_elements_checked(self : IUIAutomation, el1 : IUIAu
 /// Compares two integer arrays containing run-time identifiers (IDs) to determine whether their content is the same and they belong to the same UI element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-compareruntimeids>
 pub fn IUIAutomation::compare_runtime_ids(self : IUIAutomation, runtime_id1 : UInt64, runtime_id2 : UInt64, are_same : UInt64) -> Int32 {
-  self.ptr.call3(4, runtime_id1, runtime_id2, are_same)
+  self.0.call3(4, runtime_id1, runtime_id2, are_same)
 }
 
 ///|
@@ -4923,7 +4937,7 @@ pub fn IUIAutomation::compare_runtime_ids_checked(self : IUIAutomation, runtime_
 /// Retrieves the UI Automation element that represents the desktop.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-getrootelement>
 pub fn IUIAutomation::get_root_element(self : IUIAutomation, root : UInt64) -> Int32 {
-  self.ptr.call1(5, root)
+  self.0.call1(5, root)
 }
 
 ///|
@@ -4940,7 +4954,7 @@ pub fn IUIAutomation::get_root_element_checked(self : IUIAutomation) -> IUIAutom
 /// Retrieves a UI Automation element for the specified window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-elementfromhandle>
 pub fn IUIAutomation::element_from_handle(self : IUIAutomation, hwnd : UInt64, element : UInt64) -> Int32 {
-  self.ptr.call2(6, hwnd, element)
+  self.0.call2(6, hwnd, element)
 }
 
 ///|
@@ -4957,7 +4971,7 @@ pub fn IUIAutomation::element_from_handle_checked(self : IUIAutomation, hwnd : U
 /// Retrieves the UI Automation element at the specified point on the desktop.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-elementfrompoint>
 pub fn IUIAutomation::element_from_point(self : IUIAutomation, pt : Int64, element : UInt64) -> Int32 {
-  self.ptr.call2(7, pt.reinterpret_as_uint64(), element)
+  self.0.call2(7, pt.reinterpret_as_uint64(), element)
 }
 
 ///|
@@ -4974,7 +4988,7 @@ pub fn IUIAutomation::element_from_point_checked(self : IUIAutomation, pt : Int6
 /// Retrieves the UI Automation element that has the input focus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-getfocusedelement>
 pub fn IUIAutomation::get_focused_element(self : IUIAutomation, element : UInt64) -> Int32 {
-  self.ptr.call1(8, element)
+  self.0.call1(8, element)
 }
 
 ///|
@@ -4991,7 +5005,7 @@ pub fn IUIAutomation::get_focused_element_checked(self : IUIAutomation) -> IUIAu
 /// Retrieves the UI Automation element that represents the desktop, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-getrootelementbuildcache>
 pub fn IUIAutomation::get_root_element_build_cache(self : IUIAutomation, cache_request : UInt64, root : UInt64) -> Int32 {
-  self.ptr.call2(9, cache_request, root)
+  self.0.call2(9, cache_request, root)
 }
 
 ///|
@@ -5008,7 +5022,7 @@ pub fn IUIAutomation::get_root_element_build_cache_checked(self : IUIAutomation,
 /// Retrieves a UI Automation element for the specified window, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-elementfromhandlebuildcache>
 pub fn IUIAutomation::element_from_handle_build_cache(self : IUIAutomation, hwnd : UInt64, cache_request : UInt64, element : UInt64) -> Int32 {
-  self.ptr.call3(10, hwnd, cache_request, element)
+  self.0.call3(10, hwnd, cache_request, element)
 }
 
 ///|
@@ -5025,7 +5039,7 @@ pub fn IUIAutomation::element_from_handle_build_cache_checked(self : IUIAutomati
 /// Retrieves the UI Automation element at the specified point on the desktop, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-elementfrompointbuildcache>
 pub fn IUIAutomation::element_from_point_build_cache(self : IUIAutomation, pt : Int64, cache_request : UInt64, element : UInt64) -> Int32 {
-  self.ptr.call3(11, pt.reinterpret_as_uint64(), cache_request, element)
+  self.0.call3(11, pt.reinterpret_as_uint64(), cache_request, element)
 }
 
 ///|
@@ -5042,7 +5056,7 @@ pub fn IUIAutomation::element_from_point_build_cache_checked(self : IUIAutomatio
 /// Retrieves the UI Automation element that has the input focus, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-getfocusedelementbuildcache>
 pub fn IUIAutomation::get_focused_element_build_cache(self : IUIAutomation, cache_request : UInt64, element : UInt64) -> Int32 {
-  self.ptr.call2(12, cache_request, element)
+  self.0.call2(12, cache_request, element)
 }
 
 ///|
@@ -5059,7 +5073,7 @@ pub fn IUIAutomation::get_focused_element_build_cache_checked(self : IUIAutomati
 /// Retrieves a tree walker object that can be used to traverse the Microsoft UI Automation tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createtreewalker>
 pub fn IUIAutomation::create_tree_walker(self : IUIAutomation, p_condition : UInt64, walker : UInt64) -> Int32 {
-  self.ptr.call2(13, p_condition, walker)
+  self.0.call2(13, p_condition, walker)
 }
 
 ///|
@@ -5077,7 +5091,7 @@ pub fn IUIAutomation::create_tree_walker_checked(self : IUIAutomation, p_conditi
 /// Retrieves an IUIAutomationTreeWalker interface used to discover control elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_controlviewwalker>
 pub fn IUIAutomation::get_control_view_walker(self : IUIAutomation, walker : UInt64) -> Int32 {
-  self.ptr.call1(14, walker)
+  self.0.call1(14, walker)
 }
 
 ///|
@@ -5094,7 +5108,7 @@ pub fn IUIAutomation::get_control_view_walker_checked(self : IUIAutomation) -> I
 /// Retrieves an IUIAutomationTreeWalker interface used to discover content elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_contentviewwalker>
 pub fn IUIAutomation::get_content_view_walker(self : IUIAutomation, walker : UInt64) -> Int32 {
-  self.ptr.call1(15, walker)
+  self.0.call1(15, walker)
 }
 
 ///|
@@ -5111,7 +5125,7 @@ pub fn IUIAutomation::get_content_view_walker_checked(self : IUIAutomation) -> I
 /// Retrieves a tree walker object used to traverse an unfiltered view of the Microsoft UI Automation tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_rawviewwalker>
 pub fn IUIAutomation::get_raw_view_walker(self : IUIAutomation, walker : UInt64) -> Int32 {
-  self.ptr.call1(16, walker)
+  self.0.call1(16, walker)
 }
 
 ///|
@@ -5128,7 +5142,7 @@ pub fn IUIAutomation::get_raw_view_walker_checked(self : IUIAutomation) -> IUIAu
 /// Retrieves a predefined IUIAutomationCondition interface that selects all UI elements in an unfiltered view.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_rawviewcondition>
 pub fn IUIAutomation::get_raw_view_condition(self : IUIAutomation, condition : UInt64) -> Int32 {
-  self.ptr.call1(17, condition)
+  self.0.call1(17, condition)
 }
 
 ///|
@@ -5145,7 +5159,7 @@ pub fn IUIAutomation::get_raw_view_condition_checked(self : IUIAutomation) -> IU
 /// Retrieves a predefined IUIAutomationCondition interface that selects control elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_controlviewcondition>
 pub fn IUIAutomation::get_control_view_condition(self : IUIAutomation, condition : UInt64) -> Int32 {
-  self.ptr.call1(18, condition)
+  self.0.call1(18, condition)
 }
 
 ///|
@@ -5162,7 +5176,7 @@ pub fn IUIAutomation::get_control_view_condition_checked(self : IUIAutomation) -
 /// Retrieves a predefined IUIAutomationCondition interface that selects content elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_contentviewcondition>
 pub fn IUIAutomation::get_content_view_condition(self : IUIAutomation, condition : UInt64) -> Int32 {
-  self.ptr.call1(19, condition)
+  self.0.call1(19, condition)
 }
 
 ///|
@@ -5179,7 +5193,7 @@ pub fn IUIAutomation::get_content_view_condition_checked(self : IUIAutomation) -
 /// Creates a cache request.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createcacherequest>
 pub fn IUIAutomation::create_cache_request(self : IUIAutomation, cache_request : UInt64) -> Int32 {
-  self.ptr.call1(20, cache_request)
+  self.0.call1(20, cache_request)
 }
 
 ///|
@@ -5196,7 +5210,7 @@ pub fn IUIAutomation::create_cache_request_checked(self : IUIAutomation) -> @Win
 /// Retrieves a predefined condition that selects all elements.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createtruecondition>
 pub fn IUIAutomation::create_true_condition(self : IUIAutomation, new_condition : UInt64) -> Int32 {
-  self.ptr.call1(21, new_condition)
+  self.0.call1(21, new_condition)
 }
 
 ///|
@@ -5213,7 +5227,7 @@ pub fn IUIAutomation::create_true_condition_checked(self : IUIAutomation) -> IUI
 /// Creates a condition that is always false.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createfalsecondition>
 pub fn IUIAutomation::create_false_condition(self : IUIAutomation, new_condition : UInt64) -> Int32 {
-  self.ptr.call1(22, new_condition)
+  self.0.call1(22, new_condition)
 }
 
 ///|
@@ -5232,7 +5246,7 @@ pub fn IUIAutomation::create_false_condition_checked(self : IUIAutomation) -> IU
 /// `value`: `VARIANT` by value (24 bytes, passed as a pointer to a fresh copy).
 pub fn IUIAutomation::create_property_condition(self : IUIAutomation, property_id : Int32, value : Bytes, new_condition : UInt64) -> Int32 {
   let value_copy = @Win32Runtime.struct_copy(value, 24)
-  let result = self.ptr.call3(23, property_id.to_int64().reinterpret_as_uint64(), @Win32Runtime.bytes_ptr(value_copy), new_condition)
+  let result = self.0.call3(23, property_id.to_int64().reinterpret_as_uint64(), @Win32Runtime.bytes_ptr(value_copy), new_condition)
   @Win32Runtime.keep_alive(value_copy)
   result
 }
@@ -5253,7 +5267,7 @@ pub fn IUIAutomation::create_property_condition_checked(self : IUIAutomation, pr
 /// `value`: `VARIANT` by value (24 bytes, passed as a pointer to a fresh copy).
 pub fn IUIAutomation::create_property_condition_ex(self : IUIAutomation, property_id : Int32, value : Bytes, flags : Int32, new_condition : UInt64) -> Int32 {
   let value_copy = @Win32Runtime.struct_copy(value, 24)
-  let result = self.ptr.call4(24, property_id.to_int64().reinterpret_as_uint64(), @Win32Runtime.bytes_ptr(value_copy), flags.to_int64().reinterpret_as_uint64(), new_condition)
+  let result = self.0.call4(24, property_id.to_int64().reinterpret_as_uint64(), @Win32Runtime.bytes_ptr(value_copy), flags.to_int64().reinterpret_as_uint64(), new_condition)
   @Win32Runtime.keep_alive(value_copy)
   result
 }
@@ -5272,7 +5286,7 @@ pub fn IUIAutomation::create_property_condition_ex_checked(self : IUIAutomation,
 /// Creates a condition that selects elements that match both of two conditions.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createandcondition>
 pub fn IUIAutomation::create_and_condition(self : IUIAutomation, condition1 : UInt64, condition2 : UInt64, new_condition : UInt64) -> Int32 {
-  self.ptr.call3(25, condition1, condition2, new_condition)
+  self.0.call3(25, condition1, condition2, new_condition)
 }
 
 ///|
@@ -5291,7 +5305,7 @@ pub fn IUIAutomation::create_and_condition_checked(self : IUIAutomation, conditi
 /// Creates a condition that selects elements based on multiple conditions, all of which must be true.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createandconditionfromarray>
 pub fn IUIAutomation::create_and_condition_from_array(self : IUIAutomation, conditions : UInt64, new_condition : UInt64) -> Int32 {
-  self.ptr.call2(26, conditions, new_condition)
+  self.0.call2(26, conditions, new_condition)
 }
 
 ///|
@@ -5308,7 +5322,7 @@ pub fn IUIAutomation::create_and_condition_from_array_checked(self : IUIAutomati
 /// Creates a condition that selects elements from a native array, based on multiple conditions that must all be true.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createandconditionfromnativearray>
 pub fn IUIAutomation::create_and_condition_from_native_array(self : IUIAutomation, conditions : UInt64, condition_count : Int32, new_condition : UInt64) -> Int32 {
-  self.ptr.call3(27, conditions, condition_count.to_int64().reinterpret_as_uint64(), new_condition)
+  self.0.call3(27, conditions, condition_count.to_int64().reinterpret_as_uint64(), new_condition)
 }
 
 ///|
@@ -5325,7 +5339,7 @@ pub fn IUIAutomation::create_and_condition_from_native_array_checked(self : IUIA
 /// Creates a combination of two conditions where a match exists if either of the conditions is true.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createorcondition>
 pub fn IUIAutomation::create_or_condition(self : IUIAutomation, condition1 : UInt64, condition2 : UInt64, new_condition : UInt64) -> Int32 {
-  self.ptr.call3(28, condition1, condition2, new_condition)
+  self.0.call3(28, condition1, condition2, new_condition)
 }
 
 ///|
@@ -5344,7 +5358,7 @@ pub fn IUIAutomation::create_or_condition_checked(self : IUIAutomation, conditio
 /// Creates a combination of two or more conditions where a match exists if any of the conditions is true.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createorconditionfromarray>
 pub fn IUIAutomation::create_or_condition_from_array(self : IUIAutomation, conditions : UInt64, new_condition : UInt64) -> Int32 {
-  self.ptr.call2(29, conditions, new_condition)
+  self.0.call2(29, conditions, new_condition)
 }
 
 ///|
@@ -5361,7 +5375,7 @@ pub fn IUIAutomation::create_or_condition_from_array_checked(self : IUIAutomatio
 /// Creates a combination of two or more conditions where a match exists if any one of the conditions is true.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createorconditionfromnativearray>
 pub fn IUIAutomation::create_or_condition_from_native_array(self : IUIAutomation, conditions : UInt64, condition_count : Int32, new_condition : UInt64) -> Int32 {
-  self.ptr.call3(30, conditions, condition_count.to_int64().reinterpret_as_uint64(), new_condition)
+  self.0.call3(30, conditions, condition_count.to_int64().reinterpret_as_uint64(), new_condition)
 }
 
 ///|
@@ -5378,7 +5392,7 @@ pub fn IUIAutomation::create_or_condition_from_native_array_checked(self : IUIAu
 /// Creates a condition that is the negative of a specified condition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createnotcondition>
 pub fn IUIAutomation::create_not_condition(self : IUIAutomation, condition : UInt64, new_condition : UInt64) -> Int32 {
-  self.ptr.call2(31, condition, new_condition)
+  self.0.call2(31, condition, new_condition)
 }
 
 ///|
@@ -5396,7 +5410,7 @@ pub fn IUIAutomation::create_not_condition_checked(self : IUIAutomation, conditi
 /// Registers a method that handles Microsoft UI Automation events.Note Before implementing an event handler, you should be familiar with the threading issues described in Understanding Threading Issues.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-addautomationeventhandler>
 pub fn IUIAutomation::add_automation_event_handler(self : IUIAutomation, event_id : Int32, element : UInt64, scope : Int32, cache_request : UInt64, handler : UInt64) -> Int32 {
-  self.ptr.call5(32, event_id.to_int64().reinterpret_as_uint64(), element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler)
+  self.0.call5(32, event_id.to_int64().reinterpret_as_uint64(), element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler)
 }
 
 ///|
@@ -5411,7 +5425,7 @@ pub fn IUIAutomation::add_automation_event_handler_checked(self : IUIAutomation,
 /// Removes the specified UI Automation event handler.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-removeautomationeventhandler>
 pub fn IUIAutomation::remove_automation_event_handler(self : IUIAutomation, event_id : Int32, element : UInt64, handler : UInt64) -> Int32 {
-  self.ptr.call3(33, event_id.to_int64().reinterpret_as_uint64(), element, handler)
+  self.0.call3(33, event_id.to_int64().reinterpret_as_uint64(), element, handler)
 }
 
 ///|
@@ -5426,7 +5440,7 @@ pub fn IUIAutomation::remove_automation_event_handler_checked(self : IUIAutomati
 /// Registers a method that handles a native array of property-changed events.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-addpropertychangedeventhandlernativearray>
 pub fn IUIAutomation::add_property_changed_event_handler_native_array(self : IUIAutomation, element : UInt64, scope : Int32, cache_request : UInt64, handler : UInt64, property_array : UInt64, property_count : Int32) -> Int32 {
-  self.ptr.call6(34, element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler, property_array, property_count.to_int64().reinterpret_as_uint64())
+  self.0.call6(34, element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler, property_array, property_count.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -5441,7 +5455,7 @@ pub fn IUIAutomation::add_property_changed_event_handler_native_array_checked(se
 /// Registers a method that handles and array of property-changed events.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-addpropertychangedeventhandler>
 pub fn IUIAutomation::add_property_changed_event_handler(self : IUIAutomation, element : UInt64, scope : Int32, cache_request : UInt64, handler : UInt64, property_array : UInt64) -> Int32 {
-  self.ptr.call5(35, element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler, property_array)
+  self.0.call5(35, element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler, property_array)
 }
 
 ///|
@@ -5456,7 +5470,7 @@ pub fn IUIAutomation::add_property_changed_event_handler_checked(self : IUIAutom
 /// Removes a property-changed event handler.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-removepropertychangedeventhandler>
 pub fn IUIAutomation::remove_property_changed_event_handler(self : IUIAutomation, element : UInt64, handler : UInt64) -> Int32 {
-  self.ptr.call2(36, element, handler)
+  self.0.call2(36, element, handler)
 }
 
 ///|
@@ -5471,7 +5485,7 @@ pub fn IUIAutomation::remove_property_changed_event_handler_checked(self : IUIAu
 /// Registers a method that handles structure-changed events.Note Before implementing an event handler, you should be familiar with the threading issues described in Understanding Threading Issues.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-addstructurechangedeventhandler>
 pub fn IUIAutomation::add_structure_changed_event_handler(self : IUIAutomation, element : UInt64, scope : Int32, cache_request : UInt64, handler : UInt64) -> Int32 {
-  self.ptr.call4(37, element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler)
+  self.0.call4(37, element, scope.to_int64().reinterpret_as_uint64(), cache_request, handler)
 }
 
 ///|
@@ -5486,7 +5500,7 @@ pub fn IUIAutomation::add_structure_changed_event_handler_checked(self : IUIAuto
 /// Removes a structure-changed event handler.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-removestructurechangedeventhandler>
 pub fn IUIAutomation::remove_structure_changed_event_handler(self : IUIAutomation, element : UInt64, handler : UInt64) -> Int32 {
-  self.ptr.call2(38, element, handler)
+  self.0.call2(38, element, handler)
 }
 
 ///|
@@ -5501,7 +5515,7 @@ pub fn IUIAutomation::remove_structure_changed_event_handler_checked(self : IUIA
 /// Registers a method that handles focus-changed events.Note Before implementing an event handler, you should be familiar with the threading issues described in Understanding Threading Issues.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-addfocuschangedeventhandler>
 pub fn IUIAutomation::add_focus_changed_event_handler(self : IUIAutomation, cache_request : UInt64, handler : UInt64) -> Int32 {
-  self.ptr.call2(39, cache_request, handler)
+  self.0.call2(39, cache_request, handler)
 }
 
 ///|
@@ -5515,7 +5529,7 @@ pub fn IUIAutomation::add_focus_changed_event_handler_checked(self : IUIAutomati
 /// Removes a focus-changed event handler.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-removefocuschangedeventhandler>
 pub fn IUIAutomation::remove_focus_changed_event_handler(self : IUIAutomation, handler : UInt64) -> Int32 {
-  self.ptr.call1(40, handler)
+  self.0.call1(40, handler)
 }
 
 ///|
@@ -5529,7 +5543,7 @@ pub fn IUIAutomation::remove_focus_changed_event_handler_checked(self : IUIAutom
 /// Removes all registered Microsoft UI Automation event handlers.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-removealleventhandlers>
 pub fn IUIAutomation::remove_all_event_handlers(self : IUIAutomation) -> Int32 {
-  self.ptr.call0(41)
+  self.0.call0(41)
 }
 
 ///|
@@ -5543,7 +5557,7 @@ pub fn IUIAutomation::remove_all_event_handlers_checked(self : IUIAutomation) ->
 /// Converts an array of integers to a SAFEARRAY.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-intnativearraytosafearray>
 pub fn IUIAutomation::int_native_array_to_safe_array(self : IUIAutomation, array : UInt64, array_count : Int32, safe_array : UInt64) -> Int32 {
-  self.ptr.call3(42, array, array_count.to_int64().reinterpret_as_uint64(), safe_array)
+  self.0.call3(42, array, array_count.to_int64().reinterpret_as_uint64(), safe_array)
 }
 
 ///|
@@ -5557,7 +5571,7 @@ pub fn IUIAutomation::int_native_array_to_safe_array_checked(self : IUIAutomatio
 /// Converts a SAFEARRAY of integers to an array.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-intsafearraytonativearray>
 pub fn IUIAutomation::int_safe_array_to_native_array(self : IUIAutomation, int_array : UInt64, array : UInt64, array_count : UInt64) -> Int32 {
-  self.ptr.call3(43, int_array, array, array_count)
+  self.0.call3(43, int_array, array, array_count)
 }
 
 ///|
@@ -5576,7 +5590,7 @@ pub fn IUIAutomation::int_safe_array_to_native_array_checked(self : IUIAutomatio
 /// `rc`: `RECT` by value (16 bytes, passed as a pointer to a fresh copy).
 pub fn IUIAutomation::rect_to_variant(self : IUIAutomation, rc : Bytes, var_ : UInt64) -> Int32 {
   let rc_copy = @Win32Runtime.struct_copy(rc, 16)
-  let result = self.ptr.call2(44, @Win32Runtime.bytes_ptr(rc_copy), var_)
+  let result = self.0.call2(44, @Win32Runtime.bytes_ptr(rc_copy), var_)
   @Win32Runtime.keep_alive(rc_copy)
   result
 }
@@ -5594,7 +5608,7 @@ pub fn IUIAutomation::rect_to_variant_checked(self : IUIAutomation, rc : Bytes, 
 /// `var_`: `VARIANT` by value (24 bytes, passed as a pointer to a fresh copy).
 pub fn IUIAutomation::variant_to_rect(self : IUIAutomation, var_ : Bytes, rc : UInt64) -> Int32 {
   let var__copy = @Win32Runtime.struct_copy(var_, 24)
-  let result = self.ptr.call2(45, @Win32Runtime.bytes_ptr(var__copy), rc)
+  let result = self.0.call2(45, @Win32Runtime.bytes_ptr(var__copy), rc)
   @Win32Runtime.keep_alive(var__copy)
   result
 }
@@ -5610,7 +5624,7 @@ pub fn IUIAutomation::variant_to_rect_checked(self : IUIAutomation, var_ : Bytes
 /// Converts a SAFEARRAY containing rectangle coordinates to an array of type RECT.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-safearraytorectnativearray>
 pub fn IUIAutomation::safe_array_to_rect_native_array(self : IUIAutomation, rects : UInt64, rect_array : UInt64, rect_array_count : UInt64) -> Int32 {
-  self.ptr.call3(46, rects, rect_array, rect_array_count)
+  self.0.call3(46, rects, rect_array, rect_array_count)
 }
 
 ///|
@@ -5627,7 +5641,7 @@ pub fn IUIAutomation::safe_array_to_rect_native_array_checked(self : IUIAutomati
 /// Creates a new instance of a proxy factory object.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-createproxyfactoryentry>
 pub fn IUIAutomation::create_proxy_factory_entry(self : IUIAutomation, factory : UInt64, factory_entry : UInt64) -> Int32 {
-  self.ptr.call2(47, factory, factory_entry)
+  self.0.call2(47, factory, factory_entry)
 }
 
 ///|
@@ -5644,7 +5658,7 @@ pub fn IUIAutomation::create_proxy_factory_entry_checked(self : IUIAutomation, f
 /// Retrieves an object that represents the mapping of Window classnames and associated data to individual proxy factories.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_proxyfactorymapping>
 pub fn IUIAutomation::get_proxy_factory_mapping(self : IUIAutomation, factory_mapping : UInt64) -> Int32 {
-  self.ptr.call1(48, factory_mapping)
+  self.0.call1(48, factory_mapping)
 }
 
 ///|
@@ -5661,7 +5675,7 @@ pub fn IUIAutomation::get_proxy_factory_mapping_checked(self : IUIAutomation) ->
 /// Retrieves the registered programmatic name of a property.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-getpropertyprogrammaticname>
 pub fn IUIAutomation::get_property_programmatic_name(self : IUIAutomation, property : Int32, name : UInt64) -> Int32 {
-  self.ptr.call2(49, property.to_int64().reinterpret_as_uint64(), name)
+  self.0.call2(49, property.to_int64().reinterpret_as_uint64(), name)
 }
 
 ///|
@@ -5675,7 +5689,7 @@ pub fn IUIAutomation::get_property_programmatic_name_checked(self : IUIAutomatio
 /// Retrieves the registered programmatic name of a control pattern.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-getpatternprogrammaticname>
 pub fn IUIAutomation::get_pattern_programmatic_name(self : IUIAutomation, pattern : Int32, name : UInt64) -> Int32 {
-  self.ptr.call2(50, pattern.to_int64().reinterpret_as_uint64(), name)
+  self.0.call2(50, pattern.to_int64().reinterpret_as_uint64(), name)
 }
 
 ///|
@@ -5689,7 +5703,7 @@ pub fn IUIAutomation::get_pattern_programmatic_name_checked(self : IUIAutomation
 /// Retrieves the control patterns that might be supported on a UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-pollforpotentialsupportedpatterns>
 pub fn IUIAutomation::poll_for_potential_supported_patterns(self : IUIAutomation, p_element : UInt64, pattern_ids : UInt64, pattern_names : UInt64) -> Int32 {
-  self.ptr.call3(51, p_element, pattern_ids, pattern_names)
+  self.0.call3(51, p_element, pattern_ids, pattern_names)
 }
 
 ///|
@@ -5704,7 +5718,7 @@ pub fn IUIAutomation::poll_for_potential_supported_patterns_checked(self : IUIAu
 /// Retrieves the properties that might be supported on a UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-pollforpotentialsupportedproperties>
 pub fn IUIAutomation::poll_for_potential_supported_properties(self : IUIAutomation, p_element : UInt64, property_ids : UInt64, property_names : UInt64) -> Int32 {
-  self.ptr.call3(52, p_element, property_ids, property_names)
+  self.0.call3(52, p_element, property_ids, property_names)
 }
 
 ///|
@@ -5721,7 +5735,7 @@ pub fn IUIAutomation::poll_for_potential_supported_properties_checked(self : IUI
 /// `value`: `VARIANT` by value (24 bytes, passed as a pointer to a fresh copy).
 pub fn IUIAutomation::check_not_supported(self : IUIAutomation, value : Bytes, is_not_supported : UInt64) -> Int32 {
   let value_copy = @Win32Runtime.struct_copy(value, 24)
-  let result = self.ptr.call2(53, @Win32Runtime.bytes_ptr(value_copy), is_not_supported)
+  let result = self.0.call2(53, @Win32Runtime.bytes_ptr(value_copy), is_not_supported)
   @Win32Runtime.keep_alive(value_copy)
   result
 }
@@ -5740,7 +5754,7 @@ pub fn IUIAutomation::check_not_supported_checked(self : IUIAutomation, value : 
 /// Retrieves a static token object representing a property or text attribute that is not supported.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_reservednotsupportedvalue>
 pub fn IUIAutomation::get_reserved_not_supported_value(self : IUIAutomation, not_supported_value : UInt64) -> Int32 {
-  self.ptr.call1(54, not_supported_value)
+  self.0.call1(54, not_supported_value)
 }
 
 ///|
@@ -5757,7 +5771,7 @@ pub fn IUIAutomation::get_reserved_not_supported_value_checked(self : IUIAutomat
 /// Retrieves a static token object representing a text attribute that is a mixed attribute.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-get_reservedmixedattributevalue>
 pub fn IUIAutomation::get_reserved_mixed_attribute_value(self : IUIAutomation, mixed_attribute_value : UInt64) -> Int32 {
-  self.ptr.call1(55, mixed_attribute_value)
+  self.0.call1(55, mixed_attribute_value)
 }
 
 ///|
@@ -5774,7 +5788,7 @@ pub fn IUIAutomation::get_reserved_mixed_attribute_value_checked(self : IUIAutom
 /// Retrieves a UI Automation element for the specified accessible object from a Microsoft Active Accessibility server.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-elementfromiaccessible>
 pub fn IUIAutomation::element_from_i_accessible(self : IUIAutomation, accessible : UInt64, child_id : Int32, element : UInt64) -> Int32 {
-  self.ptr.call3(56, accessible, child_id.to_int64().reinterpret_as_uint64(), element)
+  self.0.call3(56, accessible, child_id.to_int64().reinterpret_as_uint64(), element)
 }
 
 ///|
@@ -5791,7 +5805,7 @@ pub fn IUIAutomation::element_from_i_accessible_checked(self : IUIAutomation, ac
 /// Retrieves a UI Automation element for the specified accessible object from a Microsoft Active Accessibility server, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomation-elementfromiaccessiblebuildcache>
 pub fn IUIAutomation::element_from_i_accessible_build_cache(self : IUIAutomation, accessible : UInt64, child_id : Int32, cache_request : UInt64, element : UInt64) -> Int32 {
-  self.ptr.call4(57, accessible, child_id.to_int64().reinterpret_as_uint64(), cache_request, element)
+  self.0.call4(57, accessible, child_id.to_int64().reinterpret_as_uint64(), cache_request, element)
 }
 
 ///|
@@ -5802,6 +5816,9 @@ pub fn IUIAutomation::element_from_i_accessible_build_cache_checked(self : IUIAu
   @Win32Runtime.check_hresult(self.element_from_i_accessible_build_cache(accessible, child_id, cache_request, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationElement::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IUIAutomation with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IUIAutomationCondition` = `{352ffba8-0973-437c-a61f-f64cafd81df9}`.
@@ -5825,21 +5842,19 @@ pub fn iid_iui_automation_condition() -> @Win32Runtime.Guid {
 /// COM interface `IUIAutomationCondition` (inherits `IUnknown`).
 /// This is the primary interface for conditions used in filtering when searching for elements in the UI Automation tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nn-uiautomationclient-iuiautomationcondition>
-pub struct IUIAutomationCondition {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUIAutomationCondition(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IUIAutomationCondition` (no QueryInterface).
 pub fn IUIAutomationCondition::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUIAutomationCondition {
-  { ptr, }
+  IUIAutomationCondition(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IUIAutomationCondition::from_raw(raw : UInt64) -> IUIAutomationCondition? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IUIAutomationCondition(ptr))
     None => None
   }
 }
@@ -5847,19 +5862,19 @@ pub fn IUIAutomationCondition::from_raw(raw : UInt64) -> IUIAutomationCondition?
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUIAutomationCondition::as_com_ptr(self : IUIAutomationCondition) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IUIAutomationCondition::raw_ptr(self : IUIAutomationCondition) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IUIAutomationCondition::release(self : IUIAutomationCondition) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -5871,7 +5886,7 @@ pub fn IUIAutomationCondition::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IUIAutomationCondition`.
 pub fn IUIAutomationCondition::query(obj : @Win32Runtime.ComPtr) -> IUIAutomationCondition raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IUIAutomationCondition::iid()) }
+  IUIAutomationCondition(obj.query_interface(IUIAutomationCondition::iid()))
 }
 
 ///|
@@ -5900,36 +5915,36 @@ pub impl @Win32Runtime.IsComInterface for IUIAutomationCondition with from_com_p
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUIAutomationCondition with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomationCondition with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IUIAutomationCondition::query_interface(self : IUIAutomationCondition, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationCondition::cast(self : IUIAutomationCondition) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::query_as(self : IUIAutomationCondition) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::cast_as(self : IUIAutomationCondition) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -5937,16 +5952,19 @@ pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationCondition::cast_as(self : 
 ///|
 /// vtable[0]: `IUIAutomationCondition::QueryInterface`
 pub fn IUIAutomationCondition::query_interface_v0(self : IUIAutomationCondition, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IUIAutomationCondition::AddRef`
 pub fn IUIAutomationCondition::add_ref(self : IUIAutomationCondition) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IUIAutomationCondition::release()
+
+///|
+pub extend IUIAutomationCondition with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IUIAutomationElement` = `{d22108aa-8ac5-49a5-837b-37bbb3d7591e}`.
@@ -5970,21 +5988,19 @@ pub fn iid_iui_automation_element() -> @Win32Runtime.Guid {
 /// COM interface `IUIAutomationElement` (inherits `IUnknown`).
 /// Exposes methods and properties for a UI Automation element, which represents a UI item.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nn-uiautomationclient-iuiautomationelement>
-pub struct IUIAutomationElement {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUIAutomationElement(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IUIAutomationElement` (no QueryInterface).
 pub fn IUIAutomationElement::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUIAutomationElement {
-  { ptr, }
+  IUIAutomationElement(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IUIAutomationElement::from_raw(raw : UInt64) -> IUIAutomationElement? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IUIAutomationElement(ptr))
     None => None
   }
 }
@@ -5992,19 +6008,19 @@ pub fn IUIAutomationElement::from_raw(raw : UInt64) -> IUIAutomationElement? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUIAutomationElement::as_com_ptr(self : IUIAutomationElement) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IUIAutomationElement::raw_ptr(self : IUIAutomationElement) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IUIAutomationElement::release(self : IUIAutomationElement) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -6016,7 +6032,7 @@ pub fn IUIAutomationElement::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IUIAutomationElement`.
 pub fn IUIAutomationElement::query(obj : @Win32Runtime.ComPtr) -> IUIAutomationElement raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IUIAutomationElement::iid()) }
+  IUIAutomationElement(obj.query_interface(IUIAutomationElement::iid()))
 }
 
 ///|
@@ -6045,36 +6061,36 @@ pub impl @Win32Runtime.IsComInterface for IUIAutomationElement with from_com_ptr
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUIAutomationElement with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomationElement with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IUIAutomationElement::query_interface(self : IUIAutomationElement, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationElement::cast(self : IUIAutomationElement) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::query_as(self : IUIAutomationElement) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::cast_as(self : IUIAutomationElement) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -6082,13 +6098,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationElement::cast_as(self : IU
 ///|
 /// vtable[0]: `IUIAutomationElement::QueryInterface`
 pub fn IUIAutomationElement::query_interface_v0(self : IUIAutomationElement, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IUIAutomationElement::AddRef`
 pub fn IUIAutomationElement::add_ref(self : IUIAutomationElement) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IUIAutomationElement::release()
@@ -6098,7 +6114,7 @@ pub fn IUIAutomationElement::add_ref(self : IUIAutomationElement) -> UInt32 {
 /// Sets the keyboard focus to this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-setfocus>
 pub fn IUIAutomationElement::set_focus(self : IUIAutomationElement) -> Int32 {
-  self.ptr.call0(3)
+  self.0.call0(3)
 }
 
 ///|
@@ -6112,7 +6128,7 @@ pub fn IUIAutomationElement::set_focus_checked(self : IUIAutomationElement) -> U
 /// Retrieves the unique identifier assigned to the UI element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getruntimeid>
 pub fn IUIAutomationElement::get_runtime_id(self : IUIAutomationElement, runtime_id : UInt64) -> Int32 {
-  self.ptr.call1(4, runtime_id)
+  self.0.call1(4, runtime_id)
 }
 
 ///|
@@ -6126,7 +6142,7 @@ pub fn IUIAutomationElement::get_runtime_id_checked(self : IUIAutomationElement,
 /// Retrieves the first child or descendant element that matches the specified condition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-findfirst>
 pub fn IUIAutomationElement::find_first(self : IUIAutomationElement, scope : Int32, condition : UInt64, found : UInt64) -> Int32 {
-  self.ptr.call3(5, scope.to_int64().reinterpret_as_uint64(), condition, found)
+  self.0.call3(5, scope.to_int64().reinterpret_as_uint64(), condition, found)
 }
 
 ///|
@@ -6144,7 +6160,7 @@ pub fn IUIAutomationElement::find_first_checked(self : IUIAutomationElement, sco
 /// Returns all UI Automation elements that satisfy the specified condition.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-findall>
 pub fn IUIAutomationElement::find_all(self : IUIAutomationElement, scope : Int32, condition : UInt64, found : UInt64) -> Int32 {
-  self.ptr.call3(6, scope.to_int64().reinterpret_as_uint64(), condition, found)
+  self.0.call3(6, scope.to_int64().reinterpret_as_uint64(), condition, found)
 }
 
 ///|
@@ -6162,7 +6178,7 @@ pub fn IUIAutomationElement::find_all_checked(self : IUIAutomationElement, scope
 /// Retrieves the first child or descendant element that matches the specified condition, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-findfirstbuildcache>
 pub fn IUIAutomationElement::find_first_build_cache(self : IUIAutomationElement, scope : Int32, condition : UInt64, cache_request : UInt64, found : UInt64) -> Int32 {
-  self.ptr.call4(7, scope.to_int64().reinterpret_as_uint64(), condition, cache_request, found)
+  self.0.call4(7, scope.to_int64().reinterpret_as_uint64(), condition, cache_request, found)
 }
 
 ///|
@@ -6180,7 +6196,7 @@ pub fn IUIAutomationElement::find_first_build_cache_checked(self : IUIAutomation
 /// Returns all UI Automation elements that satisfy the specified condition, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-findallbuildcache>
 pub fn IUIAutomationElement::find_all_build_cache(self : IUIAutomationElement, scope : Int32, condition : UInt64, cache_request : UInt64, found : UInt64) -> Int32 {
-  self.ptr.call4(8, scope.to_int64().reinterpret_as_uint64(), condition, cache_request, found)
+  self.0.call4(8, scope.to_int64().reinterpret_as_uint64(), condition, cache_request, found)
 }
 
 ///|
@@ -6198,7 +6214,7 @@ pub fn IUIAutomationElement::find_all_build_cache_checked(self : IUIAutomationEl
 /// Retrieves a new UI Automation element with an updated cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-buildupdatedcache>
 pub fn IUIAutomationElement::build_updated_cache(self : IUIAutomationElement, cache_request : UInt64, updated_element : UInt64) -> Int32 {
-  self.ptr.call2(9, cache_request, updated_element)
+  self.0.call2(9, cache_request, updated_element)
 }
 
 ///|
@@ -6215,7 +6231,7 @@ pub fn IUIAutomationElement::build_updated_cache_checked(self : IUIAutomationEle
 /// Retrieves the current value of a property for this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcurrentpropertyvalue>
 pub fn IUIAutomationElement::get_current_property_value(self : IUIAutomationElement, property_id : Int32, ret_val : UInt64) -> Int32 {
-  self.ptr.call2(10, property_id.to_int64().reinterpret_as_uint64(), ret_val)
+  self.0.call2(10, property_id.to_int64().reinterpret_as_uint64(), ret_val)
 }
 
 ///|
@@ -6229,7 +6245,7 @@ pub fn IUIAutomationElement::get_current_property_value_checked(self : IUIAutoma
 /// Retrieves a property value for this UI Automation element, optionally ignoring any default value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcurrentpropertyvalueex>
 pub fn IUIAutomationElement::get_current_property_value_ex(self : IUIAutomationElement, property_id : Int32, ignore_default_value : Int32, ret_val : UInt64) -> Int32 {
-  self.ptr.call3(11, property_id.to_int64().reinterpret_as_uint64(), ignore_default_value.to_int64().reinterpret_as_uint64(), ret_val)
+  self.0.call3(11, property_id.to_int64().reinterpret_as_uint64(), ignore_default_value.to_int64().reinterpret_as_uint64(), ret_val)
 }
 
 ///|
@@ -6243,7 +6259,7 @@ pub fn IUIAutomationElement::get_current_property_value_ex_checked(self : IUIAut
 /// Retrieves a property value from the cache for this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcachedpropertyvalue>
 pub fn IUIAutomationElement::get_cached_property_value(self : IUIAutomationElement, property_id : Int32, ret_val : UInt64) -> Int32 {
-  self.ptr.call2(12, property_id.to_int64().reinterpret_as_uint64(), ret_val)
+  self.0.call2(12, property_id.to_int64().reinterpret_as_uint64(), ret_val)
 }
 
 ///|
@@ -6257,7 +6273,7 @@ pub fn IUIAutomationElement::get_cached_property_value_checked(self : IUIAutomat
 /// Retrieves a property value from the cache for this UI Automation element, optionally ignoring any default value.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcachedpropertyvalueex>
 pub fn IUIAutomationElement::get_cached_property_value_ex(self : IUIAutomationElement, property_id : Int32, ignore_default_value : Int32, ret_val : UInt64) -> Int32 {
-  self.ptr.call3(13, property_id.to_int64().reinterpret_as_uint64(), ignore_default_value.to_int64().reinterpret_as_uint64(), ret_val)
+  self.0.call3(13, property_id.to_int64().reinterpret_as_uint64(), ignore_default_value.to_int64().reinterpret_as_uint64(), ret_val)
 }
 
 ///|
@@ -6271,7 +6287,7 @@ pub fn IUIAutomationElement::get_cached_property_value_ex_checked(self : IUIAuto
 /// Retrieves the control pattern interface of the specified pattern on this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcurrentpatternas>
 pub fn IUIAutomationElement::get_current_pattern_as(self : IUIAutomationElement, pattern_id : Int32, riid : UInt64, pattern_object : UInt64) -> Int32 {
-  self.ptr.call3(14, pattern_id.to_int64().reinterpret_as_uint64(), riid, pattern_object)
+  self.0.call3(14, pattern_id.to_int64().reinterpret_as_uint64(), riid, pattern_object)
 }
 
 ///|
@@ -6288,7 +6304,7 @@ pub fn IUIAutomationElement::get_current_pattern_as_checked(self : IUIAutomation
 /// Retrieves the control pattern interface of the specified pattern from the cache of this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcachedpatternas>
 pub fn IUIAutomationElement::get_cached_pattern_as(self : IUIAutomationElement, pattern_id : Int32, riid : UInt64, pattern_object : UInt64) -> Int32 {
-  self.ptr.call3(15, pattern_id.to_int64().reinterpret_as_uint64(), riid, pattern_object)
+  self.0.call3(15, pattern_id.to_int64().reinterpret_as_uint64(), riid, pattern_object)
 }
 
 ///|
@@ -6305,7 +6321,7 @@ pub fn IUIAutomationElement::get_cached_pattern_as_checked(self : IUIAutomationE
 /// Retrieves the IUnknown interface of the specified control pattern on this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcurrentpattern>
 pub fn IUIAutomationElement::get_current_pattern(self : IUIAutomationElement, pattern_id : Int32, pattern_object : UInt64) -> Int32 {
-  self.ptr.call2(16, pattern_id.to_int64().reinterpret_as_uint64(), pattern_object)
+  self.0.call2(16, pattern_id.to_int64().reinterpret_as_uint64(), pattern_object)
 }
 
 ///|
@@ -6322,7 +6338,7 @@ pub fn IUIAutomationElement::get_current_pattern_checked(self : IUIAutomationEle
 /// Retrieves from the cache the IUnknown interface of the specified control pattern of this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcachedpattern>
 pub fn IUIAutomationElement::get_cached_pattern(self : IUIAutomationElement, pattern_id : Int32, pattern_object : UInt64) -> Int32 {
-  self.ptr.call2(17, pattern_id.to_int64().reinterpret_as_uint64(), pattern_object)
+  self.0.call2(17, pattern_id.to_int64().reinterpret_as_uint64(), pattern_object)
 }
 
 ///|
@@ -6339,7 +6355,7 @@ pub fn IUIAutomationElement::get_cached_pattern_checked(self : IUIAutomationElem
 /// Retrieves from the cache the parent of this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcachedparent>
 pub fn IUIAutomationElement::get_cached_parent(self : IUIAutomationElement, parent : UInt64) -> Int32 {
-  self.ptr.call1(18, parent)
+  self.0.call1(18, parent)
 }
 
 ///|
@@ -6356,7 +6372,7 @@ pub fn IUIAutomationElement::get_cached_parent_checked(self : IUIAutomationEleme
 /// Retrieves the cached child elements of this UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getcachedchildren>
 pub fn IUIAutomationElement::get_cached_children(self : IUIAutomationElement, children : UInt64) -> Int32 {
-  self.ptr.call1(19, children)
+  self.0.call1(19, children)
 }
 
 ///|
@@ -6373,7 +6389,7 @@ pub fn IUIAutomationElement::get_cached_children_checked(self : IUIAutomationEle
 /// Retrieves the identifier of the process that hosts the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentprocessid>
 pub fn IUIAutomationElement::get_current_process_id(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(20, ret_val)
+  self.0.call1(20, ret_val)
 }
 
 ///|
@@ -6390,7 +6406,7 @@ pub fn IUIAutomationElement::get_current_process_id_checked(self : IUIAutomation
 /// Retrieves the control type of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentcontroltype>
 pub fn IUIAutomationElement::get_current_control_type(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(21, ret_val)
+  self.0.call1(21, ret_val)
 }
 
 ///|
@@ -6407,7 +6423,7 @@ pub fn IUIAutomationElement::get_current_control_type_checked(self : IUIAutomati
 /// Retrieves a localized description of the control type of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentlocalizedcontroltype>
 pub fn IUIAutomationElement::get_current_localized_control_type(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(22, ret_val)
+  self.0.call1(22, ret_val)
 }
 
 ///|
@@ -6421,7 +6437,7 @@ pub fn IUIAutomationElement::get_current_localized_control_type_checked(self : I
 /// Retrieves the name of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentname>
 pub fn IUIAutomationElement::get_current_name(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(23, ret_val)
+  self.0.call1(23, ret_val)
 }
 
 ///|
@@ -6435,7 +6451,7 @@ pub fn IUIAutomationElement::get_current_name_checked(self : IUIAutomationElemen
 /// Retrieves the accelerator key for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentacceleratorkey>
 pub fn IUIAutomationElement::get_current_accelerator_key(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(24, ret_val)
+  self.0.call1(24, ret_val)
 }
 
 ///|
@@ -6449,7 +6465,7 @@ pub fn IUIAutomationElement::get_current_accelerator_key_checked(self : IUIAutom
 /// Retrieves the access key character for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentaccesskey>
 pub fn IUIAutomationElement::get_current_access_key(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(25, ret_val)
+  self.0.call1(25, ret_val)
 }
 
 ///|
@@ -6463,7 +6479,7 @@ pub fn IUIAutomationElement::get_current_access_key_checked(self : IUIAutomation
 /// Indicates whether the element has keyboard focus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currenthaskeyboardfocus>
 pub fn IUIAutomationElement::get_current_has_keyboard_focus(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(26, ret_val)
+  self.0.call1(26, ret_val)
 }
 
 ///|
@@ -6480,7 +6496,7 @@ pub fn IUIAutomationElement::get_current_has_keyboard_focus_checked(self : IUIAu
 /// Indicates whether the element can accept keyboard focus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentiskeyboardfocusable>
 pub fn IUIAutomationElement::get_current_is_keyboard_focusable(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(27, ret_val)
+  self.0.call1(27, ret_val)
 }
 
 ///|
@@ -6497,7 +6513,7 @@ pub fn IUIAutomationElement::get_current_is_keyboard_focusable_checked(self : IU
 /// Indicates whether the element is enabled.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentisenabled>
 pub fn IUIAutomationElement::get_current_is_enabled(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(28, ret_val)
+  self.0.call1(28, ret_val)
 }
 
 ///|
@@ -6514,7 +6530,7 @@ pub fn IUIAutomationElement::get_current_is_enabled_checked(self : IUIAutomation
 /// Retrieves the Microsoft UI Automation identifier of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentautomationid>
 pub fn IUIAutomationElement::get_current_automation_id(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(29, ret_val)
+  self.0.call1(29, ret_val)
 }
 
 ///|
@@ -6528,7 +6544,7 @@ pub fn IUIAutomationElement::get_current_automation_id_checked(self : IUIAutomat
 /// Retrieves the class name of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentclassname>
 pub fn IUIAutomationElement::get_current_class_name(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(30, ret_val)
+  self.0.call1(30, ret_val)
 }
 
 ///|
@@ -6542,7 +6558,7 @@ pub fn IUIAutomationElement::get_current_class_name_checked(self : IUIAutomation
 /// Retrieves the help text for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currenthelptext>
 pub fn IUIAutomationElement::get_current_help_text(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(31, ret_val)
+  self.0.call1(31, ret_val)
 }
 
 ///|
@@ -6556,7 +6572,7 @@ pub fn IUIAutomationElement::get_current_help_text_checked(self : IUIAutomationE
 /// Retrieves the culture identifier for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentculture>
 pub fn IUIAutomationElement::get_current_culture(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(32, ret_val)
+  self.0.call1(32, ret_val)
 }
 
 ///|
@@ -6573,7 +6589,7 @@ pub fn IUIAutomationElement::get_current_culture_checked(self : IUIAutomationEle
 /// Indicates whether the element is a control element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentiscontrolelement>
 pub fn IUIAutomationElement::get_current_is_control_element(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(33, ret_val)
+  self.0.call1(33, ret_val)
 }
 
 ///|
@@ -6590,7 +6606,7 @@ pub fn IUIAutomationElement::get_current_is_control_element_checked(self : IUIAu
 /// Indicates whether the element is a content element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentiscontentelement>
 pub fn IUIAutomationElement::get_current_is_content_element(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(34, ret_val)
+  self.0.call1(34, ret_val)
 }
 
 ///|
@@ -6607,7 +6623,7 @@ pub fn IUIAutomationElement::get_current_is_content_element_checked(self : IUIAu
 /// Indicates whether the element contains a disguised password.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentispassword>
 pub fn IUIAutomationElement::get_current_is_password(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(35, ret_val)
+  self.0.call1(35, ret_val)
 }
 
 ///|
@@ -6624,7 +6640,7 @@ pub fn IUIAutomationElement::get_current_is_password_checked(self : IUIAutomatio
 /// Retrieves the window handle of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentnativewindowhandle>
 pub fn IUIAutomationElement::get_current_native_window_handle(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(36, ret_val)
+  self.0.call1(36, ret_val)
 }
 
 ///|
@@ -6641,7 +6657,7 @@ pub fn IUIAutomationElement::get_current_native_window_handle_checked(self : IUI
 /// Retrieves a description of the type of UI item represented by the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentitemtype>
 pub fn IUIAutomationElement::get_current_item_type(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(37, ret_val)
+  self.0.call1(37, ret_val)
 }
 
 ///|
@@ -6655,7 +6671,7 @@ pub fn IUIAutomationElement::get_current_item_type_checked(self : IUIAutomationE
 /// Indicates whether the element is off-screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentisoffscreen>
 pub fn IUIAutomationElement::get_current_is_offscreen(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(38, ret_val)
+  self.0.call1(38, ret_val)
 }
 
 ///|
@@ -6672,7 +6688,7 @@ pub fn IUIAutomationElement::get_current_is_offscreen_checked(self : IUIAutomati
 /// Retrieves a value that indicates the orientation of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentorientation>
 pub fn IUIAutomationElement::get_current_orientation(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(39, ret_val)
+  self.0.call1(39, ret_val)
 }
 
 ///|
@@ -6689,7 +6705,7 @@ pub fn IUIAutomationElement::get_current_orientation_checked(self : IUIAutomatio
 /// Retrieves the name of the underlying UI framework.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentframeworkid>
 pub fn IUIAutomationElement::get_current_framework_id(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(40, ret_val)
+  self.0.call1(40, ret_val)
 }
 
 ///|
@@ -6703,7 +6719,7 @@ pub fn IUIAutomationElement::get_current_framework_id_checked(self : IUIAutomati
 /// Indicates whether the element is required to be filled out on a form.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentisrequiredforform>
 pub fn IUIAutomationElement::get_current_is_required_for_form(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(41, ret_val)
+  self.0.call1(41, ret_val)
 }
 
 ///|
@@ -6720,7 +6736,7 @@ pub fn IUIAutomationElement::get_current_is_required_for_form_checked(self : IUI
 /// Retrieves the description of the status of an item in an element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentitemstatus>
 pub fn IUIAutomationElement::get_current_item_status(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(42, ret_val)
+  self.0.call1(42, ret_val)
 }
 
 ///|
@@ -6734,7 +6750,7 @@ pub fn IUIAutomationElement::get_current_item_status_checked(self : IUIAutomatio
 /// Retrieves the coordinates of the rectangle that completely encloses the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentboundingrectangle>
 pub fn IUIAutomationElement::get_current_bounding_rectangle(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(43, ret_val)
+  self.0.call1(43, ret_val)
 }
 
 ///|
@@ -6748,7 +6764,7 @@ pub fn IUIAutomationElement::get_current_bounding_rectangle_checked(self : IUIAu
 /// Retrieves the element that contains the text label for this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentlabeledby>
 pub fn IUIAutomationElement::get_current_labeled_by(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(44, ret_val)
+  self.0.call1(44, ret_val)
 }
 
 ///|
@@ -6765,7 +6781,7 @@ pub fn IUIAutomationElement::get_current_labeled_by_checked(self : IUIAutomation
 /// Retrieves the Accessible Rich Internet Applications (ARIA) role of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentariarole>
 pub fn IUIAutomationElement::get_current_aria_role(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(45, ret_val)
+  self.0.call1(45, ret_val)
 }
 
 ///|
@@ -6779,7 +6795,7 @@ pub fn IUIAutomationElement::get_current_aria_role_checked(self : IUIAutomationE
 /// Retrieves the Accessible Rich Internet Applications (ARIA) properties of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentariaproperties>
 pub fn IUIAutomationElement::get_current_aria_properties(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(46, ret_val)
+  self.0.call1(46, ret_val)
 }
 
 ///|
@@ -6793,7 +6809,7 @@ pub fn IUIAutomationElement::get_current_aria_properties_checked(self : IUIAutom
 /// Indicates whether the element contains valid data for a form.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentisdatavalidforform>
 pub fn IUIAutomationElement::get_current_is_data_valid_for_form(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(47, ret_val)
+  self.0.call1(47, ret_val)
 }
 
 ///|
@@ -6810,7 +6826,7 @@ pub fn IUIAutomationElement::get_current_is_data_valid_for_form_checked(self : I
 /// Retrieves an array of elements for which this element serves as the controller.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentcontrollerfor>
 pub fn IUIAutomationElement::get_current_controller_for(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(48, ret_val)
+  self.0.call1(48, ret_val)
 }
 
 ///|
@@ -6827,7 +6843,7 @@ pub fn IUIAutomationElement::get_current_controller_for_checked(self : IUIAutoma
 /// Retrieves an array of elements that describe this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentdescribedby>
 pub fn IUIAutomationElement::get_current_described_by(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(49, ret_val)
+  self.0.call1(49, ret_val)
 }
 
 ///|
@@ -6844,7 +6860,7 @@ pub fn IUIAutomationElement::get_current_described_by_checked(self : IUIAutomati
 /// Retrieves an array of elements that indicates the reading order after the current element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentflowsto>
 pub fn IUIAutomationElement::get_current_flows_to(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(50, ret_val)
+  self.0.call1(50, ret_val)
 }
 
 ///|
@@ -6861,7 +6877,7 @@ pub fn IUIAutomationElement::get_current_flows_to_checked(self : IUIAutomationEl
 /// Retrieves a description of the provider for this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_currentproviderdescription>
 pub fn IUIAutomationElement::get_current_provider_description(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(51, ret_val)
+  self.0.call1(51, ret_val)
 }
 
 ///|
@@ -6875,7 +6891,7 @@ pub fn IUIAutomationElement::get_current_provider_description_checked(self : IUI
 /// Retrieves the cached ID of the process that hosts the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedprocessid>
 pub fn IUIAutomationElement::get_cached_process_id(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(52, ret_val)
+  self.0.call1(52, ret_val)
 }
 
 ///|
@@ -6892,7 +6908,7 @@ pub fn IUIAutomationElement::get_cached_process_id_checked(self : IUIAutomationE
 /// Retrieves a cached value that indicates the control type of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedcontroltype>
 pub fn IUIAutomationElement::get_cached_control_type(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(53, ret_val)
+  self.0.call1(53, ret_val)
 }
 
 ///|
@@ -6909,7 +6925,7 @@ pub fn IUIAutomationElement::get_cached_control_type_checked(self : IUIAutomatio
 /// Retrieves the cached localized description of the control type of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedlocalizedcontroltype>
 pub fn IUIAutomationElement::get_cached_localized_control_type(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(54, ret_val)
+  self.0.call1(54, ret_val)
 }
 
 ///|
@@ -6923,7 +6939,7 @@ pub fn IUIAutomationElement::get_cached_localized_control_type_checked(self : IU
 /// Retrieves the cached name of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedname>
 pub fn IUIAutomationElement::get_cached_name(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(55, ret_val)
+  self.0.call1(55, ret_val)
 }
 
 ///|
@@ -6937,7 +6953,7 @@ pub fn IUIAutomationElement::get_cached_name_checked(self : IUIAutomationElement
 /// Retrieves the cached accelerator key for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedacceleratorkey>
 pub fn IUIAutomationElement::get_cached_accelerator_key(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(56, ret_val)
+  self.0.call1(56, ret_val)
 }
 
 ///|
@@ -6951,7 +6967,7 @@ pub fn IUIAutomationElement::get_cached_accelerator_key_checked(self : IUIAutoma
 /// Retrieves the cached access key character for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedaccesskey>
 pub fn IUIAutomationElement::get_cached_access_key(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(57, ret_val)
+  self.0.call1(57, ret_val)
 }
 
 ///|
@@ -6965,7 +6981,7 @@ pub fn IUIAutomationElement::get_cached_access_key_checked(self : IUIAutomationE
 /// A cached value that indicates whether the element has keyboard focus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedhaskeyboardfocus>
 pub fn IUIAutomationElement::get_cached_has_keyboard_focus(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(58, ret_val)
+  self.0.call1(58, ret_val)
 }
 
 ///|
@@ -6982,7 +6998,7 @@ pub fn IUIAutomationElement::get_cached_has_keyboard_focus_checked(self : IUIAut
 /// Retrieves a cached value that indicates whether the element can accept keyboard focus.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachediskeyboardfocusable>
 pub fn IUIAutomationElement::get_cached_is_keyboard_focusable(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(59, ret_val)
+  self.0.call1(59, ret_val)
 }
 
 ///|
@@ -6999,7 +7015,7 @@ pub fn IUIAutomationElement::get_cached_is_keyboard_focusable_checked(self : IUI
 /// Retrieves a cached value that indicates whether the element is enabled.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedisenabled>
 pub fn IUIAutomationElement::get_cached_is_enabled(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(60, ret_val)
+  self.0.call1(60, ret_val)
 }
 
 ///|
@@ -7016,7 +7032,7 @@ pub fn IUIAutomationElement::get_cached_is_enabled_checked(self : IUIAutomationE
 /// Retrieves the cached Microsoft UI Automation identifier of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedautomationid>
 pub fn IUIAutomationElement::get_cached_automation_id(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(61, ret_val)
+  self.0.call1(61, ret_val)
 }
 
 ///|
@@ -7030,7 +7046,7 @@ pub fn IUIAutomationElement::get_cached_automation_id_checked(self : IUIAutomati
 /// Retrieves the cached class name of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedclassname>
 pub fn IUIAutomationElement::get_cached_class_name(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(62, ret_val)
+  self.0.call1(62, ret_val)
 }
 
 ///|
@@ -7044,7 +7060,7 @@ pub fn IUIAutomationElement::get_cached_class_name_checked(self : IUIAutomationE
 /// Retrieves the cached help text for the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedhelptext>
 pub fn IUIAutomationElement::get_cached_help_text(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(63, ret_val)
+  self.0.call1(63, ret_val)
 }
 
 ///|
@@ -7058,7 +7074,7 @@ pub fn IUIAutomationElement::get_cached_help_text_checked(self : IUIAutomationEl
 /// Retrieves a cached value that indicates the culture associated with the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedculture>
 pub fn IUIAutomationElement::get_cached_culture(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(64, ret_val)
+  self.0.call1(64, ret_val)
 }
 
 ///|
@@ -7075,7 +7091,7 @@ pub fn IUIAutomationElement::get_cached_culture_checked(self : IUIAutomationElem
 /// Retrieves a cached value that indicates whether the element is a control element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachediscontrolelement>
 pub fn IUIAutomationElement::get_cached_is_control_element(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(65, ret_val)
+  self.0.call1(65, ret_val)
 }
 
 ///|
@@ -7092,7 +7108,7 @@ pub fn IUIAutomationElement::get_cached_is_control_element_checked(self : IUIAut
 /// A cached value that indicates whether the element is a content element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachediscontentelement>
 pub fn IUIAutomationElement::get_cached_is_content_element(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(66, ret_val)
+  self.0.call1(66, ret_val)
 }
 
 ///|
@@ -7109,7 +7125,7 @@ pub fn IUIAutomationElement::get_cached_is_content_element_checked(self : IUIAut
 /// Retrieves a cached value that indicates whether the element contains a disguised password.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedispassword>
 pub fn IUIAutomationElement::get_cached_is_password(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(67, ret_val)
+  self.0.call1(67, ret_val)
 }
 
 ///|
@@ -7126,7 +7142,7 @@ pub fn IUIAutomationElement::get_cached_is_password_checked(self : IUIAutomation
 /// Retrieves the cached window handle of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachednativewindowhandle>
 pub fn IUIAutomationElement::get_cached_native_window_handle(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(68, ret_val)
+  self.0.call1(68, ret_val)
 }
 
 ///|
@@ -7143,7 +7159,7 @@ pub fn IUIAutomationElement::get_cached_native_window_handle_checked(self : IUIA
 /// Retrieves a cached string that describes the type of item represented by the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cacheditemtype>
 pub fn IUIAutomationElement::get_cached_item_type(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(69, ret_val)
+  self.0.call1(69, ret_val)
 }
 
 ///|
@@ -7157,7 +7173,7 @@ pub fn IUIAutomationElement::get_cached_item_type_checked(self : IUIAutomationEl
 /// Retrieves a cached value that indicates whether the element is off-screen.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedisoffscreen>
 pub fn IUIAutomationElement::get_cached_is_offscreen(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(70, ret_val)
+  self.0.call1(70, ret_val)
 }
 
 ///|
@@ -7174,7 +7190,7 @@ pub fn IUIAutomationElement::get_cached_is_offscreen_checked(self : IUIAutomatio
 /// Retrieves a cached value that indicates the orientation of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedorientation>
 pub fn IUIAutomationElement::get_cached_orientation(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(71, ret_val)
+  self.0.call1(71, ret_val)
 }
 
 ///|
@@ -7191,7 +7207,7 @@ pub fn IUIAutomationElement::get_cached_orientation_checked(self : IUIAutomation
 /// Retrieves the cached name of the underlying UI framework associated with the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedframeworkid>
 pub fn IUIAutomationElement::get_cached_framework_id(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(72, ret_val)
+  self.0.call1(72, ret_val)
 }
 
 ///|
@@ -7205,7 +7221,7 @@ pub fn IUIAutomationElement::get_cached_framework_id_checked(self : IUIAutomatio
 /// Retrieves a cached value that indicates whether the element is required to be filled out on a form.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedisrequiredforform>
 pub fn IUIAutomationElement::get_cached_is_required_for_form(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(73, ret_val)
+  self.0.call1(73, ret_val)
 }
 
 ///|
@@ -7222,7 +7238,7 @@ pub fn IUIAutomationElement::get_cached_is_required_for_form_checked(self : IUIA
 /// Retrieves a cached description of the status of an item within an element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cacheditemstatus>
 pub fn IUIAutomationElement::get_cached_item_status(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(74, ret_val)
+  self.0.call1(74, ret_val)
 }
 
 ///|
@@ -7236,7 +7252,7 @@ pub fn IUIAutomationElement::get_cached_item_status_checked(self : IUIAutomation
 /// Retrieves the cached coordinates of the rectangle that completely encloses the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedboundingrectangle>
 pub fn IUIAutomationElement::get_cached_bounding_rectangle(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(75, ret_val)
+  self.0.call1(75, ret_val)
 }
 
 ///|
@@ -7250,7 +7266,7 @@ pub fn IUIAutomationElement::get_cached_bounding_rectangle_checked(self : IUIAut
 /// Retrieves the cached element that contains the text label for this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedlabeledby>
 pub fn IUIAutomationElement::get_cached_labeled_by(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(76, ret_val)
+  self.0.call1(76, ret_val)
 }
 
 ///|
@@ -7267,7 +7283,7 @@ pub fn IUIAutomationElement::get_cached_labeled_by_checked(self : IUIAutomationE
 /// Retrieves the cached Accessible Rich Internet Applications (ARIA) role of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedariarole>
 pub fn IUIAutomationElement::get_cached_aria_role(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(77, ret_val)
+  self.0.call1(77, ret_val)
 }
 
 ///|
@@ -7281,7 +7297,7 @@ pub fn IUIAutomationElement::get_cached_aria_role_checked(self : IUIAutomationEl
 /// Retrieves the cached Accessible Rich Internet Applications (ARIA) properties of the element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedariaproperties>
 pub fn IUIAutomationElement::get_cached_aria_properties(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(78, ret_val)
+  self.0.call1(78, ret_val)
 }
 
 ///|
@@ -7295,7 +7311,7 @@ pub fn IUIAutomationElement::get_cached_aria_properties_checked(self : IUIAutoma
 /// Retrieves a cached value that indicates whether the element contains valid data for the form.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedisdatavalidforform>
 pub fn IUIAutomationElement::get_cached_is_data_valid_for_form(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(79, ret_val)
+  self.0.call1(79, ret_val)
 }
 
 ///|
@@ -7312,7 +7328,7 @@ pub fn IUIAutomationElement::get_cached_is_data_valid_for_form_checked(self : IU
 /// Retrieves a cached array of UI Automation elements for which this element serves as the controller.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedcontrollerfor>
 pub fn IUIAutomationElement::get_cached_controller_for(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(80, ret_val)
+  self.0.call1(80, ret_val)
 }
 
 ///|
@@ -7329,7 +7345,7 @@ pub fn IUIAutomationElement::get_cached_controller_for_checked(self : IUIAutomat
 /// Retrieves a cached array of elements that describe this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cacheddescribedby>
 pub fn IUIAutomationElement::get_cached_described_by(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(81, ret_val)
+  self.0.call1(81, ret_val)
 }
 
 ///|
@@ -7346,7 +7362,7 @@ pub fn IUIAutomationElement::get_cached_described_by_checked(self : IUIAutomatio
 /// Retrieves a cached array of elements that indicate the reading order after the current element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedflowsto>
 pub fn IUIAutomationElement::get_cached_flows_to(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(82, ret_val)
+  self.0.call1(82, ret_val)
 }
 
 ///|
@@ -7363,7 +7379,7 @@ pub fn IUIAutomationElement::get_cached_flows_to_checked(self : IUIAutomationEle
 /// Retrieves a cached description of the provider for this element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-get_cachedproviderdescription>
 pub fn IUIAutomationElement::get_cached_provider_description(self : IUIAutomationElement, ret_val : UInt64) -> Int32 {
-  self.ptr.call1(83, ret_val)
+  self.0.call1(83, ret_val)
 }
 
 ///|
@@ -7377,7 +7393,7 @@ pub fn IUIAutomationElement::get_cached_provider_description_checked(self : IUIA
 /// Retrieves a point on the element that can be clicked.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationelement-getclickablepoint>
 pub fn IUIAutomationElement::get_clickable_point(self : IUIAutomationElement, clickable : UInt64, got_clickable : UInt64) -> Int32 {
-  self.ptr.call2(84, clickable, got_clickable)
+  self.0.call2(84, clickable, got_clickable)
 }
 
 ///|
@@ -7388,6 +7404,9 @@ pub fn IUIAutomationElement::get_clickable_point_checked(self : IUIAutomationEle
   @Win32Runtime.check_hresult(self.get_clickable_point(clickable, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IUIAutomationElement with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IUIAutomationTreeWalker` = `{4042c624-389c-4afc-a630-9df854a541fc}`.
@@ -7411,21 +7430,19 @@ pub fn iid_iui_automation_tree_walker() -> @Win32Runtime.Guid {
 /// COM interface `IUIAutomationTreeWalker` (inherits `IUnknown`).
 /// Exposes properties and methods that UI Automation client applications use to view and navigate the UI Automation elements on the desktop.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nn-uiautomationclient-iuiautomationtreewalker>
-pub struct IUIAutomationTreeWalker {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IUIAutomationTreeWalker(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IUIAutomationTreeWalker` (no QueryInterface).
 pub fn IUIAutomationTreeWalker::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IUIAutomationTreeWalker {
-  { ptr, }
+  IUIAutomationTreeWalker(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IUIAutomationTreeWalker::from_raw(raw : UInt64) -> IUIAutomationTreeWalker? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IUIAutomationTreeWalker(ptr))
     None => None
   }
 }
@@ -7433,19 +7450,19 @@ pub fn IUIAutomationTreeWalker::from_raw(raw : UInt64) -> IUIAutomationTreeWalke
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IUIAutomationTreeWalker::as_com_ptr(self : IUIAutomationTreeWalker) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IUIAutomationTreeWalker::raw_ptr(self : IUIAutomationTreeWalker) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IUIAutomationTreeWalker::release(self : IUIAutomationTreeWalker) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -7457,7 +7474,7 @@ pub fn IUIAutomationTreeWalker::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IUIAutomationTreeWalker`.
 pub fn IUIAutomationTreeWalker::query(obj : @Win32Runtime.ComPtr) -> IUIAutomationTreeWalker raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IUIAutomationTreeWalker::iid()) }
+  IUIAutomationTreeWalker(obj.query_interface(IUIAutomationTreeWalker::iid()))
 }
 
 ///|
@@ -7486,36 +7503,36 @@ pub impl @Win32Runtime.IsComInterface for IUIAutomationTreeWalker with from_com_
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IUIAutomationTreeWalker with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IUIAutomationTreeWalker with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IUIAutomationTreeWalker::query_interface(self : IUIAutomationTreeWalker, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IUIAutomationTreeWalker::cast(self : IUIAutomationTreeWalker) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::query_as(self : IUIAutomationTreeWalker) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::cast_as(self : IUIAutomationTreeWalker) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -7523,13 +7540,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IUIAutomationTreeWalker::cast_as(self :
 ///|
 /// vtable[0]: `IUIAutomationTreeWalker::QueryInterface`
 pub fn IUIAutomationTreeWalker::query_interface_v0(self : IUIAutomationTreeWalker, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IUIAutomationTreeWalker::AddRef`
 pub fn IUIAutomationTreeWalker::add_ref(self : IUIAutomationTreeWalker) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IUIAutomationTreeWalker::release()
@@ -7539,7 +7556,7 @@ pub fn IUIAutomationTreeWalker::add_ref(self : IUIAutomationTreeWalker) -> UInt3
 /// Retrieves the parent element of the specified UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getparentelement>
 pub fn IUIAutomationTreeWalker::get_parent_element(self : IUIAutomationTreeWalker, element : UInt64, parent : UInt64) -> Int32 {
-  self.ptr.call2(3, element, parent)
+  self.0.call2(3, element, parent)
 }
 
 ///|
@@ -7557,7 +7574,7 @@ pub fn IUIAutomationTreeWalker::get_parent_element_checked(self : IUIAutomationT
 /// Retrieves the first child element of the specified UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getfirstchildelement>
 pub fn IUIAutomationTreeWalker::get_first_child_element(self : IUIAutomationTreeWalker, element : UInt64, first : UInt64) -> Int32 {
-  self.ptr.call2(4, element, first)
+  self.0.call2(4, element, first)
 }
 
 ///|
@@ -7575,7 +7592,7 @@ pub fn IUIAutomationTreeWalker::get_first_child_element_checked(self : IUIAutoma
 /// Retrieves the last child element of the specified UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getlastchildelement>
 pub fn IUIAutomationTreeWalker::get_last_child_element(self : IUIAutomationTreeWalker, element : UInt64, last : UInt64) -> Int32 {
-  self.ptr.call2(5, element, last)
+  self.0.call2(5, element, last)
 }
 
 ///|
@@ -7593,7 +7610,7 @@ pub fn IUIAutomationTreeWalker::get_last_child_element_checked(self : IUIAutomat
 /// Retrieves the next sibling element of the specified UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getnextsiblingelement>
 pub fn IUIAutomationTreeWalker::get_next_sibling_element(self : IUIAutomationTreeWalker, element : UInt64, next : UInt64) -> Int32 {
-  self.ptr.call2(6, element, next)
+  self.0.call2(6, element, next)
 }
 
 ///|
@@ -7611,7 +7628,7 @@ pub fn IUIAutomationTreeWalker::get_next_sibling_element_checked(self : IUIAutom
 /// Retrieves the previous sibling element of the specified UI Automation element.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getprevioussiblingelement>
 pub fn IUIAutomationTreeWalker::get_previous_sibling_element(self : IUIAutomationTreeWalker, element : UInt64, previous : UInt64) -> Int32 {
-  self.ptr.call2(7, element, previous)
+  self.0.call2(7, element, previous)
 }
 
 ///|
@@ -7629,7 +7646,7 @@ pub fn IUIAutomationTreeWalker::get_previous_sibling_element_checked(self : IUIA
 /// Retrieves the ancestor element nearest to the specified Microsoft UI Automation element in the tree view.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-normalizeelement>
 pub fn IUIAutomationTreeWalker::normalize_element(self : IUIAutomationTreeWalker, element : UInt64, normalized : UInt64) -> Int32 {
-  self.ptr.call2(8, element, normalized)
+  self.0.call2(8, element, normalized)
 }
 
 ///|
@@ -7647,7 +7664,7 @@ pub fn IUIAutomationTreeWalker::normalize_element_checked(self : IUIAutomationTr
 /// Retrieves the parent element of the specified UI Automation element, and caches properties and control patterns.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getparentelementbuildcache>
 pub fn IUIAutomationTreeWalker::get_parent_element_build_cache(self : IUIAutomationTreeWalker, element : UInt64, cache_request : UInt64, parent : UInt64) -> Int32 {
-  self.ptr.call3(9, element, cache_request, parent)
+  self.0.call3(9, element, cache_request, parent)
 }
 
 ///|
@@ -7665,7 +7682,7 @@ pub fn IUIAutomationTreeWalker::get_parent_element_build_cache_checked(self : IU
 /// Retrieves the first child element of the specified UI Automation element, and caches properties and control patterns.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getfirstchildelementbuildcache>
 pub fn IUIAutomationTreeWalker::get_first_child_element_build_cache(self : IUIAutomationTreeWalker, element : UInt64, cache_request : UInt64, first : UInt64) -> Int32 {
-  self.ptr.call3(10, element, cache_request, first)
+  self.0.call3(10, element, cache_request, first)
 }
 
 ///|
@@ -7683,7 +7700,7 @@ pub fn IUIAutomationTreeWalker::get_first_child_element_build_cache_checked(self
 /// Retrieves the last child element of the specified UI Automation element, and caches properties and control patterns.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getlastchildelementbuildcache>
 pub fn IUIAutomationTreeWalker::get_last_child_element_build_cache(self : IUIAutomationTreeWalker, element : UInt64, cache_request : UInt64, last : UInt64) -> Int32 {
-  self.ptr.call3(11, element, cache_request, last)
+  self.0.call3(11, element, cache_request, last)
 }
 
 ///|
@@ -7701,7 +7718,7 @@ pub fn IUIAutomationTreeWalker::get_last_child_element_build_cache_checked(self 
 /// Retrieves the next sibling element of the specified UI Automation element, and caches properties and control patterns.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getnextsiblingelementbuildcache>
 pub fn IUIAutomationTreeWalker::get_next_sibling_element_build_cache(self : IUIAutomationTreeWalker, element : UInt64, cache_request : UInt64, next : UInt64) -> Int32 {
-  self.ptr.call3(12, element, cache_request, next)
+  self.0.call3(12, element, cache_request, next)
 }
 
 ///|
@@ -7719,7 +7736,7 @@ pub fn IUIAutomationTreeWalker::get_next_sibling_element_build_cache_checked(sel
 /// Retrieves the previous sibling element of the specified UI Automation element, and caches properties and control patterns.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-getprevioussiblingelementbuildcache>
 pub fn IUIAutomationTreeWalker::get_previous_sibling_element_build_cache(self : IUIAutomationTreeWalker, element : UInt64, cache_request : UInt64, previous : UInt64) -> Int32 {
-  self.ptr.call3(13, element, cache_request, previous)
+  self.0.call3(13, element, cache_request, previous)
 }
 
 ///|
@@ -7737,7 +7754,7 @@ pub fn IUIAutomationTreeWalker::get_previous_sibling_element_build_cache_checked
 /// Retrieves the ancestor element nearest to the specified Microsoft UI Automation element in the tree view, prefetches the requested properties and control patterns, and stores the prefetched items in the cache.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-normalizeelementbuildcache>
 pub fn IUIAutomationTreeWalker::normalize_element_build_cache(self : IUIAutomationTreeWalker, element : UInt64, cache_request : UInt64, normalized : UInt64) -> Int32 {
-  self.ptr.call3(14, element, cache_request, normalized)
+  self.0.call3(14, element, cache_request, normalized)
 }
 
 ///|
@@ -7755,7 +7772,7 @@ pub fn IUIAutomationTreeWalker::normalize_element_build_cache_checked(self : IUI
 /// Retrieves the condition that defines the view of the UI Automation tree.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationclient/nf-uiautomationclient-iuiautomationtreewalker-get_condition>
 pub fn IUIAutomationTreeWalker::get_condition(self : IUIAutomationTreeWalker, condition : UInt64) -> Int32 {
-  self.ptr.call1(15, condition)
+  self.0.call1(15, condition)
 }
 
 ///|
@@ -7766,6 +7783,9 @@ pub fn IUIAutomationTreeWalker::get_condition_checked(self : IUIAutomationTreeWa
   @Win32Runtime.check_hresult(self.get_condition(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => IUIAutomationCondition::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
+
+///|
+pub extend IUIAutomationTreeWalker with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IValueProvider` = `{c7935180-6fb3-4201-b174-7df73adbf64a}`.
@@ -7789,21 +7809,19 @@ pub fn iid_i_value_provider() -> @Win32Runtime.Guid {
 /// COM interface `IValueProvider` (inherits `IUnknown`).
 /// Provides access to controls that have an intrinsic value that does not span a range, and that can be represented as a string.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-ivalueprovider>
-pub struct IValueProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IValueProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IValueProvider` (no QueryInterface).
 pub fn IValueProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IValueProvider {
-  { ptr, }
+  IValueProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IValueProvider::from_raw(raw : UInt64) -> IValueProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IValueProvider(ptr))
     None => None
   }
 }
@@ -7811,19 +7829,19 @@ pub fn IValueProvider::from_raw(raw : UInt64) -> IValueProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IValueProvider::as_com_ptr(self : IValueProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IValueProvider::raw_ptr(self : IValueProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IValueProvider::release(self : IValueProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -7835,7 +7853,7 @@ pub fn IValueProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IValueProvider`.
 pub fn IValueProvider::query(obj : @Win32Runtime.ComPtr) -> IValueProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IValueProvider::iid()) }
+  IValueProvider(obj.query_interface(IValueProvider::iid()))
 }
 
 ///|
@@ -7864,36 +7882,36 @@ pub impl @Win32Runtime.IsComInterface for IValueProvider with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IValueProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IValueProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IValueProvider::query_interface(self : IValueProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IValueProvider::cast(self : IValueProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::query_as(self : IValueProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::cast_as(self : IValueProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -7901,13 +7919,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IValueProvider::cast_as(self : IValuePr
 ///|
 /// vtable[0]: `IValueProvider::QueryInterface`
 pub fn IValueProvider::query_interface_v0(self : IValueProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IValueProvider::AddRef`
 pub fn IValueProvider::add_ref(self : IValueProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IValueProvider::release()
@@ -7917,7 +7935,7 @@ pub fn IValueProvider::add_ref(self : IValueProvider) -> UInt32 {
 /// Sets the value of control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-ivalueprovider-setvalue>
 pub fn IValueProvider::set_value(self : IValueProvider, val : UInt64) -> Int32 {
-  self.ptr.call1(3, val)
+  self.0.call1(3, val)
 }
 
 ///|
@@ -7933,7 +7951,7 @@ pub fn IValueProvider::set_value_checked(self : IValueProvider, val : String) ->
 /// The value of the control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-ivalueprovider-get_value>
 pub fn IValueProvider::get_value(self : IValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(4, p_ret_val)
+  self.0.call1(4, p_ret_val)
 }
 
 ///|
@@ -7947,7 +7965,7 @@ pub fn IValueProvider::get_value_checked(self : IValueProvider, p_ret_val : UInt
 /// Indicates whether the value of a control is read-only. (IValueProvider.get_IsReadOnly)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-ivalueprovider-get_isreadonly>
 pub fn IValueProvider::get_is_read_only(self : IValueProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(5, p_ret_val)
+  self.0.call1(5, p_ret_val)
 }
 
 ///|
@@ -7958,6 +7976,9 @@ pub fn IValueProvider::get_is_read_only_checked(self : IValueProvider) -> Bool r
   @Win32Runtime.check_hresult(self.get_is_read_only(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IValueProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// `IID_IWindowProvider` = `{987df77b-db06-4d77-8f8a-86a9c3bb90b9}`.
@@ -7981,21 +8002,19 @@ pub fn iid_i_window_provider() -> @Win32Runtime.Guid {
 /// COM interface `IWindowProvider` (inherits `IUnknown`).
 /// Provides access to the fundamental window-based functionality of a control.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nn-uiautomationcore-iwindowprovider>
-pub struct IWindowProvider {
-  priv ptr : @Win32Runtime.ComPtr
-}
+pub struct IWindowProvider(@Win32Runtime.ComPtr)
 
 ///|
 /// Adopt an owned `ComPtr` that already is a `IWindowProvider` (no QueryInterface).
 pub fn IWindowProvider::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> IWindowProvider {
-  { ptr, }
+  IWindowProvider(ptr)
 }
 
 ///|
 /// Adopt a raw `+1` interface pointer (`None` for NULL).
 pub fn IWindowProvider::from_raw(raw : UInt64) -> IWindowProvider? {
   match @Win32Runtime.ComPtr::from_raw(raw) {
-    Some(ptr) => Some({ ptr, })
+    Some(ptr) => Some(IWindowProvider(ptr))
     None => None
   }
 }
@@ -8003,19 +8022,19 @@ pub fn IWindowProvider::from_raw(raw : UInt64) -> IWindowProvider? {
 ///|
 /// The underlying `ComPtr` (still owned by `self`).
 pub fn IWindowProvider::as_com_ptr(self : IWindowProvider) -> @Win32Runtime.ComPtr {
-  self.ptr
+  self.0
 }
 
 ///|
 /// Raw interface address (`0` once released); keep `self` alive while it is used.
 pub fn IWindowProvider::raw_ptr(self : IWindowProvider) -> UInt64 {
-  self.ptr.raw()
+  self.0.raw()
 }
 
 ///|
 /// `IUnknown::Release` (idempotent; returns the new reference count).
 pub fn IWindowProvider::release(self : IWindowProvider) -> UInt32 {
-  self.ptr.release()
+  self.0.release()
 }
 
 ///|
@@ -8027,7 +8046,7 @@ pub fn IWindowProvider::iid() -> @Win32Runtime.Guid {
 ///|
 /// `QueryInterface` `obj` for `IWindowProvider`.
 pub fn IWindowProvider::query(obj : @Win32Runtime.ComPtr) -> IWindowProvider raise @Win32Runtime.Win32Failure {
-  { ptr: obj.query_interface(IWindowProvider::iid()) }
+  IWindowProvider(obj.query_interface(IWindowProvider::iid()))
 }
 
 ///|
@@ -8056,36 +8075,36 @@ pub impl @Win32Runtime.IsComInterface for IWindowProvider with from_com_ptr(p) {
 
 ///|
 pub impl @Win32Runtime.IsComInterface for IWindowProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 pub impl @Win32Runtime.AsComPtr for IWindowProvider with as_com_ptr(self) {
-  self.ptr
+  self.0
 }
 
 ///|
 /// `IUnknown::QueryInterface` for an arbitrary IID.
 pub fn IWindowProvider::query_interface(self : IWindowProvider, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface(iid)
+  self.0.query_interface(iid)
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T`.
 pub fn[T : @Win32Runtime.ComInterface] IWindowProvider::cast(self : IWindowProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_as()
+  self.0.query_as()
 }
 
 ///|
 /// Query this COM object for another typed COM interface `T : IsComInterface`.
 pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::query_as(self : IWindowProvider) -> T raise @Win32Runtime.Win32Failure {
-  self.ptr.query_interface_as()
+  self.0.query_interface_as()
 }
 
 ///|
 /// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.
 pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::cast_as(self : IWindowProvider) -> T? {
-  try Some(self.ptr.query_interface_as()) catch {
+  try Some(self.0.query_interface_as()) catch {
     _ => None
   }
 }
@@ -8093,13 +8112,13 @@ pub fn[T : @Win32Runtime.IsComInterface] IWindowProvider::cast_as(self : IWindow
 ///|
 /// vtable[0]: `IWindowProvider::QueryInterface`
 pub fn IWindowProvider::query_interface_v0(self : IWindowProvider, riid : UInt64, ppv_object : UInt64) -> Int32 {
-  self.ptr.call2(0, riid, ppv_object)
+  self.0.call2(0, riid, ppv_object)
 }
 
 ///|
 /// vtable[1]: `IWindowProvider::AddRef`
 pub fn IWindowProvider::add_ref(self : IWindowProvider) -> UInt32 {
-  self.ptr.call0(1).reinterpret_as_uint()
+  self.0.call0(1).reinterpret_as_uint()
 }
 
 // vtable[2]: Release -> see IWindowProvider::release()
@@ -8109,7 +8128,7 @@ pub fn IWindowProvider::add_ref(self : IWindowProvider) -> UInt32 {
 /// Changes the visual state of the window. For example, minimizes or maximizes it.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-setvisualstate>
 pub fn IWindowProvider::set_visual_state(self : IWindowProvider, state : Int32) -> Int32 {
-  self.ptr.call1(3, state.to_int64().reinterpret_as_uint64())
+  self.0.call1(3, state.to_int64().reinterpret_as_uint64())
 }
 
 ///|
@@ -8123,7 +8142,7 @@ pub fn IWindowProvider::set_visual_state_checked(self : IWindowProvider, state :
 /// Attempts to close the window.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-close>
 pub fn IWindowProvider::close(self : IWindowProvider) -> Int32 {
-  self.ptr.call0(4)
+  self.0.call0(4)
 }
 
 ///|
@@ -8137,7 +8156,7 @@ pub fn IWindowProvider::close_checked(self : IWindowProvider) -> Unit raise @Win
 /// Causes the calling code to block for the specified time or until the associated process enters an idle state, whichever completes first. (IWindowProvider.WaitForInputIdle)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-waitforinputidle>
 pub fn IWindowProvider::wait_for_input_idle(self : IWindowProvider, milliseconds : Int32, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call2(5, milliseconds.to_int64().reinterpret_as_uint64(), p_ret_val)
+  self.0.call2(5, milliseconds.to_int64().reinterpret_as_uint64(), p_ret_val)
 }
 
 ///|
@@ -8154,7 +8173,7 @@ pub fn IWindowProvider::wait_for_input_idle_checked(self : IWindowProvider, mill
 /// Indicates whether the window can be maximized. (IWindowProvider.get_CanMaximize)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-get_canmaximize>
 pub fn IWindowProvider::get_can_maximize(self : IWindowProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(6, p_ret_val)
+  self.0.call1(6, p_ret_val)
 }
 
 ///|
@@ -8171,7 +8190,7 @@ pub fn IWindowProvider::get_can_maximize_checked(self : IWindowProvider) -> Bool
 /// Indicates whether the window can be minimized. (IWindowProvider.get_CanMinimize)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-get_canminimize>
 pub fn IWindowProvider::get_can_minimize(self : IWindowProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(7, p_ret_val)
+  self.0.call1(7, p_ret_val)
 }
 
 ///|
@@ -8188,7 +8207,7 @@ pub fn IWindowProvider::get_can_minimize_checked(self : IWindowProvider) -> Bool
 /// Indicates whether the window is modal. (IWindowProvider.get_IsModal)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-get_ismodal>
 pub fn IWindowProvider::get_is_modal(self : IWindowProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(8, p_ret_val)
+  self.0.call1(8, p_ret_val)
 }
 
 ///|
@@ -8205,7 +8224,7 @@ pub fn IWindowProvider::get_is_modal_checked(self : IWindowProvider) -> Bool rai
 /// Specifies the visual state of the window; that is, whether the window is normal (restored), minimized, or maximized.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-get_windowvisualstate>
 pub fn IWindowProvider::get_window_visual_state(self : IWindowProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(9, p_ret_val)
+  self.0.call1(9, p_ret_val)
 }
 
 ///|
@@ -8222,7 +8241,7 @@ pub fn IWindowProvider::get_window_visual_state_checked(self : IWindowProvider) 
 /// Specifies the current state of the window for the purposes of user interaction.
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-get_windowinteractionstate>
 pub fn IWindowProvider::get_window_interaction_state(self : IWindowProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(10, p_ret_val)
+  self.0.call1(10, p_ret_val)
 }
 
 ///|
@@ -8239,7 +8258,7 @@ pub fn IWindowProvider::get_window_interaction_state_checked(self : IWindowProvi
 /// Indicates whether the window is the topmost element in the z-order. (IWindowProvider.get_IsTopmost)
 /// Docs: <https://learn.microsoft.com/windows/win32/api/uiautomationcore/nf-uiautomationcore-iwindowprovider-get_istopmost>
 pub fn IWindowProvider::get_is_topmost(self : IWindowProvider, p_ret_val : UInt64) -> Int32 {
-  self.ptr.call1(11, p_ret_val)
+  self.0.call1(11, p_ret_val)
 }
 
 ///|
@@ -8250,6 +8269,9 @@ pub fn IWindowProvider::get_is_topmost_checked(self : IWindowProvider) -> Bool r
   @Win32Runtime.check_hresult(self.get_is_topmost(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
   (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
 }
+
+///|
+pub extend IWindowProvider with @Win32Runtime.AsComPtr::{tap}
 
 ///|
 /// MoonBit implementation callbacks for Win32 COM interface `IInvokeProvider`.

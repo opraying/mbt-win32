@@ -224,6 +224,12 @@ pub fn[T] unwrap_win32(r : Result[T, Win32Error]) -> T raise Win32Failure {
 }
 
 ///|
+/// Alias for `unwrap_win32`: bridge `Result[T, UInt32]` into `raise Win32Failure`.
+pub fn[T] unwrap_or_raise(r : Result[T, UInt32]) -> T raise Win32Failure {
+  unwrap_win32(r)
+}
+
+///|
 /// Raise `Win32Failure::Win32ErrorCode(get_last_error())` if `HANDLE` is `0` or
 /// `@Foundation.INVALID_HANDLE_VALUE`; otherwise return `h`.
 pub fn check_win32_handle(h : UInt64) -> UInt64 raise Win32Failure {

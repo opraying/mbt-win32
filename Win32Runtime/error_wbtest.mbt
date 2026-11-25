@@ -79,6 +79,15 @@ test "Win32Failure Show / code / message and Result bridges" {
     _ => 1
   }
   assert_eq(caught, -2147467259)
+  assert_eq(unwrap_or_raise(Ok(9)), 9)
+  let err_caught = try {
+    let _ : Int = unwrap_or_raise(Err(5U))
+    0U
+  } catch {
+    Win32ErrorCode(code) => code
+    _ => 0U
+  }
+  assert_eq(err_caught, 5U)
 }
 
 ///|
