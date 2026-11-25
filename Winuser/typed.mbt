@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Typed helpers over Winuser sys bindings.
 #deprecated("use `message_box`")
 #cfg(platform="windows")

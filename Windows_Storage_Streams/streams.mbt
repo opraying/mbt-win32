@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: stdlib-traits
+///
 /// `@io.BinaryReader` and `@io.BinaryWriter` adapters over WinRT
 /// `IInputStream` and `IOutputStream` using `IBuffer` + `IBufferByteAccess`
 /// (`{905a0fef-bc53-11df-8c49-001e4fc686da}`).

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Ergonomic DWM window chrome helpers (dark title bar, system backdrop,
 /// rounded corners, and client-area frame extension).
 

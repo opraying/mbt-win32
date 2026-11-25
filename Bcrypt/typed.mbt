@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over Bcrypt sys bindings.
 /// `BCrypt*` returns `NTSTATUS` (`0` / high-bit clear = success).
 
@@ -289,6 +291,8 @@ pub fn import_key(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : U
 }
 
 
+///|
+/// Free a CNG-allocated buffer via `BCryptFreeBuffer`.
 #cfg(platform="windows")
 pub fn free_buffer(pv_buffer : UInt64) -> Unit {
   b_crypt_free_buffer(pv_buffer)

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over Dwrite sys bindings (`dwrite.lib`).
 /// Note: `iid_id_write_factory`, `iid_id_write_text_format` and
 /// `IDWriteFactory` / `IDWriteTextFormat` are auto-projected in

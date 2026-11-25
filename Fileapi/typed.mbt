@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over Fileapi sys bindings.
 
 #cfg(platform="windows")
@@ -57,6 +59,8 @@ pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
   0xFFFFFFFFU
 }
 
+///|
+/// Flush file buffers for `h_file` (`FlushFileBuffers`).
 #cfg(platform="windows")
 pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(flush_file_buffers_sys(h_file))
@@ -68,6 +72,8 @@ pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
 
+///|
+/// Close a directory find handle (`FindClose`).
 #cfg(platform="windows")
 pub fn close_find(h_find_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(find_close_sys(h_find_file))
@@ -93,6 +99,8 @@ pub fn close_find_checked(
   @Win32Runtime.unwrap_win32(close_find(h_find_file))
 }
 
+///|
+/// Query the file type (`FILE_TYPE_*`) of `h_file` (`GetFileType`).
 #cfg(platform="windows")
 pub fn file_type(h_file : UInt64) -> UInt {
   get_file_type(h_file)
@@ -104,6 +112,8 @@ pub fn file_type(h_file : UInt64) -> UInt {
   0
 }
 
+///|
+/// Return whether the file APIs operate in the ANSI code page (`AreFileApisANSI`).
 #cfg(platform="windows")
 pub fn are_ansi() -> Bool {
   @Win32Runtime.bool_from_win32(are_file_apis_ansi())
@@ -183,6 +193,8 @@ pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win3
   Ok(())
 }
 
+///|
+/// Truncate or extend `h_file` to the current file pointer (`SetEndOfFile`).
 #cfg(platform="windows")
 pub fn set_end(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(set_end_of_file_sys(h_file))

@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Zero-overhead batched 2D draw command-list execution + zero-copy RGBA8
 /// bitmap upload helpers for Direct2D (`ID2D1RenderTarget` & `ID2D1DeviceContext`).
 

@@ -3,10 +3,21 @@
 
 import {
   "moonbitlang/core/debug",
-  "opraying/win32/Win32Runtime",
   "opraying/win32/Roapi",
+  "opraying/win32/Win32Runtime",
   "opraying/win32/Windows_Foundation",
+  "opraying/win32/Windows_Foundation_Collections",
   "opraying/win32/Windows_Storage_Streams",
 }
+
+import {
+  "moonbitlang/core/async",
+} for "wbtest"
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+  ],
+)
 
 supported_targets = "native"

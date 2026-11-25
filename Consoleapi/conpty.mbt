@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Windows ConPTY (`CreatePseudoConsole` / `ResizePseudoConsole` /
 /// `ClosePseudoConsole`) typed RAII wrapper.
 

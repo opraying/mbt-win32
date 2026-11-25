@@ -1,6 +1,10 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over Processthreadsapi sys bindings.
 
+///|
+/// Return the pseudo-handle for the current process (`GetCurrentProcess`).
 #cfg(platform="windows")
 pub fn current_process() -> UInt64 {
   get_current_process()
@@ -11,6 +15,8 @@ pub fn current_process() -> UInt64 {
   0UL
 }
 
+///|
+/// Return the calling process identifier (`GetCurrentProcessId`).
 #cfg(platform="windows")
 pub fn current_process_id() -> UInt32 {
   get_current_process_id()
@@ -21,6 +27,8 @@ pub fn current_process_id() -> UInt32 {
   0U
 }
 
+///|
+/// Return the pseudo-handle for the calling thread (`GetCurrentThread`).
 #cfg(platform="windows")
 pub fn current_thread() -> UInt64 {
   get_current_thread()
@@ -31,6 +39,8 @@ pub fn current_thread() -> UInt64 {
   0UL
 }
 
+///|
+/// Return the calling thread identifier (`GetCurrentThreadId`).
 #cfg(platform="windows")
 pub fn current_thread_id() -> UInt32 {
   get_current_thread_id()
@@ -41,6 +51,8 @@ pub fn current_thread_id() -> UInt32 {
   0U
 }
 
+///|
+/// Return the process identifier for `process` (`GetProcessId`).
 #cfg(platform="windows")
 pub fn process_id(process : UInt64) -> UInt32 {
   get_process_id(process)

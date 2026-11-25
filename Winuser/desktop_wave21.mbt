@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Wave 21 Desktop OS Primitives:
 /// - Multi-monitor enumeration (`enum_display_monitors`, `monitor_info`, `monitor_for_window`)
 /// - Per-monitor DPI scaling (`dpi_for_monitor`, `dpi_scale_for_monitor`, `dpi_scale_for_window`, `Window::dpi_scale`)

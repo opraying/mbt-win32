@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Typed helpers over Audioclient (WASAPI `IAudioClient` / `IAudioRenderClient`).
 /// Every returned interface is owned (+1): call `.release()` when done.
 /// Durations are `REFERENCE_TIME` (100 ns units).

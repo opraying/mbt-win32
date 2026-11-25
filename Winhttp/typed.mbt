@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over Winhttp sys bindings (`winhttp.lib`).
 
 ///|

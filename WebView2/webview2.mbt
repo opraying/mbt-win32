@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: higher-order
+///
 /// Lazy-loaded Microsoft Edge WebView2 (`EmbeddedBrowserWebView.dll` /
 /// `WebView2Loader.dll`) bindings and typed COM wrappers.
 /// Zero static `.lib` link flags required; discovers the Evergreen runtime

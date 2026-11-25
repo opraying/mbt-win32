@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over D2d1 sys bindings (`d2d1.lib`).
 /// Note: `iid_id2d1_factory`, `iid_id2d1_resource`, `iid_id2d1_render_target`,
 /// `iid_id2d1_solid_color_brush` and their COM structs are auto-projected in

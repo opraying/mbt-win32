@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Fast batched DirectWrite text-layout & metrics measurement helpers returning
 /// `(width, height, baseline)` and `TextMeasureMetrics` with minimal COM marshaling.
 

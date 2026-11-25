@@ -9,6 +9,8 @@ import {
 }
 
 // Values
+pub const APPLICATION_DATA_CLASS : String = "Windows.Storage.ApplicationData"
+
 pub const CREATION_COLLISION_OPTION_FAIL_IF_EXISTS : Int32 = 2
 
 pub const CREATION_COLLISION_OPTION_GENERATE_UNIQUE_NAME : Int32 = 0
@@ -71,15 +73,41 @@ pub const STORAGE_ITEM_TYPES_NONE : UInt32 = 0
 
 pub const WINRT_NAMESPACE : String = "Windows.Storage"
 
+pub fn buffer_read_bytes(@Windows_Storage_Streams.IBuffer) -> Bytes raise @Win32Runtime.Win32Failure
+
 pub fn file_io_statics() -> IFileIOStatics raise @Win32Runtime.Win32Failure
 
+pub async fn file_read_bytes_async(IStorageFile) -> Bytes
+
+pub async fn file_read_text_async(IStorageFile) -> String
+
+pub async fn file_write_bytes_async(IStorageFile, BytesView) -> Unit
+
+pub async fn file_write_text_async(IStorageFile, String) -> Unit
+
+pub fn local_folder_path() -> String raise @Win32Runtime.Win32Failure
+
+pub async fn open_file_from_path_async(String) -> IStorageFile
+
+pub async fn open_folder_from_path_async(String) -> IStorageFolder
+
 pub fn path_io_statics() -> IPathIOStatics raise @Win32Runtime.Win32Failure
+
+pub async fn path_read_bytes_async(String) -> Bytes
+
+pub async fn path_read_text_async(String) -> String
+
+pub async fn path_write_bytes_async(String, BytesView) -> Unit
+
+pub async fn path_write_text_async(String, String) -> Unit
 
 pub fn query_options_default_iid() -> @Win32Runtime.Guid
 
 pub fn query_options_factory() -> IQueryOptionsFactory raise @Win32Runtime.Win32Failure
 
 pub fn query_options_new() -> IQueryOptions raise @Win32Runtime.Win32Failure
+
+pub fn roaming_folder_path() -> String raise @Win32Runtime.Win32Failure
 
 pub fn storage_file_default_iid() -> @Win32Runtime.Guid
 
@@ -97,9 +125,52 @@ pub fn storage_folder_statics2() -> IStorageFolderStatics2 raise @Win32Runtime.W
 
 pub fn storage_folder_statics2_available() -> Bool
 
+pub fn temporary_folder_path() -> String raise @Win32Runtime.Win32Failure
+
+pub fn[T] with_application_data((ApplicationData) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+pub fn[T] with_local_folder((IStorageFolder) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+pub fn[T] with_roaming_folder((IStorageFolder) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+pub fn[T] with_temporary_folder((IStorageFolder) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
 // Errors
 
 // Types and methods
+pub struct ApplicationData {
+  // private fields
+}
+pub fn ApplicationData::current() -> Self raise @Win32Runtime.Win32Failure
+pub fn ApplicationData::iid() -> @Win32Runtime.Guid
+pub fn ApplicationData::local_folder(Self) -> IStorageFolder raise @Win32Runtime.Win32Failure
+pub fn ApplicationData::local_settings(Self) -> ApplicationDataContainer raise @Win32Runtime.Win32Failure
+pub fn ApplicationData::release(Self) -> Unit
+pub fn ApplicationData::roaming_folder(Self) -> IStorageFolder raise @Win32Runtime.Win32Failure
+pub fn ApplicationData::roaming_settings(Self) -> ApplicationDataContainer raise @Win32Runtime.Win32Failure
+pub fn ApplicationData::temporary_folder(Self) -> IStorageFolder raise @Win32Runtime.Win32Failure
+pub fn ApplicationData::version(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub struct ApplicationDataContainer {
+  // private fields
+}
+pub fn ApplicationDataContainer::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::create_container(Self, String, create_always? : Bool) -> Self raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::delete_container(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::get_bool(Self, String) -> Bool? raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::get_double(Self, String) -> Double? raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::get_int32(Self, String) -> Int32? raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::get_string(Self, String) -> String? raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::iid() -> @Win32Runtime.Guid
+pub fn ApplicationDataContainer::name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::release(Self) -> Unit
+pub fn ApplicationDataContainer::remove(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::set_bool(Self, String, Bool) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::set_double(Self, String, Double) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::set_int32(Self, String, Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ApplicationDataContainer::set_string(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
+
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum CreationCollisionOption {
   GenerateUniqueName
@@ -374,6 +445,8 @@ pub fn IStorageFile::file_type(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IStorageFile::from_com(@Win32Runtime.ComPtr) -> Self
 pub fn IStorageFile::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IStorageFile::iid() -> @Win32Runtime.Guid
+pub fn IStorageFile::item_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IStorageFile::item_path(Self) -> String raise @Win32Runtime.Win32Failure
 pub async fn IStorageFile::move_and_replace_async(Self, Self) -> Unit
 pub fn IStorageFile::move_and_replace_async_completed_handler_iid() -> @Win32Runtime.Guid
 pub fn IStorageFile::move_and_replace_op(Self, Self) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
@@ -509,10 +582,16 @@ pub fn IStorageFolder::get_items_async_completed_handler_iid() -> @Win32Runtime.
 pub fn IStorageFolder::get_items_async_result_iid() -> @Win32Runtime.Guid
 pub fn IStorageFolder::get_items_op(Self) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
 pub fn IStorageFolder::iid() -> @Win32Runtime.Guid
+pub fn IStorageFolder::item_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IStorageFolder::item_path(Self) -> String raise @Win32Runtime.Win32Failure
 pub fn IStorageFolder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IStorageFolder::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub async fn IStorageFolder::read_bytes_file_async(Self, String) -> Bytes
+pub async fn IStorageFolder::read_text_file_async(Self, String) -> String
 pub fn IStorageFolder::release(Self) -> Unit
 pub fn IStorageFolder::tap(Self, (Self) -> Unit) -> Self
+pub async fn IStorageFolder::write_bytes_file_async(Self, String, BytesView, options? : CreationCollisionOption) -> IStorageFile
+pub async fn IStorageFolder::write_text_file_async(Self, String, String, options? : CreationCollisionOption) -> IStorageFile
 pub impl @Win32Runtime.AsComPtr for IStorageFolder
 pub impl @Win32Runtime.ComInterface for IStorageFolder
 pub impl @Win32Runtime.IsComInterface for IStorageFolder

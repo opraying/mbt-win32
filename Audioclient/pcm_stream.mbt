@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Native float32 interleaved PCM output stream over WASAPI shared-mode render
 /// (for 6-OS `AudioContext` backend parity), plus a deterministic mock mode
 /// for host unit tests. Zero new static `.lib` links (`ole32.dll`/`avrt.dll`

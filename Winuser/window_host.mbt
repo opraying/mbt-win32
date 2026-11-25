@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Window host helpers (dynamically resolved without adding static .lib deps).
 #cfg(platform="windows")
 extern "C" fn win32_winuser_set_immersive_dark_mode_ffi(

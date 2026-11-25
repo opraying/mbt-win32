@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed helpers over Consoleapi sys bindings.
 
 #cfg(platform="windows")
@@ -38,6 +40,8 @@ pub fn attach(process_id : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
 
+///|
+/// Return the current console input code page (`GetConsoleCP`).
 #cfg(platform="windows")
 pub fn input_cp() -> UInt32 {
   get_console_cp()
@@ -48,6 +52,8 @@ pub fn input_cp() -> UInt32 {
   0U
 }
 
+///|
+/// Return the current console output code page (`GetConsoleOutputCP`).
 #cfg(platform="windows")
 pub fn output_cp() -> UInt32 {
   get_console_output_cp()

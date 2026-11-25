@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Typed DPAPI (`CryptProtectData` / `CryptUnprotectData`): per-user secret
 /// sealing. Always passes `CRYPTPROTECT_UI_FORBIDDEN` (never prompts), and
 /// frees the system-allocated output `DATA_BLOB` with `LocalFree`.
