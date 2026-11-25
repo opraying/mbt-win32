@@ -1131,7 +1131,7 @@ int32_t win32_com_query_interface_bytes(void *obj, moonbit_bytes_t iid16, moonbi
   void **vtbl = com_vtable(cp->ptr);
   com_qi_fn fn = (com_qi_fn)vtbl[0];
   void *out = NULL;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
   win32_gil_restore(tok);
   uint64_t out_u64 = (uint64_t)(uintptr_t)out;
@@ -1150,7 +1150,7 @@ int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out
   void **vtbl = com_vtable(cp->ptr);
   com_qi_fn fn = (com_qi_fn)vtbl[0];
   void *out = NULL;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
   win32_gil_restore(tok);
   *out_ptr = (uint64_t)(uintptr_t)out;
@@ -1176,7 +1176,7 @@ uint64_t win32_com_query_interface_raw(void *obj, moonbit_bytes_t iid16) {
   void **vtbl = com_vtable(cp->ptr);
   com_qi_fn fn = (com_qi_fn)vtbl[0];
   void *out = NULL;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
@@ -1321,7 +1321,7 @@ uint64_t win32_com_call_out_ptr_0(void *obj, int32_t slot) {
   void **vtbl = com_vtable(cp->ptr);
   com_fn1 fn = (com_fn1)vtbl[slot];
   void *out = NULL;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = fn(cp->ptr, (uint64_t)(uintptr_t)&out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
@@ -1346,7 +1346,7 @@ uint64_t win32_com_call_out_ptr_1(void *obj, int32_t slot, uint64_t a0) {
   void **vtbl = com_vtable(cp->ptr);
   com_fn2 fn = (com_fn2)vtbl[slot];
   void *out = NULL;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = fn(cp->ptr, a0, (uint64_t)(uintptr_t)&out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
@@ -1371,7 +1371,7 @@ uint64_t win32_com_call_out_ptr_2(void *obj, int32_t slot, uint64_t a0, uint64_t
   void **vtbl = com_vtable(cp->ptr);
   com_fn3 fn = (com_fn3)vtbl[slot];
   void *out = NULL;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = fn(cp->ptr, a0, a1, (uint64_t)(uintptr_t)&out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {

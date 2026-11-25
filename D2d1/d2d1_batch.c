@@ -15,7 +15,7 @@
 #define WIN32_COM_CALL
 #endif
 
-extern int32_t win32_gil_release(void);
+extern int32_t win32_gil_leaf_release(void);
 extern void win32_gil_restore(int32_t token);
 
 enum {
@@ -633,7 +633,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d2d1_batch_execute(
     return 0;
   }
   int32_t hr = 0;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t executed = d2d1_replay_internal(
       (void *)(uintptr_t)target_raw, (const uint8_t *)buf, len,
       (void *)(uintptr_t)shared_brush_raw, &hr);
