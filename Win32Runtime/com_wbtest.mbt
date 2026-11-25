@@ -227,4 +227,29 @@ test "co_initialize_apartment and co_create_instance host fallback" {
     _ => 0
   }
   assert_eq(inst_res, (0x80004001U).reinterpret_as_int())
+
+  // Verify zero-heap-allocation TLS out-slot stack (including >16 deep heap fallback + mock COM write)
+  let base_mock = win32_test_mock_com_live()
+  let p = match ComPtr::from_raw(win32_test_mock_com_new(3)) {
+    Some(x) => x
+    None => abort("expected ComPtr")
+  }
+  let qi_p = p.query_interface(iid_iunknown()) catch { _ => abort("qi failed") }
+  assert_eq(qi_p.release(), 1U)
+  let addrs : Array[UInt64] = []
+  for _ in 0..<20 {
+    let a = com_out_slot_alloc()
+    assert_true(a != 0UL)
+    assert_eq(com_out_slot_read_u64(a), 0UL)
+    ignore(p.callf_i64(10, a, 0UL, 0UL, 0UL, 0UL, 0UL, 0))
+    assert_eq(com_out_slot_read_f32(a), 3.0)
+    addrs.push(a)
+  }
+  for i = 19; i >= 0; i = i - 1 {
+    let a = addrs[i]
+    assert_eq(com_out_slot_read_f32(a), 3.0)
+    com_out_slot_free(a)
+  }
+  assert_eq(p.release(), 0U)
+  assert_eq(win32_test_mock_com_live(), base_mock)
 }

@@ -150,12 +150,50 @@ extern "C" fn win32_com_clone_ffi(p : ComPtr) -> ComPtr = "win32_com_clone"
 extern "C" fn win32_com_release_ffi(p : ComPtr) -> UInt32 = "win32_com_release"
 
 ///|
-#borrow(p, iid, out8)
-extern "C" fn win32_com_qi_ffi(
+#borrow(p, iid)
+extern "C" fn win32_com_qi_raw_ffi(
   p : ComPtr,
   iid : Bytes,
-  out8 : FixedArray[Byte],
-) -> Int32 = "win32_com_query_interface_bytes"
+) -> UInt64 = "win32_com_query_interface_raw"
+
+///|
+extern "C" fn win32_last_com_hr_ffi() -> Int32 = "win32_last_com_hr"
+
+///|
+extern "C" fn win32_com_out_slot_alloc_ffi() -> UInt64 = "win32_com_out_slot_alloc"
+
+///|
+extern "C" fn win32_com_out_slot_free_ffi(addr : UInt64) -> Unit = "win32_com_out_slot_free"
+
+///|
+extern "C" fn win32_com_out_slot_read_u64_ffi(addr : UInt64) -> UInt64 = "win32_com_out_slot_read_u64"
+
+///|
+extern "C" fn win32_com_out_slot_read_f64_ffi(addr : UInt64) -> Double = "win32_com_out_slot_read_f64"
+
+///|
+extern "C" fn win32_com_out_slot_read_f32_ffi(addr : UInt64) -> Float = "win32_com_out_slot_read_f32"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_out_ptr_0_ffi(p : ComPtr, slot : Int) -> UInt64 = "win32_com_call_out_ptr_0"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_out_ptr_1_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+) -> UInt64 = "win32_com_call_out_ptr_1"
+
+///|
+#borrow(p)
+extern "C" fn win32_com_call_out_ptr_2_ffi(
+  p : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+) -> UInt64 = "win32_com_call_out_ptr_2"
 
 ///|
 extern "C" fn win32_live_com_ptrs_ffi() -> Int64 = "win32_live_com_ptrs"
@@ -471,18 +509,123 @@ pub fn ComPtr::release(self : ComPtr) -> UInt32 {
 }
 
 ///|
-/// `IUnknown::QueryInterface` (vtable slot 0).
+/// `IUnknown::QueryInterface` (vtable slot 0) via zero-heap-allocation C stack out-slot.
 pub fn ComPtr::query_interface(
   self : ComPtr,
   iid : Guid,
 ) -> ComPtr raise Win32Failure {
   let iid_bytes = iid.to_bytes()
-  let out8 = FixedArray::make(8, b'\x00')
-  let hr = win32_com_qi_ffi(self, iid_bytes, out8)
-  check_hresult(hr)
-  let raw = read_u64_le(Bytes::from_array(out8), 0)
+  let raw = win32_com_qi_raw_ffi(self, iid_bytes)
   if raw == 0UL {
-    raise HResultError((0x80004003U).reinterpret_as_int())
+    raise_hresult(win32_last_com_hr_ffi())
+  }
+  win32_com_wrap_ffi(raw)
+}
+
+///|
+/// Allocate a thread-local 8-byte COM out-parameter slot (16-deep TLS stack
+/// with heap fallback for deep re-entrancy) to avoid per-call `FixedArray`
+/// heap allocations in generated `*_checked` COM methods.
+pub fn com_out_slot_alloc() -> UInt64 {
+  win32_com_out_slot_alloc_ffi()
+}
+
+///|
+/// Release a slot obtained from `com_out_slot_alloc` in LIFO `defer` order.
+pub fn com_out_slot_free(addr : UInt64) -> Unit {
+  win32_com_out_slot_free_ffi(addr)
+}
+
+///|
+/// Read an 8-byte unsigned value from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_u64(addr : UInt64) -> UInt64 {
+  win32_com_out_slot_read_u64_ffi(addr)
+}
+
+///|
+/// Read an 8-byte signed `Int64` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_i64(addr : UInt64) -> Int64 {
+  win32_com_out_slot_read_u64_ffi(addr).reinterpret_as_int64()
+}
+
+///|
+/// Read a 4-byte `UInt32` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_u32(addr : UInt64) -> UInt32 {
+  win32_com_out_slot_read_u64_ffi(addr).to_uint()
+}
+
+///|
+/// Read a 4-byte `Int32` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_i32(addr : UInt64) -> Int32 {
+  win32_com_out_slot_read_u64_ffi(addr).to_uint().reinterpret_as_int()
+}
+
+///|
+/// Read a 2-byte `UInt16` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_u16(addr : UInt64) -> UInt16 {
+  win32_com_out_slot_read_u64_ffi(addr).to_uint().to_uint16()
+}
+
+///|
+/// Read a 2-byte `Int16` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_i16(addr : UInt64) -> Int16 {
+  Int16::from_int(
+    (win32_com_out_slot_read_u64_ffi(addr).to_uint().reinterpret_as_int() << 16) >>
+    16,
+  )
+}
+
+///|
+/// Read a 4-byte `Float` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_f32(addr : UInt64) -> Float {
+  win32_com_out_slot_read_f32_ffi(addr)
+}
+
+///|
+/// Read an 8-byte `Double` from a `com_out_slot_alloc` slot.
+pub fn com_out_slot_read_f64(addr : UInt64) -> Double {
+  win32_com_out_slot_read_f64_ffi(addr)
+}
+
+///|
+/// Call vtable `slot` taking a single trailing `void **` out-parameter on the C
+/// stack and return the wrapped `+1` `ComPtr` (zero MoonBit heap allocation).
+pub fn ComPtr::call_out_ptr_0(
+  self : ComPtr,
+  slot : Int,
+) -> ComPtr raise Win32Failure {
+  let raw = win32_com_call_out_ptr_0_ffi(self, slot)
+  if raw == 0UL {
+    raise_hresult(win32_last_com_hr_ffi())
+  }
+  win32_com_wrap_ffi(raw)
+}
+
+///|
+/// Call vtable `slot` with 1 input argument + trailing `void **` C stack out-slot.
+pub fn ComPtr::call_out_ptr_1(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+) -> ComPtr raise Win32Failure {
+  let raw = win32_com_call_out_ptr_1_ffi(self, slot, a0)
+  if raw == 0UL {
+    raise_hresult(win32_last_com_hr_ffi())
+  }
+  win32_com_wrap_ffi(raw)
+}
+
+///|
+/// Call vtable `slot` with 2 input arguments + trailing `void **` C stack out-slot.
+pub fn ComPtr::call_out_ptr_2(
+  self : ComPtr,
+  slot : Int,
+  a0 : UInt64,
+  a1 : UInt64,
+) -> ComPtr raise Win32Failure {
+  let raw = win32_com_call_out_ptr_2_ffi(self, slot, a0, a1)
+  if raw == 0UL {
+    raise_hresult(win32_last_com_hr_ffi())
   }
   win32_com_wrap_ffi(raw)
 }
@@ -1016,13 +1159,12 @@ extern "C" fn win32_co_initialize_ex_ffi(dw_co_init : UInt32) -> Int32 = "win32_
 extern "C" fn win32_co_uninitialize_ffi() -> Unit = "win32_co_uninitialize"
 
 ///|
-#borrow(clsid16, iid16, out8)
-extern "C" fn win32_co_create_instance_ffi(
+#borrow(clsid16, iid16)
+extern "C" fn win32_co_create_instance_raw_ffi(
   clsid16 : Bytes,
   clsctx : UInt32,
   iid16 : Bytes,
-  out8 : FixedArray[Byte],
-) -> Int32 = "win32_co_create_instance"
+) -> UInt64 = "win32_co_create_instance_raw"
 
 ///|
 /// Initialize COM on the current thread (`CoInitializeEx`).
@@ -1052,12 +1194,9 @@ pub fn co_create_instance(
 ) -> ComPtr raise Win32Failure {
   let clsid_b = clsid.to_bytes()
   let iid_b = iid.to_bytes()
-  let out8 = FixedArray::make(8, b'\x00')
-  let hr = win32_co_create_instance_ffi(clsid_b, clsctx, iid_b, out8)
-  check_hresult(hr)
-  let raw = read_u64_le(Bytes::from_array(out8), 0)
+  let raw = win32_co_create_instance_raw_ffi(clsid_b, clsctx, iid_b)
   if raw == 0UL {
-    raise HResultError((0x80004003U).reinterpret_as_int())
+    raise_hresult(win32_last_com_hr_ffi())
   }
   win32_com_wrap_ffi(raw)
 }

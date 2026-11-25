@@ -126,9 +126,15 @@ static void gil_ensure_init(void) {
   InitOnceExecuteOnce(&g_gil_once, gil_init_cb, NULL, NULL);
 }
 
+static volatile int32_t g_gil_waiters = 0;
+
 static void gil_lock(void) {
   gil_ensure_init();
-  EnterCriticalSection(&g_gil_cs);
+  if (!TryEnterCriticalSection(&g_gil_cs)) {
+    InterlockedIncrement((volatile LONG *)&g_gil_waiters);
+    EnterCriticalSection(&g_gil_cs);
+    InterlockedDecrement((volatile LONG *)&g_gil_waiters);
+  }
 }
 
 static void gil_unlock(void) {
@@ -136,10 +142,15 @@ static void gil_unlock(void) {
 }
 #else
 static pthread_mutex_t g_gil_mu = PTHREAD_MUTEX_INITIALIZER;
+static volatile int32_t g_gil_waiters = 0;
 #define GIL_TLS _Thread_local
 
 static void gil_lock(void) {
-  pthread_mutex_lock(&g_gil_mu);
+  if (__builtin_expect(pthread_mutex_trylock(&g_gil_mu) != 0, 0)) {
+    __atomic_add_fetch(&g_gil_waiters, 1, __ATOMIC_RELAXED);
+    pthread_mutex_lock(&g_gil_mu);
+    __atomic_sub_fetch(&g_gil_waiters, 1, __ATOMIC_RELAXED);
+  }
 }
 
 static void gil_unlock(void) {
@@ -171,9 +182,18 @@ static void gil_unlock(void) {
  * A source closed on another thread (a worker's own exit) is therefore
  * noticed when the home thread returns from its GIL-releasing wait.
  */
-static GIL_TLS int32_t g_gil_depth = 0;
-static GIL_TLS int32_t g_gil_base = 0;
-static GIL_TLS int32_t g_gil_foreign = 0;
+typedef struct {
+  int32_t depth;
+  int32_t base;
+  int32_t foreign;
+  int32_t out_sp;
+  int32_t last_com_hr;
+  uint64_t out_slots[16];
+} win32_gil_tls_t;
+static GIL_TLS win32_gil_tls_t g_win32_tls = {0, 0, 0, 0, 0, {0}};
+#define g_gil_depth (g_win32_tls.depth)
+#define g_gil_base (g_win32_tls.base)
+#define g_gil_foreign (g_win32_tls.foreign)
 static volatile int64_t g_gil_sources = 0;
 
 #define GIL_HELD() (g_gil_depth > 0 || g_gil_base != 0)
@@ -213,12 +233,29 @@ void win32_gil_exit(int32_t acquired) {
 /* Token: (depth << 1) | base, 0 when the thread did not hold the GIL. */
 MOONBIT_FFI_EXPORT
 int32_t win32_gil_release(void) {
-  if (!GIL_HELD()) {
+  win32_gil_tls_t *t = &g_win32_tls;
+  if (t->depth <= 0 && t->base == 0) {
     return 0;
   }
-  int32_t token = (g_gil_depth << 1) | (g_gil_base ? 1 : 0);
-  g_gil_depth = 0;
-  g_gil_base = 0;
+  int32_t token = (t->depth << 1) | (t->base ? 1 : 0);
+  t->depth = 0;
+  t->base = 0;
+  gil_unlock();
+  return token;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t win32_gil_leaf_release(void) {
+  win32_gil_tls_t *t = &g_win32_tls;
+  if (t->depth <= 0 && t->base == 0) {
+    return 0;
+  }
+  if (atomic_load_i32(&g_gil_waiters) == 0) {
+    return 0;
+  }
+  int32_t token = (t->depth << 1) | (t->base ? 1 : 0);
+  t->depth = 0;
+  t->base = 0;
   gil_unlock();
   return token;
 }
@@ -228,23 +265,28 @@ void win32_gil_restore(int32_t token) {
   if (token <= 0) {
     return;
   }
+  win32_gil_tls_t *t = &g_win32_tls;
+  int need_lock = (t->depth <= 0 && t->base == 0);
+  int maybe_drop = ((token & 1) != 0 && atomic_load_i64(&g_gil_sources) <= 0);
 #ifdef _WIN32
-  DWORD saved_err = GetLastError();
+  DWORD saved_err = (need_lock || maybe_drop) ? GetLastError() : 0;
 #endif
   /* Always re-acquire the GIL before checking g_gil_sources: a foreign
    * callback may have decremented g_gil_sources to 0 while still holding the
    * lock (before win32_gil_callback_exit). Acquiring first guarantees mutual
    * exclusion; gil_maybe_drop() then immediately unlocks if sources == 0. */
-  if (!GIL_HELD()) {
+  if (need_lock) {
     gil_lock();
   }
-  g_gil_depth = token >> 1;
+  t->depth = token >> 1;
   if (token & 1) {
-    g_gil_base = 1;
+    t->base = 1;
   }
   gil_maybe_drop();
 #ifdef _WIN32
-  SetLastError(saved_err);
+  if (need_lock || maybe_drop) {
+    SetLastError(saved_err);
+  }
 #endif
 }
 
@@ -1116,6 +1158,88 @@ int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out
 }
 
 MOONBIT_FFI_EXPORT
+int32_t win32_last_com_hr(void) {
+  return g_win32_tls.last_com_hr;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_com_query_interface_raw(void *obj, moonbit_bytes_t iid16) {
+  if (obj == NULL || iid16 == NULL) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
+  if (cp->ptr == NULL) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  void **vtbl = com_vtable(cp->ptr);
+  com_qi_fn fn = (com_qi_fn)vtbl[0];
+  void *out = NULL;
+  int32_t tok = win32_gil_release();
+  int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
+  win32_gil_restore(tok);
+  if (hr < 0 || out == NULL) {
+    g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
+    return 0;
+  }
+  g_win32_tls.last_com_hr = 0;
+  return (uint64_t)(uintptr_t)out;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_com_out_slot_alloc(void) {
+  win32_gil_tls_t *t = &g_win32_tls;
+  if (t->out_sp >= 0 && t->out_sp < 16) {
+    uint64_t *slot = &t->out_slots[t->out_sp++];
+    *slot = 0;
+    return (uint64_t)(uintptr_t)slot;
+  }
+  uint64_t *heap_slot = (uint64_t *)calloc(1, sizeof(uint64_t));
+  return (uint64_t)(uintptr_t)heap_slot;
+}
+
+MOONBIT_FFI_EXPORT
+void win32_com_out_slot_free(uint64_t addr) {
+  if (addr == 0) return;
+  win32_gil_tls_t *t = &g_win32_tls;
+  uintptr_t p = (uintptr_t)addr;
+  uintptr_t base = (uintptr_t)&t->out_slots[0];
+  uintptr_t end = (uintptr_t)&t->out_slots[16];
+  if (p >= base && p < end) {
+    if (t->out_sp > 0 && p == (uintptr_t)&t->out_slots[t->out_sp - 1]) {
+      t->out_sp -= 1;
+    }
+    return;
+  }
+  free((void *)p);
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_com_out_slot_read_u64(uint64_t addr) {
+  if (addr == 0) return 0;
+  uint64_t v = 0;
+  memcpy(&v, (const void *)(uintptr_t)addr, sizeof(v));
+  return v;
+}
+
+MOONBIT_FFI_EXPORT
+double win32_com_out_slot_read_f64(uint64_t addr) {
+  if (addr == 0) return 0.0;
+  double v = 0.0;
+  memcpy(&v, (const void *)(uintptr_t)addr, sizeof(v));
+  return v;
+}
+
+MOONBIT_FFI_EXPORT
+float win32_com_out_slot_read_f32(uint64_t addr) {
+  if (addr == 0) return 0.0f;
+  float v = 0.0f;
+  memcpy(&v, (const void *)(uintptr_t)addr, sizeof(v));
+  return v;
+}
+
+MOONBIT_FFI_EXPORT
 int64_t win32_live_com_ptrs(void) {
   return atomic_load_i64(&g_live_com_ptrs);
 }
@@ -1168,6 +1292,94 @@ int32_t win32_co_create_instance(
   (void)clsctx;
   return (int32_t)0x80004001u; /* E_NOTIMPL */
 #endif
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_co_create_instance_raw(
+    const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16) {
+  uint64_t out = 0;
+  int32_t hr = win32_co_create_instance(clsid16, clsctx, iid16, &out);
+  if (hr < 0 || out == 0) {
+    g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
+    return 0;
+  }
+  g_win32_tls.last_com_hr = 0;
+  return out;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_com_call_out_ptr_0(void *obj, int32_t slot) {
+  if (obj == NULL || slot < 0) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
+  if (cp->ptr == NULL) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  void **vtbl = com_vtable(cp->ptr);
+  com_fn1 fn = (com_fn1)vtbl[slot];
+  void *out = NULL;
+  int32_t tok = win32_gil_release();
+  int32_t hr = fn(cp->ptr, (uint64_t)(uintptr_t)&out);
+  win32_gil_restore(tok);
+  if (hr < 0 || out == NULL) {
+    g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
+    return 0;
+  }
+  g_win32_tls.last_com_hr = 0;
+  return (uint64_t)(uintptr_t)out;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_com_call_out_ptr_1(void *obj, int32_t slot, uint64_t a0) {
+  if (obj == NULL || slot < 0) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
+  if (cp->ptr == NULL) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  void **vtbl = com_vtable(cp->ptr);
+  com_fn2 fn = (com_fn2)vtbl[slot];
+  void *out = NULL;
+  int32_t tok = win32_gil_release();
+  int32_t hr = fn(cp->ptr, a0, (uint64_t)(uintptr_t)&out);
+  win32_gil_restore(tok);
+  if (hr < 0 || out == NULL) {
+    g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
+    return 0;
+  }
+  g_win32_tls.last_com_hr = 0;
+  return (uint64_t)(uintptr_t)out;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t win32_com_call_out_ptr_2(void *obj, int32_t slot, uint64_t a0, uint64_t a1) {
+  if (obj == NULL || slot < 0) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
+  if (cp->ptr == NULL) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  void **vtbl = com_vtable(cp->ptr);
+  com_fn3 fn = (com_fn3)vtbl[slot];
+  void *out = NULL;
+  int32_t tok = win32_gil_release();
+  int32_t hr = fn(cp->ptr, a0, a1, (uint64_t)(uintptr_t)&out);
+  win32_gil_restore(tok);
+  if (hr < 0 || out == NULL) {
+    g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
+    return 0;
+  }
+  g_win32_tls.last_com_hr = 0;
+  return (uint64_t)(uintptr_t)out;
 }
 
 #define COM_TRAMPOLINE_PREAMBLE(obj, slot)                                     \

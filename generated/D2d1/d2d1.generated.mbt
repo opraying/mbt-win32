@@ -1739,10 +1739,10 @@ pub fn ID2D1Bitmap1::get_surface(self : ID2D1Bitmap1, dxgi_surface : UInt64) -> 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Bitmap1::GetSurface`.
 pub fn ID2D1Bitmap1::get_surface_checked(self : ID2D1Bitmap1) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_surface(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_surface(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2128,10 +2128,10 @@ pub fn ID2D1Device::create_device_context(self : ID2D1Device, options : Int32, d
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Device::CreateDeviceContext`.
 pub fn ID2D1Device::create_device_context_checked(self : ID2D1Device, options : Int32) -> ID2D1DeviceContext raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_device_context(options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1DeviceContext::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_device_context(options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1DeviceContext::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2145,10 +2145,10 @@ pub fn ID2D1Device::create_print_control(self : ID2D1Device, wic_factory : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Device::CreatePrintControl`.
 pub fn ID2D1Device::create_print_control_checked(self : ID2D1Device, wic_factory : UInt64, document_target : UInt64, print_control_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_print_control(wic_factory, document_target, print_control_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_print_control(wic_factory, document_target, print_control_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2345,10 +2345,10 @@ pub fn ID2D1DeviceContext::create_bitmap(self : ID2D1DeviceContext, size : Bytes
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmap`.
 pub fn ID2D1DeviceContext::create_bitmap_checked(self : ID2D1DeviceContext, size : D2D_SIZE_U, src_data : UInt64, pitch : UInt32, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap(size.to_bytes(), src_data, pitch, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap(size.to_bytes(), src_data, pitch, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2362,10 +2362,10 @@ pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap(self : ID2D1DeviceConte
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmapFromWicBitmap`.
 pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap_checked(self : ID2D1DeviceContext, wic_bitmap_source : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap(wic_bitmap_source, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap(wic_bitmap_source, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2377,10 +2377,10 @@ pub fn ID2D1DeviceContext::create_shared_bitmap(self : ID2D1DeviceContext, riid 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateSharedBitmap`.
 pub fn ID2D1DeviceContext::create_shared_bitmap_checked(self : ID2D1DeviceContext, riid : UInt64, data : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_shared_bitmap(riid, data, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_shared_bitmap(riid, data, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2395,10 +2395,10 @@ pub fn ID2D1DeviceContext::create_bitmap_brush(self : ID2D1DeviceContext, bitmap
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmapBrush`.
 pub fn ID2D1DeviceContext::create_bitmap_brush_checked(self : ID2D1DeviceContext, bitmap : ID2D1Bitmap, bitmap_brush_properties : UInt64, brush_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(bitmap.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_brush(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_brush(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2410,10 +2410,10 @@ pub fn ID2D1DeviceContext::create_solid_color_brush(self : ID2D1DeviceContext, c
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateSolidColorBrush`.
 pub fn ID2D1DeviceContext::create_solid_color_brush_checked(self : ID2D1DeviceContext, color : UInt64, brush_properties : UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_solid_color_brush(color, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1SolidColorBrush::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_solid_color_brush(color, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1SolidColorBrush::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2427,10 +2427,10 @@ pub fn ID2D1DeviceContext::create_gradient_stop_collection(self : ID2D1DeviceCon
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateGradientStopCollection`.
 pub fn ID2D1DeviceContext::create_gradient_stop_collection_checked(self : ID2D1DeviceContext, gradient_stops : UInt64, gradient_stops_count : UInt32, color_interpolation_gamma : Int32, extend_mode : Int32) -> ID2D1GradientStopCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gradient_stop_collection(gradient_stops, gradient_stops_count, color_interpolation_gamma, extend_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1GradientStopCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gradient_stop_collection(gradient_stops, gradient_stops_count, color_interpolation_gamma, extend_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GradientStopCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2443,10 +2443,10 @@ pub fn ID2D1DeviceContext::create_linear_gradient_brush(self : ID2D1DeviceContex
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateLinearGradientBrush`.
 pub fn ID2D1DeviceContext::create_linear_gradient_brush_checked(self : ID2D1DeviceContext, linear_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(gradient_stop_collection.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_linear_gradient_brush(linear_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_linear_gradient_brush(linear_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2459,10 +2459,10 @@ pub fn ID2D1DeviceContext::create_radial_gradient_brush(self : ID2D1DeviceContex
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateRadialGradientBrush`.
 pub fn ID2D1DeviceContext::create_radial_gradient_brush_checked(self : ID2D1DeviceContext, radial_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(gradient_stop_collection.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_radial_gradient_brush(radial_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_radial_gradient_brush(radial_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2480,10 +2480,10 @@ pub fn ID2D1DeviceContext::create_compatible_render_target_checked(self : ID2D1D
   defer @Win32Runtime.keep_alive_opt(w_in_1)
   let w_in_2 = desired_format.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_2)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_compatible_render_target(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_2 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_compatible_render_target(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_2 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2497,10 +2497,10 @@ pub fn ID2D1DeviceContext::create_layer(self : ID2D1DeviceContext, size : UInt64
 pub fn ID2D1DeviceContext::create_layer_checked(self : ID2D1DeviceContext, size? : D2D_SIZE_F) -> ID2D1Layer raise @Win32Runtime.Win32Failure {
   let w_in_0 = size.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_layer(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Layer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_layer(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Layer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2512,10 +2512,10 @@ pub fn ID2D1DeviceContext::create_mesh(self : ID2D1DeviceContext, mesh : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateMesh`.
 pub fn ID2D1DeviceContext::create_mesh_checked(self : ID2D1DeviceContext) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_mesh(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_mesh(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2818,10 +2818,10 @@ pub fn ID2D1DeviceContext::create_bitmap_v57(self : ID2D1DeviceContext, size : B
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmap`.
 pub fn ID2D1DeviceContext::create_bitmap_v57_checked(self : ID2D1DeviceContext, size : D2D_SIZE_U, source_data : UInt64, pitch : UInt32, bitmap_properties : UInt64) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_v57(size.to_bytes(), source_data, pitch, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_v57(size.to_bytes(), source_data, pitch, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2835,10 +2835,10 @@ pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap_v58(self : ID2D1DeviceC
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmapFromWicBitmap`.
 pub fn ID2D1DeviceContext::create_bitmap_from_wic_bitmap_v58_checked(self : ID2D1DeviceContext, wic_bitmap_source : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap_v58(wic_bitmap_source, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap_v58(wic_bitmap_source, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2852,10 +2852,10 @@ pub fn ID2D1DeviceContext::create_color_context(self : ID2D1DeviceContext, space
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateColorContext`.
 pub fn ID2D1DeviceContext::create_color_context_checked(self : ID2D1DeviceContext, space : Int32, profile : UInt64, profile_size : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_context(space, profile, profile_size, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_context(space, profile, profile_size, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2871,10 +2871,10 @@ pub fn ID2D1DeviceContext::create_color_context_from_filename(self : ID2D1Device
 pub fn ID2D1DeviceContext::create_color_context_from_filename_checked(self : ID2D1DeviceContext, filename : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_str_0 = @Win32Runtime.to_wide_cstr(filename)
   defer @Win32Runtime.keep_alive(w_str_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_context_from_filename(@Win32Runtime.wide_cstr_ptr(w_str_0), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_context_from_filename(@Win32Runtime.wide_cstr_ptr(w_str_0), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2888,10 +2888,10 @@ pub fn ID2D1DeviceContext::create_color_context_from_wic_color_context(self : ID
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateColorContextFromWicColorContext`.
 pub fn ID2D1DeviceContext::create_color_context_from_wic_color_context_checked(self : ID2D1DeviceContext, wic_color_context : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_color_context_from_wic_color_context(wic_color_context, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_color_context_from_wic_color_context(wic_color_context, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2905,10 +2905,10 @@ pub fn ID2D1DeviceContext::create_bitmap_from_dxgi_surface(self : ID2D1DeviceCon
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmapFromDxgiSurface`.
 pub fn ID2D1DeviceContext::create_bitmap_from_dxgi_surface_checked(self : ID2D1DeviceContext, surface : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_dxgi_surface(surface, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_dxgi_surface(surface, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2922,10 +2922,10 @@ pub fn ID2D1DeviceContext::create_effect(self : ID2D1DeviceContext, effect_id : 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateEffect`.
 pub fn ID2D1DeviceContext::create_effect_checked(self : ID2D1DeviceContext, effect_id : UInt64) -> ID2D1Effect raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_effect(effect_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Effect::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_effect(effect_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Effect::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2939,10 +2939,10 @@ pub fn ID2D1DeviceContext::create_gradient_stop_collection_v64(self : ID2D1Devic
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateGradientStopCollection`.
 pub fn ID2D1DeviceContext::create_gradient_stop_collection_v64_checked(self : ID2D1DeviceContext, straight_alpha_gradient_stops : UInt64, straight_alpha_gradient_stops_count : UInt32, pre_interpolation_space : Int32, post_interpolation_space : Int32, buffer_precision : Int32, extend_mode : Int32, color_interpolation_mode : Int32) -> ID2D1GradientStopCollection1 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gradient_stop_collection_v64(straight_alpha_gradient_stops, straight_alpha_gradient_stops_count, pre_interpolation_space, post_interpolation_space, buffer_precision, extend_mode, color_interpolation_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1GradientStopCollection1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gradient_stop_collection_v64(straight_alpha_gradient_stops, straight_alpha_gradient_stops_count, pre_interpolation_space, post_interpolation_space, buffer_precision, extend_mode, color_interpolation_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GradientStopCollection1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2957,10 +2957,10 @@ pub fn ID2D1DeviceContext::create_image_brush(self : ID2D1DeviceContext, image :
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateImageBrush`.
 pub fn ID2D1DeviceContext::create_image_brush_checked(self : ID2D1DeviceContext, image : ID2D1Image, image_brush_properties : UInt64, brush_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(image.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_image_brush(image.raw_ptr(), image_brush_properties, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_image_brush(image.raw_ptr(), image_brush_properties, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2975,10 +2975,10 @@ pub fn ID2D1DeviceContext::create_bitmap_brush_v66(self : ID2D1DeviceContext, bi
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateBitmapBrush`.
 pub fn ID2D1DeviceContext::create_bitmap_brush_v66_checked(self : ID2D1DeviceContext, bitmap : ID2D1Bitmap, bitmap_brush_properties : UInt64, brush_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(bitmap.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_brush_v66(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_brush_v66(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -2992,10 +2992,10 @@ pub fn ID2D1DeviceContext::create_command_list(self : ID2D1DeviceContext, comman
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::CreateCommandList`.
 pub fn ID2D1DeviceContext::create_command_list_checked(self : ID2D1DeviceContext) -> ID2D1CommandList raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_command_list(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1CommandList::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_command_list(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1CommandList::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3210,10 +3210,10 @@ pub fn ID2D1DeviceContext::get_effect_invalid_rectangle_count(self : ID2D1Device
 /// Checked `HRESULT` wrapper for `ID2D1DeviceContext::GetEffectInvalidRectangleCount`.
 pub fn ID2D1DeviceContext::get_effect_invalid_rectangle_count_checked(self : ID2D1DeviceContext, effect : ID2D1Effect) -> UInt32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(effect.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_effect_invalid_rectangle_count(effect.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_effect_invalid_rectangle_count(effect.raw_ptr(), w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -3505,10 +3505,10 @@ pub fn ID2D1Effect::get_sub_properties(self : ID2D1Effect, index : UInt32, sub_p
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Effect::GetSubProperties`.
 pub fn ID2D1Effect::get_sub_properties_checked(self : ID2D1Effect, index : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_sub_properties(index, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_sub_properties(index, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3738,10 +3738,10 @@ pub fn ID2D1Factory::create_rectangle_geometry(self : ID2D1Factory, rectangle : 
 pub fn ID2D1Factory::create_rectangle_geometry_checked(self : ID2D1Factory, rectangle : D2D_RECT_F) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_in_0 = rectangle.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rectangle_geometry(@Win32Runtime.bytes_ptr(w_in_0), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rectangle_geometry(@Win32Runtime.bytes_ptr(w_in_0), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3755,10 +3755,10 @@ pub fn ID2D1Factory::create_rounded_rectangle_geometry(self : ID2D1Factory, roun
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateRoundedRectangleGeometry`.
 pub fn ID2D1Factory::create_rounded_rectangle_geometry_checked(self : ID2D1Factory, rounded_rectangle : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rounded_rectangle_geometry(rounded_rectangle, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rounded_rectangle_geometry(rounded_rectangle, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3772,10 +3772,10 @@ pub fn ID2D1Factory::create_ellipse_geometry(self : ID2D1Factory, ellipse : UInt
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateEllipseGeometry`.
 pub fn ID2D1Factory::create_ellipse_geometry_checked(self : ID2D1Factory, ellipse : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipse_geometry(ellipse, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipse_geometry(ellipse, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3789,10 +3789,10 @@ pub fn ID2D1Factory::create_geometry_group(self : ID2D1Factory, fill_mode : Int3
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateGeometryGroup`.
 pub fn ID2D1Factory::create_geometry_group_checked(self : ID2D1Factory, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_geometry_group(fill_mode, geometries, geometries_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_geometry_group(fill_mode, geometries, geometries_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3807,10 +3807,10 @@ pub fn ID2D1Factory::create_transformed_geometry(self : ID2D1Factory, source_geo
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateTransformedGeometry`.
 pub fn ID2D1Factory::create_transformed_geometry_checked(self : ID2D1Factory, source_geometry : ID2D1Geometry, transform : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(source_geometry.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_transformed_geometry(source_geometry.raw_ptr(), transform, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_transformed_geometry(source_geometry.raw_ptr(), transform, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3824,10 +3824,10 @@ pub fn ID2D1Factory::create_path_geometry(self : ID2D1Factory, path_geometry : U
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreatePathGeometry`.
 pub fn ID2D1Factory::create_path_geometry_checked(self : ID2D1Factory) -> ID2D1PathGeometry raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_path_geometry(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1PathGeometry::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_path_geometry(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1PathGeometry::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3841,10 +3841,10 @@ pub fn ID2D1Factory::create_stroke_style(self : ID2D1Factory, stroke_style_prope
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateStrokeStyle`.
 pub fn ID2D1Factory::create_stroke_style_checked(self : ID2D1Factory, stroke_style_properties : UInt64, dashes : UInt64, dashes_count : UInt32) -> ID2D1StrokeStyle raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_stroke_style(stroke_style_properties, dashes, dashes_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1StrokeStyle::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_stroke_style(stroke_style_properties, dashes, dashes_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1StrokeStyle::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3858,10 +3858,10 @@ pub fn ID2D1Factory::create_drawing_state_block(self : ID2D1Factory, drawing_sta
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateDrawingStateBlock`.
 pub fn ID2D1Factory::create_drawing_state_block_checked(self : ID2D1Factory, drawing_state_description : UInt64, text_rendering_params : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_drawing_state_block(drawing_state_description, text_rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_drawing_state_block(drawing_state_description, text_rendering_params, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3875,10 +3875,10 @@ pub fn ID2D1Factory::create_wic_bitmap_render_target(self : ID2D1Factory, target
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateWicBitmapRenderTarget`.
 pub fn ID2D1Factory::create_wic_bitmap_render_target_checked(self : ID2D1Factory, target : UInt64, render_target_properties : UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_wic_bitmap_render_target(target, render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_wic_bitmap_render_target(target, render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3892,10 +3892,10 @@ pub fn ID2D1Factory::create_hwnd_render_target(self : ID2D1Factory, render_targe
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateHwndRenderTarget`.
 pub fn ID2D1Factory::create_hwnd_render_target_checked(self : ID2D1Factory, render_target_properties : UInt64, hwnd_render_target_properties : UInt64) -> ID2D1HwndRenderTarget raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_hwnd_render_target(render_target_properties, hwnd_render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1HwndRenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_hwnd_render_target(render_target_properties, hwnd_render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1HwndRenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3909,10 +3909,10 @@ pub fn ID2D1Factory::create_dxgi_surface_render_target(self : ID2D1Factory, dxgi
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateDxgiSurfaceRenderTarget`.
 pub fn ID2D1Factory::create_dxgi_surface_render_target_checked(self : ID2D1Factory, dxgi_surface : UInt64, render_target_properties : UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_dxgi_surface_render_target(dxgi_surface, render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_dxgi_surface_render_target(dxgi_surface, render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -3926,10 +3926,10 @@ pub fn ID2D1Factory::create_dc_render_target(self : ID2D1Factory, render_target_
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory::CreateDCRenderTarget`.
 pub fn ID2D1Factory::create_dc_render_target_checked(self : ID2D1Factory, render_target_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_dc_render_target(render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_dc_render_target(render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4113,10 +4113,10 @@ pub fn ID2D1Factory1::create_rectangle_geometry(self : ID2D1Factory1, rectangle 
 pub fn ID2D1Factory1::create_rectangle_geometry_checked(self : ID2D1Factory1, rectangle : D2D_RECT_F) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let w_in_0 = rectangle.to_bytes()
   defer @Win32Runtime.keep_alive(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rectangle_geometry(@Win32Runtime.bytes_ptr(w_in_0), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rectangle_geometry(@Win32Runtime.bytes_ptr(w_in_0), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4128,10 +4128,10 @@ pub fn ID2D1Factory1::create_rounded_rectangle_geometry(self : ID2D1Factory1, ro
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateRoundedRectangleGeometry`.
 pub fn ID2D1Factory1::create_rounded_rectangle_geometry_checked(self : ID2D1Factory1, rounded_rectangle : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_rounded_rectangle_geometry(rounded_rectangle, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_rounded_rectangle_geometry(rounded_rectangle, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4143,10 +4143,10 @@ pub fn ID2D1Factory1::create_ellipse_geometry(self : ID2D1Factory1, ellipse : UI
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateEllipseGeometry`.
 pub fn ID2D1Factory1::create_ellipse_geometry_checked(self : ID2D1Factory1, ellipse : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_ellipse_geometry(ellipse, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_ellipse_geometry(ellipse, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4158,10 +4158,10 @@ pub fn ID2D1Factory1::create_geometry_group(self : ID2D1Factory1, fill_mode : In
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateGeometryGroup`.
 pub fn ID2D1Factory1::create_geometry_group_checked(self : ID2D1Factory1, fill_mode : Int32, geometries : UInt64, geometries_count : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_geometry_group(fill_mode, geometries, geometries_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_geometry_group(fill_mode, geometries, geometries_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4174,10 +4174,10 @@ pub fn ID2D1Factory1::create_transformed_geometry(self : ID2D1Factory1, source_g
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateTransformedGeometry`.
 pub fn ID2D1Factory1::create_transformed_geometry_checked(self : ID2D1Factory1, source_geometry : ID2D1Geometry, transform : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(source_geometry.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_transformed_geometry(source_geometry.raw_ptr(), transform, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_transformed_geometry(source_geometry.raw_ptr(), transform, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4191,10 +4191,10 @@ pub fn ID2D1Factory1::create_path_geometry(self : ID2D1Factory1, path_geometry :
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreatePathGeometry`.
 pub fn ID2D1Factory1::create_path_geometry_checked(self : ID2D1Factory1) -> ID2D1PathGeometry raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_path_geometry(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1PathGeometry::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_path_geometry(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1PathGeometry::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4208,10 +4208,10 @@ pub fn ID2D1Factory1::create_stroke_style(self : ID2D1Factory1, stroke_style_pro
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateStrokeStyle`.
 pub fn ID2D1Factory1::create_stroke_style_checked(self : ID2D1Factory1, stroke_style_properties : UInt64, dashes : UInt64, dashes_count : UInt32) -> ID2D1StrokeStyle raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_stroke_style(stroke_style_properties, dashes, dashes_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1StrokeStyle::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_stroke_style(stroke_style_properties, dashes, dashes_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1StrokeStyle::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4225,10 +4225,10 @@ pub fn ID2D1Factory1::create_drawing_state_block(self : ID2D1Factory1, drawing_s
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateDrawingStateBlock`.
 pub fn ID2D1Factory1::create_drawing_state_block_checked(self : ID2D1Factory1, drawing_state_description : UInt64, text_rendering_params : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_drawing_state_block(drawing_state_description, text_rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_drawing_state_block(drawing_state_description, text_rendering_params, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4240,10 +4240,10 @@ pub fn ID2D1Factory1::create_wic_bitmap_render_target(self : ID2D1Factory1, targ
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateWicBitmapRenderTarget`.
 pub fn ID2D1Factory1::create_wic_bitmap_render_target_checked(self : ID2D1Factory1, target : UInt64, render_target_properties : UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_wic_bitmap_render_target(target, render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_wic_bitmap_render_target(target, render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4255,10 +4255,10 @@ pub fn ID2D1Factory1::create_hwnd_render_target(self : ID2D1Factory1, render_tar
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateHwndRenderTarget`.
 pub fn ID2D1Factory1::create_hwnd_render_target_checked(self : ID2D1Factory1, render_target_properties : UInt64, hwnd_render_target_properties : UInt64) -> ID2D1HwndRenderTarget raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_hwnd_render_target(render_target_properties, hwnd_render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1HwndRenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_hwnd_render_target(render_target_properties, hwnd_render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1HwndRenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4270,10 +4270,10 @@ pub fn ID2D1Factory1::create_dxgi_surface_render_target(self : ID2D1Factory1, dx
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateDxgiSurfaceRenderTarget`.
 pub fn ID2D1Factory1::create_dxgi_surface_render_target_checked(self : ID2D1Factory1, dxgi_surface : UInt64, render_target_properties : UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_dxgi_surface_render_target(dxgi_surface, render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_dxgi_surface_render_target(dxgi_surface, render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1RenderTarget::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4285,10 +4285,10 @@ pub fn ID2D1Factory1::create_dc_render_target(self : ID2D1Factory1, render_targe
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateDCRenderTarget`.
 pub fn ID2D1Factory1::create_dc_render_target_checked(self : ID2D1Factory1, render_target_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_dc_render_target(render_target_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_dc_render_target(render_target_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4302,10 +4302,10 @@ pub fn ID2D1Factory1::create_device(self : ID2D1Factory1, dxgi_device : UInt64, 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateDevice`.
 pub fn ID2D1Factory1::create_device_checked(self : ID2D1Factory1, dxgi_device : UInt64) -> ID2D1Device raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_device(dxgi_device, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Device::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_device(dxgi_device, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Device::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4319,10 +4319,10 @@ pub fn ID2D1Factory1::create_stroke_style_v18(self : ID2D1Factory1, stroke_style
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateStrokeStyle`.
 pub fn ID2D1Factory1::create_stroke_style_v18_checked(self : ID2D1Factory1, stroke_style_properties : UInt64, dashes : UInt64, dashes_count : UInt32) -> ID2D1StrokeStyle1 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_stroke_style_v18(stroke_style_properties, dashes, dashes_count, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1StrokeStyle1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_stroke_style_v18(stroke_style_properties, dashes, dashes_count, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1StrokeStyle1::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4336,10 +4336,10 @@ pub fn ID2D1Factory1::create_path_geometry_v19(self : ID2D1Factory1, path_geomet
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreatePathGeometry`.
 pub fn ID2D1Factory1::create_path_geometry_v19_checked(self : ID2D1Factory1) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_path_geometry_v19(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_path_geometry_v19(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4353,10 +4353,10 @@ pub fn ID2D1Factory1::create_drawing_state_block_v20(self : ID2D1Factory1, drawi
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateDrawingStateBlock`.
 pub fn ID2D1Factory1::create_drawing_state_block_v20_checked(self : ID2D1Factory1, drawing_state_description : UInt64, text_rendering_params : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_drawing_state_block_v20(drawing_state_description, text_rendering_params, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_drawing_state_block_v20(drawing_state_description, text_rendering_params, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4370,10 +4370,10 @@ pub fn ID2D1Factory1::create_gdi_metafile(self : ID2D1Factory1, metafile_stream 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::CreateGdiMetafile`.
 pub fn ID2D1Factory1::create_gdi_metafile_checked(self : ID2D1Factory1, metafile_stream : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gdi_metafile(metafile_stream, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gdi_metafile(metafile_stream, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4445,10 +4445,10 @@ pub fn ID2D1Factory1::get_effect_properties(self : ID2D1Factory1, effect_id : UI
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Factory1::GetEffectProperties`.
 pub fn ID2D1Factory1::get_effect_properties_checked(self : ID2D1Factory1, effect_id : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_effect_properties(effect_id, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_effect_properties(effect_id, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -4657,10 +4657,10 @@ pub fn ID2D1Geometry::stroke_contains_point(self : ID2D1Geometry, point : Bytes,
 /// Checked `HRESULT` wrapper for `ID2D1Geometry::StrokeContainsPoint`.
 pub fn ID2D1Geometry::stroke_contains_point_checked(self : ID2D1Geometry, point : D2D_POINT_2F, stroke_width : Float, stroke_style : ID2D1StrokeStyle, world_transform : UInt64, flattening_tolerance : Float) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(stroke_style.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.stroke_contains_point(point.to_bytes(), stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.stroke_contains_point(point.to_bytes(), stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4675,10 +4675,10 @@ pub fn ID2D1Geometry::fill_contains_point(self : ID2D1Geometry, point : Bytes, w
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Geometry::FillContainsPoint`.
 pub fn ID2D1Geometry::fill_contains_point_checked(self : ID2D1Geometry, point : D2D_POINT_2F, world_transform : UInt64, flattening_tolerance : Float) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.fill_contains_point(point.to_bytes(), world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.fill_contains_point(point.to_bytes(), world_transform, flattening_tolerance, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -4693,10 +4693,10 @@ pub fn ID2D1Geometry::compare_with_geometry(self : ID2D1Geometry, input_geometry
 /// Checked `HRESULT` wrapper for `ID2D1Geometry::CompareWithGeometry`.
 pub fn ID2D1Geometry::compare_with_geometry_checked(self : ID2D1Geometry, input_geometry : ID2D1Geometry, input_geometry_transform : UInt64, flattening_tolerance : Float) -> Int32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input_geometry.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_with_geometry(input_geometry.raw_ptr(), input_geometry_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_with_geometry(input_geometry.raw_ptr(), input_geometry_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -4770,10 +4770,10 @@ pub fn ID2D1Geometry::compute_area(self : ID2D1Geometry, world_transform : UInt6
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Geometry::ComputeArea`.
 pub fn ID2D1Geometry::compute_area_checked(self : ID2D1Geometry, world_transform : UInt64, flattening_tolerance : Float) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compute_area(world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compute_area(world_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -4787,10 +4787,10 @@ pub fn ID2D1Geometry::compute_length(self : ID2D1Geometry, world_transform : UIn
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1Geometry::ComputeLength`.
 pub fn ID2D1Geometry::compute_length_checked(self : ID2D1Geometry, world_transform : UInt64, flattening_tolerance : Float) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compute_length(world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compute_length(world_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -5650,10 +5650,10 @@ pub fn ID2D1HwndRenderTarget::create_bitmap(self : ID2D1HwndRenderTarget, size :
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateBitmap`.
 pub fn ID2D1HwndRenderTarget::create_bitmap_checked(self : ID2D1HwndRenderTarget, size : D2D_SIZE_U, src_data : UInt64, pitch : UInt32, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap(size.to_bytes(), src_data, pitch, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap(size.to_bytes(), src_data, pitch, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5665,10 +5665,10 @@ pub fn ID2D1HwndRenderTarget::create_bitmap_from_wic_bitmap(self : ID2D1HwndRend
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateBitmapFromWicBitmap`.
 pub fn ID2D1HwndRenderTarget::create_bitmap_from_wic_bitmap_checked(self : ID2D1HwndRenderTarget, wic_bitmap_source : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap(wic_bitmap_source, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap(wic_bitmap_source, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5680,10 +5680,10 @@ pub fn ID2D1HwndRenderTarget::create_shared_bitmap(self : ID2D1HwndRenderTarget,
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateSharedBitmap`.
 pub fn ID2D1HwndRenderTarget::create_shared_bitmap_checked(self : ID2D1HwndRenderTarget, riid : UInt64, data : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_shared_bitmap(riid, data, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_shared_bitmap(riid, data, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5696,10 +5696,10 @@ pub fn ID2D1HwndRenderTarget::create_bitmap_brush(self : ID2D1HwndRenderTarget, 
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateBitmapBrush`.
 pub fn ID2D1HwndRenderTarget::create_bitmap_brush_checked(self : ID2D1HwndRenderTarget, bitmap : ID2D1Bitmap, bitmap_brush_properties : UInt64, brush_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(bitmap.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_brush(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_brush(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5711,10 +5711,10 @@ pub fn ID2D1HwndRenderTarget::create_solid_color_brush(self : ID2D1HwndRenderTar
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateSolidColorBrush`.
 pub fn ID2D1HwndRenderTarget::create_solid_color_brush_checked(self : ID2D1HwndRenderTarget, color : UInt64, brush_properties : UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_solid_color_brush(color, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1SolidColorBrush::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_solid_color_brush(color, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1SolidColorBrush::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5726,10 +5726,10 @@ pub fn ID2D1HwndRenderTarget::create_gradient_stop_collection(self : ID2D1HwndRe
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateGradientStopCollection`.
 pub fn ID2D1HwndRenderTarget::create_gradient_stop_collection_checked(self : ID2D1HwndRenderTarget, gradient_stops : UInt64, gradient_stops_count : UInt32, color_interpolation_gamma : Int32, extend_mode : Int32) -> ID2D1GradientStopCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gradient_stop_collection(gradient_stops, gradient_stops_count, color_interpolation_gamma, extend_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1GradientStopCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gradient_stop_collection(gradient_stops, gradient_stops_count, color_interpolation_gamma, extend_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GradientStopCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5742,10 +5742,10 @@ pub fn ID2D1HwndRenderTarget::create_linear_gradient_brush(self : ID2D1HwndRende
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateLinearGradientBrush`.
 pub fn ID2D1HwndRenderTarget::create_linear_gradient_brush_checked(self : ID2D1HwndRenderTarget, linear_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(gradient_stop_collection.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_linear_gradient_brush(linear_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_linear_gradient_brush(linear_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5758,10 +5758,10 @@ pub fn ID2D1HwndRenderTarget::create_radial_gradient_brush(self : ID2D1HwndRende
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateRadialGradientBrush`.
 pub fn ID2D1HwndRenderTarget::create_radial_gradient_brush_checked(self : ID2D1HwndRenderTarget, radial_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(gradient_stop_collection.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_radial_gradient_brush(radial_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_radial_gradient_brush(radial_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5779,10 +5779,10 @@ pub fn ID2D1HwndRenderTarget::create_compatible_render_target_checked(self : ID2
   defer @Win32Runtime.keep_alive_opt(w_in_1)
   let w_in_2 = desired_format.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_2)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_compatible_render_target(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_2 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_compatible_render_target(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_2 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5796,10 +5796,10 @@ pub fn ID2D1HwndRenderTarget::create_layer(self : ID2D1HwndRenderTarget, size : 
 pub fn ID2D1HwndRenderTarget::create_layer_checked(self : ID2D1HwndRenderTarget, size? : D2D_SIZE_F) -> ID2D1Layer raise @Win32Runtime.Win32Failure {
   let w_in_0 = size.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_layer(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Layer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_layer(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Layer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -5811,10 +5811,10 @@ pub fn ID2D1HwndRenderTarget::create_mesh(self : ID2D1HwndRenderTarget, mesh : U
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1HwndRenderTarget::CreateMesh`.
 pub fn ID2D1HwndRenderTarget::create_mesh_checked(self : ID2D1HwndRenderTarget) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_mesh(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_mesh(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6657,10 +6657,10 @@ pub fn ID2D1PathGeometry::stroke_contains_point(self : ID2D1PathGeometry, point 
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::StrokeContainsPoint`.
 pub fn ID2D1PathGeometry::stroke_contains_point_checked(self : ID2D1PathGeometry, point : D2D_POINT_2F, stroke_width : Float, stroke_style : ID2D1StrokeStyle, world_transform : UInt64, flattening_tolerance : Float) -> Bool raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(stroke_style.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.stroke_contains_point(point.to_bytes(), stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.stroke_contains_point(point.to_bytes(), stroke_width, stroke_style.raw_ptr(), world_transform, flattening_tolerance, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6673,10 +6673,10 @@ pub fn ID2D1PathGeometry::fill_contains_point(self : ID2D1PathGeometry, point : 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::FillContainsPoint`.
 pub fn ID2D1PathGeometry::fill_contains_point_checked(self : ID2D1PathGeometry, point : D2D_POINT_2F, world_transform : UInt64, flattening_tolerance : Float) -> Bool raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.fill_contains_point(point.to_bytes(), world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  (@Win32Runtime.read_i32_le_fixed(w_out_0, 0) != 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.fill_contains_point(point.to_bytes(), world_transform, flattening_tolerance, w_out_0))
+  (@Win32Runtime.com_out_slot_read_i32(w_out_0) != 0)
 }
 
 ///|
@@ -6689,10 +6689,10 @@ pub fn ID2D1PathGeometry::compare_with_geometry(self : ID2D1PathGeometry, input_
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::CompareWithGeometry`.
 pub fn ID2D1PathGeometry::compare_with_geometry_checked(self : ID2D1PathGeometry, input_geometry : ID2D1Geometry, input_geometry_transform : UInt64, flattening_tolerance : Float) -> Int32 raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(input_geometry.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compare_with_geometry(input_geometry.raw_ptr(), input_geometry_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_i32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compare_with_geometry(input_geometry.raw_ptr(), input_geometry_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_i32(w_out_0)
 }
 
 ///|
@@ -6756,10 +6756,10 @@ pub fn ID2D1PathGeometry::compute_area(self : ID2D1PathGeometry, world_transform
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::ComputeArea`.
 pub fn ID2D1PathGeometry::compute_area_checked(self : ID2D1PathGeometry, world_transform : UInt64, flattening_tolerance : Float) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compute_area(world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compute_area(world_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -6771,10 +6771,10 @@ pub fn ID2D1PathGeometry::compute_length(self : ID2D1PathGeometry, world_transfo
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::ComputeLength`.
 pub fn ID2D1PathGeometry::compute_length_checked(self : ID2D1PathGeometry, world_transform : UInt64, flattening_tolerance : Float) -> Float raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.compute_length(world_transform, flattening_tolerance, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_f32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.compute_length(world_transform, flattening_tolerance, w_out_0))
+  @Win32Runtime.com_out_slot_read_f32(w_out_0)
 }
 
 ///|
@@ -6819,10 +6819,10 @@ pub fn ID2D1PathGeometry::open(self : ID2D1PathGeometry, geometry_sink : UInt64)
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::Open`.
 pub fn ID2D1PathGeometry::open_checked(self : ID2D1PathGeometry) -> ID2D1GeometrySink raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.open(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1GeometrySink::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.open(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GeometrySink::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -6851,10 +6851,10 @@ pub fn ID2D1PathGeometry::get_segment_count(self : ID2D1PathGeometry, count : UI
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::GetSegmentCount`.
 pub fn ID2D1PathGeometry::get_segment_count_checked(self : ID2D1PathGeometry) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_segment_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_segment_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -6868,10 +6868,10 @@ pub fn ID2D1PathGeometry::get_figure_count(self : ID2D1PathGeometry, count : UIn
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1PathGeometry::GetFigureCount`.
 pub fn ID2D1PathGeometry::get_figure_count_checked(self : ID2D1PathGeometry) -> UInt32 raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.get_figure_count(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  @Win32Runtime.read_u32_le_fixed(w_out_0, 0)
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.get_figure_count(w_out_0))
+  @Win32Runtime.com_out_slot_read_u32(w_out_0)
 }
 
 ///|
@@ -7044,10 +7044,10 @@ pub fn ID2D1RenderTarget::create_bitmap(self : ID2D1RenderTarget, size : Bytes, 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateBitmap`.
 pub fn ID2D1RenderTarget::create_bitmap_checked(self : ID2D1RenderTarget, size : D2D_SIZE_U, src_data : UInt64, pitch : UInt32, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap(size.to_bytes(), src_data, pitch, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap(size.to_bytes(), src_data, pitch, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7061,10 +7061,10 @@ pub fn ID2D1RenderTarget::create_bitmap_from_wic_bitmap(self : ID2D1RenderTarget
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateBitmapFromWicBitmap`.
 pub fn ID2D1RenderTarget::create_bitmap_from_wic_bitmap_checked(self : ID2D1RenderTarget, wic_bitmap_source : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap(wic_bitmap_source, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_from_wic_bitmap(wic_bitmap_source, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7078,10 +7078,10 @@ pub fn ID2D1RenderTarget::create_shared_bitmap(self : ID2D1RenderTarget, riid : 
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateSharedBitmap`.
 pub fn ID2D1RenderTarget::create_shared_bitmap_checked(self : ID2D1RenderTarget, riid : UInt64, data : UInt64, bitmap_properties : UInt64) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_shared_bitmap(riid, data, bitmap_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_shared_bitmap(riid, data, bitmap_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Bitmap::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7096,10 +7096,10 @@ pub fn ID2D1RenderTarget::create_bitmap_brush(self : ID2D1RenderTarget, bitmap :
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateBitmapBrush`.
 pub fn ID2D1RenderTarget::create_bitmap_brush_checked(self : ID2D1RenderTarget, bitmap : ID2D1Bitmap, bitmap_brush_properties : UInt64, brush_properties : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(bitmap.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_bitmap_brush(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_bitmap_brush(bitmap.raw_ptr(), bitmap_brush_properties, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7113,10 +7113,10 @@ pub fn ID2D1RenderTarget::create_solid_color_brush(self : ID2D1RenderTarget, col
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateSolidColorBrush`.
 pub fn ID2D1RenderTarget::create_solid_color_brush_checked(self : ID2D1RenderTarget, color : UInt64, brush_properties : UInt64) -> ID2D1SolidColorBrush raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_solid_color_brush(color, brush_properties, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1SolidColorBrush::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_solid_color_brush(color, brush_properties, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1SolidColorBrush::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7130,10 +7130,10 @@ pub fn ID2D1RenderTarget::create_gradient_stop_collection(self : ID2D1RenderTarg
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateGradientStopCollection`.
 pub fn ID2D1RenderTarget::create_gradient_stop_collection_checked(self : ID2D1RenderTarget, gradient_stops : UInt64, gradient_stops_count : UInt32, color_interpolation_gamma : Int32, extend_mode : Int32) -> ID2D1GradientStopCollection raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_gradient_stop_collection(gradient_stops, gradient_stops_count, color_interpolation_gamma, extend_mode, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1GradientStopCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_gradient_stop_collection(gradient_stops, gradient_stops_count, color_interpolation_gamma, extend_mode, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1GradientStopCollection::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7148,10 +7148,10 @@ pub fn ID2D1RenderTarget::create_linear_gradient_brush(self : ID2D1RenderTarget,
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateLinearGradientBrush`.
 pub fn ID2D1RenderTarget::create_linear_gradient_brush_checked(self : ID2D1RenderTarget, linear_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(gradient_stop_collection.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_linear_gradient_brush(linear_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_linear_gradient_brush(linear_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7166,10 +7166,10 @@ pub fn ID2D1RenderTarget::create_radial_gradient_brush(self : ID2D1RenderTarget,
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateRadialGradientBrush`.
 pub fn ID2D1RenderTarget::create_radial_gradient_brush_checked(self : ID2D1RenderTarget, radial_gradient_brush_properties : UInt64, brush_properties : UInt64, gradient_stop_collection : ID2D1GradientStopCollection) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   defer @Win32Runtime.keep_alive_com(gradient_stop_collection.as_com_ptr())
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_radial_gradient_brush(radial_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_radial_gradient_brush(radial_gradient_brush_properties, brush_properties, gradient_stop_collection.raw_ptr(), w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7189,10 +7189,10 @@ pub fn ID2D1RenderTarget::create_compatible_render_target_checked(self : ID2D1Re
   defer @Win32Runtime.keep_alive_opt(w_in_1)
   let w_in_2 = desired_format.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_2)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_compatible_render_target(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_2 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, options, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_compatible_render_target(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_1 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, match w_in_2 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, options, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7208,10 +7208,10 @@ pub fn ID2D1RenderTarget::create_layer(self : ID2D1RenderTarget, size : UInt64, 
 pub fn ID2D1RenderTarget::create_layer_checked(self : ID2D1RenderTarget, size? : D2D_SIZE_F) -> ID2D1Layer raise @Win32Runtime.Win32Failure {
   let w_in_0 = size.map(v => v.to_bytes())
   defer @Win32Runtime.keep_alive_opt(w_in_0)
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_layer(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, @Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => ID2D1Layer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_layer(match w_in_0 { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }, w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => ID2D1Layer::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|
@@ -7225,10 +7225,10 @@ pub fn ID2D1RenderTarget::create_mesh(self : ID2D1RenderTarget, mesh : UInt64) -
 ///|
 /// Checked `HRESULT` wrapper for `ID2D1RenderTarget::CreateMesh`.
 pub fn ID2D1RenderTarget::create_mesh_checked(self : ID2D1RenderTarget) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
-  let w_out_0 = FixedArray::make(8, b'\x00')
-  defer @Win32Runtime.keep_alive_fixed(w_out_0)
-  @Win32Runtime.check_hresult(self.create_mesh(@Win32Runtime.fixed_bytes_ptr(w_out_0)))
-  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(w_out_0, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
+  let w_out_0 = @Win32Runtime.com_out_slot_alloc()
+  defer @Win32Runtime.com_out_slot_free(w_out_0)
+  @Win32Runtime.check_hresult(self.create_mesh(w_out_0))
+  match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(w_out_0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }
 }
 
 ///|

@@ -674,32 +674,37 @@ fn emit_com_checked_method(
     match com_checked_out_kind(p, nt, iface_names, emitted_structs) {
       Some((oty, okind, osz)) => {
         let b = "w_out_\{outs.length()}"
-        pre.push("let \{b} = FixedArray::make(\{osz}, b'\\x00')")
-        pre.push("defer @Win32Runtime.keep_alive_fixed(\{b})")
-        call_args.push("@Win32Runtime.fixed_bytes_ptr(\{b})")
-        let dec = if okind.has_prefix("iface:") {
-          let cls = okind[6:].to_owned()
-          "match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(\{b}, 0)) { Some(p) => \{cls}::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }"
-        } else if okind == "comptr" {
-          "match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le_fixed(\{b}, 0)) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }"
-        } else if okind.has_prefix("struct:") {
+        if okind.has_prefix("struct:") {
           let sn = okind[7:].to_owned()
-          "\{sn}::from_fixed(\{b})"
+          pre.push("let \{b} = FixedArray::make(\{osz}, b'\\x00')")
+          pre.push("defer @Win32Runtime.keep_alive_fixed(\{b})")
+          call_args.push("@Win32Runtime.fixed_bytes_ptr(\{b})")
+          outs.push((oty, "\{sn}::from_fixed(\{b})"))
         } else {
-          match okind {
-            "u32" => "@Win32Runtime.read_u32_le_fixed(\{b}, 0)"
-            "i32" => "@Win32Runtime.read_i32_le_fixed(\{b}, 0)"
-            "bool" => "(@Win32Runtime.read_i32_le_fixed(\{b}, 0) != 0)"
-            "u64" => "@Win32Runtime.read_u64_le_fixed(\{b}, 0)"
-            "i64" => "@Win32Runtime.read_i64_le_fixed(\{b}, 0)"
-            "f32" => "@Win32Runtime.read_f32_le_fixed(\{b}, 0)"
-            "f64" => "@Win32Runtime.read_f64_le_fixed(\{b}, 0)"
-            "u16" => "@Win32Runtime.read_u16_le_fixed(\{b}, 0)"
-            "i16" => "Int16::from_int(@Win32Runtime.read_i16_le_fixed(\{b}, 0))"
-            _ => "@Win32Runtime.read_u64_le_fixed(\{b}, 0)"
+          pre.push("let \{b} = @Win32Runtime.com_out_slot_alloc()")
+          pre.push("defer @Win32Runtime.com_out_slot_free(\{b})")
+          call_args.push(b)
+          let dec = if okind.has_prefix("iface:") {
+            let cls = okind[6:].to_owned()
+            "match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(\{b})) { Some(p) => \{cls}::from_com_ptr(p); None => @Win32Runtime.raise_hresult(0x80004003) }"
+          } else if okind == "comptr" {
+            "match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.com_out_slot_read_u64(\{b})) { Some(p) => p; None => @Win32Runtime.raise_hresult(0x80004003) }"
+          } else {
+            match okind {
+              "u32" => "@Win32Runtime.com_out_slot_read_u32(\{b})"
+              "i32" => "@Win32Runtime.com_out_slot_read_i32(\{b})"
+              "bool" => "(@Win32Runtime.com_out_slot_read_i32(\{b}) != 0)"
+              "u64" => "@Win32Runtime.com_out_slot_read_u64(\{b})"
+              "i64" => "@Win32Runtime.com_out_slot_read_i64(\{b})"
+              "f32" => "@Win32Runtime.com_out_slot_read_f32(\{b})"
+              "f64" => "@Win32Runtime.com_out_slot_read_f64(\{b})"
+              "u16" => "@Win32Runtime.com_out_slot_read_u16(\{b})"
+              "i16" => "@Win32Runtime.com_out_slot_read_i16(\{b})"
+              _ => "@Win32Runtime.com_out_slot_read_u64(\{b})"
+            }
           }
+          outs.push((oty, dec))
         }
-        outs.push((oty, dec))
         continue
       }
       None => ()
