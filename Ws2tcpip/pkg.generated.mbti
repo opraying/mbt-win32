@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Ws2tcpip"
+
+// Values
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int32 = 1
+
+pub const LEN_SOCKADDR_sa_data : Int32 = 14
+
+pub const OFF_ADDRINFOA_ai_addr : Int32 = 32
+
+pub const OFF_ADDRINFOA_ai_addrlen : Int32 = 16
+
+pub const OFF_ADDRINFOA_ai_canonname : Int32 = 24
+
+pub const OFF_ADDRINFOA_ai_family : Int32 = 4
+
+pub const OFF_ADDRINFOA_ai_flags : Int32 = 0
+
+pub const OFF_ADDRINFOA_ai_next : Int32 = 40
+
+pub const OFF_ADDRINFOA_ai_protocol : Int32 = 12
+
+pub const OFF_ADDRINFOA_ai_socktype : Int32 = 8
+
+pub const OFF_ADDRINFOW_ai_addr : Int32 = 32
+
+pub const OFF_ADDRINFOW_ai_addrlen : Int32 = 16
+
+pub const OFF_ADDRINFOW_ai_canonname : Int32 = 24
+
+pub const OFF_ADDRINFOW_ai_family : Int32 = 4
+
+pub const OFF_ADDRINFOW_ai_flags : Int32 = 0
+
+pub const OFF_ADDRINFOW_ai_next : Int32 = 40
+
+pub const OFF_ADDRINFOW_ai_protocol : Int32 = 12
+
+pub const OFF_ADDRINFOW_ai_socktype : Int32 = 8
+
+pub const OFF_SOCKADDR_sa_data : Int32 = 2
+
+pub const OFF_SOCKADDR_sa_family : Int32 = 0
+
+pub const SIZEOF_ADDRINFOA : Int32 = 48
+
+pub const SIZEOF_ADDRINFOW : Int32 = 48
+
+pub const SIZEOF_SOCKADDR : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Ws2tcpip"
+
+pub fn get_addr_info(node_name? : String, service_name? : String, hints? : UInt64) -> (Int32, UInt64)
+
+pub fn getaddrinfo(node_name? : String, service_name? : String, hints? : UInt64) -> (Int32, UInt64)
+
+pub fn inet_pton(Int32, String, UInt64) -> Int32
+
+pub fn inet_pton_w(Int32, String, UInt64) -> Int32
+
+pub fn try_get_addr_info_w(UInt64, UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_get_name_info_w(Bytes, Int32, UInt64, UInt32, UInt64, UInt32, Int32) -> Result[Unit, Int32]
+
+pub fn try_getaddrinfo(UInt64, UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_inet_ntop(Int32, UInt64, UInt64, UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_inet_ntop_w(Int32, UInt64, UInt64, UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_inet_pton(Int32, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn try_inet_pton_w(Int32, UInt64, UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

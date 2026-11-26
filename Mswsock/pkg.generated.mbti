@@ -1,0 +1,142 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Mswsock"
+
+// Values
+pub const ELEM_SIZE_SOCKADDR_sa_data : Int32 = 1
+
+pub const LEN_SOCKADDR_sa_data : Int32 = 14
+
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_SERVICE_ASYNC_INFO_hAsyncTaskHandle : Int32 = 16
+
+pub const OFF_SERVICE_ASYNC_INFO_lParam : Int32 = 8
+
+pub const OFF_SERVICE_ASYNC_INFO_lpServiceCallbackProc : Int32 = 0
+
+pub const OFF_SERVICE_INFOA_ServiceSpecificInfo : Int32 = 64
+
+pub const OFF_SERVICE_INFOA_dwDisplayHint : Int32 = 32
+
+pub const OFF_SERVICE_INFOA_dwTime : Int32 = 40
+
+pub const OFF_SERVICE_INFOA_dwVersion : Int32 = 36
+
+pub const OFF_SERVICE_INFOA_lpComment : Int32 = 16
+
+pub const OFF_SERVICE_INFOA_lpLocale : Int32 = 24
+
+pub const OFF_SERVICE_INFOA_lpMachineName : Int32 = 48
+
+pub const OFF_SERVICE_INFOA_lpServiceAddress : Int32 = 56
+
+pub const OFF_SERVICE_INFOA_lpServiceName : Int32 = 8
+
+pub const OFF_SERVICE_INFOA_lpServiceType : Int32 = 0
+
+pub const OFF_SERVICE_INFOW_ServiceSpecificInfo : Int32 = 64
+
+pub const OFF_SERVICE_INFOW_dwDisplayHint : Int32 = 32
+
+pub const OFF_SERVICE_INFOW_dwTime : Int32 = 40
+
+pub const OFF_SERVICE_INFOW_dwVersion : Int32 = 36
+
+pub const OFF_SERVICE_INFOW_lpComment : Int32 = 16
+
+pub const OFF_SERVICE_INFOW_lpLocale : Int32 = 24
+
+pub const OFF_SERVICE_INFOW_lpMachineName : Int32 = 48
+
+pub const OFF_SERVICE_INFOW_lpServiceAddress : Int32 = 56
+
+pub const OFF_SERVICE_INFOW_lpServiceName : Int32 = 8
+
+pub const OFF_SERVICE_INFOW_lpServiceType : Int32 = 0
+
+pub const OFF_SOCKADDR_sa_data : Int32 = 2
+
+pub const OFF_SOCKADDR_sa_family : Int32 = 0
+
+pub const OFF_TRANSMIT_FILE_BUFFERS_Head : Int32 = 0
+
+pub const OFF_TRANSMIT_FILE_BUFFERS_HeadLength : Int32 = 8
+
+pub const OFF_TRANSMIT_FILE_BUFFERS_Tail : Int32 = 16
+
+pub const OFF_TRANSMIT_FILE_BUFFERS_TailLength : Int32 = 24
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_SERVICE_ASYNC_INFO : Int32 = 24
+
+pub const SIZEOF_SERVICE_INFOA : Int32 = 80
+
+pub const SIZEOF_SERVICE_INFOW : Int32 = 80
+
+pub const SIZEOF_SOCKADDR : Int32 = 16
+
+pub const SIZEOF_TRANSMIT_FILE_BUFFERS : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Mswsock"
+
+pub fn accept_ex(UInt64, UInt64, UInt64, UInt32, UInt32, UInt32, UInt64) -> UInt32?
+
+pub fn accept_ex_sockaddrs(UInt64, UInt32, UInt32, UInt32, Bytes, Bytes, Bytes, Bytes) -> Unit
+
+pub fn get_address_by_name(UInt32, Bytes, UInt32, FixedArray[Byte], Bytes, Bytes, service_name? : String, lpi_protocols? : UInt64, service_async_info? : UInt64, alias_buffer? : FixedArray[Byte]) -> Int32
+
+pub fn get_service(UInt32, Bytes, String, UInt32, FixedArray[Byte], Bytes, service_async_info? : UInt64) -> Int32
+
+pub fn get_type_by_name(String, Bytes) -> Int32
+
+#deprecated
+pub fn try_accept_ex(UInt64, UInt64, UInt64, UInt32, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_enum_protocols_a(UInt64, UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_enum_protocols_w(UInt64, UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_get_address_by_name_a(UInt32, Bytes, UInt64, UInt64, UInt32, UInt64, UInt64, Bytes, UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_get_address_by_name_w(UInt32, Bytes, UInt64, UInt64, UInt32, UInt64, UInt64, Bytes, UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_get_name_by_type_a(Bytes, UInt64, UInt32) -> Result[Int32, UInt32]
+
+pub fn try_get_name_by_type_w(Bytes, UInt64, UInt32) -> Result[Int32, UInt32]
+
+pub fn try_get_service_a(UInt32, Bytes, UInt64, UInt32, UInt64, Bytes, UInt64) -> Result[Int32, UInt32]
+
+pub fn try_get_service_w(UInt32, Bytes, UInt64, UInt32, UInt64, Bytes, UInt64) -> Result[Int32, UInt32]
+
+pub fn try_get_type_by_name_a(UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_get_type_by_name_w(UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_set_service_a(UInt32, UInt32, UInt32, Bytes, UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_set_service_w(UInt32, UInt32, UInt32, Bytes, UInt64, Bytes) -> Result[Int32, UInt32]
+
+pub fn try_transmit_file(UInt64, UInt64, UInt32, UInt32, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_wsa_recv_ex(UInt64, UInt64, Int32, Bytes) -> Result[Int32, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

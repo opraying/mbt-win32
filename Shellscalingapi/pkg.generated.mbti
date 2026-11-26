@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Shellscalingapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Shellscalingapi"
+
+pub fn dpi_for_monitor(UInt64, Int32, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn dpi_for_shell_ui_component(Int32) -> UInt32
+
+pub fn dpi_for_system() -> UInt32
+
+pub fn dpi_for_window(UInt64) -> UInt32
+
+pub fn process_dpi_awareness(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn scale_factor_for_device(Int32) -> Int32
+
+pub fn scale_factor_for_monitor(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn system_dpi_for_process(UInt64) -> UInt32
+
+pub fn thread_dpi_awareness_context() -> UInt64
+
+pub fn try_register_scale_change_event(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_register_scale_change_notifications(Int32, UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_revoke_scale_change_notifications(Int32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_set_process_dpi_awareness_context(UInt64) -> Result[Unit, Int32]
+
+pub fn try_set_thread_dpi_awareness_context(UInt64) -> UInt64
+
+pub fn try_unregister_scale_change_event(UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

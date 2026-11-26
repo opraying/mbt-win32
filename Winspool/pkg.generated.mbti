@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winspool"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_PRINTER_DEFAULTSA_DesiredAccess : Int32 = 16
+
+pub const OFF_PRINTER_DEFAULTSA_pDatatype : Int32 = 0
+
+pub const OFF_PRINTER_DEFAULTSA_pDevMode : Int32 = 8
+
+pub const OFF_PRINTER_DEFAULTSW_DesiredAccess : Int32 = 16
+
+pub const OFF_PRINTER_DEFAULTSW_pDatatype : Int32 = 0
+
+pub const OFF_PRINTER_DEFAULTSW_pDevMode : Int32 = 8
+
+pub const SIZEOF_PRINTER_DEFAULTSA : Int32 = 24
+
+pub const SIZEOF_PRINTER_DEFAULTSW : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Winspool"
+
+pub fn close_printer(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn enum_printers(UInt32, UInt32, flags? : UInt32, name? : String, printer_enum? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn get_default_printer(Bytes, buffer? : FixedArray[Byte]) -> Bool
+
+pub fn open_printer(printer_name? : String, default? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn read_printer(UInt64, FixedArray[Byte], UInt32) -> UInt32?
+
+pub fn try_abort_printer(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_close_printer(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_end_doc_printer(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_end_page_printer(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_enum_printers_w(UInt32, Bytes, UInt32, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_default_printer_a(Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_default_printer_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_open_printer_a(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_open_printer_w(Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_read_printer(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_start_page_printer(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_write_printer(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn write_printer(UInt64, UInt64, UInt32) -> UInt32?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

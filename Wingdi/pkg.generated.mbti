@@ -1,0 +1,485 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Wingdi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ANSI_CHARSET : UInt32 = 0
+
+pub const ANSI_FIXED_FONT : Int32 = 11
+
+pub const ANSI_VAR_FONT : Int32 = 12
+
+pub const ANTIALIASED_QUALITY : UInt32 = 4
+
+pub const ARABIC_CHARSET : UInt32 = 178
+
+pub const BALTIC_CHARSET : UInt32 = 186
+
+pub const BI_BITFIELDS : UInt32 = 3
+
+pub const BI_JPEG : UInt32 = 4
+
+pub const BI_PNG : UInt32 = 5
+
+pub const BI_RGB : UInt32 = 0
+
+pub const BI_RLE4 : UInt32 = 2
+
+pub const BI_RLE8 : UInt32 = 1
+
+pub const BLACKNESS : UInt32 = 66
+
+pub const BLACK_BRUSH : Int32 = 4
+
+pub const BLACK_PEN : Int32 = 7
+
+pub const CAPTUREBLT : UInt32 = 1073741824
+
+pub const CHINESEBIG5_CHARSET : UInt32 = 136
+
+pub const CLEARTYPE_QUALITY : UInt32 = 5
+
+pub const CLIP_CHARACTER_PRECIS : UInt32 = 1
+
+pub const CLIP_DEFAULT_PRECIS : UInt32 = 0
+
+pub const CLIP_DFA_DISABLE : UInt32 = 64
+
+pub const CLIP_DFA_OVERRIDE : UInt32 = 64
+
+pub const CLIP_EMBEDDED : UInt32 = 128
+
+pub const CLIP_LH_ANGLES : UInt32 = 16
+
+pub const CLIP_MASK : UInt32 = 15
+
+pub const CLIP_STROKE_PRECIS : UInt32 = 2
+
+pub const CLIP_TT_ALWAYS : UInt32 = 32
+
+pub const DC_BRUSH : Int32 = 18
+
+pub const DC_PEN : Int32 = 19
+
+pub const DEFAULT_CHARSET : UInt32 = 1
+
+pub const DEFAULT_GUI_FONT : Int32 = 17
+
+pub const DEFAULT_PALETTE : Int32 = 15
+
+pub const DEFAULT_QUALITY : UInt32 = 0
+
+pub const DEVICE_DEFAULT_FONT : Int32 = 14
+
+pub const DIB_PAL_COLORS : UInt32 = 1
+
+pub const DIB_RGB_COLORS : UInt32 = 0
+
+pub const DKGRAY_BRUSH : Int32 = 3
+
+pub const DRAFT_QUALITY : UInt32 = 1
+
+pub const DSTINVERT : UInt32 = 5570569
+
+pub const EASTEUROPE_CHARSET : UInt32 = 238
+
+pub const ELEM_SIZE_BITMAPINFO_bmiColors : Int32 = 4
+
+pub const ELEM_SIZE_DEVMODEW_dmDeviceName : Int32 = 2
+
+pub const ELEM_SIZE_DEVMODEW_dmFormName : Int32 = 2
+
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int32 = 2
+
+pub const GB2312_CHARSET : UInt32 = 134
+
+pub const GRAY_BRUSH : Int32 = 2
+
+pub const GREEK_CHARSET : UInt32 = 161
+
+pub const HANGEUL_CHARSET : UInt32 = 129
+
+pub const HANGUL_CHARSET : UInt32 = 129
+
+pub const HEBREW_CHARSET : UInt32 = 177
+
+pub const HOLLOW_BRUSH : Int32 = 5
+
+pub const JOHAB_CHARSET : UInt32 = 130
+
+pub const LEN_BITMAPINFO_bmiColors : Int32 = 1
+
+pub const LEN_DEVMODEW_dmDeviceName : Int32 = 32
+
+pub const LEN_DEVMODEW_dmFormName : Int32 = 32
+
+pub const LEN_LOGFONTW_lfFaceName : Int32 = 32
+
+pub const LTGRAY_BRUSH : Int32 = 1
+
+pub const MAC_CHARSET : UInt32 = 77
+
+pub const MERGECOPY : UInt32 = 12583114
+
+pub const MERGEPAINT : UInt32 = 12255782
+
+pub const NOMIRRORBITMAP : UInt32 = 2147483648
+
+pub const NONANTIALIASED_QUALITY : UInt32 = 3
+
+pub const NOTSRCCOPY : UInt32 = 3342344
+
+pub const NOTSRCERASE : UInt32 = 1114278
+
+pub const NULL_BRUSH : Int32 = 5
+
+pub const NULL_PEN : Int32 = 8
+
+pub const OEM_CHARSET : UInt32 = 255
+
+pub const OEM_FIXED_FONT : Int32 = 10
+
+pub const OFF_BITMAPINFO_bmiColors : Int32 = 40
+
+pub const OFF_BITMAPINFO_bmiHeader : Int32 = 0
+
+pub const OFF_DEVMODEW_Anonymous1 : Int32 = 76
+
+pub const OFF_DEVMODEW_Anonymous2 : Int32 = 180
+
+pub const OFF_DEVMODEW_dmBitsPerPel : Int32 = 168
+
+pub const OFF_DEVMODEW_dmCollate : Int32 = 100
+
+pub const OFF_DEVMODEW_dmColor : Int32 = 92
+
+pub const OFF_DEVMODEW_dmCopies : Int32 = 86
+
+pub const OFF_DEVMODEW_dmDefaultSource : Int32 = 88
+
+pub const OFF_DEVMODEW_dmDeviceName : Int32 = 0
+
+pub const OFF_DEVMODEW_dmDisplayFixedOutput : Int32 = 88
+
+pub const OFF_DEVMODEW_dmDisplayFlags : Int32 = 180
+
+pub const OFF_DEVMODEW_dmDisplayFrequency : Int32 = 184
+
+pub const OFF_DEVMODEW_dmDisplayOrientation : Int32 = 84
+
+pub const OFF_DEVMODEW_dmDitherType : Int32 = 200
+
+pub const OFF_DEVMODEW_dmDriverExtra : Int32 = 70
+
+pub const OFF_DEVMODEW_dmDriverVersion : Int32 = 66
+
+pub const OFF_DEVMODEW_dmDuplex : Int32 = 94
+
+pub const OFF_DEVMODEW_dmFields : Int32 = 72
+
+pub const OFF_DEVMODEW_dmFormName : Int32 = 102
+
+pub const OFF_DEVMODEW_dmICMIntent : Int32 = 192
+
+pub const OFF_DEVMODEW_dmICMMethod : Int32 = 188
+
+pub const OFF_DEVMODEW_dmLogPixels : Int32 = 166
+
+pub const OFF_DEVMODEW_dmMediaType : Int32 = 196
+
+pub const OFF_DEVMODEW_dmNup : Int32 = 180
+
+pub const OFF_DEVMODEW_dmOrientation : Int32 = 76
+
+pub const OFF_DEVMODEW_dmPanningHeight : Int32 = 216
+
+pub const OFF_DEVMODEW_dmPanningWidth : Int32 = 212
+
+pub const OFF_DEVMODEW_dmPaperLength : Int32 = 80
+
+pub const OFF_DEVMODEW_dmPaperSize : Int32 = 78
+
+pub const OFF_DEVMODEW_dmPaperWidth : Int32 = 82
+
+pub const OFF_DEVMODEW_dmPelsHeight : Int32 = 176
+
+pub const OFF_DEVMODEW_dmPelsWidth : Int32 = 172
+
+pub const OFF_DEVMODEW_dmPosition : Int32 = 76
+
+pub const OFF_DEVMODEW_dmPrintQuality : Int32 = 90
+
+pub const OFF_DEVMODEW_dmReserved1 : Int32 = 204
+
+pub const OFF_DEVMODEW_dmReserved2 : Int32 = 208
+
+pub const OFF_DEVMODEW_dmScale : Int32 = 84
+
+pub const OFF_DEVMODEW_dmSize : Int32 = 68
+
+pub const OFF_DEVMODEW_dmSpecVersion : Int32 = 64
+
+pub const OFF_DEVMODEW_dmTTOption : Int32 = 98
+
+pub const OFF_DEVMODEW_dmYResolution : Int32 = 96
+
+pub const OFF_DOCINFOW_cbSize : Int32 = 0
+
+pub const OFF_DOCINFOW_fwType : Int32 = 32
+
+pub const OFF_DOCINFOW_lpszDatatype : Int32 = 24
+
+pub const OFF_DOCINFOW_lpszDocName : Int32 = 8
+
+pub const OFF_DOCINFOW_lpszOutput : Int32 = 16
+
+pub const OFF_LOGFONTW_lfCharSet : Int32 = 23
+
+pub const OFF_LOGFONTW_lfClipPrecision : Int32 = 25
+
+pub const OFF_LOGFONTW_lfEscapement : Int32 = 8
+
+pub const OFF_LOGFONTW_lfFaceName : Int32 = 28
+
+pub const OFF_LOGFONTW_lfHeight : Int32 = 0
+
+pub const OFF_LOGFONTW_lfItalic : Int32 = 20
+
+pub const OFF_LOGFONTW_lfOrientation : Int32 = 12
+
+pub const OFF_LOGFONTW_lfOutPrecision : Int32 = 24
+
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int32 = 27
+
+pub const OFF_LOGFONTW_lfQuality : Int32 = 26
+
+pub const OFF_LOGFONTW_lfStrikeOut : Int32 = 22
+
+pub const OFF_LOGFONTW_lfUnderline : Int32 = 21
+
+pub const OFF_LOGFONTW_lfWeight : Int32 = 16
+
+pub const OFF_LOGFONTW_lfWidth : Int32 = 4
+
+pub const OFF_POINT_x : Int32 = 0
+
+pub const OFF_POINT_y : Int32 = 4
+
+pub const OFF_SIZE_cx : Int32 = 0
+
+pub const OFF_SIZE_cy : Int32 = 4
+
+pub const OPAQUE : UInt32 = 2
+
+pub const OUT_CHARACTER_PRECIS : UInt32 = 2
+
+pub const OUT_DEFAULT_PRECIS : UInt32 = 0
+
+pub const OUT_DEVICE_PRECIS : UInt32 = 5
+
+pub const OUT_OUTLINE_PRECIS : UInt32 = 8
+
+pub const OUT_PS_ONLY_PRECIS : UInt32 = 10
+
+pub const OUT_RASTER_PRECIS : UInt32 = 6
+
+pub const OUT_SCREEN_OUTLINE_PRECIS : UInt32 = 9
+
+pub const OUT_STRING_PRECIS : UInt32 = 1
+
+pub const OUT_STROKE_PRECIS : UInt32 = 3
+
+pub const OUT_TT_ONLY_PRECIS : UInt32 = 7
+
+pub const OUT_TT_PRECIS : UInt32 = 4
+
+pub const PATCOPY : UInt32 = 15728673
+
+pub const PATINVERT : UInt32 = 5898313
+
+pub const PATPAINT : UInt32 = 16452105
+
+pub const PROOF_QUALITY : UInt32 = 2
+
+pub const PS_ALTERNATE : Int32 = 8
+
+pub const PS_COSMETIC : Int32 = 0
+
+pub const PS_DASH : Int32 = 1
+
+pub const PS_DASHDOT : Int32 = 3
+
+pub const PS_DASHDOTDOT : Int32 = 4
+
+pub const PS_DOT : Int32 = 2
+
+pub const PS_ENDCAP_FLAT : Int32 = 512
+
+pub const PS_ENDCAP_MASK : Int32 = 3840
+
+pub const PS_ENDCAP_ROUND : Int32 = 0
+
+pub const PS_ENDCAP_SQUARE : Int32 = 256
+
+pub const PS_GEOMETRIC : Int32 = 65536
+
+pub const PS_INSIDEFRAME : Int32 = 6
+
+pub const PS_JOIN_BEVEL : Int32 = 4096
+
+pub const PS_JOIN_MASK : Int32 = 61440
+
+pub const PS_JOIN_MITER : Int32 = 8192
+
+pub const PS_JOIN_ROUND : Int32 = 0
+
+pub const PS_NULL : Int32 = 5
+
+pub const PS_SOLID : Int32 = 0
+
+pub const PS_STYLE_MASK : Int32 = 15
+
+pub const PS_TYPE_MASK : Int32 = 983040
+
+pub const PS_USERSTYLE : Int32 = 7
+
+pub const RUSSIAN_CHARSET : UInt32 = 204
+
+pub const SHIFTJIS_CHARSET : UInt32 = 128
+
+pub const SIZEOF_BITMAPINFO : Int32 = 44
+
+pub const SIZEOF_DEVMODEW : Int32 = 220
+
+pub const SIZEOF_DOCINFOW : Int32 = 40
+
+pub const SIZEOF_LOGFONTW : Int32 = 92
+
+pub const SIZEOF_POINT : Int32 = 8
+
+pub const SIZEOF_SIZE : Int32 = 8
+
+pub const SRCAND : UInt32 = 8913094
+
+pub const SRCCOPY : UInt32 = 13369376
+
+pub const SRCERASE : UInt32 = 4457256
+
+pub const SRCINVERT : UInt32 = 6684742
+
+pub const SRCPAINT : UInt32 = 15597702
+
+pub const SYMBOL_CHARSET : UInt32 = 2
+
+pub const SYSTEM_FIXED_FONT : Int32 = 16
+
+pub const SYSTEM_FONT : Int32 = 13
+
+pub const THAI_CHARSET : UInt32 = 222
+
+pub const TRANSPARENT : UInt32 = 1
+
+pub const TURKISH_CHARSET : UInt32 = 162
+
+pub const VIETNAMESE_CHARSET : UInt32 = 163
+
+pub const WHITENESS : UInt32 = 16711778
+
+pub const WHITE_BRUSH : Int32 = 0
+
+pub const WHITE_PEN : Int32 = 6
+
+pub const WIN32_PACKAGE : String = "Wingdi"
+
+pub fn bit_blt(UInt64, Int32, Int32, Int32, Int32, Int32, Int32, UInt32, hdc_src? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bk_mode(UInt64, Int32) -> Int32
+
+#deprecated
+pub fn blt(UInt64, Int32, Int32, Int32, Int32, UInt64, Int32, Int32, UInt32) -> Result[Unit, UInt32]
+
+pub fn colorref_to_pixel(UInt32, alpha? : Int32) -> UInt32
+
+pub fn compatible_dc(UInt64) -> Result[UInt64, UInt32]
+
+pub fn delete_dc_h(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_obj(UInt64) -> Result[Unit, UInt32]
+
+pub fn device_caps(UInt64, Int32) -> Int32
+
+pub fn live_gdi_objects() -> Int32
+
+pub fn pixel(UInt64, Int32, Int32) -> UInt32
+
+pub fn rgb(Int32, Int32, Int32) -> UInt32
+
+pub fn select(UInt64, UInt64) -> UInt64
+
+pub fn solid_brush(UInt32) -> Result[UInt64, UInt32]
+
+pub fn stock_object(Int32) -> UInt64
+
+pub fn text_color(UInt64, UInt32) -> UInt32
+
+pub fn[T] with_memory_dc(Int32, Int32, (MemoryDC) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub(all) enum GdiKind {
+  Pen
+  Brush
+  Font
+}
+
+pub struct GdiObject {
+  // private fields
+}
+pub fn GdiObject::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn GdiObject::font(String, Int32, weight? : Int32, italic? : Bool, underline? : Bool, quality? : UInt32, charset? : UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn GdiObject::is_open(Self) -> Bool
+pub fn GdiObject::kind(Self) -> GdiKind
+pub fn GdiObject::pen(Int32, Int32, UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn GdiObject::raw(Self) -> UInt64
+pub fn GdiObject::solid_brush(UInt32) -> Self raise @Win32Runtime.Win32Failure
+
+pub struct MemoryDC {
+  // private fields
+}
+pub fn MemoryDC::bitmap(Self) -> UInt64
+pub fn MemoryDC::bits_ptr(Self) -> UInt64
+pub fn MemoryDC::blit_from(Self, Int32, Int32, Int32, Int32, Self, Int32, Int32, rop? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::blit_to(Self, UInt64, Int32, Int32, Int32, Int32, src_x? : Int32, src_y? : Int32, rop? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::clear(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::draw_text(Self, String, @Win32Runtime.Rect, UInt32) -> (Int32, @Win32Runtime.Rect) raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::ellipse(Self, Int32, Int32, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::fill_rect(Self, Int32, Int32, Int32, Int32, GdiObject) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::flush(Self) -> Unit
+pub fn MemoryDC::hdc(Self) -> UInt64
+pub fn MemoryDC::height(Self) -> Int32
+pub fn MemoryDC::is_open(Self) -> Bool
+pub fn MemoryDC::line_to(Self, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::move_to(Self, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::new(Int32, Int32) -> Self raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::pixels(Self) -> Array[UInt32] raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::read_pixel(Self, Int32, Int32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::rectangle(Self, Int32, Int32, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::restore(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::select(Self, GdiObject) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::set_bk_color(Self, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::set_bk_mode(Self, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::set_text_color(Self, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::text_extent(Self, String) -> (Int32, Int32) raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::text_out(Self, Int32, Int32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::width(Self) -> Int32
+pub fn[T] MemoryDC::with_object(Self, GdiObject, () -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+pub fn MemoryDC::write_pixel(Self, Int32, Int32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+// Type aliases
+
+// Traits

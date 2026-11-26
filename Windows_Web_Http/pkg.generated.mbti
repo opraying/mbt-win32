@@ -1,0 +1,149 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Windows_Web_Http"
+
+import {
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Windows_Storage_Streams",
+}
+
+// Values
+pub const HTTP_BUFFER_CONTENT_CLASS : String = "Windows.Web.Http.HttpBufferContent"
+
+pub const HTTP_BUFFER_CONTENT_SIG : String = "rc(Windows.Web.Http.HttpBufferContent;{6b14a441-fba7-4bd2-af0a-839de7c295da})"
+
+pub const HTTP_STREAM_CONTENT_CLASS : String = "Windows.Web.Http.HttpStreamContent"
+
+pub const HTTP_STREAM_CONTENT_SIG : String = "rc(Windows.Web.Http.HttpStreamContent;{6b14a441-fba7-4bd2-af0a-839de7c295da})"
+
+pub const HTTP_STRING_CONTENT_CLASS : String = "Windows.Web.Http.HttpStringContent"
+
+pub const HTTP_STRING_CONTENT_SIG : String = "rc(Windows.Web.Http.HttpStringContent;{6b14a441-fba7-4bd2-af0a-839de7c295da})"
+
+pub const WINRT_NAMESPACE : String = "Windows.Web.Http"
+
+pub fn http_buffer_content_default_iid() -> @Win32Runtime.Guid
+
+pub fn http_buffer_content_factory() -> IHttpBufferContentFactory raise @Win32Runtime.Win32Failure
+
+pub fn http_stream_content_default_iid() -> @Win32Runtime.Guid
+
+pub fn http_stream_content_factory() -> IHttpStreamContentFactory raise @Win32Runtime.Win32Failure
+
+pub fn http_string_content_default_iid() -> @Win32Runtime.Guid
+
+pub fn http_string_content_factory() -> IHttpStringContentFactory raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IHttpBufferContentFactory(@Win32Runtime.ComPtr)
+pub fn IHttpBufferContentFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHttpBufferContentFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IHttpBufferContentFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IHttpBufferContentFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IHttpBufferContentFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IHttpBufferContentFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IHttpBufferContentFactory::create_from_buffer(Self, @Windows_Storage_Streams.IBuffer) -> IHttpContent raise @Win32Runtime.Win32Failure
+pub fn IHttpBufferContentFactory::create_from_buffer_with_offset(Self, @Windows_Storage_Streams.IBuffer, UInt32, UInt32) -> IHttpContent raise @Win32Runtime.Win32Failure
+pub fn IHttpBufferContentFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpBufferContentFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpBufferContentFactory::iid() -> @Win32Runtime.Guid
+pub fn IHttpBufferContentFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IHttpBufferContentFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IHttpBufferContentFactory::release(Self) -> Unit
+pub fn IHttpBufferContentFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IHttpBufferContentFactory
+pub impl @Win32Runtime.ComInterface for IHttpBufferContentFactory
+pub impl @Win32Runtime.IsComInterface for IHttpBufferContentFactory
+
+pub struct IHttpContent(@Win32Runtime.ComPtr)
+pub fn IHttpContent::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHttpContent::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub async fn IHttpContent::buffer_all_async(Self, on_progress? : (UInt64) -> Unit) -> UInt64
+pub fn IHttpContent::buffer_all_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::buffer_all_async_result_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::buffer_all_op(Self) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IHttpContent::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IHttpContent::cast_as(Self) -> T?
+#deprecated
+pub fn IHttpContent::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IHttpContent::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IHttpContent::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpContent::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpContent::headers(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IHttpContent::iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IHttpContent::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub async fn IHttpContent::read_as_buffer_async(Self, on_progress? : (UInt64) -> Unit) -> @Windows_Storage_Streams.IBuffer
+pub fn IHttpContent::read_as_buffer_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::read_as_buffer_async_result_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::read_as_buffer_op(Self) -> @Win32Runtime.AsyncOperationWithProgress[@Windows_Storage_Streams.IBuffer, UInt64] raise @Win32Runtime.Win32Failure
+pub async fn IHttpContent::read_as_input_stream_async(Self, on_progress? : (UInt64) -> Unit) -> @Windows_Storage_Streams.IInputStream
+pub fn IHttpContent::read_as_input_stream_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::read_as_input_stream_async_result_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::read_as_input_stream_op(Self) -> @Win32Runtime.AsyncOperationWithProgress[@Windows_Storage_Streams.IInputStream, UInt64] raise @Win32Runtime.Win32Failure
+pub async fn IHttpContent::read_as_string_async(Self, on_progress? : (UInt64) -> Unit) -> String
+pub fn IHttpContent::read_as_string_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::read_as_string_async_result_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::read_as_string_op(Self) -> @Win32Runtime.AsyncOperationWithProgress[String, UInt64] raise @Win32Runtime.Win32Failure
+pub fn IHttpContent::release(Self) -> Unit
+pub fn IHttpContent::tap(Self, (Self) -> Unit) -> Self
+pub fn IHttpContent::try_compute_length(Self) -> UInt64? raise @Win32Runtime.Win32Failure
+pub async fn IHttpContent::write_to_stream_async(Self, @Windows_Storage_Streams.IOutputStream, on_progress? : (UInt64) -> Unit) -> UInt64
+pub fn IHttpContent::write_to_stream_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::write_to_stream_async_result_iid() -> @Win32Runtime.Guid
+pub fn IHttpContent::write_to_stream_op(Self, @Windows_Storage_Streams.IOutputStream) -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IHttpContent
+pub impl @Win32Runtime.ComInterface for IHttpContent
+pub impl @Win32Runtime.IsComInterface for IHttpContent
+
+pub struct IHttpStreamContentFactory(@Win32Runtime.ComPtr)
+pub fn IHttpStreamContentFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHttpStreamContentFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IHttpStreamContentFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStreamContentFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IHttpStreamContentFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IHttpStreamContentFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IHttpStreamContentFactory::create_from_input_stream(Self, @Windows_Storage_Streams.IInputStream) -> IHttpContent raise @Win32Runtime.Win32Failure
+pub fn IHttpStreamContentFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpStreamContentFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpStreamContentFactory::iid() -> @Win32Runtime.Guid
+pub fn IHttpStreamContentFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStreamContentFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IHttpStreamContentFactory::release(Self) -> Unit
+pub fn IHttpStreamContentFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IHttpStreamContentFactory
+pub impl @Win32Runtime.ComInterface for IHttpStreamContentFactory
+pub impl @Win32Runtime.IsComInterface for IHttpStreamContentFactory
+
+pub struct IHttpStringContentFactory(@Win32Runtime.ComPtr)
+pub fn IHttpStringContentFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IHttpStringContentFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IHttpStringContentFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStringContentFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IHttpStringContentFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IHttpStringContentFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IHttpStringContentFactory::create_from_string(Self, String) -> IHttpContent raise @Win32Runtime.Win32Failure
+pub fn IHttpStringContentFactory::create_from_string_with_encoding(Self, String, @Windows_Storage_Streams.UnicodeEncoding) -> IHttpContent raise @Win32Runtime.Win32Failure
+pub fn IHttpStringContentFactory::create_from_string_with_encoding_and_media_type(Self, String, @Windows_Storage_Streams.UnicodeEncoding, String) -> IHttpContent raise @Win32Runtime.Win32Failure
+pub fn IHttpStringContentFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpStringContentFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IHttpStringContentFactory::iid() -> @Win32Runtime.Guid
+pub fn IHttpStringContentFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IHttpStringContentFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IHttpStringContentFactory::release(Self) -> Unit
+pub fn IHttpStringContentFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IHttpStringContentFactory
+pub impl @Win32Runtime.ComInterface for IHttpStringContentFactory
+pub impl @Win32Runtime.IsComInterface for IHttpStringContentFactory
+
+// Type aliases
+
+// Traits

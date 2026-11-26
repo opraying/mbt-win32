@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winver"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Winver"
+
+pub fn get_file_version_info(String, UInt32, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_file_version_info_ex(String, UInt32, FixedArray[Byte], flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_file_version_info_size(String) -> (UInt32, UInt32)
+
+pub fn get_file_version_info_size_ex(String, flags? : UInt32) -> (UInt32, UInt32)
+
+#deprecated
+pub fn try_get_file_version_info_a(UInt64, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_file_version_info_ex_a(UInt32, UInt64, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_file_version_info_ex_w(UInt32, UInt64, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_get_file_version_info_size_a(UInt64, UInt64) -> Result[UInt32, UInt32]
+
+pub fn try_get_file_version_info_size_ex_a(UInt32, UInt64, Bytes) -> Result[UInt32, UInt32]
+
+pub fn try_get_file_version_info_size_ex_w(UInt32, UInt64, Bytes) -> Result[UInt32, UInt32]
+
+pub fn try_get_file_version_info_size_w(UInt64, UInt64) -> Result[UInt32, UInt32]
+
+#deprecated
+pub fn try_get_file_version_info_w(UInt64, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_ver_find_file_a(UInt32, UInt64, UInt64, UInt64, UInt64, Bytes, UInt64, Bytes) -> UInt32
+
+pub fn try_ver_find_file_w(UInt32, UInt64, UInt64, UInt64, UInt64, Bytes, UInt64, Bytes) -> UInt32
+
+pub fn try_ver_install_file_a(UInt32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> UInt32
+
+pub fn try_ver_install_file_w(UInt32, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> UInt32
+
+pub fn try_ver_language_name_a(UInt32, UInt64, UInt32) -> Result[UInt32, UInt32]
+
+pub fn try_ver_language_name_w(UInt32, UInt64, UInt32) -> Result[UInt32, UInt32]
+
+#deprecated
+pub fn try_ver_query_value_a(UInt64, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_ver_query_value_w(UInt64, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn ver_query_value(UInt64, String) -> (UInt64, UInt32)?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

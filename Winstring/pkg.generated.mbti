@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winstring"
+
+// Values
+pub const WIN32_PACKAGE : String = "Winstring"
+
+pub fn compare_string_ordinal(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn concat_string(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn create_string(UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn delete_string(UInt64) -> Result[Unit, Int32]
+
+pub fn delete_string_buffer(UInt64) -> Result[Unit, Int32]
+
+pub fn duplicate_string(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn get_string_len(UInt64) -> UInt32
+
+pub fn get_string_raw_buffer(UInt64, UInt64) -> UInt64
+
+pub fn is_string_empty(UInt64) -> Bool
+
+pub fn replace_string(UInt64, UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn string_has_embedded_null(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn substring(UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn substring_with_specified_length(UInt64, UInt32, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn trim_string_end(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn trim_string_start(UInt64, UInt64, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

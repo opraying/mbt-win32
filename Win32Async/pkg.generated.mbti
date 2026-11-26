@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Win32Async"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+#deprecated
+pub async fn[T] wait_async(@Win32Runtime.AsyncOperation[T]) -> T
+
+#deprecated
+pub async fn[T, P] wait_async_with_progress(@Win32Runtime.AsyncOperationWithProgress[T, P], (P) -> Unit) -> T
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

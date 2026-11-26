@@ -1,0 +1,206 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Gpedit"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 1
+
+pub const ELEM_SIZE_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 2
+
+pub const ELEM_SIZE_PRIVILEGE_SET_Privilege : Int32 = 12
+
+pub const LEN_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 50
+
+pub const LEN_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 50
+
+pub const LEN_PRIVILEGE_SET_Privilege : Int32 = 1
+
+pub const OFF_GENERIC_MAPPING_GenericAll : Int32 = 12
+
+pub const OFF_GENERIC_MAPPING_GenericExecute : Int32 = 8
+
+pub const OFF_GENERIC_MAPPING_GenericRead : Int32 = 0
+
+pub const OFF_GENERIC_MAPPING_GenericWrite : Int32 = 4
+
+pub const OFF_GPOBROWSEINFO_dwDSPathSize : Int32 = 40
+
+pub const OFF_GPOBROWSEINFO_dwFlags : Int32 = 4
+
+pub const OFF_GPOBROWSEINFO_dwNameSize : Int32 = 56
+
+pub const OFF_GPOBROWSEINFO_dwSize : Int32 = 0
+
+pub const OFF_GPOBROWSEINFO_gpoHint : Int32 = 64
+
+pub const OFF_GPOBROWSEINFO_gpoType : Int32 = 60
+
+pub const OFF_GPOBROWSEINFO_hwndOwner : Int32 = 8
+
+pub const OFF_GPOBROWSEINFO_lpDSPath : Int32 = 32
+
+pub const OFF_GPOBROWSEINFO_lpInitialOU : Int32 = 24
+
+pub const OFF_GPOBROWSEINFO_lpName : Int32 = 48
+
+pub const OFF_GPOBROWSEINFO_lpTitle : Int32 = 16
+
+pub const OFF_GROUP_POLICY_OBJECTA_GPOLink : Int32 = 84
+
+pub const OFF_GROUP_POLICY_OBJECTA_dwOptions : Int32 = 0
+
+pub const OFF_GROUP_POLICY_OBJECTA_dwVersion : Int32 = 4
+
+pub const OFF_GROUP_POLICY_OBJECTA_lParam : Int32 = 88
+
+pub const OFF_GROUP_POLICY_OBJECTA_lParam2 : Int32 = 120
+
+pub const OFF_GROUP_POLICY_OBJECTA_lpDSPath : Int32 = 8
+
+pub const OFF_GROUP_POLICY_OBJECTA_lpDisplayName : Int32 = 24
+
+pub const OFF_GROUP_POLICY_OBJECTA_lpExtensions : Int32 = 112
+
+pub const OFF_GROUP_POLICY_OBJECTA_lpFileSysPath : Int32 = 16
+
+pub const OFF_GROUP_POLICY_OBJECTA_lpLink : Int32 = 128
+
+pub const OFF_GROUP_POLICY_OBJECTA_pNext : Int32 = 96
+
+pub const OFF_GROUP_POLICY_OBJECTA_pPrev : Int32 = 104
+
+pub const OFF_GROUP_POLICY_OBJECTA_szGPOName : Int32 = 32
+
+pub const OFF_GROUP_POLICY_OBJECTW_GPOLink : Int32 = 132
+
+pub const OFF_GROUP_POLICY_OBJECTW_dwOptions : Int32 = 0
+
+pub const OFF_GROUP_POLICY_OBJECTW_dwVersion : Int32 = 4
+
+pub const OFF_GROUP_POLICY_OBJECTW_lParam : Int32 = 136
+
+pub const OFF_GROUP_POLICY_OBJECTW_lParam2 : Int32 = 168
+
+pub const OFF_GROUP_POLICY_OBJECTW_lpDSPath : Int32 = 8
+
+pub const OFF_GROUP_POLICY_OBJECTW_lpDisplayName : Int32 = 24
+
+pub const OFF_GROUP_POLICY_OBJECTW_lpExtensions : Int32 = 160
+
+pub const OFF_GROUP_POLICY_OBJECTW_lpFileSysPath : Int32 = 16
+
+pub const OFF_GROUP_POLICY_OBJECTW_lpLink : Int32 = 176
+
+pub const OFF_GROUP_POLICY_OBJECTW_pNext : Int32 = 144
+
+pub const OFF_GROUP_POLICY_OBJECTW_pPrev : Int32 = 152
+
+pub const OFF_GROUP_POLICY_OBJECTW_szGPOName : Int32 = 32
+
+pub const OFF_OBJECT_TYPE_LIST_Level : Int32 = 0
+
+pub const OFF_OBJECT_TYPE_LIST_ObjectType : Int32 = 8
+
+pub const OFF_OBJECT_TYPE_LIST_Sbz : Int32 = 2
+
+pub const OFF_POLICYSETTINGSTATUSINFO_dwErrorCode : Int32 = 28
+
+pub const OFF_POLICYSETTINGSTATUSINFO_dwEventID : Int32 = 24
+
+pub const OFF_POLICYSETTINGSTATUSINFO_status : Int32 = 32
+
+pub const OFF_POLICYSETTINGSTATUSINFO_szEventLogName : Int32 = 16
+
+pub const OFF_POLICYSETTINGSTATUSINFO_szEventSource : Int32 = 8
+
+pub const OFF_POLICYSETTINGSTATUSINFO_szKey : Int32 = 0
+
+pub const OFF_POLICYSETTINGSTATUSINFO_timeLogged : Int32 = 36
+
+pub const OFF_PRIVILEGE_SET_Control : Int32 = 4
+
+pub const OFF_PRIVILEGE_SET_Privilege : Int32 = 8
+
+pub const OFF_PRIVILEGE_SET_PrivilegeCount : Int32 = 0
+
+pub const SIZEOF_GENERIC_MAPPING : Int32 = 16
+
+pub const SIZEOF_GPOBROWSEINFO : Int32 = 72
+
+pub const SIZEOF_GROUP_POLICY_OBJECTA : Int32 = 136
+
+pub const SIZEOF_GROUP_POLICY_OBJECTW : Int32 = 184
+
+pub const SIZEOF_OBJECT_TYPE_LIST : Int32 = 16
+
+pub const SIZEOF_POLICYSETTINGSTATUSINFO : Int32 = 56
+
+pub const SIZEOF_PRIVILEGE_SET : Int32 = 20
+
+pub const WIN32_PACKAGE : String = "Gpedit"
+
+pub fn create_gpo_link(String, String, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_all_gpo_links(String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_gpo_link(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn export_r_so_p_data(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn export_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn free_gpo_list(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_gpo_list(token? : @Win32Runtime.OwnedHandle, name? : String, host_name? : String, computer_name? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn import_r_so_p_data(String, String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn import_rsop_data(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn rsop_access_check_by_type(UInt64, UInt64, UInt32, UInt32, Bytes, principal_self_sid? : UInt64, object_type_list? : UInt64, privilege_set? : UInt64, privilege_set_length? : UInt64) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+
+pub fn rsop_file_access_check(String, UInt64, UInt32) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+
+pub fn rsop_reset_policy_setting_status(UInt64, UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn rsop_set_policy_setting_status(UInt64, UInt64, UInt32, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn try_create_gpo_link(Bytes, Bytes, Int32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_delete_all_gpo_links(Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_delete_gpo_link(Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_free_gpo_list_w(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_gpo_list_w(UInt64, UInt64, UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_rsop_access_check_by_type(UInt64, UInt64, UInt64, UInt32, UInt64, UInt32, Bytes, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_rsop_file_access_check(UInt64, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_rsop_reset_policy_setting_status(UInt32, UInt64, UInt64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_rsop_set_policy_setting_status(UInt32, UInt64, UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

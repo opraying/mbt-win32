@@ -1,0 +1,92 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Windows_System_Profile"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ANALYTICS_INFO_CLASS : String = "Windows.System.Profile.AnalyticsInfo"
+
+pub const ANALYTICS_INFO_SIG : String = "rc(Windows.System.Profile.AnalyticsInfo;)"
+
+pub const WINRT_NAMESPACE : String = "Windows.System.Profile"
+
+pub fn analytics_info_statics() -> IAnalyticsInfoStatics raise @Win32Runtime.Win32Failure
+
+pub fn analytics_info_statics2() -> IAnalyticsInfoStatics2 raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IAnalyticsInfoStatics(@Win32Runtime.ComPtr)
+pub fn IAnalyticsInfoStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IAnalyticsInfoStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IAnalyticsInfoStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IAnalyticsInfoStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IAnalyticsInfoStatics::device_form(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsInfoStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IAnalyticsInfoStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IAnalyticsInfoStatics::iid() -> @Win32Runtime.Guid
+pub fn IAnalyticsInfoStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsInfoStatics::release(Self) -> Unit
+pub fn IAnalyticsInfoStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IAnalyticsInfoStatics::version_info(Self) -> IAnalyticsVersionInfo? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics
+pub impl @Win32Runtime.ComInterface for IAnalyticsInfoStatics
+pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics
+
+pub struct IAnalyticsInfoStatics2(@Win32Runtime.ComPtr)
+pub fn IAnalyticsInfoStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IAnalyticsInfoStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsInfoStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::cast_as(Self) -> T?
+#deprecated
+pub fn IAnalyticsInfoStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IAnalyticsInfoStatics2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IAnalyticsInfoStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IAnalyticsInfoStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub async fn IAnalyticsInfoStatics2::get_system_properties_async(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr
+pub fn IAnalyticsInfoStatics2::get_system_properties_async_completed_handler_iid() -> @Win32Runtime.Guid
+pub fn IAnalyticsInfoStatics2::get_system_properties_async_result_iid() -> @Win32Runtime.Guid
+pub fn IAnalyticsInfoStatics2::get_system_properties_op(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.AsyncOperation[@Win32Runtime.ComPtr] raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsInfoStatics2::iid() -> @Win32Runtime.Guid
+pub fn IAnalyticsInfoStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsInfoStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsInfoStatics2::release(Self) -> Unit
+pub fn IAnalyticsInfoStatics2::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IAnalyticsInfoStatics2
+pub impl @Win32Runtime.ComInterface for IAnalyticsInfoStatics2
+pub impl @Win32Runtime.IsComInterface for IAnalyticsInfoStatics2
+
+pub struct IAnalyticsVersionInfo(@Win32Runtime.ComPtr)
+pub fn IAnalyticsVersionInfo::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IAnalyticsVersionInfo::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IAnalyticsVersionInfo::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::cast_as(Self) -> T?
+#deprecated
+pub fn IAnalyticsVersionInfo::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IAnalyticsVersionInfo::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IAnalyticsVersionInfo::device_family(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsVersionInfo::device_family_version(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsVersionInfo::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IAnalyticsVersionInfo::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IAnalyticsVersionInfo::iid() -> @Win32Runtime.Guid
+pub fn IAnalyticsVersionInfo::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IAnalyticsVersionInfo::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IAnalyticsVersionInfo::release(Self) -> Unit
+pub fn IAnalyticsVersionInfo::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IAnalyticsVersionInfo
+pub impl @Win32Runtime.ComInterface for IAnalyticsVersionInfo
+pub impl @Win32Runtime.IsComInterface for IAnalyticsVersionInfo
+
+// Type aliases
+
+// Traits

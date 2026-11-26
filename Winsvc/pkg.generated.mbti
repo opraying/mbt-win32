@@ -1,0 +1,212 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winsvc"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_QUERY_SERVICE_CONFIGW_dwErrorControl : Int32 = 8
+
+pub const OFF_QUERY_SERVICE_CONFIGW_dwServiceType : Int32 = 0
+
+pub const OFF_QUERY_SERVICE_CONFIGW_dwStartType : Int32 = 4
+
+pub const OFF_QUERY_SERVICE_CONFIGW_dwTagId : Int32 = 32
+
+pub const OFF_QUERY_SERVICE_CONFIGW_lpBinaryPathName : Int32 = 16
+
+pub const OFF_QUERY_SERVICE_CONFIGW_lpDependencies : Int32 = 40
+
+pub const OFF_QUERY_SERVICE_CONFIGW_lpDisplayName : Int32 = 56
+
+pub const OFF_QUERY_SERVICE_CONFIGW_lpLoadOrderGroup : Int32 = 24
+
+pub const OFF_QUERY_SERVICE_CONFIGW_lpServiceStartName : Int32 = 48
+
+pub const OFF_SERVICE_STATUS_dwCheckPoint : Int32 = 20
+
+pub const OFF_SERVICE_STATUS_dwControlsAccepted : Int32 = 8
+
+pub const OFF_SERVICE_STATUS_dwCurrentState : Int32 = 4
+
+pub const OFF_SERVICE_STATUS_dwServiceSpecificExitCode : Int32 = 16
+
+pub const OFF_SERVICE_STATUS_dwServiceType : Int32 = 0
+
+pub const OFF_SERVICE_STATUS_dwWaitHint : Int32 = 24
+
+pub const OFF_SERVICE_STATUS_dwWin32ExitCode : Int32 = 12
+
+pub const OFF_SERVICE_TABLE_ENTRYW_lpServiceName : Int32 = 0
+
+pub const OFF_SERVICE_TABLE_ENTRYW_lpServiceProc : Int32 = 8
+
+pub const SC_ENUM_PROCESS_INFO : Int32 = 0
+
+pub const SC_MANAGER_CONNECT : UInt32 = 1
+
+pub const SC_MANAGER_ENUMERATE_SERVICE : UInt32 = 4
+
+pub const SC_STATUS_PROCESS_INFO : Int32 = 0
+
+pub const SERVICE_ACTIVE : UInt32 = 1
+
+pub const SERVICE_ADAPTER : UInt32 = 4
+
+pub const SERVICE_AUTO_START : UInt32 = 2
+
+pub const SERVICE_BOOT_START : UInt32 = 0
+
+pub const SERVICE_CONTINUE_PENDING : UInt32 = 5
+
+pub const SERVICE_DEMAND_START : UInt32 = 3
+
+pub const SERVICE_DISABLED : UInt32 = 4
+
+pub const SERVICE_DRIVER : UInt32 = 11
+
+pub const SERVICE_FILE_SYSTEM_DRIVER : UInt32 = 2
+
+pub const SERVICE_INACTIVE : UInt32 = 2
+
+pub const SERVICE_KERNEL_DRIVER : UInt32 = 1
+
+pub const SERVICE_PAUSED : UInt32 = 7
+
+pub const SERVICE_PAUSE_PENDING : UInt32 = 6
+
+pub const SERVICE_QUERY_CONFIG : UInt32 = 1
+
+pub const SERVICE_QUERY_STATUS : UInt32 = 4
+
+pub const SERVICE_RECOGNIZER_DRIVER : UInt32 = 8
+
+pub const SERVICE_RUNNING : UInt32 = 4
+
+pub const SERVICE_START_PENDING : UInt32 = 2
+
+pub const SERVICE_STATE_ALL : UInt32 = 3
+
+pub const SERVICE_STOPPED : UInt32 = 1
+
+pub const SERVICE_STOP_PENDING : UInt32 = 3
+
+pub const SERVICE_SYSTEM_START : UInt32 = 1
+
+pub const SERVICE_USER_OWN_PROCESS : UInt32 = 80
+
+pub const SERVICE_USER_SHARE_PROCESS : UInt32 = 96
+
+pub const SERVICE_WIN32 : UInt32 = 48
+
+pub const SERVICE_WIN32_OWN_PROCESS : UInt32 = 16
+
+pub const SERVICE_WIN32_SHARE_PROCESS : UInt32 = 32
+
+pub const SIZEOF_QUERY_SERVICE_CONFIGW : Int32 = 64
+
+pub const SIZEOF_SERVICE_STATUS : Int32 = 28
+
+pub const SIZEOF_SERVICE_TABLE_ENTRYW : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Winsvc"
+
+pub fn close_service_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn control_service(UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_service(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_service_display_name(UInt64, String, Bytes, display_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_service_key_name(UInt64, String, Bytes, service_name? : FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn list_services() -> Array[ServiceInfo] raise @Win32Runtime.Win32Failure
+
+pub fn live_sc_handles() -> Int64
+
+pub fn open_sc_manager(UInt32, machine_name? : String, database_name? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn open_service(UInt64, String, UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn query_service(String) -> ServiceStatus raise @Win32Runtime.Win32Failure
+
+pub fn query_service_status(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn service_start_type_name(UInt32) -> String
+
+pub fn service_state_name(UInt32) -> String
+
+pub fn set_service_status(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn start_service(UInt64, UInt32, service_arg_vectors? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn start_service_ctrl_dispatcher(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn try_close_service_handle(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_control_service(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_delete_service(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_service_display_name_w(UInt64, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_service_key_name_w(UInt64, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_open_sc_manager_w(Bytes, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_open_service_w(UInt64, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_query_service_status(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_set_service_status(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_start_service_ctrl_dispatcher_w(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_start_service_w(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+pub(all) struct ServiceInfo {
+  name : String
+  display_name : String
+  state : UInt32
+  pid : UInt32
+  service_type : UInt32
+}
+
+type ServiceManager
+pub fn ServiceManager::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ServiceManager::is_open(Self) -> Bool
+pub fn ServiceManager::list_services(Self) -> Array[ServiceInfo] raise @Win32Runtime.Win32Failure
+pub fn ServiceManager::open() -> Self raise @Win32Runtime.Win32Failure
+pub fn ServiceManager::query_service(Self, String) -> ServiceStatus raise @Win32Runtime.Win32Failure
+pub fn ServiceManager::raw(Self) -> UInt64
+
+pub(all) struct ServiceStatus {
+  name : String
+  display_name : String
+  state : UInt32
+  pid : UInt32
+  service_type : UInt32
+  start_type : UInt32
+  binary_path : String
+  start_name : String
+}
+
+// Type aliases
+
+// Traits

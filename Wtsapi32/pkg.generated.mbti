@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Wtsapi32"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Wtsapi32"
+
+#deprecated
+pub fn active_session_exists(Bytes) -> Result[Unit, UInt32]
+
+pub fn close_server(UInt64) -> Unit
+
+#deprecated
+pub fn disconnect_session(UInt64, UInt32, Int32) -> Result[Unit, UInt32]
+
+pub fn enable_child_sessions(Int32) -> Result[Unit, UInt32]
+
+pub fn free_memory(UInt64) -> Unit
+
+#deprecated
+pub fn get_child_session_id(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn is_child_sessions_enabled(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn logoff_session(UInt64, UInt32, Int32) -> Result[Unit, UInt32]
+
+pub fn open_server_a(Bytes) -> Result[UInt64, UInt32]
+
+pub fn open_server_w(Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn un_register_session_notification(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn virtual_channel_close(UInt64) -> Result[Unit, UInt32]
+
+pub fn wts_active_session_exists() -> Bool?
+
+pub fn wts_disconnect_session(UInt32, Bool, server? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wts_get_child_session_id() -> UInt32?
+
+pub fn wts_is_child_sessions_enabled() -> Bool?
+
+pub fn wts_logoff_session(UInt32, Bool, server? : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wts_open_server(String) -> UInt64
+
+pub fn wts_un_register_session_notification(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wts_virtual_channel_close(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Roapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const RO_INIT_MULTITHREADED : Int32 = 1
+
+pub const RO_INIT_SINGLETHREADED : Int32 = 0
+
+pub const WIN32_PACKAGE : String = "Roapi"
+
+pub fn inspectable_runtime_class_name(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
+
+pub fn ro_activate_instance(String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn ro_get_activation_factory(String, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn ro_init_mta() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ro_init_sta() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ro_uninit() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

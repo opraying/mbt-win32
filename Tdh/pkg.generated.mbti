@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Tdh"
+
+// Values
+pub const ELEM_SIZE_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 24
+
+pub const LEN_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 1
+
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Ptr : Int32 = 0
+
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Size : Int32 = 8
+
+pub const OFF_EVENT_FILTER_DESCRIPTOR_Type : Int32 = 12
+
+pub const OFF_PROVIDER_ENUMERATION_INFO_NumberOfProviders : Int32 = 0
+
+pub const OFF_PROVIDER_ENUMERATION_INFO_Reserved : Int32 = 4
+
+pub const OFF_PROVIDER_ENUMERATION_INFO_TraceProviderInfoArray : Int32 = 8
+
+pub const SIZEOF_EVENT_FILTER_DESCRIPTOR : Int32 = 16
+
+pub const SIZEOF_PROVIDER_ENUMERATION_INFO : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Tdh"
+
+pub fn cleanup_payload_event_filter_descriptor(Bytes) -> Result[Unit, UInt32]
+
+pub fn close_decoding_handle(UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_payload_filter(Bytes) -> Result[Unit, UInt32]
+
+pub fn enumerate_providers(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn load_manifest(UInt64) -> Result[Unit, UInt32]
+
+pub fn load_manifest_from_memory(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn open_decoding_handle(Bytes) -> Result[Unit, UInt32]
+
+pub fn unload_manifest(UInt64) -> Result[Unit, UInt32]
+
+pub fn unload_manifest_from_memory(UInt64, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

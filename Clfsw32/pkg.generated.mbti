@@ -1,0 +1,86 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Clfsw32"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Clfsw32"
+
+#deprecated
+pub fn close_and_reset(UInt64) -> Result[Unit, UInt32]
+
+pub fn close_and_reset_log_file(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn create(Bytes, UInt32, UInt32, UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn create_log_file(String, UInt32, UInt32, UInt64, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn delete_by_handle(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn delete_file(Bytes) -> Result[Unit, UInt32]
+
+pub fn delete_log_by_handle(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_log_file(String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_log_marshalling_area(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn delete_marshalling_area(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn flush_buffers(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn flush_log_buffers(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn set_archive_mode(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn set_log_archive_mode(@Win32Runtime.OwnedHandle, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn terminate_archive(UInt64) -> Result[Unit, UInt32]
+
+pub fn terminate_log_archive(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn terminate_read(UInt64) -> Result[Unit, UInt32]
+
+pub fn terminate_read_log(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

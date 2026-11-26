@@ -17,11 +17,10 @@ scratchpad/**
 !scratchpad/.gitkeep
 scripts/logs/
 
-# Generated bindings and moon-written interfaces stay on disk. Git does not
-# track them. `moon package` uses `.moonignore`, which ships `*.generated.mbt`.
-# link.json (Sys stubs) stays tracked. `./scripts` regenerates the bindings.
+# `pkg.generated.mbti` is tracked: `moon check` writes the public interface.
+# `*.generated.mbt` stays out of git. `moon package` uses `.moonignore` and
+# ships those bindings. link.json (Sys stubs) stays tracked.
 **/*.generated.mbt
-**/pkg.generated.mbti
 
 # winmd + WIR IR / emit-stamp / deps cache (Win32Tools). Local only; see BUILD.md.
 /_cache/

@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Shlobj"
+
+// Values
+pub const OFF_SOFTDISTINFO_cbSize : Int32 = 0
+
+pub const OFF_SOFTDISTINFO_dwAdState : Int32 = 8
+
+pub const OFF_SOFTDISTINFO_dwAdvertisedVersionLS : Int32 = 60
+
+pub const OFF_SOFTDISTINFO_dwAdvertisedVersionMS : Int32 = 56
+
+pub const OFF_SOFTDISTINFO_dwFlags : Int32 = 4
+
+pub const OFF_SOFTDISTINFO_dwInstalledVersionLS : Int32 = 44
+
+pub const OFF_SOFTDISTINFO_dwInstalledVersionMS : Int32 = 40
+
+pub const OFF_SOFTDISTINFO_dwReserved : Int32 = 64
+
+pub const OFF_SOFTDISTINFO_dwUpdateVersionLS : Int32 = 52
+
+pub const OFF_SOFTDISTINFO_dwUpdateVersionMS : Int32 = 48
+
+pub const OFF_SOFTDISTINFO_szAbstract : Int32 = 24
+
+pub const OFF_SOFTDISTINFO_szHREF : Int32 = 32
+
+pub const OFF_SOFTDISTINFO_szTitle : Int32 = 16
+
+pub const SIZEOF_SOFTDISTINFO : Int32 = 72
+
+pub const WIN32_PACKAGE : String = "Shlobj"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

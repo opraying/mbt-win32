@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Errors"
+
+// Values
+pub const WIN32_PACKAGE : String = "Errors"
+
+pub fn am_error_text_w(Int32, UInt64, UInt32) -> Result[UInt32, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

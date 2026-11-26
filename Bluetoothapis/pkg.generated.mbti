@@ -1,0 +1,225 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Bluetoothapis"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ELEM_SIZE_BLUETOOTH_ADDRESS_rgBytes : Int32 = 1
+
+pub const ELEM_SIZE_BLUETOOTH_DEVICE_INFO_szName : Int32 = 2
+
+pub const ELEM_SIZE_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int32 = 2
+
+pub const ELEM_SIZE_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int32 = 2
+
+pub const ELEM_SIZE_BLUETOOTH_OOB_DATA_INFO_C : Int32 = 1
+
+pub const ELEM_SIZE_BLUETOOTH_OOB_DATA_INFO_R : Int32 = 1
+
+pub const ELEM_SIZE_BLUETOOTH_RADIO_INFO_szName : Int32 = 2
+
+pub const LEN_BLUETOOTH_ADDRESS_rgBytes : Int32 = 6
+
+pub const LEN_BLUETOOTH_DEVICE_INFO_szName : Int32 = 248
+
+pub const LEN_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int32 = 256
+
+pub const LEN_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int32 = 256
+
+pub const LEN_BLUETOOTH_OOB_DATA_INFO_C : Int32 = 16
+
+pub const LEN_BLUETOOTH_OOB_DATA_INFO_R : Int32 = 16
+
+pub const LEN_BLUETOOTH_RADIO_INFO_szName : Int32 = 248
+
+pub const OFF_BLUETOOTH_ADDRESS_Anonymous : Int32 = 0
+
+pub const OFF_BLUETOOTH_ADDRESS_rgBytes : Int32 = 0
+
+pub const OFF_BLUETOOTH_ADDRESS_ullLong : Int32 = 0
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_Address : Int32 = 8
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_dwSize : Int32 = 0
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_fAuthenticated : Int32 = 28
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_fConnected : Int32 = 20
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_fRemembered : Int32 = 24
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_stLastSeen : Int32 = 32
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_stLastUsed : Int32 = 48
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_szName : Int32 = 64
+
+pub const OFF_BLUETOOTH_DEVICE_INFO_ulClassofDevice : Int32 = 16
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_cTimeoutMultiplier : Int32 = 24
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_dwSize : Int32 = 0
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fIssueInquiry : Int32 = 20
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnAuthenticated : Int32 = 4
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnConnected : Int32 = 16
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnRemembered : Int32 = 8
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_fReturnUnknown : Int32 = 12
+
+pub const OFF_BLUETOOTH_DEVICE_SEARCH_PARAMS_hRadio : Int32 = 32
+
+pub const OFF_BLUETOOTH_FIND_RADIO_PARAMS_dwSize : Int32 = 0
+
+pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_Enabled : Int32 = 0
+
+pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_btAddr : Int32 = 8
+
+pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_szDeviceString : Int32 = 528
+
+pub const OFF_BLUETOOTH_LOCAL_SERVICE_INFO_szName : Int32 = 16
+
+pub const OFF_BLUETOOTH_OOB_DATA_INFO_C : Int32 = 0
+
+pub const OFF_BLUETOOTH_OOB_DATA_INFO_R : Int32 = 16
+
+pub const OFF_BLUETOOTH_RADIO_INFO_address : Int32 = 8
+
+pub const OFF_BLUETOOTH_RADIO_INFO_dwSize : Int32 = 0
+
+pub const OFF_BLUETOOTH_RADIO_INFO_lmpSubversion : Int32 = 516
+
+pub const OFF_BLUETOOTH_RADIO_INFO_manufacturer : Int32 = 518
+
+pub const OFF_BLUETOOTH_RADIO_INFO_szName : Int32 = 16
+
+pub const OFF_BLUETOOTH_RADIO_INFO_ulClassofDevice : Int32 = 512
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_cNumDevices : Int32 = 72
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_cNumOfClasses : Int32 = 4
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_dwSize : Int32 = 0
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fAddNewDeviceWizard : Int32 = 48
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fForceAuthentication : Int32 = 32
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fShowAuthenticated : Int32 = 36
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fShowRemembered : Int32 = 40
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fShowUnknown : Int32 = 44
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_fSkipServicesPage : Int32 = 52
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_hwndParent : Int32 = 24
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pDevices : Int32 = 80
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pfnDeviceCallback : Int32 = 56
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_prgClassOfDevices : Int32 = 8
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pszInfo : Int32 = 16
+
+pub const OFF_BLUETOOTH_SELECT_DEVICE_PARAMS_pvParam : Int32 = 64
+
+pub const SIZEOF_BLUETOOTH_ADDRESS : Int32 = 8
+
+pub const SIZEOF_BLUETOOTH_DEVICE_INFO : Int32 = 560
+
+pub const SIZEOF_BLUETOOTH_DEVICE_SEARCH_PARAMS : Int32 = 40
+
+pub const SIZEOF_BLUETOOTH_FIND_RADIO_PARAMS : Int32 = 4
+
+pub const SIZEOF_BLUETOOTH_LOCAL_SERVICE_INFO : Int32 = 1040
+
+pub const SIZEOF_BLUETOOTH_OOB_DATA_INFO : Int32 = 32
+
+pub const SIZEOF_BLUETOOTH_RADIO_INFO : Int32 = 520
+
+pub const SIZEOF_BLUETOOTH_SELECT_DEVICE_PARAMS : Int32 = 88
+
+pub const WIN32_PACKAGE : String = "Bluetoothapis"
+
+pub fn authenticate_device_ex(UInt64, UInt64, Bytes, UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn bluetooth_display_device_properties(Bytes, hwnd_parent? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_device_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_first_device(Bytes, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_first_radio(Bytes) -> (UInt64, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_next_device(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_next_radio(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_find_radio_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn bluetooth_unregister_authentication(Int64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn close_find_device(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn close_find_radio(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn display_device_properties(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn enable_discovery(UInt64, Bool) -> Result[Unit, UInt32]
+
+pub fn enable_incoming_connections(UInt64, Bool) -> Result[Unit, UInt32]
+
+pub fn enumerate_installed_services(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn get_device_info(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_radio_info(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn is_connectable(UInt64) -> Bool
+
+pub fn is_discoverable(UInt64) -> Bool
+
+pub fn is_version_available(Byte, Byte) -> Bool
+
+pub fn select_devices_free(Bytes) -> Result[Unit, UInt32]
+
+pub fn set_local_service_info(UInt64, Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_service_state(UInt64, Bytes, Bytes, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_find_first_device(Bytes, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_find_first_radio(Bytes, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_find_next_device(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_find_next_radio(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_remove_device(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn unregister_authentication(Int64) -> Result[Unit, UInt32]
+
+pub fn update_device_record(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Mprapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Mprapi"
+
+pub fn block_query_size(UInt64) -> UInt32
+
+pub fn buffer_free(UInt64) -> Result[Unit, UInt32]
+
+pub fn create(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn delete(UInt64) -> Result[Unit, UInt32]
+
+pub fn duplicate(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_error_string(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn is_service_initialized(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn is_service_running(UInt64) -> Bool
+
+pub fn remove_all(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_buffer_free(UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

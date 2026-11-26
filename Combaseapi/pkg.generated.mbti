@@ -1,0 +1,109 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Combaseapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const CLSCTX_ACTIVATE_32_BIT_SERVER : UInt32 = 262144
+
+pub const CLSCTX_ACTIVATE_64_BIT_SERVER : UInt32 = 524288
+
+pub const CLSCTX_ACTIVATE_AAA_AS_IU : UInt32 = 8388608
+
+pub const CLSCTX_ACTIVATE_ARM32_SERVER : UInt32 = 33554432
+
+pub const CLSCTX_ACTIVATE_X86_SERVER : UInt32 = 262144
+
+pub const CLSCTX_ALL : UInt32 = 23
+
+pub const CLSCTX_ALLOW_LOWER_TRUST_REGISTRATION : UInt32 = 67108864
+
+pub const CLSCTX_APPCONTAINER : UInt32 = 4194304
+
+pub const CLSCTX_DISABLE_AAA : UInt32 = 32768
+
+pub const CLSCTX_DO_NOT_ELEVATE_SERVER : UInt32 = 268435456
+
+pub const CLSCTX_ENABLE_AAA : UInt32 = 65536
+
+pub const CLSCTX_ENABLE_CLOAKING : UInt32 = 1048576
+
+pub const CLSCTX_ENABLE_CODE_DOWNLOAD : UInt32 = 8192
+
+pub const CLSCTX_FROM_DEFAULT_CONTEXT : UInt32 = 131072
+
+pub const CLSCTX_INPROC_HANDLER : UInt32 = 2
+
+pub const CLSCTX_INPROC_HANDLER16 : UInt32 = 32
+
+pub const CLSCTX_INPROC_SERVER : UInt32 = 1
+
+pub const CLSCTX_INPROC_SERVER16 : UInt32 = 8
+
+pub const CLSCTX_LOCAL_SERVER : UInt32 = 4
+
+pub const CLSCTX_NO_CODE_DOWNLOAD : UInt32 = 1024
+
+pub const CLSCTX_NO_CUSTOM_MARSHAL : UInt32 = 4096
+
+pub const CLSCTX_NO_FAILURE_LOG : UInt32 = 16384
+
+pub const CLSCTX_PS_DLL : UInt32 = 2147483648
+
+pub const CLSCTX_REMOTE_SERVER : UInt32 = 16
+
+pub const CLSCTX_RESERVED1 : UInt32 = 64
+
+pub const CLSCTX_RESERVED2 : UInt32 = 128
+
+pub const CLSCTX_RESERVED3 : UInt32 = 256
+
+pub const CLSCTX_RESERVED4 : UInt32 = 512
+
+pub const CLSCTX_RESERVED5 : UInt32 = 2048
+
+pub const CLSCTX_RESERVED6 : UInt32 = 16777216
+
+pub const CLSCTX_SERVER : UInt32 = 21
+
+pub const CLSCTX_SERVER_MUST_BE_EQUAL_OR_GREATER_PRIVILEGE : UInt32 = 134217728
+
+pub const COINIT_APARTMENTTHREADED : Int32 = 2
+
+pub const COINIT_DISABLE_OLE1DDE : Int32 = 4
+
+pub const COINIT_MULTITHREADED : Int32 = 0
+
+pub const COINIT_SPEED_OVER_MEMORY : Int32 = 8
+
+pub const WIN32_PACKAGE : String = "Combaseapi"
+
+pub fn co_init_mta() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn co_init_sta() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn co_uninit() -> Unit
+
+pub fn create_instance(@Win32Runtime.Guid, @Win32Runtime.Guid, ctx? : UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn[T : @Win32Runtime.IsComInterface] create_instance_as(@Win32Runtime.Guid, ctx? : UInt32) -> T raise @Win32Runtime.Win32Failure
+
+pub fn guid_to_string(@Win32Runtime.Guid) -> String
+
+pub fn parse_clsid(String) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure
+
+pub fn parse_iid(String) -> @Win32Runtime.Guid raise @Win32Runtime.Win32Failure
+
+pub fn take_co_task_wstr(UInt64) -> String
+
+pub fn[R] with_com_apartment(multithreaded? : Bool, () -> R raise @Win32Runtime.Win32Failure) -> R raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

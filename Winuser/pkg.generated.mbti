@@ -1,0 +1,1165 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winuser"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const CF_DIBV5 : UInt32 = 17
+
+pub const CF_UNICODETEXT : UInt32 = 13
+
+pub const CW_USEDEFAULT : Int32 = -2147483648
+
+pub const DEFAULT_DPI : UInt32 = 96
+
+pub const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE : Int32 = -3
+
+pub const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 : Int32 = -4
+
+pub const DPI_AWARENESS_CONTEXT_SYSTEM_AWARE : Int32 = -2
+
+pub const DPI_AWARENESS_CONTEXT_UNAWARE : Int32 = -1
+
+pub const DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED : Int32 = -5
+
+pub const DT_BOTTOM : UInt32 = 8
+
+pub const DT_CALCRECT : UInt32 = 1024
+
+pub const DT_CENTER : UInt32 = 1
+
+pub const DT_EDITCONTROL : UInt32 = 8192
+
+pub const DT_END_ELLIPSIS : UInt32 = 32768
+
+pub const DT_EXPANDTABS : UInt32 = 64
+
+pub const DT_EXTERNALLEADING : UInt32 = 512
+
+pub const DT_HIDEPREFIX : UInt32 = 1048576
+
+pub const DT_INTERNAL : UInt32 = 4096
+
+pub const DT_LEFT : UInt32 = 0
+
+pub const DT_MODIFYSTRING : UInt32 = 65536
+
+pub const DT_NOCLIP : UInt32 = 256
+
+pub const DT_NOFULLWIDTHCHARBREAK : UInt32 = 524288
+
+pub const DT_NOPREFIX : UInt32 = 2048
+
+pub const DT_PATH_ELLIPSIS : UInt32 = 16384
+
+pub const DT_PREFIXONLY : UInt32 = 2097152
+
+pub const DT_RIGHT : UInt32 = 2
+
+pub const DT_RTLREADING : UInt32 = 131072
+
+pub const DT_SINGLELINE : UInt32 = 32
+
+pub const DT_TABSTOP : UInt32 = 128
+
+pub const DT_TOP : UInt32 = 0
+
+pub const DT_VCENTER : UInt32 = 4
+
+pub const DT_WORDBREAK : UInt32 = 16
+
+pub const DT_WORD_ELLIPSIS : UInt32 = 262144
+
+pub const ELEM_SIZE_PAINTSTRUCT_rgbReserved : Int32 = 1
+
+pub const EM_GETSEL : UInt32 = 0x00B0
+
+pub const EM_SETSEL : UInt32 = 0x00B1
+
+pub const ES_AUTOVSCROLL : UInt32 = 0x0040
+
+pub const ES_MULTILINE : UInt32 = 0x0004
+
+pub const ES_PASSWORD : UInt32 = 0x0020
+
+pub const ES_READONLY : UInt32 = 0x0800
+
+pub const ES_WANTRETURN : UInt32 = 0x1000
+
+pub const GR_GDIOBJECTS : UInt32 = 0
+
+pub const GR_GDIOBJECTS_PEAK : UInt32 = 2
+
+pub const GR_GLOBAL : UInt32 = 4294967294
+
+pub const GR_USEROBJECTS : UInt32 = 1
+
+pub const GR_USEROBJECTS_PEAK : UInt32 = 4
+
+pub const LEN_PAINTSTRUCT_rgbReserved : Int32 = 32
+
+pub const MB_ABORTRETRYIGNORE : UInt32 = 2
+
+pub const MB_APPLMODAL : UInt32 = 0
+
+pub const MB_CANCELTRYCONTINUE : UInt32 = 6
+
+pub const MB_DEFAULT_DESKTOP_ONLY : UInt32 = 131072
+
+pub const MB_DEFBUTTON1 : UInt32 = 0
+
+pub const MB_DEFBUTTON2 : UInt32 = 256
+
+pub const MB_DEFBUTTON3 : UInt32 = 512
+
+pub const MB_DEFBUTTON4 : UInt32 = 768
+
+pub const MB_DEFMASK : UInt32 = 3840
+
+pub const MB_HELP : UInt32 = 16384
+
+pub const MB_ICONASTERISK : UInt32 = 64
+
+pub const MB_ICONERROR : UInt32 = 16
+
+pub const MB_ICONEXCLAMATION : UInt32 = 48
+
+pub const MB_ICONHAND : UInt32 = 16
+
+pub const MB_ICONINFORMATION : UInt32 = 64
+
+pub const MB_ICONMASK : UInt32 = 240
+
+pub const MB_ICONQUESTION : UInt32 = 32
+
+pub const MB_ICONSTOP : UInt32 = 16
+
+pub const MB_ICONWARNING : UInt32 = 48
+
+pub const MB_MISCMASK : UInt32 = 49152
+
+pub const MB_MODEMASK : UInt32 = 12288
+
+pub const MB_NOFOCUS : UInt32 = 32768
+
+pub const MB_OK : UInt32 = 0
+
+pub const MB_OKCANCEL : UInt32 = 1
+
+pub const MB_RETRYCANCEL : UInt32 = 5
+
+pub const MB_RIGHT : UInt32 = 524288
+
+pub const MB_RTLREADING : UInt32 = 1048576
+
+pub const MB_SERVICE_NOTIFICATION : UInt32 = 2097152
+
+pub const MB_SERVICE_NOTIFICATION_NT3X : UInt32 = 262144
+
+pub const MB_SETFOREGROUND : UInt32 = 65536
+
+pub const MB_SYSTEMMODAL : UInt32 = 4096
+
+pub const MB_TASKMODAL : UInt32 = 8192
+
+pub const MB_TOPMOST : UInt32 = 262144
+
+pub const MB_TYPEMASK : UInt32 = 15
+
+pub const MB_USERICON : UInt32 = 128
+
+pub const MB_YESNO : UInt32 = 4
+
+pub const MB_YESNOCANCEL : UInt32 = 3
+
+pub const MDT_ANGULAR_DPI : Int32 = 1
+
+pub const MDT_EFFECTIVE_DPI : Int32 = 0
+
+pub const MDT_RAW_DPI : Int32 = 2
+
+pub const MOD_ALT : UInt32 = 0x0001
+
+pub const MOD_CONTROL : UInt32 = 0x0002
+
+pub const MOD_NONE : UInt32 = 0
+
+pub const MOD_NOREPEAT : UInt32 = 0x4000
+
+pub const MOD_SHIFT : UInt32 = 0x0004
+
+pub const MOD_WIN : UInt32 = 0x0008
+
+pub const MONITORINFOF_PRIMARY : UInt32 = 1
+
+pub const MONITOR_DEFAULTTONEAREST : UInt32 = 2
+
+pub const MONITOR_DEFAULTTONULL : UInt32 = 0
+
+pub const MONITOR_DEFAULTTOPRIMARY : UInt32 = 1
+
+pub const MOUSE_BUTTON_LEFT : Int32 = 0
+
+pub const MOUSE_BUTTON_MIDDLE : Int32 = 2
+
+pub const MOUSE_BUTTON_RIGHT : Int32 = 1
+
+pub const OFF_MINMAXINFO_ptMaxPosition : Int32 = 16
+
+pub const OFF_MINMAXINFO_ptMaxSize : Int32 = 8
+
+pub const OFF_MINMAXINFO_ptMaxTrackSize : Int32 = 32
+
+pub const OFF_MINMAXINFO_ptMinTrackSize : Int32 = 24
+
+pub const OFF_MINMAXINFO_ptReserved : Int32 = 0
+
+pub const OFF_MONITORINFO_cbSize : Int32 = 0
+
+pub const OFF_MONITORINFO_dwFlags : Int32 = 36
+
+pub const OFF_MONITORINFO_rcMonitor : Int32 = 4
+
+pub const OFF_MONITORINFO_rcWork : Int32 = 20
+
+pub const OFF_MSG_hwnd : Int32 = 0
+
+pub const OFF_MSG_lParam : Int32 = 24
+
+pub const OFF_MSG_message : Int32 = 8
+
+pub const OFF_MSG_pt : Int32 = 36
+
+pub const OFF_MSG_time : Int32 = 32
+
+pub const OFF_MSG_wParam : Int32 = 16
+
+pub const OFF_PAINTSTRUCT_fErase : Int32 = 8
+
+pub const OFF_PAINTSTRUCT_fIncUpdate : Int32 = 32
+
+pub const OFF_PAINTSTRUCT_fRestore : Int32 = 28
+
+pub const OFF_PAINTSTRUCT_hdc : Int32 = 0
+
+pub const OFF_PAINTSTRUCT_rcPaint : Int32 = 12
+
+pub const OFF_PAINTSTRUCT_rgbReserved : Int32 = 36
+
+pub const OFF_POINTER_INFO_ButtonChangeType : Int32 = 88
+
+pub const OFF_POINTER_INFO_InputData : Int32 = 72
+
+pub const OFF_POINTER_INFO_PerformanceCount : Int32 = 80
+
+pub const OFF_POINTER_INFO_dwKeyStates : Int32 = 76
+
+pub const OFF_POINTER_INFO_dwTime : Int32 = 64
+
+pub const OFF_POINTER_INFO_frameId : Int32 = 8
+
+pub const OFF_POINTER_INFO_historyCount : Int32 = 68
+
+pub const OFF_POINTER_INFO_hwndTarget : Int32 = 24
+
+pub const OFF_POINTER_INFO_pointerFlags : Int32 = 12
+
+pub const OFF_POINTER_INFO_pointerId : Int32 = 4
+
+pub const OFF_POINTER_INFO_pointerType : Int32 = 0
+
+pub const OFF_POINTER_INFO_ptHimetricLocation : Int32 = 40
+
+pub const OFF_POINTER_INFO_ptHimetricLocationRaw : Int32 = 56
+
+pub const OFF_POINTER_INFO_ptPixelLocation : Int32 = 32
+
+pub const OFF_POINTER_INFO_ptPixelLocationRaw : Int32 = 48
+
+pub const OFF_POINTER_INFO_sourceDevice : Int32 = 16
+
+pub const OFF_POINTER_PEN_INFO_penFlags : Int32 = 96
+
+pub const OFF_POINTER_PEN_INFO_penMask : Int32 = 100
+
+pub const OFF_POINTER_PEN_INFO_pointerInfo : Int32 = 0
+
+pub const OFF_POINTER_PEN_INFO_pressure : Int32 = 104
+
+pub const OFF_POINTER_PEN_INFO_rotation : Int32 = 108
+
+pub const OFF_POINTER_PEN_INFO_tiltX : Int32 = 112
+
+pub const OFF_POINTER_PEN_INFO_tiltY : Int32 = 116
+
+pub const OFF_POINTER_TOUCH_INFO_orientation : Int32 = 136
+
+pub const OFF_POINTER_TOUCH_INFO_pointerInfo : Int32 = 0
+
+pub const OFF_POINTER_TOUCH_INFO_pressure : Int32 = 140
+
+pub const OFF_POINTER_TOUCH_INFO_rcContact : Int32 = 104
+
+pub const OFF_POINTER_TOUCH_INFO_rcContactRaw : Int32 = 120
+
+pub const OFF_POINTER_TOUCH_INFO_touchFlags : Int32 = 96
+
+pub const OFF_POINTER_TOUCH_INFO_touchMask : Int32 = 100
+
+pub const OFF_POINT_x : Int32 = 0
+
+pub const OFF_POINT_y : Int32 = 4
+
+pub const OFF_RECT_bottom : Int32 = 12
+
+pub const OFF_RECT_left : Int32 = 0
+
+pub const OFF_RECT_right : Int32 = 8
+
+pub const OFF_RECT_top : Int32 = 4
+
+pub const OFF_SIZE_cx : Int32 = 0
+
+pub const OFF_SIZE_cy : Int32 = 4
+
+pub const OFF_TPMPARAMS_cbSize : Int32 = 0
+
+pub const OFF_TPMPARAMS_rcExclude : Int32 = 4
+
+pub const OFF_TRACKMOUSEEVENT_cbSize : Int32 = 0
+
+pub const OFF_TRACKMOUSEEVENT_dwFlags : Int32 = 4
+
+pub const OFF_TRACKMOUSEEVENT_dwHoverTime : Int32 = 16
+
+pub const OFF_TRACKMOUSEEVENT_hwndTrack : Int32 = 8
+
+pub const OFF_WNDCLASSEXW_cbClsExtra : Int32 = 16
+
+pub const OFF_WNDCLASSEXW_cbSize : Int32 = 0
+
+pub const OFF_WNDCLASSEXW_cbWndExtra : Int32 = 20
+
+pub const OFF_WNDCLASSEXW_hCursor : Int32 = 40
+
+pub const OFF_WNDCLASSEXW_hIcon : Int32 = 32
+
+pub const OFF_WNDCLASSEXW_hIconSm : Int32 = 72
+
+pub const OFF_WNDCLASSEXW_hInstance : Int32 = 24
+
+pub const OFF_WNDCLASSEXW_hbrBackground : Int32 = 48
+
+pub const OFF_WNDCLASSEXW_lpfnWndProc : Int32 = 8
+
+pub const OFF_WNDCLASSEXW_lpszClassName : Int32 = 64
+
+pub const OFF_WNDCLASSEXW_lpszMenuName : Int32 = 56
+
+pub const OFF_WNDCLASSEXW_style : Int32 = 4
+
+pub const SIZEOF_MINMAXINFO : Int32 = 40
+
+pub const SIZEOF_MONITORINFO : Int32 = 40
+
+pub const SIZEOF_MSG : Int32 = 48
+
+pub const SIZEOF_PAINTSTRUCT : Int32 = 72
+
+pub const SIZEOF_POINT : Int32 = 8
+
+pub const SIZEOF_POINTER_INFO : Int32 = 96
+
+pub const SIZEOF_POINTER_PEN_INFO : Int32 = 120
+
+pub const SIZEOF_POINTER_TOUCH_INFO : Int32 = 144
+
+pub const SIZEOF_RECT : Int32 = 16
+
+pub const SIZEOF_SIZE : Int32 = 8
+
+pub const SIZEOF_TPMPARAMS : Int32 = 20
+
+pub const SIZEOF_TRACKMOUSEEVENT : Int32 = 24
+
+pub const SIZEOF_WNDCLASSEXW : Int32 = 80
+
+pub const SM_ARRANGE : Int32 = 56
+
+pub const SM_CLEANBOOT : Int32 = 67
+
+pub const SM_CMONITORS : Int32 = 80
+
+pub const SM_CMOUSEBUTTONS : Int32 = 43
+
+pub const SM_CONVERTIBLESLATEMODE : Int32 = 8195
+
+pub const SM_CXBORDER : Int32 = 5
+
+pub const SM_CXCURSOR : Int32 = 13
+
+pub const SM_CXDLGFRAME : Int32 = 7
+
+pub const SM_CXDOUBLECLK : Int32 = 36
+
+pub const SM_CXDRAG : Int32 = 68
+
+pub const SM_CXEDGE : Int32 = 45
+
+pub const SM_CXFIXEDFRAME : Int32 = 7
+
+pub const SM_CXFOCUSBORDER : Int32 = 83
+
+pub const SM_CXFRAME : Int32 = 32
+
+pub const SM_CXFULLSCREEN : Int32 = 16
+
+pub const SM_CXHSCROLL : Int32 = 21
+
+pub const SM_CXHTHUMB : Int32 = 10
+
+pub const SM_CXICON : Int32 = 11
+
+pub const SM_CXICONSPACING : Int32 = 38
+
+pub const SM_CXMAXIMIZED : Int32 = 61
+
+pub const SM_CXMAXTRACK : Int32 = 59
+
+pub const SM_CXMENUCHECK : Int32 = 71
+
+pub const SM_CXMENUSIZE : Int32 = 54
+
+pub const SM_CXMIN : Int32 = 28
+
+pub const SM_CXMINIMIZED : Int32 = 57
+
+pub const SM_CXMINSPACING : Int32 = 47
+
+pub const SM_CXMINTRACK : Int32 = 34
+
+pub const SM_CXPADDEDBORDER : Int32 = 92
+
+pub const SM_CXSCREEN : Int32 = 0
+
+pub const SM_CXSIZE : Int32 = 30
+
+pub const SM_CXSIZEFRAME : Int32 = 32
+
+pub const SM_CXSMICON : Int32 = 49
+
+pub const SM_CXSMSIZE : Int32 = 52
+
+pub const SM_CXVIRTUALSCREEN : Int32 = 78
+
+pub const SM_CXVSCROLL : Int32 = 2
+
+pub const SM_CYBORDER : Int32 = 6
+
+pub const SM_CYCAPTION : Int32 = 4
+
+pub const SM_CYCURSOR : Int32 = 14
+
+pub const SM_CYDLGFRAME : Int32 = 8
+
+pub const SM_CYDOUBLECLK : Int32 = 37
+
+pub const SM_CYDRAG : Int32 = 69
+
+pub const SM_CYEDGE : Int32 = 46
+
+pub const SM_CYFIXEDFRAME : Int32 = 8
+
+pub const SM_CYFOCUSBORDER : Int32 = 84
+
+pub const SM_CYFRAME : Int32 = 33
+
+pub const SM_CYFULLSCREEN : Int32 = 17
+
+pub const SM_CYHSCROLL : Int32 = 3
+
+pub const SM_CYICON : Int32 = 12
+
+pub const SM_CYICONSPACING : Int32 = 39
+
+pub const SM_CYKANJIWINDOW : Int32 = 18
+
+pub const SM_CYMAXIMIZED : Int32 = 62
+
+pub const SM_CYMAXTRACK : Int32 = 60
+
+pub const SM_CYMENU : Int32 = 15
+
+pub const SM_CYMENUCHECK : Int32 = 72
+
+pub const SM_CYMENUSIZE : Int32 = 55
+
+pub const SM_CYMIN : Int32 = 29
+
+pub const SM_CYMINIMIZED : Int32 = 58
+
+pub const SM_CYMINSPACING : Int32 = 48
+
+pub const SM_CYMINTRACK : Int32 = 35
+
+pub const SM_CYSCREEN : Int32 = 1
+
+pub const SM_CYSIZE : Int32 = 31
+
+pub const SM_CYSIZEFRAME : Int32 = 33
+
+pub const SM_CYSMCAPTION : Int32 = 51
+
+pub const SM_CYSMICON : Int32 = 50
+
+pub const SM_CYSMSIZE : Int32 = 53
+
+pub const SM_CYVIRTUALSCREEN : Int32 = 79
+
+pub const SM_CYVSCROLL : Int32 = 20
+
+pub const SM_CYVTHUMB : Int32 = 9
+
+pub const SM_DBCSENABLED : Int32 = 42
+
+pub const SM_DEBUG : Int32 = 22
+
+pub const SM_DIGITIZER : Int32 = 94
+
+pub const SM_IMMENABLED : Int32 = 82
+
+pub const SM_MAXIMUMTOUCHES : Int32 = 95
+
+pub const SM_MEDIACENTER : Int32 = 87
+
+pub const SM_MENUDROPALIGNMENT : Int32 = 40
+
+pub const SM_MIDEASTENABLED : Int32 = 74
+
+pub const SM_MOUSEHORIZONTALWHEELPRESENT : Int32 = 91
+
+pub const SM_MOUSEPRESENT : Int32 = 19
+
+pub const SM_MOUSEWHEELPRESENT : Int32 = 75
+
+pub const SM_NETWORK : Int32 = 63
+
+pub const SM_PENWINDOWS : Int32 = 41
+
+pub const SM_REMOTECONTROL : Int32 = 8193
+
+pub const SM_REMOTESESSION : Int32 = 4096
+
+pub const SM_SAMEDISPLAYFORMAT : Int32 = 81
+
+pub const SM_SECURE : Int32 = 44
+
+pub const SM_SERVERR2 : Int32 = 89
+
+pub const SM_SHOWSOUNDS : Int32 = 70
+
+pub const SM_SHUTTINGDOWN : Int32 = 8192
+
+pub const SM_SLOWMACHINE : Int32 = 73
+
+pub const SM_STARTER : Int32 = 88
+
+pub const SM_SWAPBUTTON : Int32 = 23
+
+pub const SM_SYSTEMDOCKED : Int32 = 8196
+
+pub const SM_TABLETPC : Int32 = 86
+
+pub const SM_XVIRTUALSCREEN : Int32 = 76
+
+pub const SM_YVIRTUALSCREEN : Int32 = 77
+
+pub const SW_FORCEMINIMIZE : Int32 = 11
+
+pub const SW_HIDE : Int32 = 0
+
+pub const SW_MAX : Int32 = 11
+
+pub const SW_MAXIMIZE : Int32 = 3
+
+pub const SW_MINIMIZE : Int32 = 6
+
+pub const SW_NORMAL : Int32 = 1
+
+pub const SW_RESTORE : Int32 = 9
+
+pub const SW_SHOW : Int32 = 5
+
+pub const SW_SHOWDEFAULT : Int32 = 10
+
+pub const SW_SHOWMAXIMIZED : Int32 = 3
+
+pub const SW_SHOWMINIMIZED : Int32 = 2
+
+pub const SW_SHOWMINNOACTIVE : Int32 = 7
+
+pub const SW_SHOWNA : Int32 = 8
+
+pub const SW_SHOWNOACTIVATE : Int32 = 4
+
+pub const SW_SHOWNORMAL : Int32 = 1
+
+pub const WIN32_PACKAGE : String = "Winuser"
+
+pub const WM_ACTIVATE : UInt32 = 6
+
+pub const WM_APP : UInt32 = 32768
+
+pub const WM_CHAR : UInt32 = 258
+
+pub const WM_CLIPBOARDUPDATE : UInt32 = 797
+
+pub const WM_CLOSE : UInt32 = 16
+
+pub const WM_COMMAND : UInt32 = 273
+
+pub const WM_CREATE : UInt32 = 1
+
+pub const WM_DESTROY : UInt32 = 2
+
+pub const WM_DPICHANGED : UInt32 = 736
+
+pub const WM_ENABLE : UInt32 = 10
+
+pub const WM_ERASEBKGND : UInt32 = 20
+
+pub const WM_GETMINMAXINFO : UInt32 = 36
+
+pub const WM_GETTEXT : UInt32 = 13
+
+pub const WM_HOTKEY : UInt32 = 786
+
+pub const WM_HSCROLL : UInt32 = 276
+
+pub const WM_KEYDOWN : UInt32 = 256
+
+pub const WM_KEYUP : UInt32 = 257
+
+pub const WM_KILLFOCUS : UInt32 = 8
+
+pub const WM_LBUTTONDOWN : UInt32 = 513
+
+pub const WM_LBUTTONUP : UInt32 = 514
+
+pub const WM_MBUTTONDOWN : UInt32 = 519
+
+pub const WM_MBUTTONUP : UInt32 = 520
+
+pub const WM_MOUSEMOVE : UInt32 = 512
+
+pub const WM_MOUSEWHEEL : UInt32 = 522
+
+pub const WM_MOVE : UInt32 = 3
+
+pub const WM_NCCALCSIZE : UInt32 = 131
+
+pub const WM_NCCREATE : UInt32 = 129
+
+pub const WM_NCDESTROY : UInt32 = 130
+
+pub const WM_NCHITTEST : UInt32 = 132
+
+pub const WM_NCPAINT : UInt32 = 133
+
+pub const WM_NULL : UInt32 = 0
+
+pub const WM_PAINT : UInt32 = 15
+
+pub const WM_POINTERDOWN : UInt32 = 582
+
+pub const WM_POINTERUP : UInt32 = 583
+
+pub const WM_POINTERUPDATE : UInt32 = 581
+
+pub const WM_QUIT : UInt32 = 18
+
+pub const WM_RBUTTONDOWN : UInt32 = 516
+
+pub const WM_RBUTTONUP : UInt32 = 517
+
+pub const WM_SETCURSOR : UInt32 = 32
+
+pub const WM_SETFOCUS : UInt32 = 7
+
+pub const WM_SETTEXT : UInt32 = 12
+
+pub const WM_SHOWWINDOW : UInt32 = 24
+
+pub const WM_SIZE : UInt32 = 5
+
+pub const WM_SYSCOMMAND : UInt32 = 274
+
+pub const WM_SYSKEYDOWN : UInt32 = 260
+
+pub const WM_SYSKEYUP : UInt32 = 261
+
+pub const WM_TIMER : UInt32 = 275
+
+pub const WM_USER : UInt32 = 1024
+
+pub const WM_VSCROLL : UInt32 = 277
+
+pub const WS_ACTIVECAPTION : UInt32 = 1
+
+pub const WS_BORDER : UInt32 = 8388608
+
+pub const WS_CAPTION : UInt32 = 12582912
+
+pub const WS_CHILD : UInt32 = 1073741824
+
+pub const WS_CHILDWINDOW : UInt32 = 1073741824
+
+pub const WS_CLIPCHILDREN : UInt32 = 33554432
+
+pub const WS_CLIPSIBLINGS : UInt32 = 67108864
+
+pub const WS_DISABLED : UInt32 = 134217728
+
+pub const WS_DLGFRAME : UInt32 = 4194304
+
+pub const WS_GROUP : UInt32 = 131072
+
+pub const WS_HSCROLL : UInt32 = 1048576
+
+pub const WS_ICONIC : UInt32 = 536870912
+
+pub const WS_MAXIMIZE : UInt32 = 16777216
+
+pub const WS_MAXIMIZEBOX : UInt32 = 65536
+
+pub const WS_MINIMIZE : UInt32 = 536870912
+
+pub const WS_MINIMIZEBOX : UInt32 = 131072
+
+pub const WS_OVERLAPPED : UInt32 = 0
+
+pub const WS_OVERLAPPEDWINDOW : UInt32 = 13565952
+
+pub const WS_POPUP : UInt32 = 2147483648
+
+pub const WS_POPUPWINDOW : UInt32 = 2156396544
+
+pub const WS_SIZEBOX : UInt32 = 262144
+
+pub const WS_SYSMENU : UInt32 = 524288
+
+pub const WS_TABSTOP : UInt32 = 65536
+
+pub const WS_THICKFRAME : UInt32 = 262144
+
+pub const WS_TILED : UInt32 = 0
+
+pub const WS_TILEDWINDOW : UInt32 = 13565952
+
+pub const WS_VISIBLE : UInt32 = 268435456
+
+pub const WS_VSCROLL : UInt32 = 2097152
+
+#deprecated
+pub fn beep(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn center_rect_in_work_area(@Win32Runtime.Rect, Int32, Int32) -> @Win32Runtime.Rect
+
+pub fn child_windows(UInt64) -> Array[UInt64] raise @Win32Runtime.Win32Failure
+
+pub fn client_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
+
+pub fn clipboard_get_rgba() -> (Int32, Int32, Bytes)? raise @Win32Runtime.Win32Failure
+
+pub fn clipboard_get_text() -> String? raise @Win32Runtime.Win32Failure
+
+pub fn clipboard_has_rgba() -> Bool
+
+pub fn clipboard_has_text() -> Bool
+
+pub fn clipboard_set_rgba(Bytes, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn clipboard_set_text(String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn clipboard_text() -> String? raise @Win32Runtime.Win32Failure
+
+pub fn create_message_window(String, String, (UInt64, UInt32, UInt64, UInt64) -> Int64) -> (UInt64, UInt16) raise @Win32Runtime.Win32Failure
+
+pub fn decode_wm_hotkey(UInt64, UInt64) -> HotkeyEvent
+
+pub fn desktop_is_interactive() -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn desktop_window() -> UInt64
+
+pub fn destroy_message_window(UInt64, String) -> Unit
+
+pub fn dpi_for_monitor(UInt64, dpi_type? : Int32) -> (UInt32, UInt32)
+
+pub fn dpi_for_window(UInt64) -> UInt32
+
+pub fn dpi_scale_for_monitor(UInt64, dpi_type? : Int32) -> Double
+
+pub fn dpi_scale_for_window(UInt64) -> Double
+
+pub fn dpi_to_scale(UInt32) -> Double
+
+pub fn draw_text_in(UInt64, String, @Win32Runtime.Rect, UInt32) -> (Int32, @Win32Runtime.Rect) raise @Win32Runtime.Win32Failure
+
+pub fn enum_child_windows(UInt64, (UInt64) -> Bool raise @Win32Runtime.Win32Failure) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn enum_display_monitors() -> Array[DisplayMonitorInfo] raise @Win32Runtime.Win32Failure
+
+pub fn enum_windows((UInt64) -> Bool raise @Win32Runtime.Win32Failure) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn fill_rect_with(UInt64, @Win32Runtime.Rect, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn foreground_window() -> UInt64
+
+pub fn frame_rect_with(UInt64, @Win32Runtime.Rect, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn gdi_object_count() -> UInt32 raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn get_window_text(UInt64) -> String
+
+pub fn gui_resources(UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn is_reduce_motion_enabled() -> Bool
+
+pub fn is_window(UInt64) -> Bool
+
+pub fn live_window_classes() -> Int32
+
+pub fn live_windows() -> Int32
+
+pub fn lparam_words(UInt64) -> (Int32, Int32)
+
+#deprecated
+pub fn message_a(UInt64, Bytes, Bytes, UInt32) -> Int32
+
+pub fn message_beep(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn message_box(String, String, style? : UInt32, owner? : UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub fn monitor_for_window(UInt64, flags? : UInt32) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure
+
+pub fn monitor_from_point(Int32, Int32, flags? : UInt32) -> UInt64
+
+pub fn monitor_from_rect(@Win32Runtime.Rect, flags? : UInt32) -> UInt64
+
+pub fn monitor_info(UInt64, dpi_type? : Int32) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure
+
+pub fn post_quit(Int32) -> Unit
+
+pub fn pump_messages() -> Int32?
+
+pub fn register_hot_key(UInt64, Int32, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn run_app(String, on_create~ : (Window) -> Unit raise @Win32Runtime.Win32Failure, on_message? : (UInt64, UInt32, UInt64, UInt64) -> Int64, rect? : @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn run_message_loop() -> Int32 raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn set_cursor(Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_cursor_pos(Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn set_foreground(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_foreground_window(UInt64) -> Bool
+
+pub fn set_process_dpi_awareness_per_monitor_v2() -> Bool
+
+pub fn set_window_text(UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn show(UInt64, Int32) -> Bool
+
+pub fn system_is_dark_mode() -> Bool
+
+pub fn system_metrics(Int32) -> Int32
+
+pub fn top_level_windows() -> Array[UInt64] raise @Win32Runtime.Win32Failure
+
+pub fn unregister_hot_key(UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn user_object_count() -> UInt32 raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn window_is(UInt64) -> Bool
+
+pub fn window_rect(UInt64) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
+
+pub fn window_text(UInt64) -> String
+
+pub fn[R] with_clipboard(hwnd? : UInt64, () -> R raise @Win32Runtime.Win32Failure) -> R raise @Win32Runtime.Win32Failure
+
+pub fn[T] with_window_class(String, (UInt64, UInt32, UInt64, UInt64) -> Int64, (WindowClass) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct Control {
+  // private fields
+}
+pub fn Control::click(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Control::close(Self) -> Unit
+pub fn Control::hwnd(Self) -> UInt64
+pub fn Control::selection(Self) -> (Int32, Int32)
+pub fn Control::set_bounds(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn Control::set_enabled(Self, Bool) -> Unit
+pub fn Control::set_focus(Self) -> Unit
+pub fn Control::set_selection(Self, Int32, Int32) -> Unit
+pub fn Control::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Control::set_visible(Self, Bool) -> Unit
+pub fn Control::text(Self) -> String raise @Win32Runtime.Win32Failure
+
+pub(all) struct DisplayMonitorInfo {
+  hmonitor : UInt64
+  bounds : @Win32Runtime.Rect
+  work_area : @Win32Runtime.Rect
+  is_primary : Bool
+  dpi_x : UInt32
+  dpi_y : UInt32
+  scale_factor : Double
+  device_name : String
+}
+pub fn DisplayMonitorInfo::height(Self) -> Int32
+pub fn DisplayMonitorInfo::scale_x(Self) -> Double
+pub fn DisplayMonitorInfo::scale_y(Self) -> Double
+pub fn DisplayMonitorInfo::width(Self) -> Int32
+pub fn DisplayMonitorInfo::work_height(Self) -> Int32
+pub fn DisplayMonitorInfo::work_width(Self) -> Int32
+
+pub struct GlobalHotkey {
+  // private fields
+}
+pub fn GlobalHotkey::id(Self) -> Int32
+pub fn GlobalHotkey::is_registered(Self) -> Bool
+pub fn GlobalHotkey::modifiers(Self) -> UInt32
+pub fn GlobalHotkey::register(UInt64, Int32, UInt32, UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn GlobalHotkey::unregister(Self) -> Unit
+pub fn GlobalHotkey::virtual_key(Self) -> UInt32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HotkeyEvent {
+  id : Int32
+  modifiers : UInt32
+  virtual_key : UInt32
+}
+pub fn HotkeyEvent::equal(Self, Self) -> Bool
+pub fn HotkeyEvent::has_alt(Self) -> Bool
+pub fn HotkeyEvent::has_control(Self) -> Bool
+pub fn HotkeyEvent::has_shift(Self) -> Bool
+pub fn HotkeyEvent::has_win(Self) -> Bool
+pub fn HotkeyEvent::not_equal(Self, Self) -> Bool
+pub fn HotkeyEvent::to_repr(Self) -> @debug.Repr
+
+pub(all) struct MINMAXINFO {
+  pt_reserved : POINT
+  pt_max_size : POINT
+  pt_max_position : POINT
+  pt_min_track_size : POINT
+  pt_max_track_size : POINT
+}
+pub fn MINMAXINFO::from_buf(Bytes, off? : Int32) -> Self
+pub fn MINMAXINFO::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn MINMAXINFO::size() -> Int32
+pub fn MINMAXINFO::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn MINMAXINFO::to_bytes(Self) -> Bytes
+pub fn MINMAXINFO::zero() -> Self
+
+pub(all) struct MONITORINFO {
+  cb_size : UInt32
+  rc_monitor : RECT
+  rc_work : RECT
+  dw_flags : UInt32
+}
+pub fn MONITORINFO::from_buf(Bytes, off? : Int32) -> Self
+pub fn MONITORINFO::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn MONITORINFO::size() -> Int32
+pub fn MONITORINFO::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn MONITORINFO::to_bytes(Self) -> Bytes
+pub fn MONITORINFO::zero() -> Self
+
+pub(all) struct MSG {
+  hwnd : UInt64
+  message : UInt32
+  w_param : UInt64
+  l_param : Int64
+  time : UInt32
+  pt : POINT
+}
+pub fn MSG::from_buf(Bytes, off? : Int32) -> Self
+pub fn MSG::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn MSG::size() -> Int32
+pub fn MSG::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn MSG::to_bytes(Self) -> Bytes
+pub fn MSG::zero() -> Self
+
+pub(all) struct POINT {
+  x : Int32
+  y : Int32
+}
+pub fn POINT::from_buf(Bytes, off? : Int32) -> Self
+pub fn POINT::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn POINT::size() -> Int32
+pub fn POINT::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn POINT::to_bytes(Self) -> Bytes
+pub fn POINT::zero() -> Self
+
+pub(all) struct POINTER_INFO {
+  pointer_type : Int32
+  pointer_id : UInt32
+  frame_id : UInt32
+  pointer_flags : UInt32
+  source_device : UInt64
+  hwnd_target : UInt64
+  pt_pixel_location : POINT
+  pt_himetric_location : POINT
+  pt_pixel_location_raw : POINT
+  pt_himetric_location_raw : POINT
+  dw_time : UInt32
+  history_count : UInt32
+  input_data : Int32
+  dw_key_states : UInt32
+  performance_count : UInt64
+  button_change_type : Int32
+}
+pub fn POINTER_INFO::from_buf(Bytes, off? : Int32) -> Self
+pub fn POINTER_INFO::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn POINTER_INFO::size() -> Int32
+pub fn POINTER_INFO::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn POINTER_INFO::to_bytes(Self) -> Bytes
+pub fn POINTER_INFO::zero() -> Self
+
+#derive(Eq)
+pub(all) enum PopupMenuItem {
+  Item(label~ : String, id~ : String, enabled~ : Bool, checked~ : Bool, shortcut~ : String)
+  Separator
+  Submenu(label~ : String, items~ : Array[PopupMenuItem], enabled~ : Bool)
+}
+pub fn PopupMenuItem::equal(Self, Self) -> Bool
+pub fn PopupMenuItem::item(String, String, enabled? : Bool, checked? : Bool, shortcut? : String) -> Self
+pub fn PopupMenuItem::not_equal(Self, Self) -> Bool
+pub fn PopupMenuItem::submenu(String, ArrayView[Self], enabled? : Bool) -> Self
+
+pub(all) struct RECT {
+  left : Int32
+  top : Int32
+  right : Int32
+  bottom : Int32
+}
+pub fn RECT::from_buf(Bytes, off? : Int32) -> Self
+pub fn RECT::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn RECT::size() -> Int32
+pub fn RECT::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn RECT::to_bytes(Self) -> Bytes
+pub fn RECT::zero() -> Self
+
+pub(all) struct SIZE {
+  cx : Int32
+  cy : Int32
+}
+pub fn SIZE::from_buf(Bytes, off? : Int32) -> Self
+pub fn SIZE::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn SIZE::size() -> Int32
+pub fn SIZE::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn SIZE::to_bytes(Self) -> Bytes
+pub fn SIZE::zero() -> Self
+
+pub(all) struct TRACKMOUSEEVENT {
+  cb_size : UInt32
+  dw_flags : UInt32
+  hwnd_track : UInt64
+  dw_hover_time : UInt32
+}
+pub fn TRACKMOUSEEVENT::from_buf(Bytes, off? : Int32) -> Self
+pub fn TRACKMOUSEEVENT::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn TRACKMOUSEEVENT::size() -> Int32
+pub fn TRACKMOUSEEVENT::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn TRACKMOUSEEVENT::to_bytes(Self) -> Bytes
+pub fn TRACKMOUSEEVENT::zero() -> Self
+
+pub struct Window {
+  // private fields
+}
+pub fn Window::add_button(Self, String, on_click~ : () -> Unit, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
+pub fn Window::add_edit(Self, text? : String, on_change? : (String) -> Unit, rect? : @Win32Runtime.Rect, multiline? : Bool, secure? : Bool, read_only? : Bool, border? : Bool, on_submit? : () -> Unit, on_focus_change? : (Bool) -> Unit) -> Control raise @Win32Runtime.Win32Failure
+pub fn Window::add_label(Self, String, rect? : @Win32Runtime.Rect) -> Control raise @Win32Runtime.Win32Failure
+pub fn Window::bounds(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
+pub fn Window::center_on_monitor(Self, monitor? : DisplayMonitorInfo) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::class_name(Self) -> String
+pub fn Window::client_rect(Self) -> @Win32Runtime.Rect raise @Win32Runtime.Win32Failure
+pub fn Window::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn Window::create(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::create_secondary(WindowClass, String, owner? : Self, rect? : @Win32Runtime.Rect, monitor? : DisplayMonitorInfo, centered? : Bool, style? : UInt32, ex_style? : UInt32, visible? : Bool, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::dpi(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn Window::dpi_scale(Self) -> Double raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn Window::get_title(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn Window::hwnd(Self) -> UInt64
+pub fn Window::invalidate(Self, erase? : Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::is_alive(Self) -> Bool
+pub fn Window::kill_timer(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::monitor(Self, flags? : UInt32) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure
+pub fn Window::new(WindowClass, String, style? : UInt32, ex_style? : UInt32, rect? : @Win32Runtime.Rect, parent? : UInt64, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn Window::on_char(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_clipboard_update(Self, () -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_close(Self, () -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_display_frame(Self, (Double) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_dpi_changed(Self, (Int32, @Win32Runtime.Rect) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_file_drop(Self, (Array[String], Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_key_down(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_key_up(Self, (UInt32, UInt64) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_message(Self, UInt32, (UInt64, UInt64) -> Int64?) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_down(Self, (Int32, Int32, Int32) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_move(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_up(Self, (Int32, Int32, Int32) -> Bool) -> @Win32Runtime.Subscription
+pub fn Window::on_mouse_wheel(Self, (Int32, Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_resize(Self, (Int32, Int32) -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::on_setting_change(Self, () -> Unit) -> @Win32Runtime.Subscription
+pub fn[T] Window::paint(Self, (UInt64, @Win32Runtime.Rect) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+pub fn Window::popup_context_menu(Self, ArrayView[(String, () -> Unit)], Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::popup_menu_tree(Self, ArrayView[PopupMenuItem], Int32, Int32) -> String? raise @Win32Runtime.Win32Failure
+pub fn Window::post_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::register_hotkey(Self, Int32, UInt32, UInt32, () -> Unit) -> @Win32Runtime.Subscription
+pub fn Window::send_message(Self, UInt32, wparam? : UInt64, lparam? : Int64) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn Window::set_bounds(Self, @Win32Runtime.Rect) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::set_immersive_dark_mode(Self, Bool) -> Bool
+pub fn Window::set_standard_cursor(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::set_timer(Self, UInt64, UInt32, on_tick? : () -> Unit) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::set_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn Window::show(Self, cmd? : Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn Window::title(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn Window::update(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn[T] Window::with_dc(Self, (UInt64) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+pub struct WindowClass {
+  // private fields
+}
+pub fn WindowClass::atom(Self) -> UInt16
+pub fn WindowClass::is_registered(Self) -> Bool
+pub fn WindowClass::name(Self) -> String
+pub fn WindowClass::register(String, (UInt64, UInt32, UInt64, UInt64) -> Int64, style? : UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn WindowClass::unregister(Self) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct WindowManager {
+  // private fields
+}
+pub fn WindowManager::close_all(Self) -> Unit
+pub fn WindowManager::create_window(Self, String, owner? : Window, rect? : @Win32Runtime.Rect, monitor? : DisplayMonitorInfo, centered? : Bool, style? : UInt32, ex_style? : UInt32, visible? : Bool, handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Window raise @Win32Runtime.Win32Failure
+pub fn WindowManager::dispose(Self) -> Unit
+pub fn WindowManager::live_count(Self) -> Int32
+pub fn WindowManager::new(String, quit_when_empty? : Bool, style? : UInt32, default_handler? : (UInt64, UInt32, UInt64, UInt64) -> Int64) -> Self raise @Win32Runtime.Win32Failure
+pub fn WindowManager::run_loop(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn WindowManager::window_by_hwnd(Self, UInt64) -> Window?
+pub fn WindowManager::windows(Self) -> Array[Window]
+
+// Type aliases
+
+// Traits

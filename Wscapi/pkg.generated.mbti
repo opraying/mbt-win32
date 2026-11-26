@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Wscapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "Wscapi"
+
+pub fn get_anti_malware_uri(Bytes) -> Result[Unit, Int32]
+
+pub fn get_security_provider_health(UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn query_anti_malware_uri() -> Result[Unit, Int32]
+
+pub fn register_for_changes(UInt64, Bytes, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn register_for_user_notifications() -> Result[Unit, Int32]
+
+pub fn un_register_changes(UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

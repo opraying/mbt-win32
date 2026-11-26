@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Lmmsg"
+
+// Values
+pub const WIN32_PACKAGE : String = "Lmmsg"
+
+pub fn message_buffer_send(UInt64, UInt64, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn message_name_add(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn message_name_del(UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,125 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Rasdlg"
+
+// Values
+pub const ELEM_SIZE_RASENTRYDLGA_szEntry : Int32 = 1
+
+pub const ELEM_SIZE_RASENTRYDLGW_szEntry : Int32 = 2
+
+pub const LEN_RASENTRYDLGA_szEntry : Int32 = 257
+
+pub const LEN_RASENTRYDLGW_szEntry : Int32 = 257
+
+pub const OFF_RASDIALDLG_dwError : Int32 = 28
+
+pub const OFF_RASDIALDLG_dwFlags : Int32 = 12
+
+pub const OFF_RASDIALDLG_dwSize : Int32 = 0
+
+pub const OFF_RASDIALDLG_dwSubEntry : Int32 = 24
+
+pub const OFF_RASDIALDLG_hwndOwner : Int32 = 4
+
+pub const OFF_RASDIALDLG_reserved : Int32 = 32
+
+pub const OFF_RASDIALDLG_reserved2 : Int32 = 40
+
+pub const OFF_RASDIALDLG_xDlg : Int32 = 16
+
+pub const OFF_RASDIALDLG_yDlg : Int32 = 20
+
+pub const OFF_RASENTRYDLGA_dwError : Int32 = 284
+
+pub const OFF_RASENTRYDLGA_dwFlags : Int32 = 12
+
+pub const OFF_RASENTRYDLGA_dwSize : Int32 = 0
+
+pub const OFF_RASENTRYDLGA_hwndOwner : Int32 = 4
+
+pub const OFF_RASENTRYDLGA_reserved : Int32 = 288
+
+pub const OFF_RASENTRYDLGA_reserved2 : Int32 = 296
+
+pub const OFF_RASENTRYDLGA_szEntry : Int32 = 24
+
+pub const OFF_RASENTRYDLGA_xDlg : Int32 = 16
+
+pub const OFF_RASENTRYDLGA_yDlg : Int32 = 20
+
+pub const OFF_RASENTRYDLGW_dwError : Int32 = 540
+
+pub const OFF_RASENTRYDLGW_dwFlags : Int32 = 12
+
+pub const OFF_RASENTRYDLGW_dwSize : Int32 = 0
+
+pub const OFF_RASENTRYDLGW_hwndOwner : Int32 = 4
+
+pub const OFF_RASENTRYDLGW_reserved : Int32 = 544
+
+pub const OFF_RASENTRYDLGW_reserved2 : Int32 = 552
+
+pub const OFF_RASENTRYDLGW_szEntry : Int32 = 24
+
+pub const OFF_RASENTRYDLGW_xDlg : Int32 = 16
+
+pub const OFF_RASENTRYDLGW_yDlg : Int32 = 20
+
+pub const OFF_RASPBDLGA_dwCallbackId : Int32 = 24
+
+pub const OFF_RASPBDLGA_dwError : Int32 = 40
+
+pub const OFF_RASPBDLGA_dwFlags : Int32 = 12
+
+pub const OFF_RASPBDLGA_dwSize : Int32 = 0
+
+pub const OFF_RASPBDLGA_hwndOwner : Int32 = 4
+
+pub const OFF_RASPBDLGA_pCallback : Int32 = 32
+
+pub const OFF_RASPBDLGA_reserved : Int32 = 44
+
+pub const OFF_RASPBDLGA_reserved2 : Int32 = 52
+
+pub const OFF_RASPBDLGA_xDlg : Int32 = 16
+
+pub const OFF_RASPBDLGA_yDlg : Int32 = 20
+
+pub const OFF_RASPBDLGW_dwCallbackId : Int32 = 24
+
+pub const OFF_RASPBDLGW_dwError : Int32 = 40
+
+pub const OFF_RASPBDLGW_dwFlags : Int32 = 12
+
+pub const OFF_RASPBDLGW_dwSize : Int32 = 0
+
+pub const OFF_RASPBDLGW_hwndOwner : Int32 = 4
+
+pub const OFF_RASPBDLGW_pCallback : Int32 = 32
+
+pub const OFF_RASPBDLGW_reserved : Int32 = 44
+
+pub const OFF_RASPBDLGW_reserved2 : Int32 = 52
+
+pub const OFF_RASPBDLGW_xDlg : Int32 = 16
+
+pub const OFF_RASPBDLGW_yDlg : Int32 = 20
+
+pub const SIZEOF_RASDIALDLG : Int32 = 48
+
+pub const SIZEOF_RASENTRYDLGA : Int32 = 304
+
+pub const SIZEOF_RASENTRYDLGW : Int32 = 560
+
+pub const SIZEOF_RASPBDLGA : Int32 = 60
+
+pub const SIZEOF_RASPBDLGW : Int32 = 60
+
+pub const WIN32_PACKAGE : String = "Rasdlg"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

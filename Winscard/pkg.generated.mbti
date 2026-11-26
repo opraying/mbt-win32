@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winscard"
+
+// Values
+pub const WIN32_PACKAGE : String = "Winscard"
+
+pub fn audit(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn begin_transaction(UInt64) -> Result[Unit, Int32]
+
+pub fn cancel(UInt64) -> Result[Unit, Int32]
+
+pub fn disconnect(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn end_transaction(UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn establish_context(UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn free_memory(UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn get_transmit_count(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn is_valid_context(UInt64) -> Result[Unit, Int32]
+
+pub fn reconnect(UInt64, UInt32, UInt32, UInt32, UInt64) -> Result[Unit, Int32]
+
+pub fn release_context(UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

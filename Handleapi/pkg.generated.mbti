@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Handleapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const HANDLE_FLAG_INHERIT : UInt32 = 1
+
+pub const WIN32_PACKAGE : String = "Handleapi"
+
+#deprecated
+pub fn close(UInt64) -> Result[Unit, UInt32]
+
+pub fn close_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close_handle(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close_owned(@Win32Runtime.OwnedHandle) -> Result[Unit, UInt32]
+
+pub fn wrap_handle(UInt64) -> @Win32Runtime.OwnedHandle?
+
+pub fn wrap_handle_checked(UInt64) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

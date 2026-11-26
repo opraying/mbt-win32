@@ -1,0 +1,418 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/WinRT"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Windows_Storage",
+}
+
+// Values
+pub const E_ASYNC_CANCELED : Int32 = 0x800704C7
+
+pub const E_ASYNC_TIMEOUT : Int32 = 0x800705B4
+
+pub const E_BOUNDS : Int32 = 0x8000000B
+
+pub const JSON_OBJECT_CLASS : String = "Windows.Data.Json.JsonObject"
+
+pub const PATH_IO_CLASS : String = "Windows.Storage.PathIO"
+
+pub const PROPERTY_SET_CLASS : String = "Windows.Foundation.Collections.PropertySet"
+
+pub const PROPERTY_TYPE_BOOLEAN : Int32 = 11
+
+pub const PROPERTY_TYPE_DOUBLE : Int32 = 9
+
+pub const PROPERTY_TYPE_EMPTY : Int32 = 0
+
+pub const PROPERTY_TYPE_INT32 : Int32 = 4
+
+pub const PROPERTY_TYPE_INT64 : Int32 = 6
+
+pub const PROPERTY_TYPE_STRING : Int32 = 12
+
+pub const PROPERTY_VALUE_CLASS : String = "Windows.Foundation.PropertyValue"
+
+pub const QUERY_OPTIONS_CLASS : String = "Windows.Storage.Search.QueryOptions"
+
+pub const STORAGE_FOLDER_CLASS : String = "Windows.Storage.StorageFolder"
+
+pub const STRING_MAP_CLASS : String = "Windows.Foundation.Collections.StringMap"
+
+#deprecated
+pub fn async_action_get_results(@Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn async_cancel(@Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn async_operation_get_object(@Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn async_operation_get_string(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
+
+pub fn async_status(@Win32Runtime.ComPtr) -> @Win32Runtime.AsyncStatus raise @Win32Runtime.Win32Failure
+
+pub fn[T] async_wait_with(@Win32Runtime.AsyncOperation[T], AsyncWaitMode, UInt32) -> T raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn await_async(@Win32Runtime.ComPtr, @Win32Runtime.Guid, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn await_async_poll(@Win32Runtime.ComPtr, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn await_async_with(@Win32Runtime.ComPtr, AsyncWaitMode, @Win32Runtime.Guid, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn borrow_com(UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn event_handler_delegate(String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure) -> @Win32Runtime.WinRtDelegate raise @Win32Runtime.Win32Failure
+
+pub fn iid_async_action_completed_handler() -> @Win32Runtime.Guid
+
+pub fn iid_async_operation_completed_handler(String) -> @Win32Runtime.Guid
+
+pub fn iid_async_operation_completed_handler_generic() -> @Win32Runtime.Guid
+
+pub fn iid_event_handler(String) -> @Win32Runtime.Guid
+
+pub fn iid_event_handler_generic() -> @Win32Runtime.Guid
+
+pub fn iid_iasync_action() -> @Win32Runtime.Guid
+
+pub fn iid_iasync_info() -> @Win32Runtime.Guid
+
+pub fn iid_iasync_operation(String) -> @Win32Runtime.Guid
+
+pub fn iid_iasync_operation_generic() -> @Win32Runtime.Guid
+
+pub fn iid_iiterable(String) -> @Win32Runtime.Guid
+
+pub fn iid_iiterable_generic() -> @Win32Runtime.Guid
+
+pub fn iid_iiterator(String) -> @Win32Runtime.Guid
+
+pub fn iid_iiterator_generic() -> @Win32Runtime.Guid
+
+pub fn iid_ijson_object() -> @Win32Runtime.Guid
+
+pub fn iid_ijson_object_statics() -> @Win32Runtime.Guid
+
+pub fn iid_ijson_value() -> @Win32Runtime.Guid
+
+pub fn iid_ikey_value_pair(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_ikey_value_pair_generic() -> @Win32Runtime.Guid
+
+pub fn iid_imap(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_imap_changed_event_args(String) -> @Win32Runtime.Guid
+
+pub fn iid_imap_changed_event_args_generic() -> @Win32Runtime.Guid
+
+pub fn iid_imap_generic() -> @Win32Runtime.Guid
+
+pub fn iid_imap_view(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_imap_view_generic() -> @Win32Runtime.Guid
+
+pub fn iid_iobservable_map(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_iobservable_map_generic() -> @Win32Runtime.Guid
+
+pub fn iid_ipath_io_statics() -> @Win32Runtime.Guid
+
+pub fn iid_iproperty_set() -> @Win32Runtime.Guid
+
+pub fn iid_iproperty_value() -> @Win32Runtime.Guid
+
+pub fn iid_iproperty_value_statics() -> @Win32Runtime.Guid
+
+pub fn iid_iquery_options() -> @Win32Runtime.Guid
+
+pub fn iid_istorage_folder() -> @Win32Runtime.Guid
+
+pub fn iid_istorage_folder_statics() -> @Win32Runtime.Guid
+
+pub fn iid_istorage_item() -> @Win32Runtime.Guid
+
+pub fn iid_ivector(String) -> @Win32Runtime.Guid
+
+pub fn iid_ivector_generic() -> @Win32Runtime.Guid
+
+pub fn iid_ivector_view(String) -> @Win32Runtime.Guid
+
+pub fn iid_ivector_view_generic() -> @Win32Runtime.Guid
+
+pub fn iid_map_changed_event_handler(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_map_changed_event_handler_generic() -> @Win32Runtime.Guid
+
+pub fn iid_typed_event_handler(String, String) -> @Win32Runtime.Guid
+
+pub fn iid_typed_event_handler_generic() -> @Win32Runtime.Guid
+
+pub fn iid_vector_changed_event_handler(String) -> @Win32Runtime.Guid
+
+pub fn iid_vector_changed_event_handler_generic() -> @Win32Runtime.Guid
+
+pub fn json_get_named_boolean(@Win32Runtime.ComPtr, String) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn json_get_named_number(@Win32Runtime.ComPtr, String) -> Double raise @Win32Runtime.Win32Failure
+
+pub fn json_get_named_string(@Win32Runtime.ComPtr, String) -> String raise @Win32Runtime.Win32Failure
+
+pub fn json_object_parse(String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn json_stringify(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
+
+pub fn live_async_handlers() -> Int64
+
+pub fn live_event_delegates() -> Int64
+
+pub fn live_event_handlers() -> Int32
+
+pub fn map_changed_event_args_decode(UInt64) -> MapChangedEvent raise @Win32Runtime.Win32Failure
+
+pub fn observable_map_add_map_changed(@Win32Runtime.ComPtr, String, String, (MapChangedEvent) -> Unit) -> MapChangedRegistration raise @Win32Runtime.Win32Failure
+
+pub fn path_io_read_text(String, AsyncWaitMode, UInt32) -> String raise @Win32Runtime.Win32Failure
+
+pub fn path_io_read_text_async(String) -> @Win32Runtime.AsyncOperation[String] raise @Win32Runtime.Win32Failure
+
+pub fn path_io_write_text(String, String, AsyncWaitMode, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn path_io_write_text_async(String, String) -> @Win32Runtime.AsyncOperation[Unit] raise @Win32Runtime.Win32Failure
+
+pub fn property_value_create_bool(Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn property_value_create_double(Double) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn property_value_create_int32(Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn property_value_create_int64(Int64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn property_value_create_string(String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn property_value_get_bool(@Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn property_value_get_double(@Win32Runtime.ComPtr) -> Double raise @Win32Runtime.Win32Failure
+
+pub fn property_value_get_int32(@Win32Runtime.ComPtr) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub fn property_value_get_int64(@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure
+
+pub fn property_value_get_string(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
+
+pub fn property_value_type(@Win32Runtime.ComPtr) -> Int32 raise @Win32Runtime.Win32Failure
+
+pub fn sig_ikey_value_pair(String, String) -> String
+
+pub fn sig_storage_folder() -> String
+
+pub fn storage_folder_from_path(String, AsyncWaitMode, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+
+pub fn storage_folder_get_from_path_async(String) -> @Win32Runtime.AsyncOperation[@Windows_Storage.IStorageFolder] raise @Win32Runtime.Win32Failure
+
+pub fn storage_item_name(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
+
+pub fn storage_item_path(@Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure
+
+pub fn string_iterable(ArrayView[String]) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+
+pub fn string_iterable_to_array(@Win32Runtime.ComPtr) -> Array[String] raise @Win32Runtime.Win32Failure
+
+pub fn typed_event_delegate(String, String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure) -> @Win32Runtime.WinRtDelegate raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AsyncWaitMode {
+  Handler
+  Poll
+}
+pub fn AsyncWaitMode::equal(Self, Self) -> Bool
+pub fn AsyncWaitMode::name(Self) -> String
+pub fn AsyncWaitMode::not_equal(Self, Self) -> Bool
+pub fn AsyncWaitMode::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CollectionChange {
+  Reset
+  ItemInserted
+  ItemRemoved
+  ItemChanged
+}
+pub fn CollectionChange::equal(Self, Self) -> Bool
+pub fn CollectionChange::from_int(Int32) -> Self?
+pub fn CollectionChange::name(Self) -> String
+pub fn CollectionChange::not_equal(Self, Self) -> Bool
+pub fn CollectionChange::to_repr(Self) -> @debug.Repr
+
+pub struct EventRegistration {
+  // private fields
+}
+pub fn EventRegistration::is_active(Self) -> Bool
+pub fn EventRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::subscribe(@Win32Runtime.Guid, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::subscribe_event_handler(String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::subscribe_typed(String, String, (UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure, (@Win32Runtime.ComPtr) -> Int64 raise @Win32Runtime.Win32Failure, (Int64) -> Unit raise @Win32Runtime.Win32Failure) -> Self raise @Win32Runtime.Win32Failure
+pub fn EventRegistration::to_event_subscription(Self) -> @Win32Runtime.EventSubscription
+pub fn EventRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
+pub fn EventRegistration::token(Self) -> EventRegistrationToken
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EventRegistrationToken {
+  value : Int64
+}
+pub fn EventRegistrationToken::equal(Self, Self) -> Bool
+pub fn EventRegistrationToken::from_int64(Int64) -> Self
+pub fn EventRegistrationToken::is_valid(Self) -> Bool
+pub fn EventRegistrationToken::not_equal(Self, Self) -> Bool
+pub fn EventRegistrationToken::to_int64(Self) -> Int64
+pub fn EventRegistrationToken::to_repr(Self) -> @debug.Repr
+
+pub struct InspectableMapView {
+  // private fields
+}
+pub fn InspectableMapView::com(Self) -> @Win32Runtime.ComPtr
+pub fn InspectableMapView::entries(Self) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::iter(Self) -> Iter[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::iter2(Self) -> Iter2[String, @Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::keys(Self) -> Array[String] raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::lookup(Self, String) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn InspectableMapView::release(Self) -> Unit
+pub fn InspectableMapView::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+#derive(Eq, @debug.Debug)
+pub struct MapChangedEvent {
+  change : CollectionChange
+  key : String
+}
+pub fn MapChangedEvent::equal(Self, Self) -> Bool
+pub fn MapChangedEvent::not_equal(Self, Self) -> Bool
+pub fn MapChangedEvent::to_repr(Self) -> @debug.Repr
+
+pub struct MapChangedRegistration {
+  map : @Win32Runtime.ComPtr
+  token : Int64
+  delegate : @Win32Runtime.WinRtDelegate
+}
+pub fn MapChangedRegistration::registration_token(Self) -> EventRegistrationToken
+pub fn MapChangedRegistration::remove(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn MapChangedRegistration::to_event_subscription(Self) -> @Win32Runtime.EventSubscription
+pub fn MapChangedRegistration::to_subscription(Self) -> @Win32Runtime.Subscription
+pub fn MapChangedRegistration::token(Self) -> Int64
+
+pub struct PropertySet {
+  // private fields
+}
+pub fn PropertySet::add_map_changed(Self, (MapChangedEvent) -> Unit) -> MapChangedRegistration raise @Win32Runtime.Win32Failure
+pub fn PropertySet::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PropertySet::com(Self) -> @Win32Runtime.ComPtr
+pub fn PropertySet::entries(Self) -> Array[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
+pub fn PropertySet::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn PropertySet::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::insert(Self, String, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::insert_double(Self, String, Double) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::insert_int32(Self, String, Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::insert_string(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::iter(Self) -> Iter[(String, @Win32Runtime.ComPtr?)] raise @Win32Runtime.Win32Failure
+pub fn PropertySet::iter2(Self) -> Iter2[String, @Win32Runtime.ComPtr?] raise @Win32Runtime.Win32Failure
+pub fn PropertySet::keys(Self) -> Array[String] raise @Win32Runtime.Win32Failure
+pub fn PropertySet::lookup(Self, String) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn PropertySet::lookup_double(Self, String) -> Double? raise @Win32Runtime.Win32Failure
+pub fn PropertySet::lookup_int32(Self, String) -> Int32? raise @Win32Runtime.Win32Failure
+pub fn PropertySet::lookup_string(Self, String) -> String? raise @Win32Runtime.Win32Failure
+pub fn PropertySet::new() -> Self raise @Win32Runtime.Win32Failure
+pub fn PropertySet::release(Self) -> Unit
+pub fn PropertySet::remove(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn PropertySet::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn PropertySet::view(Self) -> InspectableMapView raise @Win32Runtime.Win32Failure
+
+pub struct StringIterator {
+  // private fields
+}
+pub fn StringIterator::current(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn StringIterator::first(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn StringIterator::get_many(Self, UInt32) -> Array[String] raise @Win32Runtime.Win32Failure
+pub fn StringIterator::has_current(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringIterator::move_next(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringIterator::next(Self) -> String? raise @Win32Runtime.Win32Failure
+pub fn StringIterator::release(Self) -> Unit
+
+pub struct StringMap {
+  // private fields
+}
+pub fn StringMap::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringMap::com(Self) -> @Win32Runtime.ComPtr
+pub fn StringMap::entries(Self) -> Array[(String, String)] raise @Win32Runtime.Win32Failure
+pub fn StringMap::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn StringMap::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringMap::insert(Self, String, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringMap::iter(Self) -> Iter[(String, String)] raise @Win32Runtime.Win32Failure
+pub fn StringMap::iter2(Self) -> Iter2[String, String] raise @Win32Runtime.Win32Failure
+pub fn StringMap::keys(Self) -> Array[String] raise @Win32Runtime.Win32Failure
+pub fn StringMap::lookup(Self, String) -> String? raise @Win32Runtime.Win32Failure
+pub fn StringMap::new() -> Self raise @Win32Runtime.Win32Failure
+pub fn StringMap::release(Self) -> Unit
+pub fn StringMap::remove(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringMap::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn StringMap::view(Self) -> StringMapView raise @Win32Runtime.Win32Failure
+
+pub struct StringMapView {
+  // private fields
+}
+pub fn StringMapView::com(Self) -> @Win32Runtime.ComPtr
+pub fn StringMapView::entries(Self) -> Array[(String, String)] raise @Win32Runtime.Win32Failure
+pub fn StringMapView::has_key(Self, String) -> Bool raise @Win32Runtime.Win32Failure
+pub fn StringMapView::iter(Self) -> Iter[(String, String)] raise @Win32Runtime.Win32Failure
+pub fn StringMapView::iter2(Self) -> Iter2[String, String] raise @Win32Runtime.Win32Failure
+pub fn StringMapView::lookup(Self, String) -> String? raise @Win32Runtime.Win32Failure
+pub fn StringMapView::release(Self) -> Unit
+pub fn StringMapView::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub struct StringVector {
+  // private fields
+}
+pub fn StringVector::append(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::append_all(Self, ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::clear(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::com(Self) -> @Win32Runtime.ComPtr
+pub fn StringVector::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn StringVector::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
+pub fn StringVector::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win32Failure
+pub fn StringVector::insert_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
+pub fn StringVector::new_file_type_filter() -> Self raise @Win32Runtime.Win32Failure
+pub fn StringVector::release(Self) -> Unit
+pub fn StringVector::remove_at(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::remove_at_end(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::replace_all(Self, ArrayView[String]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::set_at(Self, UInt32, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn StringVector::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn StringVector::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
+pub fn StringVector::view(Self) -> StringVectorView raise @Win32Runtime.Win32Failure
+
+pub struct StringVectorView {
+  // private fields
+}
+pub fn StringVectorView::com(Self) -> @Win32Runtime.ComPtr
+pub fn StringVectorView::from_com(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn StringVectorView::get_at(Self, UInt32) -> String raise @Win32Runtime.Win32Failure
+pub fn StringVectorView::index_of(Self, String) -> UInt32? raise @Win32Runtime.Win32Failure
+pub fn StringVectorView::iter(Self) -> Iter[String] raise @Win32Runtime.Win32Failure
+pub fn StringVectorView::release(Self) -> Unit
+pub fn StringVectorView::size(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn StringVectorView::to_array(Self) -> Array[String] raise @Win32Runtime.Win32Failure
+
+// Type aliases
+pub using @Win32Runtime {type AsyncStatus}
+
+pub type DelegateHandler = (UInt64, UInt64) -> Int32
+
+pub using @Win32Runtime {type WinRtDelegate as EventDelegate}
+
+// Traits

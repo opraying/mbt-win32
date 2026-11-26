@@ -1,0 +1,92 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Newdev"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_Description : Int32 = 2
+
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 2
+
+pub const ELEM_SIZE_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 2
+
+pub const LEN_SP_DRVINFO_DATA_V2_W_Description : Int32 = 256
+
+pub const LEN_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 256
+
+pub const LEN_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 256
+
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
+
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20
+
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int32 = 24
+
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int32 = 0
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_Description : Int32 = 16
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverDate : Int32 = 1552
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverType : Int32 = 4
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_DriverVersion : Int32 = 1560
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_MfgName : Int32 = 528
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_ProviderName : Int32 = 1040
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_Reserved : Int32 = 8
+
+pub const OFF_SP_DRVINFO_DATA_V2_W_cbSize : Int32 = 0
+
+pub const SIZEOF_SP_DEVINFO_DATA : Int32 = 32
+
+pub const SIZEOF_SP_DRVINFO_DATA_V2_W : Int32 = 1568
+
+pub const WIN32_PACKAGE : String = "Newdev"
+
+pub fn di_install_device(UInt64, Bytes, hwnd_parent? : UInt64, driver_info_data? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_install_driver(String, hwnd_parent? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_rollback_driver(UInt64, Bytes, hwnd_parent? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_show_update_device(UInt64, Bytes, hwnd_parent? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_uninstall_device(UInt64, UInt64, Bytes, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn di_uninstall_driver(String, hwnd_parent? : UInt64, flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn try_di_install_device(UInt64, UInt64, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_di_install_driver_w(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_di_rollback_driver(UInt64, Bytes, UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_di_show_update_device(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_di_uninstall_device(UInt64, UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_di_uninstall_driver_w(UInt64, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_update_driver_for_plug_and_play_devices_w(UInt64, Bytes, Bytes, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn update_driver_for_plug_and_play_devices(String, String, hwnd_parent? : UInt64, install_flags? : UInt32) -> Bool raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

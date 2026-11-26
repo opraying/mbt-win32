@@ -1,0 +1,279 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Wintrust"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_CERT_INFO_Issuer : Int32 = 48
+
+pub const OFF_CERT_INFO_IssuerUniqueId : Int32 = 144
+
+pub const OFF_CERT_INFO_NotAfter : Int32 = 72
+
+pub const OFF_CERT_INFO_NotBefore : Int32 = 64
+
+pub const OFF_CERT_INFO_SerialNumber : Int32 = 8
+
+pub const OFF_CERT_INFO_SignatureAlgorithm : Int32 = 24
+
+pub const OFF_CERT_INFO_Subject : Int32 = 80
+
+pub const OFF_CERT_INFO_SubjectPublicKeyInfo : Int32 = 96
+
+pub const OFF_CERT_INFO_SubjectUniqueId : Int32 = 168
+
+pub const OFF_CERT_INFO_cExtension : Int32 = 192
+
+pub const OFF_CERT_INFO_dwVersion : Int32 = 0
+
+pub const OFF_CERT_INFO_rgExtension : Int32 = 200
+
+pub const OFF_CRYPT_PROVIDER_CERT_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_PROVIDER_CERT_dwConfidence : Int32 = 36
+
+pub const OFF_CRYPT_PROVIDER_CERT_dwCtlError : Int32 = 72
+
+pub const OFF_CRYPT_PROVIDER_CERT_dwError : Int32 = 40
+
+pub const OFF_CRYPT_PROVIDER_CERT_dwRevokedReason : Int32 = 32
+
+pub const OFF_CRYPT_PROVIDER_CERT_fCommercial : Int32 = 16
+
+pub const OFF_CRYPT_PROVIDER_CERT_fIsCyclic : Int32 = 76
+
+pub const OFF_CRYPT_PROVIDER_CERT_fSelfSigned : Int32 = 24
+
+pub const OFF_CRYPT_PROVIDER_CERT_fTestCert : Int32 = 28
+
+pub const OFF_CRYPT_PROVIDER_CERT_fTrustListSignerCert : Int32 = 56
+
+pub const OFF_CRYPT_PROVIDER_CERT_fTrustedRoot : Int32 = 20
+
+pub const OFF_CRYPT_PROVIDER_CERT_pCert : Int32 = 8
+
+pub const OFF_CRYPT_PROVIDER_CERT_pChainElement : Int32 = 80
+
+pub const OFF_CRYPT_PROVIDER_CERT_pCtlContext : Int32 = 64
+
+pub const OFF_CRYPT_PROVIDER_CERT_pTrustListContext : Int32 = 48
+
+pub const OFF_CRYPT_PROVIDER_DATA_Anonymous : Int32 = 160
+
+pub const OFF_CRYPT_PROVIDER_DATA_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_PROVIDER_DATA_cdwTrustStepErrors : Int32 = 72
+
+pub const OFF_CRYPT_PROVIDER_DATA_chStores : Int32 = 88
+
+pub const OFF_CRYPT_PROVIDER_DATA_csProvPrivData : Int32 = 136
+
+pub const OFF_CRYPT_PROVIDER_DATA_csSigners : Int32 = 120
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwEncoding : Int32 = 104
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwError : Int32 = 48
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwFinalError : Int32 = 204
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwProvFlags : Int32 = 200
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwRegPolicySettings : Int32 = 56
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwRegSecuritySettings : Int32 = 52
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwSubjectChoice : Int32 = 152
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwTrustPubSettings : Int32 = 216
+
+pub const OFF_CRYPT_PROVIDER_DATA_dwUIStateFlags : Int32 = 220
+
+pub const OFF_CRYPT_PROVIDER_DATA_fOpenedFile : Int32 = 16
+
+pub const OFF_CRYPT_PROVIDER_DATA_fRecallWithState : Int32 = 176
+
+pub const OFF_CRYPT_PROVIDER_DATA_hMsg : Int32 = 112
+
+pub const OFF_CRYPT_PROVIDER_DATA_hProv : Int32 = 40
+
+pub const OFF_CRYPT_PROVIDER_DATA_hWndParent : Int32 = 24
+
+pub const OFF_CRYPT_PROVIDER_DATA_pPDSip : Int32 = 160
+
+pub const OFF_CRYPT_PROVIDER_DATA_pRequestUsage : Int32 = 208
+
+pub const OFF_CRYPT_PROVIDER_DATA_pSigSettings : Int32 = 232
+
+pub const OFF_CRYPT_PROVIDER_DATA_pSigState : Int32 = 224
+
+pub const OFF_CRYPT_PROVIDER_DATA_pWintrustData : Int32 = 8
+
+pub const OFF_CRYPT_PROVIDER_DATA_padwTrustStepErrors : Int32 = 80
+
+pub const OFF_CRYPT_PROVIDER_DATA_pahStores : Int32 = 96
+
+pub const OFF_CRYPT_PROVIDER_DATA_pasProvPrivData : Int32 = 144
+
+pub const OFF_CRYPT_PROVIDER_DATA_pasSigners : Int32 = 128
+
+pub const OFF_CRYPT_PROVIDER_DATA_pgActionID : Int32 = 32
+
+pub const OFF_CRYPT_PROVIDER_DATA_psPfns : Int32 = 64
+
+pub const OFF_CRYPT_PROVIDER_DATA_pszCTLSignerUsageOID : Int32 = 192
+
+pub const OFF_CRYPT_PROVIDER_DATA_pszUsageOID : Int32 = 168
+
+pub const OFF_CRYPT_PROVIDER_DATA_sftSystemTime : Int32 = 180
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_gActionID : Int32 = 4
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_pDefPolicyCallbackData : Int32 = 24
+
+pub const OFF_CRYPT_PROVIDER_DEFUSAGE_pDefSIPClientData : Int32 = 32
+
+pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pgActionID : Int32 = 8
+
+pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pwszDllName : Int32 = 16
+
+pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pwszFreeCallbackDataFunctionName : Int32 = 32
+
+pub const OFF_CRYPT_PROVIDER_REGDEFUSAGE_pwszLoadCallbackDataFunctionName : Int32 = 24
+
+pub const OFF_CRYPT_PROVIDER_SGNR_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_PROVIDER_SGNR_csCertChain : Int32 = 12
+
+pub const OFF_CRYPT_PROVIDER_SGNR_csCounterSigners : Int32 = 44
+
+pub const OFF_CRYPT_PROVIDER_SGNR_dwError : Int32 = 40
+
+pub const OFF_CRYPT_PROVIDER_SGNR_dwSignerType : Int32 = 24
+
+pub const OFF_CRYPT_PROVIDER_SGNR_pChainContext : Int32 = 56
+
+pub const OFF_CRYPT_PROVIDER_SGNR_pasCertChain : Int32 = 16
+
+pub const OFF_CRYPT_PROVIDER_SGNR_pasCounterSigners : Int32 = 48
+
+pub const OFF_CRYPT_PROVIDER_SGNR_psSigner : Int32 = 32
+
+pub const OFF_CRYPT_PROVIDER_SGNR_sftVerifyAsOf : Int32 = 4
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_cbStruct : Int32 = 0
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sCertificatePolicyProvider : Int32 = 104
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sCertificateProvider : Int32 = 80
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sCleanupProvider : Int32 = 176
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sFinalPolicyProvider : Int32 = 128
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sInitProvider : Int32 = 8
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sObjectProvider : Int32 = 32
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sSignatureProvider : Int32 = 56
+
+pub const OFF_CRYPT_REGISTER_ACTIONID_sTestPolicyProvider : Int32 = 152
+
+pub const OFF_WINTRUST_DATA_Anonymous : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_cbStruct : Int32 = 0
+
+pub const OFF_WINTRUST_DATA_dwProvFlags : Int32 = 72
+
+pub const OFF_WINTRUST_DATA_dwStateAction : Int32 = 48
+
+pub const OFF_WINTRUST_DATA_dwUIChoice : Int32 = 24
+
+pub const OFF_WINTRUST_DATA_dwUIContext : Int32 = 76
+
+pub const OFF_WINTRUST_DATA_dwUnionChoice : Int32 = 32
+
+pub const OFF_WINTRUST_DATA_fdwRevocationChecks : Int32 = 28
+
+pub const OFF_WINTRUST_DATA_hWVTStateData : Int32 = 56
+
+pub const OFF_WINTRUST_DATA_pBlob : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pCatalog : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pCert : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pDetachedSig : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pFile : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pPolicyCallbackData : Int32 = 8
+
+pub const OFF_WINTRUST_DATA_pSIPClientData : Int32 = 16
+
+pub const OFF_WINTRUST_DATA_pSgnr : Int32 = 40
+
+pub const OFF_WINTRUST_DATA_pSignatureSettings : Int32 = 80
+
+pub const OFF_WINTRUST_DATA_pwszURLReference : Int32 = 64
+
+pub const SIZEOF_CERT_INFO : Int32 = 208
+
+pub const SIZEOF_CRYPT_PROVIDER_CERT : Int32 = 88
+
+pub const SIZEOF_CRYPT_PROVIDER_DATA : Int32 = 240
+
+pub const SIZEOF_CRYPT_PROVIDER_DEFUSAGE : Int32 = 40
+
+pub const SIZEOF_CRYPT_PROVIDER_REGDEFUSAGE : Int32 = 40
+
+pub const SIZEOF_CRYPT_PROVIDER_SGNR : Int32 = 64
+
+pub const SIZEOF_CRYPT_REGISTER_ACTIONID : Int32 = 200
+
+pub const SIZEOF_WINTRUST_DATA : Int32 = 88
+
+pub const WIN32_PACKAGE : String = "Wintrust"
+
+#deprecated
+pub fn add_action_id(Bytes, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_reg_policy_flags(Bytes) -> Unit
+
+pub fn helper_cert_is_self_signed(UInt32, Bytes) -> Bool
+
+pub fn helper_prov_data_from_state_data(UInt64) -> UInt64
+
+pub fn open_personal_trust_db(UInt64) -> Result[Unit, UInt32]
+
+pub fn open_personal_trust_db_ex(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+pub fn set_default_include_pe_page_hashes(Int32) -> Unit
+
+pub fn set_reg_policy_flags(UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_helper_cert_check_valid_signature(Bytes) -> Result[Unit, Int32]
+
+pub fn try_remove_action_id(Bytes) -> Result[Unit, Int32]
+
+pub fn verify_trust(UInt64, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn verify_trust_ex(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn wintrust_add_action_id(Bytes, Bytes, fdw_flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn wt_helper_cert_check_valid_signature(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

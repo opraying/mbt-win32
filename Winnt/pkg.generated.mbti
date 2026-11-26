@@ -1,0 +1,236 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winnt"
+
+// Values
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int32 = 2
+
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int32 = 2
+
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int32 = 9
+
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int32 = 11
+
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int32 = 1
+
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int32 = 3
+
+pub const BITLEN_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int32 = 4
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int32 = 21
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int32 = 0
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int32 = 23
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int32 = 2
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int32 = 20
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int32 = 13
+
+pub const BITOFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int32 = 16
+
+pub const ELEM_SIZE_CONTEXT_Bcr : Int32 = 4
+
+pub const ELEM_SIZE_CONTEXT_Bvr : Int32 = 8
+
+pub const ELEM_SIZE_CONTEXT_V : Int32 = 16
+
+pub const ELEM_SIZE_CONTEXT_Wcr : Int32 = 4
+
+pub const ELEM_SIZE_CONTEXT_Wvr : Int32 = 8
+
+pub const ELEM_SIZE_CONTEXT_X : Int32 = 8
+
+pub const ELEM_SIZE_EXCEPTION_RECORD_ExceptionInformation : Int32 = 8
+
+pub const ELEM_SIZE_UNWIND_HISTORY_TABLE_Entry : Int32 = 16
+
+pub const LEN_CONTEXT_Bcr : Int32 = 8
+
+pub const LEN_CONTEXT_Bvr : Int32 = 8
+
+pub const LEN_CONTEXT_V : Int32 = 32
+
+pub const LEN_CONTEXT_Wcr : Int32 = 2
+
+pub const LEN_CONTEXT_Wvr : Int32 = 2
+
+pub const LEN_CONTEXT_X : Int32 = 31
+
+pub const LEN_EXCEPTION_RECORD_ExceptionInformation : Int32 = 15
+
+pub const LEN_UNWIND_HISTORY_TABLE_Entry : Int32 = 12
+
+pub const OFF_CONTEXT_Anonymous : Int32 = 8
+
+pub const OFF_CONTEXT_Bcr : Int32 = 792
+
+pub const OFF_CONTEXT_Bvr : Int32 = 824
+
+pub const OFF_CONTEXT_ContextFlags : Int32 = 0
+
+pub const OFF_CONTEXT_Cpsr : Int32 = 4
+
+pub const OFF_CONTEXT_Fp : Int32 = 240
+
+pub const OFF_CONTEXT_Fpcr : Int32 = 784
+
+pub const OFF_CONTEXT_Fpsr : Int32 = 788
+
+pub const OFF_CONTEXT_Lr : Int32 = 248
+
+pub const OFF_CONTEXT_Pc : Int32 = 264
+
+pub const OFF_CONTEXT_Sp : Int32 = 256
+
+pub const OFF_CONTEXT_V : Int32 = 272
+
+pub const OFF_CONTEXT_Wcr : Int32 = 888
+
+pub const OFF_CONTEXT_Wvr : Int32 = 896
+
+pub const OFF_CONTEXT_X : Int32 = 8
+
+pub const OFF_CONTEXT_X0 : Int32 = 8
+
+pub const OFF_CONTEXT_X1 : Int32 = 16
+
+pub const OFF_CONTEXT_X10 : Int32 = 88
+
+pub const OFF_CONTEXT_X11 : Int32 = 96
+
+pub const OFF_CONTEXT_X12 : Int32 = 104
+
+pub const OFF_CONTEXT_X13 : Int32 = 112
+
+pub const OFF_CONTEXT_X14 : Int32 = 120
+
+pub const OFF_CONTEXT_X15 : Int32 = 128
+
+pub const OFF_CONTEXT_X16 : Int32 = 136
+
+pub const OFF_CONTEXT_X17 : Int32 = 144
+
+pub const OFF_CONTEXT_X18 : Int32 = 152
+
+pub const OFF_CONTEXT_X19 : Int32 = 160
+
+pub const OFF_CONTEXT_X2 : Int32 = 24
+
+pub const OFF_CONTEXT_X20 : Int32 = 168
+
+pub const OFF_CONTEXT_X21 : Int32 = 176
+
+pub const OFF_CONTEXT_X22 : Int32 = 184
+
+pub const OFF_CONTEXT_X23 : Int32 = 192
+
+pub const OFF_CONTEXT_X24 : Int32 = 200
+
+pub const OFF_CONTEXT_X25 : Int32 = 208
+
+pub const OFF_CONTEXT_X26 : Int32 = 216
+
+pub const OFF_CONTEXT_X27 : Int32 = 224
+
+pub const OFF_CONTEXT_X28 : Int32 = 232
+
+pub const OFF_CONTEXT_X3 : Int32 = 32
+
+pub const OFF_CONTEXT_X4 : Int32 = 40
+
+pub const OFF_CONTEXT_X5 : Int32 = 48
+
+pub const OFF_CONTEXT_X6 : Int32 = 56
+
+pub const OFF_CONTEXT_X7 : Int32 = 64
+
+pub const OFF_CONTEXT_X8 : Int32 = 72
+
+pub const OFF_CONTEXT_X9 : Int32 = 80
+
+pub const OFF_EXCEPTION_RECORD_ExceptionAddress : Int32 = 16
+
+pub const OFF_EXCEPTION_RECORD_ExceptionCode : Int32 = 0
+
+pub const OFF_EXCEPTION_RECORD_ExceptionFlags : Int32 = 4
+
+pub const OFF_EXCEPTION_RECORD_ExceptionInformation : Int32 = 32
+
+pub const OFF_EXCEPTION_RECORD_ExceptionRecord : Int32 = 8
+
+pub const OFF_EXCEPTION_RECORD_NumberParameters : Int32 = 24
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Anonymous : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_BeginAddress : Int32 = 0
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_CR : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_Flag : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FrameSize : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_FunctionLength : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_H : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegF : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_RegI : Int32 = 4
+
+pub const OFF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_UnwindData : Int32 = 4
+
+pub const OFF_UNICODE_STRING_Buffer : Int32 = 8
+
+pub const OFF_UNICODE_STRING_Length : Int32 = 0
+
+pub const OFF_UNICODE_STRING_MaximumLength : Int32 = 2
+
+pub const OFF_UNWIND_HISTORY_TABLE_Count : Int32 = 0
+
+pub const OFF_UNWIND_HISTORY_TABLE_Entry : Int32 = 24
+
+pub const OFF_UNWIND_HISTORY_TABLE_GlobalHint : Int32 = 5
+
+pub const OFF_UNWIND_HISTORY_TABLE_HighAddress : Int32 = 16
+
+pub const OFF_UNWIND_HISTORY_TABLE_LocalHint : Int32 = 4
+
+pub const OFF_UNWIND_HISTORY_TABLE_LowAddress : Int32 = 8
+
+pub const OFF_UNWIND_HISTORY_TABLE_Once : Int32 = 7
+
+pub const OFF_UNWIND_HISTORY_TABLE_Search : Int32 = 6
+
+pub const SIZEOF_CONTEXT : Int32 = 912
+
+pub const SIZEOF_EXCEPTION_RECORD : Int32 = 152
+
+pub const SIZEOF_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY : Int32 = 8
+
+pub const SIZEOF_UNICODE_STRING : Int32 = 16
+
+pub const SIZEOF_UNWIND_HISTORY_TABLE : Int32 = 216
+
+pub const WIN32_PACKAGE : String = "Winnt"
+
+pub fn capture_stack_back_trace(UInt32, UInt32, Bytes, UInt64) -> UInt16
+
+pub fn crc32(UInt64, UInt64, UInt32) -> UInt32
+
+pub fn crc64(UInt64, UInt64, UInt64) -> UInt64
+
+#deprecated
+pub fn get_product_info(UInt32, UInt32, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn rtl_get_product_info(UInt32, UInt32, UInt32, UInt32) -> UInt32?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

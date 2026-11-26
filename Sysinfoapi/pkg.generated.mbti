@@ -1,0 +1,164 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Sysinfoapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ELEM_SIZE_OSVERSIONINFOW_szCSDVersion : Int32 = 2
+
+pub const LEN_OSVERSIONINFOW_szCSDVersion : Int32 = 128
+
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
+pub const OFF_MEMORYSTATUSEX_dwLength : Int32 = 0
+
+pub const OFF_MEMORYSTATUSEX_dwMemoryLoad : Int32 = 4
+
+pub const OFF_MEMORYSTATUSEX_ullAvailExtendedVirtual : Int32 = 56
+
+pub const OFF_MEMORYSTATUSEX_ullAvailPageFile : Int32 = 32
+
+pub const OFF_MEMORYSTATUSEX_ullAvailPhys : Int32 = 16
+
+pub const OFF_MEMORYSTATUSEX_ullAvailVirtual : Int32 = 48
+
+pub const OFF_MEMORYSTATUSEX_ullTotalPageFile : Int32 = 24
+
+pub const OFF_MEMORYSTATUSEX_ullTotalPhys : Int32 = 8
+
+pub const OFF_MEMORYSTATUSEX_ullTotalVirtual : Int32 = 40
+
+pub const OFF_OSVERSIONINFOW_dwBuildNumber : Int32 = 12
+
+pub const OFF_OSVERSIONINFOW_dwMajorVersion : Int32 = 4
+
+pub const OFF_OSVERSIONINFOW_dwMinorVersion : Int32 = 8
+
+pub const OFF_OSVERSIONINFOW_dwOSVersionInfoSize : Int32 = 0
+
+pub const OFF_OSVERSIONINFOW_dwPlatformId : Int32 = 16
+
+pub const OFF_OSVERSIONINFOW_szCSDVersion : Int32 = 20
+
+pub const OFF_SYSTEMTIME_wDay : Int32 = 6
+
+pub const OFF_SYSTEMTIME_wDayOfWeek : Int32 = 4
+
+pub const OFF_SYSTEMTIME_wHour : Int32 = 8
+
+pub const OFF_SYSTEMTIME_wMilliseconds : Int32 = 14
+
+pub const OFF_SYSTEMTIME_wMinute : Int32 = 10
+
+pub const OFF_SYSTEMTIME_wMonth : Int32 = 2
+
+pub const OFF_SYSTEMTIME_wSecond : Int32 = 12
+
+pub const OFF_SYSTEMTIME_wYear : Int32 = 0
+
+pub const OFF_SYSTEM_INFO_Anonymous : Int32 = 0
+
+pub const OFF_SYSTEM_INFO_dwActiveProcessorMask : Int32 = 24
+
+pub const OFF_SYSTEM_INFO_dwAllocationGranularity : Int32 = 40
+
+pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int32 = 32
+
+pub const OFF_SYSTEM_INFO_dwOemId : Int32 = 0
+
+pub const OFF_SYSTEM_INFO_dwPageSize : Int32 = 4
+
+pub const OFF_SYSTEM_INFO_dwProcessorType : Int32 = 36
+
+pub const OFF_SYSTEM_INFO_lpMaximumApplicationAddress : Int32 = 16
+
+pub const OFF_SYSTEM_INFO_lpMinimumApplicationAddress : Int32 = 8
+
+pub const OFF_SYSTEM_INFO_wProcessorArchitecture : Int32 = 0
+
+pub const OFF_SYSTEM_INFO_wProcessorLevel : Int32 = 44
+
+pub const OFF_SYSTEM_INFO_wProcessorRevision : Int32 = 46
+
+pub const OFF_SYSTEM_INFO_wReserved : Int32 = 2
+
+pub const SIZEOF_FILETIME : Int32 = 8
+
+pub const SIZEOF_MEMORYSTATUSEX : Int32 = 64
+
+pub const SIZEOF_OSVERSIONINFOEXW : Int32 = 284
+
+pub const SIZEOF_OSVERSIONINFOW : Int32 = 276
+
+pub const SIZEOF_SYSTEMTIME : Int32 = 16
+
+pub const SIZEOF_SYSTEM_INFO : Int32 = 48
+
+pub const WIN32_PACKAGE : String = "Sysinfoapi"
+
+pub fn computer_name() -> String raise @Win32Runtime.Win32Failure
+
+pub fn memory_status() -> MemoryStatus raise @Win32Runtime.Win32Failure
+
+pub fn memory_status_ex_bytes() -> Bytes
+
+pub fn number_of_processors() -> UInt32
+
+pub fn os_version() -> OsVersion raise @Win32Runtime.Win32Failure
+
+pub fn processor_architecture_name() -> String
+
+pub fn set_local_time(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_system_time(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn system_directory_w(Bytes, UInt32) -> UInt32
+
+pub fn system_info_bytes() -> Bytes
+
+pub fn system_time_as_file_time_bytes() -> Bytes
+
+pub fn system_time_bytes() -> Bytes
+
+pub fn tick_ms() -> UInt32
+
+pub fn tick_ms64() -> UInt64
+
+#deprecated
+pub fn try_set_local_time(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_set_system_time(Bytes) -> Result[Unit, UInt32]
+
+pub fn uptime_ms() -> UInt64
+
+pub fn windows_directory_w(Bytes, UInt32) -> UInt32
+
+// Errors
+
+// Types and methods
+pub(all) struct MemoryStatus {
+  load_percent : UInt32
+  total_phys : UInt64
+  avail_phys : UInt64
+  total_page_file : UInt64
+  avail_page_file : UInt64
+  total_virtual : UInt64
+  avail_virtual : UInt64
+}
+
+pub(all) struct OsVersion {
+  major : UInt32
+  minor : UInt32
+  build : UInt32
+  ubr : UInt32
+  product_name : String
+}
+
+// Type aliases
+
+// Traits

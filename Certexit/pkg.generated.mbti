@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Certexit"
+
+// Values
+pub const WIN32_PACKAGE : String = "Certexit"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

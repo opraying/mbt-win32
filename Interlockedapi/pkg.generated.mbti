@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Interlockedapi"
+
+// Values
+pub const BITLEN_SLIST_HEADER_Depth : Int32 = 16
+
+pub const BITLEN_SLIST_HEADER_NextEntry : Int32 = 60
+
+pub const BITLEN_SLIST_HEADER_Reserved : Int32 = 4
+
+pub const BITLEN_SLIST_HEADER_Sequence : Int32 = 48
+
+pub const BITOFF_SLIST_HEADER_Depth : Int32 = 0
+
+pub const BITOFF_SLIST_HEADER_NextEntry : Int32 = 4
+
+pub const BITOFF_SLIST_HEADER_Reserved : Int32 = 0
+
+pub const BITOFF_SLIST_HEADER_Sequence : Int32 = 16
+
+pub const OFF_SLIST_ENTRY_Next : Int32 = 0
+
+pub const OFF_SLIST_HEADER_Alignment : Int32 = 0
+
+pub const OFF_SLIST_HEADER_Anonymous : Int32 = 0
+
+pub const OFF_SLIST_HEADER_Depth : Int32 = 0
+
+pub const OFF_SLIST_HEADER_HeaderArm64 : Int32 = 0
+
+pub const OFF_SLIST_HEADER_NextEntry : Int32 = 8
+
+pub const OFF_SLIST_HEADER_Region : Int32 = 8
+
+pub const OFF_SLIST_HEADER_Reserved : Int32 = 8
+
+pub const OFF_SLIST_HEADER_Sequence : Int32 = 0
+
+pub const SIZEOF_SLIST_ENTRY : Int32 = 8
+
+pub const SIZEOF_SLIST_HEADER : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Interlockedapi"
+
+pub fn depth_s_list(Bytes) -> UInt16
+
+pub fn flush_s_list(Bytes) -> UInt64
+
+pub fn init_s_list_head(Bytes) -> Unit
+
+pub fn pop_entry_s_list(Bytes) -> UInt64
+
+pub fn push_entry_s_list(Bytes, Bytes) -> UInt64
+
+pub fn push_list_s_list_ex(Bytes, Bytes, Bytes, UInt32) -> UInt64
+
+pub fn rtl_depth_s_list(Bytes) -> UInt16
+
+pub fn rtl_init_s_list_head(Bytes) -> Unit
+
+pub fn rtl_pop_entry_s_list(Bytes) -> UInt64
+
+pub fn rtl_push_entry_s_list(Bytes, Bytes) -> UInt64
+
+pub fn try_rtl_first_entry_s_list(Bytes) -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

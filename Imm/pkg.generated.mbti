@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Imm"
+
+// Values
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int32 = 2
+
+pub const LEN_LOGFONTW_lfFaceName : Int32 = 32
+
+pub const OFF_CANDIDATEFORM_dwIndex : Int32 = 0
+
+pub const OFF_CANDIDATEFORM_dwStyle : Int32 = 4
+
+pub const OFF_CANDIDATEFORM_ptCurrentPos : Int32 = 8
+
+pub const OFF_CANDIDATEFORM_rcArea : Int32 = 16
+
+pub const OFF_COMPOSITIONFORM_dwStyle : Int32 = 0
+
+pub const OFF_COMPOSITIONFORM_ptCurrentPos : Int32 = 4
+
+pub const OFF_COMPOSITIONFORM_rcArea : Int32 = 12
+
+pub const OFF_LOGFONTW_lfCharSet : Int32 = 23
+
+pub const OFF_LOGFONTW_lfClipPrecision : Int32 = 25
+
+pub const OFF_LOGFONTW_lfEscapement : Int32 = 8
+
+pub const OFF_LOGFONTW_lfFaceName : Int32 = 28
+
+pub const OFF_LOGFONTW_lfHeight : Int32 = 0
+
+pub const OFF_LOGFONTW_lfItalic : Int32 = 20
+
+pub const OFF_LOGFONTW_lfOrientation : Int32 = 12
+
+pub const OFF_LOGFONTW_lfOutPrecision : Int32 = 24
+
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int32 = 27
+
+pub const OFF_LOGFONTW_lfQuality : Int32 = 26
+
+pub const OFF_LOGFONTW_lfStrikeOut : Int32 = 22
+
+pub const OFF_LOGFONTW_lfUnderline : Int32 = 21
+
+pub const OFF_LOGFONTW_lfWeight : Int32 = 16
+
+pub const OFF_LOGFONTW_lfWidth : Int32 = 4
+
+pub const SIZEOF_CANDIDATEFORM : Int32 = 32
+
+pub const SIZEOF_COMPOSITIONFORM : Int32 = 28
+
+pub const SIZEOF_LOGFONTW : Int32 = 92
+
+pub const WIN32_PACKAGE : String = "Imm"
+
+pub fn associate_context(UInt64, UInt64) -> UInt64
+
+pub fn associate_context_ex(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn create_context() -> UInt64
+
+pub fn destroy_context(UInt64) -> Result[Unit, UInt32]
+
+pub fn disable_ime(UInt32) -> Result[Unit, UInt32]
+
+pub fn disable_legacy_ime() -> Result[Unit, UInt32]
+
+pub fn disable_text_frame_service(UInt32) -> Result[Unit, UInt32]
+
+pub fn get_composition_string_w(UInt64, UInt32, UInt64, UInt32) -> Int32
+
+pub fn get_context(UInt64) -> UInt64
+
+#deprecated
+pub fn get_conversion_status(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn get_default_ime_wnd(UInt64) -> UInt64
+
+pub fn get_description_w(UInt64, UInt64, UInt32) -> UInt32
+
+pub fn get_ime_file_name_w(UInt64, UInt64, UInt32) -> UInt32
+
+pub fn get_open_status(UInt64) -> Bool
+
+pub fn get_property(UInt64, UInt32) -> UInt32
+
+pub fn get_virtual_key(UInt64) -> UInt32
+
+pub fn imm_get_conversion_status(UInt64) -> (UInt32, UInt32)?
+
+pub fn is_ime(UInt64) -> Bool
+
+pub fn notify_ime(UInt64, UInt32, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn release_context(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn set_conversion_status(UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_open_status(UInt64, Int32) -> Result[Unit, UInt32]
+
+pub fn simulate_hot_key(UInt64, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

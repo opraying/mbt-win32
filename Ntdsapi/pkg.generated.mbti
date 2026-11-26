@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Ntdsapi"
+
+// Values
+pub const OFF_DS_NAME_RESULTW_cItems : Int32 = 0
+
+pub const OFF_DS_NAME_RESULTW_rItems : Int32 = 8
+
+pub const OFF_DS_SCHEMA_GUID_MAPW_guid : Int32 = 0
+
+pub const OFF_DS_SCHEMA_GUID_MAPW_guidType : Int32 = 16
+
+pub const OFF_DS_SCHEMA_GUID_MAPW_pName : Int32 = 24
+
+pub const SIZEOF_DS_NAME_RESULTW : Int32 = 16
+
+pub const SIZEOF_DS_SCHEMA_GUID_MAPW : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Ntdsapi"
+
+pub fn bind_w(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn bind_with_spn_ex_w(UInt64, UInt64, UInt64, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn bind_with_spn_w(UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn binding_set_timeout(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn crack_names_w(UInt64, Int32, Int32, Int32, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn free_domain_controller_info_w(UInt32, UInt32, UInt64) -> Unit
+
+pub fn free_name_result_w(Bytes) -> Unit
+
+pub fn free_schema_guid_map_w(Bytes) -> Unit
+
+pub fn get_domain_controller_info_w(UInt64, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn list_domains_in_site_w(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn list_servers_in_site_w(UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn list_sites_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn map_schema_guids_w(UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn un_bind_w(Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

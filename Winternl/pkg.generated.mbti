@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winternl"
+
+// Values
+pub const OFF_STRING_Buffer : Int32 = 8
+
+pub const OFF_STRING_Length : Int32 = 0
+
+pub const OFF_STRING_MaximumLength : Int32 = 2
+
+pub const OFF_UNICODE_STRING_Buffer : Int32 = 8
+
+pub const OFF_UNICODE_STRING_Length : Int32 = 0
+
+pub const OFF_UNICODE_STRING_MaximumLength : Int32 = 2
+
+pub const SIZEOF_STRING : Int32 = 16
+
+pub const SIZEOF_UNICODE_STRING : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Winternl"
+
+pub fn char_to_integer(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn convert_sid_to_unicode_string(Bytes, UInt64, Byte) -> Result[Unit, UInt32]
+
+pub fn free_ansi_string(Bytes) -> Unit
+
+pub fn free_oem_string(Bytes) -> Unit
+
+pub fn free_unicode_string(Bytes) -> Unit
+
+pub fn is_name_legal_dos8_dot3(Bytes, Bytes, UInt64) -> Bool
+
+pub fn local_time_to_system_time(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn nt_status_to_dos_error(Int32) -> UInt32
+
+pub fn time_to_seconds_since1970(Bytes, Bytes) -> Bool
+
+pub fn unicode_to_multi_byte_size(Bytes, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn uniform(Bytes) -> UInt32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,119 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Cfgmgr32"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Cfgmgr32"
+
+pub fn cm_disable_dev_node(UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cm_disable_dev_node_ex(UInt32, Int64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cm_enable_dev_node(UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cm_enable_dev_node_ex(UInt32, Int64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_child(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_child_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_depth(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_depth_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_dev_node_status(UInt32, flags? : UInt32) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_device_id_size(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_device_ida(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_device_idw(UInt32, FixedArray[Byte], UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_parent(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_parent_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_sibling(UInt32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_get_sibling_ex(UInt32, Int64, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn cm_is_dock_station_present() -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn cm_is_dock_station_present_ex(Int64) -> Bool raise @Win32Runtime.Win32Failure
+
+pub fn cm_locate_dev_node(device_id? : String, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn disable_dev_node_ex(UInt32, UInt32, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn enable_dev_node_ex(UInt32, UInt32, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn get_child_ex(Bytes, UInt32, UInt32, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn get_depth_ex(Bytes, UInt32, UInt32, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn get_dev_node_status(Bytes, Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn get_device_ida(UInt32, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn get_parent_ex(Bytes, UInt32, UInt32, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn get_sibling_ex(Bytes, UInt32, UInt32, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn is_dock_station_present_ex(Bytes, Int64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn locate_dev_node_a(Bytes, UInt64, UInt32) -> Result[Unit, Int32]
+
+pub fn map_cr_to_win32_err(UInt32, UInt32) -> UInt32
+
+#deprecated
+pub fn try_disable_dev_node(UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_enable_dev_node(UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_child(Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_depth(Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_device_id_size(Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_device_id_w(UInt32, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_parent(Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_sibling(Bytes, UInt32, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_is_dock_station_present(Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_locate_dev_node_w(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn wait_no_pending_install_events(UInt32) -> UInt32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

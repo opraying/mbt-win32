@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Sddl"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Sddl"
+
+pub fn convert_security_descriptor_to_string_security_descriptor(UInt64, UInt32, UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn convert_sid_to_string_sid(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn convert_string_security_descriptor_to_security_descriptor(String, UInt32) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn convert_string_sid_to_sid(String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn security_descriptor_to_string_a(UInt64, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn security_descriptor_to_string_w(UInt64, UInt32, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn sid_to_string_sid_a(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn sid_to_string_sid_w(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn string_security_descriptor_to_security_descriptor_a(Bytes, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn string_security_descriptor_to_security_descriptor_w(Bytes, UInt32, Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn string_sid_to_sid_a(Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn string_sid_to_sid_w(Bytes, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

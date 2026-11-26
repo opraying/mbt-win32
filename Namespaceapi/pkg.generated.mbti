@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Namespaceapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Namespaceapi"
+
+pub fn add_integrity_label_to_boundary_descriptor(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn add_sid_to_boundary_descriptor(Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close_private_namespace(@Win32Runtime.OwnedHandle, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn create_boundary_descriptor(String, flags? : UInt32) -> UInt64
+
+pub fn create_private_namespace(UInt64, String, private_namespace_attributes? : UInt64) -> UInt64
+
+pub fn delete_boundary(UInt64) -> Unit
+
+pub fn open_private_namespace(UInt64, String) -> UInt64
+
+#deprecated
+pub fn try_add_integrity_label_to_boundary_descriptor(Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_add_sid_to_boundary_descriptor(Bytes, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_close_private_namespace(UInt64, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_create_boundary_descriptor_a(Bytes, UInt32) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_create_boundary_descriptor_w(Bytes, UInt32) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_create_private_namespace_a(UInt64, UInt64, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_create_private_namespace_w(UInt64, UInt64, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_open_private_namespace_a(UInt64, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_open_private_namespace_w(UInt64, Bytes) -> Result[UInt64, UInt32]
+
+pub fn user_private_namespace_name() -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

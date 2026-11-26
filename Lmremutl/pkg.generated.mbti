@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Lmremutl"
+
+// Values
+pub const WIN32_PACKAGE : String = "Lmremutl"
+
+pub fn remote_computer_supports(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn remote_tod(UInt64, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,458 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/XAudio2"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const BandPassFilter : Int32 = 1
+
+pub const HighPassFilter : Int32 = 2
+
+pub const HighPassOnePoleFilter : Int32 = 5
+
+pub const LowPassFilter : Int32 = 0
+
+pub const LowPassOnePoleFilter : Int32 = 4
+
+pub const NotchFilter : Int32 = 3
+
+pub const OFF_WAVEFORMATEX_cbSize : Int32 = 16
+
+pub const OFF_WAVEFORMATEX_nAvgBytesPerSec : Int32 = 8
+
+pub const OFF_WAVEFORMATEX_nBlockAlign : Int32 = 12
+
+pub const OFF_WAVEFORMATEX_nChannels : Int32 = 2
+
+pub const OFF_WAVEFORMATEX_nSamplesPerSec : Int32 = 4
+
+pub const OFF_WAVEFORMATEX_wBitsPerSample : Int32 = 14
+
+pub const OFF_WAVEFORMATEX_wFormatTag : Int32 = 0
+
+pub const OFF_XAUDIO2_BUFFER_AudioBytes : Int32 = 4
+
+pub const OFF_XAUDIO2_BUFFER_Flags : Int32 = 0
+
+pub const OFF_XAUDIO2_BUFFER_LoopBegin : Int32 = 24
+
+pub const OFF_XAUDIO2_BUFFER_LoopCount : Int32 = 32
+
+pub const OFF_XAUDIO2_BUFFER_LoopLength : Int32 = 28
+
+pub const OFF_XAUDIO2_BUFFER_PlayBegin : Int32 = 16
+
+pub const OFF_XAUDIO2_BUFFER_PlayLength : Int32 = 20
+
+pub const OFF_XAUDIO2_BUFFER_WMA_PacketCount : Int32 = 8
+
+pub const OFF_XAUDIO2_BUFFER_WMA_pDecodedPacketCumulativeBytes : Int32 = 0
+
+pub const OFF_XAUDIO2_BUFFER_pAudioData : Int32 = 8
+
+pub const OFF_XAUDIO2_BUFFER_pContext : Int32 = 36
+
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_BreakMask : Int32 = 4
+
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogFileline : Int32 = 12
+
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogFunctionName : Int32 = 16
+
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogThreadID : Int32 = 8
+
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_LogTiming : Int32 = 20
+
+pub const OFF_XAUDIO2_DEBUG_CONFIGURATION_TraceMask : Int32 = 0
+
+pub const OFF_XAUDIO2_EFFECT_CHAIN_EffectCount : Int32 = 0
+
+pub const OFF_XAUDIO2_EFFECT_CHAIN_pEffectDescriptors : Int32 = 4
+
+pub const OFF_XAUDIO2_FILTER_PARAMETERS_Frequency : Int32 = 4
+
+pub const OFF_XAUDIO2_FILTER_PARAMETERS_OneOverQ : Int32 = 8
+
+pub const OFF_XAUDIO2_FILTER_PARAMETERS_Type : Int32 = 0
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveMatrixMixCount : Int32 = 52
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveResamplerCount : Int32 = 48
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveSourceVoiceCount : Int32 = 36
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveSubmixVoiceCount : Int32 = 44
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaSourceVoices : Int32 = 56
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_ActiveXmaStreams : Int32 = 60
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_AudioCyclesSinceLastQuery : Int32 = 0
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_CurrentLatencyInSamples : Int32 = 28
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_GlitchesSinceEngineStarted : Int32 = 32
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_MaximumCyclesPerQuantum : Int32 = 20
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_MemoryUsageInBytes : Int32 = 24
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_MinimumCyclesPerQuantum : Int32 = 16
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_TotalCyclesSinceLastQuery : Int32 = 8
+
+pub const OFF_XAUDIO2_PERFORMANCE_DATA_TotalSourceVoiceCount : Int32 = 40
+
+pub const OFF_XAUDIO2_VOICE_DETAILS_ActiveFlags : Int32 = 4
+
+pub const OFF_XAUDIO2_VOICE_DETAILS_CreationFlags : Int32 = 0
+
+pub const OFF_XAUDIO2_VOICE_DETAILS_InputChannels : Int32 = 8
+
+pub const OFF_XAUDIO2_VOICE_DETAILS_InputSampleRate : Int32 = 12
+
+pub const OFF_XAUDIO2_VOICE_SENDS_SendCount : Int32 = 0
+
+pub const OFF_XAUDIO2_VOICE_SENDS_pSends : Int32 = 4
+
+pub const OFF_XAUDIO2_VOICE_STATE_BuffersQueued : Int32 = 8
+
+pub const OFF_XAUDIO2_VOICE_STATE_SamplesPlayed : Int32 = 12
+
+pub const OFF_XAUDIO2_VOICE_STATE_pCurrentBufferContext : Int32 = 0
+
+pub const SIZEOF_WAVEFORMATEX : Int32 = 18
+
+pub const SIZEOF_XAUDIO2_BUFFER : Int32 = 44
+
+pub const SIZEOF_XAUDIO2_BUFFER_WMA : Int32 = 12
+
+pub const SIZEOF_XAUDIO2_DEBUG_CONFIGURATION : Int32 = 24
+
+pub const SIZEOF_XAUDIO2_EFFECT_CHAIN : Int32 = 12
+
+pub const SIZEOF_XAUDIO2_FILTER_PARAMETERS : Int32 = 12
+
+pub const SIZEOF_XAUDIO2_PERFORMANCE_DATA : Int32 = 64
+
+pub const SIZEOF_XAUDIO2_VOICE_DETAILS : Int32 = 16
+
+pub const SIZEOF_XAUDIO2_VOICE_SENDS : Int32 = 12
+
+pub const SIZEOF_XAUDIO2_VOICE_STATE : Int32 = 20
+
+pub const WIN32_PACKAGE : String = "XAudio2"
+
+pub fn iid_ix_audio2() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct IXAudio2(@Win32Runtime.ComPtr)
+pub fn IXAudio2::add_ref(Self) -> UInt32
+pub fn IXAudio2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::cast_as(Self) -> T?
+#deprecated
+pub fn IXAudio2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IXAudio2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IXAudio2::commit_changes(Self, UInt32) -> Int32
+pub fn IXAudio2::commit_changes_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::create_mastering_voice(Self, UInt64, UInt32, UInt32, UInt32, UInt64, UInt64, Int32) -> Int32
+pub fn IXAudio2::create_mastering_voice_checked(Self, UInt32, UInt32, UInt32, UInt64, Int32, sz_device_id? : String) -> IXAudio2MasteringVoice raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::create_source_voice(Self, UInt64, UInt64, UInt32, Float, UInt64, UInt64, UInt64) -> Int32
+pub fn IXAudio2::create_source_voice_checked(Self, UInt64, UInt32, Float, IXAudio2VoiceCallback, UInt64, UInt64) -> IXAudio2SourceVoice raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::create_submix_voice(Self, UInt64, UInt32, UInt32, UInt32, UInt32, UInt64, UInt64) -> Int32
+pub fn IXAudio2::create_submix_voice_checked(Self, UInt32, UInt32, UInt32, UInt32, UInt64, UInt64) -> IXAudio2SubmixVoice raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2::from_raw(UInt64) -> Self?
+pub fn IXAudio2::get_performance_data(Self, UInt64) -> Unit
+pub fn IXAudio2::iid() -> @Win32Runtime.Guid
+pub fn IXAudio2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IXAudio2::raw_ptr(Self) -> UInt64
+pub fn IXAudio2::register_for_callbacks(Self, UInt64) -> Int32
+pub fn IXAudio2::register_for_callbacks_checked(Self, IXAudio2EngineCallback) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::release(Self) -> UInt32
+pub fn IXAudio2::set_debug_configuration(Self, UInt64, UInt64) -> Unit
+pub fn IXAudio2::start_engine(Self) -> Int32
+pub fn IXAudio2::start_engine_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2::stop_engine(Self) -> Unit
+pub fn IXAudio2::tap(Self, (Self) -> Unit) -> Self
+pub fn IXAudio2::unregister_for_callbacks(Self, UInt64) -> Unit
+pub impl @Win32Runtime.AsComPtr for IXAudio2
+pub impl @Win32Runtime.ComInterface for IXAudio2
+pub impl @Win32Runtime.IsComInterface for IXAudio2
+
+pub struct IXAudio2EngineCallback(@Win32Runtime.ComPtr)
+pub fn IXAudio2EngineCallback::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2EngineCallback::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::cast_as(Self) -> T?
+pub fn IXAudio2EngineCallback::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2EngineCallback::from_raw(UInt64) -> Self?
+pub fn IXAudio2EngineCallback::on_critical_error(Self, Int32) -> Unit
+pub fn IXAudio2EngineCallback::on_processing_pass_end(Self) -> Unit
+pub fn IXAudio2EngineCallback::on_processing_pass_start(Self) -> Unit
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2EngineCallback::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2EngineCallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2EngineCallback::raw_ptr(Self) -> UInt64
+pub fn IXAudio2EngineCallback::release(Self) -> UInt32
+pub fn IXAudio2EngineCallback::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IXAudio2EngineCallback
+
+pub struct IXAudio2MasteringVoice(@Win32Runtime.ComPtr)
+pub fn IXAudio2MasteringVoice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2MasteringVoice::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::cast_as(Self) -> T?
+pub fn IXAudio2MasteringVoice::destroy_voice(Self) -> Unit
+pub fn IXAudio2MasteringVoice::disable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::disable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::enable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::enable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2MasteringVoice::from_raw(UInt64) -> Self?
+pub fn IXAudio2MasteringVoice::get_channel_mask(Self, UInt64) -> Int32
+pub fn IXAudio2MasteringVoice::get_channel_mask_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::get_channel_volumes(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2MasteringVoice::get_effect_parameters(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::get_effect_parameters_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::get_effect_state(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2MasteringVoice::get_filter_parameters(Self, UInt64) -> Unit
+pub fn IXAudio2MasteringVoice::get_output_filter_parameters(Self, UInt64, UInt64) -> Unit
+pub fn IXAudio2MasteringVoice::get_output_matrix(Self, UInt64, UInt32, UInt32, UInt64) -> Unit
+pub fn IXAudio2MasteringVoice::get_voice_details(Self, UInt64) -> Unit
+pub fn IXAudio2MasteringVoice::get_volume(Self, UInt64) -> Unit
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2MasteringVoice::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::raw_ptr(Self) -> UInt64
+pub fn IXAudio2MasteringVoice::release(Self) -> UInt32
+pub fn IXAudio2MasteringVoice::set_channel_volumes(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::set_channel_volumes_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::set_effect_chain(Self, UInt64) -> Int32
+pub fn IXAudio2MasteringVoice::set_effect_parameters(Self, UInt32, UInt64, UInt32, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::set_effect_parameters_checked(Self, UInt32, UInt64, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::set_filter_parameters(Self, UInt64, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::set_filter_parameters_checked(Self, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::set_output_filter_parameters(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::set_output_filter_parameters_checked(Self, IXAudio2Voice, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::set_output_matrix(Self, UInt64, UInt32, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::set_output_matrix_checked(Self, IXAudio2Voice, UInt32, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::set_output_voices(Self, UInt64) -> Int32
+pub fn IXAudio2MasteringVoice::set_volume(Self, Float, UInt32) -> Int32
+pub fn IXAudio2MasteringVoice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2MasteringVoice::tap(Self, (Self) -> Unit) -> Self
+pub fn IXAudio2MasteringVoice::to_ix_audio2_voice(Self) -> IXAudio2Voice
+pub impl @Win32Runtime.AsComPtr for IXAudio2MasteringVoice
+
+pub struct IXAudio2SourceVoice(@Win32Runtime.ComPtr)
+pub fn IXAudio2SourceVoice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2SourceVoice::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::cast_as(Self) -> T?
+pub fn IXAudio2SourceVoice::destroy_voice(Self) -> Unit
+pub fn IXAudio2SourceVoice::disable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::disable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::discontinuity(Self) -> Int32
+pub fn IXAudio2SourceVoice::discontinuity_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::enable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::enable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::exit_loop(Self, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::exit_loop_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::flush_source_buffers(Self) -> Int32
+pub fn IXAudio2SourceVoice::flush_source_buffers_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2SourceVoice::from_raw(UInt64) -> Self?
+pub fn IXAudio2SourceVoice::get_channel_volumes(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_effect_parameters(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::get_effect_parameters_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::get_effect_state(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_filter_parameters(Self, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_frequency_ratio(Self, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_output_filter_parameters(Self, UInt64, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_output_matrix(Self, UInt64, UInt32, UInt32, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_state(Self, UInt64, UInt32) -> Unit
+pub fn IXAudio2SourceVoice::get_voice_details(Self, UInt64) -> Unit
+pub fn IXAudio2SourceVoice::get_volume(Self, UInt64) -> Unit
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SourceVoice::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::raw_ptr(Self) -> UInt64
+pub fn IXAudio2SourceVoice::release(Self) -> UInt32
+pub fn IXAudio2SourceVoice::set_channel_volumes(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_channel_volumes_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_effect_chain(Self, UInt64) -> Int32
+pub fn IXAudio2SourceVoice::set_effect_parameters(Self, UInt32, UInt64, UInt32, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_effect_parameters_checked(Self, UInt32, UInt64, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_filter_parameters(Self, UInt64, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_filter_parameters_checked(Self, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_frequency_ratio(Self, Float, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_frequency_ratio_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_output_filter_parameters(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_output_filter_parameters_checked(Self, IXAudio2Voice, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_output_matrix(Self, UInt64, UInt32, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_output_matrix_checked(Self, IXAudio2Voice, UInt32, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_output_voices(Self, UInt64) -> Int32
+pub fn IXAudio2SourceVoice::set_source_sample_rate(Self, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_source_sample_rate_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::set_volume(Self, Float, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::start(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::start_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::stop(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2SourceVoice::stop_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::submit_source_buffer(Self, UInt64, UInt64) -> Int32
+pub fn IXAudio2SourceVoice::submit_source_buffer_checked(Self, XAUDIO2_BUFFER, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SourceVoice::tap(Self, (Self) -> Unit) -> Self
+pub fn IXAudio2SourceVoice::to_ix_audio2_voice(Self) -> IXAudio2Voice
+pub impl @Win32Runtime.AsComPtr for IXAudio2SourceVoice
+
+pub struct IXAudio2SubmixVoice(@Win32Runtime.ComPtr)
+pub fn IXAudio2SubmixVoice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2SubmixVoice::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::cast_as(Self) -> T?
+pub fn IXAudio2SubmixVoice::destroy_voice(Self) -> Unit
+pub fn IXAudio2SubmixVoice::disable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::disable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::enable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::enable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2SubmixVoice::from_raw(UInt64) -> Self?
+pub fn IXAudio2SubmixVoice::get_channel_volumes(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2SubmixVoice::get_effect_parameters(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::get_effect_parameters_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::get_effect_state(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2SubmixVoice::get_filter_parameters(Self, UInt64) -> Unit
+pub fn IXAudio2SubmixVoice::get_output_filter_parameters(Self, UInt64, UInt64) -> Unit
+pub fn IXAudio2SubmixVoice::get_output_matrix(Self, UInt64, UInt32, UInt32, UInt64) -> Unit
+pub fn IXAudio2SubmixVoice::get_voice_details(Self, UInt64) -> Unit
+pub fn IXAudio2SubmixVoice::get_volume(Self, UInt64) -> Unit
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2SubmixVoice::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::raw_ptr(Self) -> UInt64
+pub fn IXAudio2SubmixVoice::release(Self) -> UInt32
+pub fn IXAudio2SubmixVoice::set_channel_volumes(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::set_channel_volumes_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::set_effect_chain(Self, UInt64) -> Int32
+pub fn IXAudio2SubmixVoice::set_effect_parameters(Self, UInt32, UInt64, UInt32, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::set_effect_parameters_checked(Self, UInt32, UInt64, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::set_filter_parameters(Self, UInt64, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::set_filter_parameters_checked(Self, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::set_output_filter_parameters(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::set_output_filter_parameters_checked(Self, IXAudio2Voice, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::set_output_matrix(Self, UInt64, UInt32, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::set_output_matrix_checked(Self, IXAudio2Voice, UInt32, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::set_output_voices(Self, UInt64) -> Int32
+pub fn IXAudio2SubmixVoice::set_volume(Self, Float, UInt32) -> Int32
+pub fn IXAudio2SubmixVoice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2SubmixVoice::tap(Self, (Self) -> Unit) -> Self
+pub fn IXAudio2SubmixVoice::to_ix_audio2_voice(Self) -> IXAudio2Voice
+pub impl @Win32Runtime.AsComPtr for IXAudio2SubmixVoice
+
+pub struct IXAudio2Voice(@Win32Runtime.ComPtr)
+pub fn IXAudio2Voice::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2Voice::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::cast_as(Self) -> T?
+pub fn IXAudio2Voice::destroy_voice(Self) -> Unit
+pub fn IXAudio2Voice::disable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2Voice::disable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::enable_effect(Self, UInt32, UInt32) -> Int32
+pub fn IXAudio2Voice::enable_effect_checked(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2Voice::from_raw(UInt64) -> Self?
+pub fn IXAudio2Voice::get_channel_volumes(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2Voice::get_effect_parameters(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2Voice::get_effect_parameters_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::get_effect_state(Self, UInt32, UInt64) -> Unit
+pub fn IXAudio2Voice::get_filter_parameters(Self, UInt64) -> Unit
+pub fn IXAudio2Voice::get_output_filter_parameters(Self, UInt64, UInt64) -> Unit
+pub fn IXAudio2Voice::get_output_matrix(Self, UInt64, UInt32, UInt32, UInt64) -> Unit
+pub fn IXAudio2Voice::get_voice_details(Self, UInt64) -> Unit
+pub fn IXAudio2Voice::get_volume(Self, UInt64) -> Unit
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2Voice::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::raw_ptr(Self) -> UInt64
+pub fn IXAudio2Voice::release(Self) -> UInt32
+pub fn IXAudio2Voice::set_channel_volumes(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2Voice::set_channel_volumes_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::set_effect_chain(Self, UInt64) -> Int32
+pub fn IXAudio2Voice::set_effect_parameters(Self, UInt32, UInt64, UInt32, UInt32) -> Int32
+pub fn IXAudio2Voice::set_effect_parameters_checked(Self, UInt32, UInt64, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::set_filter_parameters(Self, UInt64, UInt32) -> Int32
+pub fn IXAudio2Voice::set_filter_parameters_checked(Self, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::set_output_filter_parameters(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IXAudio2Voice::set_output_filter_parameters_checked(Self, Self, XAUDIO2_FILTER_PARAMETERS, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::set_output_matrix(Self, UInt64, UInt32, UInt32, UInt64, UInt32) -> Int32
+pub fn IXAudio2Voice::set_output_matrix_checked(Self, Self, UInt32, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::set_output_voices(Self, UInt64) -> Int32
+pub fn IXAudio2Voice::set_volume(Self, Float, UInt32) -> Int32
+pub fn IXAudio2Voice::set_volume_checked(Self, Float, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXAudio2Voice::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IXAudio2Voice
+
+pub struct IXAudio2VoiceCallback(@Win32Runtime.ComPtr)
+pub fn IXAudio2VoiceCallback::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IXAudio2VoiceCallback::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::cast_as(Self) -> T?
+pub fn IXAudio2VoiceCallback::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXAudio2VoiceCallback::from_raw(UInt64) -> Self?
+pub fn IXAudio2VoiceCallback::on_buffer_end(Self, UInt64) -> Unit
+pub fn IXAudio2VoiceCallback::on_buffer_start(Self, UInt64) -> Unit
+pub fn IXAudio2VoiceCallback::on_loop_end(Self, UInt64) -> Unit
+pub fn IXAudio2VoiceCallback::on_stream_end(Self) -> Unit
+pub fn IXAudio2VoiceCallback::on_voice_error(Self, UInt64, Int32) -> Unit
+pub fn IXAudio2VoiceCallback::on_voice_processing_pass_end(Self) -> Unit
+pub fn IXAudio2VoiceCallback::on_voice_processing_pass_start(Self, UInt32) -> Unit
+pub fn[T : @Win32Runtime.IsComInterface] IXAudio2VoiceCallback::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXAudio2VoiceCallback::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IXAudio2VoiceCallback::raw_ptr(Self) -> UInt64
+pub fn IXAudio2VoiceCallback::release(Self) -> UInt32
+pub fn IXAudio2VoiceCallback::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IXAudio2VoiceCallback
+
+pub(all) struct XAUDIO2_BUFFER {
+  flags : UInt32
+  audio_bytes : UInt32
+  p_audio_data : UInt64
+  play_begin : UInt32
+  play_length : UInt32
+  loop_begin : UInt32
+  loop_length : UInt32
+  loop_count : UInt32
+  p_context : UInt64
+}
+pub fn XAUDIO2_BUFFER::from_buf(Bytes, off? : Int32) -> Self
+pub fn XAUDIO2_BUFFER::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn XAUDIO2_BUFFER::size() -> Int32
+pub fn XAUDIO2_BUFFER::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn XAUDIO2_BUFFER::to_bytes(Self) -> Bytes
+pub fn XAUDIO2_BUFFER::zero() -> Self
+
+pub(all) struct XAUDIO2_FILTER_PARAMETERS {
+  type_ : Int32
+  frequency : Float
+  one_over_q : Float
+}
+pub fn XAUDIO2_FILTER_PARAMETERS::from_buf(Bytes, off? : Int32) -> Self
+pub fn XAUDIO2_FILTER_PARAMETERS::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn XAUDIO2_FILTER_PARAMETERS::size() -> Int32
+pub fn XAUDIO2_FILTER_PARAMETERS::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn XAUDIO2_FILTER_PARAMETERS::to_bytes(Self) -> Bytes
+pub fn XAUDIO2_FILTER_PARAMETERS::zero() -> Self
+
+pub(all) struct XAUDIO2_VOICE_STATE {
+  p_current_buffer_context : UInt64
+  buffers_queued : UInt32
+  samples_played : UInt64
+}
+pub fn XAUDIO2_VOICE_STATE::from_buf(Bytes, off? : Int32) -> Self
+pub fn XAUDIO2_VOICE_STATE::from_fixed(FixedArray[Byte], off? : Int32) -> Self
+pub fn XAUDIO2_VOICE_STATE::size() -> Int32
+pub fn XAUDIO2_VOICE_STATE::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
+pub fn XAUDIO2_VOICE_STATE::to_bytes(Self) -> Bytes
+pub fn XAUDIO2_VOICE_STATE::zero() -> Self
+
+// Type aliases
+
+// Traits

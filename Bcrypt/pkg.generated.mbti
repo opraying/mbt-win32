@@ -1,0 +1,126 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Bcrypt"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const BCRYPT_ALG_HANDLE_HMAC_FLAG : UInt32 = 8
+
+pub const BCRYPT_BLOCK_PADDING : UInt32 = 1
+
+pub const BCRYPT_USE_SYSTEM_PREFERRED_RNG : UInt32 = 2
+
+pub const WIN32_PACKAGE : String = "Bcrypt"
+
+pub fn aes_cbc_decrypt(Bytes, Bytes, Bytes, padding? : Bool) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn aes_cbc_encrypt(Bytes, Bytes, Bytes, padding? : Bool) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn aes_gcm_decrypt(Bytes, Bytes, Bytes, aad? : Bytes, tag_len? : Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn aes_gcm_encrypt(Bytes, Bytes, Bytes, aad? : Bytes, tag_len? : Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_close_algorithm_provider(UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_decrypt(UInt64, UInt32, UInt32, UInt32, pb_input? : UInt64, padding_info? : UInt64, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_derive_key_pbkdf2(UInt64, UInt32, UInt32, UInt64, FixedArray[Byte], UInt32, pb_password? : UInt64, pb_salt? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_duplicate_hash(UInt64, UInt32, pb_hash_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_duplicate_key(UInt64, UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_encrypt(UInt64, UInt32, UInt32, UInt32, pb_input? : UInt64, padding_info? : UInt64, pb_iv? : FixedArray[Byte], pb_output? : FixedArray[Byte], flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_generate_symmetric_key(UInt64, UInt32, UInt64, UInt32, pb_key_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_hash(UInt64, UInt32, UInt64, UInt32, FixedArray[Byte], UInt32, pb_secret? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_import_key(UInt64, String, UInt32, UInt64, UInt32, import_key? : UInt64, pb_key_object? : FixedArray[Byte], flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_open_algorithm_provider(String, implementation? : String, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_secret_agreement(UInt64, UInt64, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn b_crypt_set_property(UInt64, String, UInt64, UInt32, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn check_ntstatus(UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn close_algorithm(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn decrypt(UInt64, UInt64, UInt32, UInt64, UInt64, UInt32, UInt64, UInt32, Bytes, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn duplicate_hash(UInt64, Bytes, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn duplicate_key(UInt64, Bytes, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn encrypt(UInt64, UInt64, UInt32, UInt64, UInt64, UInt32, UInt64, UInt32, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn free_buffer(UInt64) -> Unit
+
+#deprecated
+pub fn generate_symmetric_key(UInt64, Bytes, UInt64, UInt32, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn hash_bytes(String, Bytes, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hash_bytes_view(String, BytesView, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn hash_once(UInt64, UInt64, UInt32, UInt64, UInt32, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn hmac_bytes(String, Bytes, Bytes, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_bytes_view(String, BytesView, BytesView, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_sha1(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_sha256(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_sha256_view(BytesView, BytesView) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_sha384(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn hmac_sha512(Bytes, Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn import_key(UInt64, UInt64, UInt64, Bytes, UInt64, UInt32, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn open_algorithm(Bytes, UInt32) -> Result[UInt64, UInt32]
+
+pub fn pbkdf2_hmac_sha256(Bytes, Bytes, UInt64, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn pbkdf2_hmac_sha256_view(BytesView, BytesView, UInt64, Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn random_bytes(Int32) -> Bytes raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn secret_agreement(UInt64, UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn set_property(UInt64, UInt64, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+pub fn sha1(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn sha256(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn sha256_view(BytesView) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn sha384(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn sha512(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

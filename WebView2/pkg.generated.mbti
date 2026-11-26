@@ -1,0 +1,241 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/WebView2"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT : Int32 = 1
+
+pub const COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS : Int32 = 2
+
+pub const COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC : Int32 = 0
+
+pub const SIZEOF_WEBVIEW2_RECT : Int32 = 16
+
+pub const WEBVIEW2_CLIENT_GUID : String = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+
+pub fn add_script_to_execute_on_document_created(WebView2, String, on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)?) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn close(WebView2Controller) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn create_environment((Result[WebView2Environment, @Win32Runtime.Win32Failure]) -> Unit, browser_executable_folder? : String, user_data_folder? : String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn discover_runtime_folder() -> String?
+
+pub fn execute_script(WebView2, String, on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)?) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn iid_icorewebview2() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_add_script_completed_handler() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_controller() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_create_controller_completed_handler() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_create_environment_completed_handler() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_environment() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_execute_script_completed_handler() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_navigation_completed_event_handler() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_navigation_starting_event_args() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_navigation_starting_event_handler() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_settings() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_web_message_received_event_args() -> @Win32Runtime.Guid
+
+pub fn iid_icorewebview2_web_message_received_event_handler() -> @Win32Runtime.Guid
+
+pub fn is_available() -> Bool
+
+pub fn navigate(WebView2, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn navigate_to_string(WebView2, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn post_web_message_as_json(WebView2, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn post_web_message_as_string(WebView2, String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn put_bounds(WebView2Controller, WebView2Rect) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn put_is_visible(WebView2Controller, Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct WebView2 {
+  com : @Win32Runtime.ComPtr
+}
+pub fn WebView2::add_navigation_completed(Self, (Self, Bool) -> Unit) -> @Win32Runtime.EventSubscription raise @Win32Runtime.Win32Failure
+pub fn WebView2::add_navigation_starting(Self, (Self, WebView2NavigationStartingEventArgs) -> Unit) -> @Win32Runtime.EventSubscription raise @Win32Runtime.Win32Failure
+pub fn WebView2::add_ref(Self) -> UInt32
+pub fn WebView2::add_script_to_execute_on_document_created(Self, String, on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)?) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::add_web_message_received(Self, (Self, WebView2WebMessageReceivedEventArgs) -> Unit) -> @Win32Runtime.EventSubscription raise @Win32Runtime.Win32Failure
+pub fn WebView2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn WebView2::can_go_back(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2::can_go_forward(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] WebView2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn WebView2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn WebView2::document_title(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn WebView2::execute_script(Self, String, on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)?) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2::from_raw(UInt64) -> Self?
+pub fn WebView2::go_back(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::go_forward(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::iid() -> @Win32Runtime.Guid
+pub fn WebView2::navigate(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::navigate_to_string(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::open_dev_tools_window(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::post_web_message_as_json(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::post_web_message_as_string(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn WebView2::raw_ptr(Self) -> UInt64
+pub fn WebView2::release(Self) -> UInt32
+pub fn WebView2::reload(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::remove_script_to_execute_on_document_created(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2::settings(Self) -> WebView2Settings raise @Win32Runtime.Win32Failure
+pub fn WebView2::source(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn WebView2::stop(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for WebView2
+pub impl @Win32Runtime.ComInterface for WebView2
+pub impl @Win32Runtime.IsComInterface for WebView2
+
+pub struct WebView2Controller {
+  com : @Win32Runtime.ComPtr
+}
+pub fn WebView2Controller::add_ref(Self) -> UInt32
+pub fn WebView2Controller::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn WebView2Controller::bounds(Self) -> WebView2Rect raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] WebView2Controller::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2Controller::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn WebView2Controller::core_webview2(Self) -> WebView2 raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2Controller::from_raw(UInt64) -> Self?
+pub fn WebView2Controller::iid() -> @Win32Runtime.Guid
+pub fn WebView2Controller::is_visible(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::move_focus(Self, reason? : Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::notify_parent_window_position_changed(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::put_bounds(Self, WebView2Rect) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::put_is_visible(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::put_zoom_factor(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn WebView2Controller::raw_ptr(Self) -> UInt64
+pub fn WebView2Controller::release(Self) -> UInt32
+pub fn WebView2Controller::zoom_factor(Self) -> Double raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for WebView2Controller
+pub impl @Win32Runtime.ComInterface for WebView2Controller
+pub impl @Win32Runtime.IsComInterface for WebView2Controller
+
+pub struct WebView2Environment {
+  com : @Win32Runtime.ComPtr
+}
+pub fn WebView2Environment::add_ref(Self) -> UInt32
+pub fn WebView2Environment::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn WebView2Environment::browser_version_string(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] WebView2Environment::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn WebView2Environment::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2Environment::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn WebView2Environment::create_controller(Self, UInt64, (Result[WebView2Controller, @Win32Runtime.Win32Failure]) -> Unit) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Environment::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2Environment::from_raw(UInt64) -> Self?
+pub fn WebView2Environment::iid() -> @Win32Runtime.Guid
+pub fn WebView2Environment::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn WebView2Environment::raw_ptr(Self) -> UInt64
+pub fn WebView2Environment::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for WebView2Environment
+pub impl @Win32Runtime.ComInterface for WebView2Environment
+pub impl @Win32Runtime.IsComInterface for WebView2Environment
+
+pub struct WebView2NavigationStartingEventArgs {
+  com : @Win32Runtime.ComPtr
+}
+pub fn WebView2NavigationStartingEventArgs::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn WebView2NavigationStartingEventArgs::cancel(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2NavigationStartingEventArgs::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2NavigationStartingEventArgs::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn WebView2NavigationStartingEventArgs::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2NavigationStartingEventArgs::is_redirected(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2NavigationStartingEventArgs::is_user_initiated(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2NavigationStartingEventArgs::navigation_id(Self) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn WebView2NavigationStartingEventArgs::put_cancel(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2NavigationStartingEventArgs::release(Self) -> UInt32
+pub fn WebView2NavigationStartingEventArgs::uri(Self) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for WebView2NavigationStartingEventArgs
+pub impl @Win32Runtime.ComInterface for WebView2NavigationStartingEventArgs
+pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WebView2Rect {
+  left : Int32
+  top : Int32
+  right : Int32
+  bottom : Int32
+}
+pub fn WebView2Rect::equal(Self, Self) -> Bool
+pub fn WebView2Rect::from_bytes(Bytes, off? : Int32) -> Self?
+pub fn WebView2Rect::new(Int32, Int32, Int32, Int32) -> Self
+pub fn WebView2Rect::not_equal(Self, Self) -> Bool
+pub fn WebView2Rect::to_bytes(Self) -> Bytes
+pub fn WebView2Rect::to_repr(Self) -> @debug.Repr
+
+pub struct WebView2Settings {
+  com : @Win32Runtime.ComPtr
+}
+pub fn WebView2Settings::are_default_context_menus_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::are_default_script_dialogs_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::are_dev_tools_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::are_host_objects_allowed(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn WebView2Settings::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2Settings::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn WebView2Settings::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2Settings::from_raw(UInt64) -> Self?
+pub fn WebView2Settings::iid() -> @Win32Runtime.Guid
+pub fn WebView2Settings::is_built_in_error_page_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::is_script_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::is_status_bar_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::is_web_message_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::is_zoom_control_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_are_default_context_menus_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_are_default_script_dialogs_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_are_dev_tools_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_are_host_objects_allowed(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_is_built_in_error_page_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_is_script_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_is_status_bar_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_is_web_message_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::put_is_zoom_control_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WebView2Settings::raw_ptr(Self) -> UInt64
+pub fn WebView2Settings::release(Self) -> UInt32
+pub impl @Win32Runtime.AsComPtr for WebView2Settings
+pub impl @Win32Runtime.ComInterface for WebView2Settings
+pub impl @Win32Runtime.IsComInterface for WebView2Settings
+
+pub struct WebView2WebMessageReceivedEventArgs {
+  com : @Win32Runtime.ComPtr
+}
+pub fn WebView2WebMessageReceivedEventArgs::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn WebView2WebMessageReceivedEventArgs::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2WebMessageReceivedEventArgs::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn WebView2WebMessageReceivedEventArgs::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn WebView2WebMessageReceivedEventArgs::release(Self) -> UInt32
+pub fn WebView2WebMessageReceivedEventArgs::source(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn WebView2WebMessageReceivedEventArgs::try_get_web_message_as_string(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn WebView2WebMessageReceivedEventArgs::web_message_as_json(Self) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for WebView2WebMessageReceivedEventArgs
+pub impl @Win32Runtime.ComInterface for WebView2WebMessageReceivedEventArgs
+pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs
+
+// Type aliases
+
+// Traits

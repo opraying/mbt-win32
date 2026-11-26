@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Dpapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const CRYPTPROTECT_AUDIT : UInt32 = 16
+
+pub const CRYPTPROTECT_LOCAL_MACHINE : UInt32 = 4
+
+pub const CRYPTPROTECT_UI_FORBIDDEN : UInt32 = 1
+
+pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_cbSize : Int32 = 0
+
+pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_dwPromptFlags : Int32 = 4
+
+pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_hwndApp : Int32 = 8
+
+pub const OFF_CRYPTPROTECT_PROMPTSTRUCT_szPrompt : Int32 = 16
+
+pub const OFF_CRYPT_INTEGER_BLOB_cbData : Int32 = 0
+
+pub const OFF_CRYPT_INTEGER_BLOB_pbData : Int32 = 8
+
+pub const SIZEOF_CRYPTPROTECT_PROMPTSTRUCT : Int32 = 24
+
+pub const SIZEOF_CRYPT_INTEGER_BLOB : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Dpapi"
+
+pub fn dpapi_protect(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn dpapi_unprotect(Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn protect(Bytes, entropy? : Bytes, description? : String) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn protect_view(BytesView, entropy? : BytesView, description? : String) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn unprotect(Bytes, entropy? : Bytes) -> Bytes raise @Win32Runtime.Win32Failure
+
+pub fn unprotect_view(BytesView, entropy? : BytesView) -> Bytes raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

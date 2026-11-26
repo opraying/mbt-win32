@@ -1,0 +1,866 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Shobjidl_core"
+
+import {
+  "opraying/win32/Objidl",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ELEM_SIZE_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 2
+
+pub const ELEM_SIZE_WIN32_FIND_DATAW_cFileName : Int32 = 2
+
+pub const FOS_ALLNONSTORAGEITEMS : UInt32 = 128
+
+pub const FOS_ALLOWMULTISELECT : UInt32 = 512
+
+pub const FOS_CREATEPROMPT : UInt32 = 8192
+
+pub const FOS_DEFAULTNOMINIMODE : UInt32 = 536870912
+
+pub const FOS_DONTADDTORECENT : UInt32 = 33554432
+
+pub const FOS_FILEMUSTEXIST : UInt32 = 4096
+
+pub const FOS_FORCEFILESYSTEM : UInt32 = 64
+
+pub const FOS_FORCEPREVIEWPANEON : UInt32 = 1073741824
+
+pub const FOS_FORCESHOWHIDDEN : UInt32 = 268435456
+
+pub const FOS_HIDEMRUPLACES : UInt32 = 131072
+
+pub const FOS_HIDEPINNEDPLACES : UInt32 = 262144
+
+pub const FOS_NOCHANGEDIR : UInt32 = 8
+
+pub const FOS_NODEREFERENCELINKS : UInt32 = 1048576
+
+pub const FOS_NOREADONLYRETURN : UInt32 = 32768
+
+pub const FOS_NOTESTFILECREATE : UInt32 = 65536
+
+pub const FOS_NOVALIDATE : UInt32 = 256
+
+pub const FOS_OKBUTTONNEEDSINTERACTION : UInt32 = 2097152
+
+pub const FOS_OVERWRITEPROMPT : UInt32 = 2
+
+pub const FOS_PATHMUSTEXIST : UInt32 = 2048
+
+pub const FOS_PICKFOLDERS : UInt32 = 32
+
+pub const FOS_SHAREAWARE : UInt32 = 16384
+
+pub const FOS_STRICTFILETYPES : UInt32 = 4
+
+pub const FOS_SUPPORTSTREAMABLEITEMS : UInt32 = 2147483648
+
+pub const HRESULT_ERROR_CANCELLED : Int32 = -2147023673
+
+pub const LEN_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 14
+
+pub const LEN_WIN32_FIND_DATAW_cFileName : Int32 = 260
+
+pub const OFF_COMDLG_FILTERSPEC_pszName : Int32 = 0
+
+pub const OFF_COMDLG_FILTERSPEC_pszSpec : Int32 = 8
+
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
+pub const OFF_ITEMIDLIST_mkid : Int32 = 0
+
+pub const OFF_PROPERTYKEY_fmtid : Int32 = 0
+
+pub const OFF_PROPERTYKEY_pid : Int32 = 16
+
+pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
+
+pub const OFF_PROPVARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
+pub const OFF_PROPVARIANT_bVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_blob : Int32 = 8
+
+pub const OFF_PROPVARIANT_boolVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_bstrVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_bstrblobVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_cVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabool : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabstrblob : Int32 = 8
+
+pub const OFF_PROPVARIANT_cac : Int32 = 8
+
+pub const OFF_PROPVARIANT_caclipdata : Int32 = 8
+
+pub const OFF_PROPVARIANT_cacy : Int32 = 8
+
+pub const OFF_PROPVARIANT_cadate : Int32 = 8
+
+pub const OFF_PROPVARIANT_cadbl : Int32 = 8
+
+pub const OFF_PROPVARIANT_cafiletime : Int32 = 8
+
+pub const OFF_PROPVARIANT_caflt : Int32 = 8
+
+pub const OFF_PROPVARIANT_cah : Int32 = 8
+
+pub const OFF_PROPVARIANT_cai : Int32 = 8
+
+pub const OFF_PROPVARIANT_cal : Int32 = 8
+
+pub const OFF_PROPVARIANT_calpstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_calpwstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_capropvar : Int32 = 8
+
+pub const OFF_PROPVARIANT_cascode : Int32 = 8
+
+pub const OFF_PROPVARIANT_caub : Int32 = 8
+
+pub const OFF_PROPVARIANT_cauh : Int32 = 8
+
+pub const OFF_PROPVARIANT_caui : Int32 = 8
+
+pub const OFF_PROPVARIANT_caul : Int32 = 8
+
+pub const OFF_PROPVARIANT_cauuid : Int32 = 8
+
+pub const OFF_PROPVARIANT_cyVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_date : Int32 = 8
+
+pub const OFF_PROPVARIANT_dblVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_decVal : Int32 = 0
+
+pub const OFF_PROPVARIANT_filetime : Int32 = 8
+
+pub const OFF_PROPVARIANT_fltVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_hVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_iVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_intVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_lVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pStorage : Int32 = 8
+
+pub const OFF_PROPVARIANT_pStream : Int32 = 8
+
+pub const OFF_PROPVARIANT_pVersionedStream : Int32 = 8
+
+pub const OFF_PROPVARIANT_parray : Int32 = 8
+
+pub const OFF_PROPVARIANT_pbVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pboolVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pbstrVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pcVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pclipdata : Int32 = 8
+
+pub const OFF_PROPVARIANT_pcyVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdate : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdblVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdecVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdispVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pfltVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_piVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_plVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pparray : Int32 = 8
+
+pub const OFF_PROPVARIANT_ppdispVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_ppunkVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pscode : Int32 = 8
+
+pub const OFF_PROPVARIANT_pszVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puiVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pulVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_punkVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puuid : Int32 = 8
+
+pub const OFF_PROPVARIANT_pvarVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pwszVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_scode : Int32 = 8
+
+pub const OFF_PROPVARIANT_uhVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_uiVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_uintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_ulVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_vt : Int32 = 0
+
+pub const OFF_PROPVARIANT_wReserved1 : Int32 = 2
+
+pub const OFF_PROPVARIANT_wReserved2 : Int32 = 4
+
+pub const OFF_PROPVARIANT_wReserved3 : Int32 = 6
+
+pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 564
+
+pub const OFF_WIN32_FIND_DATAW_cFileName : Int32 = 44
+
+pub const OFF_WIN32_FIND_DATAW_dwFileAttributes : Int32 = 0
+
+pub const OFF_WIN32_FIND_DATAW_dwReserved0 : Int32 = 36
+
+pub const OFF_WIN32_FIND_DATAW_dwReserved1 : Int32 = 40
+
+pub const OFF_WIN32_FIND_DATAW_ftCreationTime : Int32 = 4
+
+pub const OFF_WIN32_FIND_DATAW_ftLastAccessTime : Int32 = 12
+
+pub const OFF_WIN32_FIND_DATAW_ftLastWriteTime : Int32 = 20
+
+pub const OFF_WIN32_FIND_DATAW_nFileSizeHigh : Int32 = 28
+
+pub const OFF_WIN32_FIND_DATAW_nFileSizeLow : Int32 = 32
+
+pub const SIGDN_DESKTOPABSOLUTEEDITING : Int32 = -2147172352
+
+pub const SIGDN_DESKTOPABSOLUTEPARSING : Int32 = -2147319808
+
+pub const SIGDN_FILESYSPATH : Int32 = -2147123200
+
+pub const SIGDN_NORMALDISPLAY : Int32 = 0
+
+pub const SIGDN_PARENTRELATIVE : Int32 = -2146959359
+
+pub const SIGDN_PARENTRELATIVEEDITING : Int32 = -2147282943
+
+pub const SIGDN_PARENTRELATIVEFORADDRESSBAR : Int32 = -2146975743
+
+pub const SIGDN_PARENTRELATIVEFORUI : Int32 = -2146877439
+
+pub const SIGDN_PARENTRELATIVEPARSING : Int32 = -2147385343
+
+pub const SIGDN_URL : Int32 = -2147057664
+
+pub const SIZEOF_COMDLG_FILTERSPEC : Int32 = 16
+
+pub const SIZEOF_FILETIME : Int32 = 8
+
+pub const SIZEOF_ITEMIDLIST : Int32 = 3
+
+pub const SIZEOF_PROPERTYKEY : Int32 = 20
+
+pub const SIZEOF_PROPVARIANT : Int32 = 24
+
+pub const SIZEOF_WIN32_FIND_DATAW : Int32 = 592
+
+pub const SLGP_RAWPATH : UInt32 = 4
+
+pub const WIN32_PACKAGE : String = "Shobjidl_core"
+
+pub fn clsid_file_open_dialog() -> @Win32Runtime.Guid
+
+pub fn clsid_file_operation() -> @Win32Runtime.Guid
+
+pub fn clsid_file_save_dialog() -> @Win32Runtime.Guid
+
+pub fn clsid_shell_link() -> @Win32Runtime.Guid
+
+pub fn file_open_dialog_new() -> IFileOpenDialog raise @Win32Runtime.Win32Failure
+
+pub fn file_save_dialog_new() -> IFileSaveDialog raise @Win32Runtime.Win32Failure
+
+pub fn iid_i_file_dialog() -> @Win32Runtime.Guid
+
+pub fn iid_i_file_open_dialog() -> @Win32Runtime.Guid
+
+pub fn iid_i_file_operation() -> @Win32Runtime.Guid
+
+pub fn iid_i_file_save_dialog() -> @Win32Runtime.Guid
+
+pub fn iid_i_modal_window() -> @Win32Runtime.Guid
+
+pub fn iid_i_shell_item() -> @Win32Runtime.Guid
+
+pub fn iid_i_shell_item2() -> @Win32Runtime.Guid
+
+pub fn iid_i_shell_item_array() -> @Win32Runtime.Guid
+
+pub fn iid_i_shell_link_w() -> @Win32Runtime.Guid
+
+pub fn shell_item_from_path(String) -> IShellItem raise @Win32Runtime.Win32Failure
+
+pub fn shell_link_load(String) -> IShellLinkW raise @Win32Runtime.Win32Failure
+
+pub fn shell_link_new() -> IShellLinkW raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IFileDialog(@Win32Runtime.ComPtr)
+pub fn IFileDialog::add_place(Self, UInt64, Int32) -> Int32
+pub fn IFileDialog::add_place_checked(Self, IShellItem, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::add_ref(Self) -> UInt32
+pub fn IFileDialog::advise(Self, UInt64, UInt64) -> Int32
+pub fn IFileDialog::advise_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IFileDialog::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::cast_as(Self) -> T?
+pub fn IFileDialog::clear_client_data(Self) -> Int32
+pub fn IFileDialog::clear_client_data_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::close(Self, Int32) -> Int32
+pub fn IFileDialog::close_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IFileDialog::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFileDialog::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFileDialog::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFileDialog::from_raw(UInt64) -> Self?
+pub fn IFileDialog::get_current_selection(Self, UInt64) -> Int32
+pub fn IFileDialog::get_current_selection_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::get_file_name(Self, UInt64) -> Int32
+pub fn IFileDialog::get_file_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::get_file_type_index(Self, UInt64) -> Int32
+pub fn IFileDialog::get_file_type_index_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::get_folder(Self, UInt64) -> Int32
+pub fn IFileDialog::get_folder_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::get_options(Self, UInt64) -> Int32
+pub fn IFileDialog::get_options_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::get_result(Self, UInt64) -> Int32
+pub fn IFileDialog::get_result_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::iid() -> @Win32Runtime.Guid
+pub fn IFileDialog::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileDialog::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IFileDialog::raw_ptr(Self) -> UInt64
+pub fn IFileDialog::release(Self) -> UInt32
+pub fn IFileDialog::set_client_guid(Self, UInt64) -> Int32
+pub fn IFileDialog::set_client_guid_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_default_extension(Self, UInt64) -> Int32
+pub fn IFileDialog::set_default_extension_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_default_folder(Self, UInt64) -> Int32
+pub fn IFileDialog::set_default_folder_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_file_name(Self, UInt64) -> Int32
+pub fn IFileDialog::set_file_name_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_file_name_label(Self, UInt64) -> Int32
+pub fn IFileDialog::set_file_name_label_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_file_type_index(Self, UInt32) -> Int32
+pub fn IFileDialog::set_file_type_index_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_file_types(Self, UInt32, UInt64) -> Int32
+pub fn IFileDialog::set_file_types_checked(Self, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_filter(Self, UInt64) -> Int32
+pub fn IFileDialog::set_filter_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_folder(Self, UInt64) -> Int32
+pub fn IFileDialog::set_folder_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_ok_button_label(Self, UInt64) -> Int32
+pub fn IFileDialog::set_ok_button_label_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_options(Self, UInt32) -> Int32
+pub fn IFileDialog::set_options_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::set_title(Self, UInt64) -> Int32
+pub fn IFileDialog::set_title_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::show(Self, UInt64) -> Int32
+pub fn IFileDialog::show_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileDialog::tap(Self, (Self) -> Unit) -> Self
+pub fn IFileDialog::to_i_modal_window(Self) -> IModalWindow
+pub fn IFileDialog::unadvise(Self, UInt32) -> Int32
+pub fn IFileDialog::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFileDialog
+pub impl @Win32Runtime.ComInterface for IFileDialog
+pub impl @Win32Runtime.IsComInterface for IFileDialog
+
+pub struct IFileOpenDialog(@Win32Runtime.ComPtr)
+pub fn IFileOpenDialog::add_place(Self, UInt64, Int32) -> Int32
+pub fn IFileOpenDialog::add_place_checked(Self, IShellItem, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::add_ref(Self) -> UInt32
+pub fn IFileOpenDialog::advise(Self, UInt64, UInt64) -> Int32
+pub fn IFileOpenDialog::advise_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IFileOpenDialog::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::cast_as(Self) -> T?
+pub fn IFileOpenDialog::clear_client_data(Self) -> Int32
+pub fn IFileOpenDialog::clear_client_data_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::close(Self, Int32) -> Int32
+pub fn IFileOpenDialog::close_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IFileOpenDialog::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFileOpenDialog::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFileOpenDialog::file_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::file_type_index(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFileOpenDialog::from_raw(UInt64) -> Self?
+pub fn IFileOpenDialog::get_current_selection(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_current_selection_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_file_name(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_file_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_file_type_index(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_file_type_index_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_folder(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_folder_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_options(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_options_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_result(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_result_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_results(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_results_checked(Self) -> IShellItemArray raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::get_selected_items(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::get_selected_items_checked(Self) -> IShellItemArray raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::iid() -> @Win32Runtime.Guid
+pub fn IFileOpenDialog::options(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::put_file_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::put_file_type_index(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::put_file_types(Self, ArrayView[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::put_options(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::put_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileOpenDialog::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IFileOpenDialog::raw_ptr(Self) -> UInt64
+pub fn IFileOpenDialog::release(Self) -> UInt32
+pub fn IFileOpenDialog::result_path(Self, hwnd_owner? : UInt64) -> String? raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::results_paths(Self, hwnd_owner? : UInt64) -> Array[String] raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_client_guid(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_client_guid_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_default_extension(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_default_extension_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_default_folder(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_default_folder_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_file_name(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_file_name_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_file_name_label(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_file_name_label_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_file_type_index(Self, UInt32) -> Int32
+pub fn IFileOpenDialog::set_file_type_index_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_file_types(Self, UInt32, UInt64) -> Int32
+pub fn IFileOpenDialog::set_file_types_checked(Self, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_filter(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_filter_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_folder(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_folder_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_ok_button_label(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_ok_button_label_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_options(Self, UInt32) -> Int32
+pub fn IFileOpenDialog::set_options_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::set_title(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::set_title_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::show(Self, UInt64) -> Int32
+pub fn IFileOpenDialog::show_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOpenDialog::tap(Self, (Self) -> Unit) -> Self
+pub fn IFileOpenDialog::to_i_file_dialog(Self) -> IFileDialog
+pub fn IFileOpenDialog::unadvise(Self, UInt32) -> Int32
+pub fn IFileOpenDialog::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFileOpenDialog
+pub impl @Win32Runtime.ComInterface for IFileOpenDialog
+pub impl @Win32Runtime.IsComInterface for IFileOpenDialog
+
+pub struct IFileOperation(@Win32Runtime.ComPtr)
+pub fn IFileOperation::add_ref(Self) -> UInt32
+pub fn IFileOperation::advise(Self, UInt64, UInt64) -> Int32
+pub fn IFileOperation::advise_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::apply_properties_to_item(Self, UInt64) -> Int32
+pub fn IFileOperation::apply_properties_to_item_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::apply_properties_to_items(Self, UInt64) -> Int32
+pub fn IFileOperation::apply_properties_to_items_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IFileOperation::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::cast_as(Self) -> T?
+#deprecated
+pub fn IFileOperation::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFileOperation::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFileOperation::copy_item(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IFileOperation::copy_item_checked(Self, IShellItem, IShellItem, String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::copy_items(Self, UInt64, UInt64) -> Int32
+pub fn IFileOperation::copy_items_checked(Self, UInt64, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::delete_item(Self, UInt64, UInt64) -> Int32
+pub fn IFileOperation::delete_item_checked(Self, IShellItem, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::delete_items(Self, UInt64) -> Int32
+pub fn IFileOperation::delete_items_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFileOperation::from_raw(UInt64) -> Self?
+pub fn IFileOperation::get_any_operations_aborted(Self, UInt64) -> Int32
+pub fn IFileOperation::get_any_operations_aborted_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::iid() -> @Win32Runtime.Guid
+pub fn IFileOperation::move_item(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IFileOperation::move_item_checked(Self, IShellItem, IShellItem, String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::move_items(Self, UInt64, UInt64) -> Int32
+pub fn IFileOperation::move_items_checked(Self, UInt64, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::new_item(Self, UInt64, UInt32, UInt64, UInt64, UInt64) -> Int32
+pub fn IFileOperation::new_item_checked(Self, IShellItem, UInt32, String, String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::perform_operations(Self) -> Int32
+pub fn IFileOperation::perform_operations_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileOperation::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IFileOperation::raw_ptr(Self) -> UInt64
+pub fn IFileOperation::release(Self) -> UInt32
+pub fn IFileOperation::rename_item(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IFileOperation::rename_item_checked(Self, IShellItem, String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::rename_items(Self, UInt64, UInt64) -> Int32
+pub fn IFileOperation::rename_items_checked(Self, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::set_operation_flags(Self, UInt32) -> Int32
+pub fn IFileOperation::set_operation_flags_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::set_owner_window(Self, UInt64) -> Int32
+pub fn IFileOperation::set_owner_window_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::set_progress_dialog(Self, UInt64) -> Int32
+pub fn IFileOperation::set_progress_dialog_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::set_progress_message(Self, UInt64) -> Int32
+pub fn IFileOperation::set_progress_message_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::set_properties(Self, UInt64) -> Int32
+pub fn IFileOperation::set_properties_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileOperation::tap(Self, (Self) -> Unit) -> Self
+pub fn IFileOperation::unadvise(Self, UInt32) -> Int32
+pub fn IFileOperation::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFileOperation
+pub impl @Win32Runtime.ComInterface for IFileOperation
+pub impl @Win32Runtime.IsComInterface for IFileOperation
+
+pub struct IFileSaveDialog(@Win32Runtime.ComPtr)
+pub fn IFileSaveDialog::add_place(Self, UInt64, Int32) -> Int32
+pub fn IFileSaveDialog::add_place_checked(Self, IShellItem, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::add_ref(Self) -> UInt32
+pub fn IFileSaveDialog::advise(Self, UInt64, UInt64) -> Int32
+pub fn IFileSaveDialog::advise_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::apply_properties(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IFileSaveDialog::apply_properties_checked(Self, IShellItem, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IFileSaveDialog::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::cast_as(Self) -> T?
+pub fn IFileSaveDialog::clear_client_data(Self) -> Int32
+pub fn IFileSaveDialog::clear_client_data_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::close(Self, Int32) -> Int32
+pub fn IFileSaveDialog::close_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IFileSaveDialog::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFileSaveDialog::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFileSaveDialog::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFileSaveDialog::from_raw(UInt64) -> Self?
+pub fn IFileSaveDialog::get_current_selection(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_current_selection_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::get_file_name(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_file_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::get_file_type_index(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_file_type_index_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::get_folder(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_folder_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::get_options(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_options_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::get_properties(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_properties_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::get_result(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::get_result_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::iid() -> @Win32Runtime.Guid
+pub fn IFileSaveDialog::put_file_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_file_types(Self, ArrayView[(String, String)]) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_options(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::put_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFileSaveDialog::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IFileSaveDialog::raw_ptr(Self) -> UInt64
+pub fn IFileSaveDialog::release(Self) -> UInt32
+pub fn IFileSaveDialog::result_path(Self, hwnd_owner? : UInt64) -> String? raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_client_guid(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_client_guid_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_collected_properties(Self, UInt64, Int32) -> Int32
+pub fn IFileSaveDialog::set_collected_properties_checked(Self, UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_default_extension(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_default_extension_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_default_folder(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_default_folder_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_file_name(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_file_name_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_file_name_label(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_file_name_label_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_file_type_index(Self, UInt32) -> Int32
+pub fn IFileSaveDialog::set_file_type_index_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_file_types(Self, UInt32, UInt64) -> Int32
+pub fn IFileSaveDialog::set_file_types_checked(Self, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_filter(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_filter_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_folder(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_folder_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_ok_button_label(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_ok_button_label_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_options(Self, UInt32) -> Int32
+pub fn IFileSaveDialog::set_options_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_properties(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_properties_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_save_as_item(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_save_as_item_checked(Self, IShellItem) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::set_title(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::set_title_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::show(Self, UInt64) -> Int32
+pub fn IFileSaveDialog::show_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFileSaveDialog::tap(Self, (Self) -> Unit) -> Self
+pub fn IFileSaveDialog::to_i_file_dialog(Self) -> IFileDialog
+pub fn IFileSaveDialog::unadvise(Self, UInt32) -> Int32
+pub fn IFileSaveDialog::unadvise_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFileSaveDialog
+pub impl @Win32Runtime.ComInterface for IFileSaveDialog
+pub impl @Win32Runtime.IsComInterface for IFileSaveDialog
+
+pub struct IModalWindow(@Win32Runtime.ComPtr)
+pub fn IModalWindow::add_ref(Self) -> UInt32
+pub fn IModalWindow::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IModalWindow::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::cast_as(Self) -> T?
+#deprecated
+pub fn IModalWindow::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IModalWindow::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IModalWindow::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IModalWindow::from_raw(UInt64) -> Self?
+pub fn IModalWindow::iid() -> @Win32Runtime.Guid
+pub fn IModalWindow::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IModalWindow::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IModalWindow::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IModalWindow::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IModalWindow::raw_ptr(Self) -> UInt64
+pub fn IModalWindow::release(Self) -> UInt32
+pub fn IModalWindow::show(Self, UInt64) -> Int32
+pub fn IModalWindow::show_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IModalWindow::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IModalWindow
+pub impl @Win32Runtime.ComInterface for IModalWindow
+pub impl @Win32Runtime.IsComInterface for IModalWindow
+
+pub struct IShellItem(@Win32Runtime.ComPtr)
+pub fn IShellItem::add_ref(Self) -> UInt32
+pub fn IShellItem::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IShellItem::bind_to_handler(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IShellItem::bind_to_handler_checked(Self, UInt64, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IShellItem::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem::cast_as(Self) -> T?
+#deprecated
+pub fn IShellItem::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IShellItem::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IShellItem::compare(Self, UInt64, UInt32, UInt64) -> Int32
+pub fn IShellItem::compare_checked(Self, Self, UInt32) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IShellItem::display_name(Self, Int32) -> String raise @Win32Runtime.Win32Failure
+pub fn IShellItem::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IShellItem::from_raw(UInt64) -> Self?
+pub fn IShellItem::get_attributes(Self, UInt32, UInt64) -> Int32
+pub fn IShellItem::get_attributes_checked(Self, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IShellItem::get_display_name(Self, Int32, UInt64) -> Int32
+pub fn IShellItem::get_display_name_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellItem::get_parent(Self, UInt64) -> Int32
+pub fn IShellItem::get_parent_checked(Self) -> Self raise @Win32Runtime.Win32Failure
+pub fn IShellItem::iid() -> @Win32Runtime.Guid
+pub fn IShellItem::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IShellItem::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItem::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem::raw_ptr(Self) -> UInt64
+pub fn IShellItem::release(Self) -> UInt32
+pub fn IShellItem::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IShellItem
+pub impl @Win32Runtime.ComInterface for IShellItem
+pub impl @Win32Runtime.IsComInterface for IShellItem
+
+pub struct IShellItem2(@Win32Runtime.ComPtr)
+pub fn IShellItem2::add_ref(Self) -> UInt32
+pub fn IShellItem2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IShellItem2::bind_to_handler(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IShellItem2::bind_to_handler_checked(Self, UInt64, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IShellItem2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::cast_as(Self) -> T?
+#deprecated
+pub fn IShellItem2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IShellItem2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IShellItem2::compare(Self, UInt64, UInt32, UInt64) -> Int32
+pub fn IShellItem2::compare_checked(Self, IShellItem, UInt32) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IShellItem2::from_raw(UInt64) -> Self?
+pub fn IShellItem2::get_attributes(Self, UInt32, UInt64) -> Int32
+pub fn IShellItem2::get_attributes_checked(Self, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_bool(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_bool_checked(Self, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_clsid(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_clsid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_display_name(Self, Int32, UInt64) -> Int32
+pub fn IShellItem2::get_display_name_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_file_time(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_file_time_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_int32(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_int32_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_parent(Self, UInt64) -> Int32
+pub fn IShellItem2::get_parent_checked(Self) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_property(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_property_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_property_description_list(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_property_description_list_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_property_store(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_property_store_checked(Self, Int32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_property_store_for_keys(Self, UInt64, UInt32, Int32, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_property_store_for_keys_checked(Self, UInt64, UInt32, Int32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_property_store_with_create_object(Self, Int32, UInt64, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_property_store_with_create_object_checked(Self, Int32, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_string(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_string_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_u_int32(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_u_int32_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::get_u_int64(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::get_u_int64_checked(Self, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::iid() -> @Win32Runtime.Guid
+pub fn IShellItem2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellItem2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItem2::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IShellItem2::raw_ptr(Self) -> UInt64
+pub fn IShellItem2::release(Self) -> UInt32
+pub fn IShellItem2::tap(Self, (Self) -> Unit) -> Self
+pub fn IShellItem2::to_i_shell_item(Self) -> IShellItem
+pub fn IShellItem2::update(Self, UInt64) -> Int32
+pub fn IShellItem2::update_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IShellItem2
+pub impl @Win32Runtime.ComInterface for IShellItem2
+pub impl @Win32Runtime.IsComInterface for IShellItem2
+
+pub struct IShellItemArray(@Win32Runtime.ComPtr)
+pub fn IShellItemArray::add_ref(Self) -> UInt32
+pub fn IShellItemArray::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IShellItemArray::bind_to_handler(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IShellItemArray::bind_to_handler_checked(Self, UInt64, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IShellItemArray::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::cast_as(Self) -> T?
+#deprecated
+pub fn IShellItemArray::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IShellItemArray::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IShellItemArray::enum_items(Self, UInt64) -> Int32
+pub fn IShellItemArray::enum_items_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IShellItemArray::from_raw(UInt64) -> Self?
+pub fn IShellItemArray::get_attributes(Self, Int32, UInt32, UInt64) -> Int32
+pub fn IShellItemArray::get_attributes_checked(Self, Int32, UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::get_count(Self, UInt64) -> Int32
+pub fn IShellItemArray::get_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::get_item_at(Self, UInt32, UInt64) -> Int32
+pub fn IShellItemArray::get_item_at_checked(Self, UInt32) -> IShellItem raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::get_property_description_list(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IShellItemArray::get_property_description_list_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::get_property_store(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IShellItemArray::get_property_store_checked(Self, Int32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::iid() -> @Win32Runtime.Guid
+pub fn IShellItemArray::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellItemArray::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellItemArray::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IShellItemArray::raw_ptr(Self) -> UInt64
+pub fn IShellItemArray::release(Self) -> UInt32
+pub fn IShellItemArray::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IShellItemArray
+pub impl @Win32Runtime.ComInterface for IShellItemArray
+pub impl @Win32Runtime.IsComInterface for IShellItemArray
+
+pub struct IShellLinkW(@Win32Runtime.ComPtr)
+pub fn IShellLinkW::add_ref(Self) -> UInt32
+pub fn IShellLinkW::arguments(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IShellLinkW::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::cast_as(Self) -> T?
+#deprecated
+pub fn IShellLinkW::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IShellLinkW::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IShellLinkW::description(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IShellLinkW::from_raw(UInt64) -> Self?
+pub fn IShellLinkW::get_arguments(Self, UInt64, Int32) -> Int32
+pub fn IShellLinkW::get_arguments_checked(Self, UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_description(Self, UInt64, Int32) -> Int32
+pub fn IShellLinkW::get_description_checked(Self, UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_hotkey(Self, UInt64) -> Int32
+pub fn IShellLinkW::get_hotkey_checked(Self) -> UInt16 raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_icon_location(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IShellLinkW::get_icon_location_checked(Self, UInt64, Int32) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_id_list(Self, UInt64) -> Int32
+pub fn IShellLinkW::get_id_list_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_path(Self, UInt64, Int32, UInt64, UInt32) -> Int32
+pub fn IShellLinkW::get_path_checked(Self, UInt64, Int32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_show_cmd(Self, UInt64) -> Int32
+pub fn IShellLinkW::get_show_cmd_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::get_working_directory(Self, UInt64, Int32) -> Int32
+pub fn IShellLinkW::get_working_directory_checked(Self, UInt64, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::iid() -> @Win32Runtime.Guid
+pub fn IShellLinkW::persist_file(Self) -> @Objidl.IPersistFile raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::put_arguments(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::put_description(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::put_target_path(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IShellLinkW::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IShellLinkW::raw_ptr(Self) -> UInt64
+pub fn IShellLinkW::release(Self) -> UInt32
+pub fn IShellLinkW::resolve(Self, UInt64, UInt32) -> Int32
+pub fn IShellLinkW::resolve_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::save_lnk(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_arguments(Self, UInt64) -> Int32
+pub fn IShellLinkW::set_arguments_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_description(Self, UInt64) -> Int32
+pub fn IShellLinkW::set_description_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_hotkey(Self, UInt16) -> Int32
+pub fn IShellLinkW::set_hotkey_checked(Self, UInt16) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_icon_location(Self, UInt64, Int32) -> Int32
+pub fn IShellLinkW::set_icon_location_checked(Self, String, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_id_list(Self, UInt64) -> Int32
+pub fn IShellLinkW::set_id_list_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_path(Self, UInt64) -> Int32
+pub fn IShellLinkW::set_path_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_relative_path(Self, UInt64, UInt32) -> Int32
+pub fn IShellLinkW::set_relative_path_checked(Self, String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_show_cmd(Self, Int32) -> Int32
+pub fn IShellLinkW::set_show_cmd_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::set_working_directory(Self, UInt64) -> Int32
+pub fn IShellLinkW::set_working_directory_checked(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IShellLinkW::tap(Self, (Self) -> Unit) -> Self
+pub fn IShellLinkW::target_path(Self, flags? : UInt32) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IShellLinkW
+pub impl @Win32Runtime.ComInterface for IShellLinkW
+pub impl @Win32Runtime.IsComInterface for IShellLinkW
+
+// Type aliases
+
+// Traits

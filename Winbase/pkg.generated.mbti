@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winbase"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Winbase"
+
+pub fn add_atom(string? : String) -> UInt16
+
+pub fn atom_name_w(UInt16, UInt64, Int32) -> UInt32
+
+pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_atom_value(UInt16) -> UInt16
+
+pub fn find_atom(string? : String) -> UInt16
+
+pub fn global_add_atom(string? : String) -> UInt16
+
+pub fn global_delete_atom_value(UInt16) -> UInt16
+
+pub fn global_find_atom(string? : String) -> UInt16
+
+pub fn handle_count(UInt32) -> UInt32
+
+pub fn local_free_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn pulse_event(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn thread_execution_state(UInt32) -> UInt32
+
+#deprecated
+pub fn try_convert_fiber_to_thread() -> Result[Unit, UInt32]
+
+pub fn try_init_atom_table(UInt32) -> Result[Unit, UInt32]
+
+pub fn try_is_system_resume_automatic() -> Bool
+
+#deprecated
+pub fn try_pulse_event(UInt64) -> Result[Unit, UInt32]
+
+pub fn user_name() -> String raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

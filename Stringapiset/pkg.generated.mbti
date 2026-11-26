@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Stringapiset"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_NLSVERSIONINFO_dwDefinedVersion : Int32 = 8
+
+pub const OFF_NLSVERSIONINFO_dwEffectiveId : Int32 = 12
+
+pub const OFF_NLSVERSIONINFO_dwNLSVersion : Int32 = 4
+
+pub const OFF_NLSVERSIONINFO_dwNLSVersionInfoSize : Int32 = 0
+
+pub const OFF_NLSVERSIONINFO_guidCustomVersion : Int32 = 16
+
+pub const SIZEOF_NLSVERSIONINFO : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Stringapiset"
+
+pub fn compare_string(UInt32, String, Int32, String, Int32, cmp_flags? : UInt32) -> Int32
+
+pub fn compare_string_ordinal(String, Int32, String, Int32, Bool) -> Int32
+
+pub fn fold_string(String, Int32, Int32, map_flags? : UInt32, dest_str? : FixedArray[Byte]) -> Int32
+
+pub fn get_string_type(UInt32, String, Int32) -> UInt16 raise @Win32Runtime.Win32Failure
+
+pub fn get_string_type_ex(UInt32, UInt32, String, Int32, FixedArray[Byte]) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn lc_map_string(UInt32, String, Int32, Int32, map_flags? : UInt32, dest_str? : FixedArray[Byte]) -> Int32
+
+pub fn try_compare_string_ordinal(Bytes, Int32, Bytes, Int32, Int32) -> Result[Int32, UInt32]
+
+pub fn try_compare_string_w(UInt32, UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_fold_string_w(UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+#deprecated
+pub fn try_get_string_type_ex_w(UInt32, UInt32, Bytes, Int32, UInt64) -> Result[Int32, UInt32]
+
+#deprecated
+pub fn try_get_string_type_w(UInt32, Bytes, Int32, UInt64) -> Result[Int32, UInt32]
+
+pub fn try_lc_map_string_w(UInt32, UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_multi_byte_to_wide_char(UInt32, UInt32, Bytes, Int32, Bytes, Int32) -> Result[Int32, UInt32]
+
+pub fn try_wide_char_to_multi_byte(UInt32, UInt32, Bytes, Int32, Bytes, Int32, UInt64, UInt64) -> Result[Int32, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,447 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Usp10"
+
+// Values
+pub const BITLEN_SCRIPT_ANALYSIS_eScript : Int32 = 10
+
+pub const BITLEN_SCRIPT_ANALYSIS_fLayoutRTL : Int32 = 1
+
+pub const BITLEN_SCRIPT_ANALYSIS_fLinkAfter : Int32 = 1
+
+pub const BITLEN_SCRIPT_ANALYSIS_fLinkBefore : Int32 = 1
+
+pub const BITLEN_SCRIPT_ANALYSIS_fLogicalOrder : Int32 = 1
+
+pub const BITLEN_SCRIPT_ANALYSIS_fNoGlyphIndex : Int32 = 1
+
+pub const BITLEN_SCRIPT_ANALYSIS_fRTL : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fContextDigits : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fInvertPostBoundDir : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fInvertPreBoundDir : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fLegacyBidiClass : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fLinkStringAfter : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fLinkStringBefore : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fMergeNeutralItems : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fNeutralOverride : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fNumericOverride : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_fReserved : Int32 = 6
+
+pub const BITLEN_SCRIPT_CONTROL_fUseStandardBidi : Int32 = 1
+
+pub const BITLEN_SCRIPT_CONTROL_uDefaultLanguage : Int32 = 16
+
+pub const BITLEN_SCRIPT_DIGITSUBSTITUTE_DigitSubstitute : Int32 = 8
+
+pub const BITLEN_SCRIPT_DIGITSUBSTITUTE_NationalDigitLanguage : Int32 = 16
+
+pub const BITLEN_SCRIPT_DIGITSUBSTITUTE_TraditionalDigitLanguage : Int32 = 16
+
+pub const BITLEN_SCRIPT_LOGATTR_fCharStop : Int32 = 1
+
+pub const BITLEN_SCRIPT_LOGATTR_fInvalid : Int32 = 1
+
+pub const BITLEN_SCRIPT_LOGATTR_fReserved : Int32 = 3
+
+pub const BITLEN_SCRIPT_LOGATTR_fSoftBreak : Int32 = 1
+
+pub const BITLEN_SCRIPT_LOGATTR_fWhiteSpace : Int32 = 1
+
+pub const BITLEN_SCRIPT_LOGATTR_fWordStop : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_bCharSet : Int32 = 8
+
+pub const BITLEN_SCRIPT_PROPERTIES_fAmbiguousCharSet : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fCDM : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fClusterSizeVaries : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fComplex : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fControl : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fInvalidGlyph : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fInvalidLogAttr : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fNeedsCaretInfo : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fNeedsCharacterJustify : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fNeedsWordBreaking : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fNumeric : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fPrivateUseArea : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_fRejectInvalid : Int32 = 1
+
+pub const BITLEN_SCRIPT_PROPERTIES_langid : Int32 = 16
+
+pub const BITLEN_SCRIPT_STATE_fArabicNumContext : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fCharShape : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fDigitSubstitute : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fDisplayZWG : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fEngineReserved : Int32 = 2
+
+pub const BITLEN_SCRIPT_STATE_fGcpClusters : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fInhibitLigate : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fInhibitSymSwap : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fOverrideDirection : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_fReserved : Int32 = 1
+
+pub const BITLEN_SCRIPT_STATE_uBidiLevel : Int32 = 5
+
+pub const BITLEN_SCRIPT_VISATTR_fClusterStart : Int32 = 1
+
+pub const BITLEN_SCRIPT_VISATTR_fDiacritic : Int32 = 1
+
+pub const BITLEN_SCRIPT_VISATTR_fReserved : Int32 = 1
+
+pub const BITLEN_SCRIPT_VISATTR_fShapeReserved : Int32 = 8
+
+pub const BITLEN_SCRIPT_VISATTR_fZeroWidth : Int32 = 1
+
+pub const BITLEN_SCRIPT_VISATTR_uJustification : Int32 = 4
+
+pub const BITOFF_SCRIPT_ANALYSIS_eScript : Int32 = 0
+
+pub const BITOFF_SCRIPT_ANALYSIS_fLayoutRTL : Int32 = 11
+
+pub const BITOFF_SCRIPT_ANALYSIS_fLinkAfter : Int32 = 13
+
+pub const BITOFF_SCRIPT_ANALYSIS_fLinkBefore : Int32 = 12
+
+pub const BITOFF_SCRIPT_ANALYSIS_fLogicalOrder : Int32 = 14
+
+pub const BITOFF_SCRIPT_ANALYSIS_fNoGlyphIndex : Int32 = 15
+
+pub const BITOFF_SCRIPT_ANALYSIS_fRTL : Int32 = 10
+
+pub const BITOFF_SCRIPT_CONTROL_fContextDigits : Int32 = 16
+
+pub const BITOFF_SCRIPT_CONTROL_fInvertPostBoundDir : Int32 = 18
+
+pub const BITOFF_SCRIPT_CONTROL_fInvertPreBoundDir : Int32 = 17
+
+pub const BITOFF_SCRIPT_CONTROL_fLegacyBidiClass : Int32 = 23
+
+pub const BITOFF_SCRIPT_CONTROL_fLinkStringAfter : Int32 = 20
+
+pub const BITOFF_SCRIPT_CONTROL_fLinkStringBefore : Int32 = 19
+
+pub const BITOFF_SCRIPT_CONTROL_fMergeNeutralItems : Int32 = 24
+
+pub const BITOFF_SCRIPT_CONTROL_fNeutralOverride : Int32 = 21
+
+pub const BITOFF_SCRIPT_CONTROL_fNumericOverride : Int32 = 22
+
+pub const BITOFF_SCRIPT_CONTROL_fReserved : Int32 = 26
+
+pub const BITOFF_SCRIPT_CONTROL_fUseStandardBidi : Int32 = 25
+
+pub const BITOFF_SCRIPT_CONTROL_uDefaultLanguage : Int32 = 0
+
+pub const BITOFF_SCRIPT_DIGITSUBSTITUTE_DigitSubstitute : Int32 = 0
+
+pub const BITOFF_SCRIPT_DIGITSUBSTITUTE_NationalDigitLanguage : Int32 = 0
+
+pub const BITOFF_SCRIPT_DIGITSUBSTITUTE_TraditionalDigitLanguage : Int32 = 16
+
+pub const BITOFF_SCRIPT_LOGATTR_fCharStop : Int32 = 2
+
+pub const BITOFF_SCRIPT_LOGATTR_fInvalid : Int32 = 4
+
+pub const BITOFF_SCRIPT_LOGATTR_fReserved : Int32 = 5
+
+pub const BITOFF_SCRIPT_LOGATTR_fSoftBreak : Int32 = 0
+
+pub const BITOFF_SCRIPT_LOGATTR_fWhiteSpace : Int32 = 1
+
+pub const BITOFF_SCRIPT_LOGATTR_fWordStop : Int32 = 3
+
+pub const BITOFF_SCRIPT_PROPERTIES_bCharSet : Int32 = 20
+
+pub const BITOFF_SCRIPT_PROPERTIES_fAmbiguousCharSet : Int32 = 2
+
+pub const BITOFF_SCRIPT_PROPERTIES_fCDM : Int32 = 1
+
+pub const BITOFF_SCRIPT_PROPERTIES_fClusterSizeVaries : Int32 = 3
+
+pub const BITOFF_SCRIPT_PROPERTIES_fComplex : Int32 = 17
+
+pub const BITOFF_SCRIPT_PROPERTIES_fControl : Int32 = 28
+
+pub const BITOFF_SCRIPT_PROPERTIES_fInvalidGlyph : Int32 = 31
+
+pub const BITOFF_SCRIPT_PROPERTIES_fInvalidLogAttr : Int32 = 0
+
+pub const BITOFF_SCRIPT_PROPERTIES_fNeedsCaretInfo : Int32 = 19
+
+pub const BITOFF_SCRIPT_PROPERTIES_fNeedsCharacterJustify : Int32 = 30
+
+pub const BITOFF_SCRIPT_PROPERTIES_fNeedsWordBreaking : Int32 = 18
+
+pub const BITOFF_SCRIPT_PROPERTIES_fNumeric : Int32 = 16
+
+pub const BITOFF_SCRIPT_PROPERTIES_fPrivateUseArea : Int32 = 29
+
+pub const BITOFF_SCRIPT_PROPERTIES_fRejectInvalid : Int32 = 4
+
+pub const BITOFF_SCRIPT_PROPERTIES_langid : Int32 = 0
+
+pub const BITOFF_SCRIPT_STATE_fArabicNumContext : Int32 = 11
+
+pub const BITOFF_SCRIPT_STATE_fCharShape : Int32 = 7
+
+pub const BITOFF_SCRIPT_STATE_fDigitSubstitute : Int32 = 8
+
+pub const BITOFF_SCRIPT_STATE_fDisplayZWG : Int32 = 10
+
+pub const BITOFF_SCRIPT_STATE_fEngineReserved : Int32 = 14
+
+pub const BITOFF_SCRIPT_STATE_fGcpClusters : Int32 = 12
+
+pub const BITOFF_SCRIPT_STATE_fInhibitLigate : Int32 = 9
+
+pub const BITOFF_SCRIPT_STATE_fInhibitSymSwap : Int32 = 6
+
+pub const BITOFF_SCRIPT_STATE_fOverrideDirection : Int32 = 5
+
+pub const BITOFF_SCRIPT_STATE_fReserved : Int32 = 13
+
+pub const BITOFF_SCRIPT_STATE_uBidiLevel : Int32 = 0
+
+pub const BITOFF_SCRIPT_VISATTR_fClusterStart : Int32 = 4
+
+pub const BITOFF_SCRIPT_VISATTR_fDiacritic : Int32 = 5
+
+pub const BITOFF_SCRIPT_VISATTR_fReserved : Int32 = 7
+
+pub const BITOFF_SCRIPT_VISATTR_fShapeReserved : Int32 = 8
+
+pub const BITOFF_SCRIPT_VISATTR_fZeroWidth : Int32 = 6
+
+pub const BITOFF_SCRIPT_VISATTR_uJustification : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_eScript : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_fLayoutRTL : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_fLinkAfter : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_fLinkBefore : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_fLogicalOrder : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_fNoGlyphIndex : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_fRTL : Int32 = 0
+
+pub const OFF_SCRIPT_ANALYSIS_s : Int32 = 2
+
+pub const OFF_SCRIPT_CONTROL__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fContextDigits : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fInvertPostBoundDir : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fInvertPreBoundDir : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fLegacyBidiClass : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fLinkStringAfter : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fLinkStringBefore : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fMergeNeutralItems : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fNeutralOverride : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fNumericOverride : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fReserved : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_fUseStandardBidi : Int32 = 0
+
+pub const OFF_SCRIPT_CONTROL_uDefaultLanguage : Int32 = 0
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE_DigitSubstitute : Int32 = 4
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE_NationalDigitLanguage : Int32 = 0
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE_TraditionalDigitLanguage : Int32 = 0
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE__bitfield1 : Int32 = 0
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE__bitfield2 : Int32 = 4
+
+pub const OFF_SCRIPT_DIGITSUBSTITUTE_dwReserved : Int32 = 8
+
+pub const OFF_SCRIPT_FONTPROPERTIES_cBytes : Int32 = 0
+
+pub const OFF_SCRIPT_FONTPROPERTIES_iKashidaWidth : Int32 = 12
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgBlank : Int32 = 4
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgDefault : Int32 = 6
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgInvalid : Int32 = 8
+
+pub const OFF_SCRIPT_FONTPROPERTIES_wgKashida : Int32 = 10
+
+pub const OFF_SCRIPT_LOGATTR__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_LOGATTR_fCharStop : Int32 = 0
+
+pub const OFF_SCRIPT_LOGATTR_fInvalid : Int32 = 0
+
+pub const OFF_SCRIPT_LOGATTR_fReserved : Int32 = 0
+
+pub const OFF_SCRIPT_LOGATTR_fSoftBreak : Int32 = 0
+
+pub const OFF_SCRIPT_LOGATTR_fWhiteSpace : Int32 = 0
+
+pub const OFF_SCRIPT_LOGATTR_fWordStop : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES__bitfield1 : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES__bitfield2 : Int32 = 4
+
+pub const OFF_SCRIPT_PROPERTIES_bCharSet : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fAmbiguousCharSet : Int32 = 4
+
+pub const OFF_SCRIPT_PROPERTIES_fCDM : Int32 = 4
+
+pub const OFF_SCRIPT_PROPERTIES_fClusterSizeVaries : Int32 = 4
+
+pub const OFF_SCRIPT_PROPERTIES_fComplex : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fControl : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fInvalidGlyph : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fInvalidLogAttr : Int32 = 4
+
+pub const OFF_SCRIPT_PROPERTIES_fNeedsCaretInfo : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fNeedsCharacterJustify : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fNeedsWordBreaking : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fNumeric : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fPrivateUseArea : Int32 = 0
+
+pub const OFF_SCRIPT_PROPERTIES_fRejectInvalid : Int32 = 4
+
+pub const OFF_SCRIPT_PROPERTIES_langid : Int32 = 0
+
+pub const OFF_SCRIPT_STATE__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fArabicNumContext : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fCharShape : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fDigitSubstitute : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fDisplayZWG : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fEngineReserved : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fGcpClusters : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fInhibitLigate : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fInhibitSymSwap : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fOverrideDirection : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_fReserved : Int32 = 0
+
+pub const OFF_SCRIPT_STATE_uBidiLevel : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR__bitfield : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR_fClusterStart : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR_fDiacritic : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR_fReserved : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR_fShapeReserved : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR_fZeroWidth : Int32 = 0
+
+pub const OFF_SCRIPT_VISATTR_uJustification : Int32 = 0
+
+pub const SIZEOF_SCRIPT_ANALYSIS : Int32 = 4
+
+pub const SIZEOF_SCRIPT_CONTROL : Int32 = 4
+
+pub const SIZEOF_SCRIPT_DIGITSUBSTITUTE : Int32 = 12
+
+pub const SIZEOF_SCRIPT_FONTPROPERTIES : Int32 = 16
+
+pub const SIZEOF_SCRIPT_LOGATTR : Int32 = 1
+
+pub const SIZEOF_SCRIPT_PROPERTIES : Int32 = 8
+
+pub const SIZEOF_SCRIPT_STATE : Int32 = 2
+
+pub const SIZEOF_SCRIPT_VISATTR : Int32 = 2
+
+pub const WIN32_PACKAGE : String = "Usp10"
+
+pub fn apply_digit_substitution(Bytes, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn break_chars(UInt64, Int32, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn cache_get_height(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn free_cache(Bytes) -> Result[Unit, Int32]
+
+pub fn get_font_properties(UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn get_properties(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn is_complex(UInt64, Int32, UInt32) -> Result[Unit, Int32]
+
+pub fn justify(Bytes, Bytes, Int32, Int32, Int32, Bytes) -> Result[Unit, Int32]
+
+pub fn layout(Int32, UInt64, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn record_digit_substitution(UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn string_free(Bytes) -> Result[Unit, Int32]
+
+pub fn string_validate(UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

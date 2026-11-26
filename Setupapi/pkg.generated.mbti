@@ -1,0 +1,118 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Setupapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_INFCONTEXT_CurrentInf : Int32 = 8
+
+pub const OFF_INFCONTEXT_Inf : Int32 = 0
+
+pub const OFF_INFCONTEXT_Line : Int32 = 20
+
+pub const OFF_INFCONTEXT_Section : Int32 = 16
+
+pub const OFF_SP_DEVINFO_DATA_ClassGuid : Int32 = 4
+
+pub const OFF_SP_DEVINFO_DATA_DevInst : Int32 = 20
+
+pub const OFF_SP_DEVINFO_DATA_Reserved : Int32 = 24
+
+pub const OFF_SP_DEVINFO_DATA_cbSize : Int32 = 0
+
+pub const SIZEOF_INFCONTEXT : Int32 = 24
+
+pub const SIZEOF_SP_DEVINFO_DATA : Int32 = 32
+
+pub const WIN32_PACKAGE : String = "Setupapi"
+
+#deprecated
+pub fn cancel_temporary_source_list() -> Result[Unit, UInt32]
+
+pub fn close_file_queue(UInt64) -> Result[Unit, UInt32]
+
+pub fn close_inf_file(UInt64) -> Unit
+
+pub fn close_log() -> Unit
+
+#deprecated
+pub fn copy_oem_inf_w(UInt64, UInt64, UInt32, UInt32, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn destroy_disk_space_list(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn di_create_device_info_list(UInt64, UInt64) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn di_delete_device_info(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn di_destroy_device_info_list(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn find_first_line_w(UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn find_next_line(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_field_count(Bytes) -> UInt32
+
+pub fn get_line_count_w(UInt64, UInt64) -> Int32
+
+pub fn get_thread_log_token() -> UInt64
+
+#deprecated
+pub fn log_error_w(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn open_file_queue() -> UInt64
+
+pub fn open_inf_file_a(UInt64, UInt64, UInt32, UInt64) -> UInt64
+
+pub fn open_inf_file_w(Bytes, Bytes, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn open_log(Int32) -> Result[Unit, UInt32]
+
+pub fn set_thread_log_token(UInt64) -> Unit
+
+pub fn setup_cancel_temporary_source_list() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_copy_oem_inf(String, UInt32, UInt32, UInt32, oem_source_media_location? : String, destination_inf_file_name? : FixedArray[Byte]) -> (UInt32, UInt64) raise @Win32Runtime.Win32Failure
+
+pub fn setup_destroy_disk_space_list(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_di_create_device_info_list(class_guid? : UInt64, hwnd_parent? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn setup_di_delete_device_info(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_di_destroy_device_info_list(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_find_first_line(UInt64, String, Bytes, key? : String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_find_next_line(Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_log_error(String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_open_inf_file(String, UInt32, inf_class? : String) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn setup_open_log(Bool) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_terminate_file_log(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn setup_uninstall_oem_inf(String, flags? : UInt32) -> Bool
+
+#deprecated
+pub fn terminate_file_log(UInt64) -> Result[Unit, UInt32]
+
+pub fn uninstall_oem_inf_w(UInt64, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

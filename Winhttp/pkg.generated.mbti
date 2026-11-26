@@ -1,0 +1,227 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winhttp"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ERROR_WINHTTP_CANNOT_CONNECT : UInt32 = 12029
+
+pub const ERROR_WINHTTP_HEADER_NOT_FOUND : UInt32 = 12150
+
+pub const ERROR_WINHTTP_INVALID_SERVER_RESPONSE : UInt32 = 12152
+
+pub const ERROR_WINHTTP_INVALID_URL : UInt32 = 12005
+
+pub const ERROR_WINHTTP_OPERATION_CANCELLED : UInt32 = 12017
+
+pub const ERROR_WINHTTP_TIMEOUT : UInt32 = 12002
+
+pub const ERROR_WINHTTP_UNRECOGNIZED_SCHEME : UInt32 = 12006
+
+pub const INTERNET_DEFAULT_HTTPS_PORT : UInt32 = 443
+
+pub const INTERNET_DEFAULT_HTTP_PORT : UInt32 = 80
+
+pub const OFF_URL_COMPONENTS_dwExtraInfoLength : Int32 = 96
+
+pub const OFF_URL_COMPONENTS_dwHostNameLength : Int32 = 32
+
+pub const OFF_URL_COMPONENTS_dwPasswordLength : Int32 = 64
+
+pub const OFF_URL_COMPONENTS_dwSchemeLength : Int32 = 16
+
+pub const OFF_URL_COMPONENTS_dwStructSize : Int32 = 0
+
+pub const OFF_URL_COMPONENTS_dwUrlPathLength : Int32 = 80
+
+pub const OFF_URL_COMPONENTS_dwUserNameLength : Int32 = 48
+
+pub const OFF_URL_COMPONENTS_lpszExtraInfo : Int32 = 88
+
+pub const OFF_URL_COMPONENTS_lpszHostName : Int32 = 24
+
+pub const OFF_URL_COMPONENTS_lpszPassword : Int32 = 56
+
+pub const OFF_URL_COMPONENTS_lpszScheme : Int32 = 8
+
+pub const OFF_URL_COMPONENTS_lpszUrlPath : Int32 = 72
+
+pub const OFF_URL_COMPONENTS_lpszUserName : Int32 = 40
+
+pub const OFF_URL_COMPONENTS_nPort : Int32 = 36
+
+pub const OFF_URL_COMPONENTS_nScheme : Int32 = 20
+
+pub const SIZEOF_URL_COMPONENTS : Int32 = 104
+
+pub const WIN32_PACKAGE : String = "Winhttp"
+
+pub const WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY : UInt32 = 4
+
+pub const WINHTTP_ACCESS_TYPE_DEFAULT_PROXY : UInt32 = 0
+
+pub const WINHTTP_ACCESS_TYPE_NAMED_PROXY : UInt32 = 3
+
+pub const WINHTTP_ACCESS_TYPE_NO_PROXY : UInt32 = 1
+
+pub const WINHTTP_ADDREQ_FLAG_ADD : UInt32 = 536870912
+
+pub const WINHTTP_ADDREQ_FLAG_REPLACE : UInt32 = 2147483648
+
+pub const WINHTTP_DISABLE_COOKIES : UInt32 = 1
+
+pub const WINHTTP_FLAG_REFRESH : UInt32 = 256
+
+pub const WINHTTP_FLAG_SECURE : UInt32 = 8388608
+
+pub const WINHTTP_OPTION_DISABLE_FEATURE : UInt32 = 63
+
+pub const WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET : UInt32 = 114
+
+pub const WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT : UInt32 = 115
+
+pub const WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL : UInt32 = 116
+
+pub const WINHTTP_QUERY_CONTENT_LENGTH : UInt32 = 5
+
+pub const WINHTTP_QUERY_CONTENT_TYPE : UInt32 = 1
+
+pub const WINHTTP_QUERY_CUSTOM : UInt32 = 65535
+
+pub const WINHTTP_QUERY_FLAG_NUMBER : UInt32 = 536870912
+
+pub const WINHTTP_QUERY_FLAG_REQUEST_HEADERS : UInt32 = 2147483648
+
+pub const WINHTTP_QUERY_LOCATION : UInt32 = 33
+
+pub const WINHTTP_QUERY_RAW_HEADERS : UInt32 = 21
+
+pub const WINHTTP_QUERY_RAW_HEADERS_CRLF : UInt32 = 22
+
+pub const WINHTTP_QUERY_SERVER : UInt32 = 37
+
+pub const WINHTTP_QUERY_STATUS_CODE : UInt32 = 19
+
+pub const WINHTTP_QUERY_STATUS_TEXT : UInt32 = 20
+
+pub const WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS : Int32 = 1006
+
+pub const WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE : Int32 = 1
+
+pub const WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE : Int32 = 0
+
+pub const WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE : Int32 = 4
+
+pub const WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS : Int32 = 1005
+
+pub const WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS : Int32 = 1001
+
+pub const WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS : Int32 = 1003
+
+pub const WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS : Int32 = 1007
+
+pub const WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH : UInt32 = 123
+
+pub const WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS : Int32 = 1009
+
+pub const WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS : Int32 = 1008
+
+pub const WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS : Int32 = 1002
+
+pub const WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS : Int32 = 1015
+
+pub const WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS : Int32 = 1011
+
+pub const WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS : Int32 = 1000
+
+pub const WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS : Int32 = 1010
+
+pub const WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE : Int32 = 3
+
+pub const WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE : Int32 = 2
+
+pub fn close_handle(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn connect(UInt64, String, UInt16) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn connect_websocket(String, protocols? : ArrayView[String], headers? : ArrayView[(String, String)], timeout_ms? : Int32, user_agent? : String) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure
+
+pub fn crack_url(String) -> UrlParts raise @Win32Runtime.Win32Failure
+
+pub fn format_header_block(ArrayView[(String, String)]) -> String
+
+pub fn http_request(String, String, headers? : ArrayView[(String, String)], body? : Bytes, timeout_ms? : Int32, user_agent? : String) -> HttpResponse raise @Win32Runtime.Win32Failure
+
+pub fn http_request_bytes(String, method_? : String, headers? : ArrayView[(String, String)], body? : Bytes?) -> (Int32, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure
+
+pub fn live_internet_handles() -> Int64
+
+pub fn open_http_stream(String, method_? : String, headers? : ArrayView[(String, String)], body? : Bytes?, resolve_timeout_ms? : Int32, connect_timeout_ms? : Int32, send_timeout_ms? : Int32, receive_timeout_ms? : Int32, user_agent? : String) -> HttpStream raise @Win32Runtime.Win32Failure
+
+pub fn open_session(String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn parse_raw_headers(String) -> Array[(String, String)]
+
+pub fn[T] with_internet(UInt64, (InternetHandle) -> T raise @Win32Runtime.Win32Failure) -> T raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub(all) struct HttpResponse {
+  status : Int32
+  headers : Array[(String, String)]
+  body : Bytes
+}
+pub fn HttpResponse::header(Self, String) -> String?
+
+pub struct HttpStream {
+  // private fields
+}
+pub fn HttpStream::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn HttpStream::content_type(Self) -> String?
+pub fn HttpStream::header(Self, String) -> String?
+pub fn HttpStream::headers(Self) -> Array[(String, String)]
+pub fn HttpStream::is_open(Self) -> Bool
+pub fn HttpStream::read_chunk(Self, max_bytes? : Int32) -> Bytes raise @Win32Runtime.Win32Failure
+pub fn HttpStream::status_code(Self) -> Int32
+
+pub struct InternetHandle {
+  // private fields
+}
+pub fn InternetHandle::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn InternetHandle::from_raw_checked(UInt64) -> Self raise @Win32Runtime.Win32Failure
+pub fn InternetHandle::is_open(Self) -> Bool
+pub fn InternetHandle::raw(Self) -> UInt64
+
+pub(all) struct UrlParts {
+  secure : Bool
+  host : String
+  port : UInt16
+  path : String
+}
+
+pub struct WinHttpWebSocket {
+  // private fields
+}
+pub fn WinHttpWebSocket::close(Self, code? : Int32, reason? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WinHttpWebSocket::close_status(Self) -> Int32?
+pub fn WinHttpWebSocket::is_open(Self) -> Bool
+pub fn WinHttpWebSocket::protocol(Self) -> String?
+pub fn WinHttpWebSocket::receive(Self) -> WsMessage? raise @Win32Runtime.Win32Failure
+pub fn WinHttpWebSocket::send_bytes(Self, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WinHttpWebSocket::send_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn WinHttpWebSocket::shutdown(Self, code? : Int32, reason? : String) -> Unit raise @Win32Runtime.Win32Failure
+
+#derive(Eq)
+pub(all) enum WsMessage {
+  Text(String)
+  Binary(Bytes)
+}
+pub fn WsMessage::equal(Self, Self) -> Bool
+pub fn WsMessage::not_equal(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits

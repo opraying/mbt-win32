@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Batclass"
+
+// Values
+pub const WIN32_PACKAGE : String = "Batclass"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

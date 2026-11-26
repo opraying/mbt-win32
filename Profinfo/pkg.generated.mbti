@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Profinfo"
+
+// Values
+pub const WIN32_PACKAGE : String = "Profinfo"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

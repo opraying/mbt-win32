@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Mgmtapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_AsnObjectIdentifier_idLength : Int32 = 0
+
+pub const OFF_AsnObjectIdentifier_ids : Int32 = 4
+
+pub const OFF_AsnOctetString_dynamic : Int32 = 12
+
+pub const OFF_AsnOctetString_length : Int32 = 8
+
+pub const OFF_AsnOctetString_stream : Int32 = 0
+
+pub const OFF_SnmpVarBindList_len : Int32 = 8
+
+pub const OFF_SnmpVarBindList_list : Int32 = 0
+
+pub const OFF_SnmpVarBind_name : Int32 = 0
+
+pub const OFF_SnmpVarBind_value : Int32 = 12
+
+pub const SIZEOF_AsnObjectIdentifier : Int32 = 12
+
+pub const SIZEOF_AsnOctetString : Int32 = 16
+
+pub const SIZEOF_SnmpVarBind : Int32 = 32
+
+pub const SIZEOF_SnmpVarBindList : Int32 = 12
+
+pub const WIN32_PACKAGE : String = "Mgmtapi"
+
+pub fn snmp_mgr_ctl(UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn snmp_mgr_open(Int32, Int32, agent_address? : String, agent_community? : String) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn snmp_mgr_str_to_oid(Bytes, string? : String) -> Bool
+
+pub fn snmp_mgr_trap_listen(Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn try_snmp_mgr_close(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_snmp_mgr_ctl(UInt64, UInt32, UInt64, UInt32, UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_snmp_mgr_get_trap(Bytes, Bytes, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_snmp_mgr_get_trap_ex(Bytes, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_snmp_mgr_oid_to_str(Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_snmp_mgr_open(Bytes, Bytes, Int32, Int32) -> Result[UInt64, UInt32]
+
+pub fn try_snmp_mgr_request(UInt64, Byte, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_snmp_mgr_str_to_oid(Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_snmp_mgr_trap_listen(Bytes) -> Result[Unit, UInt32]
+
+pub fn try_util_oid_cpy(Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn util_mem_alloc(UInt32) -> UInt64
+
+pub fn util_mem_free(UInt64) -> Unit
+
+pub fn util_oid_cmp(Bytes, Bytes) -> Int32
+
+pub fn util_oid_free(Bytes) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

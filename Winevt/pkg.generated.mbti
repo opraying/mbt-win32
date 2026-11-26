@@ -1,0 +1,192 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Winevt"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const EvtQueryChannelPath : UInt32 = 1
+
+pub const EvtQueryFilePath : UInt32 = 2
+
+pub const EvtQueryForwardDirection : UInt32 = 256
+
+pub const EvtQueryReverseDirection : UInt32 = 512
+
+pub const EvtQueryTolerateQueryErrors : UInt32 = 4096
+
+pub const EvtRenderBookmark : UInt32 = 2
+
+pub const EvtRenderContextSystem : UInt32 = 1
+
+pub const EvtRenderContextUser : UInt32 = 2
+
+pub const EvtRenderContextValues : UInt32 = 0
+
+pub const EvtRenderEventValues : UInt32 = 0
+
+pub const EvtRenderEventXml : UInt32 = 1
+
+pub const EvtSystemActivityID : Int32 = 10
+
+pub const EvtSystemChannel : Int32 = 14
+
+pub const EvtSystemComputer : Int32 = 15
+
+pub const EvtSystemEventID : Int32 = 2
+
+pub const EvtSystemEventRecordId : Int32 = 9
+
+pub const EvtSystemKeywords : Int32 = 7
+
+pub const EvtSystemLevel : Int32 = 4
+
+pub const EvtSystemOpcode : Int32 = 6
+
+pub const EvtSystemProcessID : Int32 = 12
+
+pub const EvtSystemPropertyIdEND : Int32 = 18
+
+pub const EvtSystemProviderGuid : Int32 = 1
+
+pub const EvtSystemProviderName : Int32 = 0
+
+pub const EvtSystemQualifiers : Int32 = 3
+
+pub const EvtSystemRelatedActivityID : Int32 = 11
+
+pub const EvtSystemTask : Int32 = 5
+
+pub const EvtSystemThreadID : Int32 = 13
+
+pub const EvtSystemTimeCreated : Int32 = 8
+
+pub const EvtSystemUserID : Int32 = 16
+
+pub const EvtSystemVersion : Int32 = 17
+
+pub const EvtVarTypeAnsiString : Int32 = 2
+
+pub const EvtVarTypeBinary : Int32 = 14
+
+pub const EvtVarTypeBoolean : Int32 = 13
+
+pub const EvtVarTypeByte : Int32 = 4
+
+pub const EvtVarTypeDouble : Int32 = 12
+
+pub const EvtVarTypeEvtHandle : Int32 = 32
+
+pub const EvtVarTypeEvtXml : Int32 = 35
+
+pub const EvtVarTypeFileTime : Int32 = 17
+
+pub const EvtVarTypeGuid : Int32 = 15
+
+pub const EvtVarTypeHexInt32 : Int32 = 20
+
+pub const EvtVarTypeHexInt64 : Int32 = 21
+
+pub const EvtVarTypeInt16 : Int32 = 5
+
+pub const EvtVarTypeInt32 : Int32 = 7
+
+pub const EvtVarTypeInt64 : Int32 = 9
+
+pub const EvtVarTypeNull : Int32 = 0
+
+pub const EvtVarTypeSByte : Int32 = 3
+
+pub const EvtVarTypeSid : Int32 = 19
+
+pub const EvtVarTypeSingle : Int32 = 11
+
+pub const EvtVarTypeSizeT : Int32 = 16
+
+pub const EvtVarTypeString : Int32 = 1
+
+pub const EvtVarTypeSysTime : Int32 = 18
+
+pub const EvtVarTypeUInt16 : Int32 = 6
+
+pub const EvtVarTypeUInt32 : Int32 = 8
+
+pub const EvtVarTypeUInt64 : Int32 = 10
+
+pub const WIN32_PACKAGE : String = "Winevt"
+
+#deprecated
+pub fn cancel(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn close(UInt64) -> Result[Unit, UInt32]
+
+pub fn create_bookmark(UInt64) -> UInt64
+
+pub fn create_render_context(UInt32, UInt64, UInt32) -> UInt64
+
+pub fn evt_cancel(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_next(UInt64, UInt32, Bytes, UInt32, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_next_channel_path(UInt64, UInt32, channel_path_buffer? : FixedArray[Byte]) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn evt_render(UInt64, UInt64, UInt32, flags? : UInt32, buffer? : FixedArray[Byte]) -> (UInt32, UInt32) raise @Win32Runtime.Win32Failure
+
+pub fn evt_seek(UInt64, Int64, UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn evt_update_bookmark(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_extended_status(UInt32, UInt64, Bytes) -> UInt32
+
+pub fn live_evt_handles() -> Int64
+
+#deprecated
+pub fn next(UInt64, UInt32, Bytes, UInt32, UInt32, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn next_channel_path(UInt64, UInt32, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn open_channel_enum(UInt64, UInt32) -> UInt64
+
+pub fn open_log(UInt64, UInt64, UInt32) -> UInt64
+
+pub fn open_session(Int32, UInt64, UInt32, UInt32) -> UInt64
+
+pub fn query(UInt64, UInt64, UInt64, UInt32) -> UInt64
+
+pub fn query_events(String, xpath? : String, max? : Int32) -> Array[EventRecord] raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn render(UInt64, UInt64, UInt32, UInt32, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn seek(UInt64, Int64, UInt64, UInt32, UInt32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn update_bookmark(UInt64, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+pub(all) struct EventRecord {
+  xml : String
+  provider : String
+  event_id : UInt32
+  level : UInt32
+  record_id : UInt64
+  time_created : UInt64
+}
+
+type EvtHandle
+pub fn EvtHandle::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn EvtHandle::from_raw(UInt64) -> Self raise @Win32Runtime.Win32Failure
+pub fn EvtHandle::is_open(Self) -> Bool
+pub fn EvtHandle::raw(Self) -> UInt64
+
+// Type aliases
+
+// Traits

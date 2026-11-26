@@ -1,0 +1,265 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Shellapi"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfo : Int32 = 2
+
+pub const ELEM_SIZE_NOTIFYICONDATAW_szInfoTitle : Int32 = 2
+
+pub const ELEM_SIZE_NOTIFYICONDATAW_szTip : Int32 = 2
+
+pub const IDI_APPLICATION : UInt32 = 32512
+
+pub const IDI_ASTERISK : UInt32 = 32516
+
+pub const IDI_EXCLAMATION : UInt32 = 32515
+
+pub const IDI_HAND : UInt32 = 32513
+
+pub const IDI_QUESTION : UInt32 = 32514
+
+pub const IDI_SHIELD : UInt32 = 32518
+
+pub const IDI_WINLOGO : UInt32 = 32517
+
+pub const LEN_NOTIFYICONDATAW_szInfo : Int32 = 256
+
+pub const LEN_NOTIFYICONDATAW_szInfoTitle : Int32 = 64
+
+pub const LEN_NOTIFYICONDATAW_szTip : Int32 = 128
+
+pub const NIF_GUID : UInt32 = 32
+
+pub const NIF_ICON : UInt32 = 2
+
+pub const NIF_INFO : UInt32 = 16
+
+pub const NIF_MESSAGE : UInt32 = 1
+
+pub const NIF_REALTIME : UInt32 = 64
+
+pub const NIF_SHOWTIP : UInt32 = 128
+
+pub const NIF_STATE : UInt32 = 8
+
+pub const NIF_TIP : UInt32 = 4
+
+pub const NIIF_ERROR : UInt32 = 3
+
+pub const NIIF_ICON_MASK : UInt32 = 15
+
+pub const NIIF_INFO : UInt32 = 1
+
+pub const NIIF_LARGE_ICON : UInt32 = 32
+
+pub const NIIF_NONE : UInt32 = 0
+
+pub const NIIF_NOSOUND : UInt32 = 16
+
+pub const NIIF_RESPECT_QUIET_TIME : UInt32 = 128
+
+pub const NIIF_USER : UInt32 = 4
+
+pub const NIIF_WARNING : UInt32 = 2
+
+pub const NIM_ADD : UInt32 = 0
+
+pub const NIM_DELETE : UInt32 = 2
+
+pub const NIM_MODIFY : UInt32 = 1
+
+pub const NIM_SETFOCUS : UInt32 = 3
+
+pub const NIM_SETVERSION : UInt32 = 4
+
+pub const NIN_BALLOONHIDE : UInt32 = 0x0403
+
+pub const NIN_BALLOONSHOW : UInt32 = 0x0402
+
+pub const NIN_BALLOONTIMEOUT : UInt32 = 0x0404
+
+pub const NIN_BALLOONUSERCLICK : UInt32 = 0x0405
+
+pub const NIN_KEYSELECT : UInt32 = 0x0401
+
+pub const NIN_POPUPCLOSE : UInt32 = 0x0407
+
+pub const NIN_POPUPOPEN : UInt32 = 0x0406
+
+pub const NIN_SELECT : UInt32 = 0x0400
+
+pub const NOTIFYICON_VERSION_4 : UInt32 = 4
+
+pub const OFF_NOTIFYICONDATAW_Anonymous : Int32 = 816
+
+pub const OFF_NOTIFYICONDATAW_cbSize : Int32 = 0
+
+pub const OFF_NOTIFYICONDATAW_dwInfoFlags : Int32 = 948
+
+pub const OFF_NOTIFYICONDATAW_dwState : Int32 = 296
+
+pub const OFF_NOTIFYICONDATAW_dwStateMask : Int32 = 300
+
+pub const OFF_NOTIFYICONDATAW_guidItem : Int32 = 952
+
+pub const OFF_NOTIFYICONDATAW_hBalloonIcon : Int32 = 968
+
+pub const OFF_NOTIFYICONDATAW_hIcon : Int32 = 32
+
+pub const OFF_NOTIFYICONDATAW_hWnd : Int32 = 8
+
+pub const OFF_NOTIFYICONDATAW_szInfo : Int32 = 304
+
+pub const OFF_NOTIFYICONDATAW_szInfoTitle : Int32 = 820
+
+pub const OFF_NOTIFYICONDATAW_szTip : Int32 = 40
+
+pub const OFF_NOTIFYICONDATAW_uCallbackMessage : Int32 = 24
+
+pub const OFF_NOTIFYICONDATAW_uFlags : Int32 = 20
+
+pub const OFF_NOTIFYICONDATAW_uID : Int32 = 16
+
+pub const OFF_NOTIFYICONDATAW_uTimeout : Int32 = 816
+
+pub const OFF_NOTIFYICONDATAW_uVersion : Int32 = 816
+
+pub const SIZEOF_NOTIFYICONDATAW : Int32 = 976
+
+pub const TPM_BOTTOMALIGN : UInt32 = 0x0020
+
+pub const TPM_LEFTALIGN : UInt32 = 0x0000
+
+pub const TPM_RETURNCMD : UInt32 = 0x0100
+
+pub const TPM_RIGHTBUTTON : UInt32 = 0x0002
+
+pub const TRAY_WM_CONTEXTMENU : UInt32 = 0x007B
+
+pub const TRAY_WM_LBUTTONDBLCLK : UInt32 = 0x0203
+
+pub const TRAY_WM_LBUTTONDOWN : UInt32 = 0x0201
+
+pub const TRAY_WM_LBUTTONUP : UInt32 = 0x0202
+
+pub const TRAY_WM_MOUSEMOVE : UInt32 = 0x0200
+
+pub const TRAY_WM_RBUTTONDBLCLK : UInt32 = 0x0206
+
+pub const TRAY_WM_RBUTTONDOWN : UInt32 = 0x0204
+
+pub const TRAY_WM_RBUTTONUP : UInt32 = 0x0205
+
+pub const WIN32_PACKAGE : String = "Shellapi"
+
+pub fn command_line_args() -> Array[String] raise @Win32Runtime.Win32Failure
+
+pub fn command_line_to_argv(String) -> (UInt64, Int32) raise @Win32Runtime.Win32Failure
+
+pub fn decode_tray_callback(UInt64, UInt64, version4? : Bool) -> TrayEvent
+
+pub fn destroy_icon_handle(UInt64) -> Bool
+
+pub fn encode_notify_icon_data_w(UInt64, UInt32, UInt32, callback_message? : UInt32, icon? : UInt64, tooltip? : String, info? : String, info_title? : String, info_flags? : UInt32, version? : UInt32) -> Bytes
+
+pub fn extract_icon(String, UInt32) -> UInt64
+
+pub fn extract_icon_checked(String, icon_index? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn find_executable(String, FixedArray[Byte], directory? : String) -> UInt64
+
+pub fn find_executable_path(String, directory? : String) -> String raise @Win32Runtime.Win32Failure
+
+pub fn load_icon_from_file(String, width? : Int32, height? : Int32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn load_resource_icon(UInt32, hinstance? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn load_system_icon(resource_id? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn sh_empty_recycle_bin(hwnd? : UInt64, root_path? : String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn shell_about(String, hwnd? : UInt64, other_stuff? : String, icon? : UInt64) -> Int32
+
+pub fn shell_about_checked(String, hwnd? : UInt64, other_stuff? : String, icon? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn shell_execute(String, Int32, hwnd? : UInt64, operation? : String, parameters? : String, directory? : String) -> UInt64
+
+pub fn shell_execute_checked(String, show_cmd? : Int32, hwnd? : UInt64, operation? : String, parameters? : String, directory? : String) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn show_tray_popup_menu(UInt64, UInt64, x? : Int32, y? : Int32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+
+pub fn split_command_line(String) -> Array[String] raise @Win32Runtime.Win32Failure
+
+pub fn try_command_line_to_argv_w(Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_drag_finish(UInt64) -> Unit
+
+pub fn try_drag_query_file_a(UInt64, UInt32, Bytes, UInt32) -> UInt32
+
+pub fn try_drag_query_file_w(UInt64, UInt32, Bytes, UInt32) -> UInt32
+
+pub fn try_extract_icon_w(UInt64, Bytes, UInt32) -> Result[UInt64, UInt32]
+
+pub fn try_find_executable_a(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
+
+pub fn try_find_executable_w(Bytes, Bytes, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_sh_empty_recycle_bin_w(UInt64, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_shell_about_w(UInt64, Bytes, Bytes, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_shell_execute_a(UInt64, Bytes, Bytes, Bytes, Bytes, Int32) -> Result[UInt64, UInt32]
+
+pub fn try_shell_execute_w(UInt64, Bytes, Bytes, Bytes, Bytes, Int32) -> Result[UInt64, UInt32]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum TrayEvent {
+  LeftClick(id~ : UInt32, x~ : Int32, y~ : Int32)
+  LeftDoubleClick(id~ : UInt32, x~ : Int32, y~ : Int32)
+  RightClick(id~ : UInt32, x~ : Int32, y~ : Int32)
+  ContextMenu(id~ : UInt32, x~ : Int32, y~ : Int32)
+  Select(id~ : UInt32, x~ : Int32, y~ : Int32)
+  BalloonClick(id~ : UInt32)
+  Other(id~ : UInt32, code~ : UInt32, x~ : Int32, y~ : Int32)
+}
+pub fn TrayEvent::equal(Self, Self) -> Bool
+pub fn TrayEvent::not_equal(Self, Self) -> Bool
+pub fn TrayEvent::to_repr(Self) -> @debug.Repr
+
+pub struct TrayIcon {
+  // private fields
+}
+pub fn TrayIcon::add(UInt64, UInt32, callback_message? : UInt32, icon? : UInt64, owns_icon? : Bool, tooltip? : String, use_version4? : Bool) -> Self raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::callback_message(Self) -> UInt32
+pub fn TrayIcon::decode_event(Self, UInt64, UInt64) -> TrayEvent
+pub fn TrayIcon::hwnd(Self) -> UInt64
+pub fn TrayIcon::id(Self) -> UInt32
+pub fn TrayIcon::is_added(Self) -> Bool
+pub fn TrayIcon::modify(Self, callback_message? : UInt32, icon? : UInt64, owns_icon? : Bool, tooltip? : String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::remove(Self) -> Unit
+pub fn TrayIcon::set_callback_message(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::set_icon(Self, UInt64, owns_icon? : Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::set_tooltip(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::show_balloon(Self, String, String, info_flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::show_context_menu(Self, ArrayView[TrayMenuItem], x? : Int32, y? : Int32, flags? : UInt32) -> UInt32? raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::show_hmenu(Self, UInt64, x? : Int32, y? : Int32, flags? : UInt32) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn TrayIcon::tooltip(Self) -> String
+
+pub(all) enum TrayMenuItem {
+  Action(id~ : UInt32, label~ : String, enabled~ : Bool, checked~ : Bool)
+  Separator
+}
+pub fn TrayMenuItem::action(UInt32, String, enabled? : Bool, checked? : Bool) -> Self
+
+// Type aliases
+
+// Traits

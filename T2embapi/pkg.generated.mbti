@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/T2embapi"
+
+// Values
+pub const WIN32_PACKAGE : String = "T2embapi"
+
+pub fn try_tt_char_to_unicode(UInt64, UInt64, UInt32, UInt64, UInt32, UInt32) -> Result[Unit, Int32]
+
+pub fn try_tt_delete_embedded_font(UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_tt_enable_embedding_for_facename(Bytes, Int32) -> Result[Unit, Int32]
+
+pub fn try_tt_get_embedding_type(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_tt_get_new_font_name(Bytes, Bytes, Int32, Bytes, Int32) -> Result[Unit, Int32]
+
+pub fn try_tt_is_embedding_enabled(UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_tt_is_embedding_enabled_for_facename(Bytes, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

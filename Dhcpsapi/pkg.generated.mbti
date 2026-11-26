@@ -1,0 +1,175 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Dhcpsapi"
+
+// Values
+pub const OFF_DHCPDS_SERVERS_Flags : Int32 = 0
+
+pub const OFF_DHCPDS_SERVERS_NumElements : Int32 = 4
+
+pub const OFF_DHCPDS_SERVERS_Servers : Int32 = 8
+
+pub const OFF_DHCPDS_SERVER_DsLocType : Int32 = 40
+
+pub const OFF_DHCPDS_SERVER_DsLocation : Int32 = 32
+
+pub const OFF_DHCPDS_SERVER_Flags : Int32 = 20
+
+pub const OFF_DHCPDS_SERVER_ServerAddress : Int32 = 16
+
+pub const OFF_DHCPDS_SERVER_ServerName : Int32 = 8
+
+pub const OFF_DHCPDS_SERVER_State : Int32 = 24
+
+pub const OFF_DHCPDS_SERVER_Version : Int32 = 0
+
+pub const OFF_DHCP_CLIENT_INFO_ARRAY_Clients : Int32 = 8
+
+pub const OFF_DHCP_CLIENT_INFO_ARRAY_NumElements : Int32 = 0
+
+pub const OFF_DHCP_CLIENT_INFO_ClientComment : Int32 = 32
+
+pub const OFF_DHCP_CLIENT_INFO_ClientHardwareAddress : Int32 = 8
+
+pub const OFF_DHCP_CLIENT_INFO_ClientIpAddress : Int32 = 0
+
+pub const OFF_DHCP_CLIENT_INFO_ClientLeaseExpires : Int32 = 40
+
+pub const OFF_DHCP_CLIENT_INFO_ClientName : Int32 = 24
+
+pub const OFF_DHCP_CLIENT_INFO_OwnerHost : Int32 = 48
+
+pub const OFF_DHCP_CLIENT_INFO_SubnetMask : Int32 = 4
+
+pub const OFF_DHCP_IPV6_ADDRESS_HighOrderBits : Int32 = 0
+
+pub const OFF_DHCP_IPV6_ADDRESS_LowOrderBits : Int32 = 8
+
+pub const OFF_DHCP_IP_ARRAY_Elements : Int32 = 8
+
+pub const OFF_DHCP_IP_ARRAY_NumElements : Int32 = 0
+
+pub const OFF_DHCP_OPTION_DATA_Elements : Int32 = 8
+
+pub const OFF_DHCP_OPTION_DATA_NumElements : Int32 = 0
+
+pub const OFF_DHCP_OPTION_SCOPE_INFO_ScopeInfo : Int32 = 8
+
+pub const OFF_DHCP_OPTION_SCOPE_INFO_ScopeType : Int32 = 0
+
+pub const OFF_DHCP_OPTION_VALUE_OptionID : Int32 = 0
+
+pub const OFF_DHCP_OPTION_VALUE_Value : Int32 = 8
+
+pub const OFF_DHCP_SEARCH_INFO_SearchInfo : Int32 = 8
+
+pub const OFF_DHCP_SEARCH_INFO_SearchType : Int32 = 0
+
+pub const OFF_DHCP_SERVER_SPECIFIC_STRINGS_DefaultUserClassName : Int32 = 8
+
+pub const OFF_DHCP_SERVER_SPECIFIC_STRINGS_DefaultVendorClassName : Int32 = 0
+
+pub const OFF_DHCP_SUBNET_INFO_PrimaryHost : Int32 = 24
+
+pub const OFF_DHCP_SUBNET_INFO_SubnetAddress : Int32 = 0
+
+pub const OFF_DHCP_SUBNET_INFO_SubnetComment : Int32 = 16
+
+pub const OFF_DHCP_SUBNET_INFO_SubnetMask : Int32 = 4
+
+pub const OFF_DHCP_SUBNET_INFO_SubnetName : Int32 = 8
+
+pub const OFF_DHCP_SUBNET_INFO_SubnetState : Int32 = 48
+
+pub const OFF_DHCP_SUBNET_INFO_V6_Preference : Int32 = 20
+
+pub const OFF_DHCP_SUBNET_INFO_V6_Prefix : Int32 = 16
+
+pub const OFF_DHCP_SUBNET_INFO_V6_ScopeId : Int32 = 44
+
+pub const OFF_DHCP_SUBNET_INFO_V6_State : Int32 = 40
+
+pub const OFF_DHCP_SUBNET_INFO_V6_SubnetAddress : Int32 = 0
+
+pub const OFF_DHCP_SUBNET_INFO_V6_SubnetComment : Int32 = 32
+
+pub const OFF_DHCP_SUBNET_INFO_V6_SubnetName : Int32 = 24
+
+pub const SIZEOF_DHCPDS_SERVER : Int32 = 48
+
+pub const SIZEOF_DHCPDS_SERVERS : Int32 = 16
+
+pub const SIZEOF_DHCP_CLIENT_INFO : Int32 = 72
+
+pub const SIZEOF_DHCP_CLIENT_INFO_ARRAY : Int32 = 16
+
+pub const SIZEOF_DHCP_IPV6_ADDRESS : Int32 = 16
+
+pub const SIZEOF_DHCP_IP_ARRAY : Int32 = 16
+
+pub const SIZEOF_DHCP_OPTION_DATA : Int32 = 16
+
+pub const SIZEOF_DHCP_OPTION_SCOPE_INFO : Int32 = 16
+
+pub const SIZEOF_DHCP_OPTION_VALUE : Int32 = 24
+
+pub const SIZEOF_DHCP_SEARCH_INFO : Int32 = 24
+
+pub const SIZEOF_DHCP_SERVER_SPECIFIC_STRINGS : Int32 = 16
+
+pub const SIZEOF_DHCP_SUBNET_INFO : Int32 = 56
+
+pub const SIZEOF_DHCP_SUBNET_INFO_V6 : Int32 = 48
+
+pub const WIN32_PACKAGE : String = "Dhcpsapi"
+
+pub fn add_server(UInt32, UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn create_client_info(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn create_subnet(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn create_subnet_v6(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn delete_client_info(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn delete_server(UInt32, UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn delete_subnet(UInt64, UInt32, Int32) -> Result[Unit, UInt32]
+
+pub fn delete_subnet_v6(UInt64, Bytes, Int32) -> Result[Unit, UInt32]
+
+pub fn ds_cleanup() -> Result[Unit, UInt32]
+
+pub fn ds_init() -> Result[Unit, UInt32]
+
+pub fn enum_servers(UInt32, UInt64, Bytes, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn enum_subnet_clients(UInt64, UInt32, Bytes, UInt32, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn enum_subnets(UInt64, Bytes, UInt32, Bytes, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_client_info(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_option_value(UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_server_specific_strings(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_subnet_info(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_version(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn rpc_free_memory(UInt64) -> Unit
+
+pub fn server_redo_authorization(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn set_option_value(UInt64, UInt32, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn set_subnet_info(UInt64, UInt32, Bytes) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

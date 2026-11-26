@@ -1,0 +1,151 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Clfs"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_CLS_INFORMATION_Attributes : Int32 = 52
+
+pub const OFF_CLS_INFORMATION_BaseFileSize : Int32 = 24
+
+pub const OFF_CLS_INFORMATION_BaseLsn : Int32 = 72
+
+pub const OFF_CLS_INFORMATION_ContainerSize : Int32 = 32
+
+pub const OFF_CLS_INFORMATION_CurrentAvailable : Int32 = 8
+
+pub const OFF_CLS_INFORMATION_FlushThreshold : Int32 = 56
+
+pub const OFF_CLS_INFORMATION_FreeContainers : Int32 = 44
+
+pub const OFF_CLS_INFORMATION_Identity : Int32 = 104
+
+pub const OFF_CLS_INFORMATION_LastFlushedLsn : Int32 = 80
+
+pub const OFF_CLS_INFORMATION_LastLsn : Int32 = 88
+
+pub const OFF_CLS_INFORMATION_MinArchiveTailLsn : Int32 = 64
+
+pub const OFF_CLS_INFORMATION_RestartLsn : Int32 = 96
+
+pub const OFF_CLS_INFORMATION_SectorSize : Int32 = 60
+
+pub const OFF_CLS_INFORMATION_TotalAvailable : Int32 = 0
+
+pub const OFF_CLS_INFORMATION_TotalClients : Int32 = 48
+
+pub const OFF_CLS_INFORMATION_TotalContainers : Int32 = 40
+
+pub const OFF_CLS_INFORMATION_TotalReservation : Int32 = 16
+
+pub const OFF_CLS_LSN_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_Anonymous : Int32 = 16
+
+pub const OFF_OVERLAPPED_Internal : Int32 = 0
+
+pub const OFF_OVERLAPPED_InternalHigh : Int32 = 8
+
+pub const OFF_OVERLAPPED_Offset : Int32 = 16
+
+pub const OFF_OVERLAPPED_OffsetHigh : Int32 = 20
+
+pub const OFF_OVERLAPPED_Pointer : Int32 = 16
+
+pub const OFF_OVERLAPPED_hEvent : Int32 = 24
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_CLS_INFORMATION : Int32 = 120
+
+pub const SIZEOF_CLS_LSN : Int32 = 8
+
+pub const SIZEOF_OVERLAPPED : Int32 = 32
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Clfs"
+
+pub fn block_offset(Bytes) -> UInt32
+
+pub fn close_and_reset_log_file(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn container(Bytes) -> UInt32
+
+#deprecated
+pub fn create_log(Bytes, UInt32, UInt32, UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+pub fn create_log_file(String, UInt32, UInt32, UInt64, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn create_lsn(UInt32, UInt32, UInt32) -> UInt64
+
+pub fn delete_log_by_handle(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete_log_file(String, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn equal(Bytes, Bytes) -> Bool
+
+pub fn flush_log_buffers(UInt64, overlapped? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_log_file_information(@Win32Runtime.OwnedHandle, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn greater(Bytes, Bytes) -> Bool
+
+pub fn increment(Bytes) -> UInt64
+
+pub fn invalid(Bytes) -> Bool
+
+pub fn is_null(Bytes) -> Bool
+
+pub fn less(Bytes, Bytes) -> Bool
+
+pub fn record_sequence(Bytes) -> UInt32
+
+pub fn set_log_archive_mode(@Win32Runtime.OwnedHandle, Int32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn terminate_log_archive(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn terminate_read_log(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn try_close_and_reset_log_file(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_delete_log_by_handle(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_delete_log_file(Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_flush_log_buffers(UInt64, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_log_file_information(UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_set_log_archive_mode(UInt64, Int32) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_terminate_log_archive(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_terminate_read_log(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_validate_log(Bytes, UInt64, Bytes, Bytes) -> Result[Unit, UInt32]
+
+pub fn validate_log(String, UInt64, Bytes, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

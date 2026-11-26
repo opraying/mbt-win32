@@ -1,0 +1,197 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Cryptxml"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_CRYPT_XML_ALGORITHM_Encoded : Int32 = 16
+
+pub const OFF_CRYPT_XML_ALGORITHM_cbSize : Int32 = 0
+
+pub const OFF_CRYPT_XML_ALGORITHM_wszAlgorithm : Int32 = 8
+
+pub const OFF_CRYPT_XML_BLOB_cbData : Int32 = 4
+
+pub const OFF_CRYPT_XML_BLOB_dwCharset : Int32 = 0
+
+pub const OFF_CRYPT_XML_BLOB_pbData : Int32 = 8
+
+pub const OFF_CRYPT_XML_DATA_PROVIDER_cbBufferSize : Int32 = 8
+
+pub const OFF_CRYPT_XML_DATA_PROVIDER_pfnClose : Int32 = 24
+
+pub const OFF_CRYPT_XML_DATA_PROVIDER_pfnRead : Int32 = 16
+
+pub const OFF_CRYPT_XML_DATA_PROVIDER_pvCallbackState : Int32 = 0
+
+pub const OFF_CRYPT_XML_DOC_CTXT_cSignature : Int32 = 24
+
+pub const OFF_CRYPT_XML_DOC_CTXT_cbSize : Int32 = 0
+
+pub const OFF_CRYPT_XML_DOC_CTXT_hDocCtxt : Int32 = 8
+
+pub const OFF_CRYPT_XML_DOC_CTXT_pTransformsConfig : Int32 = 16
+
+pub const OFF_CRYPT_XML_DOC_CTXT_rgpSignature : Int32 = 32
+
+pub const OFF_CRYPT_XML_KEY_VALUE_Anonymous : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_Custom : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_DSAKeyValue : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_ECDSAKeyValue : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_RSAKeyValue : Int32 = 8
+
+pub const OFF_CRYPT_XML_KEY_VALUE_dwType : Int32 = 0
+
+pub const OFF_CRYPT_XML_OBJECT_Encoded : Int32 = 56
+
+pub const OFF_CRYPT_XML_OBJECT_Manifest : Int32 = 40
+
+pub const OFF_CRYPT_XML_OBJECT_cbSize : Int32 = 0
+
+pub const OFF_CRYPT_XML_OBJECT_hObject : Int32 = 8
+
+pub const OFF_CRYPT_XML_OBJECT_wszEncoding : Int32 = 32
+
+pub const OFF_CRYPT_XML_OBJECT_wszId : Int32 = 16
+
+pub const OFF_CRYPT_XML_OBJECT_wszMimeType : Int32 = 24
+
+pub const OFF_CRYPT_XML_PROPERTY_cbValue : Int32 = 16
+
+pub const OFF_CRYPT_XML_PROPERTY_dwPropId : Int32 = 0
+
+pub const OFF_CRYPT_XML_PROPERTY_pvValue : Int32 = 8
+
+pub const OFF_CRYPT_XML_SIGNATURE_SignatureValue : Int32 = 136
+
+pub const OFF_CRYPT_XML_SIGNATURE_SignedInfo : Int32 = 24
+
+pub const OFF_CRYPT_XML_SIGNATURE_cObject : Int32 = 160
+
+pub const OFF_CRYPT_XML_SIGNATURE_cbSize : Int32 = 0
+
+pub const OFF_CRYPT_XML_SIGNATURE_hSignature : Int32 = 8
+
+pub const OFF_CRYPT_XML_SIGNATURE_pKeyInfo : Int32 = 152
+
+pub const OFF_CRYPT_XML_SIGNATURE_rgpObject : Int32 = 168
+
+pub const OFF_CRYPT_XML_SIGNATURE_wszId : Int32 = 16
+
+pub const OFF_CRYPT_XML_STATUS_cbSize : Int32 = 0
+
+pub const OFF_CRYPT_XML_STATUS_dwErrorStatus : Int32 = 4
+
+pub const OFF_CRYPT_XML_STATUS_dwInfoStatus : Int32 = 8
+
+pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_cTransformInfo : Int32 = 4
+
+pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_cbSize : Int32 = 0
+
+pub const OFF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG_rgpTransformInfo : Int32 = 8
+
+pub const SIZEOF_CRYPT_XML_ALGORITHM : Int32 = 32
+
+pub const SIZEOF_CRYPT_XML_BLOB : Int32 = 16
+
+pub const SIZEOF_CRYPT_XML_DATA_PROVIDER : Int32 = 32
+
+pub const SIZEOF_CRYPT_XML_DOC_CTXT : Int32 = 40
+
+pub const SIZEOF_CRYPT_XML_KEY_VALUE : Int32 = 120
+
+pub const SIZEOF_CRYPT_XML_OBJECT : Int32 = 72
+
+pub const SIZEOF_CRYPT_XML_PROPERTY : Int32 = 24
+
+pub const SIZEOF_CRYPT_XML_SIGNATURE : Int32 = 176
+
+pub const SIZEOF_CRYPT_XML_STATUS : Int32 = 12
+
+pub const SIZEOF_CRYPT_XML_TRANSFORM_CHAIN_CONFIG : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Cryptxml"
+
+#deprecated
+pub fn close(UInt64) -> Result[Unit, Int32]
+
+pub fn crypt_xml_add_object(UInt64, UInt32, Bytes, flags? : UInt32, rg_property? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_close(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_create_reference(UInt64, Bytes, UInt32, flags? : UInt32, wsz_id? : String, wsz_uri? : String, wsz_type? : String, rg_transform? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_digest_reference(UInt64, Bytes, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_encode(UInt64, Int32, UInt32, UInt64, UInt64, rg_property? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_get_doc_context(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_get_signature(UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_get_status(UInt64, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_import_public_key(Bytes, flags? : UInt32) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_open_to_decode(UInt32, Bytes, config? : UInt64, flags? : UInt32, rg_property? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_open_to_encode(UInt32, config? : UInt64, flags? : UInt32, wsz_id? : String, rg_property? : UInt64, encoded? : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_set_hmac_secret(UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_sign(UInt64, UInt64, UInt32, Int32, Bytes, Bytes, flags? : UInt32, pv_key_info_spec? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn crypt_xml_verify_signature(UInt64, key? : UInt64, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn try_add_object(UInt64, UInt32, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_create_reference(UInt64, UInt32, Bytes, Bytes, Bytes, Bytes, UInt32, UInt64, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_digest_reference(UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_encode(UInt64, Int32, UInt64, UInt32, UInt64, UInt64) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_doc_context(UInt64, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_signature(UInt64, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_get_status(UInt64, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_import_public_key(UInt32, Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_open_to_decode(UInt64, UInt32, UInt64, UInt32, Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_open_to_encode(UInt64, UInt32, Bytes, UInt64, UInt32, UInt64, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_set_hmac_secret(UInt64, UInt64, UInt32) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_sign(UInt64, UInt64, UInt32, UInt32, Int32, UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+#deprecated
+pub fn try_verify_signature(UInt64, UInt64, UInt32) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

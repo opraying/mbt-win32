@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Memoryapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_MEMORY_BASIC_INFORMATION_AllocationBase : Int32 = 8
+
+pub const OFF_MEMORY_BASIC_INFORMATION_AllocationProtect : Int32 = 16
+
+pub const OFF_MEMORY_BASIC_INFORMATION_BaseAddress : Int32 = 0
+
+pub const OFF_MEMORY_BASIC_INFORMATION_PartitionId : Int32 = 20
+
+pub const OFF_MEMORY_BASIC_INFORMATION_Protect : Int32 = 36
+
+pub const OFF_MEMORY_BASIC_INFORMATION_RegionSize : Int32 = 24
+
+pub const OFF_MEMORY_BASIC_INFORMATION_State : Int32 = 32
+
+pub const OFF_MEMORY_BASIC_INFORMATION_Type : Int32 = 40
+
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_MEMORY_BASIC_INFORMATION : Int32 = 48
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Memoryapi"
+
+pub fn large_page_minimum() -> UInt64
+
+pub fn memory_basic_information(UInt64) -> Result[Bytes, UInt32]
+
+pub fn set_process_working_set_size(@Win32Runtime.OwnedHandle, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn set_working_set(UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn virtual_free(UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn virtual_free_mem(UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn virtual_lock(UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn virtual_lock_mem(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn virtual_query_into(UInt64, Bytes) -> Result[UInt64, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

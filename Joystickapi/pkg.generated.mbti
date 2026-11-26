@@ -1,0 +1,193 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Joystickapi"
+
+// Values
+pub const ELEM_SIZE_JOYCAPSA_szOEMVxD : Int32 = 1
+
+pub const ELEM_SIZE_JOYCAPSA_szPname : Int32 = 1
+
+pub const ELEM_SIZE_JOYCAPSA_szRegKey : Int32 = 1
+
+pub const ELEM_SIZE_JOYCAPSW_szOEMVxD : Int32 = 2
+
+pub const ELEM_SIZE_JOYCAPSW_szPname : Int32 = 2
+
+pub const ELEM_SIZE_JOYCAPSW_szRegKey : Int32 = 2
+
+pub const LEN_JOYCAPSA_szOEMVxD : Int32 = 260
+
+pub const LEN_JOYCAPSA_szPname : Int32 = 32
+
+pub const LEN_JOYCAPSA_szRegKey : Int32 = 32
+
+pub const LEN_JOYCAPSW_szOEMVxD : Int32 = 260
+
+pub const LEN_JOYCAPSW_szPname : Int32 = 32
+
+pub const LEN_JOYCAPSW_szRegKey : Int32 = 32
+
+pub const OFF_JOYCAPSA_szOEMVxD : Int32 = 144
+
+pub const OFF_JOYCAPSA_szPname : Int32 = 4
+
+pub const OFF_JOYCAPSA_szRegKey : Int32 = 112
+
+pub const OFF_JOYCAPSA_wCaps : Int32 = 96
+
+pub const OFF_JOYCAPSA_wMaxAxes : Int32 = 100
+
+pub const OFF_JOYCAPSA_wMaxButtons : Int32 = 108
+
+pub const OFF_JOYCAPSA_wMid : Int32 = 0
+
+pub const OFF_JOYCAPSA_wNumAxes : Int32 = 104
+
+pub const OFF_JOYCAPSA_wNumButtons : Int32 = 60
+
+pub const OFF_JOYCAPSA_wPeriodMax : Int32 = 68
+
+pub const OFF_JOYCAPSA_wPeriodMin : Int32 = 64
+
+pub const OFF_JOYCAPSA_wPid : Int32 = 2
+
+pub const OFF_JOYCAPSA_wRmax : Int32 = 76
+
+pub const OFF_JOYCAPSA_wRmin : Int32 = 72
+
+pub const OFF_JOYCAPSA_wUmax : Int32 = 84
+
+pub const OFF_JOYCAPSA_wUmin : Int32 = 80
+
+pub const OFF_JOYCAPSA_wVmax : Int32 = 92
+
+pub const OFF_JOYCAPSA_wVmin : Int32 = 88
+
+pub const OFF_JOYCAPSA_wXmax : Int32 = 40
+
+pub const OFF_JOYCAPSA_wXmin : Int32 = 36
+
+pub const OFF_JOYCAPSA_wYmax : Int32 = 48
+
+pub const OFF_JOYCAPSA_wYmin : Int32 = 44
+
+pub const OFF_JOYCAPSA_wZmax : Int32 = 56
+
+pub const OFF_JOYCAPSA_wZmin : Int32 = 52
+
+pub const OFF_JOYCAPSW_szOEMVxD : Int32 = 208
+
+pub const OFF_JOYCAPSW_szPname : Int32 = 4
+
+pub const OFF_JOYCAPSW_szRegKey : Int32 = 144
+
+pub const OFF_JOYCAPSW_wCaps : Int32 = 128
+
+pub const OFF_JOYCAPSW_wMaxAxes : Int32 = 132
+
+pub const OFF_JOYCAPSW_wMaxButtons : Int32 = 140
+
+pub const OFF_JOYCAPSW_wMid : Int32 = 0
+
+pub const OFF_JOYCAPSW_wNumAxes : Int32 = 136
+
+pub const OFF_JOYCAPSW_wNumButtons : Int32 = 92
+
+pub const OFF_JOYCAPSW_wPeriodMax : Int32 = 100
+
+pub const OFF_JOYCAPSW_wPeriodMin : Int32 = 96
+
+pub const OFF_JOYCAPSW_wPid : Int32 = 2
+
+pub const OFF_JOYCAPSW_wRmax : Int32 = 108
+
+pub const OFF_JOYCAPSW_wRmin : Int32 = 104
+
+pub const OFF_JOYCAPSW_wUmax : Int32 = 116
+
+pub const OFF_JOYCAPSW_wUmin : Int32 = 112
+
+pub const OFF_JOYCAPSW_wVmax : Int32 = 124
+
+pub const OFF_JOYCAPSW_wVmin : Int32 = 120
+
+pub const OFF_JOYCAPSW_wXmax : Int32 = 72
+
+pub const OFF_JOYCAPSW_wXmin : Int32 = 68
+
+pub const OFF_JOYCAPSW_wYmax : Int32 = 80
+
+pub const OFF_JOYCAPSW_wYmin : Int32 = 76
+
+pub const OFF_JOYCAPSW_wZmax : Int32 = 88
+
+pub const OFF_JOYCAPSW_wZmin : Int32 = 84
+
+pub const OFF_JOYINFOEX_dwButtonNumber : Int32 = 36
+
+pub const OFF_JOYINFOEX_dwButtons : Int32 = 32
+
+pub const OFF_JOYINFOEX_dwFlags : Int32 = 4
+
+pub const OFF_JOYINFOEX_dwPOV : Int32 = 40
+
+pub const OFF_JOYINFOEX_dwReserved1 : Int32 = 44
+
+pub const OFF_JOYINFOEX_dwReserved2 : Int32 = 48
+
+pub const OFF_JOYINFOEX_dwRpos : Int32 = 20
+
+pub const OFF_JOYINFOEX_dwSize : Int32 = 0
+
+pub const OFF_JOYINFOEX_dwUpos : Int32 = 24
+
+pub const OFF_JOYINFOEX_dwVpos : Int32 = 28
+
+pub const OFF_JOYINFOEX_dwXpos : Int32 = 8
+
+pub const OFF_JOYINFOEX_dwYpos : Int32 = 12
+
+pub const OFF_JOYINFOEX_dwZpos : Int32 = 16
+
+pub const OFF_JOYINFO_wButtons : Int32 = 12
+
+pub const OFF_JOYINFO_wXpos : Int32 = 0
+
+pub const OFF_JOYINFO_wYpos : Int32 = 4
+
+pub const OFF_JOYINFO_wZpos : Int32 = 8
+
+pub const SIZEOF_JOYCAPSA : Int32 = 404
+
+pub const SIZEOF_JOYCAPSW : Int32 = 728
+
+pub const SIZEOF_JOYINFO : Int32 = 16
+
+pub const SIZEOF_JOYINFOEX : Int32 = 52
+
+pub const WIN32_PACKAGE : String = "Joystickapi"
+
+pub fn get_dev_caps_a(UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_dev_caps_w(UInt64, Bytes, UInt32) -> Result[Unit, UInt32]
+
+pub fn get_pos(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_pos_ex(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn get_threshold(UInt32, Bytes) -> Result[Unit, UInt32]
+
+pub fn num_devs() -> UInt32
+
+pub fn release_capture(UInt32) -> Result[Unit, UInt32]
+
+pub fn set_capture(UInt64, UInt32, UInt32, Int32) -> Result[Unit, UInt32]
+
+pub fn set_threshold(UInt32, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

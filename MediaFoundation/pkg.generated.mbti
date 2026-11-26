@@ -1,0 +1,1128 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/MediaFoundation"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const MF_ATTRIBUTE_BLOB : Int32 = 4113
+
+pub const MF_ATTRIBUTE_DOUBLE : Int32 = 5
+
+pub const MF_ATTRIBUTE_GUID : Int32 = 72
+
+pub const MF_ATTRIBUTE_IUNKNOWN : Int32 = 13
+
+pub const MF_ATTRIBUTE_STRING : Int32 = 31
+
+pub const MF_ATTRIBUTE_UINT32 : Int32 = 19
+
+pub const MF_ATTRIBUTE_UINT64 : Int32 = 21
+
+pub const MF_MEDIA_ENGINE_AUDIOONLY : Int32 = 1
+
+pub const MF_MEDIA_ENGINE_CREATEFLAGS_MASK : Int32 = 31
+
+pub const MF_MEDIA_ENGINE_DISABLE_LOCAL_PLUGINS : Int32 = 16
+
+pub const MF_MEDIA_ENGINE_ERR_ABORTED : Int32 = 1
+
+pub const MF_MEDIA_ENGINE_ERR_DECODE : Int32 = 3
+
+pub const MF_MEDIA_ENGINE_ERR_ENCRYPTED : Int32 = 5
+
+pub const MF_MEDIA_ENGINE_ERR_NETWORK : Int32 = 2
+
+pub const MF_MEDIA_ENGINE_ERR_NOERROR : Int32 = 0
+
+pub const MF_MEDIA_ENGINE_ERR_SRC_NOT_SUPPORTED : Int32 = 4
+
+pub const MF_MEDIA_ENGINE_EVENT_ABORT : Int32 = 4
+
+pub const MF_MEDIA_ENGINE_EVENT_AUDIOENDPOINTCHANGE : Int32 = 1016
+
+pub const MF_MEDIA_ENGINE_EVENT_BALANCECHANGE : Int32 = 1003
+
+pub const MF_MEDIA_ENGINE_EVENT_BUFFERINGENDED : Int32 = 1006
+
+pub const MF_MEDIA_ENGINE_EVENT_BUFFERINGSTARTED : Int32 = 1005
+
+pub const MF_MEDIA_ENGINE_EVENT_CANPLAY : Int32 = 14
+
+pub const MF_MEDIA_ENGINE_EVENT_CANPLAYTHROUGH : Int32 = 15
+
+pub const MF_MEDIA_ENGINE_EVENT_DELAYLOADEVENT_CHANGED : Int32 = 1013
+
+pub const MF_MEDIA_ENGINE_EVENT_DOWNLOADCOMPLETE : Int32 = 1004
+
+pub const MF_MEDIA_ENGINE_EVENT_DURATIONCHANGE : Int32 = 21
+
+pub const MF_MEDIA_ENGINE_EVENT_EMPTIED : Int32 = 6
+
+pub const MF_MEDIA_ENGINE_EVENT_ENDED : Int32 = 19
+
+pub const MF_MEDIA_ENGINE_EVENT_ERROR : Int32 = 5
+
+pub const MF_MEDIA_ENGINE_EVENT_FIRSTFRAMEREADY : Int32 = 1009
+
+pub const MF_MEDIA_ENGINE_EVENT_FORMATCHANGE : Int32 = 1000
+
+pub const MF_MEDIA_ENGINE_EVENT_FRAMESTEPCOMPLETED : Int32 = 1007
+
+pub const MF_MEDIA_ENGINE_EVENT_LOADEDDATA : Int32 = 11
+
+pub const MF_MEDIA_ENGINE_EVENT_LOADEDMETADATA : Int32 = 10
+
+pub const MF_MEDIA_ENGINE_EVENT_LOADSTART : Int32 = 1
+
+pub const MF_MEDIA_ENGINE_EVENT_NOTIFYSTABLESTATE : Int32 = 1008
+
+pub const MF_MEDIA_ENGINE_EVENT_OPMINFO : Int32 = 1011
+
+pub const MF_MEDIA_ENGINE_EVENT_PAUSE : Int32 = 9
+
+pub const MF_MEDIA_ENGINE_EVENT_PLAY : Int32 = 8
+
+pub const MF_MEDIA_ENGINE_EVENT_PLAYING : Int32 = 13
+
+pub const MF_MEDIA_ENGINE_EVENT_PROGRESS : Int32 = 2
+
+pub const MF_MEDIA_ENGINE_EVENT_PURGEQUEUEDEVENTS : Int32 = 1001
+
+pub const MF_MEDIA_ENGINE_EVENT_RATECHANGE : Int32 = 20
+
+pub const MF_MEDIA_ENGINE_EVENT_RESOURCELOST : Int32 = 1012
+
+pub const MF_MEDIA_ENGINE_EVENT_SEEKED : Int32 = 17
+
+pub const MF_MEDIA_ENGINE_EVENT_SEEKING : Int32 = 16
+
+pub const MF_MEDIA_ENGINE_EVENT_STALLED : Int32 = 7
+
+pub const MF_MEDIA_ENGINE_EVENT_STREAMRENDERINGERROR : Int32 = 1014
+
+pub const MF_MEDIA_ENGINE_EVENT_SUPPORTEDRATES_CHANGED : Int32 = 1015
+
+pub const MF_MEDIA_ENGINE_EVENT_SUSPEND : Int32 = 3
+
+pub const MF_MEDIA_ENGINE_EVENT_TIMELINE_MARKER : Int32 = 1002
+
+pub const MF_MEDIA_ENGINE_EVENT_TIMEUPDATE : Int32 = 18
+
+pub const MF_MEDIA_ENGINE_EVENT_TRACKSCHANGE : Int32 = 1010
+
+pub const MF_MEDIA_ENGINE_EVENT_VOLUMECHANGE : Int32 = 22
+
+pub const MF_MEDIA_ENGINE_EVENT_WAITING : Int32 = 12
+
+pub const MF_MEDIA_ENGINE_FORCEMUTE : Int32 = 4
+
+pub const MF_MEDIA_ENGINE_REAL_TIME_MODE : Int32 = 8
+
+pub const MF_MEDIA_ENGINE_WAITFORSTABLE_STATE : Int32 = 2
+
+pub const MF_VERSION : UInt32 = 131184
+
+pub const OFF_MFARGB_rgbAlpha : Int32 = 3
+
+pub const OFF_MFARGB_rgbBlue : Int32 = 0
+
+pub const OFF_MFARGB_rgbGreen : Int32 = 1
+
+pub const OFF_MFARGB_rgbRed : Int32 = 2
+
+pub const OFF_MFVideoNormalizedRect_bottom : Int32 = 12
+
+pub const OFF_MFVideoNormalizedRect_left : Int32 = 0
+
+pub const OFF_MFVideoNormalizedRect_right : Int32 = 8
+
+pub const OFF_MFVideoNormalizedRect_top : Int32 = 4
+
+pub const OFF_PROPVARIANT_Anonymous : Int32 = 0
+
+pub const OFF_PROPVARIANT___OBSOLETE__VARIANT_BOOL : Int32 = 8
+
+pub const OFF_PROPVARIANT_bVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_blob : Int32 = 8
+
+pub const OFF_PROPVARIANT_boolVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_bstrVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_bstrblobVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_cVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabool : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_cabstrblob : Int32 = 8
+
+pub const OFF_PROPVARIANT_cac : Int32 = 8
+
+pub const OFF_PROPVARIANT_caclipdata : Int32 = 8
+
+pub const OFF_PROPVARIANT_cacy : Int32 = 8
+
+pub const OFF_PROPVARIANT_cadate : Int32 = 8
+
+pub const OFF_PROPVARIANT_cadbl : Int32 = 8
+
+pub const OFF_PROPVARIANT_cafiletime : Int32 = 8
+
+pub const OFF_PROPVARIANT_caflt : Int32 = 8
+
+pub const OFF_PROPVARIANT_cah : Int32 = 8
+
+pub const OFF_PROPVARIANT_cai : Int32 = 8
+
+pub const OFF_PROPVARIANT_cal : Int32 = 8
+
+pub const OFF_PROPVARIANT_calpstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_calpwstr : Int32 = 8
+
+pub const OFF_PROPVARIANT_capropvar : Int32 = 8
+
+pub const OFF_PROPVARIANT_cascode : Int32 = 8
+
+pub const OFF_PROPVARIANT_caub : Int32 = 8
+
+pub const OFF_PROPVARIANT_cauh : Int32 = 8
+
+pub const OFF_PROPVARIANT_caui : Int32 = 8
+
+pub const OFF_PROPVARIANT_caul : Int32 = 8
+
+pub const OFF_PROPVARIANT_cauuid : Int32 = 8
+
+pub const OFF_PROPVARIANT_cyVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_date : Int32 = 8
+
+pub const OFF_PROPVARIANT_dblVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_decVal : Int32 = 0
+
+pub const OFF_PROPVARIANT_filetime : Int32 = 8
+
+pub const OFF_PROPVARIANT_fltVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_hVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_iVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_intVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_lVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pStorage : Int32 = 8
+
+pub const OFF_PROPVARIANT_pStream : Int32 = 8
+
+pub const OFF_PROPVARIANT_pVersionedStream : Int32 = 8
+
+pub const OFF_PROPVARIANT_parray : Int32 = 8
+
+pub const OFF_PROPVARIANT_pbVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pboolVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pbstrVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pcVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pclipdata : Int32 = 8
+
+pub const OFF_PROPVARIANT_pcyVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdate : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdblVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdecVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pdispVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pfltVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_piVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_plVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pparray : Int32 = 8
+
+pub const OFF_PROPVARIANT_ppdispVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_ppunkVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pscode : Int32 = 8
+
+pub const OFF_PROPVARIANT_pszVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puiVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pulVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_punkVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_puuid : Int32 = 8
+
+pub const OFF_PROPVARIANT_pvarVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_pwszVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_scode : Int32 = 8
+
+pub const OFF_PROPVARIANT_uhVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_uiVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_uintVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_ulVal : Int32 = 8
+
+pub const OFF_PROPVARIANT_vt : Int32 = 0
+
+pub const OFF_PROPVARIANT_wReserved1 : Int32 = 2
+
+pub const OFF_PROPVARIANT_wReserved2 : Int32 = 4
+
+pub const OFF_PROPVARIANT_wReserved3 : Int32 = 6
+
+pub const OFF_RECT_bottom : Int32 = 12
+
+pub const OFF_RECT_left : Int32 = 0
+
+pub const OFF_RECT_right : Int32 = 8
+
+pub const OFF_RECT_top : Int32 = 4
+
+pub const SIZEOF_MFARGB : Int32 = 4
+
+pub const SIZEOF_MFVideoNormalizedRect : Int32 = 16
+
+pub const SIZEOF_PROPVARIANT : Int32 = 24
+
+pub const SIZEOF_RECT : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "MediaFoundation"
+
+pub fn clsid_mf_media_engine_class_factory() -> @Win32Runtime.Guid
+
+pub fn iid_imf_attributes() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_buffer() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_engine() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_engine_class_factory() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_engine_ex() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_engine_notify() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_source() -> @Win32Runtime.Guid
+
+pub fn iid_imf_media_type() -> @Win32Runtime.Guid
+
+pub fn iid_imf_sample() -> @Win32Runtime.Guid
+
+pub fn iid_imf_source_reader() -> @Win32Runtime.Guid
+
+pub fn iid_imfdxgi_device_manager() -> @Win32Runtime.Guid
+
+pub fn mf_audio_format_aac() -> @Win32Runtime.Guid
+
+pub fn mf_audio_format_pcm() -> @Win32Runtime.Guid
+
+pub fn mf_media_engine_callback() -> @Win32Runtime.Guid
+
+pub fn mf_media_engine_dxgi_manager() -> @Win32Runtime.Guid
+
+pub fn mf_media_type_audio() -> @Win32Runtime.Guid
+
+pub fn mf_media_type_video() -> @Win32Runtime.Guid
+
+pub fn mf_mt_major_type() -> @Win32Runtime.Guid
+
+pub fn mf_mt_subtype() -> @Win32Runtime.Guid
+
+pub fn mf_video_format_h264() -> @Win32Runtime.Guid
+
+pub fn mf_video_format_nv12() -> @Win32Runtime.Guid
+
+pub fn mf_video_format_rgb32() -> @Win32Runtime.Guid
+
+// Errors
+
+// Types and methods
+pub struct IMFAttributes(@Win32Runtime.ComPtr)
+pub fn IMFAttributes::add_ref(Self) -> UInt32
+pub fn IMFAttributes::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFAttributes::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::cast_as(Self) -> T?
+#deprecated
+pub fn IMFAttributes::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFAttributes::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFAttributes::compare(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IMFAttributes::compare_checked(Self, Self, Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::compare_item(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::compare_item_checked(Self, UInt64, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::copy_all_items(Self, UInt64) -> Int32
+pub fn IMFAttributes::copy_all_items_checked(Self, Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::delete_all_items(Self) -> Int32
+pub fn IMFAttributes::delete_all_items_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::delete_item(Self, UInt64) -> Int32
+pub fn IMFAttributes::delete_item_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFAttributes::from_raw(UInt64) -> Self?
+pub fn IMFAttributes::get_allocated_blob(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_allocated_blob_checked(Self, UInt64, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_allocated_string(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_allocated_string_checked(Self, UInt64, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_blob(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IMFAttributes::get_blob_checked(Self, UInt64, UInt64, UInt32, pcb_blob_size? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_blob_size(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_blob_size_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_count(Self, UInt64) -> Int32
+pub fn IMFAttributes::get_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_double(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_double_checked(Self, UInt64) -> Double raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_guid(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_guid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_item(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_item_by_index(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_item_by_index_checked(Self, UInt32, UInt64, p_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_item_checked(Self, UInt64, p_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_item_type(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_item_type_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_string(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IMFAttributes::get_string_checked(Self, UInt64, UInt64, UInt32, pcch_length? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_string_length(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_string_length_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_uint32(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_uint32_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_uint64(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_uint64_checked(Self, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::get_unknown(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::get_unknown_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::iid() -> @Win32Runtime.Guid
+pub fn IMFAttributes::lock_store(Self) -> Int32
+pub fn IMFAttributes::lock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFAttributes::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::raw_ptr(Self) -> UInt64
+pub fn IMFAttributes::release(Self) -> UInt32
+pub fn IMFAttributes::set_blob(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IMFAttributes::set_blob_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_double(Self, UInt64, Double) -> Int32
+pub fn IMFAttributes::set_double_checked(Self, UInt64, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_guid(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::set_guid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_item(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::set_item_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_string(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::set_string_checked(Self, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_uint32(Self, UInt64, UInt32) -> Int32
+pub fn IMFAttributes::set_uint32_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_uint64(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::set_uint64_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::set_unknown(Self, UInt64, UInt64) -> Int32
+pub fn IMFAttributes::set_unknown_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFAttributes::unlock_store(Self) -> Int32
+pub fn IMFAttributes::unlock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFAttributes
+pub impl @Win32Runtime.ComInterface for IMFAttributes
+pub impl @Win32Runtime.IsComInterface for IMFAttributes
+
+pub struct IMFDXGIDeviceManager(@Win32Runtime.ComPtr)
+pub fn IMFDXGIDeviceManager::add_ref(Self) -> UInt32
+pub fn IMFDXGIDeviceManager::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFDXGIDeviceManager::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::cast_as(Self) -> T?
+pub fn IMFDXGIDeviceManager::close_device_handle(Self, UInt64) -> Int32
+pub fn IMFDXGIDeviceManager::close_device_handle_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IMFDXGIDeviceManager::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFDXGIDeviceManager::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFDXGIDeviceManager::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFDXGIDeviceManager::from_raw(UInt64) -> Self?
+pub fn IMFDXGIDeviceManager::get_video_service(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFDXGIDeviceManager::get_video_service_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::iid() -> @Win32Runtime.Guid
+pub fn IMFDXGIDeviceManager::lock_device(Self, UInt64, UInt64, UInt64, Int32) -> Int32
+pub fn IMFDXGIDeviceManager::lock_device_checked(Self, UInt64, UInt64, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::open_device_handle(Self, UInt64) -> Int32
+pub fn IMFDXGIDeviceManager::open_device_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFDXGIDeviceManager::raw_ptr(Self) -> UInt64
+pub fn IMFDXGIDeviceManager::release(Self) -> UInt32
+pub fn IMFDXGIDeviceManager::reset_device(Self, UInt64, UInt32) -> Int32
+pub fn IMFDXGIDeviceManager::reset_device_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFDXGIDeviceManager::test_device(Self, UInt64) -> Int32
+pub fn IMFDXGIDeviceManager::test_device_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::unlock_device(Self, UInt64, Int32) -> Int32
+pub fn IMFDXGIDeviceManager::unlock_device_checked(Self, UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFDXGIDeviceManager
+pub impl @Win32Runtime.ComInterface for IMFDXGIDeviceManager
+pub impl @Win32Runtime.IsComInterface for IMFDXGIDeviceManager
+
+pub struct IMFMediaBuffer(@Win32Runtime.ComPtr)
+pub fn IMFMediaBuffer::add_ref(Self) -> UInt32
+pub fn IMFMediaBuffer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaBuffer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaBuffer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaBuffer::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaBuffer::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaBuffer::from_raw(UInt64) -> Self?
+pub fn IMFMediaBuffer::get_current_length(Self, UInt64) -> Int32
+pub fn IMFMediaBuffer::get_current_length_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaBuffer::get_max_length(Self, UInt64) -> Int32
+pub fn IMFMediaBuffer::get_max_length_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaBuffer::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaBuffer::lock(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaBuffer::lock_checked(Self, UInt64, pcb_max_length? : UInt64, pcb_current_length? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaBuffer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaBuffer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaBuffer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaBuffer::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaBuffer::raw_ptr(Self) -> UInt64
+pub fn IMFMediaBuffer::release(Self) -> UInt32
+pub fn IMFMediaBuffer::set_current_length(Self, UInt32) -> Int32
+pub fn IMFMediaBuffer::set_current_length_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFMediaBuffer::unlock(Self) -> Int32
+pub fn IMFMediaBuffer::unlock_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFMediaBuffer
+pub impl @Win32Runtime.ComInterface for IMFMediaBuffer
+pub impl @Win32Runtime.IsComInterface for IMFMediaBuffer
+
+pub struct IMFMediaEngine(@Win32Runtime.ComPtr)
+pub fn IMFMediaEngine::add_ref(Self) -> UInt32
+pub fn IMFMediaEngine::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMFMediaEngine::can_play_type(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngine::can_play_type_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngine::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaEngine::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaEngine::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaEngine::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaEngine::from_raw(UInt64) -> Self?
+pub fn IMFMediaEngine::get_auto_play(Self) -> Int32
+pub fn IMFMediaEngine::get_buffered(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::get_buffered_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_current_source(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::get_current_source_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_current_time(Self) -> Double
+pub fn IMFMediaEngine::get_default_playback_rate(Self) -> Double
+pub fn IMFMediaEngine::get_duration(Self) -> Double
+pub fn IMFMediaEngine::get_error(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::get_error_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_loop(Self) -> Int32
+pub fn IMFMediaEngine::get_muted(Self) -> Int32
+pub fn IMFMediaEngine::get_native_video_size(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngine::get_native_video_size_checked(Self, cx? : UInt64, cy? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_network_state(Self) -> UInt32
+pub fn IMFMediaEngine::get_playback_rate(Self) -> Double
+pub fn IMFMediaEngine::get_played(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::get_played_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_preload(Self) -> Int32
+pub fn IMFMediaEngine::get_ready_state(Self) -> UInt32
+pub fn IMFMediaEngine::get_seekable(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::get_seekable_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_start_time(Self) -> Double
+pub fn IMFMediaEngine::get_video_aspect_ratio(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngine::get_video_aspect_ratio_checked(Self, cx? : UInt64, cy? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::get_volume(Self) -> Double
+pub fn IMFMediaEngine::has_audio(Self) -> Int32
+pub fn IMFMediaEngine::has_video(Self) -> Int32
+pub fn IMFMediaEngine::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaEngine::is_ended(Self) -> Int32
+pub fn IMFMediaEngine::is_paused(Self) -> Int32
+pub fn IMFMediaEngine::is_seeking(Self) -> Int32
+pub fn IMFMediaEngine::load(Self) -> Int32
+pub fn IMFMediaEngine::load_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::on_video_stream_tick(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::on_video_stream_tick_checked(Self) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::pause(Self) -> Int32
+pub fn IMFMediaEngine::pause_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::play(Self) -> Int32
+pub fn IMFMediaEngine::play_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngine::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngine::raw_ptr(Self) -> UInt64
+pub fn IMFMediaEngine::release(Self) -> UInt32
+pub fn IMFMediaEngine::set_auto_play(Self, Int32) -> Int32
+pub fn IMFMediaEngine::set_auto_play_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_current_time(Self, Double) -> Int32
+pub fn IMFMediaEngine::set_current_time_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_default_playback_rate(Self, Double) -> Int32
+pub fn IMFMediaEngine::set_default_playback_rate_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_error_code(Self, Int32) -> Int32
+pub fn IMFMediaEngine::set_error_code_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_loop(Self, Int32) -> Int32
+pub fn IMFMediaEngine::set_loop_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_muted(Self, Int32) -> Int32
+pub fn IMFMediaEngine::set_muted_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_playback_rate(Self, Double) -> Int32
+pub fn IMFMediaEngine::set_playback_rate_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_preload(Self, Int32) -> Int32
+pub fn IMFMediaEngine::set_preload_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_source(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::set_source_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_source_elements(Self, UInt64) -> Int32
+pub fn IMFMediaEngine::set_source_elements_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::set_volume(Self, Double) -> Int32
+pub fn IMFMediaEngine::set_volume_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::shutdown(Self) -> Int32
+pub fn IMFMediaEngine::shutdown_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngine::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFMediaEngine::transfer_video_frame(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngine::transfer_video_frame_checked(Self, UInt64, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngine
+pub impl @Win32Runtime.ComInterface for IMFMediaEngine
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngine
+
+pub struct IMFMediaEngineClassFactory(@Win32Runtime.ComPtr)
+pub fn IMFMediaEngineClassFactory::add_ref(Self) -> UInt32
+pub fn IMFMediaEngineClassFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineClassFactory::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaEngineClassFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaEngineClassFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaEngineClassFactory::create_error(Self, UInt64) -> Int32
+pub fn IMFMediaEngineClassFactory::create_error_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineClassFactory::create_instance(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineClassFactory::create_instance_checked(Self, UInt32, IMFAttributes) -> IMFMediaEngine raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineClassFactory::create_time_range(Self, UInt64) -> Int32
+pub fn IMFMediaEngineClassFactory::create_time_range_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineClassFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaEngineClassFactory::from_raw(UInt64) -> Self?
+pub fn IMFMediaEngineClassFactory::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaEngineClassFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineClassFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineClassFactory::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineClassFactory::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineClassFactory::raw_ptr(Self) -> UInt64
+pub fn IMFMediaEngineClassFactory::release(Self) -> UInt32
+pub fn IMFMediaEngineClassFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngineClassFactory
+pub impl @Win32Runtime.ComInterface for IMFMediaEngineClassFactory
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineClassFactory
+
+pub struct IMFMediaEngineEx(@Win32Runtime.ComPtr)
+pub fn IMFMediaEngineEx::add_ref(Self) -> UInt32
+pub fn IMFMediaEngineEx::apply_stream_selections(Self) -> Int32
+pub fn IMFMediaEngineEx::apply_stream_selections_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMFMediaEngineEx::can_play_type(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::can_play_type_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::cancel_timeline_marker_timer(Self) -> Int32
+pub fn IMFMediaEngineEx::cancel_timeline_marker_timer_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineEx::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaEngineEx::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaEngineEx::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaEngineEx::enable_horizontal_mirror_mode(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::enable_horizontal_mirror_mode_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::enable_time_update_timer(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::enable_time_update_timer_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::enable_windowless_swapchain_mode(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::enable_windowless_swapchain_mode_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::frame_step(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::frame_step_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaEngineEx::from_raw(UInt64) -> Self?
+pub fn IMFMediaEngineEx::get_audio_endpoint_role(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_audio_endpoint_role_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_audio_stream_category(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_audio_stream_category_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_auto_play(Self) -> Int32
+pub fn IMFMediaEngineEx::get_balance(Self) -> Double
+pub fn IMFMediaEngineEx::get_buffered(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_buffered_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_current_source(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_current_source_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_current_time(Self) -> Double
+pub fn IMFMediaEngineEx::get_default_playback_rate(Self) -> Double
+pub fn IMFMediaEngineEx::get_duration(Self) -> Double
+pub fn IMFMediaEngineEx::get_error(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_error_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_loop(Self) -> Int32
+pub fn IMFMediaEngineEx::get_muted(Self) -> Int32
+pub fn IMFMediaEngineEx::get_native_video_size(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_native_video_size_checked(Self, cx? : UInt64, cy? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_network_state(Self) -> UInt32
+pub fn IMFMediaEngineEx::get_number_of_streams(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_number_of_streams_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_playback_rate(Self) -> Double
+pub fn IMFMediaEngineEx::get_played(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_played_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_preload(Self) -> Int32
+pub fn IMFMediaEngineEx::get_presentation_attribute(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_presentation_attribute_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_ready_state(Self) -> UInt32
+pub fn IMFMediaEngineEx::get_real_time_mode(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_real_time_mode_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_resource_characteristics(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_resource_characteristics_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_seekable(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_seekable_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_start_time(Self) -> Double
+pub fn IMFMediaEngineEx::get_statistics(Self, Int32, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_statistics_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_stereo3d_frame_packing_mode(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_stereo3d_frame_packing_mode_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_stereo3d_render_mode(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_stereo3d_render_mode_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_stream_attribute(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_stream_attribute_checked(Self, UInt32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_stream_selection(Self, UInt32, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_stream_selection_checked(Self, UInt32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_timeline_marker_timer(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_timeline_marker_timer_checked(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_video_aspect_ratio(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_video_aspect_ratio_checked(Self, cx? : UInt64, cy? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_video_swapchain_handle(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::get_video_swapchain_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_volume(Self) -> Double
+pub fn IMFMediaEngineEx::has_audio(Self) -> Int32
+pub fn IMFMediaEngineEx::has_video(Self) -> Int32
+pub fn IMFMediaEngineEx::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaEngineEx::insert_audio_effect(Self, UInt64, Int32) -> Int32
+pub fn IMFMediaEngineEx::insert_audio_effect_checked(Self, UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::insert_video_effect(Self, UInt64, Int32) -> Int32
+pub fn IMFMediaEngineEx::insert_video_effect_checked(Self, UInt64, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::is_ended(Self) -> Int32
+pub fn IMFMediaEngineEx::is_paused(Self) -> Int32
+pub fn IMFMediaEngineEx::is_playback_rate_supported(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::is_protected(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::is_protected_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::is_seeking(Self) -> Int32
+pub fn IMFMediaEngineEx::is_stereo3d(Self) -> Int32
+pub fn IMFMediaEngineEx::load(Self) -> Int32
+pub fn IMFMediaEngineEx::load_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::on_video_stream_tick(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::on_video_stream_tick_checked(Self) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::pause(Self) -> Int32
+pub fn IMFMediaEngineEx::pause_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::play(Self) -> Int32
+pub fn IMFMediaEngineEx::play_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineEx::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::raw_ptr(Self) -> UInt64
+pub fn IMFMediaEngineEx::release(Self) -> UInt32
+pub fn IMFMediaEngineEx::remove_all_effects(Self) -> Int32
+pub fn IMFMediaEngineEx::remove_all_effects_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_audio_endpoint_role(Self, UInt32) -> Int32
+pub fn IMFMediaEngineEx::set_audio_endpoint_role_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_audio_stream_category(Self, UInt32) -> Int32
+pub fn IMFMediaEngineEx::set_audio_stream_category_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_auto_play(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_auto_play_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_balance(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::set_balance_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_current_time(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::set_current_time_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_current_time_ex(Self, Double, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_current_time_ex_checked(Self, Double, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_default_playback_rate(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::set_default_playback_rate_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_error_code(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_error_code_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_loop(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_loop_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_muted(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_muted_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_playback_rate(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::set_playback_rate_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_preload(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_preload_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_real_time_mode(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_real_time_mode_checked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_source(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::set_source_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_source_elements(Self, UInt64) -> Int32
+pub fn IMFMediaEngineEx::set_source_elements_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_source_from_byte_stream(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::set_source_from_byte_stream_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_stereo3d_frame_packing_mode(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_stereo3d_frame_packing_mode_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_stereo3d_render_mode(Self, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_stereo3d_render_mode_checked(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_stream_selection(Self, UInt32, Int32) -> Int32
+pub fn IMFMediaEngineEx::set_stream_selection_checked(Self, UInt32, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_timeline_marker_timer(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::set_timeline_marker_timer_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::set_volume(Self, Double) -> Int32
+pub fn IMFMediaEngineEx::set_volume_checked(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::shutdown(Self) -> Int32
+pub fn IMFMediaEngineEx::shutdown_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFMediaEngineEx::to_imf_media_engine(Self) -> IMFMediaEngine
+pub fn IMFMediaEngineEx::transfer_video_frame(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::transfer_video_frame_checked(Self, UInt64, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::update_video_stream(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineEx::update_video_stream_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngineEx
+pub impl @Win32Runtime.ComInterface for IMFMediaEngineEx
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineEx
+
+pub struct IMFMediaEngineNotify(@Win32Runtime.ComPtr)
+pub fn IMFMediaEngineNotify::add_ref(Self) -> UInt32
+pub fn IMFMediaEngineNotify::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaEngineNotify::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaEngineNotify::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaEngineNotify::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaEngineNotify::event_notify(Self, UInt32, UInt64, UInt32) -> Int32
+pub fn IMFMediaEngineNotify::event_notify_checked(Self, UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineNotify::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaEngineNotify::from_raw(UInt64) -> Self?
+pub fn IMFMediaEngineNotify::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaEngineNotify::implement(IMFMediaEngineNotifyImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineNotify::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaEngineNotify::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineNotify::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineNotify::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaEngineNotify::raw_ptr(Self) -> UInt64
+pub fn IMFMediaEngineNotify::release(Self) -> UInt32
+pub fn IMFMediaEngineNotify::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFMediaEngineNotify::vtable_spec(IMFMediaEngineNotifyImpl) -> @Win32Runtime.ComInterfaceSpec
+pub impl @Win32Runtime.AsComPtr for IMFMediaEngineNotify
+pub impl @Win32Runtime.ComInterface for IMFMediaEngineNotify
+pub impl @Win32Runtime.IsComInterface for IMFMediaEngineNotify
+
+pub(all) struct IMFMediaEngineNotifyImpl {
+  event_notify : (UInt32, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+}
+pub fn IMFMediaEngineNotifyImpl::default() -> Self
+
+pub struct IMFMediaSource(@Win32Runtime.ComPtr)
+pub fn IMFMediaSource::add_ref(Self) -> UInt32
+pub fn IMFMediaSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IMFMediaSource::begin_get_event(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaSource::begin_get_event_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaSource::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaSource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaSource::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaSource::create_presentation_descriptor(Self, UInt64) -> Int32
+pub fn IMFMediaSource::create_presentation_descriptor_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::end_get_event(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaSource::end_get_event_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaSource::from_raw(UInt64) -> Self?
+pub fn IMFMediaSource::get_characteristics(Self, UInt64) -> Int32
+pub fn IMFMediaSource::get_characteristics_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::get_event(Self, UInt32, UInt64) -> Int32
+pub fn IMFMediaSource::get_event_checked(Self, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaSource::pause(Self) -> Int32
+pub fn IMFMediaSource::pause_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaSource::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaSource::queue_event(Self, UInt32, UInt64, Int32, UInt64) -> Int32
+pub fn IMFMediaSource::queue_event_checked(Self, UInt32, UInt64, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::raw_ptr(Self) -> UInt64
+pub fn IMFMediaSource::release(Self) -> UInt32
+pub fn IMFMediaSource::shutdown(Self) -> Int32
+pub fn IMFMediaSource::shutdown_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::start(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaSource::start_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::stop(Self) -> Int32
+pub fn IMFMediaSource::stop_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaSource::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMFMediaSource
+pub impl @Win32Runtime.ComInterface for IMFMediaSource
+pub impl @Win32Runtime.IsComInterface for IMFMediaSource
+
+pub struct IMFMediaType(@Win32Runtime.ComPtr)
+pub fn IMFMediaType::add_ref(Self) -> UInt32
+pub fn IMFMediaType::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFMediaType::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::cast_as(Self) -> T?
+#deprecated
+pub fn IMFMediaType::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFMediaType::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFMediaType::compare(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IMFMediaType::compare_checked(Self, IMFAttributes, Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::compare_item(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::compare_item_checked(Self, UInt64, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::copy_all_items(Self, UInt64) -> Int32
+pub fn IMFMediaType::copy_all_items_checked(Self, IMFAttributes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::delete_all_items(Self) -> Int32
+pub fn IMFMediaType::delete_all_items_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::delete_item(Self, UInt64) -> Int32
+pub fn IMFMediaType::delete_item_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::free_representation(Self, Bytes, UInt64) -> Int32
+pub fn IMFMediaType::free_representation_checked(Self, Bytes, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFMediaType::from_raw(UInt64) -> Self?
+pub fn IMFMediaType::get_allocated_blob(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_allocated_blob_checked(Self, UInt64, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_allocated_string(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_allocated_string_checked(Self, UInt64, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_blob(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IMFMediaType::get_blob_checked(Self, UInt64, UInt64, UInt32, pcb_blob_size? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_blob_size(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_blob_size_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_count(Self, UInt64) -> Int32
+pub fn IMFMediaType::get_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_double(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_double_checked(Self, UInt64) -> Double raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_guid(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_guid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_item(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_item_by_index(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_item_by_index_checked(Self, UInt32, UInt64, p_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_item_checked(Self, UInt64, p_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_item_type(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_item_type_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_major_type(Self, UInt64) -> Int32
+pub fn IMFMediaType::get_major_type_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_representation(Self, Bytes, UInt64) -> Int32
+pub fn IMFMediaType::get_representation_checked(Self, Bytes) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_string(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IMFMediaType::get_string_checked(Self, UInt64, UInt64, UInt32, pcch_length? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_string_length(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_string_length_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_uint32(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_uint32_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_uint64(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_uint64_checked(Self, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_unknown(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::get_unknown_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::iid() -> @Win32Runtime.Guid
+pub fn IMFMediaType::is_compressed_format(Self, UInt64) -> Int32
+pub fn IMFMediaType::is_compressed_format_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::is_equal(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::is_equal_checked(Self, Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::lock_store(Self) -> Int32
+pub fn IMFMediaType::lock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFMediaType::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::raw_ptr(Self) -> UInt64
+pub fn IMFMediaType::release(Self) -> UInt32
+pub fn IMFMediaType::set_blob(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IMFMediaType::set_blob_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_double(Self, UInt64, Double) -> Int32
+pub fn IMFMediaType::set_double_checked(Self, UInt64, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_guid(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::set_guid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_item(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::set_item_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_string(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::set_string_checked(Self, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_uint32(Self, UInt64, UInt32) -> Int32
+pub fn IMFMediaType::set_uint32_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_uint64(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::set_uint64_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::set_unknown(Self, UInt64, UInt64) -> Int32
+pub fn IMFMediaType::set_unknown_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFMediaType::to_imf_attributes(Self) -> IMFAttributes
+pub fn IMFMediaType::unlock_store(Self) -> Int32
+pub fn IMFMediaType::unlock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFMediaType
+pub impl @Win32Runtime.ComInterface for IMFMediaType
+pub impl @Win32Runtime.IsComInterface for IMFMediaType
+
+pub struct IMFSample(@Win32Runtime.ComPtr)
+pub fn IMFSample::add_buffer(Self, UInt64) -> Int32
+pub fn IMFSample::add_buffer_checked(Self, IMFMediaBuffer) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::add_ref(Self) -> UInt32
+pub fn IMFSample::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFSample::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSample::cast_as(Self) -> T?
+#deprecated
+pub fn IMFSample::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFSample::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFSample::compare(Self, UInt64, Int32, UInt64) -> Int32
+pub fn IMFSample::compare_checked(Self, IMFAttributes, Int32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFSample::compare_item(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFSample::compare_item_checked(Self, UInt64, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFSample::convert_to_contiguous_buffer(Self, UInt64) -> Int32
+pub fn IMFSample::convert_to_contiguous_buffer_checked(Self) -> IMFMediaBuffer raise @Win32Runtime.Win32Failure
+pub fn IMFSample::copy_all_items(Self, UInt64) -> Int32
+pub fn IMFSample::copy_all_items_checked(Self, IMFAttributes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::copy_to_buffer(Self, UInt64) -> Int32
+pub fn IMFSample::copy_to_buffer_checked(Self, IMFMediaBuffer) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::delete_all_items(Self) -> Int32
+pub fn IMFSample::delete_all_items_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::delete_item(Self, UInt64) -> Int32
+pub fn IMFSample::delete_item_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFSample::from_raw(UInt64) -> Self?
+pub fn IMFSample::get_allocated_blob(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_allocated_blob_checked(Self, UInt64, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_allocated_string(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_allocated_string_checked(Self, UInt64, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_blob(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IMFSample::get_blob_checked(Self, UInt64, UInt64, UInt32, pcb_blob_size? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_blob_size(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_blob_size_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_buffer_by_index(Self, UInt32, UInt64) -> Int32
+pub fn IMFSample::get_buffer_by_index_checked(Self, UInt32) -> IMFMediaBuffer raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_buffer_count(Self, UInt64) -> Int32
+pub fn IMFSample::get_buffer_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_count(Self, UInt64) -> Int32
+pub fn IMFSample::get_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_double(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_double_checked(Self, UInt64) -> Double raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_guid(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_guid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_item(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_item_by_index(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_item_by_index_checked(Self, UInt32, UInt64, p_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_item_checked(Self, UInt64, p_value? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_item_type(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_item_type_checked(Self, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_sample_duration(Self, UInt64) -> Int32
+pub fn IMFSample::get_sample_duration_checked(Self) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_sample_flags(Self, UInt64) -> Int32
+pub fn IMFSample::get_sample_flags_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_sample_time(Self, UInt64) -> Int32
+pub fn IMFSample::get_sample_time_checked(Self) -> Int64 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_string(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
+pub fn IMFSample::get_string_checked(Self, UInt64, UInt64, UInt32, pcch_length? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_string_length(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_string_length_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_total_length(Self, UInt64) -> Int32
+pub fn IMFSample::get_total_length_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_uint32(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_uint32_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_uint64(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_uint64_checked(Self, UInt64) -> UInt64 raise @Win32Runtime.Win32Failure
+pub fn IMFSample::get_unknown(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFSample::get_unknown_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFSample::iid() -> @Win32Runtime.Guid
+pub fn IMFSample::lock_store(Self) -> Int32
+pub fn IMFSample::lock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSample::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFSample::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFSample::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::raw_ptr(Self) -> UInt64
+pub fn IMFSample::release(Self) -> UInt32
+pub fn IMFSample::remove_all_buffers(Self) -> Int32
+pub fn IMFSample::remove_all_buffers_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::remove_buffer_by_index(Self, UInt32) -> Int32
+pub fn IMFSample::remove_buffer_by_index_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_blob(Self, UInt64, UInt64, UInt32) -> Int32
+pub fn IMFSample::set_blob_checked(Self, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_double(Self, UInt64, Double) -> Int32
+pub fn IMFSample::set_double_checked(Self, UInt64, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_guid(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::set_guid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_item(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::set_item_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_sample_duration(Self, Int64) -> Int32
+pub fn IMFSample::set_sample_duration_checked(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_sample_flags(Self, UInt32) -> Int32
+pub fn IMFSample::set_sample_flags_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_sample_time(Self, Int64) -> Int32
+pub fn IMFSample::set_sample_time_checked(Self, Int64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_string(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::set_string_checked(Self, UInt64, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_uint32(Self, UInt64, UInt32) -> Int32
+pub fn IMFSample::set_uint32_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_uint64(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::set_uint64_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::set_unknown(Self, UInt64, UInt64) -> Int32
+pub fn IMFSample::set_unknown_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSample::tap(Self, (Self) -> Unit) -> Self
+pub fn IMFSample::to_imf_attributes(Self) -> IMFAttributes
+pub fn IMFSample::unlock_store(Self) -> Int32
+pub fn IMFSample::unlock_store_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMFSample
+pub impl @Win32Runtime.ComInterface for IMFSample
+pub impl @Win32Runtime.IsComInterface for IMFSample
+
+pub struct IMFSourceReader(@Win32Runtime.ComPtr)
+pub fn IMFSourceReader::add_ref(Self) -> UInt32
+pub fn IMFSourceReader::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IMFSourceReader::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::cast_as(Self) -> T?
+#deprecated
+pub fn IMFSourceReader::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMFSourceReader::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMFSourceReader::flush(Self, UInt32) -> Int32
+pub fn IMFSourceReader::flush_checked(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMFSourceReader::from_raw(UInt64) -> Self?
+pub fn IMFSourceReader::get_current_media_type(Self, UInt32, UInt64) -> Int32
+pub fn IMFSourceReader::get_current_media_type_checked(Self, UInt32) -> IMFMediaType raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::get_native_media_type(Self, UInt32, UInt32, UInt64) -> Int32
+pub fn IMFSourceReader::get_native_media_type_checked(Self, UInt32, UInt32) -> IMFMediaType raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::get_presentation_attribute(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFSourceReader::get_presentation_attribute_checked(Self, UInt32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::get_service_for_stream(Self, UInt32, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFSourceReader::get_service_for_stream_checked(Self, UInt32, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::get_stream_selection(Self, UInt32, UInt64) -> Int32
+pub fn IMFSourceReader::get_stream_selection_checked(Self, UInt32) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::iid() -> @Win32Runtime.Guid
+pub fn IMFSourceReader::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMFSourceReader::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IMFSourceReader::raw_ptr(Self) -> UInt64
+pub fn IMFSourceReader::read_sample(Self, UInt32, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IMFSourceReader::read_sample_checked(Self, UInt32, UInt32, pdw_actual_stream_index? : UInt64, pdw_stream_flags? : UInt64, pll_timestamp? : UInt64) -> IMFSample raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::release(Self) -> UInt32
+pub fn IMFSourceReader::set_current_media_type(Self, UInt32, UInt64, UInt64) -> Int32
+pub fn IMFSourceReader::set_current_media_type_checked(Self, UInt32, UInt64, IMFMediaType) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::set_current_position(Self, UInt64, UInt64) -> Int32
+pub fn IMFSourceReader::set_current_position_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::set_stream_selection(Self, UInt32, Int32) -> Int32
+pub fn IMFSourceReader::set_stream_selection_checked(Self, UInt32, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMFSourceReader::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMFSourceReader
+pub impl @Win32Runtime.ComInterface for IMFSourceReader
+pub impl @Win32Runtime.IsComInterface for IMFSourceReader
+
+// Type aliases
+
+// Traits

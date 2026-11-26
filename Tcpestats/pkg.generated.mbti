@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Tcpestats"
+
+// Values
+pub const TcpBoolOptDisabled : Int32 = 0
+
+pub const TcpBoolOptEnabled : Int32 = 1
+
+pub const TcpBoolOptUnchanged : Int32 = -1
+
+pub const TcpConnectionEstatsBandwidth : Int32 = 7
+
+pub const TcpConnectionEstatsData : Int32 = 1
+
+pub const TcpConnectionEstatsFineRtt : Int32 = 8
+
+pub const TcpConnectionEstatsMaximum : Int32 = 9
+
+pub const TcpConnectionEstatsObsRec : Int32 = 6
+
+pub const TcpConnectionEstatsPath : Int32 = 3
+
+pub const TcpConnectionEstatsRec : Int32 = 5
+
+pub const TcpConnectionEstatsSendBuff : Int32 = 4
+
+pub const TcpConnectionEstatsSndCong : Int32 = 2
+
+pub const TcpConnectionEstatsSynOpts : Int32 = 0
+
+pub const TcpErrorAboveDataWindow : Int32 = 2
+
+pub const TcpErrorBelowDataWindow : Int32 = 1
+
+pub const TcpErrorDataChecksumError : Int32 = 7
+
+pub const TcpErrorDataLengthError : Int32 = 8
+
+pub const TcpErrorNone : Int32 = 0
+
+pub const WIN32_PACKAGE : String = "Tcpestats"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

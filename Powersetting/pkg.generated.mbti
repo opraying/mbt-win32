@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Powersetting"
+
+// Values
+pub const WIN32_PACKAGE : String = "Powersetting"
+
+pub fn try_power_get_active_scheme(UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_power_read_ac_value(UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_power_read_ac_value_index(UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_power_read_dc_value(UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_power_read_dc_value_index(UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_power_read_friendly_name(UInt64, UInt64, UInt64, UInt64, UInt64, Bytes) -> Result[Unit, UInt32]
+
+pub fn try_power_set_active_scheme(UInt64, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_power_setting_access_check(Int32, UInt64) -> Result[Unit, UInt32]
+
+pub fn try_power_write_ac_value_index(UInt64, Bytes, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_power_write_dc_value_index(UInt64, Bytes, UInt64, UInt64, UInt32) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Webservices"
+
+// Values
+pub const OFF_WS_ERROR_PROPERTY_id : Int32 = 0
+
+pub const OFF_WS_ERROR_PROPERTY_value : Int32 = 8
+
+pub const OFF_WS_ERROR_PROPERTY_valueSize : Int32 = 16
+
+pub const OFF_WS_HEAP_PROPERTY_id : Int32 = 0
+
+pub const OFF_WS_HEAP_PROPERTY_value : Int32 = 8
+
+pub const OFF_WS_HEAP_PROPERTY_valueSize : Int32 = 16
+
+pub const OFF_WS_XML_READER_PROPERTY_id : Int32 = 0
+
+pub const OFF_WS_XML_READER_PROPERTY_value : Int32 = 8
+
+pub const OFF_WS_XML_READER_PROPERTY_valueSize : Int32 = 16
+
+pub const OFF_WS_XML_WRITER_PROPERTY_id : Int32 = 0
+
+pub const OFF_WS_XML_WRITER_PROPERTY_value : Int32 = 8
+
+pub const OFF_WS_XML_WRITER_PROPERTY_valueSize : Int32 = 16
+
+pub const SIZEOF_WS_ERROR_PROPERTY : Int32 = 24
+
+pub const SIZEOF_WS_HEAP_PROPERTY : Int32 = 24
+
+pub const SIZEOF_WS_XML_READER_PROPERTY : Int32 = 24
+
+pub const SIZEOF_WS_XML_WRITER_PROPERTY : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Webservices"
+
+pub fn copy_error(Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn create_error(UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn create_heap(UInt64, UInt64, UInt64, UInt32, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn create_reader(UInt64, UInt32, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn create_writer(UInt64, UInt32, Bytes, UInt64) -> Result[Unit, Int32]
+
+pub fn free_channel(Bytes) -> Unit
+
+pub fn free_error(Bytes) -> Unit
+
+pub fn free_heap(Bytes) -> Unit
+
+pub fn free_listener(Bytes) -> Unit
+
+pub fn free_message(Bytes) -> Unit
+
+pub fn free_metadata(Bytes) -> Unit
+
+pub fn free_reader(Bytes) -> Unit
+
+pub fn free_service_host(Bytes) -> Unit
+
+pub fn free_service_proxy(Bytes) -> Unit
+
+pub fn free_writer(Bytes) -> Unit
+
+pub fn reset_error(Bytes) -> Result[Unit, Int32]
+
+pub fn reset_heap(Bytes, UInt64) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

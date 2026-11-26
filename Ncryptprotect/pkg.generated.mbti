@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Ncryptprotect"
+
+// Values
+pub const OFF_NCRYPT_ALLOC_PARA_cbSize : Int32 = 0
+
+pub const OFF_NCRYPT_ALLOC_PARA_pfnAlloc : Int32 = 8
+
+pub const OFF_NCRYPT_ALLOC_PARA_pfnFree : Int32 = 16
+
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pfnStreamOutput : Int32 = 0
+
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_EX_pvCallbackCtxt : Int32 = 8
+
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_pfnStreamOutput : Int32 = 0
+
+pub const OFF_NCRYPT_PROTECT_STREAM_INFO_pvCallbackCtxt : Int32 = 8
+
+pub const SIZEOF_NCRYPT_ALLOC_PARA : Int32 = 24
+
+pub const SIZEOF_NCRYPT_PROTECT_STREAM_INFO : Int32 = 16
+
+pub const SIZEOF_NCRYPT_PROTECT_STREAM_INFO_EX : Int32 = 16
+
+pub const WIN32_PACKAGE : String = "Ncryptprotect"
+
+pub fn try_n_crypt_close_protection_descriptor(UInt64) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_create_protection_descriptor(Bytes, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_get_protection_descriptor_info(UInt64, UInt64, UInt32, Bytes) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_protect_secret(UInt64, UInt32, UInt64, UInt32, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_query_protection_descriptor_name(Bytes, Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_register_protection_descriptor_name(Bytes, Bytes, UInt32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_stream_close(UInt64) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_stream_open_to_protect(UInt64, UInt32, UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_stream_open_to_unprotect(Bytes, UInt32, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_stream_open_to_unprotect_ex(Bytes, UInt32, UInt64, Bytes) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_stream_update(UInt64, UInt64, UInt64, Int32) -> Result[Unit, Int32]
+
+pub fn try_n_crypt_unprotect_secret(UInt64, UInt32, UInt64, UInt32, UInt64, UInt64, Bytes, Bytes) -> Result[Unit, Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

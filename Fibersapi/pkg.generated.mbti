@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Fibersapi"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const WIN32_PACKAGE : String = "Fibersapi"
+
+pub fn convert_fiber_to_thread() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn delete(UInt64) -> Unit
+
+pub fn switch_to(UInt64) -> Unit
+
+pub fn thread_is_fiber() -> Bool
+
+#deprecated
+pub fn try_convert_fiber_to_thread() -> Result[Unit, UInt32]
+
+pub fn try_convert_thread_to_fiber(UInt64) -> Result[UInt64, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Slpublic"
+
+// Values
+pub const OFF_SL_ACTIVATION_INFO_HEADER_cbSize : Int32 = 0
+
+pub const OFF_SL_ACTIVATION_INFO_HEADER_type : Int32 = 4
+
+pub const OFF_SL_LICENSING_STATUS_SkuId : Int32 = 0
+
+pub const OFF_SL_LICENSING_STATUS_dwGraceTime : Int32 = 20
+
+pub const OFF_SL_LICENSING_STATUS_dwTotalGraceDays : Int32 = 24
+
+pub const OFF_SL_LICENSING_STATUS_eStatus : Int32 = 16
+
+pub const OFF_SL_LICENSING_STATUS_hrReason : Int32 = 28
+
+pub const OFF_SL_LICENSING_STATUS_qwValidityExpiration : Int32 = 32
+
+pub const OFF_SL_NONGENUINE_UI_OPTIONS_cbSize : Int32 = 0
+
+pub const OFF_SL_NONGENUINE_UI_OPTIONS_hResultUI : Int32 = 16
+
+pub const OFF_SL_NONGENUINE_UI_OPTIONS_pComponentId : Int32 = 8
+
+pub const SIZEOF_SL_ACTIVATION_INFO_HEADER : Int32 = 8
+
+pub const SIZEOF_SL_LICENSING_STATUS : Int32 = 40
+
+pub const SIZEOF_SL_NONGENUINE_UI_OPTIONS : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Slpublic"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

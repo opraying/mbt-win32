@@ -1,0 +1,125 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Ktmw32"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
+
+pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
+
+pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
+
+pub const WIN32_PACKAGE : String = "Ktmw32"
+
+pub fn commit_complete(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn commit_enlistment(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn commit_transaction(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn commit_transaction_async(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn create_transaction(UInt32, UInt32, UInt32, transaction_attributes? : UInt64, uow? : UInt64, isolation_flags? : UInt32, description? : String) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn create_transaction_manager(UInt64, String, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn get_transaction_id(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn get_transaction_manager_id(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn open_transaction(UInt32, Bytes) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn open_transaction_manager(String, UInt32, UInt32) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure
+
+pub fn prepare_complete(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn prepare_enlistment(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn recover_enlistment(@Win32Runtime.OwnedHandle, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn recover_resource_manager(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn recover_transaction_manager(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn rollback_complete(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn rollback_enlistment(@Win32Runtime.OwnedHandle, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn rollback_transaction(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn rollback_transaction_async(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn set_transaction_information(@Win32Runtime.OwnedHandle, UInt32, UInt32, isolation_flags? : UInt32, description? : String) -> Unit raise @Win32Runtime.Win32Failure
+
+#deprecated
+pub fn try_commit_complete(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_commit_enlistment(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_commit_transaction(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_commit_transaction_async(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_create_transaction(UInt64, UInt64, UInt32, UInt32, UInt32, UInt32, UInt64) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_create_transaction_manager(UInt64, UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_get_transaction_id(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_get_transaction_manager_id(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_open_transaction(UInt32, Bytes) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_open_transaction_manager(UInt64, UInt32, UInt32) -> Result[UInt64, UInt32]
+
+#deprecated
+pub fn try_prepare_complete(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_prepare_enlistment(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_recover_enlistment(UInt64, UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_recover_resource_manager(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_recover_transaction_manager(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_rollback_complete(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_rollback_enlistment(UInt64, Bytes) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_rollback_transaction(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_rollback_transaction_async(UInt64) -> Result[Unit, UInt32]
+
+#deprecated
+pub fn try_set_transaction_information(UInt64, UInt32, UInt32, UInt32, UInt64) -> Result[Unit, UInt32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

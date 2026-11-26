@@ -1,0 +1,130 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Threadpoolapiset"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 1
+
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 1
+
+pub const BITLEN_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 30
+
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 0
+
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 1
+
+pub const BITOFF_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 2
+
+pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
+
+pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_ActivationContext : Int32 = 40
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_CallbackPriority : Int32 = 60
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroup : Int32 = 16
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_CleanupGroupCancelCallback : Int32 = 24
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_FinalizationCallback : Int32 = 48
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Flags : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_LongFunction : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Persistent : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Pool : Int32 = 8
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Private : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_RaceDll : Int32 = 32
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Size : Int32 = 64
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_Version : Int32 = 0
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_s : Int32 = 56
+
+pub const OFF_TP_CALLBACK_ENVIRON_V3_u : Int32 = 56
+
+pub const SIZEOF_FILETIME : Int32 = 8
+
+pub const SIZEOF_TP_CALLBACK_ENVIRON_V3 : Int32 = 72
+
+pub const WIN32_PACKAGE : String = "Threadpoolapiset"
+
+pub fn live_threadpool_callbacks() -> Int32
+
+pub fn set_threadpool_thread_minimum(UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn submit_work(() -> Unit) -> ThreadpoolWork raise @Win32Runtime.Win32Failure
+
+pub fn try_cancel_threadpool_io(UInt64) -> Unit
+
+pub fn try_close_threadpool(UInt64) -> Unit
+
+pub fn try_close_threadpool_cleanup_group(UInt64) -> Unit
+
+pub fn try_close_threadpool_cleanup_group_members(UInt64, Int32, UInt64) -> Unit
+
+pub fn try_close_threadpool_io(UInt64) -> Unit
+
+pub fn try_close_threadpool_timer(UInt64) -> Unit
+
+pub fn try_close_threadpool_wait(UInt64) -> Unit
+
+pub fn try_close_threadpool_work(UInt64) -> Unit
+
+pub fn try_create_threadpool(UInt64) -> Result[UInt64, UInt32]
+
+pub fn try_create_threadpool_cleanup_group() -> Result[UInt64, UInt32]
+
+pub fn try_is_threadpool_timer_set(UInt64) -> Result[Unit, UInt32]
+
+pub fn try_set_threadpool_thread_maximum(UInt64, UInt32) -> Unit
+
+#deprecated
+pub fn try_set_threadpool_thread_minimum(UInt64, UInt32) -> Result[Unit, UInt32]
+
+pub fn try_start_threadpool_io(UInt64) -> Unit
+
+pub fn try_submit_threadpool_work(UInt64) -> Unit
+
+pub fn try_wait_for_threadpool_io_callbacks(UInt64, Int32) -> Unit
+
+pub fn try_wait_for_threadpool_timer_callbacks(UInt64, Int32) -> Unit
+
+pub fn try_wait_for_threadpool_wait_callbacks(UInt64, Int32) -> Unit
+
+pub fn try_wait_for_threadpool_work_callbacks(UInt64, Int32) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct ThreadpoolTimer {
+  slot : UInt64
+  ptr : @ref.Ref[UInt64]
+}
+pub fn ThreadpoolTimer::close(Self) -> Unit
+pub fn ThreadpoolTimer::new(() -> Unit, UInt32, UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn ThreadpoolTimer::reset(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub struct ThreadpoolWork {
+  slot : UInt64
+  ptr : @ref.Ref[UInt64]
+}
+pub fn ThreadpoolWork::close(Self) -> Unit
+pub fn ThreadpoolWork::new(() -> Unit) -> Self raise @Win32Runtime.Win32Failure
+pub fn ThreadpoolWork::submit(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ThreadpoolWork::wait(Self, cancel_pending? : Bool) -> Unit
+
+// Type aliases
+pub type ThreadpoolCallback = () -> Unit
+
+// Traits

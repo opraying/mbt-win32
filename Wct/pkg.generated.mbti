@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Wct"
+
+// Values
+pub const ELEM_SIZE_WAITCHAIN_NODE_INFO_ObjectName : Int32 = 2
+
+pub const LEN_WAITCHAIN_NODE_INFO_ObjectName : Int32 = 128
+
+pub const OFF_WAITCHAIN_NODE_INFO_Alertable : Int32 = 272
+
+pub const OFF_WAITCHAIN_NODE_INFO_Anonymous : Int32 = 8
+
+pub const OFF_WAITCHAIN_NODE_INFO_ContextSwitches : Int32 = 20
+
+pub const OFF_WAITCHAIN_NODE_INFO_LockObject : Int32 = 8
+
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectName : Int32 = 8
+
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectStatus : Int32 = 4
+
+pub const OFF_WAITCHAIN_NODE_INFO_ObjectType : Int32 = 0
+
+pub const OFF_WAITCHAIN_NODE_INFO_ProcessId : Int32 = 8
+
+pub const OFF_WAITCHAIN_NODE_INFO_ThreadId : Int32 = 12
+
+pub const OFF_WAITCHAIN_NODE_INFO_ThreadObject : Int32 = 8
+
+pub const OFF_WAITCHAIN_NODE_INFO_Timeout : Int32 = 264
+
+pub const OFF_WAITCHAIN_NODE_INFO_WaitTime : Int32 = 16
+
+pub const SIZEOF_WAITCHAIN_NODE_INFO : Int32 = 280
+
+pub const WIN32_PACKAGE : String = "Wct"
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
