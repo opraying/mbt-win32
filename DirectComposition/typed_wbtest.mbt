@@ -37,9 +37,9 @@ fn check_dcomp_create_factory_as() -> Unit raise {
 fn check_dcomp_create_factory_as() -> Unit raise {
   // In non-interactive SSH sessions without a DWM desktop or DXGI device,
   // DCompositionCreateDevice(0) may return E_ACCESSDENIED (0x80070005) or E_INVALIDARG (0x80070057).
-  let d0 : Result[IDCompositionDevice, @Win32Runtime.Win32Failure] = try {
-    Ok(create_factory_as())
-  } catch {
+  let d0 : Result[IDCompositionDevice, @Win32Runtime.Win32Failure] = Ok(
+    create_factory_as(),
+  ) catch {
     e => Err(e)
   }
   match d0 {
@@ -50,11 +50,13 @@ fn check_dcomp_create_factory_as() -> Unit raise {
     Err(@Win32Runtime.HResultError(-2147024891))
     | Err(@Win32Runtime.HResultError(-2147024809)) => ()
     Err(e) =>
-      abort("DirectComposition::create_factory_as[IDCompositionDevice] failed: \{e}")
+      abort(
+        "DirectComposition::create_factory_as[IDCompositionDevice] failed: \{e}",
+      )
   }
-  let d2 : Result[IDCompositionDesktopDevice, @Win32Runtime.Win32Failure] = try {
-    Ok(create_device2_as())
-  } catch {
+  let d2 : Result[IDCompositionDesktopDevice, @Win32Runtime.Win32Failure] = Ok(
+    create_device2_as(),
+  ) catch {
     e => Err(e)
   }
   match d2 {

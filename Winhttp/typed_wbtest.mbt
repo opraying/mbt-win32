@@ -3,7 +3,7 @@ test "parse_raw_headers skips status line and trims" {
   let raw = "HTTP/1.1 200 OK\r\nContent-Length: 9\r\nX-Mbt:  yes \r\nFlag\r\n\r\n"
   let h = parse_raw_headers(raw)
   assert_eq(h, [("Content-Length", "9"), ("X-Mbt", "yes"), ("Flag", "")])
-  let resp = { status: 200, headers: h, body: b"" }
+  let resp = { status: 200, headers: h, body: b"", }
   assert_eq(resp.header("x-mbt"), Some("yes"))
   assert_eq(resp.header("CONTENT-length"), Some("9"))
   assert_eq(resp.header("missing"), None)
@@ -11,7 +11,10 @@ test "parse_raw_headers skips status line and trims" {
 
 ///|
 test "format_header_block" {
-  assert_eq(format_header_block([("A", "1"), ("B", "x y")]), "A: 1\r\nB: x y\r\n")
+  assert_eq(
+    format_header_block([("A", "1"), ("B", "x y")]),
+    "A: 1\r\nB: x y\r\n",
+  )
   assert_eq(format_header_block([]), "")
 }
 
@@ -106,8 +109,14 @@ test "http_request_bytes contract" {
 
 ///|
 test "WebSocket URL rewriting, close code 1005->1000, and 123B UTF-8 reason truncation" {
-  assert_eq(rewrite_ws_url("ws://localhost:8080/chat"), "http://localhost:8080/chat")
-  assert_eq(rewrite_ws_url("WSS://example.com/ws?a=1"), "https://example.com/ws?a=1")
+  assert_eq(
+    rewrite_ws_url("ws://localhost:8080/chat"),
+    "http://localhost:8080/chat",
+  )
+  assert_eq(
+    rewrite_ws_url("WSS://example.com/ws?a=1"),
+    "https://example.com/ws?a=1",
+  )
   let bad = try {
     ignore(rewrite_ws_url("https://example.com/ws"))
     false
@@ -137,16 +146,19 @@ test "WebSocket URL rewriting, close code 1005->1000, and 123B UTF-8 reason trun
   assert_eq(trunc_offset.length(), 121)
 
   // Subprotocol header preparation & negotiation validation
-  let (h1, exp1) = prepare_ws_headers(
-    [" chat ", "", "superchat"],
-    [("X-Custom", "1"), ("Sec-WebSocket-Protocol", "ignored")],
-  )
+  let (h1, exp1) = prepare_ws_headers([" chat ", "", "superchat"], [
+    ("X-Custom", "1"),
+    ("Sec-WebSocket-Protocol", "ignored"),
+  ])
   assert_eq(exp1, ["chat", "superchat"])
+  assert_eq(h1, [
+    ("X-Custom", "1"),
+    ("Sec-WebSocket-Protocol", "chat, superchat"),
+  ])
   assert_eq(
-    h1,
-    [("X-Custom", "1"), ("Sec-WebSocket-Protocol", "chat, superchat")],
+    validate_negotiated_protocol(exp1, Some("superchat")),
+    Some("superchat"),
   )
-  assert_eq(validate_negotiated_protocol(exp1, Some("superchat")), Some("superchat"))
   let missing_proto = try {
     ignore(validate_negotiated_protocol(exp1, None))
     false
@@ -180,9 +192,20 @@ test "Winhttp streaming HTTP & WebSocket host stubs raise RequiresWindows" {
     }
     assert_true(ok)
   }
-  check_req(() => ignore(open_http_stream("https://example.com/events", receive_timeout_ms=0)))
-  check_req(() => ignore(open_http_stream("https://example.com/events", receive_timeout_ms=86400000)))
-  check_req(() => ignore(connect_websocket("wss://example.com/ws", protocols=["v1"])))
+  check_req(() => {
+    ignore(open_http_stream("https://example.com/events", receive_timeout_ms=0))
+  })
+  check_req(() => {
+    ignore(
+      open_http_stream(
+        "https://example.com/events",
+        receive_timeout_ms=86400000,
+      ),
+    )
+  })
+  check_req(() => {
+    ignore(connect_websocket("wss://example.com/ws", protocols=["v1"]))
+  })
 }
 
 ///|

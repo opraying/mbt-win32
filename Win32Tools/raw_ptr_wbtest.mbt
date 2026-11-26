@@ -61,7 +61,10 @@ test "parse_config reads [raw_ptr], [raw_ptr_types], [struct_layouts], [struct_c
     #|
   let cfg = parse_config(toml)
   assert_eq(cfg.raw_ptr.get("CertGetNameStringW"), Some(["pCertContext"]))
-  assert_eq(cfg.raw_ptr.get("CertGetCertificateContextProperty"), Some(["pcbData"]))
+  assert_eq(
+    cfg.raw_ptr.get("CertGetCertificateContextProperty"),
+    Some(["pcbData"]),
+  )
   assert_eq(cfg.raw_ptr_types, ["CERT_CONTEXT"])
   assert_eq(cfg.struct_layouts, ["CERT_INFO"])
   assert_eq(cfg.struct_closure_depth, 2)
@@ -139,8 +142,16 @@ test "raw_ptr_unknown reports typos, non-pointer params and unused types" {
 test "offset_scope / layouts widen SIZEOF_/OFF_ scope beyond signatures" {
   let ir = raw_ptr_test_ir()
   ir.struct_sizes.set("CERT_INFO", 208)
-  ir.struct_offsets.push({ struct_name: "CERT_INFO", field_name: "NotBefore", offset: 64 })
-  ir.struct_offsets.push({ struct_name: "CERT_CONTEXT", field_name: "pCertInfo", offset: 24 })
+  ir.struct_offsets.push({
+    struct_name: "CERT_INFO",
+    field_name: "NotBefore",
+    offset: 64,
+  })
+  ir.struct_offsets.push({
+    struct_name: "CERT_CONTEXT",
+    field_name: "pCertInfo",
+    offset: 24,
+  })
   let plain = emit_mbt(ir, "Wincrypt")
   assert_true(plain.contains("OFF_CERT_CONTEXT_pCertInfo : Int = 24"))
   assert_true(!plain.contains("CERT_INFO_NotBefore"))
@@ -171,7 +182,9 @@ test "winmd [struct_closure] reaches CERT_INFO through CERT_CONTEXT.pCertInfo" {
   assert_eq(find_offset(d1, "CERT_PUBLIC_KEY_INFO", "PublicKey"), None)
   let d2 = UnitIr::from_hir_bytes(winmd_ir_wir(winmd, allow, closure_depth=2)).unwrap()
   assert_true(find_offset(d2, "CERT_PUBLIC_KEY_INFO", "PublicKey") is Some(_))
-  assert_true(find_offset(d2, "CRYPT_ALGORITHM_IDENTIFIER", "pszObjId") is Some(0))
+  assert_true(
+    find_offset(d2, "CRYPT_ALGORITHM_IDENTIFIER", "pszObjId") is Some(0),
+  )
   // Explicit roots without closure.
   let named = UnitIr::from_hir_bytes(
     winmd_ir_wir(winmd, allow, layouts=["CERT_INFO"]),

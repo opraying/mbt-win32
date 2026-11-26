@@ -1,9 +1,12 @@
+///|
 #borrow(out)
 extern "C" fn spike_fill_four(out : Bytes) -> Unit = "spike_fill_four"
 
+///|
 #borrow(src)
 extern "C" fn spike_wide_len(src : Bytes) -> Int32 = "spike_wide_len"
 
+///|
 fn main {
   // out-struct: Bytes is uint8_t*, 16 bytes == 4 x i32
   let out = Bytes::make(16, 0)

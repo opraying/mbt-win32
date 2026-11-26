@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Winreg sys bindings.
 /// `Reg*` returns `LSTATUS` (`ERROR_SUCCESS == 0`); Err carries that code.
-
 #cfg(platform="windows")
 fn result_from_lstatus(st : UInt32) -> Result[Unit, UInt32] {
   if st == 0U {
@@ -11,12 +10,14 @@ fn result_from_lstatus(st : UInt32) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `reg_close_key`")
 pub fn close_key(h_key : UInt64) -> Result[Unit, UInt32] {
   result_from_lstatus(reg_close_key_sys(h_key))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `reg_close_key`")
 pub fn close_key(h_key : UInt64) -> Result[Unit, UInt32] {
@@ -24,12 +25,13 @@ pub fn close_key(h_key : UInt64) -> Result[Unit, UInt32] {
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `reg_open_key_ex`")
 pub fn open_key_a(
   h_key : UInt64,
   sub_key_z : Bytes,
-  sam_desired : UInt,
+  sam_desired : UInt32,
 ) -> Result[UInt64, UInt32] {
   defer @Win32Runtime.keep_alive(sub_key_z)
   let out = Bytes::make(8, 0)
@@ -47,12 +49,13 @@ pub fn open_key_a(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `reg_open_key_ex`")
 pub fn open_key_a(
   h_key : UInt64,
   sub_key_z : Bytes,
-  sam_desired : UInt,
+  sam_desired : UInt32,
 ) -> Result[UInt64, UInt32] {
   ignore(h_key)
   ignore(sub_key_z)
@@ -60,18 +63,21 @@ pub fn open_key_a(
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `reg_flush_key`")
 pub fn flush_key(h_key : UInt64) -> Result[Unit, UInt32] {
   result_from_lstatus(reg_flush_key_sys(h_key))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `reg_flush_key`")
 pub fn flush_key(h_key : UInt64) -> Result[Unit, UInt32] {
   ignore(h_key)
   Ok(())
 }
+
 ///|
 /// Raise `Win32Failure::Win32ErrorCode(st)` when an `LSTATUS` is not `ERROR_SUCCESS`.
 pub fn check_lstatus(st : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
@@ -123,7 +129,7 @@ struct RegKey {
 ///|
 /// Take ownership of a raw `HKEY` (e.g. from the Sys `reg_open_key_ex_w`).
 pub fn RegKey::from_raw(raw : UInt64) -> RegKey {
-  { hkey: raw }
+  { hkey: raw, }
 }
 
 ///|
@@ -169,14 +175,14 @@ fn[T] reg_unsupported() -> T raise @Win32Runtime.Win32Failure {
 pub fn reg_open_key(
   parent : UInt64,
   sub_key : String,
-  access? : UInt32 = KEY_READ,
+  access~ : UInt32 = KEY_READ,
 ) -> RegKey raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(8, 0)
   let st = @Win32Runtime.with_wide_cstr(sub_key, p => {
     reg_open_key_ex_w(parent, p, 0U, access, out)
   })
   check_lstatus(st)
-  { hkey: @Win32Runtime.read_u64_le(out, 0) }
+  { hkey: @Win32Runtime.read_u64_le(out, 0), }
 }
 
 ///|
@@ -184,7 +190,7 @@ pub fn reg_open_key(
 pub fn reg_open_key(
   parent : UInt64,
   sub_key : String,
-  access? : UInt32 = KEY_READ,
+  access~ : UInt32 = KEY_READ,
 ) -> RegKey raise @Win32Runtime.Win32Failure {
   ignore(parent)
   ignore(sub_key)
@@ -199,7 +205,7 @@ pub fn reg_open_key(
 pub fn reg_create_key(
   parent : UInt64,
   sub_key : String,
-  access? : UInt32 = KEY_ALL_ACCESS,
+  access~ : UInt32 = KEY_ALL_ACCESS,
 ) -> RegKey raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(8, 0)
   let disposition = Bytes::make(4, 0)
@@ -218,7 +224,7 @@ pub fn reg_create_key(
     )
   })
   check_lstatus(st)
-  { hkey: @Win32Runtime.read_u64_le(out, 0) }
+  { hkey: @Win32Runtime.read_u64_le(out, 0), }
 }
 
 ///|
@@ -226,7 +232,7 @@ pub fn reg_create_key(
 pub fn reg_create_key(
   parent : UInt64,
   sub_key : String,
-  access? : UInt32 = KEY_ALL_ACCESS,
+  access~ : UInt32 = KEY_ALL_ACCESS,
 ) -> RegKey raise @Win32Runtime.Win32Failure {
   ignore(parent)
   ignore(sub_key)
@@ -533,7 +539,9 @@ pub fn reg_delete_value(
   key : RegKey,
   name : String,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let st = @Win32Runtime.with_wide_cstr(name, p => reg_delete_value_w(key.hkey, p))
+  let st = @Win32Runtime.with_wide_cstr(name, p => {
+    reg_delete_value_w(key.hkey, p)
+  })
   check_lstatus(st)
 }
 
@@ -555,7 +563,9 @@ pub fn reg_delete_key(
   parent : UInt64,
   sub_key : String,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let st = @Win32Runtime.with_wide_cstr(sub_key, p => reg_delete_key_w(parent, p))
+  let st = @Win32Runtime.with_wide_cstr(sub_key, p => {
+    reg_delete_key_w(parent, p)
+  })
   check_lstatus(st)
 }
 
@@ -577,10 +587,14 @@ pub fn reg_delete_tree(
   parent : UInt64,
   sub_key : String,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let st = @Win32Runtime.with_wide_cstr(sub_key, p => reg_delete_tree_w(parent, p))
+  let st = @Win32Runtime.with_wide_cstr(sub_key, p => {
+    reg_delete_tree_w(parent, p)
+  })
   check_lstatus(st)
   // RegDeleteTreeW(parent, sub) deletes the subkeys and values of sub; delete sub itself.
-  let st2 = @Win32Runtime.with_wide_cstr(sub_key, p => reg_delete_key_w(parent, p))
+  let st2 = @Win32Runtime.with_wide_cstr(sub_key, p => {
+    reg_delete_key_w(parent, p)
+  })
   if st2 != ERROR_FILE_NOT_FOUND {
     check_lstatus(st2)
   }
@@ -621,7 +635,7 @@ fn[T] with_hkcu_open_opt(
     return None
   }
   check_lstatus(st)
-  let key : RegKey = { hkey: @Win32Runtime.read_u64_le(out, 0) }
+  let key : RegKey = { hkey: @Win32Runtime.read_u64_le(out, 0), }
   errdefer (key.close() catch { _ => () })
   let res = f(key)
   key.close()
@@ -636,7 +650,8 @@ pub fn hkcu_get_string(
   subkey : String,
   name : String,
 ) -> String? raise @Win32Runtime.Win32Failure {
-  match with_hkcu_open_opt(subkey, KEY_READ, key => reg_get_string_opt(key, name)) {
+  match
+    with_hkcu_open_opt(subkey, KEY_READ, key => reg_get_string_opt(key, name)) {
     Some(v) => v
     None => None
   }
@@ -688,8 +703,9 @@ pub fn hkcu_set_string(
 pub fn hkcu_get_int(
   subkey : String,
   name : String,
-) -> Int? raise @Win32Runtime.Win32Failure {
-  match with_hkcu_open_opt(subkey, KEY_READ, key => reg_get_dword_opt(key, name)) {
+) -> Int32? raise @Win32Runtime.Win32Failure {
+  match
+    with_hkcu_open_opt(subkey, KEY_READ, key => reg_get_dword_opt(key, name)) {
     Some(Some(v)) => Some(v.reinterpret_as_int())
     _ => None
   }
@@ -700,7 +716,7 @@ pub fn hkcu_get_int(
 pub fn hkcu_get_int(
   subkey : String,
   name : String,
-) -> Int? raise @Win32Runtime.Win32Failure {
+) -> Int32? raise @Win32Runtime.Win32Failure {
   ignore(subkey)
   ignore(name)
   raise @Win32Runtime.requires_windows("Winreg.hkcu_get_int", 17763)
@@ -713,7 +729,7 @@ pub fn hkcu_get_int(
 pub fn hkcu_set_int(
   subkey : String,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let key = reg_create_key(HKEY_CURRENT_USER, subkey, access=KEY_WRITE)
   errdefer (key.close() catch { _ => () })
@@ -726,7 +742,7 @@ pub fn hkcu_set_int(
 pub fn hkcu_set_int(
   subkey : String,
   name : String,
-  value : Int,
+  value : Int32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(subkey)
   ignore(name)
@@ -742,7 +758,9 @@ pub fn hkcu_delete_value(
   subkey : String,
   name : String,
 ) -> Bool raise @Win32Runtime.Win32Failure {
-  let deleted = with_hkcu_open_opt(subkey, KEY_WRITE, fn(key) raise @Win32Runtime.Win32Failure {
+  let deleted = with_hkcu_open_opt(subkey, KEY_WRITE, fn(
+    key,
+  ) raise @Win32Runtime.Win32Failure {
     let st = @Win32Runtime.with_wide_cstr(name, p => {
       reg_delete_value_w(key.hkey, p)
     })

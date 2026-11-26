@@ -1,6 +1,5 @@
 ///|
 /// Typed helpers over Objbase sys bindings.
-
 #cfg(platform="windows")
 pub fn try_co_initialize() -> Result[Unit, Int32] {
   let hr = co_initialize(@Win32Runtime.null_ptr())
@@ -11,6 +10,7 @@ pub fn try_co_initialize() -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_co_initialize() -> Result[Unit, Int32] {
   Ok(())

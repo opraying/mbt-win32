@@ -1,13 +1,14 @@
 ///|
 /// Smoke for the W2 package wave: Fileapi / Processenv / Memoryapi /
 /// Debugapi / Stringapiset. Generate on any host; run on Windows + MSVC.
-
 #cfg(platform="windows")
 fn smoke() -> Unit {
   let ansi = @Fileapi.are_file_apis_ansi()
   println("AreFileApisANSI=\{ansi}")
 
-  let attrs = @Win32Runtime.with_cstr("C:\\", p => @Fileapi.get_file_attributes_a(p))
+  let attrs = @Win32Runtime.with_cstr("C:\\", p => {
+    @Fileapi.get_file_attributes_a(p)
+  })
   println("GetFileAttributesA(C:\\)=\{attrs}")
 
   let tmp = Bytes::make(520, 0)
@@ -16,7 +17,10 @@ fn smoke() -> Unit {
   println("GetTempPathA len=\{ntmp}")
 
   let cwd = Bytes::make(520, 0)
-  let ncwd = @Processenv.get_current_directory_a(260U, @Win32Runtime.bytes_ptr(cwd))
+  let ncwd = @Processenv.get_current_directory_a(
+    260U,
+    @Win32Runtime.bytes_ptr(cwd),
+  )
   @Win32Runtime.keep_alive(cwd)
   println("GetCurrentDirectoryA len=\{ncwd}")
 
@@ -28,7 +32,9 @@ fn smoke() -> Unit {
 
   let dbg = @Debugapi.is_debugger_present()
   println("IsDebuggerPresent=\{dbg}")
-  @Win32Runtime.with_cstr("mbt-win32 file_smoke", p => @Debugapi.output_debug_string_a(p))
+  @Win32Runtime.with_cstr("mbt-win32 file_smoke", p => {
+    @Debugapi.output_debug_string_a(p)
+  })
 
   // CP_ACP=0; fixed out buffer.
   let wide = Bytes::make(16, 0)
@@ -43,7 +49,9 @@ fn smoke() -> Unit {
     )
   })
   @Win32Runtime.keep_alive(wide)
-  println("MultiByteToWideChar wrote=\{wrote} decoded=\{@Win32Runtime.from_wide_cstr(wide)}")
+  println(
+    "MultiByteToWideChar wrote=\{wrote} decoded=\{@Win32Runtime.from_wide_cstr(wide)}",
+  )
   typed_file_roundtrip()
 }
 
@@ -52,7 +60,8 @@ fn smoke() -> Unit {
 /// String paths, `raise Win32Failure`, [Out] values returned.
 #cfg(platform="windows")
 fn typed_file_roundtrip() -> Unit {
-  let dir = @Fileapi.temp_path_string() + "mbt-typed-\{@Sysinfoapi.tick_ms()}-ü"
+  let dir = @Fileapi.temp_path_string() +
+    "mbt-typed-\{@Sysinfoapi.tick_ms()}-ü"
   let path = dir + "\\probe.bin"
   try {
     @Fileapi.create_directory(dir)
@@ -67,10 +76,20 @@ fn typed_file_roundtrip() -> Unit {
     let attrs = @Fileapi.get_file_attributes(path)
     @Fileapi.delete_file(path)
     // Failure path: the error carries GetLastError (ERROR_FILE_NOT_FOUND = 2).
-    let missing = @Fileapi.delete_file(path) catch { e => e.code() } noraise { _ => 0U }
+    let missing = try @Fileapi.delete_file(path) catch {
+      e => e.code()
+    } noraise {
+      _ => 0U
+    }
     @Fileapi.remove_directory(dir)
-    if pos != 4096L || size != 4096L || missing != 2U || avail == 0UL || total < avail {
-      abort("typed file roundtrip mismatch: pos=\{pos} size=\{size} missing=\{missing}")
+    if pos != 4096L ||
+      size != 4096L ||
+      missing != 2U ||
+      avail == 0UL ||
+      total < avail {
+      abort(
+        "typed file roundtrip mismatch: pos=\{pos} size=\{size} missing=\{missing}",
+      )
     }
     println(
       "typed file roundtrip ok: size=\{size} attrs=\{attrs} missing_err=\{missing} disk_total>0=\{total > 0UL}",
@@ -80,6 +99,7 @@ fn typed_file_roundtrip() -> Unit {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 fn smoke() -> Unit {
   println("file_smoke: generate on Mac; run on Windows (MSVC + vcvars64)")

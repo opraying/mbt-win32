@@ -5,10 +5,12 @@ import {
 }
 
 // Win32Runtime: requires_windows for the lazy bindings (#cfg windows only).
+
 warnings = "-unused_package"
 
 // lazy.generated.c: GetProcAddress bindings for exports newer than the
 // windows-target.toml floor (Win32Tools checks this wiring).
+
 options(
   "native-stub": [ "lazy.generated.c" ],
 )

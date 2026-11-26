@@ -49,9 +49,9 @@ pub fn sleep_ms(ms : UInt32) -> Unit {
 #derive(Eq)
 pub(all) enum WaitResult {
   /// `WAIT_OBJECT_0 + index` (`wait_all` / `wait_one`: index 0).
-  Signaled(Int)
+  Signaled(Int32)
   /// `WAIT_ABANDONED_0 + index`: owning thread exited holding the mutex.
-  Abandoned(Int)
+  Abandoned(Int32)
   /// `WAIT_TIMEOUT`.
   TimedOut
 }
@@ -60,7 +60,7 @@ pub(all) enum WaitResult {
 pub extend WaitResult with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for WaitResult with output(self, logger) {
+pub impl Show for WaitResult with fn output(self, logger) {
   match self {
     Signaled(i) => logger.write_string("Signaled(\{i})")
     Abandoned(i) => logger.write_string("Abandoned(\{i})")
@@ -73,7 +73,10 @@ pub extend WaitResult with Show::{output, to_string}
 
 ///|
 #cfg(platform="windows")
-fn decode_wait(r : UInt32, count : Int) -> WaitResult raise @Win32Runtime.Win32Failure {
+fn decode_wait(
+  r : UInt32,
+  count : Int32,
+) -> WaitResult raise @Win32Runtime.Win32Failure {
   let n = count.reinterpret_as_uint()
   if r < n {
     Signaled(r.reinterpret_as_int())
@@ -130,7 +133,11 @@ fn wait_many(
   let r = wait_for_multiple_objects(
     n.reinterpret_as_uint(),
     raw,
-    if all { 1 } else { 0 },
+    if all {
+      1
+    } else {
+      0
+    },
     timeout_ms,
   )
   decode_wait(r, n)
@@ -197,11 +204,19 @@ pub fn Event::new(
 ) -> Event raise @Win32Runtime.Win32Failure {
   let h = create_event_w(
     @Win32Runtime.null_ptr(),
-    if manual_reset { 1 } else { 0 },
-    if initial { 1 } else { 0 },
+    if manual_reset {
+      1
+    } else {
+      0
+    },
+    if initial {
+      1
+    } else {
+      0
+    },
     @Win32Runtime.null_ptr(),
   )
-  { handle: @Win32Runtime.OwnedHandle::from_raw_checked(h) }
+  { handle: @Win32Runtime.OwnedHandle::from_raw_checked(h), }
 }
 
 ///|
@@ -213,7 +228,7 @@ pub fn Event::new(
   ignore(manual_reset)
   ignore(initial)
   // Raises (handle 0 is invalid): no kernel events on the host.
-  { handle: @Win32Runtime.OwnedHandle::from_raw_checked(0UL) }
+  { handle: @Win32Runtime.OwnedHandle::from_raw_checked(0UL), }
 }
 
 ///|
@@ -268,6 +283,7 @@ pub fn Event::close(self : Event) -> Unit {
   ignore(self.handle.close())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `create_event`")
 pub fn create_manual_reset_event() -> Result[UInt64, @Win32Runtime.Win32Error] {
@@ -275,18 +291,21 @@ pub fn create_manual_reset_event() -> Result[UInt64, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_handle(h)
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `create_event`")
 pub fn create_manual_reset_event() -> Result[UInt64, @Win32Runtime.Win32Error] {
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_event`")
 pub fn set(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(set_event_sys(h))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_event`")
 pub fn set(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
@@ -294,12 +313,14 @@ pub fn set(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `reset_event`")
 pub fn reset(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(reset_event_sys(h))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `reset_event`")
 pub fn reset(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
@@ -307,43 +328,57 @@ pub fn reset(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
 
+///|
 /// `WaitForSingleObject` with the GIL released; returns the raw `WAIT_*` code.
 #cfg(platform="windows")
-pub fn wait(h : UInt64, milliseconds : UInt32) -> UInt {
+pub fn wait(h : UInt64, milliseconds : UInt32) -> UInt32 {
   wait_for_single_object(h, milliseconds)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn wait(h : UInt64, milliseconds : UInt32) -> UInt {
+pub fn wait(h : UInt64, milliseconds : UInt32) -> UInt32 {
   ignore(h)
   ignore(milliseconds)
   0
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `create_mutex`")
-pub fn try_create_mutex_w(initial_owner : Bool) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_create_mutex_w(
+  initial_owner : Bool,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   let h = create_mutex_w(
     @Win32Runtime.null_ptr(),
-    if initial_owner { 1 } else { 0 },
+    if initial_owner {
+      1
+    } else {
+      0
+    },
     0UL,
   )
   @Win32Runtime.result_from_handle(h)
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `create_mutex`")
-pub fn try_create_mutex_w(initial_owner : Bool) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_create_mutex_w(
+  initial_owner : Bool,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(initial_owner)
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `release_mutex`")
 pub fn release(h_mutex : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(release_mutex_sys(h_mutex))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `release_mutex`")
 pub fn release(h_mutex : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
@@ -361,7 +396,8 @@ pub fn create_manual_reset_event_owned(
       @Win32Runtime.with_wide_cstr(s, fn(ptr) {
         create_event_w(@Win32Runtime.null_ptr(), 1, 0, ptr)
       })
-    None => create_event_w(@Win32Runtime.null_ptr(), 1, 0, @Win32Runtime.null_ptr())
+    None =>
+      create_event_w(@Win32Runtime.null_ptr(), 1, 0, @Win32Runtime.null_ptr())
   }
   @Win32Runtime.OwnedHandle::from_raw_checked(h)
 }
@@ -385,7 +421,8 @@ pub fn create_auto_reset_event_owned(
       @Win32Runtime.with_wide_cstr(s, fn(ptr) {
         create_event_w(@Win32Runtime.null_ptr(), 0, 0, ptr)
       })
-    None => create_event_w(@Win32Runtime.null_ptr(), 0, 0, @Win32Runtime.null_ptr())
+    None =>
+      create_event_w(@Win32Runtime.null_ptr(), 0, 0, @Win32Runtime.null_ptr())
   }
   @Win32Runtime.OwnedHandle::from_raw_checked(h)
 }
@@ -411,7 +448,8 @@ pub fn create_mutex_owned(
       @Win32Runtime.with_wide_cstr(s, fn(ptr) {
         create_mutex_w(@Win32Runtime.null_ptr(), owner, ptr)
       })
-    None => create_mutex_w(@Win32Runtime.null_ptr(), owner, @Win32Runtime.null_ptr())
+    None =>
+      create_mutex_w(@Win32Runtime.null_ptr(), owner, @Win32Runtime.null_ptr())
   }
   @Win32Runtime.OwnedHandle::from_raw_checked(h)
 }
@@ -428,6 +466,9 @@ pub fn create_mutex_owned(
 }
 
 ///|
-pub fn wait_owned(h : @Win32Runtime.OwnedHandle, milliseconds : UInt32) -> UInt {
+pub fn wait_owned(
+  h : @Win32Runtime.OwnedHandle,
+  milliseconds : UInt32,
+) -> UInt32 {
   wait(h.raw(), milliseconds)
 }

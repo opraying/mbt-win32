@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Lmjoin sys bindings.
 /// NET_API_STATUS: 0 = NERR_Success.
-
 #cfg(platform="windows")
 fn status_ok(st : UInt32) -> Result[Unit, UInt32] {
   if st == 0U {
@@ -11,6 +10,7 @@ fn status_ok(st : UInt32) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `net_get_join_information`")
 pub fn try_get_join_information(
@@ -28,6 +28,7 @@ pub fn try_get_join_information(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `net_get_join_information`")
 pub fn try_get_join_information(
@@ -41,6 +42,7 @@ pub fn try_get_join_information(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `net_unjoin_domain`")
 pub fn try_unjoin_domain(
@@ -62,6 +64,7 @@ pub fn try_unjoin_domain(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `net_unjoin_domain`")
 pub fn try_unjoin_domain(

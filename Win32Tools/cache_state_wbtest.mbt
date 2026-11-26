@@ -8,7 +8,7 @@ test "from_json_text does not mutate config struct_sizes" {
   let json =
     #|{"schema":"mbtwin-ir5","source":"t","methods":[],
     #| "struct_sizes":{"RECT":16,"POINT":8},"constants":[],"struct_offsets":[]}
-  let explicit : Map[String, Int] = Map([("MY_STRUCT", 4)])
+  let explicit : Map[String, Int32] = Map([("MY_STRUCT", 4)])
   let ir = match UnitIr::from_json_text(json, explicit) {
     Err(e) => abort(e)
     Ok(x) => x
@@ -23,7 +23,7 @@ test "parse_rdl and ensure_struct_sizes do not mutate config struct_sizes" {
   let rdl =
     #|#[dll("kernel32")]
     #|extern fn GetSystemTime(lpSystemTime: *mut SYSTEMTIME);
-  let explicit : Map[String, Int] = Map([])
+  let explicit : Map[String, Int32] = Map([])
   let ir = ensure_struct_sizes(parse_rdl(rdl, "t.rdl", [], explicit))
   assert_eq(explicit.length(), 0)
   ignore(ir)
@@ -36,7 +36,7 @@ test "cold and warm IR emit identical SIZEOF scope" {
     #|{"schema":"mbtwin-ir5","source":"t","methods":[],
     #| "struct_sizes":{"UNRELATED":12},"constants":[],
     #| "struct_offsets":[{"struct":"UNRELATED","field":"a","offset":4}]}
-  let explicit : Map[String, Int] = Map([])
+  let explicit : Map[String, Int32] = Map([])
   let cold = match UnitIr::from_json_text(json, explicit) {
     Err(e) => abort(e)
     Ok(x) => x

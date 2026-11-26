@@ -34,7 +34,7 @@ pub type EventDelegate = @Win32Runtime.WinRtDelegate
 
 ///|
 /// Registered delegate closures not yet closed (0 = no leaks).
-pub fn live_event_handlers() -> Int {
+pub fn live_event_handlers() -> Int32 {
   @Win32Runtime.live_winrt_delegate_handlers()
 }
 
@@ -124,12 +124,13 @@ pub fn map_changed_event_args_decode(
     borrow_com(raw_args),
   )
   defer args.release()
-  let change = match CollectionChange::from_int(args.collection_change().to_int()) {
+  let change = match
+    CollectionChange::from_int(args.collection_change().to_int()) {
     Some(c) => c
     None => @Win32Runtime.raise_hresult(E_FAIL)
   }
   let key = args.key()
-  { change, key }
+  { change, key, }
 }
 
 ///|
@@ -187,7 +188,7 @@ pub fn observable_map_add_map_changed(
   )
   errdefer delegate.close()
   let token = observable_map(observable).add_map_changed(delegate.com())
-  { map: observable.clone(), token, delegate }
+  { map: observable.clone(), token, delegate, }
 }
 
 ///|
@@ -210,11 +211,7 @@ pub fn MapChangedRegistration::remove(
 pub fn MapChangedRegistration::to_subscription(
   self : MapChangedRegistration,
 ) -> @Win32Runtime.Subscription {
-  @Win32Runtime.Subscription::new(fn() {
-    self.remove() catch {
-      _ => ()
-    }
-  })
+  @Win32Runtime.Subscription::new(fn() { self.remove() catch { _ => () } })
 }
 
 ///|
@@ -284,10 +281,9 @@ pub fn iid_typed_event_handler(
   sender_sig : String,
   args_sig : String,
 ) -> @Win32Runtime.Guid {
-  @Win32Runtime.winrt_parameterized_iid(
-    iid_typed_event_handler_generic(),
-    [sender_sig, args_sig],
-  )
+  @Win32Runtime.winrt_parameterized_iid(iid_typed_event_handler_generic(), [
+    sender_sig, args_sig,
+  ])
 }
 
 ///|
@@ -375,7 +371,7 @@ pub fn EventRegistration::subscribe(
   let delegate = wrap_fallible_delegate(iid, handler)
   errdefer delegate.close()
   let token = EventRegistrationToken::from_int64(add(delegate.com()))
-  { token, delegate, remover: remove }
+  { token, delegate, remover: remove, }
 }
 
 ///|
@@ -439,11 +435,7 @@ pub fn EventRegistration::remove(
 pub fn EventRegistration::to_subscription(
   self : EventRegistration,
 ) -> @Win32Runtime.Subscription {
-  @Win32Runtime.Subscription::new(fn() {
-    self.remove() catch {
-      _ => ()
-    }
-  })
+  @Win32Runtime.Subscription::new(fn() { self.remove() catch { _ => () } })
 }
 
 ///|

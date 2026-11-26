@@ -3,22 +3,22 @@
 /// **x64** where the RDL duplicates 32/64-bit forms.
 
 ///|
-pub const MAXUINT8 : Int = 255
+pub const MAXUINT8 : Int32 = 255
 
 ///|
-pub const MAXINT8 : Int = 127
+pub const MAXINT8 : Int32 = 127
 
 ///|
-pub const MAXUINT16 : Int = 65535
+pub const MAXUINT16 : Int32 = 65535
 
 ///|
-pub const MAXINT16 : Int = 32767
+pub const MAXINT16 : Int32 = 32767
 
 ///|
-pub const MAXUINT32 : UInt = 4294967295U
+pub const MAXUINT32 : UInt32 = 4294967295U
 
 ///|
-pub const MAXINT32 : Int = 2147483647
+pub const MAXINT32 : Int32 = 2147483647
 
 ///|
 pub const MAXUINT64 : UInt64 = 18446744073709551615UL
@@ -27,14 +27,15 @@ pub const MAXUINT64 : UInt64 = 18446744073709551615UL
 pub const MAXINT64 : Int64 = 9223372036854775807L
 
 ///|
-pub const MAXUINT : UInt = 4294967295U
+pub const MAXUINT : UInt32 = 4294967295U
 
 ///|
-pub const MAXINT : Int = 2147483647
+pub const MAXINT : Int32 = 2147483647
 
 ///|
-pub const MININT : Int = -2147483648
+pub const MININT : Int32 = -2147483648
 
+///|
 /// x64 pointer-sized
 pub const MAXUINT_PTR : UInt64 = 18446744073709551615UL
 

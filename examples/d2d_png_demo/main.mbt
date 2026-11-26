@@ -16,10 +16,10 @@
 ///   - Asserts `live_com_ptrs() == 0` and `live_handles()` unchanged.
 
 ///|
-const WIDTH : UInt = 128
+const WIDTH : UInt32 = 128
 
 ///|
-const HEIGHT : UInt = 64
+const HEIGHT : UInt32 = 64
 
 ///|
 fn check_guid_roundtrip(name : String, guid : @Win32Runtime.Guid) -> Unit {
@@ -79,7 +79,8 @@ fn create_wic_factory() -> @Wincodec.IWICImagingFactory raise @Win32Runtime.Win3
     out,
   )
   @Win32Runtime.check_hresult(hr)
-  match @Wincodec.IWICImagingFactory::from_raw(@Win32Runtime.read_u64_le(out, 0)) {
+  match
+    @Wincodec.IWICImagingFactory::from_raw(@Win32Runtime.read_u64_le(out, 0)) {
     Some(f) => f
     None => {
       @Win32Runtime.check_hresult(0x80004003U.reinterpret_as_int())
@@ -92,7 +93,9 @@ fn create_wic_factory() -> @Wincodec.IWICImagingFactory raise @Win32Runtime.Win3
 /// Render into a WIC bitmap with D2D and save it as PNG. Every COM object is
 /// released by `defer`, also when a step raises.
 #cfg(platform="windows")
-fn render_and_save(path : String) -> (UInt, String) raise @Win32Runtime.Win32Failure {
+fn render_and_save(
+  path : String,
+) -> (UInt32, String) raise @Win32Runtime.Win32Failure {
   let wic = create_wic_factory()
   defer ignore(wic.release())
   let pbgra = @Wincodec.guid_wic_pixel_format_32bpp_pbgra()
@@ -127,18 +130,14 @@ fn render_and_save(path : String) -> (UInt, String) raise @Win32Runtime.Win32Fai
   let rt2 = d2d.wic_render_target(batch_bmp.raw_ptr())
   defer ignore(rt2.release())
   let blue_bgra = Bytes::from_array([
-    b'\xFF', b'\x00', b'\x00', b'\xFF',
-    b'\xFF', b'\x00', b'\x00', b'\xFF',
-    b'\xFF', b'\x00', b'\x00', b'\xFF',
-    b'\xFF', b'\x00', b'\x00', b'\xFF',
+    b'\xFF', b'\x00', b'\x00', b'\xFF', b'\xFF', b'\x00', b'\x00', b'\xFF', b'\xFF',
+    b'\x00', b'\x00', b'\xFF', b'\xFF', b'\x00', b'\x00', b'\xFF',
   ])
   let tex = rt2.create_rgba8_bitmap(2U, 2U, pixels=blue_bgra, bgra=true)
   defer ignore(tex.release())
   let green_bgra = Bytes::from_array([
-    b'\x00', b'\xFF', b'\x00', b'\xFF',
-    b'\x00', b'\xFF', b'\x00', b'\xFF',
-    b'\x00', b'\xFF', b'\x00', b'\xFF',
-    b'\x00', b'\xFF', b'\x00', b'\xFF',
+    b'\x00', b'\xFF', b'\x00', b'\xFF', b'\x00', b'\xFF', b'\x00', b'\xFF', b'\x00',
+    b'\xFF', b'\x00', b'\xFF', b'\x00', b'\xFF', b'\x00', b'\xFF',
   ])
   tex.upload_rgba8(green_bgra, 2U, 2U)
   let batch = @D2d1.DrawBatch::new()
@@ -241,9 +240,7 @@ fn render_and_save(path : String) -> (UInt, String) raise @Win32Runtime.Win32Fai
 fn check_stroke_pixels(
   bitmap : @Wincodec.IWICBitmap,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let is_red = fn(px : UInt32) {
-    (px & 0x00FFFFFFU) == 0x00FF0000U
-  }
+  let is_red = fn(px : UInt32) { (px & 0x00FFFFFFU) == 0x00FF0000U }
   let is_fill = fn(px : UInt32) {
     // PBGRA of (0.1, 0.6, 0.9): B high, R low.
     (px & 0xFFU) > 200U && ((px >> 16) & 0xFFU) < 60U
@@ -261,7 +258,10 @@ fn check_stroke_pixels(
 ///|
 /// Read the first `n` bytes and the total size of `path` via Fileapi.
 #cfg(platform="windows")
-fn read_prefix(path : String, n : Int) -> (Bytes, Int, Int64) raise @Win32Runtime.Win32Failure {
+fn read_prefix(
+  path : String,
+  n : Int32,
+) -> (Bytes, Int32, Int64) raise @Win32Runtime.Win32Failure {
   let h = @Fileapi.create_file_owned(
     path,
     @Foundation.GENERIC_READ,
@@ -271,7 +271,9 @@ fn read_prefix(path : String, n : Int) -> (Bytes, Int, Int64) raise @Win32Runtim
   )
   defer ignore(h.close())
   let size_buf = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(@Fileapi.get_file_size_ex_sys(h.raw(), size_buf))
+  @Win32Runtime.check_win32_bool(
+    @Fileapi.get_file_size_ex_sys(h.raw(), size_buf),
+  )
   let size = @Win32Runtime.read_i64_le(size_buf, 0)
   let buf = Bytes::make(n, b'\x00')
   let read = Bytes::make(4, b'\x00')

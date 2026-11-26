@@ -6,10 +6,13 @@
 /// so `to_wide_cstr` / `from_wide_slice` preserve BMP and surrogate pairs 1:1.
 
 ///|
-extern "C" fn win32_ptr_cstr_len_ffi(addr : UInt64, max_len : Int) -> Int = "win32_ptr_cstr_len"
+extern "C" fn win32_ptr_cstr_len_ffi(addr : UInt64, max_len : Int32) -> Int32 = "win32_ptr_cstr_len"
 
 ///|
-extern "C" fn win32_ptr_wcstr_len_ffi(addr : UInt64, max_units : Int) -> Int = "win32_ptr_wcstr_len"
+extern "C" fn win32_ptr_wcstr_len_ffi(
+  addr : UInt64,
+  max_units : Int32,
+) -> Int32 = "win32_ptr_wcstr_len"
 
 ///|
 #borrow(s)
@@ -19,7 +22,7 @@ extern "C" fn win32_string_to_wide_cstr_ffi(s : String) -> Bytes = "win32_string
 #borrow(b)
 extern "C" fn win32_wide_slice_to_string_ffi(
   b : Bytes,
-  code_units : Int,
+  code_units : Int32,
 ) -> String = "win32_wide_slice_to_string"
 
 ///|
@@ -29,7 +32,7 @@ extern "C" fn win32_wide_cstr_to_string_ffi(b : Bytes) -> String = "win32_wide_c
 ///|
 extern "C" fn win32_ptr_read_wide_string_ffi(
   addr : UInt64,
-  units : Int,
+  units : Int32,
 ) -> String = "win32_ptr_read_wide_string"
 
 ///|
@@ -43,7 +46,7 @@ pub fn to_wide_cstr(s : String) -> Bytes {
 /// Decode `code_units` UTF-16LE code units from `b` into a MoonBit `String`.
 /// Stops early if `b` is shorter than `code_units * 2`.
 /// Uses a single-allocation C `memcpy` directly into MoonBit's UTF-16LE string payload.
-pub fn from_wide_slice(b : Bytes, code_units : Int) -> String {
+pub fn from_wide_slice(b : Bytes, code_units : Int32) -> String {
   if code_units <= 0 {
     return ""
   }
@@ -112,7 +115,7 @@ pub fn from_cstr_fixed(b : FixedArray[Byte]) -> String {
 ///|
 /// Decode `len` UTF-8 bytes from `b` into a MoonBit `String`.
 /// Invalid byte sequences are replaced with U+FFFD.
-pub fn from_cstr_slice(b : Bytes, len : Int) -> String {
+pub fn from_cstr_slice(b : Bytes, len : Int32) -> String {
   let n = if len < b.length() { len } else { b.length() }
   if n <= 0 {
     return ""
@@ -121,19 +124,19 @@ pub fn from_cstr_slice(b : Bytes, len : Int) -> String {
 }
 
 ///|
-fn decode_utf8_lossy(n : Int, byte_at : (Int) -> Byte) -> String {
+fn decode_utf8_lossy(n : Int32, byte_at : (Int32) -> Byte) -> String {
   let sb = StringBuilder()
   let mut i = 0
   while i < n {
     let b0 = byte_at(i).to_int()
     if b0 < 0x80 {
-      sb.write_char(Int::unsafe_to_char(b0))
+      sb.write_char(Int32::unsafe_to_char(b0))
       i = i + 1
     } else if (b0 & 0xE0) == 0xC0 && i + 1 < n {
       let b1 = byte_at(i + 1).to_int()
       if (b1 & 0xC0) == 0x80 {
         let cp = ((b0 & 0x1F) << 6) | (b1 & 0x3F)
-        sb.write_char(Int::unsafe_to_char(cp))
+        sb.write_char(Int32::unsafe_to_char(cp))
         i = i + 2
       } else {
         sb.write_char('\u{FFFD}')
@@ -144,7 +147,7 @@ fn decode_utf8_lossy(n : Int, byte_at : (Int) -> Byte) -> String {
       let b2 = byte_at(i + 2).to_int()
       if (b1 & 0xC0) == 0x80 && (b2 & 0xC0) == 0x80 {
         let cp = ((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F)
-        sb.write_char(Int::unsafe_to_char(cp))
+        sb.write_char(Int32::unsafe_to_char(cp))
         i = i + 3
       } else {
         sb.write_char('\u{FFFD}')
@@ -159,7 +162,7 @@ fn decode_utf8_lossy(n : Int, byte_at : (Int) -> Byte) -> String {
           ((b1 & 0x3F) << 12) |
           ((b2 & 0x3F) << 6) |
           (b3 & 0x3F)
-        sb.write_char(Int::unsafe_to_char(cp))
+        sb.write_char(Int32::unsafe_to_char(cp))
         i = i + 4
       } else {
         sb.write_char('\u{FFFD}')
@@ -203,7 +206,7 @@ pub fn[T] with_cstr(s : String, f : (UInt64) -> T raise?) -> T raise? {
 
 ///|
 /// Read a NUL-terminated UTF-16LE string from a raw `LPCWSTR` address.
-pub fn ptr_read_wide_cstr(addr : UInt64, max_units? : Int = 65536) -> String {
+pub fn ptr_read_wide_cstr(addr : UInt64, max_units~ : Int32 = 65536) -> String {
   if addr == 0UL || max_units <= 0 {
     return ""
   }
@@ -216,7 +219,7 @@ pub fn ptr_read_wide_cstr(addr : UInt64, max_units? : Int = 65536) -> String {
 
 ///|
 /// Read a NUL-terminated UTF-8 string from a raw `LPCSTR` address.
-pub fn ptr_read_cstr(addr : UInt64, max_bytes? : Int = 65536) -> String {
+pub fn ptr_read_cstr(addr : UInt64, max_bytes~ : Int32 = 65536) -> String {
   if addr == 0UL || max_bytes <= 0 {
     return ""
   }

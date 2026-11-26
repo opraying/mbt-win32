@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Nspapi sys bindings.
 /// INT status (`0` = success) → `Result[Unit, Int32]`.
-
 #cfg(platform="windows")
 pub fn address_by_name_w(
   dw_name_space : UInt32,
@@ -16,15 +15,8 @@ pub fn address_by_name_w(
   lpdw_alias_buffer_length : Bytes,
 ) -> Result[Unit, Int32] {
   let st = get_address_by_name_w(
-    dw_name_space,
-    lp_service_type,
-    lp_service_name,
-    lpi_protocols,
-    dw_resolution,
-    lp_service_async_info,
-    lp_csaddr_buffer,
-    lpdw_buffer_length,
-    lp_alias_buffer,
+    dw_name_space, lp_service_type, lp_service_name, lpi_protocols, dw_resolution,
+    lp_service_async_info, lp_csaddr_buffer, lpdw_buffer_length, lp_alias_buffer,
     lpdw_alias_buffer_length,
   )
   if st == 0 {
@@ -34,6 +26,7 @@ pub fn address_by_name_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn address_by_name_w(
   dw_name_space : UInt32,
@@ -60,6 +53,7 @@ pub fn address_by_name_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn name_by_type_w(
   lp_service_type : Bytes,
@@ -74,6 +68,7 @@ pub fn name_by_type_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn name_by_type_w(
   lp_service_type : Bytes,
@@ -86,6 +81,7 @@ pub fn name_by_type_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn service_w(
   dw_name_space : UInt32,
@@ -97,12 +93,7 @@ pub fn service_w(
   lp_service_async_info : UInt64,
 ) -> Result[Unit, Int32] {
   let st = get_service_w(
-    dw_name_space,
-    lp_guid,
-    lp_service_name,
-    dw_properties,
-    lp_buffer,
-    lpdw_buffer_size,
+    dw_name_space, lp_guid, lp_service_name, dw_properties, lp_buffer, lpdw_buffer_size,
     lp_service_async_info,
   )
   if st == 0 {
@@ -112,6 +103,7 @@ pub fn service_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn service_w(
   dw_name_space : UInt32,
@@ -132,8 +124,12 @@ pub fn service_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn type_by_name_w(lp_service_name : UInt64, lp_service_type : Bytes) -> Result[Unit, Int32] {
+pub fn type_by_name_w(
+  lp_service_name : UInt64,
+  lp_service_type : Bytes,
+) -> Result[Unit, Int32] {
   let st = get_type_by_name_w(lp_service_name, lp_service_type)
   if st == 0 {
     Ok(())
@@ -142,8 +138,12 @@ pub fn type_by_name_w(lp_service_name : UInt64, lp_service_type : Bytes) -> Resu
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn type_by_name_w(lp_service_name : UInt64, lp_service_type : Bytes) -> Result[Unit, Int32] {
+pub fn type_by_name_w(
+  lp_service_name : UInt64,
+  lp_service_type : Bytes,
+) -> Result[Unit, Int32] {
   ignore(lp_service_name)
   ignore(lp_service_type)
   Ok(())

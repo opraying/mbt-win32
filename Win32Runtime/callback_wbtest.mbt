@@ -92,7 +92,10 @@ test "subclassproc 6-arg dispatch, default fallback, and unregister" {
   let hwnd : UInt64 = 0x3003UL
   let sub_id : UInt64 = 42UL
   let before = registered_subclassproc_count()
-  assert_eq(win32_test_invoke_subclassproc(hwnd, 0x0400U, 1UL, 2UL, sub_id, 99UL), 0L)
+  assert_eq(
+    win32_test_invoke_subclassproc(hwnd, 0x0400U, 1UL, 2UL, sub_id, 99UL),
+    0L,
+  )
   register_subclassproc(hwnd, sub_id, fn(h, msg, wp, lp, uid, ref_data) {
     if h == hwnd && uid == sub_id && msg == 0x0401U {
       (wp + lp + ref_data).reinterpret_as_int64()
@@ -101,8 +104,14 @@ test "subclassproc 6-arg dispatch, default fallback, and unregister" {
     }
   })
   assert_eq(registered_subclassproc_count(), before + 1)
-  assert_eq(win32_test_invoke_subclassproc(hwnd, 0x0401U, 10UL, 20UL, sub_id, 70UL), 100L)
-  assert_eq(win32_test_invoke_subclassproc(hwnd, 0x0402U, 10UL, 20UL, sub_id, 70UL), 0L)
+  assert_eq(
+    win32_test_invoke_subclassproc(hwnd, 0x0401U, 10UL, 20UL, sub_id, 70UL),
+    100L,
+  )
+  assert_eq(
+    win32_test_invoke_subclassproc(hwnd, 0x0402U, 10UL, 20UL, sub_id, 70UL),
+    0L,
+  )
   unregister_subclassproc(hwnd, sub_id)
   assert_eq(registered_subclassproc_count(), before)
 }

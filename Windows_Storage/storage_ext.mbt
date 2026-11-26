@@ -80,7 +80,9 @@ pub fn ApplicationData::iid() -> @Win32Runtime.Guid {
 }
 
 ///|
-fn ApplicationData::from_com_priv(com : @Win32Runtime.ComPtr) -> ApplicationData {
+fn ApplicationData::from_com_priv(
+  com : @Win32Runtime.ComPtr,
+) -> ApplicationData {
   { com, }
 }
 
@@ -389,7 +391,7 @@ pub fn ApplicationDataContainer::name(
 pub fn ApplicationDataContainer::create_container(
   self : ApplicationDataContainer,
   name : String,
-  create_always? : Bool = true,
+  create_always~ : Bool = true,
 ) -> ApplicationDataContainer raise @Win32Runtime.Win32Failure {
   if self.com.is_null() {
     @Win32Runtime.raise_hresult(E_HANDLE_STORAGE)
@@ -833,10 +835,7 @@ pub async fn path_read_text_async(path : String) -> String {
 
 ///|
 /// Write UTF-8 text to an existing file at `path` asynchronously via `PathIO.WriteTextAsync`.
-pub async fn path_write_text_async(
-  path : String,
-  contents : String,
-) -> Unit {
+pub async fn path_write_text_async(path : String, contents : String) -> Unit {
   let statics = path_io_statics()
   defer statics.release()
   path_write_text_with(statics, path, contents)
@@ -852,10 +851,7 @@ pub async fn path_read_bytes_async(path : String) -> Bytes {
 
 ///|
 /// Write raw `BytesView` data to an existing file at `path` asynchronously via `PathIO.WriteBytesAsync`.
-pub async fn path_write_bytes_async(
-  path : String,
-  data : BytesView,
-) -> Unit {
+pub async fn path_write_bytes_async(path : String, data : BytesView) -> Unit {
   let statics = path_io_statics()
   defer statics.release()
   path_write_bytes_with(statics, path, data)
@@ -918,7 +914,7 @@ pub async fn IStorageFolder::write_text_file_async(
   self : IStorageFolder,
   name : String,
   contents : String,
-  options? : CreationCollisionOption = ReplaceExisting,
+  options~ : CreationCollisionOption = ReplaceExisting,
 ) -> IStorageFile {
   let statics = file_io_statics()
   defer statics.release()
@@ -943,7 +939,7 @@ pub async fn IStorageFolder::write_bytes_file_async(
   self : IStorageFolder,
   name : String,
   data : BytesView,
-  options? : CreationCollisionOption = ReplaceExisting,
+  options~ : CreationCollisionOption = ReplaceExisting,
 ) -> IStorageFile {
   let statics = file_io_statics()
   defer statics.release()

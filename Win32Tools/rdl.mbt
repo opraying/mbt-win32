@@ -20,8 +20,14 @@ fn map_rdl_type(raw : String) -> TypeIr {
     "BOOL" => ty_valuetype("BOOL")
     "HRESULT" => ty_simple("i4")
     "f64" => ty_simple("r8")
-    "HANDLE" | "HMODULE" | "HINSTANCE" | "HWND" | "HGLOBAL" | "HLOCAL" |
-    "FARPROC" | "PROC" => ty_simple("usize")
+    "HANDLE"
+    | "HMODULE"
+    | "HINSTANCE"
+    | "HWND"
+    | "HGLOBAL"
+    | "HLOCAL"
+    | "FARPROC"
+    | "PROC" => ty_simple("usize")
     "LPSYSTEM_INFO" | "PSYSTEM_INFO" => ty_ptr(ty_valuetype("SYSTEM_INFO"))
     "LPSYSTEMTIME" | "PSYSTEMTIME" => ty_ptr(ty_valuetype("SYSTEMTIME"))
     "LPFILETIME" | "PFILETIME" => ty_ptr(ty_valuetype("FILETIME"))
@@ -31,13 +37,12 @@ fn map_rdl_type(raw : String) -> TypeIr {
     "LPCWSTR" | "LPWSTR" | "PCWSTR" | "PWSTR" => ty_ptr(ty_simple("u2"))
     "LPCSTR" | "LPSTR" | "PCSTR" | "PSTR" => ty_ptr(ty_simple("u1"))
     "PVOID" | "LPVOID" => ty_ptr(ty_simple("void"))
-    _ => {
+    _ =>
       if t.has_prefix("LP") || t.has_prefix("P") {
         ty_ptr(ty_simple("u1"))
       } else {
         ty_valuetype(t)
       }
-    }
   }
 }
 
@@ -96,8 +101,12 @@ fn parse_params(param_src : String) -> Array[ParamIr] {
 }
 
 ///|
-pub fn parse_rdl(text : String, source : String, allow : Array[String],
-    sizes : Map[String, Int]) -> UnitIr {
+pub fn parse_rdl(
+  text : String,
+  source : String,
+  allow : Array[String],
+  sizes : Map[String, Int32],
+) -> UnitIr {
   let allow_set : Map[String, Bool] = Map([])
   for a in allow {
     allow_set.set(a, true)
@@ -141,12 +150,9 @@ pub fn parse_rdl(text : String, source : String, allow : Array[String],
                 depth = depth - 1
                 if depth == 0 {
                   params_s = String::from_array(chars[0:j])
-                  let tail = String::from_array(chars[j + 1 :]).trim().to_owned()
+                  let tail = String::from_array(chars[j + 1:]).trim().to_owned()
                   if tail.has_prefix("->") {
-                    ret_s = tail[2:]
-                      .replace(old=";", new="")
-                      .trim()
-                      .to_owned()
+                    ret_s = tail[2:].replace(old=";", new="").trim().to_owned()
                   }
                   closed = true
                   break
@@ -169,15 +175,13 @@ pub fn parse_rdl(text : String, source : String, allow : Array[String],
       }
       let take = allow.length() == 0 || allow_set.contains(name)
       if take && !name.is_empty() {
-        methods.push(
-          {
-            name: name,
-            dll: dll,
-            ret: map_rdl_type(ret_s),
-            ret_flags: 0,
-            params: parse_params(params_s),
-          },
-        )
+        methods.push({
+          name,
+          dll,
+          ret: map_rdl_type(ret_s),
+          ret_flags: 0,
+          params: parse_params(params_s),
+        })
       }
     } else {
       pending_attrs = ""
@@ -186,8 +190,8 @@ pub fn parse_rdl(text : String, source : String, allow : Array[String],
   }
   {
     schema: "mbtwin-ir5",
-    source: source,
-    methods: methods,
+    source,
+    methods,
     struct_sizes: copy_struct_sizes(sizes),
     constants: [],
     struct_offsets: [],

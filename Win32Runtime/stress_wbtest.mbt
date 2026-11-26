@@ -84,7 +84,9 @@ test "stress: >= 1M OwnedHandle, ComPtr, HString, and Bytes pinning churn (5 rou
   } else {
     0L
   }
-  println("stress churn TOTAL: ops=\{total_ops} avg_throughput=\{avg_ops_s} ops/s")
+  println(
+    "stress churn TOTAL: ops=\{total_ops} avg_throughput=\{avg_ops_s} ops/s",
+  )
   assert_eq(total_ops, 1000000L)
 }
 
@@ -107,7 +109,7 @@ test "stress: multi-threaded Scoped GIL contention + spawn_thread serialization"
   )
 
   // 2. MoonBit spawn_thread + ThreadScope 0 -> N -> 0 transitions across 5 rounds
-  let shared : Ref[Int64] = { val: 0L }
+  let shared : Ref[Int64] = { val: 0L, }
   for round in 0..<5 {
     with_threads(fn() raise {
       assert_true(gil_held())

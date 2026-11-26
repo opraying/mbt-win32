@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Newdev sys bindings.
 /// Device install: BOOL → `result_from_bool`; wide paths via `wide_cstr_ptr`.
-
 #cfg(platform="windows")
 #deprecated("use `di_install_device`")
 pub fn try_di_install_device(
@@ -9,21 +8,17 @@ pub fn try_di_install_device(
   device_info_set : UInt64,
   device_info_data : Bytes,
   driver_info_data : UInt64,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     di_install_device_sys(
-      hwnd_parent,
-      device_info_set,
-      device_info_data,
-      driver_info_data,
-      flags,
-      need_reboot,
+      hwnd_parent, device_info_set, device_info_data, driver_info_data, flags, need_reboot,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `di_install_device`")
 pub fn try_di_install_device(
@@ -31,7 +26,7 @@ pub fn try_di_install_device(
   device_info_set : UInt64,
   device_info_data : Bytes,
   driver_info_data : UInt64,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd_parent)
@@ -43,12 +38,13 @@ pub fn try_di_install_device(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `di_install_driver`")
 pub fn try_di_install_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(inf_path_w_z)
@@ -62,12 +58,13 @@ pub fn try_di_install_driver_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `di_install_driver`")
 pub fn try_di_install_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd_parent)
@@ -77,33 +74,31 @@ pub fn try_di_install_driver_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `di_rollback_driver`")
 pub fn try_di_rollback_driver(
   device_info_set : UInt64,
   device_info_data : Bytes,
   hwnd_parent : UInt64,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     di_rollback_driver_sys(
-      device_info_set,
-      device_info_data,
-      hwnd_parent,
-      flags,
-      need_reboot,
+      device_info_set, device_info_data, hwnd_parent, flags, need_reboot,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `di_rollback_driver`")
 pub fn try_di_rollback_driver(
   device_info_set : UInt64,
   device_info_data : Bytes,
   hwnd_parent : UInt64,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(device_info_set)
@@ -114,6 +109,7 @@ pub fn try_di_rollback_driver(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `di_show_update_device`")
 pub fn try_di_show_update_device(
@@ -125,15 +121,12 @@ pub fn try_di_show_update_device(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     di_show_update_device_sys(
-      hwnd_parent,
-      device_info_set,
-      device_info_data,
-      flags,
-      need_reboot,
+      hwnd_parent, device_info_set, device_info_data, flags, need_reboot,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `di_show_update_device`")
 pub fn try_di_show_update_device(
@@ -151,6 +144,7 @@ pub fn try_di_show_update_device(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `di_uninstall_device`")
 pub fn try_di_uninstall_device(
@@ -162,15 +156,12 @@ pub fn try_di_uninstall_device(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     di_uninstall_device_sys(
-      hwnd_parent,
-      device_info_set,
-      device_info_data,
-      flags,
-      need_reboot,
+      hwnd_parent, device_info_set, device_info_data, flags, need_reboot,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `di_uninstall_device`")
 pub fn try_di_uninstall_device(
@@ -188,12 +179,13 @@ pub fn try_di_uninstall_device(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `di_uninstall_driver`")
 pub fn try_di_uninstall_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(inf_path_w_z)
@@ -207,12 +199,13 @@ pub fn try_di_uninstall_driver_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `di_uninstall_driver`")
 pub fn try_di_uninstall_driver_w(
   hwnd_parent : UInt64,
   inf_path_w_z : Bytes,
-  flags : UInt,
+  flags : UInt32,
   need_reboot : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd_parent)
@@ -222,13 +215,14 @@ pub fn try_di_uninstall_driver_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `update_driver_for_plug_and_play_devices`")
 pub fn try_update_driver_for_plug_and_play_devices_w(
   hwnd_parent : UInt64,
   hardware_id_w_z : Bytes,
   full_inf_path_w_z : Bytes,
-  install_flags : UInt,
+  install_flags : UInt32,
   b_reboot_required : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(hardware_id_w_z)
@@ -244,13 +238,14 @@ pub fn try_update_driver_for_plug_and_play_devices_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `update_driver_for_plug_and_play_devices`")
 pub fn try_update_driver_for_plug_and_play_devices_w(
   hwnd_parent : UInt64,
   hardware_id_w_z : Bytes,
   full_inf_path_w_z : Bytes,
-  install_flags : UInt,
+  install_flags : UInt32,
   b_reboot_required : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(hwnd_parent)

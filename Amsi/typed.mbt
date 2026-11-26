@@ -1,20 +1,21 @@
 ///|
 /// Typed helpers over Amsi sys bindings.
 /// HRESULT → `result_from_hresult`; context/session are opaque `Int32`.
-
 #cfg(platform="windows")
 #deprecated("use `amsi_initialize`")
 pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
   defer @Win32Runtime.keep_alive(app_name_w_z)
   let ctx = Bytes::make(8, 0)
-  match @Win32Runtime.result_from_hresult(
-    amsi_initialize_sys(@Win32Runtime.wide_cstr_ptr(app_name_w_z), ctx),
-  ) {
+  match
+    @Win32Runtime.result_from_hresult(
+      amsi_initialize_sys(@Win32Runtime.wide_cstr_ptr(app_name_w_z), ctx),
+    ) {
     Ok(_) => Ok(@Win32Runtime.read_u32_le(ctx, 0).reinterpret_as_int())
     Err(hr) => Err(hr)
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `amsi_initialize`")
 pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
@@ -22,26 +23,31 @@ pub fn initialize(app_name_w_z : Bytes) -> Result[Int32, Int32] {
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 pub fn uninitialize(amsi_context : UInt64) -> Unit {
   amsi_uninitialize(amsi_context)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn uninitialize(amsi_context : UInt64) -> Unit {
   ignore(amsi_context)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `amsi_open_session`")
 pub fn open_session(amsi_context : UInt64) -> Result[Int32, Int32] {
   let sess = Bytes::make(8, 0)
-  match @Win32Runtime.result_from_hresult(amsi_open_session_sys(amsi_context, sess)) {
+  match
+    @Win32Runtime.result_from_hresult(amsi_open_session_sys(amsi_context, sess)) {
     Ok(_) => Ok(@Win32Runtime.read_u32_le(sess, 0).reinterpret_as_int())
     Err(hr) => Err(hr)
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `amsi_open_session`")
 pub fn open_session(amsi_context : UInt64) -> Result[Int32, Int32] {
@@ -49,17 +55,20 @@ pub fn open_session(amsi_context : UInt64) -> Result[Int32, Int32] {
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 pub fn close_session(amsi_context : UInt64, amsi_session : UInt64) -> Unit {
   amsi_close_session(amsi_context, amsi_session)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn close_session(amsi_context : UInt64, amsi_session : UInt64) -> Unit {
   ignore(amsi_context)
   ignore(amsi_session)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `amsi_scan_buffer`")
 pub fn try_scan_buffer(
@@ -83,6 +92,7 @@ pub fn try_scan_buffer(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `amsi_scan_buffer`")
 pub fn try_scan_buffer(
@@ -102,6 +112,7 @@ pub fn try_scan_buffer(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `amsi_scan_string`")
 pub fn try_scan_string(
@@ -124,6 +135,7 @@ pub fn try_scan_string(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `amsi_scan_string`")
 pub fn try_scan_string(
@@ -141,6 +153,7 @@ pub fn try_scan_string(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `amsi_notify_operation`")
 pub fn try_notify_operation(
@@ -162,6 +175,7 @@ pub fn try_notify_operation(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `amsi_notify_operation`")
 pub fn try_notify_operation(

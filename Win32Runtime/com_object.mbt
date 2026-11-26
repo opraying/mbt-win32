@@ -17,9 +17,9 @@
 #borrow(iids16, name, fp_masks)
 extern "C" fn comobj_new_ffi(
   iids16 : Bytes,
-  n_iids : Int,
-  n_methods : Int,
-  inspectable : Int,
+  n_iids : Int32,
+  n_methods : Int32,
+  inspectable : Int32,
   name : String,
   slot : UInt64,
   fp_masks : Bytes,
@@ -28,7 +28,7 @@ extern "C" fn comobj_new_ffi(
 ///|
 #borrow(iid_counts, iids16, method_counts, inspectables, fp_masks, name)
 extern "C" fn comobj_new_multi_ffi(
-  n_ifaces : Int,
+  n_ifaces : Int32,
   iid_counts : Bytes,
   iids16 : Bytes,
   method_counts : Bytes,
@@ -39,11 +39,11 @@ extern "C" fn comobj_new_multi_ffi(
 ) -> UInt64 = "win32_comobj_new_multi"
 
 ///|
-extern "C" fn comobj_iface_ptr_ffi(raw : UInt64, index : Int) -> UInt64 = "win32_comobj_iface_ptr"
+extern "C" fn comobj_iface_ptr_ffi(raw : UInt64, index : Int32) -> UInt64 = "win32_comobj_iface_ptr"
 
 ///|
 extern "C" fn comobj_bind_dispatch_ffi(
-  cb : FuncRef[(UInt64, Int, UInt64) -> Int],
+  cb : FuncRef[(UInt64, Int32, UInt64) -> Int32],
 ) -> Unit = "win32_comobj_bind_dispatch"
 
 ///|
@@ -53,7 +53,7 @@ extern "C" fn comobj_detach_ffi(raw : UInt64) -> Unit = "win32_comobj_detach"
 extern "C" fn comobj_hand_over_ffi(raw : UInt64) -> Unit = "win32_comobj_hand_over"
 
 ///|
-extern "C" fn comobj_refs_ffi(raw : UInt64) -> Int = "win32_comobj_refs"
+extern "C" fn comobj_refs_ffi(raw : UInt64) -> Int32 = "win32_comobj_refs"
 
 ///|
 extern "C" fn live_comobjs_ffi() -> Int64 = "win32_live_comobjs"
@@ -66,7 +66,7 @@ extern "C" fn hstring_raw_to_string_ffi(raw : UInt64) -> String = "win32_hstring
 extern "C" fn hstring_raw_from_string_ffi(s : String) -> UInt64 = "win32_hstring_raw_from_string"
 
 ///|
-extern "C" fn hstring_last_hr_ffi() -> Int = "win32_hstring_last_hr"
+extern "C" fn hstring_last_hr_ffi() -> Int32 = "win32_hstring_last_hr"
 
 ///|
 /// One method of a MoonBit COM object: receives up to 12 raw argument slots
@@ -81,7 +81,7 @@ pub type ComMethod = (FixedArray[UInt64]) -> Unit raise Win32Failure
 pub(all) struct ComInterfaceSpec {
   iids : Array[Guid]
   methods : Array[ComMethod]
-  fp_masks : Array[Int]
+  fp_masks : Array[Int32]
   inspectable : Bool
 }
 
@@ -89,14 +89,14 @@ pub(all) struct ComInterfaceSpec {
 let comobj_slots : Map[UInt64, Array[ComMethod]] = Map([])
 
 ///|
-let comobj_next : Ref[UInt64] = { val: 1UL }
+let comobj_next : Ref[UInt64] = { val: 1UL, }
 
 ///|
-let comobj_bound : Ref[Bool] = { val: false }
+let comobj_bound : Ref[Bool] = { val: false, }
 
 ///|
 /// `E_NOTIMPL`, for methods an implementation leaves out.
-pub const E_NOTIMPL : Int = 0x80004001
+pub const E_NOTIMPL : Int32 = 0x80004001
 
 ///|
 fn ensure_comobj_bound() -> Unit {
@@ -110,7 +110,7 @@ fn ensure_comobj_bound() -> Unit {
 
 ///|
 /// Runs with the GIL held (from a native thunk).
-fn comobj_dispatch(slot : UInt64, index : Int, args_ptr : UInt64) -> Int {
+fn comobj_dispatch(slot : UInt64, index : Int32, args_ptr : UInt64) -> Int32 {
   if index < 0 {
     comobj_slots.remove(slot)
     return 0
@@ -130,10 +130,10 @@ fn comobj_dispatch(slot : UInt64, index : Int, args_ptr : UInt64) -> Int {
     HResultError(hr) => return hr
     Win32ErrorCode(e) =>
       return if e == 0U {
-          0x80004005 // E_FAIL
-        } else {
-          ((e & 0xFFFFU) | 0x80070000U).reinterpret_as_int()
-        }
+        0x80004005 // E_FAIL
+      } else {
+        ((e & 0xFFFFU) | 0x80070000U).reinterpret_as_int()
+      }
     RequiresWindows(_, _, _) => return 0x8007047E // HRESULT_FROM_WIN32(ERROR_OLD_WIN_VERSION)
   }
   0
@@ -148,7 +148,7 @@ pub struct ComObject {
 }
 
 ///|
-fn encode_fp_masks(masks : ArrayView[Int], n_methods : Int) -> Bytes {
+fn encode_fp_masks(masks : ArrayView[Int32], n_methods : Int32) -> Bytes {
   let buf = FixedArray::make(n_methods * 2, b'\x00')
   let cnt = if masks.length() < n_methods { masks.length() } else { n_methods }
   for i in 0..<cnt {
@@ -168,9 +168,9 @@ fn encode_fp_masks(masks : ArrayView[Int], n_methods : Int) -> Bytes {
 pub fn ComObject::new(
   iids : ArrayView[Guid],
   methods : ArrayView[ComMethod],
-  inspectable? : Bool = false,
-  class_name? : String = "",
-  fp_masks? : ArrayView[Int] = [],
+  inspectable~ : Bool = false,
+  class_name~ : String = "",
+  fp_masks~ : ArrayView[Int32] = [],
 ) -> ComObject raise Win32Failure {
   ensure_comobj_bound()
   let buf = FixedArray::make(iids.length() * 16, b'\x00')
@@ -186,7 +186,11 @@ pub fn ComObject::new(
     Bytes::from_array(buf),
     iids.length(),
     methods.length(),
-    if inspectable { 1 } else { 0 },
+    if inspectable {
+      1
+    } else {
+      0
+    },
     class_name,
     slot,
     fp_bytes,
@@ -196,7 +200,7 @@ pub fn ComObject::new(
   }
   comobj_next.val = slot + 1UL
   comobj_slots[slot] = methods.to_owned()
-  { com, slot, closed: { val: false } }
+  { com, slot, closed: { val: false, }, }
 }
 
 ///|
@@ -206,7 +210,7 @@ pub fn ComObject::new(
 /// returns `&ifaces[k]` and increments the shared atomic reference count.
 pub fn ComObject::new_multi(
   ifaces : ArrayView[ComInterfaceSpec],
-  class_name? : String = "",
+  class_name~ : String = "",
 ) -> ComObject raise Win32Failure {
   ensure_comobj_bound()
   let n = ifaces.length()
@@ -228,7 +232,7 @@ pub fn ComObject::new_multi(
   let iids_buf = FixedArray::make(total_iids * 16, b'\x00')
   let mut iid_off = 0
   let all_methods : Array[ComMethod] = []
-  let all_fp : Array[Int] = []
+  let all_fp : Array[Int32] = []
   for spec in ifaces {
     for g in spec.iids {
       let b = g.to_bytes()
@@ -259,13 +263,13 @@ pub fn ComObject::new_multi(
   }
   comobj_next.val = slot + 1UL
   comobj_slots[slot] = all_methods
-  { com, slot, closed: { val: false } }
+  { com, slot, closed: { val: false, }, }
 }
 
 ///|
 /// Borrowed-to-owned `ComPtr` (`AddRef`d) for tear-off interface `index`,
 /// or `None` if `index` is out of range or `self` is closed.
-pub fn ComObject::interface_ptr(self : ComObject, index : Int) -> ComPtr? {
+pub fn ComObject::interface_ptr(self : ComObject, index : Int32) -> ComPtr? {
   if self.closed.val {
     return None
   }
@@ -279,13 +283,13 @@ pub fn ComObject::interface_ptr(self : ComObject, index : Int) -> ComPtr? {
 
 ///|
 /// Decode `Float` parameter `i` from a `ComMethod` argument array.
-pub fn arg_f32(args : FixedArray[UInt64], i : Int) -> Float {
+pub fn arg_f32(args : FixedArray[UInt64], i : Int32) -> Float {
   Float::reinterpret_from_uint(args[i].to_uint())
 }
 
 ///|
 /// Decode `Double` parameter `i` from a `ComMethod` argument array.
-pub fn arg_f64(args : FixedArray[UInt64], i : Int) -> Double {
+pub fn arg_f64(args : FixedArray[UInt64], i : Int32) -> Double {
   args[i].reinterpret_as_double()
 }
 
@@ -334,7 +338,7 @@ pub fn ComObject::is_closed(self : ComObject) -> Bool {
 ///|
 /// Current reference count of the native object (tests; 0 after `close` when
 /// nobody else holds it).
-pub fn ComObject::ref_count(self : ComObject) -> Int {
+pub fn ComObject::ref_count(self : ComObject) -> Int32 {
   if self.closed.val {
     0
   } else {
@@ -343,7 +347,7 @@ pub fn ComObject::ref_count(self : ComObject) -> Int {
 }
 
 ///|
-pub impl AsComPtr for ComObject with as_com_ptr(self) {
+pub impl AsComPtr for ComObject with fn as_com_ptr(self) {
   self.com
 }
 
@@ -358,7 +362,7 @@ pub fn live_com_objects() -> Int64 {
 
 ///|
 /// `ComObject`s not yet closed (leak checks).
-pub fn live_com_object_handlers() -> Int {
+pub fn live_com_object_handlers() -> Int32 {
   comobj_slots.length()
 }
 
@@ -398,7 +402,7 @@ pub fn write_result_u64(ptr : UInt64, v : UInt64) -> Unit raise Win32Failure {
 
 ///|
 /// Write a 32-bit result through an out pointer (`E_POINTER` for null).
-pub fn write_result_u32(ptr : UInt64, v : UInt) -> Unit raise Win32Failure {
+pub fn write_result_u32(ptr : UInt64, v : UInt32) -> Unit raise Win32Failure {
   if ptr == 0UL {
     raise_hresult(0x80004003)
   }

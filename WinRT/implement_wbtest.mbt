@@ -43,9 +43,13 @@ test "string_iterable: a MoonBit IIterable<String> consumed through the client w
 
 ///|
 test "IStringable / IClosable implemented in MoonBit" {
-  let closed : Ref[Int] = { val: 0 }
-  let s = @Windows_Foundation.IStringable::implement({ to_string: () => "hello from MoonBit" })
-  let c = @Windows_Foundation.IClosable::implement({ close: () => closed.val += 1 })
+  let closed : Ref[Int32] = { val: 0, }
+  let s = @Windows_Foundation.IStringable::implement({
+    to_string: () => "hello from MoonBit",
+  })
+  let c = @Windows_Foundation.IClosable::implement({
+    close: () => closed.val += 1,
+  })
   let sw = @Windows_Foundation.IStringable::query(s.com())
   assert_eq(sw.to_string(), "hello from MoonBit")
   let cw = @Windows_Foundation.IClosable::query(c.com())

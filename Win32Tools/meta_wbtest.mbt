@@ -27,7 +27,9 @@ test "parse_config parses optional constants and enums sections" {
   assert_eq(cfg.enums[1], "COINIT")
 
   // Omitted sections stay empty (100% backwards-compatible).
-  let legacy = parse_config("[unit]\nframework = \"Sysinfoapi\"\n[allowlist]\nGetTickCount = true\n")
+  let legacy = parse_config(
+    "[unit]\nframework = \"Sysinfoapi\"\n[allowlist]\nGetTickCount = true\n",
+  )
   assert_eq(legacy.constants.length(), 0)
   assert_eq(legacy.enums.length(), 0)
 }
@@ -44,23 +46,23 @@ test "wir3 roundtrip preserves constants and struct_offsets" {
         ret: ty_valuetype("BOOL"),
         ret_flags: 0,
         params: [
-          { name: "hWnd", ty: ty_valuetype("HWND"), flags: 0 },
-          { name: "lpRect", ty: ty_ptr(ty_valuetype("RECT")), flags: 0 },
+          { name: "hWnd", ty: ty_valuetype("HWND"), flags: 0, },
+          { name: "lpRect", ty: ty_ptr(ty_valuetype("RECT")), flags: 0, },
         ],
       },
     ],
     struct_sizes: Map([("RECT", 16)]),
     constants: [
-      { name: "E_FAIL", ty: "i32", value: "-2147467259" },
-      { name: "WM_DESTROY", ty: "u32", value: "2" },
-      { name: "NEG_I64", ty: "i64", value: "-9223372036854775808" },
-      { name: "MAX_U64", ty: "u64", value: "18446744073709551615" },
+      { name: "E_FAIL", ty: "i32", value: "-2147467259", },
+      { name: "WM_DESTROY", ty: "u32", value: "2", },
+      { name: "NEG_I64", ty: "i64", value: "-9223372036854775808", },
+      { name: "MAX_U64", ty: "u64", value: "18446744073709551615", },
     ],
     struct_offsets: [
-      { struct_name: "RECT", field_name: "left", offset: 0 },
-      { struct_name: "RECT", field_name: "top", offset: 4 },
-      { struct_name: "RECT", field_name: "right", offset: 8 },
-      { struct_name: "RECT", field_name: "bottom", offset: 12 },
+      { struct_name: "RECT", field_name: "left", offset: 0, },
+      { struct_name: "RECT", field_name: "top", offset: 4, },
+      { struct_name: "RECT", field_name: "right", offset: 8, },
+      { struct_name: "RECT", field_name: "bottom", offset: 12, },
     ],
     interfaces: [],
     doc_urls: Map([]),
@@ -139,23 +141,23 @@ test "emit_mbt emits sorted constants and scoped struct offsets" {
         ret: ty_valuetype("BOOL"),
         ret_flags: 0,
         params: [
-          { name: "hWnd", ty: ty_valuetype("HWND"), flags: 0 },
-          { name: "lpRect", ty: ty_ptr(ty_valuetype("RECT")), flags: 0 },
+          { name: "hWnd", ty: ty_valuetype("HWND"), flags: 0, },
+          { name: "lpRect", ty: ty_ptr(ty_valuetype("RECT")), flags: 0, },
         ],
       },
     ],
     struct_sizes: Map([("RECT", 16), ("UNRELATED", 32)]),
     constants: [
-      { name: "WM_TIMER", ty: "u32", value: "275" },
-      { name: "E_FAIL", ty: "i32", value: "-2147467259" },
-      { name: "BIG_I64", ty: "i64", value: "-42" },
-      { name: "BIG_U64", ty: "u64", value: "18446744073709551615" },
-      { name: "WM_TIMER", ty: "u32", value: "275" }, // duplicate should be deduped
+      { name: "WM_TIMER", ty: "u32", value: "275", },
+      { name: "E_FAIL", ty: "i32", value: "-2147467259", },
+      { name: "BIG_I64", ty: "i64", value: "-42", },
+      { name: "BIG_U64", ty: "u64", value: "18446744073709551615", },
+      { name: "WM_TIMER", ty: "u32", value: "275", }, // duplicate should be deduped
     ],
     struct_offsets: [
-      { struct_name: "RECT", field_name: "bottom", offset: 12 },
-      { struct_name: "RECT", field_name: "left", offset: 0 },
-      { struct_name: "UNRELATED", field_name: "x", offset: 0 },
+      { struct_name: "RECT", field_name: "bottom", offset: 12, },
+      { struct_name: "RECT", field_name: "left", offset: 0, },
+      { struct_name: "UNRELATED", field_name: "x", offset: 0, },
     ],
     interfaces: [],
     doc_urls: Map([]),
@@ -172,7 +174,9 @@ test "emit_mbt emits sorted constants and scoped struct offsets" {
   assert_true(mbt.contains("pub const OFF_RECT_bottom : Int = 12"))
   assert_true(!mbt.contains("OFF_UNRELATED_x"))
   assert_true(mbt.contains("pub const BIG_I64 : Int64 = -42L"))
-  assert_true(mbt.contains("pub const BIG_U64 : UInt64 = 18446744073709551615UL"))
+  assert_true(
+    mbt.contains("pub const BIG_U64 : UInt64 = 18446744073709551615UL"),
+  )
   assert_true(mbt.contains("pub const E_FAIL : Int32 = -2147467259"))
   assert_true(mbt.contains("pub const WM_TIMER : UInt32 = 275U"))
   // Verify lexical sorting of constants: BIG_I64 < BIG_U64 < E_FAIL < WM_TIMER
@@ -191,7 +195,11 @@ test "emit_mbt emits sorted constants and scoped struct offsets" {
 
 ///|
 test "ir_cache_path changes when constants or enums change" {
-  let p0 = ir_cache_path("metadata/win32/sysinfoapi.rdl", ["GetTickCount"], "Sysinfoapi")
+  let p0 = ir_cache_path(
+    "metadata/win32/sysinfoapi.rdl",
+    ["GetTickCount"],
+    "Sysinfoapi",
+  )
   let p1 = ir_cache_path(
     "metadata/win32/sysinfoapi.rdl",
     ["GetTickCount"],
@@ -221,7 +229,11 @@ fn find_const(ir : UnitIr, name : String) -> ConstIr? {
 }
 
 ///|
-fn find_offset(ir : UnitIr, struct_name : String, field_name : String) -> Int? {
+fn find_offset(
+  ir : UnitIr,
+  struct_name : String,
+  field_name : String,
+) -> Int32? {
   for o in ir.struct_offsets {
     if o.struct_name == struct_name && o.field_name == field_name {
       return Some(o.offset)
@@ -237,16 +249,8 @@ test "winmd extracts real win32 constants and enums via WIR3 and JSON" {
     return
   }
   let want_consts = [
-    "WM_DESTROY",
-    "WM_PAINT",
-    "WM_TIMER",
-    "WS_OVERLAPPEDWINDOW",
-    "SW_SHOW",
-    "SM_CXSCREEN",
-    "COINIT_APARTMENTTHREADED",
-    "NIM_ADD",
-    "S_OK",
-    "E_FAIL",
+    "WM_DESTROY", "WM_PAINT", "WM_TIMER", "WS_OVERLAPPEDWINDOW", "SW_SHOW", "SM_CXSCREEN",
+    "COINIT_APARTMENTTHREADED", "NIM_ADD", "S_OK", "E_FAIL",
   ]
   let wir = winmd_ir_wir(winmd, [], consts=want_consts)
   let ir = match UnitIr::from_hir_bytes(wir) {
@@ -302,10 +306,7 @@ test "winmd extracts exact x64 struct sizes and field offsets for WNDCLASSEXW, M
     return
   }
   let allow = [
-    "RegisterClassExW",
-    "GetMessageW",
-    "GetSystemInfo",
-    "GetWindowRect",
+    "RegisterClassExW", "GetMessageW", "GetSystemInfo", "GetWindowRect",
   ]
   let wir = winmd_ir_wir(winmd, allow)
   let ir = match UnitIr::from_hir_bytes(wir) {
@@ -327,12 +328,24 @@ test "winmd extracts exact x64 struct sizes and field offsets for WNDCLASSEXW, M
   // SYSTEM_INFO offsets
   assert_eq(find_offset(ir, "SYSTEM_INFO", "Anonymous").unwrap(), 0)
   assert_eq(find_offset(ir, "SYSTEM_INFO", "dwPageSize").unwrap(), 4)
-  assert_eq(find_offset(ir, "SYSTEM_INFO", "lpMinimumApplicationAddress").unwrap(), 8)
-  assert_eq(find_offset(ir, "SYSTEM_INFO", "lpMaximumApplicationAddress").unwrap(), 16)
-  assert_eq(find_offset(ir, "SYSTEM_INFO", "dwActiveProcessorMask").unwrap(), 24)
+  assert_eq(
+    find_offset(ir, "SYSTEM_INFO", "lpMinimumApplicationAddress").unwrap(),
+    8,
+  )
+  assert_eq(
+    find_offset(ir, "SYSTEM_INFO", "lpMaximumApplicationAddress").unwrap(),
+    16,
+  )
+  assert_eq(
+    find_offset(ir, "SYSTEM_INFO", "dwActiveProcessorMask").unwrap(),
+    24,
+  )
   assert_eq(find_offset(ir, "SYSTEM_INFO", "dwNumberOfProcessors").unwrap(), 32)
   assert_eq(find_offset(ir, "SYSTEM_INFO", "dwProcessorType").unwrap(), 36)
-  assert_eq(find_offset(ir, "SYSTEM_INFO", "dwAllocationGranularity").unwrap(), 40)
+  assert_eq(
+    find_offset(ir, "SYSTEM_INFO", "dwAllocationGranularity").unwrap(),
+    40,
+  )
   assert_eq(find_offset(ir, "SYSTEM_INFO", "wProcessorLevel").unwrap(), 44)
   assert_eq(find_offset(ir, "SYSTEM_INFO", "wProcessorRevision").unwrap(), 46)
 
@@ -363,7 +376,9 @@ test "winmd extracts exact x64 struct sizes and field offsets for WNDCLASSEXW, M
   assert_true(mbt.contains("pub const SIZEOF_WNDCLASSEXW : Int = 80"))
   assert_true(mbt.contains("pub const OFF_WNDCLASSEXW_lpfnWndProc : Int = 8"))
   assert_true(mbt.contains("pub const OFF_MSG_pt : Int = 36"))
-  assert_true(mbt.contains("pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int = 32"))
+  assert_true(
+    mbt.contains("pub const OFF_SYSTEM_INFO_dwNumberOfProcessors : Int = 32"),
+  )
   assert_true(mbt.contains("pub const OFF_RECT_bottom : Int = 12"))
   // NativeTypedef handle wrappers must not leak OFF_HWND_Value
   assert_true(!mbt.contains("OFF_HWND_"))

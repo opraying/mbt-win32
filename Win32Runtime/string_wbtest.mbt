@@ -1,6 +1,8 @@
 ///|
 test "wide_cstr roundtrip ascii, bmp, surrogate pairs" {
-  let samples = ["", "hi", "C:\\Windows\\System32\\kernel32.dll", "中文测试", "🚀✨"]
+  let samples = [
+    "", "hi", "C:\\Windows\\System32\\kernel32.dll", "中文测试", "🚀✨",
+  ]
   for s in samples {
     let w = to_wide_cstr(s)
     // Must end with 0x0000 terminator
@@ -43,6 +45,7 @@ test "with_wide_cstr and with_cstr read back via raw pointer" {
   assert_eq(ptr_read_wide_cstr(0UL), "")
   assert_eq(ptr_read_cstr(0UL), "")
 }
+
 ///|
 test "wide_buffer / from_wide_fixed / from_cstr_fixed decode caller buffers" {
   let buf = wide_buffer(8)

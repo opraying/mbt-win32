@@ -3,12 +3,11 @@
 ///
 /// Typed helpers over Bcrypt sys bindings.
 /// `BCrypt*` returns `NTSTATUS` (`0` / high-bit clear = success).
-
 #cfg(platform="windows")
 #deprecated("use `b_crypt_open_algorithm_provider`")
 pub fn open_algorithm(
   alg_id_w_z : Bytes,
-  flags : UInt,
+  flags : UInt32,
 ) -> Result[UInt64, UInt32] {
   defer @Win32Runtime.keep_alive(alg_id_w_z)
   let ph = Bytes::make(8, 0)
@@ -26,17 +25,19 @@ pub fn open_algorithm(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_open_algorithm_provider`")
 pub fn open_algorithm(
   alg_id_w_z : Bytes,
-  flags : UInt,
+  flags : UInt32,
 ) -> Result[UInt64, UInt32] {
   ignore(alg_id_w_z)
   ignore(flags)
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_close_algorithm_provider`")
 pub fn close_algorithm(h_algorithm : UInt64) -> Result[Unit, UInt32] {
@@ -49,6 +50,7 @@ pub fn close_algorithm(h_algorithm : UInt64) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_close_algorithm_provider`")
 pub fn close_algorithm(h_algorithm : UInt64) -> Result[Unit, UInt32] {
@@ -56,12 +58,26 @@ pub fn close_algorithm(h_algorithm : UInt64) -> Result[Unit, UInt32] {
   Ok(())
 }
 
-///| Deepen additions
-
+///|
+/// Deepen additions
 #cfg(platform="windows")
 #deprecated("use `b_crypt_encrypt`")
-pub fn encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt) -> Result[Unit, UInt32] {
-  let st = b_crypt_encrypt_sys(h_key, pb_input, cb_input, p_padding_info, pb_iv, cb_iv, pb_output, cb_output, pcb_result, dw_flags)
+pub fn encrypt(
+  h_key : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  p_padding_info : UInt64,
+  pb_iv : UInt64,
+  cb_iv : UInt32,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_encrypt_sys(
+    h_key, pb_input, cb_input, p_padding_info, pb_iv, cb_iv, pb_output, cb_output,
+    pcb_result, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -70,9 +86,21 @@ pub fn encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_i
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_encrypt`")
-pub fn encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt) -> Result[Unit, UInt32] {
+pub fn encrypt(
+  h_key : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  p_padding_info : UInt64,
+  pb_iv : UInt64,
+  cb_iv : UInt32,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_key)
   ignore(pb_input)
   ignore(cb_input)
@@ -86,11 +114,25 @@ pub fn encrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_i
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_decrypt`")
-pub fn decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt) -> Result[Unit, UInt32] {
-  let st = b_crypt_decrypt_sys(h_key, pb_input, cb_input, p_padding_info, pb_iv, cb_iv, pb_output, cb_output, pcb_result, dw_flags)
+pub fn decrypt(
+  h_key : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  p_padding_info : UInt64,
+  pb_iv : UInt64,
+  cb_iv : UInt32,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_decrypt_sys(
+    h_key, pb_input, cb_input, p_padding_info, pb_iv, cb_iv, pb_output, cb_output,
+    pcb_result, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -99,9 +141,21 @@ pub fn decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_i
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_decrypt`")
-pub fn decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_info : UInt64, pb_iv : UInt64, cb_iv : UInt32, pb_output : UInt64, cb_output : UInt32, pcb_result : Bytes, dw_flags : UInt) -> Result[Unit, UInt32] {
+pub fn decrypt(
+  h_key : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  p_padding_info : UInt64,
+  pb_iv : UInt64,
+  cb_iv : UInt32,
+  pb_output : UInt64,
+  cb_output : UInt32,
+  pcb_result : Bytes,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_key)
   ignore(pb_input)
   ignore(cb_input)
@@ -115,11 +169,21 @@ pub fn decrypt(h_key : UInt64, pb_input : UInt64, cb_input : UInt32, p_padding_i
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_hash`")
-pub fn hash_once(h_algorithm : UInt64, pb_secret : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : UInt64, cb_output : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_hash_sys(h_algorithm, pb_secret, cb_secret, pb_input, cb_input, pb_output, cb_output)
+pub fn hash_once(
+  h_algorithm : UInt64,
+  pb_secret : UInt64,
+  cb_secret : UInt32,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  pb_output : UInt64,
+  cb_output : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_hash_sys(
+    h_algorithm, pb_secret, cb_secret, pb_input, cb_input, pb_output, cb_output,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -128,9 +192,18 @@ pub fn hash_once(h_algorithm : UInt64, pb_secret : UInt64, cb_secret : UInt32, p
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_hash`")
-pub fn hash_once(h_algorithm : UInt64, pb_secret : UInt64, cb_secret : UInt32, pb_input : UInt64, cb_input : UInt32, pb_output : UInt64, cb_output : UInt32) -> Result[Unit, UInt32] {
+pub fn hash_once(
+  h_algorithm : UInt64,
+  pb_secret : UInt64,
+  cb_secret : UInt32,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  pb_output : UInt64,
+  cb_output : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_algorithm)
   ignore(pb_secret)
   ignore(cb_secret)
@@ -141,11 +214,19 @@ pub fn hash_once(h_algorithm : UInt64, pb_secret : UInt64, cb_secret : UInt32, p
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_set_property`")
-pub fn set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_set_property_sys(h_object, psz_property, pb_input, cb_input, dw_flags)
+pub fn set_property(
+  h_object : UInt64,
+  psz_property : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_set_property_sys(
+    h_object, psz_property, pb_input, cb_input, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -154,9 +235,16 @@ pub fn set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64,
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_set_property`")
-pub fn set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
+pub fn set_property(
+  h_object : UInt64,
+  psz_property : UInt64,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_object)
   ignore(psz_property)
   ignore(pb_input)
@@ -165,11 +253,21 @@ pub fn set_property(h_object : UInt64, psz_property : UInt64, pb_input : UInt64,
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_generate_symmetric_key`")
-pub fn generate_symmetric_key(h_algorithm : UInt64, ph_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_generate_symmetric_key_sys(h_algorithm, ph_key, pb_key_object, cb_key_object, pb_secret, cb_secret, dw_flags)
+pub fn generate_symmetric_key(
+  h_algorithm : UInt64,
+  ph_key : Bytes,
+  pb_key_object : UInt64,
+  cb_key_object : UInt32,
+  pb_secret : UInt64,
+  cb_secret : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_generate_symmetric_key_sys(
+    h_algorithm, ph_key, pb_key_object, cb_key_object, pb_secret, cb_secret, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -178,9 +276,18 @@ pub fn generate_symmetric_key(h_algorithm : UInt64, ph_key : Bytes, pb_key_objec
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_generate_symmetric_key`")
-pub fn generate_symmetric_key(h_algorithm : UInt64, ph_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, pb_secret : UInt64, cb_secret : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
+pub fn generate_symmetric_key(
+  h_algorithm : UInt64,
+  ph_key : Bytes,
+  pb_key_object : UInt64,
+  cb_key_object : UInt32,
+  pb_secret : UInt64,
+  cb_secret : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_algorithm)
   ignore(ph_key)
   ignore(pb_key_object)
@@ -191,11 +298,19 @@ pub fn generate_symmetric_key(h_algorithm : UInt64, ph_key : Bytes, pb_key_objec
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_duplicate_hash`")
-pub fn duplicate_hash(h_hash : UInt64, ph_new_hash : Bytes, pb_hash_object : UInt64, cb_hash_object : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_duplicate_hash_sys(h_hash, ph_new_hash, pb_hash_object, cb_hash_object, dw_flags)
+pub fn duplicate_hash(
+  h_hash : UInt64,
+  ph_new_hash : Bytes,
+  pb_hash_object : UInt64,
+  cb_hash_object : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_duplicate_hash_sys(
+    h_hash, ph_new_hash, pb_hash_object, cb_hash_object, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -204,9 +319,16 @@ pub fn duplicate_hash(h_hash : UInt64, ph_new_hash : Bytes, pb_hash_object : UIn
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_duplicate_hash`")
-pub fn duplicate_hash(h_hash : UInt64, ph_new_hash : Bytes, pb_hash_object : UInt64, cb_hash_object : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
+pub fn duplicate_hash(
+  h_hash : UInt64,
+  ph_new_hash : Bytes,
+  pb_hash_object : UInt64,
+  cb_hash_object : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_hash)
   ignore(ph_new_hash)
   ignore(pb_hash_object)
@@ -215,11 +337,19 @@ pub fn duplicate_hash(h_hash : UInt64, ph_new_hash : Bytes, pb_hash_object : UIn
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_duplicate_key`")
-pub fn duplicate_key(h_key : UInt64, ph_new_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_duplicate_key_sys(h_key, ph_new_key, pb_key_object, cb_key_object, dw_flags)
+pub fn duplicate_key(
+  h_key : UInt64,
+  ph_new_key : Bytes,
+  pb_key_object : UInt64,
+  cb_key_object : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_duplicate_key_sys(
+    h_key, ph_new_key, pb_key_object, cb_key_object, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -228,9 +358,16 @@ pub fn duplicate_key(h_key : UInt64, ph_new_key : Bytes, pb_key_object : UInt64,
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_duplicate_key`")
-pub fn duplicate_key(h_key : UInt64, ph_new_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
+pub fn duplicate_key(
+  h_key : UInt64,
+  ph_new_key : Bytes,
+  pb_key_object : UInt64,
+  cb_key_object : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_key)
   ignore(ph_new_key)
   ignore(pb_key_object)
@@ -239,11 +376,18 @@ pub fn duplicate_key(h_key : UInt64, ph_new_key : Bytes, pb_key_object : UInt64,
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_secret_agreement`")
-pub fn secret_agreement(h_priv_key : UInt64, h_pub_key : UInt64, ph_agreed_secret : Bytes, dw_flags : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_secret_agreement_sys(h_priv_key, h_pub_key, ph_agreed_secret, dw_flags)
+pub fn secret_agreement(
+  h_priv_key : UInt64,
+  h_pub_key : UInt64,
+  ph_agreed_secret : Bytes,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_secret_agreement_sys(
+    h_priv_key, h_pub_key, ph_agreed_secret, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -252,9 +396,15 @@ pub fn secret_agreement(h_priv_key : UInt64, h_pub_key : UInt64, ph_agreed_secre
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_secret_agreement`")
-pub fn secret_agreement(h_priv_key : UInt64, h_pub_key : UInt64, ph_agreed_secret : Bytes, dw_flags : UInt32) -> Result[Unit, UInt32] {
+pub fn secret_agreement(
+  h_priv_key : UInt64,
+  h_pub_key : UInt64,
+  ph_agreed_secret : Bytes,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_priv_key)
   ignore(h_pub_key)
   ignore(ph_agreed_secret)
@@ -262,11 +412,24 @@ pub fn secret_agreement(h_priv_key : UInt64, h_pub_key : UInt64, ph_agreed_secre
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `b_crypt_import_key`")
-pub fn import_key(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : UInt64, ph_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
-  let st = b_crypt_import_key_sys(h_algorithm, h_import_key, psz_blob_type, ph_key, pb_key_object, cb_key_object, pb_input, cb_input, dw_flags)
+pub fn import_key(
+  h_algorithm : UInt64,
+  h_import_key : UInt64,
+  psz_blob_type : UInt64,
+  ph_key : Bytes,
+  pb_key_object : UInt64,
+  cb_key_object : UInt32,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
+  let st = b_crypt_import_key_sys(
+    h_algorithm, h_import_key, psz_blob_type, ph_key, pb_key_object, cb_key_object,
+    pb_input, cb_input, dw_flags,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0U {
     Ok(())
@@ -275,9 +438,20 @@ pub fn import_key(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : U
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `b_crypt_import_key`")
-pub fn import_key(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : UInt64, ph_key : Bytes, pb_key_object : UInt64, cb_key_object : UInt32, pb_input : UInt64, cb_input : UInt32, dw_flags : UInt32) -> Result[Unit, UInt32] {
+pub fn import_key(
+  h_algorithm : UInt64,
+  h_import_key : UInt64,
+  psz_blob_type : UInt64,
+  ph_key : Bytes,
+  pb_key_object : UInt64,
+  cb_key_object : UInt32,
+  pb_input : UInt64,
+  cb_input : UInt32,
+  dw_flags : UInt32,
+) -> Result[Unit, UInt32] {
   ignore(h_algorithm)
   ignore(h_import_key)
   ignore(psz_blob_type)
@@ -290,7 +464,6 @@ pub fn import_key(h_algorithm : UInt64, h_import_key : UInt64, psz_blob_type : U
   Ok(())
 }
 
-
 ///|
 /// Free a CNG-allocated buffer via `BCryptFreeBuffer`.
 #cfg(platform="windows")
@@ -298,6 +471,7 @@ pub fn free_buffer(pv_buffer : UInt64) -> Unit {
   b_crypt_free_buffer(pv_buffer)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_buffer(pv_buffer : UInt64) -> Unit {
   ignore(pv_buffer)
@@ -315,7 +489,7 @@ pub fn check_ntstatus(st : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
 ///|
 /// `n` cryptographically random bytes from `BCryptGenRandom(NULL, …, BCRYPT_USE_SYSTEM_PREFERRED_RNG)`.
 #cfg(platform="windows")
-pub fn random_bytes(n : Int) -> Bytes raise @Win32Runtime.Win32Failure {
+pub fn random_bytes(n : Int32) -> Bytes raise @Win32Runtime.Win32Failure {
   if n < 0 {
     // STATUS_INVALID_PARAMETER
     check_ntstatus(0xC000000DU)
@@ -335,7 +509,7 @@ pub fn random_bytes(n : Int) -> Bytes raise @Win32Runtime.Win32Failure {
 
 ///|
 #cfg(not(platform="windows"))
-pub fn random_bytes(n : Int) -> Bytes raise @Win32Runtime.Win32Failure {
+pub fn random_bytes(n : Int32) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(n)
   let _ = BCRYPT_USE_SYSTEM_PREFERRED_RNG
   // STATUS_NOT_SUPPORTED
@@ -350,7 +524,7 @@ pub fn random_bytes(n : Int) -> Bytes raise @Win32Runtime.Win32Failure {
 pub fn hash_bytes_view(
   alg_id : String,
   data : BytesView,
-  digest_len : Int,
+  digest_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let ph = Bytes::make(8, 0)
   let st = @Win32Runtime.with_wide_cstr(alg_id, p => {
@@ -389,7 +563,7 @@ pub fn hash_bytes_view(
 pub fn hash_bytes_view(
   alg_id : String,
   data : BytesView,
-  digest_len : Int,
+  digest_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(alg_id)
   ignore(data)
@@ -403,7 +577,7 @@ pub fn hash_bytes_view(
 pub fn hash_bytes(
   alg_id : String,
   data : Bytes,
-  digest_len : Int,
+  digest_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   hash_bytes_view(alg_id, data[:], digest_len)
 }
@@ -479,12 +653,18 @@ pub fn hmac_bytes_view(
   let key_ptr = if key.length() == 0 {
     @Win32Runtime.bytes_ptr(raw_key)
   } else {
-    @Win32Runtime.ptr_offset(@Win32Runtime.bytes_ptr(raw_key), key.start_offset())
+    @Win32Runtime.ptr_offset(
+      @Win32Runtime.bytes_ptr(raw_key),
+      key.start_offset(),
+    )
   }
   let data_ptr = if data.length() == 0 {
     @Win32Runtime.bytes_ptr(raw_data)
   } else {
-    @Win32Runtime.ptr_offset(@Win32Runtime.bytes_ptr(raw_data), data.start_offset())
+    @Win32Runtime.ptr_offset(
+      @Win32Runtime.bytes_ptr(raw_data),
+      data.start_offset(),
+    )
   }
   check_ntstatus(
     b_crypt_hash_sys(
@@ -580,7 +760,7 @@ pub fn pbkdf2_hmac_sha256_view(
   password : BytesView,
   salt : BytesView,
   iterations : UInt64,
-  key_len : Int,
+  key_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   if key_len < 0 {
     check_ntstatus(0xC000000DU)
@@ -630,7 +810,7 @@ pub fn pbkdf2_hmac_sha256_view(
   password : BytesView,
   salt : BytesView,
   iterations : UInt64,
-  key_len : Int,
+  key_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(password)
   ignore(salt)
@@ -646,7 +826,7 @@ pub fn pbkdf2_hmac_sha256(
   password : Bytes,
   salt : Bytes,
   iterations : UInt64,
-  key_len : Int,
+  key_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   pbkdf2_hmac_sha256_view(password[:], salt[:], iterations, key_len)
 }
@@ -882,8 +1062,8 @@ pub fn aes_gcm_encrypt(
   key : Bytes,
   iv : Bytes,
   plaintext : Bytes,
-  aad? : Bytes = b"",
-  tag_len? : Int = 16,
+  aad~ : Bytes = b"",
+  tag_len~ : Int32 = 16,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   if tag_len <= 0 || tag_len > 16 || iv.length() == 0 {
     check_ntstatus(0xC000000DU)
@@ -940,8 +1120,8 @@ pub fn aes_gcm_encrypt(
   key : Bytes,
   iv : Bytes,
   plaintext : Bytes,
-  aad? : Bytes = b"",
-  tag_len? : Int = 16,
+  aad~ : Bytes = b"",
+  tag_len~ : Int32 = 16,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(key)
   ignore(iv)
@@ -960,10 +1140,12 @@ pub fn aes_gcm_decrypt(
   key : Bytes,
   iv : Bytes,
   ciphertext_and_tag : Bytes,
-  aad? : Bytes = b"",
-  tag_len? : Int = 16,
+  aad~ : Bytes = b"",
+  tag_len~ : Int32 = 16,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
-  if tag_len <= 0 || tag_len > 16 || iv.length() == 0 ||
+  if tag_len <= 0 ||
+    tag_len > 16 ||
+    iv.length() == 0 ||
     ciphertext_and_tag.length() < tag_len {
     check_ntstatus(0xC000000DU)
   }
@@ -1007,8 +1189,8 @@ pub fn aes_gcm_decrypt(
   key : Bytes,
   iv : Bytes,
   ciphertext_and_tag : Bytes,
-  aad? : Bytes = b"",
-  tag_len? : Int = 16,
+  aad~ : Bytes = b"",
+  tag_len~ : Int32 = 16,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(key)
   ignore(iv)

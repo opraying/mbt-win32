@@ -21,20 +21,30 @@ fn package_dir(config_path : String) -> String {
 }
 
 ///|
-fn merge_sizes(ir : UnitIr, sizes : Map[String, Int]) -> UnitIr {
+fn merge_sizes(ir : UnitIr, sizes : Map[String, Int32]) -> UnitIr {
   for k, v in sizes {
     ir.struct_sizes.set(k, v)
   }
   ir
 }
 
+///|
 /// Stage timings for one `load_unit_ir` / emit (microseconds). Reset per package.
-let last_winmd_us : Array[Int] = [0]
-let last_json_us : Array[Int] = [0]
-let last_hir_us : Array[Int] = [0]
-let last_emit_us : Array[Int] = [0]
+let last_winmd_us : Array[Int32] = [0]
+
+///|
+let last_json_us : Array[Int32] = [0]
+
+///|
+let last_hir_us : Array[Int32] = [0]
+
+///|
+let last_emit_us : Array[Int32] = [0]
+
+///|
 let last_ir_source : Array[String] = [""]
 
+///|
 fn reset_stage_timing() -> Unit {
   last_winmd_us[0] = 0
   last_json_us[0] = 0
@@ -43,6 +53,7 @@ fn reset_stage_timing() -> Unit {
   last_ir_source[0] = ""
 }
 
+///|
 fn print_stage_timing(pkg : String) -> Unit {
   if !gen_timing_enabled() {
     return
@@ -60,10 +71,13 @@ fn print_stage_timing(pkg : String) -> Unit {
 /// Cold path (today): winmd → JSON string → `from_winmd_json_fast` (still JSON),
 /// then store WIR2. When MethodDef lands `win32_winmd_ir_wir`, prefer Bytes WIR2
 /// before JSON.
-let cli_arch_override : Array[Int] = [0]
+let cli_arch_override : Array[Int32] = [0]
 
 ///|
-pub fn resolve_arch_mask(cfg : TranslationConfig, cli_arch? : Int = 0) -> Int {
+pub fn resolve_arch_mask(
+  cfg : TranslationConfig,
+  cli_arch~ : Int32 = 0,
+) -> Int32 {
   if cli_arch > 0 {
     return cli_arch
   }
@@ -73,7 +87,11 @@ pub fn resolve_arch_mask(cfg : TranslationConfig, cli_arch? : Int = 0) -> Int {
   match @env.get_env_var("WIN32_ARCH") {
     Some(v) => {
       let parsed = parse_arch_mask(v)
-      if parsed > 0 { parsed } else { ARCH_DEFAULT }
+      if parsed > 0 {
+        parsed
+      } else {
+        ARCH_DEFAULT
+      }
     }
     None => ARCH_DEFAULT
   }
@@ -122,9 +140,7 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
         // Cache hit: return WIR4 decode only — no JSON parse.
         return ir2
       }
-      None => {
-        last_hir_us[0] = elapsed_us(t_hir)
-      }
+      None => last_hir_us[0] = elapsed_us(t_hir)
     }
   }
   let mut ir : UnitIr = {
@@ -145,12 +161,14 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
   }
   let mut got = false
   if win32_file_exists(winmd_path) != 0 &&
-      (cfg.allowlist.length() != 0 ||
-        cfg.constants.length() != 0 ||
-        cfg.enums.length() != 0 ||
-        cfg.interfaces.length() != 0 ||
-        cfg.guids.length() != 0 ||
-        cfg.property_keys.length() != 0) {
+    (
+      cfg.allowlist.length() != 0 ||
+      cfg.constants.length() != 0 ||
+      cfg.enums.length() != 0 ||
+      cfg.interfaces.length() != 0 ||
+      cfg.guids.length() != 0 ||
+      cfg.property_keys.length() != 0
+    ) {
     // Prefer C→WIR (no JSON). Fall back to JSON then RDL.
     let t_winmd = now_us()
     let wir = winmd_ir_wir(
@@ -173,10 +191,10 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
           last_hir_us[0] = last_hir_us[0] + elapsed_us(t_hir)
           last_json_us[0] = 0
           if parsed.methods.length() != 0 ||
-              parsed.constants.length() != 0 ||
-              parsed.interfaces.length() != 0 ||
-              parsed.guids.length() != 0 ||
-              parsed.property_keys.length() != 0 {
+            parsed.constants.length() != 0 ||
+            parsed.interfaces.length() != 0 ||
+            parsed.guids.length() != 0 ||
+            parsed.property_keys.length() != 0 {
             ir = merge_sizes(parsed, cfg.struct_sizes)
             got = true
             last_ir_source[0] = "winmd-wir"
@@ -211,10 +229,10 @@ fn load_unit_ir(pkg : String, cfg : TranslationConfig) -> UnitIr {
         Ok(parsed) => {
           last_json_us[0] = elapsed_us(t_json)
           if parsed.methods.length() != 0 ||
-              parsed.constants.length() != 0 ||
-              parsed.interfaces.length() != 0 ||
-              parsed.guids.length() != 0 ||
-              parsed.property_keys.length() != 0 {
+            parsed.constants.length() != 0 ||
+            parsed.interfaces.length() != 0 ||
+            parsed.guids.length() != 0 ||
+            parsed.property_keys.length() != 0 {
             ir = parsed
             got = true
             last_ir_source[0] = "winmd-json"
@@ -293,7 +311,9 @@ pub fn nogil_moon_pkg_problems(moon_pkg : String) -> Array[String] {
     out.push("options(\"native-stub\": [ ..., \"nogil.generated.c\" ])")
   }
   if !moon_pkg.contains("\"opraying/win32/Win32Runtime\"") {
-    out.push("import \"opraying/win32/Win32Runtime\" (links win32_gil_release/restore)")
+    out.push(
+      "import \"opraying/win32/Win32Runtime\" (links win32_gil_release/restore)",
+    )
   }
   out
 }
@@ -321,11 +341,15 @@ fn generate_nogil(
   // (a nogil trampoline would import the export statically).
   let static_nogil = cfg.nogil.filter(n => !deferred.contains(n))
   let c_out = "generated/\{pkg}/nogil.generated.c"
-  write_out(c_out, emit_nogil_c(ir, pkg, static_nogil, renames=cfg.renames, raw~))
+  write_out(
+    c_out,
+    emit_nogil_c(ir, pkg, static_nogil, renames=cfg.renames, raw~),
+  )
   let link_path = "\{pkg}/nogil.generated.c"
   match symlink_or_copy(link_path, "../generated/\{pkg}/nogil.generated.c") {
     Err(e) => die(e)
-    Ok(_) => println("link \{link_path} -> ../generated/\{pkg}/nogil.generated.c")
+    Ok(_) =>
+      println("link \{link_path} -> ../generated/\{pkg}/nogil.generated.c")
   }
   let moon_pkg = match read_utf8_file("\{pkg}/moon.pkg") {
     Err(e) => die(e)
@@ -361,12 +385,12 @@ fn generate_lazy(
   ir : UnitIr,
   raw : RawPtrConfig,
   deferred : Array[String],
-  min_build : Int,
+  min_build : Int32,
 ) -> Unit {
   if deferred.length() == 0 {
     return
   }
-  let builds : Map[String, Int] = Map([])
+  let builds : Map[String, Int32] = Map([])
   for n in deferred {
     match method_since(ir, cfg.since, n) {
       Some((b, _)) => builds.set(n, b)
@@ -376,12 +400,21 @@ fn generate_lazy(
   let c_out = "generated/\{pkg}/lazy.generated.c"
   write_out(
     c_out,
-    emit_lazy_c(ir, pkg, deferred, builds, renames=cfg.renames, raw~, nogil=cfg.nogil.filter(n => deferred.contains(n))),
+    emit_lazy_c(
+      ir,
+      pkg,
+      deferred,
+      builds,
+      renames=cfg.renames,
+      raw~,
+      nogil=cfg.nogil.filter(n => deferred.contains(n)),
+    ),
   )
   let link_path = "\{pkg}/lazy.generated.c"
   match symlink_or_copy(link_path, "../generated/\{pkg}/lazy.generated.c") {
     Err(e) => die(e)
-    Ok(_) => println("link \{link_path} -> ../generated/\{pkg}/lazy.generated.c")
+    Ok(_) =>
+      println("link \{link_path} -> ../generated/\{pkg}/lazy.generated.c")
   }
   let moon_pkg = match read_utf8_file("\{pkg}/moon.pkg") {
     Err(e) => die(e)
@@ -430,7 +463,14 @@ fn generate_pkg(pkg : String) -> Unit {
   let arch_tag = if arch != ARCH_DEFAULT { "\n# arch=\{arch}" } else { "" }
   let config_text = config_text +
     "\n# windows-target min_build=\{min_build}\n# docs \{docs_fingerprint(WIN32_DOCS_PATH)}\{arch_tag}\n"
-  if emit_stamp_try_skip(pkg, mbt_out, link_out, source, cfg.allowlist, config_text) {
+  if emit_stamp_try_skip(
+      pkg,
+      mbt_out,
+      link_out,
+      source,
+      cfg.allowlist,
+      config_text,
+    ) {
     println("emit-stamp skip \{pkg}")
     ensure_pkg_symlink(pkg, stub)
     last_ir_source[0] = "stamp"
@@ -453,7 +493,9 @@ fn generate_pkg(pkg : String) -> Unit {
   }
   let deferred = lazy_methods(ir, min_build, cfg.since)
 
-  write_out(mbt_out, emit_mbt(
+  write_out(
+    mbt_out,
+    emit_mbt(
       ir,
       pkg,
       typed=cfg.typed,
@@ -462,13 +504,18 @@ fn generate_pkg(pkg : String) -> Unit {
       nogil=cfg.nogil,
       raw~,
       layouts=cfg.struct_layouts,
-      offset_scope=cfg.struct_closure_depth > 0 || cfg.struct_layouts.length() > 0,
+      offset_scope=cfg.struct_closure_depth > 0 ||
+        cfg.struct_layouts.length() > 0,
       min_build~,
       since=cfg.since,
       typed_structs=cfg.typed_structs,
       implement=cfg.implement,
-    ))
-  write_out(link_out, emit_link_json(ir, "opraying/win32/\{pkg}", cfg.msvc_libs))
+    ),
+  )
+  write_out(
+    link_out,
+    emit_link_json(ir, "opraying/win32/\{pkg}", cfg.msvc_libs),
+  )
   ensure_pkg_symlink(pkg, stub)
   generate_nogil(pkg, cfg, ir, raw, deferred)
   generate_lazy(pkg, cfg, ir, raw, deferred, min_build)
@@ -555,9 +602,10 @@ fn generate_winrt_pkg(pkg : String, cfg : TranslationConfig) -> Unit {
   }
   let reader_types = cfg.winrt_types.copy()
   match winrt_generic_inputs(cfg.winrt_generics) {
-    Ok(extra) => for x in extra {
-      reader_types.push(x)
-    }
+    Ok(extra) =>
+      for x in extra {
+        reader_types.push(x)
+      }
     Err(e) => die("\{cfg_path}: \{e}")
   }
   if emit_stamp_try_skip(pkg, mbt_out, link_out, winmd, stamp_key, config_text) {
@@ -697,13 +745,15 @@ fn sorted_strings(xs : Array[String]) -> Array[String] {
 
 ///|
 /// Kahn / topo waves from `[required-crates]` for parallel generate.
-fn topo_pkg_waves(configs : Map[String, TranslationConfig]) -> Array[Array[String]] {
+fn topo_pkg_waves(
+  configs : Map[String, TranslationConfig],
+) -> Array[Array[String]] {
   let pkgs : Array[String] = []
   for p, _ in configs {
     pkgs.push(p)
   }
   let pkgs_sorted = sorted_strings(pkgs)
-  let indeg : Map[String, Int] = Map([])
+  let indeg : Map[String, Int32] = Map([])
   let dependents : Map[String, Array[String]] = Map([])
   for p in pkgs_sorted {
     indeg.set(p, 0)
@@ -738,17 +788,17 @@ fn topo_pkg_waves(configs : Map[String, TranslationConfig]) -> Array[Array[Strin
       }
     }
     let wave = if ready.length() == 0 {
-        // Cycle / missing edge: dump remaining so generate still progresses.
-        let rest : Array[String] = []
-        for p in pkgs_sorted {
-          if !placed.contains(p) {
-            rest.push(p)
-          }
+      // Cycle / missing edge: dump remaining so generate still progresses.
+      let rest : Array[String] = []
+      for p in pkgs_sorted {
+        if !placed.contains(p) {
+          rest.push(p)
         }
-        rest
-      } else {
-        ready
       }
+      rest
+    } else {
+      ready
+    }
     for p in wave {
       placed.set(p, true)
       placed_n = placed_n + 1
@@ -860,6 +910,7 @@ fn configs_with_inferred(
   out
 }
 
+///|
 fn print_pkg_waves(
   configs : Map[String, TranslationConfig],
   only : Array[String],
@@ -867,10 +918,10 @@ fn print_pkg_waves(
   with_inferred : Bool,
 ) -> Unit {
   let graph = if with_inferred {
-      configs_with_inferred(configs)
-    } else {
-      configs
-    }
+    configs_with_inferred(configs)
+  } else {
+    configs
+  }
   let selected : Map[String, Bool] = Map([])
   if only.length() == 0 {
     for p, _ in configs {
@@ -897,6 +948,7 @@ fn print_pkg_waves(
   }
 }
 
+///|
 fn print_pkg_deps(
   configs : Map[String, TranslationConfig],
   only : Array[String],
@@ -923,21 +975,35 @@ fn print_pkg_deps(
   }
 }
 
+///|
 fn usage_tools() -> Unit {
   println(
     "Usage: moon run Win32Tools --target native -- generate [Pkg ...] [--with-deps] [--with-inferred-deps]",
   )
-  println("       moon run Win32Tools --target native -- --print-waves [Pkg ...] [--with-deps] [--with-inferred-deps]")
-  println("       moon run Win32Tools --target native -- --print-deps [Pkg ...]")
+  println(
+    "       moon run Win32Tools --target native -- --print-waves [Pkg ...] [--with-deps] [--with-inferred-deps]",
+  )
+  println(
+    "       moon run Win32Tools --target native -- --print-deps [Pkg ...]",
+  )
   println("       moon run Win32Tools --target native -- --readmes")
   println("       moon run Win32Tools --target native -- --os-table")
-  println("  Prefers _cache/Windows.Win32.winmd; falls back to metadata/win32/*.rdl")
-  println("  --with-deps: also regenerate [required-crates] forward closure (toml)")
-  println("  --with-inferred-deps: also walk type-inferred deps (*FOO → owner pkg)")
+  println(
+    "  Prefers _cache/Windows.Win32.winmd; falls back to metadata/win32/*.rdl",
+  )
+  println(
+    "  --with-deps: also regenerate [required-crates] forward closure (toml)",
+  )
+  println(
+    "  --with-inferred-deps: also walk type-inferred deps (*FOO → owner pkg)",
+  )
   println("  --print-waves: print required-crates topo waves (waveN:Pkg,...)")
-  println("  --print-deps: print declared+inferred deps; write _cache/deps/<Pkg>.required.txt")
+  println(
+    "  --print-deps: print declared+inferred deps; write _cache/deps/<Pkg>.required.txt",
+  )
 }
 
+///|
 fn main {
   ir_cache_reset_stats()
   emit_stamp_reset_stats()
@@ -1038,7 +1104,5 @@ fn main {
   }
   let (hits, misses) = ir_cache_stats()
   let stamp_skips = emit_stamp_skip_count()
-  println(
-    "ir-cache hit=\{hits} miss=\{misses} emit-stamp skip=\{stamp_skips}",
-  )
+  println("ir-cache hit=\{hits} miss=\{misses} emit-stamp skip=\{stamp_skips}")
 }

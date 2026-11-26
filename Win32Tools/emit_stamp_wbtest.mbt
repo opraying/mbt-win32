@@ -26,12 +26,7 @@ test "emit_stamp_try_skip_roundtrip" {
   emit_stamp_reset_stats()
   emit_stamp_store("EmitStampTest", source, allow, config)
   let hit = emit_stamp_try_skip(
-    "EmitStampTest",
-    mbt_out,
-    link_out,
-    source,
-    allow,
-    config,
+    "EmitStampTest", mbt_out, link_out, source, allow, config,
   )
   inspect(hit, content="true")
   assert_eq(emit_stamp_skip_count(), 1)

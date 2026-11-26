@@ -2,7 +2,6 @@
 /// Smoke for typed-layer last-error / Result helpers (`@Win32Runtime`) and
 /// Foundation aliases / `GENERIC_*` constants. Generate on any host; run on
 /// Windows + MSVC.
-
 #cfg(platform="windows")
 fn smoke() -> Unit {
   @Win32Runtime.set_last_error(12345678)
@@ -63,6 +62,7 @@ fn smoke() -> Unit {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 fn smoke() -> Unit {
   println("error_smoke: generate on Mac; run on Windows (MSVC + vcvars64)")

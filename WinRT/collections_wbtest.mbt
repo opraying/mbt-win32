@@ -82,9 +82,18 @@ test "generated collection IIDs == computed" {
   let o = @Win32Runtime.WINRT_SIG_OBJECT
   let kss = sig_ikey_value_pair(s, s)
   let kso = sig_ikey_value_pair(s, o)
-  assert_eq(@Windows_Foundation_Collections.IIterable_String::iid(), iid_iiterable(s))
-  assert_eq(@Windows_Foundation_Collections.IIterator_String::iid(), iid_iiterator(s))
-  assert_eq(@Windows_Foundation_Collections.IVector_String::iid(), iid_ivector(s))
+  assert_eq(
+    @Windows_Foundation_Collections.IIterable_String::iid(),
+    iid_iiterable(s),
+  )
+  assert_eq(
+    @Windows_Foundation_Collections.IIterator_String::iid(),
+    iid_iiterator(s),
+  )
+  assert_eq(
+    @Windows_Foundation_Collections.IVector_String::iid(),
+    iid_ivector(s),
+  )
   assert_eq(@Windows_Storage.IVector_String::iid(), iid_ivector(s))
   assert_eq(
     @Windows_Foundation_Collections.IVectorView_String::iid(),
@@ -139,7 +148,10 @@ test "generated collection IIDs == computed" {
     iid_imap_changed_event_args(s),
   )
   // Non-generic interfaces: generated IIDs vs the SDK header uuids.
-  assert_eq(iid_iproperty_set().to_string(), "8a43ed9f-f4e6-4421-acf9-1dab2986820c")
+  assert_eq(
+    iid_iproperty_set().to_string(),
+    "8a43ed9f-f4e6-4421-acf9-1dab2986820c",
+  )
   assert_eq(
     iid_iproperty_value().to_string(),
     "4bd682dd-7554-40e9-9a9b-82654ede7e62",

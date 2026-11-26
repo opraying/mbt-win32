@@ -37,7 +37,7 @@ fn expect(cond : Bool, what : String) -> Unit {
 #cfg(platform="windows")
 fn stage_worker() -> UInt32 raise @Win32Runtime.Win32Failure {
   check_released("start")
-  let saw_gil : Ref[Bool] = { val: false }
+  let saw_gil : Ref[Bool] = { val: false, }
   let t = @Win32Runtime.spawn_thread(fn() {
     saw_gil.val = @Win32Runtime.gil_held()
     41U + 1U
@@ -53,10 +53,10 @@ fn stage_worker() -> UInt32 raise @Win32Runtime.Win32Failure {
 
 ///|
 #cfg(platform="windows")
-fn stage_threadpool() -> (Int, Int) raise @Win32Runtime.Win32Failure {
+fn stage_threadpool() -> (Int32, Int32) raise @Win32Runtime.Win32Failure {
   let done = @Synchapi.Event::new(true, false)
   defer done.close()
-  let counter : Ref[Int] = { val: 0 }
+  let counter : Ref[Int32] = { val: 0, }
   let works : Array[@Threadpoolapiset.ThreadpoolWork] = []
   for _ in 0..<8 {
     works.push(
@@ -81,8 +81,12 @@ fn stage_threadpool() -> (Int, Int) raise @Win32Runtime.Win32Failure {
   }
   expect(signaled && counter.val == 8, "work batch ran: \{counter.val}")
   check_released("after thread pool batch")
-  let ticks : Ref[Int] = { val: 0 }
-  let timer = @Threadpoolapiset.ThreadpoolTimer::new(fn() { ticks.val += 1 }, 5U, 0U)
+  let ticks : Ref[Int32] = { val: 0, }
+  let timer = @Threadpoolapiset.ThreadpoolTimer::new(
+    fn() { ticks.val += 1 },
+    5U,
+    0U,
+  )
   let mut spins = 0
   while ticks.val == 0 && spins < 250 {
     @Synchapi.sleep_ms(10U)
@@ -96,7 +100,7 @@ fn stage_threadpool() -> (Int, Int) raise @Win32Runtime.Win32Failure {
 
 ///|
 #cfg(platform="windows")
-fn stage_delegate() -> Int raise @Win32Runtime.Win32Failure {
+fn stage_delegate() -> Int32 raise @Win32Runtime.Win32Failure {
   @Roapi.ro_init_mta()
   defer @Roapi.ro_uninit()
   let ps = @WinRT.PropertySet::new()
@@ -119,10 +123,10 @@ fn stage_delegate() -> Int raise @Win32Runtime.Win32Failure {
 
 ///|
 #cfg(platform="windows")
-fn stage_scope() -> Int raise @Win32Runtime.Win32Failure {
-  let total : Ref[Int] = { val: 0 }
+fn stage_scope() -> Int32 raise @Win32Runtime.Win32Failure {
+  let total : Ref[Int32] = { val: 0, }
   let n = @Win32Runtime.with_threads(fn() raise @Win32Runtime.Win32Failure {
-    for i in 1..=2 {
+    for i in 1..<=2 {
       let t = @Win32Runtime.spawn_thread(fn() {
         total.val += i
         0U

@@ -184,7 +184,8 @@ fn out_scalar(nt : TypeIr) -> (String, String)? {
         "i8" => Some(("Int64", "@Win32Runtime.read_u64_le"))
         "u2" => Some(("UInt16", "@Win32Runtime.read_u16_le"))
         // Pointer-sized handle / address written by the callee (`PHKEY`, `void**`).
-        "ptr" | "fnptr" | "class" => Some(("UInt64", "@Win32Runtime.read_u64_le"))
+        "ptr" | "fnptr" | "class" =>
+          Some(("UInt64", "@Win32Runtime.read_u64_le"))
         _ => None
       }
     }
@@ -211,11 +212,11 @@ pub fn emit_typed_wrapper(
   name : String,
   sys_name : String,
   set_last_error : Bool,
-  sizes? : Map[String, Int] = Map([]),
-  raw? : RawPtrConfig = RawPtrConfig::new(),
-  doc_url? : String = "",
-  narrow_strings? : Bool = true,
-  sys_raises? : Bool = false,
+  sizes~ : Map[String, Int32] = Map([]),
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
+  doc_url~ : String = "",
+  narrow_strings~ : Bool = true,
+  sys_raises~ : Bool = false,
 ) -> Result[String, String] {
   let sig = method_sig(m, sizes, Map([]), raw)
   if sig.params.length() != m.params.length() {
@@ -239,7 +240,7 @@ pub fn emit_typed_wrapper(
     }
     used.set(pname, true)
     if (p.flags & PARAM_FLAG_RESERVED) != 0 && sys_ty != "Bytes" {
-      params.push({ sig: "", name: "", pre: [], arg: zero_literal(sys_ty) })
+      params.push({ sig: "", name: "", pre: [], arg: zero_literal(sys_ty), })
     } else if is_ansi_string_param(p, nt) {
       // Narrow strings: only for APIs without a W twin (`GetProcAddress`,
       // OIDs, DNS names), encoded as UTF-8 (ASCII-safe).
@@ -319,8 +320,8 @@ pub fn emit_typed_wrapper(
         pre.push("defer @Win32Runtime.keep_alive_fixed(\{v})")
         "@Win32Runtime.fixed_bytes_ptr(\{v})"
       }
-      params.push({ sig: "", name: "", pre, arg })
-      outs.push({ read, ty: oty })
+      params.push({ sig: "", name: "", pre, arg, })
+      outs.push({ read, ty: oty, })
     } else if nt.kind == "i4" && nt.name == "BOOL" {
       params.push({
         sig: "\{pname} : Bool",
@@ -388,7 +389,12 @@ pub fn emit_typed_wrapper(
         arg: pname,
       })
     } else {
-      params.push({ sig: "\{pname} : \{sys_ty}", name: pname, pre: [], arg: pname })
+      params.push({
+        sig: "\{pname} : \{sys_ty}",
+        name: pname,
+        pre: [],
+        arg: pname,
+      })
     }
   }
   if outs.length() > 6 {
@@ -423,7 +429,11 @@ pub fn emit_typed_wrapper(
     (m.ret_flags & PARAM_FLAG_RAII_CLOSE_HANDLE) != 0 &&
     (m.ret_flags & PARAM_FLAG_DO_NOT_RELEASE) == 0 &&
     m.name != "GetStdHandle"
-  let ret_ty = if is_raii_handle_ret { "@Win32Runtime.OwnedHandle" } else { ret_ty }
+  let ret_ty = if is_raii_handle_ret {
+    "@Win32Runtime.OwnedHandle"
+  } else {
+    ret_ty
+  }
   // `sys_raises`: the Sys binding is lazy (newer than the floor) and raises
   // `RequiresWindows` itself, so the wrapper raises too.
   let raises = sys_raises ||
@@ -459,8 +469,15 @@ pub fn emit_typed_wrapper(
   // Positional parameters first, then labelled optional ones (call order of
   // the raw extern is unchanged: labelled args bind by name).
   let sigs = params.filter(p => !p.sig.is_empty()).map(p => p.sig)
-  let sig_s = [..sigs.filter(s => !s.contains("? :")), ..sigs.filter(s => s.contains("? :"))].join(", ")
-  let ret_s = if raises { "\{final_ty} raise @Win32Runtime.Win32Failure" } else { final_ty }
+  let sig_s = [
+    ..sigs.filter(s => !s.contains("? :")),
+    ..sigs.filter(s => s.contains("? :")),
+  ].join(", ")
+  let ret_s = if raises {
+    "\{final_ty} raise @Win32Runtime.Win32Failure"
+  } else {
+    final_ty
+  }
   // Windows body.
   let body : Array[String] = []
   for p in params {
@@ -501,7 +518,9 @@ pub fn emit_typed_wrapper(
     "handle" =>
       if is_raii_handle_ret {
         if shape == "tuple" {
-          body.push("let r = @Win32Runtime.OwnedHandle::from_raw_checked(\{call})")
+          body.push(
+            "let r = @Win32Runtime.OwnedHandle::from_raw_checked(\{call})",
+          )
         } else {
           body.push("@Win32Runtime.OwnedHandle::from_raw_checked(\{call})")
         }
@@ -510,7 +529,12 @@ pub fn emit_typed_wrapper(
       } else {
         body.push("@Win32Runtime.check_win32_handle(\{call})")
       }
-    _ => if shape == "tuple" { body.push("let r = \{call}") } else { body.push(call) }
+    _ =>
+      if shape == "tuple" {
+        body.push("let r = \{call}")
+      } else {
+        body.push(call)
+      }
   }
   match shape {
     "outs" => body.push(out_expr)
@@ -519,13 +543,15 @@ pub fn emit_typed_wrapper(
     _ => ()
   }
   // Docs.
-  let mut doc = "///|\n/// `\{m.name}` (`\{m.dll}`), idiomatic form of the raw `\{sys_name}`.\n" + doc_line(win32_summary(m.name))
+  let mut doc = "///|\n/// `\{m.name}` (`\{m.dll}`), idiomatic form of the raw `\{sys_name}`.\n" +
+    doc_line(win32_summary(m.name))
   match ret_kind {
     "bool_raise" | "handle" =>
       doc = doc +
         "/// Raises `Win32Failure::Win32ErrorCode(GetLastError())` on failure.\n"
     "hresult" =>
-      doc = doc + "/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.\n"
+      doc = doc +
+        "/// Raises `Win32Failure::HResultError(hr)` when `FAILED(hr)`.\n"
     "ntstatus" =>
       doc = doc +
         "/// Raises `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when `!NT_SUCCESS(status)`.\n"
@@ -539,24 +565,26 @@ pub fn emit_typed_wrapper(
   }
   match shape {
     "outs" =>
-      doc = doc + "/// Returns the `[Out]` value\{if outs.length() > 1 { "s" } else { "" }}.\n"
+      doc = doc +
+        "/// Returns the `[Out]` value\{if outs.length() > 1 { "s" } else { "" }}.\n"
     "option" =>
-      doc = doc + "/// Returns the `[Out]` value\{if outs.length() > 1 { "s" } else { "" }} when the call returns `TRUE`, else `None`.\n"
+      doc = doc +
+        "/// Returns the `[Out]` value\{if outs.length() > 1 { "s" } else { "" }} when the call returns `TRUE`, else `None`.\n"
     "tuple" => doc = doc + "/// Returns `(return value, [Out] values…)`.\n"
     _ => ()
   }
   doc = doc +
-    (
-      if raises {
-        "/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.\n"
-      } else {
-        "/// Off Windows: returns a zero value.\n"
-      }
-    )
+    (if raises {
+      "/// Off Windows: raises `ERROR_CALL_NOT_IMPLEMENTED`.\n"
+    } else {
+      "/// Off Windows: returns a zero value.\n"
+    })
   if !doc_url.is_empty() {
     doc = doc + "/// Docs: <\{doc_url}>\n"
   }
-  let body = if m.name == "CloseHandle" && params.length() == 1 && !params[0].name.is_empty() {
+  let body = if m.name == "CloseHandle" &&
+    params.length() == 1 &&
+    !params[0].name.is_empty() {
     ["@Win32Runtime.unwrap_win32(\{params[0].name}.close())"]
   } else {
     body
@@ -580,7 +608,8 @@ pub fn emit_typed_wrapper(
         } else {
           "(\{outs.map(o => zero_literal(o.ty)).join(", ")})"
         }
-      "tuple" => "(\{zero_literal(ret_ty)}, \{outs.map(o => zero_literal(o.ty)).join(", ")})"
+      "tuple" =>
+        "(\{zero_literal(ret_ty)}, \{outs.map(o => zero_literal(o.ty)).join(", ")})"
       _ => zero_literal(final_ty)
     }
   }
@@ -594,6 +623,7 @@ pub fn emit_typed_wrapper(
   }
   Ok(win + "\n" + host + avail)
 }
+
 ///|
 /// `renames` plus `<snake>_sys` for every non-`W` `[typed]` API whose
 /// wrapper takes over the snake name (explicit `[rename]`s win).
@@ -626,7 +656,7 @@ pub fn typed_problems(
   ir : UnitIr,
   typed : Map[String, String],
   renames : Map[String, String],
-  raw? : RawPtrConfig = RawPtrConfig::new(),
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
 ) -> Array[String] {
   let out : Array[String] = []
   if typed.is_empty() {
@@ -641,7 +671,8 @@ pub fn typed_problems(
   }
   for api, explicit in typed {
     match by_name.get(api) {
-      None => out.push("\{api}: not in this package's methods (add to [allowlist]?)")
+      None =>
+        out.push("\{api}: not in this package's methods (add to [allowlist]?)")
       Some(m) => {
         let name = typed_name(ir, api, explicit)
         match taken.get(name) {
@@ -668,6 +699,7 @@ pub fn typed_problems(
   }
   out
 }
+
 ///|
 /// `api` has a `<api>W` twin in `ir` (so `api` itself is the ANSI form).
 pub fn has_wide_twin(ir : UnitIr, api : String) -> Bool {

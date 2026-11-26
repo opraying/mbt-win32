@@ -3,9 +3,7 @@ test "sha1 FIPS 180 vectors" {
   assert_eq(hex_lower(sha1(b"")), "da39a3ee5e6b4b0d3255bfef95601890afd80709")
   assert_eq(hex_lower(sha1(b"abc")), "a9993e364706816aba3e25717850c26c9cd0d89d")
   assert_eq(
-    hex_lower(
-      sha1(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"),
-    ),
+    hex_lower(sha1(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")),
     "84983e441c3bd26ebaae4aa1f95129e5e54670f1",
   )
   // 64-byte input: padding spills into a second block.
@@ -13,7 +11,10 @@ test "sha1 FIPS 180 vectors" {
   assert_eq(hex_lower(sha1(block)), "0098ba824b5c16427bd7a1122a5a442a25ec644d")
   // 1,000,000 x 'a' (FIPS 180 long vector).
   let million = Bytes::from_array(FixedArray::make(1000000, b'a'))
-  assert_eq(hex_lower(sha1(million)), "34aa973cd4c4daa4f61eeb2bdbad27316534016f")
+  assert_eq(
+    hex_lower(sha1(million)),
+    "34aa973cd4c4daa4f61eeb2bdbad27316534016f",
+  )
 }
 
 ///|

@@ -1,6 +1,5 @@
 ///|
 /// Typed helpers over Profileapi sys bindings.
-
 #cfg(platform="windows")
 #deprecated("use `query_performance_counter`")
 pub fn performance_counter() -> Result[UInt64, @Win32Runtime.Win32Error] {
@@ -11,12 +10,14 @@ pub fn performance_counter() -> Result[UInt64, @Win32Runtime.Win32Error] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `query_performance_counter`")
 pub fn performance_counter() -> Result[UInt64, @Win32Runtime.Win32Error] {
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `query_performance_frequency`")
 pub fn performance_frequency() -> Result[UInt64, @Win32Runtime.Win32Error] {
@@ -27,6 +28,7 @@ pub fn performance_frequency() -> Result[UInt64, @Win32Runtime.Win32Error] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `query_performance_frequency`")
 pub fn performance_frequency() -> Result[UInt64, @Win32Runtime.Win32Error] {

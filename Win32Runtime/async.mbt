@@ -10,7 +10,7 @@ pub fn run_async(main : async () -> Unit) -> Unit {
 
 ///|
 /// Suspend the current coroutine for `ms` milliseconds.
-pub async fn sleep_ms(ms : Int) -> Unit noraise {
+pub async fn sleep_ms(ms : Int32) -> Unit noraise {
   @async.sleep(ms)
 }
 
@@ -22,7 +22,7 @@ pub async fn yield_now() -> Unit noraise {
 
 ///|
 async fn[X] propagate_cancel(f : async () -> X) -> X {
-  let r : Result[X, Error] = try Ok(f()) catch { e => Err(e) }
+  let r : Result[X, Error] = Ok(f()) catch { e => Err(e) }
   if @async.is_being_cancelled() {
     @async.pause()
   }
@@ -34,7 +34,7 @@ async fn[X] propagate_cancel(f : async () -> X) -> X {
 
 ///|
 /// Run `f` with a timeout of `ms` milliseconds, returning `None` if cancelled by timeout.
-pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? {
+pub async fn[X] with_timeout_ms(ms : Int32, f : async () -> X) -> X? {
   @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) })
 }
 
@@ -42,7 +42,10 @@ pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? {
 /// Run `f` with a timeout of `ms` milliseconds, raising `Win32Failure`
 /// (`HResultError(E_ASYNC_TIMEOUT)`, where `is_timeout()` is `true`) if the
 /// deadline expires. Other `Win32Failure` errors propagate unchanged.
-pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise Win32Failure {
+pub async fn[X] with_timeout(
+  ms : Int32,
+  f : async () -> X,
+) -> X raise Win32Failure {
   let r = @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) }) catch {
     e => {
       if @async.is_being_cancelled() {
@@ -53,7 +56,7 @@ pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise Win32Failur
         Win32Failure::HResultError(hr) => raise HResultError(hr)
         Win32Failure::RequiresWindows(api, b, run) =>
           raise RequiresWindows(api, b, run)
-        _ => raise HResultError((0x80004005U).reinterpret_as_int())
+        _ => raise HResultError(0x80004005U.reinterpret_as_int())
       }
     }
   }
@@ -68,7 +71,7 @@ pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise Win32Failur
 /// and collect results in order.
 pub async fn[X] all_async(
   tasks : ArrayView[async () -> X],
-  max_concurrent? : Int,
+  max_concurrent? : Int32,
 ) -> Array[X] {
   match max_concurrent {
     None => {
@@ -107,7 +110,7 @@ pub async fn[X] all_async(
 /// cancelling remaining tasks.
 pub async fn[X] any_async(
   tasks : ArrayView[async () -> X],
-  max_concurrent? : Int,
+  max_concurrent? : Int32,
   allow_failure~ : Bool = false,
 ) -> X {
   let sem : @async.Semaphore? = match max_concurrent {
@@ -161,10 +164,11 @@ pub async fn[T, P] wait_async_with_progress(
   defer waker.close()
   let probe = op.attach_progress_waker(waker)
   inner.attach_waker(waker)
-  wake_loop(r, waker, () => inner.poll_result(), () => inner.cancel(), () => match
-    probe.poll() {
-    Some(p) => on_progress(p)
-    None => ()
+  wake_loop(r, waker, () => inner.poll_result(), () => inner.cancel(), () => {
+    match probe.poll() {
+      Some(p) => on_progress(p)
+      None => ()
+    }
   })
 }
 
@@ -173,12 +177,10 @@ pub async fn[T, P] wait_async_with_progress(
 async fn open_waker() -> (AsyncWaker, @raw_fd.RawFdStream) {
   let (waker, rfd) = AsyncWaker::new()
   let mut handed_over = false
-  defer {
-    if !handed_over {
-      waker.close()
-      close_fd_bits(rfd)
-    }
-  }
+  defer (if !handed_over {
+    waker.close()
+    close_fd_bits(rfd)
+  })
   let r = @raw_fd.RawFdStream(fd_from_bits(rfd))
   handed_over = true
   (waker, r)
@@ -194,11 +196,7 @@ async fn[T] wake_loop(
   cancel : () -> Unit raise Win32Failure,
   progress : () -> Unit,
 ) -> T {
-  errdefer {
-    cancel() catch {
-      _ => ()
-    }
-  }
+  errdefer (cancel() catch { _ => () })
   while true {
     waker.rearm()
     progress()
@@ -231,22 +229,22 @@ pub struct AsyncQueue[X] {
 
 ///|
 pub fn[X] AsyncQueue::unbounded() -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=Unbounded) }
+  { inner: @async.Queue(kind=Unbounded), }
 }
 
 ///|
-pub fn[X] AsyncQueue::bounded(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=Blocking(capacity)) }
+pub fn[X] AsyncQueue::bounded(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=Blocking(capacity)), }
 }
 
 ///|
-pub fn[X] AsyncQueue::discard_oldest(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=DiscardOldest(capacity)) }
+pub fn[X] AsyncQueue::discard_oldest(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardOldest(capacity)), }
 }
 
 ///|
-pub fn[X] AsyncQueue::discard_latest(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=DiscardLatest(capacity)) }
+pub fn[X] AsyncQueue::discard_latest(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardLatest(capacity)), }
 }
 
 ///|
@@ -272,7 +270,7 @@ pub fn[X] AsyncQueue::try_get(self : AsyncQueue[X]) -> X? raise {
 ///|
 pub fn[X] AsyncQueue::close(
   self : AsyncQueue[X],
-  clear? : Bool = false,
+  clear~ : Bool = false,
 ) -> Unit {
   self.inner.close(clear~)
 }
@@ -309,11 +307,11 @@ pub struct AsyncScope {
 pub fn[X] AsyncScope::spawn(
   self : AsyncScope,
   f : async () -> X,
-  no_wait? : Bool = false,
-  allow_failure? : Bool = false,
+  no_wait~ : Bool = false,
+  allow_failure~ : Bool = false,
   loc~ : SourceLoc,
 ) -> AsyncTask[X] {
-  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~) }
+  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~), }
 }
 
 ///|
@@ -321,8 +319,8 @@ pub fn[X] AsyncScope::spawn(
 pub fn AsyncScope::spawn_bg(
   self : AsyncScope,
   f : async () -> Unit,
-  no_wait? : Bool = true,
-  allow_failure? : Bool = false,
+  no_wait~ : Bool = true,
+  allow_failure~ : Bool = false,
   loc~ : SourceLoc,
 ) -> Unit {
   self.inner.spawn_bg(f, no_wait~, allow_failure~, loc~)
@@ -344,5 +342,5 @@ pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit noraise {
 ///|
 /// Execute `f` inside a structured `AsyncScope`, waiting for child tasks before returning.
 pub async fn with_async_scope(f : async (AsyncScope) -> Unit) -> Unit {
-  @async.with_task_group(async fn(tg) { f({ inner: tg }) })
+  @async.with_task_group(async fn(tg) { f({ inner: tg, }) })
 }

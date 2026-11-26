@@ -16,8 +16,11 @@ fn check(cond : Bool, what : String) -> Unit {
 ///|
 /// `ERROR_ACCESS_DENIED` -> None (logged), any other failure aborts.
 #cfg(platform="windows")
-fn[T] allow_denied(what : String, f : () -> T raise @Win32Runtime.Win32Failure) -> T? {
-  try Some(f()) catch {
+fn[T] allow_denied(
+  what : String,
+  f : () -> T raise @Win32Runtime.Win32Failure,
+) -> T? {
+  Some(f()) catch {
     @Win32Runtime.Win32ErrorCode(5U) => {
       println("admin_smoke: \{what}: access denied (skipped)")
       None
@@ -36,7 +39,7 @@ fn run_smoke() -> Unit {
   match
     allow_denied("services", fn() raise @Win32Runtime.Win32Failure {
       let scm = @Winsvc.ServiceManager::open()
-      defer (try scm.close() catch { _ => () })
+      defer (scm.close() catch { _ => () })
       let services = scm.list_services()
       let status = scm.query_service("EventLog")
       (services, status)
@@ -53,12 +56,18 @@ fn run_smoke() -> Unit {
         }
       }
       check(running != "", "EventLog/Winmgmt RUNNING with pid > 0 not found")
-      check(status.state == @Winsvc.SERVICE_RUNNING, "EventLog state \{status.state}")
+      check(
+        status.state == @Winsvc.SERVICE_RUNNING,
+        "EventLog state \{status.state}",
+      )
       check(status.pid > 0U, "EventLog pid")
       check(status.binary_path.length() > 0, "EventLog binary path empty")
       check(status.display_name.length() > 0, "EventLog display name empty")
       let start = @Winsvc.service_start_type_name(status.start_type)
-      check(!start.has_prefix("UNKNOWN"), "EventLog start type \{status.start_type}")
+      check(
+        !start.has_prefix("UNKNOWN"),
+        "EventLog start type \{status.start_type}",
+      )
       // Missing service surfaces as ERROR_SERVICE_DOES_NOT_EXIST (1060).
       let missing = try {
         ignore(@Winsvc.query_service("mbt-no-such-service-xyz"))
@@ -72,7 +81,10 @@ fn run_smoke() -> Unit {
     }
     None => ()
   }
-  check(@Winsvc.live_sc_handles() == 0L, "leaked SC handles \{@Winsvc.live_sc_handles()}")
+  check(
+    @Winsvc.live_sc_handles() == 0L,
+    "leaked SC handles \{@Winsvc.live_sc_handles()}",
+  )
 
   // 2. Event log
   let mut evt_summary = "events=denied"
@@ -98,12 +110,15 @@ fn run_smoke() -> Unit {
     }
     None => ()
   }
-  check(@Winevt.live_evt_handles() == 0L, "leaked EVT handles \{@Winevt.live_evt_handles()}")
+  check(
+    @Winevt.live_evt_handles() == 0L,
+    "leaked EVT handles \{@Winevt.live_evt_handles()}",
+  )
 
   // 3. Performance counters
   let (cpu, avail_mb) = try {
     let q = @Pdh.PdhQuery::open()
-    defer (try q.close() catch { _ => () })
+    defer (q.close() catch { _ => () })
     let cpu_c = q.add_english_counter("\\Processor(_Total)\\% Processor Time")
     let mem_c = q.add_english_counter("\\Memory\\Available MBytes")
     q.sample(interval_ms=300U)

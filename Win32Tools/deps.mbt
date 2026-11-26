@@ -3,6 +3,7 @@
 /// Owners: seed table for common cross-pkg structs, else first `[struct_sizes]` claimant.
 /// Never rewrites user toml — prints suggestions and writes `_cache/deps/<Pkg>.required.txt`.
 
+///|
 /// Canonical owners for structs that appear across many packages.
 fn known_type_owners() -> Map[String, String] {
   Map([
@@ -22,7 +23,9 @@ fn known_type_owners() -> Map[String, String] {
 ///|
 /// Seed owners, then claim unset types from each package's `[struct_sizes]`
 /// (packages visited in sorted order so the map is stable).
-pub fn build_type_owners(configs : Map[String, TranslationConfig]) -> Map[String, String] {
+pub fn build_type_owners(
+  configs : Map[String, TranslationConfig],
+) -> Map[String, String] {
   let owners = known_type_owners()
   let pkgs : Array[String] = []
   for p, _ in configs {
@@ -64,7 +67,7 @@ pub fn scan_ptr_type_refs(mbt : String) -> Array[String] {
             break
           }
         }
-        let name = String::from_array(chars[i + 1 : j])
+        let name = String::from_array(chars[i + 1:j])
         if !name.is_empty() && !seen.contains(name) {
           seen.set(name, true)
           out.push(name)
@@ -145,7 +148,8 @@ pub fn infer_required_crates_for_pkg(
 ) -> Array[String] {
   match configs.get(pkg) {
     None => []
-    Some(cfg) => infer_required_crates(pkg, configs, read_generated_mbt(pkg, cfg))
+    Some(cfg) =>
+      infer_required_crates(pkg, configs, read_generated_mbt(pkg, cfg))
   }
 }
 
@@ -185,11 +189,18 @@ pub fn print_deps_line(
 
 ///|
 /// After generate (or stamp-skip): suggest inferred deps + write sidecar.
-pub fn report_pkg_deps(pkg : String, configs : Map[String, TranslationConfig]) -> Unit {
+pub fn report_pkg_deps(
+  pkg : String,
+  configs : Map[String, TranslationConfig],
+) -> Unit {
   match configs.get(pkg) {
     None => ()
     Some(cfg) => {
-      let inferred = infer_required_crates(pkg, configs, read_generated_mbt(pkg, cfg))
+      let inferred = infer_required_crates(
+        pkg,
+        configs,
+        read_generated_mbt(pkg, cfg),
+      )
       print_deps_line(pkg, cfg.required_crates, inferred)
       write_deps_sidecar(pkg, inferred)
     }

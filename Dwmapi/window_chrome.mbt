@@ -6,46 +6,46 @@
 
 ///|
 /// System backdrop type (`DWM_SYSTEMBACKDROP_TYPE`): automatic default.
-pub const DWMSBT_AUTO : Int = 0
+pub const DWMSBT_AUTO : Int32 = 0
 
 ///|
 /// System backdrop type (`DWM_SYSTEMBACKDROP_TYPE`): no backdrop.
-pub const DWMSBT_NONE : Int = 1
+pub const DWMSBT_NONE : Int32 = 1
 
 ///|
 /// System backdrop type (`DWM_SYSTEMBACKDROP_TYPE`): Mica (`MainWindow`).
-pub const DWMSBT_MAINWINDOW : Int = 2
+pub const DWMSBT_MAINWINDOW : Int32 = 2
 
 ///|
 /// System backdrop type (`DWM_SYSTEMBACKDROP_TYPE`): Desktop Acrylic (`TransientWindow`).
-pub const DWMSBT_TRANSIENTWINDOW : Int = 3
+pub const DWMSBT_TRANSIENTWINDOW : Int32 = 3
 
 ///|
 /// System backdrop type (`DWM_SYSTEMBACKDROP_TYPE`): Mica Alt (`TabbedWindow`).
-pub const DWMSBT_TABBEDWINDOW : Int = 4
+pub const DWMSBT_TABBEDWINDOW : Int32 = 4
 
 ///|
 /// Window corner preference (`DWM_WINDOW_CORNER_PREFERENCE`): system default.
-pub const DWMWCP_DEFAULT : Int = 0
+pub const DWMWCP_DEFAULT : Int32 = 0
 
 ///|
 /// Window corner preference (`DWM_WINDOW_CORNER_PREFERENCE`): never round corners.
-pub const DWMWCP_DONOTROUND : Int = 1
+pub const DWMWCP_DONOTROUND : Int32 = 1
 
 ///|
 /// Window corner preference (`DWM_WINDOW_CORNER_PREFERENCE`): standard rounded corners.
-pub const DWMWCP_ROUND : Int = 2
+pub const DWMWCP_ROUND : Int32 = 2
 
 ///|
 /// Window corner preference (`DWM_WINDOW_CORNER_PREFERENCE`): small-radius rounded corners.
-pub const DWMWCP_ROUNDSMALL : Int = 3
+pub const DWMWCP_ROUNDSMALL : Int32 = 3
 
 ///|
 #cfg(platform="windows")
 fn set_dword_window_attribute(
   hwnd : UInt64,
   attr : Int32,
-  value : Int,
+  value : Int32,
 ) -> Bool {
   if hwnd == 0UL {
     return false
@@ -91,14 +91,14 @@ pub fn set_immersive_dark_mode(hwnd : UInt64, enabled : Bool) -> Bool {
 /// `DWMSBT_TRANSIENTWINDOW`, `DWMSBT_TABBEDWINDOW`). Returns `false` on older
 /// Windows builds, null `hwnd`, error, or off Windows.
 #cfg(platform="windows")
-pub fn set_system_backdrop(hwnd : UInt64, backdrop_type : Int) -> Bool {
+pub fn set_system_backdrop(hwnd : UInt64, backdrop_type : Int32) -> Bool {
   set_dword_window_attribute(hwnd, DWMWA_SYSTEMBACKDROP_TYPE, backdrop_type)
 }
 
 ///|
 /// Set the DWM system backdrop (`DWMWA_SYSTEMBACKDROP_TYPE`).
 #cfg(not(platform="windows"))
-pub fn set_system_backdrop(hwnd : UInt64, backdrop_type : Int) -> Bool {
+pub fn set_system_backdrop(hwnd : UInt64, backdrop_type : Int32) -> Bool {
   ignore(hwnd)
   ignore(backdrop_type)
   false
@@ -110,14 +110,14 @@ pub fn set_system_backdrop(hwnd : UInt64, backdrop_type : Int) -> Bool {
 /// `DWMWCP_ROUND`, `DWMWCP_ROUNDSMALL`). Returns `false` on older Windows builds,
 /// null `hwnd`, error, or off Windows.
 #cfg(platform="windows")
-pub fn set_window_corner_preference(hwnd : UInt64, preference : Int) -> Bool {
+pub fn set_window_corner_preference(hwnd : UInt64, preference : Int32) -> Bool {
   set_dword_window_attribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, preference)
 }
 
 ///|
 /// Set the DWM window corner preference (`DWMWA_WINDOW_CORNER_PREFERENCE`).
 #cfg(not(platform="windows"))
-pub fn set_window_corner_preference(hwnd : UInt64, preference : Int) -> Bool {
+pub fn set_window_corner_preference(hwnd : UInt64, preference : Int32) -> Bool {
   ignore(hwnd)
   ignore(preference)
   false
@@ -131,10 +131,10 @@ pub fn set_window_corner_preference(hwnd : UInt64, preference : Int) -> Bool {
 #cfg(platform="windows")
 pub fn extend_frame_into_client_area_margins(
   hwnd : UInt64,
-  left : Int,
-  top : Int,
-  right : Int,
-  bottom : Int,
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
 ) -> Bool {
   if hwnd == 0UL {
     return false
@@ -154,10 +154,10 @@ pub fn extend_frame_into_client_area_margins(
 #cfg(not(platform="windows"))
 pub fn extend_frame_into_client_area_margins(
   hwnd : UInt64,
-  left : Int,
-  top : Int,
-  right : Int,
-  bottom : Int,
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
 ) -> Bool {
   ignore(hwnd)
   ignore(left)

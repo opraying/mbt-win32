@@ -3,7 +3,6 @@
 /// `wide_cstr_ptr`) and CreateFile-oriented `@Foundation` share / disposition
 /// constants. Generate/check on any host; on Windows also resolves a real
 /// `GetModuleHandleA` via `cstr_ptr`.
-
 #cfg(platform="windows")
 fn smoke() -> Unit {
   let narrow = b"kernel32.dll\x00"
@@ -31,6 +30,7 @@ fn smoke() -> Unit {
   println("succeeded(S_FALSE)=\{@Win32Runtime.succeeded(1)}")
 }
 
+///|
 #cfg(not(platform="windows"))
 fn smoke() -> Unit {
   println("ptr_smoke: generate on Mac; run on Windows (MSVC + vcvars64)")
@@ -44,7 +44,9 @@ fn smoke() -> Unit {
   println("wide_cstr_ptr non-null=\{wp != 0UL}")
   let scratch = Bytes::make(8, 0)
   let sp = @Win32Runtime.bytes_ptr(scratch)
-  println("bytes_ptr==cstr_ptr same buf=\{sp == @Win32Runtime.bytes_ptr(scratch)}")
+  println(
+    "bytes_ptr==cstr_ptr same buf=\{sp == @Win32Runtime.bytes_ptr(scratch)}",
+  )
   println("FILE_SHARE_READ=\{@Foundation.FILE_SHARE_READ}")
   println("OPEN_EXISTING=\{@Foundation.OPEN_EXISTING}")
   println("hresult_ok(0)=\{@Win32Runtime.hresult_ok(0)}")

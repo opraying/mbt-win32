@@ -1,5 +1,5 @@
 ///|
-fn co_counters() -> (Int64, Int, Int64) {
+fn co_counters() -> (Int64, Int32, Int64) {
   (live_com_objects(), live_com_object_handlers(), gil_sources())
 }
 
@@ -68,7 +68,13 @@ test "ComObject: methods, QueryInterface, errors, IInspectable, close" {
 test "ComObject: arguments are passed through as raw slots" {
   let iid = Guid::parse("12345678-1234-1234-1234-123456789abd").unwrap()
   let seen : Array[UInt64] = []
-  let obj = ComObject::new([iid], [args => for a in args[:5] { seen.push(a) }])
+  let obj = ComObject::new([iid], [
+    args => {
+      for a in args[:5] {
+        seen.push(a)
+      }
+    },
+  ])
   let p = obj.com().query_interface(iid)
   assert_eq(p.call5(3, 1UL, 2UL, 3UL, 4UL, 5UL), 0)
   assert_eq(seen, [1UL, 2UL, 3UL, 4UL, 5UL])
@@ -76,11 +82,12 @@ test "ComObject: arguments are passed through as raw slots" {
   obj.close()
   assert_eq(live_com_object_handlers(), 0)
 }
+
 ///|
 test "ComObject: into_com unregisters the closures on the final Release" {
   let base = co_counters()
   let iid = Guid::parse("12345678-1234-1234-1234-123456789abe").unwrap()
-  let hits : Ref[Int] = { val: 0 }
+  let hits : Ref[Int32] = { val: 0, }
   let obj = ComObject::new([iid], [_ => hits.val += 1])
   let p = obj.into_com()
   obj.close() // no-op after into_com
@@ -161,8 +168,8 @@ test "ComObject: multi-interface tear-off vtables, identity, and shared refcount
 test "ComObject: up to 12 arguments and f32/f64 fp_masks dispatch" {
   let base = co_counters()
   let iid = Guid::parse("dddddddd-1111-2222-3333-444444444444").unwrap()
-  let sum12 : Ref[UInt64] = { val: 0UL }
-  let fp_seen : Ref[Double] = { val: 0.0 }
+  let sum12 : Ref[UInt64] = { val: 0UL, }
+  let fp_seen : Ref[Double] = { val: 0.0, }
   let obj = ComObject::new(
     [iid],
     [
@@ -240,11 +247,11 @@ test "ComObject: GetRuntimeClassName from GIL-released worker and AsComPtr" {
   let cp_from_obj : ComPtr = AsComPtr::as_com_ptr(obj)
   let cp_from_ptr : ComPtr = AsComPtr::as_com_ptr(cp_from_obj)
   assert_eq(cp_from_obj.raw(), cp_from_ptr.raw())
-  let tapped : Ref[UInt64] = { val: 0UL }
+  let tapped : Ref[UInt64] = { val: 0UL, }
   let same_ptr = cp_from_ptr.tap(fn(p) { tapped.val = p.raw() })
   assert_eq(tapped.val, cp_from_ptr.raw())
   assert_eq(same_ptr.raw(), cp_from_ptr.raw())
-  let obj_tapped : Ref[Bool] = { val: false }
+  let obj_tapped : Ref[Bool] = { val: false, }
   let same_obj = obj.tap(fn(o) { obj_tapped.val = !o.is_closed() })
   assert_true(obj_tapped.val)
   assert_eq(same_obj.as_com_ptr().raw(), cp_from_obj.raw())
@@ -291,7 +298,7 @@ test "ComObject: IStringable QI / cast returns Some vs E_NOINTERFACE returns Non
     class_name="Test.FakeStringable",
   )
   fn cast_to(x : ComObject, iid : Guid) -> ComPtr? {
-    try Some(AsComPtr::as_com_ptr(x).query_interface(iid)) catch {
+    Some(AsComPtr::as_com_ptr(x).query_interface(iid)) catch {
       _ => None
     }
   }
@@ -318,31 +325,22 @@ priv struct FakeComWrapper {
 
 ///|
 let fake_com_iid : Guid = Guid::new(
-  0x22334455U,
-  0x6677,
-  0x8899,
-  b'\xAA',
-  b'\xBB',
-  b'\xCC',
-  b'\xDD',
-  b'\xEE',
-  b'\xFF',
-  b'\x00',
-  b'\x11',
+  0x22334455U, 0x6677, 0x8899, b'\xAA', b'\xBB', b'\xCC', b'\xDD', b'\xEE', b'\xFF',
+  b'\x00', b'\x11',
 )
 
 ///|
-impl IsComInterface for FakeComWrapper with iid() {
+impl IsComInterface for FakeComWrapper with fn iid() {
   fake_com_iid
 }
 
 ///|
-impl IsComInterface for FakeComWrapper with from_com_ptr(ptr) {
+impl IsComInterface for FakeComWrapper with fn from_com_ptr(ptr) {
   { ptr, }
 }
 
 ///|
-impl IsComInterface for FakeComWrapper with as_com_ptr(self) {
+impl IsComInterface for FakeComWrapper with fn as_com_ptr(self) {
   self.ptr
 }
 
@@ -351,11 +349,8 @@ test "IsComInterface + ArrayView slice inputs in Win32Runtime" {
   let base = co_counters()
   let extra_iid = Guid::parse("99887766-5544-3322-1100-aabbccddeeff").unwrap()
   let all_iids = [extra_iid, fake_com_iid]
-  let calls : Ref[Int] = { val: 0 }
-  let all_methods : Array[ComMethod] = [
-    _ => (),
-    _ => calls.val += 1,
-  ]
+  let calls : Ref[Int32] = { val: 0, }
+  let all_methods : Array[ComMethod] = [_ => (), _ => calls.val += 1]
   // Pass ArrayView slices directly to ComObject::new
   let obj = ComObject::new(all_iids[1:], all_methods[1:])
   let typed : FakeComWrapper = obj.com().query_interface_as()
@@ -375,7 +370,7 @@ test "IsComInterface + ArrayView slice inputs in Win32Runtime" {
     winrt_parameterized_iid(fake_com_iid, sig_args[1:]),
     winrt_parameterized_iid(fake_com_iid, [WINRT_SIG_STRING, WINRT_SIG_I32]),
   )
-  let fired : Ref[Int] = { val: 0 }
+  let fired : Ref[Int32] = { val: 0, }
   let subs = [
     Subscription::new(fn() { fired.val += 1 }),
     Subscription::new(fn() { fired.val += 10 }),

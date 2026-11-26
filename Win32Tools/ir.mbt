@@ -13,29 +13,29 @@ pub struct ParamIr {
   /// winmd Param flags: In=0x1, Out=0x2, Optional=0x10 (ECMA ParamAttributes),
   /// plus `PARAM_FLAG_RESERVED` for `[Reserved]` params and `PARAM_FLAG_ARRAY`
   /// for `[NativeArrayInfo]` / `[MemorySize]` buffers. 0 when unknown (RDL).
-  flags : Int
+  flags : Int32
 }
 
 ///|
-pub const PARAM_FLAG_OUT : Int = 0x2
+pub const PARAM_FLAG_OUT : Int32 = 0x2
 
 ///|
-pub const PARAM_FLAG_OPTIONAL : Int = 0x10
+pub const PARAM_FLAG_OPTIONAL : Int32 = 0x10
 
 ///|
-pub const PARAM_FLAG_RESERVED : Int = 0x10000
+pub const PARAM_FLAG_RESERVED : Int32 = 0x10000
 
 ///|
 /// `[NativeArrayInfo]` / `[MemorySize]`: the pointer is a caller-sized buffer.
-pub const PARAM_FLAG_ARRAY : Int = 0x20000
+pub const PARAM_FLAG_ARRAY : Int32 = 0x20000
 
 ///|
 /// `[RAIIFree("CloseHandle")]` (on Param or resolved `HANDLE` TypeDef).
-pub const PARAM_FLAG_RAII_CLOSE_HANDLE : Int = 0x40000
+pub const PARAM_FLAG_RAII_CLOSE_HANDLE : Int32 = 0x40000
 
 ///|
 /// `[DoNotRelease]` or a non-`CloseHandle` `[RAIIFree]`.
-pub const PARAM_FLAG_DO_NOT_RELEASE : Int = 0x80000
+pub const PARAM_FLAG_DO_NOT_RELEASE : Int32 = 0x80000
 
 ///|
 /// `[Optional]` or `[Reserved]` (NULL must be passable).
@@ -99,9 +99,7 @@ pub fn sanitize_param_name(raw : String) -> String {
   }
   let mut out = camel_to_snake(cleaned)
   // collapse repeat underscores
-  while out.has_prefix("_") {
-    out = out[1:].to_owned()
-  }
+  out = out.trim_start(chars="_").to_owned()
   if out.is_empty() {
     return ""
   }
@@ -118,24 +116,90 @@ pub fn sanitize_param_name(raw : String) -> String {
 ///|
 fn is_mbt_keyword(s : String) -> Bool {
   match s {
-    "as" | "else" | "fn" | "if" | "let" | "match" | "mut" | "type" |
-    "while" | "loop" | "break" | "continue" | "return" | "raise" | "noraise" |
-    "try" | "catch" | "throw" | "defer" | "priv" | "pub" | "enum" | "struct" |
-    "trait" | "impl" | "for" | "in" | "is" | "and" | "or" | "not" | "async" |
-    "test" | "guard" | "derive" | "typealias" | "extern" | "fnalias" | "with" |
-    "using" | "declare" | "suberror" | "const" | "letrec" | "import" |
-    "package" | "module" | "readonly" | "where" | "lexmatch" | "ref" |
-    "super" | "local" | "yield" | "await" | "move" | "dyn" | "macro" | "use" |
-    "static" | "virtual" | "override" | "final" | "abstract" | "sealed" |
-    "namespace" | "export" | "do" | "typeof" | "void" | "var" |
-    "true" | "false" | "self" | "_" | "Unit" | "Bytes" => true
+    "as"
+    | "else"
+    | "fn"
+    | "if"
+    | "let"
+    | "match"
+    | "mut"
+    | "type"
+    | "while"
+    | "loop"
+    | "break"
+    | "continue"
+    | "return"
+    | "raise"
+    | "noraise"
+    | "try"
+    | "catch"
+    | "throw"
+    | "defer"
+    | "priv"
+    | "pub"
+    | "enum"
+    | "struct"
+    | "trait"
+    | "impl"
+    | "for"
+    | "in"
+    | "is"
+    | "and"
+    | "or"
+    | "not"
+    | "async"
+    | "test"
+    | "guard"
+    | "derive"
+    | "typealias"
+    | "extern"
+    | "fnalias"
+    | "with"
+    | "using"
+    | "declare"
+    | "suberror"
+    | "const"
+    | "letrec"
+    | "import"
+    | "package"
+    | "module"
+    | "readonly"
+    | "where"
+    | "lexmatch"
+    | "ref"
+    | "super"
+    | "local"
+    | "yield"
+    | "await"
+    | "move"
+    | "dyn"
+    | "macro"
+    | "use"
+    | "static"
+    | "virtual"
+    | "override"
+    | "final"
+    | "abstract"
+    | "sealed"
+    | "namespace"
+    | "export"
+    | "do"
+    | "typeof"
+    | "void"
+    | "var"
+    | "true"
+    | "false"
+    | "self"
+    | "_"
+    | "Unit"
+    | "Bytes" => true
     _ => false
   }
 }
 
 ///|
 /// Prefer `ParamIr.name`; empty → `arg{i}`.
-pub fn param_arg_name(p : ParamIr, i : Int) -> String {
+pub fn param_arg_name(p : ParamIr, i : Int32) -> String {
   // Re-sanitize in case older WIR/cache stored unsanitized Win32 names.
   let n = sanitize_param_name(p.name)
   if n.is_empty() {
@@ -146,13 +210,13 @@ pub fn param_arg_name(p : ParamIr, i : Int) -> String {
 }
 
 ///|
-pub fn make_param(name : String, ty : TypeIr, flags? : Int = 0) -> ParamIr {
-  { name: sanitize_param_name(name), ty, flags }
+pub fn make_param(name : String, ty : TypeIr, flags~ : Int32 = 0) -> ParamIr {
+  { name: sanitize_param_name(name), ty, flags, }
 }
 
 ///|
 pub fn ty_named(kind : String, name : String) -> TypeIr {
-  { kind, name, inner: None }
+  { kind, name, inner: None, }
 }
 
 ///|
@@ -160,7 +224,7 @@ pub struct MethodIr {
   name : String
   dll : String
   ret : TypeIr
-  ret_flags : Int
+  ret_flags : Int32
   params : Array[ParamIr]
 }
 
@@ -179,7 +243,7 @@ pub struct ConstIr {
 pub struct FieldOffsetIr {
   struct_name : String
   field_name : String
-  offset : Int
+  offset : Int32
 }
 
 ///|
@@ -203,11 +267,11 @@ pub struct PropertyKeyIr {
 pub struct StructFieldIr {
   struct_name : String
   field_name : String
-  offset : Int
-  size : Int
+  offset : Int32
+  size : Int32
   ty : TypeIr
-  array_len : Int
-  elem_size : Int
+  array_len : Int32
+  elem_size : Int32
 }
 
 ///|
@@ -215,9 +279,9 @@ pub struct StructFieldIr {
 pub struct BitfieldIr {
   struct_name : String
   field_name : String
-  byte_offset : Int
-  bit_offset : Int
-  bit_length : Int
+  byte_offset : Int32
+  bit_offset : Int32
+  bit_length : Int32
 }
 
 ///|
@@ -232,7 +296,7 @@ pub struct GuidIr {
 ///|
 /// One method in a COM interface's vtable (including inherited base methods).
 pub struct ComMethodIr {
-  slot : Int
+  slot : Int32
   name : String
   ret : TypeIr
   params : Array[ParamIr]
@@ -253,7 +317,7 @@ pub struct UnitIr {
   schema : String
   source : String
   methods : Array[MethodIr]
-  struct_sizes : Map[String, Int]
+  struct_sizes : Map[String, Int32]
   constants : Array[ConstIr]
   struct_offsets : Array[FieldOffsetIr]
   interfaces : Array[InterfaceIr]
@@ -278,25 +342,25 @@ pub fn UnitIr::sets_last_error(self : UnitIr, api : String) -> Bool {
 
 ///|
 pub fn ty_void() -> TypeIr {
-  { kind: "void", name: "", inner: None }
+  { kind: "void", name: "", inner: None, }
 }
 
 ///|
 pub fn ty_simple(kind : String) -> TypeIr {
-  { kind: kind, name: "", inner: None }
+  { kind, name: "", inner: None, }
 }
 
 ///|
 pub fn ty_valuetype(name : String) -> TypeIr {
-  { kind: "valuetype", name: name, inner: None }
+  { kind: "valuetype", name, inner: None, }
 }
 
 ///|
 pub fn ty_class(name : String) -> TypeIr {
-  { kind: "class", name: name, inner: None }
+  { kind: "class", name, inner: None, }
 }
 
 ///|
 pub fn ty_ptr(inner : TypeIr) -> TypeIr {
-  { kind: "ptr", name: "", inner: Some(inner) }
+  { kind: "ptr", name: "", inner: Some(inner), }
 }

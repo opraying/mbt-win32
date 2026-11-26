@@ -10,67 +10,67 @@
 /// `live_propvariants`, `live_safearrays`).
 
 ///|
-pub const VT_EMPTY : Int = 0
+pub const VT_EMPTY : Int32 = 0
 
 ///|
-pub const VT_NULL : Int = 1
+pub const VT_NULL : Int32 = 1
 
 ///|
-pub const VT_I2 : Int = 2
+pub const VT_I2 : Int32 = 2
 
 ///|
-pub const VT_I4 : Int = 3
+pub const VT_I4 : Int32 = 3
 
 ///|
-pub const VT_R4 : Int = 4
+pub const VT_R4 : Int32 = 4
 
 ///|
-pub const VT_R8 : Int = 5
+pub const VT_R8 : Int32 = 5
 
 ///|
-pub const VT_BSTR : Int = 8
+pub const VT_BSTR : Int32 = 8
 
 ///|
-pub const VT_DISPATCH : Int = 9
+pub const VT_DISPATCH : Int32 = 9
 
 ///|
-pub const VT_BOOL : Int = 11
+pub const VT_BOOL : Int32 = 11
 
 ///|
-pub const VT_UNKNOWN : Int = 13
+pub const VT_UNKNOWN : Int32 = 13
 
 ///|
-pub const VT_I1 : Int = 16
+pub const VT_I1 : Int32 = 16
 
 ///|
-pub const VT_UI1 : Int = 17
+pub const VT_UI1 : Int32 = 17
 
 ///|
-pub const VT_UI2 : Int = 18
+pub const VT_UI2 : Int32 = 18
 
 ///|
-pub const VT_UI4 : Int = 19
+pub const VT_UI4 : Int32 = 19
 
 ///|
-pub const VT_I8 : Int = 20
+pub const VT_I8 : Int32 = 20
 
 ///|
-pub const VT_UI8 : Int = 21
+pub const VT_UI8 : Int32 = 21
 
 ///|
-pub const VT_INT : Int = 22
+pub const VT_INT : Int32 = 22
 
 ///|
-pub const VT_UINT : Int = 23
+pub const VT_UINT : Int32 = 23
 
 ///|
-pub const VT_LPSTR : Int = 30
+pub const VT_LPSTR : Int32 = 30
 
 ///|
-pub const VT_LPWSTR : Int = 31
+pub const VT_LPWSTR : Int32 = 31
 
 ///|
-pub const VT_ARRAY : Int = 0x2000
+pub const VT_ARRAY : Int32 = 0x2000
 
 ///|
 /// Owned OLE `BSTR` (`SysFreeString` on `free()` or GC finalizer).
@@ -89,7 +89,7 @@ extern "C" fn win32_bstr_to_string_ffi(b : Bstr) -> String = "win32_bstr_to_stri
 
 ///|
 #borrow(b)
-extern "C" fn win32_bstr_len_ffi(b : Bstr) -> Int = "win32_bstr_len"
+extern "C" fn win32_bstr_len_ffi(b : Bstr) -> Int32 = "win32_bstr_len"
 
 ///|
 #borrow(b)
@@ -104,7 +104,7 @@ extern "C" fn win32_bstr_into_raw_ffi(b : Bstr) -> UInt64 = "win32_bstr_into_raw
 extern "C" fn win32_bstr_free_ffi(b : Bstr) -> Unit = "win32_bstr_free"
 
 ///|
-extern "C" fn win32_live_bstrs_ffi() -> Int = "win32_live_bstrs"
+extern "C" fn win32_live_bstrs_ffi() -> Int32 = "win32_live_bstrs"
 
 ///|
 /// Allocate an owned `BSTR` from a MoonBit `String` (`SysAllocStringLen`).
@@ -128,7 +128,7 @@ pub fn Bstr::to_string(self : Bstr) -> String {
 }
 
 ///|
-pub fn Bstr::len(self : Bstr) -> Int {
+pub fn Bstr::len(self : Bstr) -> Int32 {
   win32_bstr_len_ffi(self)
 }
 
@@ -155,7 +155,7 @@ pub fn Bstr::free(self : Bstr) -> Unit {
 }
 
 ///|
-pub impl Eq for Bstr with equal(self, other) {
+pub impl Eq for Bstr with fn equal(self, other) {
   self.raw_ptr() == other.raw_ptr() || self.to_string() == other.to_string()
 }
 
@@ -163,7 +163,7 @@ pub impl Eq for Bstr with equal(self, other) {
 pub extend Bstr with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Bstr with hash_combine(self, hasher) {
+pub impl Hash for Bstr with fn hash_combine(self, hasher) {
   hasher.combine_string(self.to_string())
 }
 
@@ -171,7 +171,7 @@ pub impl Hash for Bstr with hash_combine(self, hasher) {
 pub extend Bstr with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Bstr with output(self, logger) {
+pub impl Show for Bstr with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -179,7 +179,7 @@ pub impl Show for Bstr with output(self, logger) {
 pub extend Bstr with Show::{output}
 
 ///|
-pub impl @debug.Debug for Bstr with to_repr(self) {
+pub impl @debug.Debug for Bstr with fn to_repr(self) {
   @debug.Repr::ctor("Bstr", [(None, @debug.Repr::string(self.to_string()))])
 }
 
@@ -187,7 +187,7 @@ pub impl @debug.Debug for Bstr with to_repr(self) {
 pub extend Bstr with @debug.Debug::{to_repr}
 
 ///|
-pub fn live_bstrs() -> Int {
+pub fn live_bstrs() -> Int32 {
   win32_live_bstrs_ffi()
 }
 
@@ -212,11 +212,15 @@ extern "C" fn win32_variant_ptr_ffi(v : Variant) -> UInt64 = "win32_variant_ptr"
 
 ///|
 #borrow(v)
-extern "C" fn win32_variant_get_vt_ffi(v : Variant) -> Int = "win32_variant_get_vt"
+extern "C" fn win32_variant_get_vt_ffi(v : Variant) -> Int32 = "win32_variant_get_vt"
 
 ///|
 #borrow(v)
-extern "C" fn win32_variant_set_u64_ffi(v : Variant, vt : Int, val : UInt64) -> Unit = "win32_variant_set_u64"
+extern "C" fn win32_variant_set_u64_ffi(
+  v : Variant,
+  vt : Int32,
+  val : UInt64,
+) -> Unit = "win32_variant_set_u64"
 
 ///|
 #borrow(v)
@@ -231,7 +235,7 @@ extern "C" fn win32_variant_set_bstr_ffi(v : Variant, s : String) -> Int32 = "wi
 extern "C" fn win32_variant_get_string_ffi(v : Variant) -> String = "win32_variant_get_string"
 
 ///|
-extern "C" fn win32_live_variants_ffi() -> Int = "win32_live_variants"
+extern "C" fn win32_live_variants_ffi() -> Int32 = "win32_live_variants"
 
 ///|
 pub fn Variant::empty() -> Variant {
@@ -246,14 +250,14 @@ pub fn Variant::from_bool(val : Bool) -> Variant {
 }
 
 ///|
-pub fn Variant::from_i32(val : Int) -> Variant {
+pub fn Variant::from_i32(val : Int32) -> Variant {
   let v = win32_variant_new_ffi()
   win32_variant_set_u64_ffi(v, VT_I4, val.reinterpret_as_uint().to_uint64())
   v
 }
 
 ///|
-pub fn Variant::from_u32(val : UInt) -> Variant {
+pub fn Variant::from_u32(val : UInt32) -> Variant {
   let v = win32_variant_new_ffi()
   win32_variant_set_u64_ffi(v, VT_UI4, val.to_uint64())
   v
@@ -308,7 +312,7 @@ pub fn Variant::from_com(p : ComPtr) -> Variant {
 }
 
 ///|
-pub fn Variant::vt(self : Variant) -> Int {
+pub fn Variant::vt(self : Variant) -> Int32 {
   win32_variant_get_vt_ffi(self)
 }
 
@@ -338,7 +342,7 @@ pub fn Variant::as_bool(self : Variant) -> Bool? {
 }
 
 ///|
-pub fn Variant::as_i32(self : Variant) -> Int? {
+pub fn Variant::as_i32(self : Variant) -> Int32? {
   let vt = self.vt()
   if vt == VT_I4 || vt == VT_INT {
     Some(win32_variant_get_u64_ffi(self).to_uint().reinterpret_as_int())
@@ -348,7 +352,7 @@ pub fn Variant::as_i32(self : Variant) -> Int? {
 }
 
 ///|
-pub fn Variant::as_u32(self : Variant) -> UInt? {
+pub fn Variant::as_u32(self : Variant) -> UInt32? {
   let vt = self.vt()
   if vt == VT_UI4 || vt == VT_UINT {
     Some(win32_variant_get_u64_ffi(self).to_uint())
@@ -415,7 +419,7 @@ pub fn Variant::as_com(self : Variant) -> ComPtr? {
 }
 
 ///|
-pub fn live_variants() -> Int {
+pub fn live_variants() -> Int32 {
   win32_live_variants_ffi()
 }
 
@@ -440,13 +444,13 @@ extern "C" fn win32_propvariant_ptr_ffi(v : PropVariant) -> UInt64 = "win32_vari
 
 ///|
 #borrow(v)
-extern "C" fn win32_propvariant_get_vt_ffi(v : PropVariant) -> Int = "win32_variant_get_vt"
+extern "C" fn win32_propvariant_get_vt_ffi(v : PropVariant) -> Int32 = "win32_variant_get_vt"
 
 ///|
 #borrow(v)
 extern "C" fn win32_propvariant_set_u64_ffi(
   v : PropVariant,
-  vt : Int,
+  vt : Int32,
   val : UInt64,
 ) -> Unit = "win32_propvariant_set_u64"
 
@@ -456,18 +460,24 @@ extern "C" fn win32_propvariant_get_u64_ffi(v : PropVariant) -> UInt64 = "win32_
 
 ///|
 #borrow(v, s)
-extern "C" fn win32_propvariant_set_lpwstr_ffi(v : PropVariant, s : String) -> Int32 = "win32_propvariant_set_lpwstr"
+extern "C" fn win32_propvariant_set_lpwstr_ffi(
+  v : PropVariant,
+  s : String,
+) -> Int32 = "win32_propvariant_set_lpwstr"
 
 ///|
 #borrow(v, s)
-extern "C" fn win32_propvariant_set_bstr_ffi(v : PropVariant, s : String) -> Int32 = "win32_propvariant_set_bstr"
+extern "C" fn win32_propvariant_set_bstr_ffi(
+  v : PropVariant,
+  s : String,
+) -> Int32 = "win32_propvariant_set_bstr"
 
 ///|
 #borrow(v)
 extern "C" fn win32_propvariant_get_string_ffi(v : PropVariant) -> String = "win32_variant_get_string"
 
 ///|
-extern "C" fn win32_live_propvariants_ffi() -> Int = "win32_live_propvariants"
+extern "C" fn win32_live_propvariants_ffi() -> Int32 = "win32_live_propvariants"
 
 ///|
 pub fn PropVariant::empty() -> PropVariant {
@@ -482,14 +492,14 @@ pub fn PropVariant::from_bool(val : Bool) -> PropVariant {
 }
 
 ///|
-pub fn PropVariant::from_i32(val : Int) -> PropVariant {
+pub fn PropVariant::from_i32(val : Int32) -> PropVariant {
   let v = win32_propvariant_new_ffi()
   win32_propvariant_set_u64_ffi(v, VT_I4, val.reinterpret_as_uint().to_uint64())
   v
 }
 
 ///|
-pub fn PropVariant::from_u32(val : UInt) -> PropVariant {
+pub fn PropVariant::from_u32(val : UInt32) -> PropVariant {
   let v = win32_propvariant_new_ffi()
   win32_propvariant_set_u64_ffi(v, VT_UI4, val.to_uint64())
   v
@@ -531,7 +541,7 @@ pub fn PropVariant::from_bstr(s : String) -> PropVariant raise Win32Failure {
 }
 
 ///|
-pub fn PropVariant::vt(self : PropVariant) -> Int {
+pub fn PropVariant::vt(self : PropVariant) -> Int32 {
   win32_propvariant_get_vt_ffi(self)
 }
 
@@ -560,7 +570,7 @@ pub fn PropVariant::as_bool(self : PropVariant) -> Bool? {
 }
 
 ///|
-pub fn PropVariant::as_i32(self : PropVariant) -> Int? {
+pub fn PropVariant::as_i32(self : PropVariant) -> Int32? {
   let vt = self.vt()
   if vt == VT_I4 || vt == VT_INT {
     Some(win32_propvariant_get_u64_ffi(self).to_uint().reinterpret_as_int())
@@ -570,7 +580,7 @@ pub fn PropVariant::as_i32(self : PropVariant) -> Int? {
 }
 
 ///|
-pub fn PropVariant::as_u32(self : PropVariant) -> UInt? {
+pub fn PropVariant::as_u32(self : PropVariant) -> UInt32? {
   let vt = self.vt()
   if vt == VT_UI4 || vt == VT_UINT {
     Some(win32_propvariant_get_u64_ffi(self).to_uint())
@@ -604,7 +614,9 @@ pub fn PropVariant::as_f64(self : PropVariant) -> Double? {
     Some(win32_propvariant_get_u64_ffi(self).reinterpret_as_double())
   } else if vt == VT_R4 {
     Some(
-      Float::reinterpret_from_uint(win32_propvariant_get_u64_ffi(self).to_uint()).to_double(),
+      Float::reinterpret_from_uint(
+        win32_propvariant_get_u64_ffi(self).to_uint(),
+      ).to_double(),
     )
   } else {
     None
@@ -622,7 +634,7 @@ pub fn PropVariant::as_string(self : PropVariant) -> String? {
 }
 
 ///|
-pub fn live_propvariants() -> Int {
+pub fn live_propvariants() -> Int32 {
   win32_live_propvariants_ffi()
 }
 
@@ -634,15 +646,18 @@ pub type SafeArray
 extern "C" fn win32_safearray_from_raw_ffi(raw : UInt64) -> SafeArray = "win32_safearray_from_raw"
 
 ///|
-extern "C" fn win32_safearray_create_vector_ffi(vt : Int, len : Int) -> SafeArray = "win32_safearray_create_vector"
+extern "C" fn win32_safearray_create_vector_ffi(
+  vt : Int32,
+  len : Int32,
+) -> SafeArray = "win32_safearray_create_vector"
 
 ///|
 #borrow(sa)
-extern "C" fn win32_safearray_len_ffi(sa : SafeArray) -> Int = "win32_safearray_len"
+extern "C" fn win32_safearray_len_ffi(sa : SafeArray) -> Int32 = "win32_safearray_len"
 
 ///|
 #borrow(sa)
-extern "C" fn win32_safearray_vartype_ffi(sa : SafeArray) -> Int = "win32_safearray_vartype"
+extern "C" fn win32_safearray_vartype_ffi(sa : SafeArray) -> Int32 = "win32_safearray_vartype"
 
 ///|
 #borrow(sa)
@@ -660,28 +675,31 @@ extern "C" fn win32_safearray_destroy_ffi(sa : SafeArray) -> Unit = "win32_safea
 #borrow(sa)
 extern "C" fn win32_safearray_set_i32_ffi(
   sa : SafeArray,
-  idx : Int,
-  val : Int,
+  idx : Int32,
+  val : Int32,
 ) -> Int32 = "win32_safearray_set_i32"
 
 ///|
 #borrow(sa)
-extern "C" fn win32_safearray_get_i32_ffi(sa : SafeArray, idx : Int) -> Int = "win32_safearray_get_i32"
+extern "C" fn win32_safearray_get_i32_ffi(sa : SafeArray, idx : Int32) -> Int32 = "win32_safearray_get_i32"
 
 ///|
 #borrow(sa, s)
 extern "C" fn win32_safearray_set_bstr_ffi(
   sa : SafeArray,
-  idx : Int,
+  idx : Int32,
   s : String,
 ) -> Int32 = "win32_safearray_set_bstr"
 
 ///|
 #borrow(sa)
-extern "C" fn win32_safearray_get_bstr_ffi(sa : SafeArray, idx : Int) -> String = "win32_safearray_get_bstr"
+extern "C" fn win32_safearray_get_bstr_ffi(
+  sa : SafeArray,
+  idx : Int32,
+) -> String = "win32_safearray_get_bstr"
 
 ///|
-extern "C" fn win32_live_safearrays_ffi() -> Int = "win32_live_safearrays"
+extern "C" fn win32_live_safearrays_ffi() -> Int32 = "win32_live_safearrays"
 
 ///|
 pub fn SafeArray::from_raw(raw : UInt64) -> SafeArray {
@@ -690,8 +708,8 @@ pub fn SafeArray::from_raw(raw : UInt64) -> SafeArray {
 
 ///|
 pub fn SafeArray::create_vector(
-  vt : Int,
-  len : Int,
+  vt : Int32,
+  len : Int32,
 ) -> SafeArray raise Win32Failure {
   let sa = win32_safearray_create_vector_ffi(vt, len)
   if win32_safearray_raw_ptr_ffi(sa) == 0UL {
@@ -702,7 +720,7 @@ pub fn SafeArray::create_vector(
 
 ///|
 pub fn SafeArray::from_i32_array(
-  arr : ArrayView[Int],
+  arr : ArrayView[Int32],
 ) -> SafeArray raise Win32Failure {
   let sa = SafeArray::create_vector(VT_I4, arr.length())
   for i, v in arr {
@@ -723,12 +741,12 @@ pub fn SafeArray::from_strings(
 }
 
 ///|
-pub fn SafeArray::len(self : SafeArray) -> Int {
+pub fn SafeArray::len(self : SafeArray) -> Int32 {
   win32_safearray_len_ffi(self)
 }
 
 ///|
-pub fn SafeArray::vartype(self : SafeArray) -> Int {
+pub fn SafeArray::vartype(self : SafeArray) -> Int32 {
   win32_safearray_vartype_ffi(self)
 }
 
@@ -750,7 +768,7 @@ pub fn SafeArray::destroy(self : SafeArray) -> Unit {
 ///|
 pub fn SafeArray::to_i32_array(
   self : SafeArray,
-) -> Array[Int] raise Win32Failure {
+) -> Array[Int32] raise Win32Failure {
   if self.vartype() != VT_I4 && self.vartype() != VT_INT {
     raise_hresult(0x80070057) // E_INVALIDARG
   }
@@ -770,6 +788,6 @@ pub fn SafeArray::to_strings(
 }
 
 ///|
-pub fn live_safearrays() -> Int {
+pub fn live_safearrays() -> Int32 {
   win32_live_safearrays_ffi()
 }

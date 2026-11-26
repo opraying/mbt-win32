@@ -38,7 +38,7 @@ fn check_no_leaks(stage : String) -> Unit {
 ///|
 /// MoonBit-implemented interfaces through the generated client wrappers.
 fn implement_check() -> String raise @Win32Runtime.Win32Failure {
-  let closes : Ref[Int] = { val: 0 }
+  let closes : Ref[Int32] = { val: 0, }
   let s = @Windows_Foundation.IStringable::implement({
     to_string: () => "MoonBit object #\{closes.val}",
   })
@@ -227,9 +227,7 @@ fn namespaces_check() -> String {
 ///|
 #cfg(platform="windows")
 fn run_smoke() -> Unit {
-  let impl_ = implement_check() catch {
-    e => abort("implement failed: \{e}")
-  }
+  let impl_ = implement_check() catch { e => abort("implement failed: \{e}") }
   check_no_leaks("after MoonBit objects")
   @Roapi.ro_init_mta() catch {
     e => abort("ro_init_mta failed: \{e}")
@@ -248,9 +246,7 @@ fn run_smoke() -> Unit {
 ///|
 #cfg(not(platform="windows"))
 fn run_smoke() -> Unit {
-  let impl_ = implement_check() catch {
-    e => abort("implement failed: \{e}")
-  }
+  let impl_ = implement_check() catch { e => abort("implement failed: \{e}") }
   check_no_leaks("host")
   println(
     "winrt_impl_smoke (host): \{impl_}; run on Windows for Calendar / PropertySet / \{@Windows_Networking_Connectivity.WINRT_NAMESPACE} / \{@Windows_System.WINRT_NAMESPACE} / \{@Windows_UI_Notifications.WINRT_NAMESPACE}",

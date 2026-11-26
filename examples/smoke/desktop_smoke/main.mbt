@@ -16,25 +16,21 @@ fn run_smoke() -> Unit {
   let expected_title = "MoonBit 窗口测试"
   let expected_clip = "MoonBit 剪贴板 OK"
 
-  let (hwnd, atom) = try {
-    @Winuser.create_message_window(class_name, "init", fn(
-      _h,
-      _msg,
-      _wp,
-      _lp,
-    ) {
-      @Win32Runtime.WNDPROC_DEFAULT
-    })
-  } catch {
+  let (hwnd, atom) = @Winuser.create_message_window(class_name, "init", fn(
+    _h,
+    _msg,
+    _wp,
+    _lp,
+  ) {
+    @Win32Runtime.WNDPROC_DEFAULT
+  }) catch {
     err => abort("create_message_window failed: \{err}")
   }
   if hwnd == 0UL || atom.to_int() == 0 {
     abort("invalid hwnd/atom: hwnd=\{hwnd} atom=\{atom.to_int()}")
   }
 
-  try {
-    @Winuser.set_window_text(hwnd, expected_title)
-  } catch {
+  @Winuser.set_window_text(hwnd, expected_title) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("set_window_text failed: \{err}")
@@ -48,9 +44,7 @@ fn run_smoke() -> Unit {
     )
   }
 
-  try {
-    @Dwmapi.set_window_dark_mode(hwnd, true)
-  } catch {
+  @Dwmapi.set_window_dark_mode(hwnd, true) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("set_window_dark_mode failed: \{err}")
@@ -70,21 +64,19 @@ fn run_smoke() -> Unit {
     @Winuser.destroy_message_window(hwnd, class_name)
     abort("dpi_for_window returned 0")
   }
-  let monitors = try {
-    @Winuser.enum_display_monitors()
-  } catch {
+  let monitors = @Winuser.enum_display_monitors() catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("enum_display_monitors failed: \{err}")
     }
   }
-  if monitors.length() == 0 || monitors[0].dpi_x == 0U || monitors[0].scale_factor <= 0.0 {
+  if monitors.length() == 0 ||
+    monitors[0].dpi_x == 0U ||
+    monitors[0].scale_factor <= 0.0 {
     @Winuser.destroy_message_window(hwnd, class_name)
     abort("enum_display_monitors returned empty or invalid monitor")
   }
-  let win_mon = try {
-    @Winuser.monitor_for_window(hwnd)
-  } catch {
+  let win_mon = @Winuser.monitor_for_window(hwnd) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("monitor_for_window failed: \{err}")
@@ -128,7 +120,10 @@ fn run_smoke() -> Unit {
     77UL,
     (@Winuser.MOD_CONTROL | @Winuser.MOD_ALT).to_uint64() | (0x7BUL << 16),
   )
-  if hk_ev.id != 77 || !hk_ev.has_control() || !hk_ev.has_alt() || hk_ev.virtual_key != 0x7BU {
+  if hk_ev.id != 77 ||
+    !hk_ev.has_control() ||
+    !hk_ev.has_alt() ||
+    hk_ev.virtual_key != 0x7BU {
     @Winuser.destroy_message_window(hwnd, class_name)
     abort("decode_wm_hotkey mismatch")
   }
@@ -154,9 +149,7 @@ fn run_smoke() -> Unit {
   }
 
   // Shellapi system icon + NOTIFYICONDATAW + interactive TrayIcon check
-  let hicon = try {
-    @Shellapi.load_system_icon(resource_id=@Shellapi.IDI_APPLICATION)
-  } catch {
+  let hicon = @Shellapi.load_system_icon(resource_id=@Shellapi.IDI_APPLICATION) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("load_system_icon failed: \{err}")
@@ -191,17 +184,13 @@ fn run_smoke() -> Unit {
       _ => () // Headless sessions without an Explorer shell taskbar ignore NIM_ADD
     }
   }
-  let wr = try {
-    @Winuser.window_rect(hwnd)
-  } catch {
+  let wr = @Winuser.window_rect(hwnd) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("window_rect failed: \{err}")
     }
   }
-  let cr = try {
-    @Winuser.client_rect(hwnd)
-  } catch {
+  let cr = @Winuser.client_rect(hwnd) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("client_rect failed: \{err}")
@@ -214,17 +203,13 @@ fn run_smoke() -> Unit {
     )
   }
 
-  try {
-    @Winuser.clipboard_set_text(expected_clip)
-  } catch {
+  @Winuser.clipboard_set_text(expected_clip) catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("clipboard_set_text failed: \{err}")
     }
   }
-  let actual_clip = try {
-    @Winuser.clipboard_get_text()
-  } catch {
+  let actual_clip = @Winuser.clipboard_get_text() catch {
     err => {
       @Winuser.destroy_message_window(hwnd, class_name)
       abort("clipboard_get_text failed: \{err}")
@@ -248,9 +233,7 @@ fn run_smoke() -> Unit {
     )
   }
 
-  println(
-    "desktop_smoke ok: dpi=\{dpi} dark=ok title=ok clipboard=ok leaks=0",
-  )
+  println("desktop_smoke ok: dpi=\{dpi} dark=ok title=ok clipboard=ok leaks=0")
 }
 
 ///|

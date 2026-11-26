@@ -144,7 +144,12 @@ pub const D3D12_RESOURCE_STATE_COPY_DEST : UInt32 = 0x400
 pub const D3D12_RESOURCE_STATE_COPY_SOURCE : UInt32 = 0x800
 
 ///|
-pub const D3D12_RESOURCE_STATE_GENERIC_READ : UInt32 = 0x1 | 0x2 | 0x40 | 0x80 | 0x200 | 0x800
+pub const D3D12_RESOURCE_STATE_GENERIC_READ : UInt32 = 0x1 |
+  0x2 |
+  0x40 |
+  0x80 |
+  0x200 |
+  0x800
 
 ///|
 pub const D3D12_RESOURCE_STATE_PRESENT : UInt32 = 0
@@ -177,19 +182,19 @@ pub const D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES : UInt32 = 0xFFFFFFFF
 pub const D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST : Int32 = 4
 
 ///|
-pub const SIZEOF_D3D12_COMMAND_QUEUE_DESC : Int = 16
+pub const SIZEOF_D3D12_COMMAND_QUEUE_DESC : Int32 = 16
 
 ///|
-pub const SIZEOF_D3D12_DESCRIPTOR_HEAP_DESC : Int = 16
+pub const SIZEOF_D3D12_DESCRIPTOR_HEAP_DESC : Int32 = 16
 
 ///|
-pub const SIZEOF_D3D12_HEAP_PROPERTIES : Int = 20
+pub const SIZEOF_D3D12_HEAP_PROPERTIES : Int32 = 20
 
 ///|
-pub const SIZEOF_D3D12_RESOURCE_DESC : Int = 56
+pub const SIZEOF_D3D12_RESOURCE_DESC : Int32 = 56
 
 ///|
-pub const SIZEOF_D3D12_ROOT_SIGNATURE_DESC : Int = 40
+pub const SIZEOF_D3D12_ROOT_SIGNATURE_DESC : Int32 = 40
 
 // ---------------------------------------------------------------------------
 // IIDs (verified against Windows 11 SDK d3d12.h / d3d12sdklayers.h / d3dcommon.h)
@@ -299,11 +304,11 @@ pub extend D3d12CommandQueueDesc with @debug.Debug::{to_repr}
 
 ///|
 pub fn D3d12CommandQueueDesc::direct(
-  priority? : Int32 = D3D12_COMMAND_QUEUE_PRIORITY_NORMAL,
-  flags? : UInt32 = D3D12_COMMAND_QUEUE_FLAG_NONE,
-  node_mask? : UInt32 = 0U,
+  priority~ : Int32 = D3D12_COMMAND_QUEUE_PRIORITY_NORMAL,
+  flags~ : UInt32 = D3D12_COMMAND_QUEUE_FLAG_NONE,
+  node_mask~ : UInt32 = 0U,
 ) -> D3d12CommandQueueDesc {
-  { list_type: D3D12_COMMAND_LIST_TYPE_DIRECT, priority, flags, node_mask }
+  { list_type: D3D12_COMMAND_LIST_TYPE_DIRECT, priority, flags, node_mask, }
 }
 
 ///|
@@ -319,7 +324,7 @@ pub fn D3d12CommandQueueDesc::to_bytes(self : D3d12CommandQueueDesc) -> Bytes {
 ///|
 pub fn D3d12CommandQueueDesc::from_bytes(
   buf : Bytes,
-  off? : Int = 0,
+  off~ : Int32 = 0,
 ) -> D3d12CommandQueueDesc {
   {
     list_type: @Win32Runtime.read_i32_le(buf, off),
@@ -348,10 +353,10 @@ pub extend D3d12DescriptorHeapDesc with @debug.Debug::{to_repr}
 pub fn D3d12DescriptorHeapDesc::new(
   heap_type : Int32,
   num_descriptors : UInt32,
-  flags? : UInt32 = D3D12_DESCRIPTOR_HEAP_FLAG_NONE,
-  node_mask? : UInt32 = 0U,
+  flags~ : UInt32 = D3D12_DESCRIPTOR_HEAP_FLAG_NONE,
+  node_mask~ : UInt32 = 0U,
 ) -> D3d12DescriptorHeapDesc {
-  { heap_type, num_descriptors, flags, node_mask }
+  { heap_type, num_descriptors, flags, node_mask, }
 }
 
 ///|
@@ -369,7 +374,7 @@ pub fn D3d12DescriptorHeapDesc::to_bytes(
 ///|
 pub fn D3d12DescriptorHeapDesc::from_bytes(
   buf : Bytes,
-  off? : Int = 0,
+  off~ : Int32 = 0,
 ) -> D3d12DescriptorHeapDesc {
   {
     heap_type: @Win32Runtime.read_i32_le(buf, off),
@@ -442,7 +447,7 @@ pub fn D3d12HeapProperties::to_bytes(self : D3d12HeapProperties) -> Bytes {
 ///|
 pub fn D3d12HeapProperties::from_bytes(
   buf : Bytes,
-  off? : Int = 0,
+  off~ : Int32 = 0,
 ) -> D3d12HeapProperties {
   {
     heap_type: @Win32Runtime.read_i32_le(buf, off),
@@ -478,8 +483,8 @@ pub extend D3d12ResourceDesc with @debug.Debug::{to_repr}
 ///|
 pub fn D3d12ResourceDesc::buffer(
   width : UInt64,
-  flags? : UInt32 = D3D12_RESOURCE_FLAG_NONE,
-  alignment? : UInt64 = 0UL,
+  flags~ : UInt32 = D3D12_RESOURCE_FLAG_NONE,
+  alignment~ : UInt64 = 0UL,
 ) -> D3d12ResourceDesc {
   {
     dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
@@ -516,7 +521,7 @@ pub fn D3d12ResourceDesc::to_bytes(self : D3d12ResourceDesc) -> Bytes {
 ///|
 pub fn D3d12ResourceDesc::from_bytes(
   buf : Bytes,
-  off? : Int = 0,
+  off~ : Int32 = 0,
 ) -> D3d12ResourceDesc {
   {
     dimension: @Win32Runtime.read_i32_le(buf, off),
@@ -551,7 +556,7 @@ pub extend D3d12RootSignatureDesc with @debug.Debug::{to_repr}
 
 ///|
 pub fn D3d12RootSignatureDesc::empty(
-  flags? : UInt32 = D3D12_ROOT_SIGNATURE_FLAG_NONE,
+  flags~ : UInt32 = D3D12_ROOT_SIGNATURE_FLAG_NONE,
 ) -> D3d12RootSignatureDesc {
   {
     num_parameters: 0U,
@@ -594,12 +599,12 @@ pub extend D3d12Viewport with @debug.Debug::{to_repr}
 pub fn D3d12Viewport::new(
   width : Float,
   height : Float,
-  top_left_x? : Float = 0.0,
-  top_left_y? : Float = 0.0,
-  min_depth? : Float = 0.0,
-  max_depth? : Float = 1.0,
+  top_left_x~ : Float = 0.0,
+  top_left_y~ : Float = 0.0,
+  min_depth~ : Float = 0.0,
+  max_depth~ : Float = 1.0,
 ) -> D3d12Viewport {
-  { top_left_x, top_left_y, width, height, min_depth, max_depth }
+  { top_left_x, top_left_y, width, height, min_depth, max_depth, }
 }
 
 ///|
@@ -636,7 +641,7 @@ pub fn D3d12Rect::new(
   right : Int32,
   bottom : Int32,
 ) -> D3d12Rect {
-  { left, top, right, bottom }
+  { left, top, right, bottom, }
 }
 
 ///|
@@ -865,7 +870,7 @@ pub fn ID3DBlob::from_com_ptr(com : @Win32Runtime.ComPtr) -> ID3DBlob {
 
 ///|
 pub fn ID3DBlob::from_raw(raw : UInt64) -> ID3DBlob? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -892,7 +897,7 @@ pub fn ID3DBlob::iid() -> @Win32Runtime.Guid {
 pub fn ID3DBlob::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3DBlob raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d_blob()) }
+  { com: ptr.query_interface(iid_id3d_blob()), }
 }
 
 ///|
@@ -903,7 +908,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3DBlob::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3DBlob with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3DBlob with fn as_com_ptr(self) {
   self.com
 }
 
@@ -911,13 +916,13 @@ pub impl @Win32Runtime.AsComPtr for ID3DBlob with as_com_ptr(self) {
 pub extend ID3DBlob with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3DBlob with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3DBlob with fn com_iid(_) {
   iid_id3d_blob()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3DBlob with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for ID3DBlob with fn com_from_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
@@ -969,7 +974,7 @@ pub fn ID3D12Debug::from_com_ptr(com : @Win32Runtime.ComPtr) -> ID3D12Debug {
 
 ///|
 pub fn ID3D12Debug::from_raw(raw : UInt64) -> ID3D12Debug? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -996,7 +1001,7 @@ pub fn ID3D12Debug::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12Debug::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12Debug raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_debug()) }
+  { com: ptr.query_interface(iid_id3d12_debug()), }
 }
 
 ///|
@@ -1007,7 +1012,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12Debug::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12Debug with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12Debug with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1015,13 +1020,13 @@ pub impl @Win32Runtime.AsComPtr for ID3D12Debug with as_com_ptr(self) {
 pub extend ID3D12Debug with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Debug with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12Debug with fn com_iid(_) {
   iid_id3d12_debug()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Debug with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for ID3D12Debug with fn com_from_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
@@ -1047,7 +1052,7 @@ pub fn ID3D12RootSignature::from_com_ptr(
 
 ///|
 pub fn ID3D12RootSignature::from_raw(raw : UInt64) -> ID3D12RootSignature? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1074,7 +1079,7 @@ pub fn ID3D12RootSignature::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12RootSignature::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12RootSignature raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_root_signature()) }
+  { com: ptr.query_interface(iid_id3d12_root_signature()), }
 }
 
 ///|
@@ -1085,7 +1090,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12RootSignature::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12RootSignature with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12RootSignature with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1093,19 +1098,22 @@ pub impl @Win32Runtime.AsComPtr for ID3D12RootSignature with as_com_ptr(self) {
 pub extend ID3D12RootSignature with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12RootSignature with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12RootSignature with fn com_iid(_) {
   iid_id3d12_root_signature()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12RootSignature with com_from_ptr(
+pub impl @Win32Runtime.ComInterface for ID3D12RootSignature with fn com_from_ptr(
   ptr,
 ) {
-  { com: ptr }
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12RootSignature with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12RootSignature with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12RootSignature::set_name(
@@ -1132,7 +1140,7 @@ pub fn ID3D12PipelineState::from_com_ptr(
 
 ///|
 pub fn ID3D12PipelineState::from_raw(raw : UInt64) -> ID3D12PipelineState? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1159,7 +1167,7 @@ pub fn ID3D12PipelineState::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12PipelineState::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12PipelineState raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_pipeline_state()) }
+  { com: ptr.query_interface(iid_id3d12_pipeline_state()), }
 }
 
 ///|
@@ -1170,7 +1178,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12PipelineState::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12PipelineState with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12PipelineState with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1178,19 +1186,22 @@ pub impl @Win32Runtime.AsComPtr for ID3D12PipelineState with as_com_ptr(self) {
 pub extend ID3D12PipelineState with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12PipelineState with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12PipelineState with fn com_iid(_) {
   iid_id3d12_pipeline_state()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12PipelineState with com_from_ptr(
+pub impl @Win32Runtime.ComInterface for ID3D12PipelineState with fn com_from_ptr(
   ptr,
 ) {
-  { com: ptr }
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12PipelineState with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12PipelineState with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12PipelineState::set_name(
@@ -1225,7 +1236,7 @@ pub fn ID3D12Fence::from_com_ptr(com : @Win32Runtime.ComPtr) -> ID3D12Fence {
 
 ///|
 pub fn ID3D12Fence::from_raw(raw : UInt64) -> ID3D12Fence? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1252,7 +1263,7 @@ pub fn ID3D12Fence::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12Fence::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12Fence raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_fence()) }
+  { com: ptr.query_interface(iid_id3d12_fence()), }
 }
 
 ///|
@@ -1263,7 +1274,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12Fence::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12Fence with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12Fence with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1271,13 +1282,13 @@ pub impl @Win32Runtime.AsComPtr for ID3D12Fence with as_com_ptr(self) {
 pub extend ID3D12Fence with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Fence with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12Fence with fn com_iid(_) {
   iid_id3d12_fence()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Fence with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for ID3D12Fence with fn com_from_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
@@ -1332,7 +1343,7 @@ pub fn ID3D12DescriptorHeap::from_com_ptr(
 
 ///|
 pub fn ID3D12DescriptorHeap::from_raw(raw : UInt64) -> ID3D12DescriptorHeap? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1359,7 +1370,7 @@ pub fn ID3D12DescriptorHeap::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12DescriptorHeap::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12DescriptorHeap raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_descriptor_heap()) }
+  { com: ptr.query_interface(iid_id3d12_descriptor_heap()), }
 }
 
 ///|
@@ -1370,7 +1381,9 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12DescriptorHeap::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12DescriptorHeap with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12DescriptorHeap with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
@@ -1378,19 +1391,22 @@ pub impl @Win32Runtime.AsComPtr for ID3D12DescriptorHeap with as_com_ptr(self) {
 pub extend ID3D12DescriptorHeap with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12DescriptorHeap with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12DescriptorHeap with fn com_iid(_) {
   iid_id3d12_descriptor_heap()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12DescriptorHeap with com_from_ptr(
+pub impl @Win32Runtime.ComInterface for ID3D12DescriptorHeap with fn com_from_ptr(
   ptr,
 ) {
-  { com: ptr }
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12DescriptorHeap with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12DescriptorHeap with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12DescriptorHeap::get_desc(
@@ -1437,7 +1453,7 @@ pub fn ID3D12Resource::from_com_ptr(
 
 ///|
 pub fn ID3D12Resource::from_raw(raw : UInt64) -> ID3D12Resource? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1464,7 +1480,7 @@ pub fn ID3D12Resource::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12Resource::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12Resource raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_resource()) }
+  { com: ptr.query_interface(iid_id3d12_resource()), }
 }
 
 ///|
@@ -1475,7 +1491,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12Resource::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12Resource with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12Resource with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1483,17 +1499,20 @@ pub impl @Win32Runtime.AsComPtr for ID3D12Resource with as_com_ptr(self) {
 pub extend ID3D12Resource with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Resource with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12Resource with fn com_iid(_) {
   iid_id3d12_resource()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Resource with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for ID3D12Resource with fn com_from_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12Resource with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12Resource with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12Resource::set_name(
@@ -1509,9 +1528,9 @@ pub fn ID3D12Resource::set_name(
 ///|
 pub fn ID3D12Resource::map(
   self : ID3D12Resource,
-  subresource? : UInt32 = 0U,
-  read_begin? : UInt64 = 0UL,
-  read_end? : UInt64 = 0UL,
+  subresource~ : UInt32 = 0U,
+  read_begin~ : UInt64 = 0UL,
+  read_end~ : UInt64 = 0UL,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   let range = FixedArray::make(16, b'\x00')
   @Win32Runtime.write_u64_le(range, 0, read_begin)
@@ -1533,9 +1552,9 @@ pub fn ID3D12Resource::map(
 ///|
 pub fn ID3D12Resource::unmap(
   self : ID3D12Resource,
-  subresource? : UInt32 = 0U,
-  written_begin? : UInt64 = 0UL,
-  written_end? : UInt64 = 0UL,
+  subresource~ : UInt32 = 0U,
+  written_begin~ : UInt64 = 0UL,
+  written_end~ : UInt64 = 0UL,
 ) -> Unit {
   if written_begin == 0UL && written_end == 0UL {
     ignore(self.com.call2(9, subresource.to_uint64(), 0UL))
@@ -1552,7 +1571,7 @@ pub fn ID3D12Resource::unmap(
 pub fn ID3D12Resource::write_bytes(
   self : ID3D12Resource,
   data : Bytes,
-  subresource? : UInt32 = 0U,
+  subresource~ : UInt32 = 0U,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let ptr = self.map(subresource~)
   win32_d3d12_memcpy_to_mapped_ffi(ptr, data, data.length())
@@ -1566,8 +1585,8 @@ pub fn ID3D12Resource::write_bytes(
 ///|
 pub fn ID3D12Resource::read_bytes(
   self : ID3D12Resource,
-  len : Int,
-  subresource? : UInt32 = 0U,
+  len : Int32,
+  subresource~ : UInt32 = 0U,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   if len <= 0 {
     return Bytes::make(0, b'\x00')
@@ -1617,7 +1636,7 @@ pub fn ID3D12CommandAllocator::from_com_ptr(
 pub fn ID3D12CommandAllocator::from_raw(
   raw : UInt64,
 ) -> ID3D12CommandAllocator? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1626,16 +1645,12 @@ pub fn ID3D12CommandAllocator::raw_ptr(self : ID3D12CommandAllocator) -> UInt64 
 }
 
 ///|
-pub fn ID3D12CommandAllocator::add_ref(
-  self : ID3D12CommandAllocator,
-) -> UInt32 {
+pub fn ID3D12CommandAllocator::add_ref(self : ID3D12CommandAllocator) -> UInt32 {
   self.com.call0(1).reinterpret_as_uint()
 }
 
 ///|
-pub fn ID3D12CommandAllocator::release(
-  self : ID3D12CommandAllocator,
-) -> UInt32 {
+pub fn ID3D12CommandAllocator::release(self : ID3D12CommandAllocator) -> UInt32 {
   self.com.release()
 }
 
@@ -1648,7 +1663,7 @@ pub fn ID3D12CommandAllocator::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12CommandAllocator::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12CommandAllocator raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_command_allocator()) }
+  { com: ptr.query_interface(iid_id3d12_command_allocator()), }
 }
 
 ///|
@@ -1659,7 +1674,9 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12CommandAllocator::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12CommandAllocator with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12CommandAllocator with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
@@ -1667,19 +1684,24 @@ pub impl @Win32Runtime.AsComPtr for ID3D12CommandAllocator with as_com_ptr(self)
 pub extend ID3D12CommandAllocator with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12CommandAllocator with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12CommandAllocator with fn com_iid(
+  _,
+) {
   iid_id3d12_command_allocator()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12CommandAllocator with com_from_ptr(
+pub impl @Win32Runtime.ComInterface for ID3D12CommandAllocator with fn com_from_ptr(
   ptr,
 ) {
-  { com: ptr }
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12CommandAllocator with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12CommandAllocator with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12CommandAllocator::reset(
@@ -1704,7 +1726,7 @@ pub fn ID3D12GraphicsCommandList::from_com_ptr(
 pub fn ID3D12GraphicsCommandList::from_raw(
   raw : UInt64,
 ) -> ID3D12GraphicsCommandList? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1737,7 +1759,7 @@ pub fn ID3D12GraphicsCommandList::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12GraphicsCommandList::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12GraphicsCommandList raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_graphics_command_list()) }
+  { com: ptr.query_interface(iid_id3d12_graphics_command_list()), }
 }
 
 ///|
@@ -1748,7 +1770,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12GraphicsCommandList::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12GraphicsCommandList with as_com_ptr(
+pub impl @Win32Runtime.AsComPtr for ID3D12GraphicsCommandList with fn as_com_ptr(
   self,
 ) {
   self.com
@@ -1758,21 +1780,24 @@ pub impl @Win32Runtime.AsComPtr for ID3D12GraphicsCommandList with as_com_ptr(
 pub extend ID3D12GraphicsCommandList with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12GraphicsCommandList with com_iid(
+pub impl @Win32Runtime.ComInterface for ID3D12GraphicsCommandList with fn com_iid(
   _,
 ) {
   iid_id3d12_graphics_command_list()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12GraphicsCommandList with com_from_ptr(
+pub impl @Win32Runtime.ComInterface for ID3D12GraphicsCommandList with fn com_from_ptr(
   ptr,
 ) {
-  { com: ptr }
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12GraphicsCommandList with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12GraphicsCommandList with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12GraphicsCommandList::get_type(
@@ -1794,7 +1819,7 @@ pub fn ID3D12GraphicsCommandList::close(
 pub fn ID3D12GraphicsCommandList::reset(
   self : ID3D12GraphicsCommandList,
   allocator : ID3D12CommandAllocator,
-  initial_state? : ID3D12PipelineState? = None,
+  initial_state~ : ID3D12PipelineState? = None,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let pso_raw = match initial_state {
     Some(p) => p.raw_ptr()
@@ -1864,8 +1889,8 @@ pub fn ID3D12GraphicsCommandList::resource_barrier_transition(
   resource : ID3D12Resource,
   state_before : UInt32,
   state_after : UInt32,
-  subresource? : UInt32 = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
-  flags? : UInt32 = D3D12_RESOURCE_BARRIER_FLAG_NONE,
+  subresource~ : UInt32 = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
+  flags~ : UInt32 = D3D12_RESOURCE_BARRIER_FLAG_NONE,
 ) -> Unit {
   win32_d3d12_cmdlist_resource_barrier_transition_ffi(
     self.com.raw(),
@@ -1942,7 +1967,7 @@ pub fn ID3D12CommandQueue::from_com_ptr(
 
 ///|
 pub fn ID3D12CommandQueue::from_raw(raw : UInt64) -> ID3D12CommandQueue? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1969,7 +1994,7 @@ pub fn ID3D12CommandQueue::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12CommandQueue::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12CommandQueue raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_command_queue()) }
+  { com: ptr.query_interface(iid_id3d12_command_queue()), }
 }
 
 ///|
@@ -1980,7 +2005,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12CommandQueue::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12CommandQueue with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12CommandQueue with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1988,19 +2013,22 @@ pub impl @Win32Runtime.AsComPtr for ID3D12CommandQueue with as_com_ptr(self) {
 pub extend ID3D12CommandQueue with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12CommandQueue with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12CommandQueue with fn com_iid(_) {
   iid_id3d12_command_queue()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12CommandQueue with com_from_ptr(
+pub impl @Win32Runtime.ComInterface for ID3D12CommandQueue with fn com_from_ptr(
   ptr,
 ) {
-  { com: ptr }
+  { com: ptr, }
 }
 
 ///|
-pub extend ID3D12CommandQueue with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend ID3D12CommandQueue with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
 pub fn ID3D12CommandQueue::execute_command_lists(
@@ -2074,7 +2102,7 @@ pub fn ID3D12Device::from_com_ptr(com : @Win32Runtime.ComPtr) -> ID3D12Device {
 
 ///|
 pub fn ID3D12Device::from_raw(raw : UInt64) -> ID3D12Device? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -2101,7 +2129,7 @@ pub fn ID3D12Device::iid() -> @Win32Runtime.Guid {
 pub fn ID3D12Device::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> ID3D12Device raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_id3d12_device()) }
+  { com: ptr.query_interface(iid_id3d12_device()), }
 }
 
 ///|
@@ -2112,7 +2140,7 @@ pub fn[T : @Win32Runtime.ComInterface] ID3D12Device::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for ID3D12Device with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for ID3D12Device with fn as_com_ptr(self) {
   self.com
 }
 
@@ -2120,13 +2148,13 @@ pub impl @Win32Runtime.AsComPtr for ID3D12Device with as_com_ptr(self) {
 pub extend ID3D12Device with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Device with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for ID3D12Device with fn com_iid(_) {
   iid_id3d12_device()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for ID3D12Device with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for ID3D12Device with fn com_from_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
@@ -2194,7 +2222,7 @@ pub fn ID3D12Device::create_command_list(
   node_mask : UInt32,
   list_type : Int32,
   allocator : ID3D12CommandAllocator,
-  initial_state? : ID3D12PipelineState? = None,
+  initial_state~ : ID3D12PipelineState? = None,
 ) -> ID3D12GraphicsCommandList raise @Win32Runtime.Win32Failure {
   let iid_bytes = iid_id3d12_graphics_command_list().to_bytes()
   let pso_raw = match initial_state {
@@ -2280,7 +2308,7 @@ pub fn ID3D12Device::create_committed_resource(
   heap_flags : UInt32,
   desc : D3d12ResourceDesc,
   initial_state : UInt32,
-  optimized_clear_value_ptr? : UInt64 = 0UL,
+  optimized_clear_value_ptr~ : UInt64 = 0UL,
 ) -> ID3D12Resource raise @Win32Runtime.Win32Failure {
   let hp_bytes = heap_props.to_bytes()
   let rd_bytes = desc.to_bytes()
@@ -2308,7 +2336,7 @@ pub fn ID3D12Device::create_committed_resource(
 pub fn ID3D12Device::create_fence(
   self : ID3D12Device,
   initial_value : UInt64,
-  flags? : UInt32 = D3D12_FENCE_FLAG_NONE,
+  flags~ : UInt32 = D3D12_FENCE_FLAG_NONE,
 ) -> ID3D12Fence raise @Win32Runtime.Win32Failure {
   let iid_bytes = iid_id3d12_fence().to_bytes()
   let out = u64_out_buf()
@@ -2358,16 +2386,13 @@ pub fn d3d12_available() -> Bool {
 /// Create a Direct3D 12 device lazily from `d3d12.dll` (zero static `d3d12.lib`).
 /// `adapter_raw = 0UL` chooses the default DXGI adapter.
 pub fn create_device(
-  adapter_raw? : UInt64 = 0UL,
-  min_feature_level? : Int32 = D3D_FEATURE_LEVEL_11_0,
+  adapter_raw~ : UInt64 = 0UL,
+  min_feature_level~ : Int32 = D3D_FEATURE_LEVEL_11_0,
 ) -> ID3D12Device raise @Win32Runtime.Win32Failure {
   let iid_bytes = iid_id3d12_device().to_bytes()
   let out = u64_out_buf()
   let hr = win32_d3d12_create_device_ffi(
-    adapter_raw,
-    min_feature_level,
-    iid_bytes,
-    out,
+    adapter_raw, min_feature_level, iid_bytes, out,
   )
   @Win32Runtime.keep_alive(iid_bytes)
   @Win32Runtime.check_hresult(hr)
@@ -2390,16 +2415,13 @@ pub fn get_debug_interface() -> ID3D12Debug raise @Win32Runtime.Win32Failure {
 /// `D3D12SerializeRootSignature`, releasing both native `ID3DBlob` objects.
 pub fn serialize_root_signature(
   desc : D3d12RootSignatureDesc,
-  version? : Int32 = D3D_ROOT_SIGNATURE_VERSION_1_0,
+  version~ : Int32 = D3D_ROOT_SIGNATURE_VERSION_1_0,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let desc_bytes = desc.to_bytes()
   let blob_out = u64_out_buf()
   let err_out = u64_out_buf()
   let hr = win32_d3d12_serialize_root_signature_ffi(
-    desc_bytes,
-    version,
-    blob_out,
-    err_out,
+    desc_bytes, version, blob_out, err_out,
   )
   @Win32Runtime.keep_alive(desc_bytes)
   let err_raw = @Win32Runtime.read_u64_le_fixed(err_out, 0)

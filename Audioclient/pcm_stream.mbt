@@ -22,7 +22,7 @@ pub extend PcmStreamState with Eq::{equal, not_equal}
 pub extend PcmStreamState with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for PcmStreamState with output(self, logger) {
+pub impl Show for PcmStreamState with fn output(self, logger) {
   let label = match self {
     Created => "Created"
     Running => "Running"
@@ -185,10 +185,10 @@ pub fn live_pcm_streams() -> Int64 {
 /// default console audio endpoint. Off Windows, raises `RequiresWindows`.
 #cfg(platform="windows")
 pub fn PcmOutputStream::open(
-  sample_rate? : UInt32 = 48000U,
-  channels? : UInt32 = 2U,
-  buffer_ms? : UInt32 = 40U,
-  ring_frames? : UInt32 = 0U,
+  sample_rate~ : UInt32 = 48000U,
+  channels~ : UInt32 = 2U,
+  buffer_ms~ : UInt32 = 40U,
+  ring_frames~ : UInt32 = 0U,
 ) -> PcmOutputStream raise @Win32Runtime.Win32Failure {
   let out_hr = FixedArray::make(4, b'\x00')
   let handle = win32_pcm_open_ffi(
@@ -200,31 +200,33 @@ pub fn PcmOutputStream::open(
   if win32_pcm_is_null_ffi(handle) {
     @Win32Runtime.raise_hresult(e_pointer())
   }
-  { handle, sample_rate, channels, is_mock: false }
+  { handle, sample_rate, channels, is_mock: false, }
 }
 
 ///|
 #cfg(not(platform="windows"))
 pub fn PcmOutputStream::open(
-  sample_rate? : UInt32 = 48000U,
-  channels? : UInt32 = 2U,
-  buffer_ms? : UInt32 = 40U,
-  ring_frames? : UInt32 = 0U,
+  sample_rate~ : UInt32 = 48000U,
+  channels~ : UInt32 = 2U,
+  buffer_ms~ : UInt32 = 40U,
+  ring_frames~ : UInt32 = 0U,
 ) -> PcmOutputStream raise @Win32Runtime.Win32Failure {
   ignore(sample_rate)
   ignore(channels)
   ignore(buffer_ms)
   ignore(ring_frames)
-  raise @Win32Runtime.requires_windows("Audioclient.PcmOutputStream::open", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Audioclient.PcmOutputStream::open", 17763,
+  )
 }
 
 ///|
 /// Open a deterministic in-memory mock PCM output stream (cross-platform, for
 /// host unit tests and offline audio graph verification).
 pub fn PcmOutputStream::open_mock(
-  sample_rate? : UInt32 = 48000U,
-  channels? : UInt32 = 2U,
-  ring_frames? : UInt32 = 4096U,
+  sample_rate~ : UInt32 = 48000U,
+  channels~ : UInt32 = 2U,
+  ring_frames~ : UInt32 = 4096U,
 ) -> PcmOutputStream raise @Win32Runtime.Win32Failure {
   if sample_rate == 0U || channels == 0U || channels > 8U || ring_frames == 0U {
     @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
@@ -233,7 +235,7 @@ pub fn PcmOutputStream::open_mock(
   if win32_pcm_is_null_ffi(handle) {
     @Win32Runtime.raise_hresult(0x8007000EU.reinterpret_as_int())
   }
-  { handle, sample_rate, channels, is_mock: true }
+  { handle, sample_rate, channels, is_mock: true, }
 }
 
 ///|
@@ -267,9 +269,9 @@ pub fn PcmOutputStream::state(self : PcmOutputStream) -> PcmStreamState {
 pub fn PcmOutputStream::push_f32_samples(
   self : PcmOutputStream,
   samples : FixedArray[Float],
-  frame_offset? : Int = 0,
-  frame_count? : Int = -1,
-) -> Int raise @Win32Runtime.Win32Failure {
+  frame_offset~ : Int32 = 0,
+  frame_count~ : Int32 = -1,
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let ch = self.channels.reinterpret_as_int()
   if frame_offset < 0 || ch <= 0 {
     @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
@@ -287,12 +289,7 @@ pub fn PcmOutputStream::push_f32_samples(
   } else {
     frame_count
   }
-  let wrote = win32_pcm_push_f32_ffi(
-    self.handle,
-    samples,
-    frame_offset,
-    want,
-  )
+  let wrote = win32_pcm_push_f32_ffi(self.handle, samples, frame_offset, want)
   if wrote == -2 {
     @Win32Runtime.raise_hresult(AUDCLNT_E_NOT_INITIALIZED)
   } else if wrote < 0 {
@@ -306,7 +303,7 @@ pub fn PcmOutputStream::push_f32_samples(
 pub fn PcmOutputStream::push_f32_array(
   self : PcmOutputStream,
   samples : ArrayView[Float],
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let fixed = FixedArray::makei(samples.length(), i => samples[i])
   self.push_f32_samples(fixed)
 }
@@ -316,7 +313,7 @@ pub fn PcmOutputStream::push_f32_array(
 pub fn PcmOutputStream::push_f32_bytes(
   self : PcmOutputStream,
   pcm_bytes : Bytes,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let wrote = win32_pcm_push_f32_bytes_ffi(
     self.handle,
     pcm_bytes,
@@ -406,7 +403,7 @@ pub fn PcmOutputStream::current_time(
 /// real WASAPI streams or when suspended/empty.
 pub fn PcmOutputStream::drain_mock_f32_bytes(
   self : PcmOutputStream,
-  max_frames : Int,
+  max_frames : Int32,
 ) -> Bytes {
   if !self.is_mock || max_frames <= 0 {
     return Bytes::make(0, b'\x00')

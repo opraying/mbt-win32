@@ -1,7 +1,8 @@
 ///|
 test "Commdlg encode_ofn_filters produces double-NUL UTF-16LE buffer" {
   assert_true(encode_ofn_filters([]) is None)
-  let buf = match encode_ofn_filters([("Text Files", "*.txt"), ("All", "*.*")]) {
+  let buf = match
+    encode_ofn_filters([("Text Files", "*.txt"), ("All", "*.*")]) {
     Some(b) => b
     None => fail("expected filter buffer")
   }
@@ -18,7 +19,7 @@ test "Commdlg encode_ofn_filters produces double-NUL UTF-16LE buffer" {
 }
 
 ///|
-fn write_utf16le_into(dst : FixedArray[Byte], off : Int, s : String) -> Int {
+fn write_utf16le_into(dst : FixedArray[Byte], off : Int32, s : String) -> Int32 {
   let w = @Win32Runtime.to_wide_cstr(s)
   for i in 0..<w.length() {
     dst[off + i] = w[i]
@@ -42,19 +43,15 @@ test "Commdlg parse_open_file_names handles empty, single, and multi-select" {
   let mut p = write_utf16le_into(multi, 0, "C:\\work")
   p = write_utf16le_into(multi, p, "a.txt")
   ignore(write_utf16le_into(multi, p, "b.md"))
-  assert_eq(
-    parse_open_file_names(multi, true),
-    ["C:\\work\\a.txt", "C:\\work\\b.md"],
-  )
+  assert_eq(parse_open_file_names(multi, true), [
+    "C:\\work\\a.txt", "C:\\work\\b.md",
+  ])
 
   let root = FixedArray::make(256, b'\x00')
   let mut q = write_utf16le_into(root, 0, "C:\\")
   q = write_utf16le_into(root, q, "boot.ini")
   ignore(write_utf16le_into(root, q, "notes.txt"))
-  assert_eq(
-    parse_open_file_names(root, true),
-    ["C:\\boot.ini", "C:\\notes.txt"],
-  )
+  assert_eq(parse_open_file_names(root, true), ["C:\\boot.ini", "C:\\notes.txt"])
 }
 
 ///|

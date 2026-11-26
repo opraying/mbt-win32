@@ -12,15 +12,11 @@
 ///|
 fn check_hstring_roundtrip() -> Unit {
   let samples = [
-    "",
-    "Windows.Foundation.Collections.PropertySet",
-    "你好WinRT・日本語",
+    "", "Windows.Foundation.Collections.PropertySet", "你好WinRT・日本語",
     "Emoji 🚀🎉🦀 surrogate pairs",
   ]
   for s in samples {
-    let h = try {
-      @Win32Runtime.HString::from_string(s)
-    } catch {
+    let h = @Win32Runtime.HString::from_string(s) catch {
       e => abort("HString::from_string failed for \{s}: \{e}")
     }
     if s.length() == 0 {
@@ -47,27 +43,21 @@ fn check_hstring_roundtrip() -> Unit {
 ///|
 #cfg(platform="windows")
 fn run_smoke() -> Unit {
-  try {
-    @Roapi.ro_init_mta()
-  } catch {
+  @Roapi.ro_init_mta() catch {
     e => abort("ro_init_mta failed: \{e}")
   }
 
   check_hstring_roundtrip()
 
   let target_class = "Windows.Foundation.Collections.PropertySet"
-  let obj = try {
-    @Roapi.ro_activate_instance(target_class)
-  } catch {
+  let obj = @Roapi.ro_activate_instance(target_class) catch {
     e => {
       @Roapi.ro_uninit()
       abort("ro_activate_instance(\{target_class}) failed: \{e}")
     }
   }
 
-  let runtime_class = try {
-    @Roapi.inspectable_runtime_class_name(obj)
-  } catch {
+  let runtime_class = @Roapi.inspectable_runtime_class_name(obj) catch {
     e => {
       let _ = obj.release()
       @Roapi.ro_uninit()
@@ -82,9 +72,7 @@ fn run_smoke() -> Unit {
     )
   }
 
-  let unk = try {
-    obj.query_interface(@Win32Runtime.iid_iunknown())
-  } catch {
+  let unk = obj.query_interface(@Win32Runtime.iid_iunknown()) catch {
     e => {
       let _ = obj.release()
       @Roapi.ro_uninit()

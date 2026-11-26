@@ -13,7 +13,7 @@ fn legacy_to_wide_cstr(s : String) -> Bytes {
 
 ///|
 /// Pre-Wave-5 `StringBuilder` decoder, kept as the micro-benchmark baseline.
-fn legacy_from_wide_slice(b : Bytes, code_units : Int) -> String {
+fn legacy_from_wide_slice(b : Bytes, code_units : Int32) -> String {
   let avail = b.length() / 2
   let n = if code_units < avail { code_units } else { avail }
   let sb = StringBuilder()
@@ -24,27 +24,29 @@ fn legacy_from_wide_slice(b : Bytes, code_units : Int) -> String {
       let lo = b[(i + 1) * 2].to_int() | (b[(i + 1) * 2 + 1].to_int() << 8)
       if lo >= 0xDC00 && lo <= 0xDFFF {
         sb.write_char(
-          Int::unsafe_to_char(0x10000 + ((u - 0xD800) << 10) + (lo - 0xDC00)),
+          Int32::unsafe_to_char(0x10000 + ((u - 0xD800) << 10) + (lo - 0xDC00)),
         )
         i = i + 2
         continue
       }
     }
-    sb.write_char(Int::unsafe_to_char(u))
+    sb.write_char(Int32::unsafe_to_char(u))
     i = i + 1
   }
   sb.to_string()
 }
 
 ///|
-fn bench_ns_per_op(iters : Int, f : () -> Int) -> Int64 {
+fn bench_ns_per_op(iters : Int32, f : () -> Int32) -> Int64 {
   let mut acc = 0
   let t0 = monotonic_now_ns()
   for _ in 0..<iters {
     acc = acc + f()
   }
   let dt = monotonic_now_ns() - t0
-  assert_true(acc != 0) catch { _ => () }
+  assert_true(acc != 0) catch {
+    _ => ()
+  }
   dt / iters.to_int64()
 }
 
@@ -72,10 +74,11 @@ test "UTF-16 codec + LE reader micro-benchmark (legacy vs Wave 5)" {
     "to_wide_cstr: \{enc_old} -> \{enc_new} ns/op; from_wide_slice: \{dec_old} -> \{dec_new} ns/op; out-param u64 read: \{le_old} -> \{le_new} ns/op",
   )
 }
+
 ///|
 /// Pre-Wave-6 generated WinRT GUID decoder (`winrt_guid_at`), kept as baseline:
 /// out buffer -> Bytes copy -> 16-byte scratch -> Bytes copy -> Guid::from_bytes.
-fn legacy_winrt_guid_at(b : Bytes, off : Int) -> Guid {
+fn legacy_winrt_guid_at(b : Bytes, off : Int32) -> Guid {
   let g = FixedArray::make(16, b'\x00')
   for i = 0; i < 16; i = i + 1 {
     g[i] = b[off + i]
@@ -91,7 +94,8 @@ test "WinRT GUID / struct / fill-array out decoding (legacy copies vs in place)"
   assert_eq(Guid::from_fixed(out, 0), Some(g_old))
   assert_eq(Guid::from_fixed(out, 1), None)
   let guid_old = bench_ns_per_op(iters, () => {
-    legacy_winrt_guid_at(Bytes::from_array(out), 0).data1.reinterpret_as_int() | 1
+    legacy_winrt_guid_at(Bytes::from_array(out), 0).data1.reinterpret_as_int() |
+    1
   })
   let guid_new = bench_ns_per_op(iters, () => {
     Guid::from_fixed(out, 0).unwrap().data1.reinterpret_as_int() | 1
@@ -99,15 +103,26 @@ test "WinRT GUID / struct / fill-array out decoding (legacy copies vs in place)"
   // 16-byte Rect { x, y, width, height : Float } out-param.
   let rect_old = bench_ns_per_op(iters, () => {
     let b = Bytes::from_array(out)
-    let s = read_f32_le(b, 0) + read_f32_le(b, 4) + read_f32_le(b, 8) + read_f32_le(b, 12)
-    if s.is_nan() { 1 } else { 2 }
+    let s = read_f32_le(b, 0) +
+      read_f32_le(b, 4) +
+      read_f32_le(b, 8) +
+      read_f32_le(b, 12)
+    if s.is_nan() {
+      1
+    } else {
+      2
+    }
   })
   let rect_new = bench_ns_per_op(iters, () => {
     let s = read_f32_le_fixed(out, 0) +
       read_f32_le_fixed(out, 4) +
       read_f32_le_fixed(out, 8) +
       read_f32_le_fixed(out, 12)
-    if s.is_nan() { 1 } else { 2 }
+    if s.is_nan() {
+      1
+    } else {
+      2
+    }
   })
   // GetMany fill array of 64 interface pointers.
   let fill = FixedArray::make(64 * 8, b'\x01')

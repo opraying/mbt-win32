@@ -14,7 +14,11 @@ test "Fileapi decode_win32_find_entry decodes attributes, 64-bit size, and UTF-1
     FILE_ATTRIBUTE_DIRECTORY | 0x20U,
   )
   @Win32Runtime.write_u32_le(buf, OFF_WIN32_FIND_DATAW_nFileSizeHigh, 2U)
-  @Win32Runtime.write_u32_le(buf, OFF_WIN32_FIND_DATAW_nFileSizeLow, 0x12345678U)
+  @Win32Runtime.write_u32_le(
+    buf,
+    OFF_WIN32_FIND_DATAW_nFileSizeLow,
+    0x12345678U,
+  )
   let name_w = @Win32Runtime.to_wide_cstr("subdir")
   for i in 0..<name_w.length() {
     buf[OFF_WIN32_FIND_DATAW_cFileName + i] = name_w[i]
@@ -54,17 +58,17 @@ fn run_stage3_fileapi_platform_tests() -> Unit raise {
 #cfg(platform="windows")
 fn run_stage3_fileapi_platform_tests() -> Unit raise {
   let dir = "C:\\Windows\\Temp\\mbt_win32_stage3_fileapi"
-  let _ = try {
-    create_directory(dir)
-  } catch {
-    _ => ()
-  }
+  let _ = create_directory(dir) catch { _ => () }
   let file_path = dir + "\\sample.bin"
   let payload = b"XXhello-viewYY"
   write_file_bytes_view(file_path, payload[2:12])
   assert_eq(read_file_bytes(file_path), b"hello-view")
   let entries = read_dir(dir)
-  assert_true(entries.iter().any(fn(e) { e.name == "sample.bin" && !e.is_dir && e.size == 10UL }))
+  assert_true(
+    entries
+    .iter()
+    .any(fn(e) { e.name == "sample.bin" && !e.is_dir && e.size == 10UL }),
+  )
   delete_file(file_path)
   remove_directory(dir)
 }

@@ -7,9 +7,5 @@ supported_targets = "native"
 
 options(
   "native-stub": [ "d2d1_batch.c" ],
-  link: {
-    "native": {
-      "stub-cc-flags": "-O2 -DNDEBUG",
-    },
-  },
+  link: { "native": { "stub-cc-flags": "-O2 -DNDEBUG" } },
 )

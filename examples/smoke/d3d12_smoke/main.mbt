@@ -17,10 +17,12 @@
 fn check_metadata() -> Unit {
   let _ = @Dxgi.iid_idxgi_adapter1()
   let _ = @Synchapi.INFINITE_WAIT
-  if @D3d12.iid_id3d12_device().to_string() != "189819f1-1db6-4b57-be54-1821339b85f7" {
+  if @D3d12.iid_id3d12_device().to_string() !=
+    "189819f1-1db6-4b57-be54-1821339b85f7" {
     abort("ID3D12Device IID mismatch")
   }
-  if @D3d12.iid_id3d12_graphics_command_list().to_string() != "5b160d0f-ac1b-4185-8ba8-b3ae42a5a455" {
+  if @D3d12.iid_id3d12_graphics_command_list().to_string() !=
+    "5b160d0f-ac1b-4185-8ba8-b3ae42a5a455" {
     abort("ID3D12GraphicsCommandList IID mismatch")
   }
   let desc = @D3d12.D3d12ResourceDesc::buffer(256UL)
@@ -34,7 +36,9 @@ fn check_metadata() -> Unit {
 ///|
 #cfg(platform="windows")
 fn create_d3d12_device() -> (@D3d12.ID3D12Device, String) raise @Win32Runtime.Win32Failure {
-  let hw = try Some(@D3d12.create_device(min_feature_level=@D3d12.D3D_FEATURE_LEVEL_11_0)) catch {
+  let hw = Some(
+    @D3d12.create_device(min_feature_level=@D3d12.D3D_FEATURE_LEVEL_11_0),
+  ) catch {
     _ => None
   }
   match hw {
@@ -43,7 +47,8 @@ fn create_d3d12_device() -> (@D3d12.ID3D12Device, String) raise @Win32Runtime.Wi
       // Headless / no HW adapter fallback: IDXGIFactory4::EnumWarpAdapter (slot 27).
       let fac1 = @Dxgi.create_factory1(@Dxgi.iid_idxgi_factory1())
       defer ignore(fac1.release())
-      let iid_f4 = match @Win32Runtime.Guid::parse("1bc6ea02-ef36-464f-bf0c-21ca39e5168a") {
+      let iid_f4 = match
+        @Win32Runtime.Guid::parse("1bc6ea02-ef36-464f-bf0c-21ca39e5168a") {
         Some(g) => g
         None => abort("invalid IDXGIFactory4 GUID")
       }
@@ -99,7 +104,9 @@ fn run_d3d12_smoke() -> Unit raise @Win32Runtime.Win32Failure {
     abort("unexpected command queue list_type: \{q_desc.list_type}")
   }
 
-  let alloc = dev.create_command_allocator(@D3d12.D3D12_COMMAND_LIST_TYPE_DIRECT)
+  let alloc = dev.create_command_allocator(
+    @D3d12.D3D12_COMMAND_LIST_TYPE_DIRECT,
+  )
   defer ignore(alloc.release())
   let cmd = dev.create_command_list(
     0U,
@@ -128,7 +135,9 @@ fn run_d3d12_smoke() -> Unit raise @Win32Runtime.Win32Failure {
     )
   }
 
-  let rs_blob = @D3d12.serialize_root_signature(@D3d12.D3d12RootSignatureDesc::empty())
+  let rs_blob = @D3d12.serialize_root_signature(
+    @D3d12.D3d12RootSignatureDesc::empty(),
+  )
   if rs_blob.length() == 0 {
     abort("D3D12SerializeRootSignature returned empty blob")
   }
@@ -156,7 +165,13 @@ fn run_d3d12_smoke() -> Unit raise @Win32Runtime.Win32Failure {
 
   let payload = b"Wave22-D3D12-OK!"
   upload.write_bytes(payload)
-  cmd.copy_buffer_region(readback, 0UL, upload, 0UL, payload.length().to_uint64())
+  cmd.copy_buffer_region(
+    readback,
+    0UL,
+    upload,
+    0UL,
+    payload.length().to_uint64(),
+  )
   cmd.close()
   queue.execute_command_lists([cmd])
 

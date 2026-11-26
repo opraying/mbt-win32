@@ -37,7 +37,7 @@ struct Gfx {
 
 ///|
 /// Scale a 96-DPI length to `dpi`.
-fn scale(v : Int, dpi : UInt32) -> Int {
+fn scale(v : Int32, dpi : UInt32) -> Int32 {
   (v * dpi.reinterpret_as_int() + 48) / 96
 }
 
@@ -68,7 +68,7 @@ fn Gfx::new(dpi : UInt32) -> Gfx raise @Win32Runtime.Win32Failure {
     @Wingdi.GdiObject::pen(@Wingdi.PS_SOLID, scale(2, dpi), c_spark),
   )
   let grid_pen = keep(@Wingdi.GdiObject::pen(@Wingdi.PS_SOLID, 1, c_grid))
-  { dpi, font, font_bold, font_small, bg, panel, mem, spark_pen, grid_pen }
+  { dpi, font, font_bold, font_small, bg, panel, mem, spark_pen, grid_pen, }
 }
 
 ///|
@@ -90,11 +90,11 @@ struct Layout {
   spark : @Win32Runtime.Rect
   mem : @Win32Runtime.Rect
   table : @Win32Runtime.Rect
-  row_h : Int
+  row_h : Int32
 }
 
 ///|
-fn layout(w : Int, h : Int, dpi : UInt32) -> Layout {
+fn layout(w : Int32, h : Int32, dpi : UInt32) -> Layout {
   let pad = scale(12, dpi)
   let gap = scale(10, dpi)
   let header_h = scale(30, dpi)
@@ -125,7 +125,7 @@ fn layout(w : Int, h : Int, dpi : UInt32) -> Layout {
     w - pad,
     mem.bottom + gap + table_h,
   )
-  { header, spark, mem, table, row_h }
+  { header, spark, mem, table, row_h, }
 }
 
 ///|
@@ -144,13 +144,22 @@ fn text(
 }
 
 ///|
-fn inset(rc : @Win32Runtime.Rect, dx : Int, dy : Int) -> @Win32Runtime.Rect {
-  @Win32Runtime.Rect::new(rc.left + dx, rc.top + dy, rc.right - dx, rc.bottom - dy)
+fn inset(rc : @Win32Runtime.Rect, dx : Int32, dy : Int32) -> @Win32Runtime.Rect {
+  @Win32Runtime.Rect::new(
+    rc.left + dx,
+    rc.top + dy,
+    rc.right - dx,
+    rc.bottom - dy,
+  )
 }
 
 ///|
 /// `rc` narrowed horizontally to `left..right`.
-fn span(rc : @Win32Runtime.Rect, left : Int, right : Int) -> @Win32Runtime.Rect {
+fn span(
+  rc : @Win32Runtime.Rect,
+  left : Int32,
+  right : Int32,
+) -> @Win32Runtime.Rect {
   @Win32Runtime.Rect::new(left, rc.top, right, rc.bottom)
 }
 
@@ -164,7 +173,7 @@ fn render(
   let w = dc.width()
   let h = dc.height()
   let lay = layout(w, h, g.dpi)
-  let px = (v : Int) => scale(v, g.dpi)
+  let px = (v : Int32) => scale(v, g.dpi)
   dc.fill_rect(0, 0, w, h, g.bg)
   dc.set_bk_mode(@Wingdi.TRANSPARENT) |> ignore
 
@@ -196,7 +205,7 @@ fn render(
   let n = s.history.length()
   if n > 0 {
     let step = inner.width().to_double() / (HISTORY - 1).to_double()
-    let pt = (i : Int) => {
+    let pt = (i : Int32) => {
       let v = s.history[i]
       let x = inner.right.to_double() - (n - 1 - i).to_double() * step
       let y = inner.bottom.to_double() - v / 100.0 * inner.height().to_double()
@@ -249,12 +258,14 @@ fn render(
   let col_ws = tb.right - px(8)
   let col_pid = tb.right - px(110)
   let col_name = tb.left + px(8)
-  let row = (r : Int) => @Win32Runtime.Rect::new(
-    tb.left,
-    tb.top + r * lay.row_h,
-    tb.right,
-    tb.top + (r + 1) * lay.row_h,
-  )
+  let row = (r : Int32) => {
+    @Win32Runtime.Rect::new(
+      tb.left,
+      tb.top + r * lay.row_h,
+      tb.right,
+      tb.top + (r + 1) * lay.row_h,
+    )
+  }
   dc.set_text_color(c_dim) |> ignore
   dc.with_object(g.font_small, () => {
     let r = row(0)
@@ -274,14 +285,14 @@ fn render(
       if i % 2 == 0 {
         dc.fill_rect(r.left, r.top, r.right, r.bottom, g.panel)
       }
+      text(dc, p.name, span(r, col_name, col_pid - px(60)), @Winuser.DT_LEFT)
+      text(dc, "\{p.pid}", span(r, r.left, col_pid), @Winuser.DT_RIGHT)
       text(
         dc,
-        p.name,
-        span(r, col_name, col_pid - px(60)),
-        @Winuser.DT_LEFT,
+        fmt_bytes(p.working_set),
+        span(r, r.left, col_ws),
+        @Winuser.DT_RIGHT,
       )
-      text(dc, "\{p.pid}", span(r, r.left, col_pid), @Winuser.DT_RIGHT)
-      text(dc, fmt_bytes(p.working_set), span(r, r.left, col_ws), @Winuser.DT_RIGHT)
     }
   })
 }
@@ -307,7 +318,7 @@ fn spark_pixels(
 }
 
 ///|
-fn count_px(px : Array[UInt32], color : UInt32) -> Int {
+fn count_px(px : Array[UInt32], color : UInt32) -> Int32 {
   let want = @Wingdi.colorref_to_pixel(color) & 0x00FFFFFFU
   let mut n = 0
   for p in px {

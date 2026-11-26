@@ -54,11 +54,11 @@ fn type_from_json(json : Json) -> Result[TypeIr, String] {
           Ok(inner) =>
             match type_from_json(inner) {
               Err(e) => Err(e)
-              Ok(t) => Ok({ kind: "ptr", name, inner: Some(t) })
+              Ok(t) => Ok({ kind: "ptr", name, inner: Some(t), })
             }
         }
       } else {
-        Ok({ kind, name, inner: None })
+        Ok({ kind, name, inner: None, })
       }
     }
   }
@@ -73,7 +73,7 @@ fn param_from_json(json : Json) -> Result[ParamIr, String] {
         Err(e) => Err(e)
         Ok(t) => Ok(make_param("", t))
       }
-    Ok(obj) => {
+    Ok(obj) =>
       // Named param: {"name":"lpBuffer","ty":{...}}
       match obj.get("ty") {
         Some(tyj) => {
@@ -97,7 +97,6 @@ fn param_from_json(json : Json) -> Result[ParamIr, String] {
             Ok(t) => Ok(make_param("", t))
           }
       }
-    }
   }
 }
 
@@ -149,18 +148,18 @@ fn method_from_json(json : Json) -> Result[MethodIr, String] {
               }
           }
       }
-      Ok({ name: name, dll: dll, ret: ret, ret_flags: ret_flags, params: params })
+      Ok({ name, dll, ret, ret_flags, params, })
     }
   }
 }
 
 ///|
-fn hex_nibble(c : Char) -> Int? {
-  if c >= '0' && c <= '9' {
+fn hex_nibble(c : Char) -> Int32? {
+  if c is ('0'..<='9') {
     Some(c.to_int() - '0'.to_int())
-  } else if c >= 'a' && c <= 'f' {
+  } else if c is ('a'..<='f') {
     Some(10 + (c.to_int() - 'a'.to_int()))
-  } else if c >= 'A' && c <= 'F' {
+  } else if c is ('A'..<='F') {
     Some(10 + (c.to_int() - 'A'.to_int()))
   } else {
     None
@@ -168,7 +167,7 @@ fn hex_nibble(c : Char) -> Int? {
 }
 
 ///|
-fn parse_hex_u32(chars : Array[Char], start : Int, len : Int) -> UInt32? {
+fn parse_hex_u32(chars : Array[Char], start : Int32, len : Int32) -> UInt32? {
   if start + len > chars.length() {
     return None
   }
@@ -189,10 +188,10 @@ fn parse_guid_str(s : String) -> GuidIr? {
   let chars = s.trim().to_array()
   // xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (36 chars)
   if chars.length() != 36 ||
-      chars[8] != '-' ||
-      chars[13] != '-' ||
-      chars[18] != '-' ||
-      chars[23] != '-' {
+    chars[8] != '-' ||
+    chars[13] != '-' ||
+    chars[18] != '-' ||
+    chars[23] != '-' {
     return None
   }
   let d1 = match parse_hex_u32(chars, 0, 8) {
@@ -215,7 +214,7 @@ fn parse_guid_str(s : String) -> GuidIr? {
       Some(v) => d4.push(v.reinterpret_as_int().to_byte())
     }
   }
-  Some({ data1: d1, data2: d2, data3: d3, data4: d4 })
+  Some({ data1: d1, data2: d2, data3: d3, data4: d4, })
 }
 
 ///|
@@ -262,7 +261,7 @@ fn com_method_from_json(json : Json) -> Result[ComMethodIr, String] {
               }
           }
       }
-      Ok({ slot: slot, name: name, ret: ret, params: params })
+      Ok({ slot, name, ret, params, })
     }
   }
 }
@@ -299,16 +298,17 @@ fn interface_from_json(json : Json) -> Result[InterfaceIr, String] {
           }
         _ => ()
       }
-      Ok({ name: name, ns: ns, guid: guid, base: base, methods: methods })
+      Ok({ name, ns, guid, base, methods, })
     }
   }
 }
 
 ///|
-pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result[UnitIr, String] {
-  let json = @json.parse(text) catch {
-    err => return Err(err.to_string())
-  }
+pub fn UnitIr::from_json_text(
+  text : String,
+  sizes : Map[String, Int32],
+) -> Result[UnitIr, String] {
+  let json = @json.parse(text) catch { err => return Err(err.to_string()) }
   match json_object(json) {
     Err(e) => Err(e)
     Ok(obj) => {
@@ -383,7 +383,7 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
                   _ => ""
                 }
                 if !cname.is_empty() && !cty.is_empty() && !cval.is_empty() {
-                  constants.push({ name: cname, ty: cty, value: cval })
+                  constants.push({ name: cname, ty: cty, value: cval, })
                 }
               }
               Err(_) => ()
@@ -405,7 +405,7 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
                   Ok(s) => s
                   Err(_) => ""
                 }
-                let off_opt : Int? = match oobj.get("offset") {
+                let off_opt : Int32? = match oobj.get("offset") {
                   Some(Number(n, ..)) => Some(n.to_int())
                   Some(String(s)) => parse_int(s)
                   _ => None
@@ -413,9 +413,11 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
                 match off_opt {
                   Some(off) =>
                     if !sname.is_empty() && !fname.is_empty() && off >= 0 {
-                      struct_offsets.push(
-                        { struct_name: sname, field_name: fname, offset: off },
-                      )
+                      struct_offsets.push({
+                        struct_name: sname,
+                        field_name: fname,
+                        offset: off,
+                      })
                     }
                   None => ()
                 }
@@ -501,9 +503,9 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
                   Some(tj) =>
                     match type_from_json(tj) {
                       Ok(t) => t
-                      Err(_) => { kind: "unk", name: "", inner: None }
+                      Err(_) => { kind: "unk", name: "", inner: None, }
                     }
-                  None => { kind: "unk", name: "", inner: None }
+                  None => { kind: "unk", name: "", inner: None, }
                 }
                 if !sname.is_empty() && !fname.is_empty() {
                   struct_fields.push({
@@ -563,24 +565,22 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
           }
         _ => ()
       }
-      Ok(
-        {
-          schema: "mbtwin-ir5",
-          source: source,
-          methods: methods,
-          struct_sizes: merged,
-          constants: constants,
-          struct_offsets: struct_offsets,
-          interfaces: interfaces,
-          doc_urls: doc_urls,
-          last_error: last_error,
-          min_os: min_os,
-          guids: [],
-          property_keys: [],
-          struct_fields: struct_fields,
-          bitfields: bitfields,
-        },
-      )
+      Ok({
+        schema: "mbtwin-ir5",
+        source,
+        methods,
+        struct_sizes: merged,
+        constants,
+        struct_offsets,
+        interfaces,
+        doc_urls,
+        last_error,
+        min_os,
+        guids: [],
+        property_keys: [],
+        struct_fields,
+        bitfields,
+      })
     }
   }
 }
@@ -592,7 +592,7 @@ pub fn UnitIr::from_json_text(text : String, sizes : Map[String, Int]) -> Result
 /// Seam for a future hand-rolled / C→WIR2 path that drops JSON entirely.
 pub fn UnitIr::from_winmd_json_fast(
   text : String,
-  sizes : Map[String, Int],
+  sizes : Map[String, Int32],
 ) -> Result[UnitIr, String] {
   UnitIr::from_json_text(text, sizes)
 }

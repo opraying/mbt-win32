@@ -47,7 +47,7 @@ async test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async 
 
 ///|
 test "run_async executes async entrypoint synchronously on host" {
-  let done : Ref[Bool] = { val: false }
+  let done : Ref[Bool] = { val: false, }
   run_async(async fn() {
     sleep_ms(1)
     done.val = true
@@ -57,7 +57,7 @@ test "run_async executes async entrypoint synchronously on host" {
 
 ///|
 async test "with_async_scope, AsyncTask, and AsyncQueue" {
-  let q : AsyncQueue[Int] = AsyncQueue::unbounded()
+  let q : AsyncQueue[Int32] = AsyncQueue::unbounded()
   assert_true(q.try_put(10))
   assert_eq(q.try_get(), Some(10))
   assert_eq(q.try_get(), None)
@@ -69,8 +69,8 @@ async test "with_async_scope, AsyncTask, and AsyncQueue" {
   assert_eq(bq.get(), "b")
   bq.close()
 
-  let deferred : Ref[Bool] = { val: false }
-  let sum : Ref[Int] = { val: 0 }
+  let deferred : Ref[Bool] = { val: false, }
+  let sum : Ref[Int32] = { val: 0, }
   with_async_scope(async fn(scope) {
     scope.add_defer(fn() nocancel { deferred.val = true })
     let t1 = scope.spawn(async fn() {
@@ -96,9 +96,9 @@ async test "with_async_scope, AsyncTask, and AsyncQueue" {
 
 ///|
 async test "all_async and any_async respect max_concurrent" {
-  let active : Ref[Int] = { val: 0 }
-  let max_seen : Ref[Int] = { val: 0 }
-  let tasks : Array[async () -> Int] = Array::makei(8, fn(i) {
+  let active : Ref[Int32] = { val: 0, }
+  let max_seen : Ref[Int32] = { val: 0, }
+  let tasks : Array[async () -> Int32] = Array::makei(8, fn(i) {
     async fn() {
       active.val += 1
       if active.val > max_seen.val {

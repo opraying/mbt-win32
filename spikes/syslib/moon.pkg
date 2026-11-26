@@ -1,10 +1,8 @@
 options(
-  "link": {
-    "native": {
-      "cc-link-flags": "-lz",
-    },
-  },
+  link: { "native": { "cc-link-flags": "-lz" } },
   "native-stub": [ "stub.c" ],
 )
+
 pkgtype(kind: "executable")
+
 supported_targets = "native"

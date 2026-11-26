@@ -54,10 +54,10 @@ fn run_smoke() -> Unit {
     abort("RegisterClassExW failed: GetLastError=\{err}")
   }
 
-  let got_create : Ref[Bool] = { val: false }
-  let got_ping : Ref[Bool] = { val: false }
-  let got_destroy : Ref[Bool] = { val: false }
-  let created_hwnd : Ref[UInt64] = { val: 0UL }
+  let got_create : Ref[Bool] = { val: false, }
+  let got_ping : Ref[Bool] = { val: false, }
+  let got_destroy : Ref[Bool] = { val: false, }
+  let created_hwnd : Ref[UInt64] = { val: 0UL, }
 
   // Install default/create handler to catch WM_CREATE during CreateWindowExW.
   @Win32Runtime.set_default_wndproc(
@@ -91,7 +91,10 @@ fn run_smoke() -> Unit {
   if hwnd == 0UL {
     let err = @Win32Runtime.get_last_error()
     @Win32Runtime.set_default_wndproc(None)
-    let _ = @Winuser.unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
+    let _ = @Winuser.unregister_class_w(
+      @Win32Runtime.bytes_ptr(class_name),
+      h_instance,
+    )
     @Win32Runtime.keep_alive(class_name)
     abort("CreateWindowExW failed: GetLastError=\{err}")
   }
@@ -135,7 +138,10 @@ fn run_smoke() -> Unit {
 
   @Win32Runtime.unregister_wndproc(hwnd)
   @Win32Runtime.set_default_wndproc(None)
-  let _ = @Winuser.unregister_class_w(@Win32Runtime.bytes_ptr(class_name), h_instance)
+  let _ = @Winuser.unregister_class_w(
+    @Win32Runtime.bytes_ptr(class_name),
+    h_instance,
+  )
   @Win32Runtime.keep_alive(class_name)
 
   let leaked_handlers = @Win32Runtime.registered_wndproc_count()

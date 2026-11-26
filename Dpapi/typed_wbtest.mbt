@@ -61,10 +61,7 @@ fn run_dpapi_view_tests() -> Unit raise {
   let blob = protect_view(secret, entropy~)
   assert_true(blob.length() > secret.length())
   let padded_blob = b"PAD" + blob + b"TAIL"
-  let recovered = unprotect_view(
-    padded_blob[3:3 + blob.length()],
-    entropy~,
-  )
+  let recovered = unprotect_view(padded_blob[3:3 + blob.length()], entropy~)
   assert_eq(recovered, secret.to_owned())
   let empty_blob = protect_view(raw[0:0])
   assert_eq(unprotect_view(empty_blob[:]), b"")

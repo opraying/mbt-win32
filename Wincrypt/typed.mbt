@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Wincrypt sys bindings.
 /// CryptoAPI: BOOL → `result_from_bool`; free helpers; OID / PFX queries.
-
 #cfg(platform="windows")
 #deprecated("use `cert_close_store`")
 pub fn close_store(
@@ -11,6 +10,7 @@ pub fn close_store(
   @Win32Runtime.result_from_bool(cert_close_store_sys(h_cert_store, dw_flags))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `cert_close_store`")
 pub fn close_store(
@@ -22,6 +22,7 @@ pub fn close_store(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn free_crl_context(
   p_crl_context : UInt64,
@@ -29,6 +30,7 @@ pub fn free_crl_context(
   @Win32Runtime.result_from_bool(cert_free_crl_context(p_crl_context))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_crl_context(
   p_crl_context : UInt64,
@@ -37,6 +39,7 @@ pub fn free_crl_context(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn free_ctl_context(
   p_ctl_context : UInt64,
@@ -44,6 +47,7 @@ pub fn free_ctl_context(
   @Win32Runtime.result_from_bool(cert_free_ctl_context(p_ctl_context))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_ctl_context(
   p_ctl_context : UInt64,
@@ -52,16 +56,19 @@ pub fn free_ctl_context(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn free_certificate_chain(p_chain_context : UInt64) -> Unit {
   cert_free_certificate_chain(p_chain_context)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_certificate_chain(p_chain_context : UInt64) -> Unit {
   ignore(p_chain_context)
 }
 
+///|
 #cfg(platform="windows")
 pub fn free_certificate_context(
   p_cert_context : UInt64,
@@ -69,6 +76,7 @@ pub fn free_certificate_context(
   @Win32Runtime.result_from_bool(cert_free_certificate_context(p_cert_context))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_certificate_context(
   p_cert_context : UInt64,
@@ -77,6 +85,7 @@ pub fn free_certificate_context(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `cert_oid_to_alg_id`")
 pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
@@ -84,6 +93,7 @@ pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
   cert_oid_to_alg_id_sys(@Win32Runtime.cstr_ptr(psz_obj_id_z))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `cert_oid_to_alg_id`")
 pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
@@ -91,32 +101,38 @@ pub fn oid_to_alg_id(psz_obj_id_z : Bytes) -> UInt32 {
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn mem_alloc(cb_size : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_handle(crypt_mem_alloc(cb_size))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn mem_alloc(cb_size : UInt32) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(cb_size)
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 pub fn mem_free(pv : UInt64) -> Unit {
   crypt_mem_free(pv)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn mem_free(pv : UInt64) -> Unit {
   ignore(pv)
 }
 
+///|
 #cfg(platform="windows")
 pub fn is_pfx_blob(p_pfx : Bytes) -> Bool {
   @Win32Runtime.bool_from_win32(pfx_is_pfx_blob(p_pfx))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn is_pfx_blob(p_pfx : Bytes) -> Bool {
   ignore(p_pfx)

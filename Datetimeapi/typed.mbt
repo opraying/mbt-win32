@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Datetimeapi sys bindings.
 /// Formatters return char counts; `0` → `Err(get_last_error())`.
-
 #cfg(platform="windows")
 #deprecated("use `get_date_format`")
 pub fn try_date_format_a(
@@ -28,6 +27,7 @@ pub fn try_date_format_a(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_date_format`")
 pub fn try_date_format_a(
@@ -45,6 +45,7 @@ pub fn try_date_format_a(
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_date_format`")
 pub fn try_date_format_w(
@@ -71,6 +72,7 @@ pub fn try_date_format_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_date_format`")
 pub fn try_date_format_w(
@@ -88,11 +90,12 @@ pub fn try_date_format_w(
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_date_format_ex`")
 pub fn try_date_format_ex(
   locale_name_w_z : Bytes,
-  dw_flags : UInt,
+  dw_flags : UInt32,
   lp_date : UInt64,
   format_w_z : Bytes,
   date_str : Bytes,
@@ -118,11 +121,12 @@ pub fn try_date_format_ex(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_date_format_ex`")
 pub fn try_date_format_ex(
   locale_name_w_z : Bytes,
-  dw_flags : UInt,
+  dw_flags : UInt32,
   lp_date : UInt64,
   format_w_z : Bytes,
   date_str : Bytes,
@@ -137,6 +141,7 @@ pub fn try_date_format_ex(
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_time_format`")
 pub fn try_time_format_a(
@@ -163,6 +168,7 @@ pub fn try_time_format_a(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_time_format`")
 pub fn try_time_format_a(
@@ -180,6 +186,7 @@ pub fn try_time_format_a(
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_time_format`")
 pub fn try_time_format_w(
@@ -206,6 +213,7 @@ pub fn try_time_format_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_time_format`")
 pub fn try_time_format_w(
@@ -223,11 +231,12 @@ pub fn try_time_format_w(
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_time_format_ex`")
 pub fn try_time_format_ex(
   locale_name_w_z : Bytes,
-  dw_flags : UInt,
+  dw_flags : UInt32,
   lp_time : UInt64,
   format_w_z : Bytes,
   time_str : Bytes,
@@ -250,11 +259,12 @@ pub fn try_time_format_ex(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_time_format_ex`")
 pub fn try_time_format_ex(
   locale_name_w_z : Bytes,
-  dw_flags : UInt,
+  dw_flags : UInt32,
   lp_time : UInt64,
   format_w_z : Bytes,
   time_str : Bytes,
@@ -267,6 +277,7 @@ pub fn try_time_format_ex(
   Ok(0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_duration_format_ex`")
 pub fn try_duration_format_ex(
@@ -296,6 +307,7 @@ pub fn try_duration_format_ex(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_duration_format_ex`")
 pub fn try_duration_format_ex(

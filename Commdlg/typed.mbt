@@ -1,113 +1,167 @@
 ///|
 /// Typed helpers over Commdlg sys bindings.
 /// Dialog BOOL → `result_from_bool`.
-
 #cfg(platform="windows")
-pub fn extended_error() -> UInt {
+pub fn extended_error() -> UInt32 {
   comm_dlg_extended_error()
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn extended_error() -> UInt {
+pub fn extended_error() -> UInt32 {
   0
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_choose_color_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_color_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(choose_color_a(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_choose_color_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_color_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_choose_color_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_color_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(choose_color_w(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_choose_color_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_color_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_choose_font_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_font_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(choose_font_a(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_choose_font_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_font_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_choose_font_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_font_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(choose_font_w(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_choose_font_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_choose_font_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_open_file_name_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_open_file_name_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_open_file_name_a(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_open_file_name_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_open_file_name_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_open_file_name_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_open_file_name_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_open_file_name_w(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_open_file_name_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_open_file_name_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_save_file_name_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_save_file_name_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_save_file_name_a(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_save_file_name_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_save_file_name_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_save_file_name_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_save_file_name_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_save_file_name_w(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_save_file_name_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_save_file_name_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_file_title`")
 pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   defer @Win32Runtime.keep_alive(buf)
   defer @Win32Runtime.keep_alive(path_z)
-  get_file_title_a(@Win32Runtime.cstr_ptr(path_z), @Win32Runtime.bytes_ptr(buf), cch_size)
+  get_file_title_a(
+    @Win32Runtime.cstr_ptr(path_z),
+    @Win32Runtime.bytes_ptr(buf),
+    cch_size,
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_file_title`")
 pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
@@ -117,14 +171,20 @@ pub fn file_title_a(path_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   0
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_file_title`")
 pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   defer @Win32Runtime.keep_alive(buf)
   defer @Win32Runtime.keep_alive(path_w_z)
-  get_file_title_w(@Win32Runtime.wide_cstr_ptr(path_w_z), @Win32Runtime.bytes_ptr(buf), cch_size)
+  get_file_title_w(
+    @Win32Runtime.wide_cstr_ptr(path_w_z),
+    @Win32Runtime.bytes_ptr(buf),
+    cch_size,
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_file_title`")
 pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
@@ -134,110 +194,135 @@ pub fn file_title_w(path_w_z : Bytes, buf : Bytes, cch_size : UInt16) -> Int16 {
   0
 }
 
-///| Deepen additions
-
+///|
+/// Deepen additions
 #cfg(platform="windows")
 pub fn try_find_text_a(param0 : Bytes) -> UInt64 {
   find_text_a(param0)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_find_text_a(param0 : Bytes) -> UInt64 {
   ignore(param0)
   0UL
 }
 
-
+///|
 #cfg(platform="windows")
 pub fn try_find_text_w(param0 : Bytes) -> UInt64 {
   find_text_w(param0)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_find_text_w(param0 : Bytes) -> UInt64 {
   ignore(param0)
   0UL
 }
 
-
+///|
 #cfg(platform="windows")
 pub fn try_replace_text_a(param0 : Bytes) -> UInt64 {
   replace_text_a(param0)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_replace_text_a(param0 : Bytes) -> UInt64 {
   ignore(param0)
   0UL
 }
 
-
+///|
 #cfg(platform="windows")
 pub fn try_replace_text_w(param0 : Bytes) -> UInt64 {
   replace_text_w(param0)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_replace_text_w(param0 : Bytes) -> UInt64 {
   ignore(param0)
   0UL
 }
 
-
+///|
 #cfg(platform="windows")
-pub fn try_page_setup_dlg_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_page_setup_dlg_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(page_setup_dlg_a(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_page_setup_dlg_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_page_setup_dlg_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
-pub fn try_page_setup_dlg_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_page_setup_dlg_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(page_setup_dlg_w(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_page_setup_dlg_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_page_setup_dlg_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
-pub fn try_print_dlg_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_print_dlg_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(print_dlg_a(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_print_dlg_a(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_print_dlg_a(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
-pub fn try_print_dlg_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_print_dlg_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(print_dlg_w(param0))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_print_dlg_w(param0 : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_print_dlg_w(
+  param0 : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(param0)
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 #deprecated("use `print_dlg_ex`")
 pub fn try_print_dlg_ex_w(p_pd : Bytes) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(print_dlg_ex_w(p_pd))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `print_dlg_ex`")
 pub fn try_print_dlg_ex_w(p_pd : Bytes) -> Result[Unit, Int32] {
@@ -394,11 +479,7 @@ fn run_open_or_save_dialog(
     @Win32Runtime.wide_cstr_ptr_opt(filter_w),
   )
   if filter_w is Some(_) {
-    @Win32Runtime.write_u32_le(
-      ofn,
-      OFF_OPENFILENAMEW_nFilterIndex,
-      1U,
-    )
+    @Win32Runtime.write_u32_le(ofn, OFF_OPENFILENAMEW_nFilterIndex, 1U)
   }
   @Win32Runtime.write_u64_le(
     ofn,
@@ -460,11 +541,11 @@ fn run_open_or_save_dialog(
 /// or raises `Win32Failure` on dialog error.
 #cfg(platform="windows")
 pub fn open_file_dialog(
-  hwnd? : UInt64 = 0UL,
+  hwnd~ : UInt64 = 0UL,
   title? : String,
   default_dir? : String,
-  filters? : ArrayView[(String, String)] = [],
-  multi_select? : Bool = false,
+  filters~ : ArrayView[(String, String)] = [],
+  multi_select~ : Bool = false,
 ) -> Array[String]? raise @Win32Runtime.Win32Failure {
   run_open_or_save_dialog(
     false,
@@ -482,11 +563,11 @@ pub fn open_file_dialog(
 ///|
 #cfg(not(platform="windows"))
 pub fn open_file_dialog(
-  hwnd? : UInt64 = 0UL,
+  hwnd~ : UInt64 = 0UL,
   title? : String,
   default_dir? : String,
-  filters? : ArrayView[(String, String)] = [],
-  multi_select? : Bool = false,
+  filters~ : ArrayView[(String, String)] = [],
+  multi_select~ : Bool = false,
 ) -> Array[String]? raise @Win32Runtime.Win32Failure {
   ignore((hwnd, title, default_dir, filters, multi_select))
   let _ = (
@@ -509,24 +590,17 @@ pub fn open_file_dialog(
 /// or raises `Win32Failure` on dialog error.
 #cfg(platform="windows")
 pub fn save_file_dialog(
-  hwnd? : UInt64 = 0UL,
+  hwnd~ : UInt64 = 0UL,
   title? : String,
   default_dir? : String,
   default_name? : String,
   default_ext? : String,
-  filters? : ArrayView[(String, String)] = [],
-  overwrite_prompt? : Bool = true,
+  filters~ : ArrayView[(String, String)] = [],
+  overwrite_prompt~ : Bool = true,
 ) -> String? raise @Win32Runtime.Win32Failure {
   match
     run_open_or_save_dialog(
-      true,
-      hwnd,
-      title,
-      default_dir,
-      default_name,
-      default_ext,
-      filters,
-      false,
+      true, hwnd, title, default_dir, default_name, default_ext, filters, false,
       overwrite_prompt,
     ) {
     Some(paths) => if paths.length() > 0 { Some(paths[0]) } else { None }
@@ -537,16 +611,18 @@ pub fn save_file_dialog(
 ///|
 #cfg(not(platform="windows"))
 pub fn save_file_dialog(
-  hwnd? : UInt64 = 0UL,
+  hwnd~ : UInt64 = 0UL,
   title? : String,
   default_dir? : String,
   default_name? : String,
   default_ext? : String,
-  filters? : ArrayView[(String, String)] = [],
-  overwrite_prompt? : Bool = true,
+  filters~ : ArrayView[(String, String)] = [],
+  overwrite_prompt~ : Bool = true,
 ) -> String? raise @Win32Runtime.Win32Failure {
   ignore(
-    (hwnd, title, default_dir, default_name, default_ext, filters, overwrite_prompt),
+    (
+      hwnd, title, default_dir, default_name, default_ext, filters, overwrite_prompt,
+    ),
   )
   raise @Win32Runtime.requires_windows("Commdlg.save_file_dialog", 17763)
 }

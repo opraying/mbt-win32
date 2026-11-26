@@ -51,10 +51,10 @@ pub type DelegateHandler = (UInt64, UInt64) -> Int32
 let ev_slots : Map[UInt64, DelegateHandler] = Map([])
 
 ///|
-let ev_next_id : Ref[UInt64] = { val: 1UL }
+let ev_next_id : Ref[UInt64] = { val: 1UL, }
 
 ///|
-let ev_bound : Ref[Bool] = { val: false }
+let ev_bound : Ref[Bool] = { val: false, }
 
 ///|
 /// Runs with the GIL held (from the native `Invoke`).
@@ -79,7 +79,7 @@ fn ev_register(f : DelegateHandler) -> UInt64 {
 
 ///|
 /// Registered delegate closures not yet closed (0 = no leaks).
-pub fn live_winrt_delegate_handlers() -> Int {
+pub fn live_winrt_delegate_handlers() -> Int32 {
   ev_slots.length()
 }
 
@@ -95,12 +95,12 @@ pub fn live_winrt_delegates() -> Int64 {
 /// `E_POINTER` for `0`.
 pub fn borrow_com(raw : UInt64) -> ComPtr raise Win32Failure {
   if raw == 0UL {
-    raise_hresult((0x80004003U).reinterpret_as_int())
+    raise_hresult(0x80004003U.reinterpret_as_int())
   }
   ignore(winrt_ev_addref_ffi(raw))
   match ComPtr::from_raw(raw) {
     Some(p) => p
-    None => raise_hresult((0x80004003U).reinterpret_as_int())
+    None => raise_hresult(0x80004003U.reinterpret_as_int())
   }
 }
 
@@ -128,7 +128,7 @@ pub fn WinRtDelegate::new(
     ev_slots.remove(slot)
     raise_win32_error(get_last_error())
   }
-  { com, slot, closed: { val: false } }
+  { com, slot, closed: { val: false, }, }
 }
 
 ///|
@@ -160,7 +160,7 @@ pub fn WinRtDelegate::is_closed(self : WinRtDelegate) -> Bool {
 
 ///|
 /// Native reference count of the delegate (diagnostics / tests).
-pub fn WinRtDelegate::ref_count(self : WinRtDelegate) -> Int {
+pub fn WinRtDelegate::ref_count(self : WinRtDelegate) -> Int32 {
   if self.closed.val {
     0
   } else {

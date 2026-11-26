@@ -21,7 +21,7 @@ pub extend Point with Hash::{hash_combine, hash}
 pub extend Point with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for Point with output(self, logger) {
+pub impl Show for Point with fn output(self, logger) {
   logger.write_string("Point(\{self.x}, \{self.y})")
 }
 
@@ -31,7 +31,7 @@ pub extend Point with Show::{output, to_string}
 ///|
 /// `POINT { x, y }`.
 pub fn Point::new(x : Int32, y : Int32) -> Point {
-  { x, y }
+  { x, y, }
 }
 
 ///|
@@ -43,7 +43,7 @@ pub fn Point::pack(self : Point) -> Int64 {
 ///|
 /// Inverse of `pack`.
 pub fn Point::unpack(packed : Int64) -> Point {
-  { x: point_x(packed), y: point_y(packed) }
+  { x: point_x(packed), y: point_y(packed), }
 }
 
 ///|
@@ -61,7 +61,7 @@ pub fn Point::from_bytes(b : Bytes) -> Point? {
   if b.length() < 8 {
     return None
   }
-  Some({ x: read_i32_le(b, 0), y: read_i32_le(b, 4) })
+  Some({ x: read_i32_le(b, 0), y: read_i32_le(b, 4), })
 }
 
 ///|
@@ -82,7 +82,7 @@ pub extend Size with Hash::{hash_combine, hash}
 pub extend Size with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for Size with output(self, logger) {
+pub impl Show for Size with fn output(self, logger) {
   logger.write_string("Size(\{self.cx}x\{self.cy})")
 }
 
@@ -92,7 +92,7 @@ pub extend Size with Show::{output, to_string}
 ///|
 /// `SIZE { cx, cy }`.
 pub fn Size::new(cx : Int32, cy : Int32) -> Size {
-  { cx, cy }
+  { cx, cy, }
 }
 
 ///|
@@ -104,7 +104,7 @@ pub fn Size::pack(self : Size) -> Int64 {
 ///|
 /// Inverse of `pack`.
 pub fn Size::unpack(packed : Int64) -> Size {
-  { cx: point_x(packed), cy: point_y(packed) }
+  { cx: point_x(packed), cy: point_y(packed), }
 }
 
 ///|
@@ -122,7 +122,7 @@ pub fn Size::from_bytes(b : Bytes) -> Size? {
   if b.length() < 8 {
     return None
   }
-  Some({ cx: read_i32_le(b, 0), cy: read_i32_le(b, 4) })
+  Some({ cx: read_i32_le(b, 0), cy: read_i32_le(b, 4), })
 }
 
 ///|
@@ -145,7 +145,7 @@ pub extend Rect with Hash::{hash_combine, hash}
 pub extend Rect with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for Rect with output(self, logger) {
+pub impl Show for Rect with fn output(self, logger) {
   logger.write_string(
     "Rect(\{self.left}, \{self.top}, \{self.right}, \{self.bottom})",
   )
@@ -162,7 +162,7 @@ pub fn Rect::new(
   right : Int32,
   bottom : Int32,
 ) -> Rect {
-  { left, top, right, bottom }
+  { left, top, right, bottom, }
 }
 
 ///|
@@ -220,7 +220,7 @@ pub extend FileTime with Hash::{hash_combine, hash}
 pub extend FileTime with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for FileTime with output(self, logger) {
+pub impl Show for FileTime with fn output(self, logger) {
   logger.write_string("FileTime(\{self.to_u64()})")
 }
 
@@ -257,7 +257,7 @@ pub fn FileTime::from_bytes(b : Bytes) -> FileTime? {
   if b.length() < 8 {
     return None
   }
-  Some({ low: read_u32_le(b, 0), high: read_u32_le(b, 4) })
+  Some({ low: read_u32_le(b, 0), high: read_u32_le(b, 4), })
 }
 
 ///|
@@ -284,7 +284,7 @@ pub extend SystemTime with Hash::{hash_combine, hash}
 pub extend SystemTime with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for SystemTime with output(self, logger) {
+pub impl Show for SystemTime with fn output(self, logger) {
   logger.write_string(
     "SystemTime(\{self.year}-\{self.month}-\{self.day} \{self.hour}:\{self.minute}:\{self.second}.\{self.milliseconds})",
   )
@@ -344,7 +344,7 @@ pub extend Luid with Hash::{hash_combine, hash}
 pub extend Luid with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for Luid with output(self, logger) {
+pub impl Show for Luid with fn output(self, logger) {
   logger.write_string("Luid(\{self.high_part}:\{self.low_part})")
 }
 
@@ -366,5 +366,5 @@ pub fn Luid::from_bytes(b : Bytes) -> Luid? {
   if b.length() < 8 {
     return None
   }
-  Some({ low_part: read_u32_le(b, 0), high_part: read_i32_le(b, 4) })
+  Some({ low_part: read_u32_le(b, 0), high_part: read_i32_le(b, 4), })
 }

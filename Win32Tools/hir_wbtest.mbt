@@ -1,6 +1,6 @@
 ///|
 test "wir2_roundtrip" {
-  let sizes : Map[String, Int] = Map([("SYSTEM_INFO", 48)])
+  let sizes : Map[String, Int32] = Map([("SYSTEM_INFO", 48)])
   let ir : UnitIr = {
     schema: "mbtwin-ir2",
     source: "test",
@@ -18,7 +18,11 @@ test "wir2_roundtrip" {
         ret: ty_void(),
         ret_flags: 0,
         params: [
-          { name: "lpSystemInfo", ty: ty_ptr(ty_valuetype("SYSTEM_INFO")), flags: 0 },
+          {
+            name: "lpSystemInfo",
+            ty: ty_ptr(ty_valuetype("SYSTEM_INFO")),
+            flags: 0,
+          },
         ],
       },
     ],

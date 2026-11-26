@@ -26,7 +26,7 @@ test "enum_proc_addr non-zero and full enumeration" {
   assert_true(enum_proc_addr() != 0UL)
   let before = registered_enum_proc_count()
   let seen : Array[UInt64] = []
-  let counts : Array[Int] = []
+  let counts : Array[Int32] = []
   let completed = with_enum_proc(
     fn(h) {
       counts.push(registered_enum_proc_count())
@@ -59,7 +59,7 @@ test "enum_proc early stop does not raise" {
 ///|
 test "enum_proc nested enumeration uses independent slots" {
   let pairs : Array[(UInt64, UInt64)] = []
-  let depth : Array[Int] = []
+  let depth : Array[Int32] = []
   let _ = with_enum_proc(
     fn(outer) raise Win32Failure {
       let _ = with_enum_proc(

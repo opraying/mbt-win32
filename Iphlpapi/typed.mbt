@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Iphlpapi sys bindings.
 /// IP Helper: DWORD status (`0` = success) / BOOL → `result_from_bool`.
-
 #cfg(platform="windows")
 pub fn try_add_ip_address(
   address : UInt32,
@@ -18,6 +17,7 @@ pub fn try_add_ip_address(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_add_ip_address(
   address : UInt32,
@@ -34,6 +34,7 @@ pub fn try_add_ip_address(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_create_proxy_arp_entry(
   dw_address : UInt32,
@@ -48,6 +49,7 @@ pub fn try_create_proxy_arp_entry(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_create_proxy_arp_entry(
   dw_address : UInt32,
@@ -60,6 +62,7 @@ pub fn try_create_proxy_arp_entry(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_delete_ip_address(nte_context : UInt32) -> Result[Unit, UInt32] {
   let st = delete_ip_address(nte_context)
@@ -70,12 +73,14 @@ pub fn try_delete_ip_address(nte_context : UInt32) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_delete_ip_address(nte_context : UInt32) -> Result[Unit, UInt32] {
   ignore(nte_context)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_delete_proxy_arp_entry(
   dw_address : UInt32,
@@ -90,6 +95,7 @@ pub fn try_delete_proxy_arp_entry(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_delete_proxy_arp_entry(
   dw_address : UInt32,
@@ -102,6 +108,7 @@ pub fn try_delete_proxy_arp_entry(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_flush_ip_net_table(dw_if_index : UInt32) -> Result[Unit, UInt32] {
   let st = flush_ip_net_table(dw_if_index)
@@ -112,12 +119,14 @@ pub fn try_flush_ip_net_table(dw_if_index : UInt32) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_flush_ip_net_table(dw_if_index : UInt32) -> Result[Unit, UInt32] {
   ignore(dw_if_index)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_get_best_interface(
   dw_dest_addr : UInt32,
@@ -131,6 +140,7 @@ pub fn try_get_best_interface(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_get_best_interface(
   dw_dest_addr : UInt32,
@@ -141,17 +151,20 @@ pub fn try_get_best_interface(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn friendly_if_index(if_index : UInt32) -> UInt32 {
   get_friendly_if_index(if_index)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn friendly_if_index(if_index : UInt32) -> UInt32 {
   ignore(if_index)
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_get_number_of_interfaces(pdw_num_if : Bytes) -> Result[Unit, UInt32] {
   let st = get_number_of_interfaces(pdw_num_if)
@@ -162,12 +175,14 @@ pub fn try_get_number_of_interfaces(pdw_num_if : Bytes) -> Result[Unit, UInt32] 
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_get_number_of_interfaces(pdw_num_if : Bytes) -> Result[Unit, UInt32] {
   ignore(pdw_num_if)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_rtt_and_hop_count`")
 pub fn try_get_rtt_and_hop_count(
@@ -181,6 +196,7 @@ pub fn try_get_rtt_and_hop_count(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_rtt_and_hop_count`")
 pub fn try_get_rtt_and_hop_count(
@@ -196,6 +212,7 @@ pub fn try_get_rtt_and_hop_count(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_send_arp(
   dest_ip : UInt32,
@@ -211,6 +228,7 @@ pub fn try_send_arp(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_send_arp(
   dest_ip : UInt32,
@@ -225,6 +243,7 @@ pub fn try_send_arp(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_set_ip_ttl(n_ttl : UInt32) -> Result[Unit, UInt32] {
   let st = set_ip_ttl(n_ttl)
@@ -235,6 +254,7 @@ pub fn try_set_ip_ttl(n_ttl : UInt32) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_set_ip_ttl(n_ttl : UInt32) -> Result[Unit, UInt32] {
   ignore(n_ttl)

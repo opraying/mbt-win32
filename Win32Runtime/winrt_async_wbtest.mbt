@@ -1,25 +1,29 @@
 ///|
 extern "C" fn test_fake_async_new(
-  status : Int,
-  error : Int,
+  status : Int32,
+  error : Int32,
   result : UInt64,
 ) -> UInt64 = "win32_test_fake_async_new"
 
 ///|
 extern "C" fn test_fake_async_complete(
   raw : UInt64,
-  status : Int,
-  error : Int,
+  status : Int32,
+  error : Int32,
   result : UInt64,
-  delay_ms : UInt,
-) -> Int = "win32_test_fake_async_complete"
+  delay_ms : UInt32,
+) -> Int32 = "win32_test_fake_async_complete"
 
 ///|
 extern "C" fn test_fake_async_live() -> Int64 = "win32_test_fake_async_live"
 
 ///|
 /// A fake `IAsyncOperation<UInt64>` (`winrt_async.c`) as a typed operation.
-fn fake_op(status : Int, error : Int, result : UInt64) -> AsyncOperation[UInt64] {
+fn fake_op(
+  status : Int32,
+  error : Int32,
+  result : UInt64,
+) -> AsyncOperation[UInt64] {
   let raw = test_fake_async_new(status, error, result)
   AsyncOperation::new(
     ComPtr::from_raw(raw).unwrap(),
@@ -32,7 +36,7 @@ fn fake_op(status : Int, error : Int, result : UInt64) -> AsyncOperation[UInt64]
 }
 
 ///|
-fn async_counters() -> (Int64, Int64, Int64, Int) {
+fn async_counters() -> (Int64, Int64, Int64, Int32) {
   (
     test_fake_async_live(),
     live_winrt_async_handlers(),
@@ -148,12 +152,14 @@ test "AsyncOperation::on_completed: immediate, cross-thread, dropped on release"
   // Already completed: runs during on_completed (put_Completed fires at once).
   let seen : Array[String] = []
   let done = fake_op(1, 0, 5UL)
-  done.on_completed(r => seen.push(
-    match r {
-      Ok(v) => "ok \{v}"
-      Err(e) => "err \{e.code()}"
-    },
-  ))
+  done.on_completed(r => {
+    seen.push(
+      match r {
+        Ok(v) => "ok \{v}"
+        Err(e) => "err \{e.code()}"
+      },
+    )
+  })
   assert_eq(seen, ["ok 5"])
   // A second handler is refused.
   let again = try {
@@ -167,13 +173,18 @@ test "AsyncOperation::on_completed: immediate, cross-thread, dropped on release"
   done.release()
   // Completed on another thread: runs (GIL entered) while this thread parks.
   let later = fake_op(0, 0, 0UL)
-  later.on_completed(r => seen.push(
-    match r {
-      Ok(v) => "ok \{v}"
-      Err(e) => "err \{e.code()}"
-    },
-  ))
-  assert_eq(test_fake_async_complete(later.as_com().raw(), 3, 0x80004004, 0UL, 10U), 1)
+  later.on_completed(r => {
+    seen.push(
+      match r {
+        Ok(v) => "ok \{v}"
+        Err(e) => "err \{e.code()}"
+      },
+    )
+  })
+  assert_eq(
+    test_fake_async_complete(later.as_com().raw(), 3, 0x80004004, 0UL, 10U),
+    1,
+  )
   // wait() with a callback attached polls; the callback runs meanwhile.
   let r = try {
     ignore(later.wait(timeout_ms=5000))
@@ -235,7 +246,9 @@ test "AsyncOperationWithProgress::new_struct_progress (>8B ptr & <=8B inline)" {
     result_size=8,
     progress_size=24,
     b => read_u64_le_fixed(b, 0),
-    fn(bytes) { (read_u32_le(bytes, 0), read_u64_le(bytes, 8), read_u64_le(bytes, 16)) },
+    fn(bytes) {
+      (read_u32_le(bytes, 0), read_u64_le(bytes, 8), read_u64_le(bytes, 16))
+    },
   )
   let reports : Array[(UInt32, UInt64, UInt64)] = []
   op.on_progress(r => reports.push(r))
@@ -268,7 +281,7 @@ test "AsyncOperationWithProgress::new_struct_progress (>8B ptr & <=8B inline)" {
     b => read_u64_le_fixed(b, 0),
     fn(bytes) { (bytes.length(), read_u32_le(bytes, 0)) },
   )
-  let small_reports : Array[(Int, UInt32)] = []
+  let small_reports : Array[(Int32, UInt32)] = []
   op2.on_progress(r => small_reports.push(r))
   let small_ptr = captured_small.unwrap()
   assert_eq(small_ptr.call2(3, obj2.com().raw(), 0x12345678UL), 0)

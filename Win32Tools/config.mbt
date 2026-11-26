@@ -5,12 +5,12 @@ pub struct TranslationConfig {
   mut rdl : String
   mut winmd : String
   mut stub : String
-  mut arch : Int
+  mut arch : Int32
   allowlist : Array[String]
   constants : Array[String]
   enums : Array[String]
   interfaces : Array[String]
-  struct_sizes : Map[String, Int]
+  struct_sizes : Map[String, Int32]
   /// `[rename]`: Win32 API name → emitted Sys MoonBit name (e.g.
   /// `EnumWindows = "enum_windows_sys"`) so a Typed wrapper can own the
   /// natural snake_case name.
@@ -48,7 +48,7 @@ pub struct TranslationConfig {
   /// `[struct_closure] depth`: follow struct fields (pointer or by-value)
   /// from signature / `[struct_layouts]` structs this many levels and emit
   /// `SIZEOF_`/`OFF_` for every struct reached. 0 (default) = off.
-  mut struct_closure_depth : Int
+  mut struct_closure_depth : Int32
   /// `[typed]`: APIs that also get an idiomatic wrapper derived from metadata
   /// (`typed.mbt`). Value: wrapper name, or `""` for the default
   /// (`FooW` -> `foo`; otherwise the snake name, and the raw extern moves to
@@ -57,7 +57,7 @@ pub struct TranslationConfig {
   /// `[since]`: API name → first Windows build that exports it, for APIs
   /// whose winmd `[SupportedOSPlatform]` is missing or too old
   /// (`GetMachineTypeAttributes = 22000`). Overrides the metadata.
-  since : Map[String, Int]
+  since : Map[String, Int32]
   /// `[guids]`: static `GuidAttribute` fields (`CLSID_*`, `FOLDERID_*`, `GUID_*`, ...).
   guids : Array[String]
   /// `[property_keys]`: static `PKEY_*` / `DEVPKEY_*` fields (`PropertyKey`).
@@ -125,7 +125,7 @@ fn unquote(s : String) -> String {
 }
 
 ///|
-fn parse_int(s : String) -> Int? {
+fn parse_int(s : String) -> Int32? {
   let t = s.trim()
   if t.is_empty() {
     return None
@@ -328,7 +328,10 @@ pub fn parse_config(text : String) -> TranslationConfig {
           if names.length() > 0 {
             let key = unquote(k)
             match cfg.raw_ptr.get(key) {
-              Some(xs) => for n in names { xs.push(n) }
+              Some(xs) =>
+                for n in names {
+                  xs.push(n)
+                }
               None => cfg.raw_ptr.set(key, names)
             }
           }
@@ -374,13 +377,16 @@ pub fn parse_config(text : String) -> TranslationConfig {
           if k == "names" && v.has_prefix("[") {
             let after_open = v[1:].to_owned()
             match after_open.split_once("]") {
-              Some((inner, _)) => parse_string_list_items(inner.to_owned(), target)
+              Some((inner, _)) =>
+                parse_string_list_items(inner.to_owned(), target)
               None => {
                 parse_string_list_items(after_open, target)
                 in_array_target = Some(target)
               }
             }
-          } else if section == "typed_structs" && k == "closure" && (v == "true" || v == "True") {
+          } else if section == "typed_structs" &&
+            k == "closure" &&
+            (v == "true" || v == "True") {
             target.push("*")
           } else if v == "true" || v == "True" {
             target.push(unquote(k))

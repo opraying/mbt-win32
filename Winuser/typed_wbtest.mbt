@@ -52,7 +52,7 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   }
 
   // on_close: true -> Some(0L), false -> WNDPROC_DEFAULT
-  let allow_close : Ref[Bool] = { val: false }
+  let allow_close : Ref[Bool] = { val: false, }
   let close_sub = win.on_close(fn() { !allow_close.val })
   assert_eq(win.dispatch(default_proc, win.hwnd, WM_CLOSE, 0UL, 0UL), 0L)
   allow_close.val = true
@@ -64,9 +64,9 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_true(!close_sub.is_active())
 
   // on_resize
-  let sizes : Array[(Int, Int)] = []
+  let sizes : Array[(Int32, Int32)] = []
   let resize_sub = win.on_resize(fn(w, h) { sizes.push((w, h)) })
-  let lp_size = (800UL | (600UL << 16))
+  let lp_size = 800UL | (600UL << 16)
   assert_eq(
     win.dispatch(default_proc, win.hwnd, WM_SIZE, 0UL, lp_size),
     @Win32Runtime.WNDPROC_DEFAULT,
@@ -75,7 +75,7 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   resize_sub.cancel()
 
   // on_dpi_changed
-  let dpis : Array[(Int, @Win32Runtime.Rect)] = []
+  let dpis : Array[(Int32, @Win32Runtime.Rect)] = []
   let dpi_sub = win.on_dpi_changed(fn(dpi, r) { dpis.push((dpi, r)) })
   let rect_bytes = @Win32Runtime.Rect::new(10, 20, 410, 320).to_bytes()
   let wp_dpi = 144UL | (144UL << 16)
@@ -107,12 +107,16 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
     win.dispatch(default_proc, win.hwnd, WM_KEYUP, 0x41UL, 3UL),
     @Win32Runtime.WNDPROC_DEFAULT,
   )
-  assert_eq(keys, [("down", 0x0DU, 1UL), ("down", 0x41U, 2UL), ("up", 0x41U, 3UL)])
+  assert_eq(keys, [
+    ("down", 0x0DU, 1UL),
+    ("down", 0x41U, 2UL),
+    ("up", 0x41U, 3UL),
+  ])
   kd_sub.cancel()
   ku_sub.cancel()
 
   // on_mouse_wheel (negative delta + negative coordinates)
-  let wheels : Array[(Int, Int, Int)] = []
+  let wheels : Array[(Int32, Int32, Int32)] = []
   let wheel_sub = win.on_mouse_wheel(fn(delta, x, y) {
     wheels.push((delta, x, y))
   })
@@ -133,7 +137,7 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   wheel_sub.cancel()
 
   // on_setting_change (both WM_SETTINGCHANGE and WM_THEMECHANGED)
-  let setting_hits : Ref[Int] = { val: 0 }
+  let setting_hits : Ref[Int32] = { val: 0, }
   let setting_sub = win.on_setting_change(fn() { setting_hits.val += 1 })
   assert_true(setting_sub.is_active())
   ignore(win.dispatch(default_proc, win.hwnd, TK_WM_SETTINGCHANGE, 0UL, 0UL))
@@ -145,7 +149,7 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_eq(setting_hits.val, 2)
 
   // on_clipboard_update
-  let clip_hits : Ref[Int] = { val: 0 }
+  let clip_hits : Ref[Int32] = { val: 0, }
   let clip_sub = win.on_clipboard_update(fn() { clip_hits.val += 1 })
   assert_true(clip_sub.is_active())
   assert_eq(
@@ -157,7 +161,7 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_true(!clip_sub.is_active())
 
   // EN_CHANGE / EN_SETFOCUS / EN_KILLFOCUS routing
-  let edit_hits : Ref[Int] = { val: 0 }
+  let edit_hits : Ref[Int32] = { val: 0, }
   win.edit_changes.set(1005, fn() { edit_hits.val += 1 })
   let wp_en = 1005UL | (TK_EN_CHANGE.to_uint64() << 16)
   assert_eq(win.dispatch(default_proc, win.hwnd, WM_COMMAND, wp_en, 0UL), 0L)
@@ -178,14 +182,11 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   assert_true(!frame_sub.is_active())
 
   // on_file_drop
-  let drops : Array[(Array[String], Int, Int)] = []
+  let drops : Array[(Array[String], Int32, Int32)] = []
   let drop_sub = win.on_file_drop(fn(paths, x, y) { drops.push((paths, x, y)) })
   assert_true(drop_sub.is_active())
   assert_eq(win.drop_listeners, 1)
-  assert_eq(
-    win.dispatch(default_proc, win.hwnd, TK_WM_DROPFILES, 0UL, 0UL),
-    0L,
-  )
+  assert_eq(win.dispatch(default_proc, win.hwnd, TK_WM_DROPFILES, 0UL, 0UL), 0L)
   assert_eq(drops, [([], 0, 0)])
   drop_sub.cancel()
   drop_sub.cancel() // idempotent
@@ -235,7 +236,7 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
   win.hide_cursor = false
 
   // register_hotkey + WM_HOTKEY routing
-  let hk_hits : Ref[Int] = { val: 0 }
+  let hk_hits : Ref[Int32] = { val: 0, }
   let hk_sub = win.register_hotkey(7, MOD_CONTROL | MOD_NOREPEAT, 0x4BU, fn() {
     hk_hits.val += 1
   })
@@ -264,10 +265,8 @@ test "Winuser Window event subscriptions dispatch and cancel cleanly" {
 test "Winuser CF_DIBV5 RGBA encode/decode roundtrip & PopupMenuItem formatting" {
   // 2x2 RGBA pixels (top-down): red, green, blue, semi-transparent white
   let rgba = Bytes::from_array([
-    b'\xFF', b'\x00', b'\x00', b'\xFF',
-    b'\x00', b'\xFF', b'\x00', b'\xFF',
-    b'\x00', b'\x00', b'\xFF', b'\x80',
-    b'\xFF', b'\xFF', b'\xFF', b'\x40',
+    b'\xFF', b'\x00', b'\x00', b'\xFF', b'\x00', b'\xFF', b'\x00', b'\xFF', b'\x00',
+    b'\x00', b'\xFF', b'\x80', b'\xFF', b'\xFF', b'\xFF', b'\x40',
   ])
   let dib = encode_dibv5_from_rgba(rgba, 2, 2)
   assert_eq(dib.length(), BITMAPV5HEADER_SIZE + 16)
@@ -320,10 +319,9 @@ fn run_winuser_wave12_platform_checks(win : Window) -> Unit raise {
         [
           PopupMenuItem::item("Copy", "copy", shortcut="Ctrl+C"),
           Separator,
-          PopupMenuItem::submenu(
-            "More",
-            [PopupMenuItem::item("About", "about", enabled=false)],
-          ),
+          PopupMenuItem::submenu("More", [
+            PopupMenuItem::item("About", "about", enabled=false),
+          ]),
         ],
         10,
         20,
@@ -372,7 +370,7 @@ test "Winuser Wave 18 edit constants, style flags, submit proc, and Control life
   )
 
   // Single-line VK_RETURN submit subclass proc
-  let submits : Ref[Int] = { val: 0 }
+  let submits : Ref[Int32] = { val: 0, }
   let prev_calls : Array[(UInt64, UInt32, UInt64)] = []
   let destroyed : Array[UInt64] = []
   let proc = make_edit_submit_wndproc(
@@ -389,10 +387,10 @@ test "Winuser Wave 18 edit constants, style flags, submit proc, and Control life
   assert_eq(submits.val, 1)
   assert_eq(proc(0x55UL, WM_KEYDOWN, 0x41UL, 0UL), 42L)
   assert_eq(proc(0x55UL, TK_WM_NCDESTROY, 0UL, 0UL), 42L)
-  assert_eq(
-    prev_calls,
-    [(0xDEADUL, WM_KEYDOWN, 0x41UL), (0xDEADUL, TK_WM_NCDESTROY, 0UL)],
-  )
+  assert_eq(prev_calls, [
+    (0xDEADUL, WM_KEYDOWN, 0x41UL),
+    (0xDEADUL, TK_WM_NCDESTROY, 0UL),
+  ])
   assert_eq(destroyed, [0x55UL])
 
   // Control methods & close cleanup
@@ -418,7 +416,12 @@ test "Winuser Wave 18 edit constants, style flags, submit proc, and Control life
   win.edit_changes.set(1001, fn() { () })
   win.edit_focuses.set(1001, fn(_) { () })
   win.edit_subclasses.set(0x9999UL, 0xBEEFUL)
-  let ctrl : Control = { hwnd: 0x9999UL, parent: win, cmd_id: 1001, closed: false }
+  let ctrl : Control = {
+    hwnd: 0x9999UL,
+    parent: win,
+    cmd_id: 1001,
+    closed: false,
+  }
   ctrl.set_bounds(10, 20, 200, 30)
   ctrl.set_visible(false)
   ctrl.set_visible(true)
@@ -461,9 +464,9 @@ test "Winuser Wave 19 mouse and char hooks" {
     hotkeys: Map([]),
   }
 
-  let downs : Array[(Int, Int, Int)] = []
-  let ups : Array[(Int, Int, Int)] = []
-  let moves : Array[(Int, Int)] = []
+  let downs : Array[(Int32, Int32, Int32)] = []
+  let ups : Array[(Int32, Int32, Int32)] = []
+  let moves : Array[(Int32, Int32)] = []
   let chars : Array[(UInt32, UInt64)] = []
 
   let s_down = win.on_mouse_down(fn(btn, x, y) {
@@ -482,23 +485,35 @@ test "Winuser Wave 19 mouse and char hooks" {
 
   // Pack (x=120, y=-5) into lParam: (-5 & 0xFFFF) = 0xFFFB
   let lp_neg = 120UL | (0xFFFBUL << 16)
-  assert_eq(win.dispatch(default_proc, win.hwnd, WM_LBUTTONDOWN, 0UL, lp_neg), 0L)
   assert_eq(
-    win.dispatch(default_proc, win.hwnd, WM_RBUTTONDOWN, 0UL, 10UL | (20UL << 16)),
+    win.dispatch(default_proc, win.hwnd, WM_LBUTTONDOWN, 0UL, lp_neg),
+    0L,
+  )
+  assert_eq(
+    win.dispatch(
+      default_proc,
+      win.hwnd,
+      WM_RBUTTONDOWN,
+      0UL,
+      10UL | (20UL << 16),
+    ),
     @Win32Runtime.WNDPROC_DEFAULT,
   )
   assert_eq(
-    win.dispatch(default_proc, win.hwnd, WM_MBUTTONDOWN, 0UL, 30UL | (40UL << 16)),
+    win.dispatch(
+      default_proc,
+      win.hwnd,
+      WM_MBUTTONDOWN,
+      0UL,
+      30UL | (40UL << 16),
+    ),
     @Win32Runtime.WNDPROC_DEFAULT,
   )
-  assert_eq(
-    downs,
-    [
-      (MOUSE_BUTTON_LEFT, 120, -5),
-      (MOUSE_BUTTON_RIGHT, 10, 20),
-      (MOUSE_BUTTON_MIDDLE, 30, 40),
-    ],
-  )
+  assert_eq(downs, [
+    (MOUSE_BUTTON_LEFT, 120, -5),
+    (MOUSE_BUTTON_RIGHT, 10, 20),
+    (MOUSE_BUTTON_MIDDLE, 30, 40),
+  ])
 
   assert_eq(
     win.dispatch(default_proc, win.hwnd, WM_LBUTTONUP, 0UL, 1UL | (2UL << 16)),
@@ -512,14 +527,11 @@ test "Winuser Wave 19 mouse and char hooks" {
     win.dispatch(default_proc, win.hwnd, WM_MBUTTONUP, 0UL, 5UL | (6UL << 16)),
     0L,
   )
-  assert_eq(
-    ups,
-    [
-      (MOUSE_BUTTON_LEFT, 1, 2),
-      (MOUSE_BUTTON_RIGHT, 3, 4),
-      (MOUSE_BUTTON_MIDDLE, 5, 6),
-    ],
-  )
+  assert_eq(ups, [
+    (MOUSE_BUTTON_LEFT, 1, 2),
+    (MOUSE_BUTTON_RIGHT, 3, 4),
+    (MOUSE_BUTTON_MIDDLE, 5, 6),
+  ])
 
   assert_eq(
     win.dispatch(default_proc, win.hwnd, WM_MOUSEMOVE, 0UL, lp_neg),
@@ -604,7 +616,9 @@ test "Winuser Wave 21 DPI scale, monitor rect centering, and WM_HOTKEY decoder" 
     modifiers: MOD_ALT | MOD_CONTROL | MOD_SHIFT,
     virtual_key: 0x78U,
   })
-  assert_true(ev.has_alt() && ev.has_control() && ev.has_shift() && !ev.has_win())
+  assert_true(
+    ev.has_alt() && ev.has_control() && ev.has_shift() && !ev.has_win(),
+  )
 
   // Negative hotkey id (-1 = IDHOT_SNAPWINDOW, 0xFFFF_FFFF)
   let ev_neg = decode_wm_hotkey(

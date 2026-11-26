@@ -18,7 +18,7 @@
 
 ///|
 #cfg(platform="windows")
-fn ns_per_op(t0 : Int64, t1 : Int64, n : Int) -> Int64 {
+fn ns_per_op(t0 : Int64, t1 : Int64, n : Int32) -> Int64 {
   (t1 - t0) / n.to_int64()
 }
 
@@ -36,7 +36,10 @@ fn run() -> Unit raise @Win32Runtime.Win32Failure {
     "no raise"
   } catch {
     @Win32Runtime.RequiresWindows(api, need, have) as e => {
-      if api != "FutureApi" || need != build + 1 || have != build || e.code() != 1150U {
+      if api != "FutureApi" ||
+        need != build + 1 ||
+        have != build ||
+        e.code() != 1150U {
         abort("RequiresWindows fields: \{e}")
       }
       e.to_string()
@@ -51,7 +54,9 @@ fn run() -> Unit raise @Win32Runtime.Win32Failure {
   if !@Win32Runtime.export_available("kernel32.dll", "GetTickCount64") ||
     @Win32Runtime.export_available("kernel32.dll", "Win32NoSuchExportForTest") ||
     @Win32Runtime.export_available("no-such-dll-for-test.dll", "Foo") ||
-    !@Win32Runtime.export_available("iphlpapi.dll", "GetNetworkConnectivityHint") {
+    !@Win32Runtime.export_available(
+      "iphlpapi.dll", "GetNetworkConnectivityHint",
+    ) {
     abort("export_available mismatch")
   }
   // Lazily bound Win32 API newer than the floor.
@@ -67,7 +72,9 @@ fn run() -> Unit raise @Win32Runtime.Win32Failure {
     @Win32Runtime.api_contract_present("Contoso.NoSuchContract", 1),
   ]
   if got != [true, true, false, false] {
-    abort("api_contract_present mismatch: \{got.map(b => b.to_string()).join(",")}")
+    abort(
+      "api_contract_present mismatch: \{got.map(b => b.to_string()).join(",")}",
+    )
   }
   let contract_msg = try {
     @Win32Runtime.require_api_contract(uac, 999, 99999, api="Test.IFuture")
@@ -103,7 +110,8 @@ fn run() -> Unit raise @Win32Runtime.Win32Failure {
   }
   let t3 = @Win32Runtime.monotonic_now_ns()
   for _ in 0..<m {
-    acc += @Netioapi.get_current_thread_compartment_id().reinterpret_as_int() & 1
+    acc += @Netioapi.get_current_thread_compartment_id().reinterpret_as_int() &
+      1
   }
   let t4 = @Win32Runtime.monotonic_now_ns()
   println(

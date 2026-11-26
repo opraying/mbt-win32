@@ -9,10 +9,11 @@
 /// Bump when emitter output shape changes without an IR schema bump.
 pub const EMIT_SCHEMA : String = "30"
 
-let emit_stamp_skips : Array[Int] = [0]
+///|
+let emit_stamp_skips : Array[Int32] = [0]
 
 ///|
-pub fn emit_stamp_skip_count() -> Int {
+pub fn emit_stamp_skip_count() -> Int32 {
   emit_stamp_skips[0]
 }
 

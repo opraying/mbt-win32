@@ -39,8 +39,9 @@ test "OwnedHandle invalid, close, idempotency, take, live_handles" {
   }
   assert_eq(live_handles(), before)
 }
+
 ///|
-extern "C" fn win32_test_create_kind_handle(kind : Int) -> UInt64 = "win32_test_create_kind_handle"
+extern "C" fn win32_test_create_kind_handle(kind : Int32) -> UInt64 = "win32_test_create_kind_handle"
 
 ///|
 /// A real handle of family `kind` (WinHTTP session / memory cert store on

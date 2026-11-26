@@ -46,7 +46,10 @@ test "Consoleapi PseudoConsole create, resize, write, and close on Windows" {
   } catch {
     e => e.code()
   }
-  assert_eq(bad_dims, @Win32Runtime.hresult_from_win32(87U).reinterpret_as_uint()) // E_INVALIDARG / ERROR_INVALID_PARAMETER
+  assert_eq(
+    bad_dims,
+    @Win32Runtime.hresult_from_win32(87U).reinterpret_as_uint(),
+  ) // E_INVALIDARG / ERROR_INVALID_PARAMETER
 
   let pty = PseudoConsole::create(cols=80, rows=24)
   defer pty.close()

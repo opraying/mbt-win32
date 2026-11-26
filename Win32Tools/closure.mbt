@@ -88,8 +88,8 @@ pub fn collect_referenced_struct_names(ir : UnitIr) -> Map[String, Bool] {
 /// translation-config `[struct_sizes]` map: emit uses it as `explicit_sizes`
 /// (always-emit set), so any merged winmd/default size would leak into every
 /// package's `SIZEOF_*`/`OFF_*` scope, and only on an IR-cache miss.
-pub fn copy_struct_sizes(m : Map[String, Int]) -> Map[String, Int] {
-  let out : Map[String, Int] = Map([])
+pub fn copy_struct_sizes(m : Map[String, Int32]) -> Map[String, Int32] {
+  let out : Map[String, Int32] = Map([])
   for k, v in m {
     out.set(k, v)
   }

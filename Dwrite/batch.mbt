@@ -28,7 +28,7 @@ pub fn TextMeasureMetrics::as_tuple(
 }
 
 ///|
-pub impl Show for TextMeasureMetrics with output(self, logger) {
+pub impl Show for TextMeasureMetrics with fn output(self, logger) {
   logger.write_string(
     "TextMeasureMetrics(width=\{self.width}, height=\{self.height}, baseline=\{self.baseline}, lines=\{self.line_count})",
   )
@@ -90,7 +90,7 @@ fn dw_push_u64_le(buf : Array[Byte], v : UInt64) -> Unit {
 }
 
 ///|
-fn dw_write_u32_le(buf : Array[Byte], off : Int, v : UInt32) -> Unit {
+fn dw_write_u32_le(buf : Array[Byte], off : Int32, v : UInt32) -> Unit {
   buf[off] = (v & 0xFFU).reinterpret_as_int().to_byte()
   buf[off + 1] = ((v >> 8) & 0xFFU).reinterpret_as_int().to_byte()
   buf[off + 2] = ((v >> 16) & 0xFFU).reinterpret_as_int().to_byte()
@@ -101,21 +101,21 @@ fn dw_write_u32_le(buf : Array[Byte], off : Int, v : UInt32) -> Unit {
 /// Batch builder for measuring multiple strings with `IDWriteFactory::measure_text_batch_metrics`.
 pub struct TextMeasureBatch {
   priv buf : Array[Byte]
-  priv mut count : Int
+  priv mut count : Int32
   priv kept_formats : Array[@Win32Runtime.ComPtr]
 }
 
 ///|
-pub fn TextMeasureBatch::new(capacity? : Int = 256) -> TextMeasureBatch {
+pub fn TextMeasureBatch::new(capacity~ : Int32 = 256) -> TextMeasureBatch {
   let cap = if capacity < 4 { 4 } else { capacity }
   let buf : Array[Byte] = Array(capacity=cap)
   // Reserve 4-byte item count header.
   dw_push_u32_le(buf, 0U)
-  { buf, count: 0, kept_formats: [] }
+  { buf, count: 0, kept_formats: [], }
 }
 
 ///|
-pub fn TextMeasureBatch::length(self : TextMeasureBatch) -> Int {
+pub fn TextMeasureBatch::length(self : TextMeasureBatch) -> Int32 {
   self.count
 }
 
@@ -132,8 +132,8 @@ pub fn TextMeasureBatch::push_raw(
   self : TextMeasureBatch,
   format_ptr : UInt64,
   text : String,
-  max_width? : Float = 1.0e9,
-  max_height? : Float = 1.0e9,
+  max_width~ : Float = 1.0e9,
+  max_height~ : Float = 1.0e9,
 ) -> Unit {
   let wide = @Win32Runtime.to_wide_cstr(text)
   let u16_len = text.length().reinterpret_as_uint()
@@ -154,8 +154,8 @@ pub fn TextMeasureBatch::push(
   self : TextMeasureBatch,
   format : IDWriteTextFormat,
   text : String,
-  max_width? : Float = 1.0e9,
-  max_height? : Float = 1.0e9,
+  max_width~ : Float = 1.0e9,
+  max_height~ : Float = 1.0e9,
 ) -> Unit {
   self.kept_formats.push(format.as_com_ptr())
   self.push_raw(format.raw_ptr(), text, max_width~, max_height~)
@@ -169,7 +169,7 @@ pub fn TextMeasureBatch::to_bytes(self : TextMeasureBatch) -> Bytes {
 ///|
 fn decode_measure_metrics(
   buf : FixedArray[Byte],
-  off : Int,
+  off : Int32,
 ) -> TextMeasureMetrics {
   {
     width: @Win32Runtime.read_f32_le_fixed(buf, off),
@@ -186,8 +186,8 @@ pub fn IDWriteFactory::measure_text_metrics(
   self : IDWriteFactory,
   format : IDWriteTextFormat,
   text : String,
-  max_width? : Float = 1.0e9,
-  max_height? : Float = 1.0e9,
+  max_width~ : Float = 1.0e9,
+  max_height~ : Float = 1.0e9,
 ) -> TextMeasureMetrics raise @Win32Runtime.Win32Failure {
   let wide = @Win32Runtime.to_wide_cstr(text)
   let out = FixedArray::make(16, b'\x00')
@@ -215,8 +215,8 @@ pub fn IDWriteFactory::measure_text(
   self : IDWriteFactory,
   format : IDWriteTextFormat,
   text : String,
-  max_width? : Float = 1.0e9,
-  max_height? : Float = 1.0e9,
+  max_width~ : Float = 1.0e9,
+  max_height~ : Float = 1.0e9,
 ) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure {
   self.measure_text_metrics(format, text, max_width~, max_height~).as_tuple()
 }
@@ -287,7 +287,10 @@ fn keep_batch_alive(
 }
 
 ///|
-fn decode_flat_floats(buf : FixedArray[Byte], count : Int) -> FixedArray[Float] {
+fn decode_flat_floats(
+  buf : FixedArray[Byte],
+  count : Int32,
+) -> FixedArray[Float] {
   let floats = FixedArray::make(count * 3, (0.0 : Float))
   for i in 0..<count {
     let off = i * 16
@@ -307,7 +310,7 @@ fn decode_flat_floats(buf : FixedArray[Byte], count : Int) -> FixedArray[Float] 
 pub fn IDWriteFactory::measure_text_batch_parallel_metrics(
   self : IDWriteFactory,
   batch : TextMeasureBatch,
-  max_threads? : Int = 0,
+  max_threads~ : Int32 = 0,
 ) -> Array[TextMeasureMetrics] raise @Win32Runtime.Win32Failure {
   let n = batch.length()
   if n == 0 {
@@ -340,7 +343,7 @@ pub fn IDWriteFactory::measure_text_batch_parallel(
   self : IDWriteFactory,
   format : IDWriteTextFormat,
   items : ArrayView[(String, Float, Float)],
-  max_threads? : Int = 0,
+  max_threads~ : Int32 = 0,
 ) -> Array[(Float, Float, Float)] raise @Win32Runtime.Win32Failure {
   if items.length() == 0 {
     return []
@@ -384,7 +387,7 @@ pub fn IDWriteFactory::measure_text_batch_flat(
 pub fn IDWriteFactory::measure_text_batch_parallel_flat(
   self : IDWriteFactory,
   batch : TextMeasureBatch,
-  max_threads? : Int = 0,
+  max_threads~ : Int32 = 0,
 ) -> FixedArray[Float] raise @Win32Runtime.Win32Failure {
   let n = batch.length()
   if n == 0 {

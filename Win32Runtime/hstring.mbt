@@ -26,10 +26,10 @@ extern "C" fn win32_hstring_raw_ptr_ffi(h : HString) -> UInt64 = "win32_hstring_
 
 ///|
 #borrow(h)
-extern "C" fn win32_hstring_get_utf16_len_ffi(h : HString) -> Int = "win32_hstring_get_utf16_len"
+extern "C" fn win32_hstring_get_utf16_len_ffi(h : HString) -> Int32 = "win32_hstring_get_utf16_len"
 
 ///|
-extern "C" fn win32_live_hstrings_ffi() -> Int = "win32_live_hstrings"
+extern "C" fn win32_live_hstrings_ffi() -> Int32 = "win32_live_hstrings"
 
 ///|
 #borrow(s)
@@ -90,7 +90,7 @@ pub fn HString::delete(self : HString) -> Unit {
 
 ///|
 /// Content equality (two distinct `HSTRING`s with the same UTF-16 text are equal).
-pub impl Eq for HString with equal(self, other) {
+pub impl Eq for HString with fn equal(self, other) {
   self.raw_ptr() == other.raw_ptr() || self.to_string() == other.to_string()
 }
 
@@ -99,7 +99,7 @@ pub extend HString with Eq::{equal, not_equal}
 
 ///|
 /// Content hash (consistent with `Eq`), so `HString` works as a `Map` key.
-pub impl Hash for HString with hash_combine(self, hasher) {
+pub impl Hash for HString with fn hash_combine(self, hasher) {
   hasher.combine_string(self.to_string())
 }
 
@@ -108,7 +108,7 @@ pub extend HString with Hash::{hash_combine, hash}
 
 ///|
 /// Writes the decoded text (`"\{hs}"` / `println(hs)`).
-pub impl Show for HString with output(self, logger) {
+pub impl Show for HString with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -117,7 +117,7 @@ pub extend HString with Show::{output}
 
 ///|
 /// `HString("text")` in `assert_eq` / `debug` output.
-pub impl @debug.Debug for HString with to_repr(self) {
+pub impl @debug.Debug for HString with fn to_repr(self) {
   @debug.Repr::ctor("HString", [(None, @debug.Repr::string(self.to_string()))])
 }
 
@@ -126,6 +126,6 @@ pub extend HString with @debug.Debug::{to_repr}
 
 ///|
 /// Number of currently live (non-empty, undeleted) `HString` wrappers.
-pub fn live_hstrings() -> Int {
+pub fn live_hstrings() -> Int32 {
   win32_live_hstrings_ffi()
 }

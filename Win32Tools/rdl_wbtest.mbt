@@ -4,12 +4,9 @@ test "rdl_parse_sysinfoapi_allowlist" {
     Err(e) => abort(e)
     Ok(t) => t
   }
-  let sizes : Map[String, Int] = Map([("SYSTEM_INFO", 48)])
+  let sizes : Map[String, Int32] = Map([("SYSTEM_INFO", 48)])
   let allow = [
-    "GetTickCount",
-    "GetTickCount64",
-    "GetSystemInfo",
-    "GetPhysicallyInstalledSystemMemory",
+    "GetTickCount", "GetTickCount64", "GetSystemInfo", "GetPhysicallyInstalledSystemMemory",
   ]
   let ir = parse_rdl(text, "sysinfoapi.rdl", allow, sizes)
   assert_eq(ir.methods.length(), 4)
@@ -28,13 +25,16 @@ test "rdl_parse_sysinfoapi_allowlist" {
   inspect(mbt.contains("#cfg(platform=\"windows\")"), content="true")
   inspect(mbt.contains("SIZEOF_SYSTEM_INFO"), content="true")
   // Out-buffer stays Bytes + borrow; Param names snake_cased from RDL/winmd.
-  inspect(mbt.contains("get_system_info(lp_system_info : Bytes)"), content="true")
+  inspect(
+    mbt.contains("get_system_info(lp_system_info : Bytes)"),
+    content="true",
+  )
   inspect(mbt.contains("#borrow(lp_system_info)"), content="true")
 }
 
 ///|
 test "emit_create_event_a_null_abi" {
-  let sizes : Map[String, Int] = Map([("SECURITY_ATTRIBUTES", 24)])
+  let sizes : Map[String, Int32] = Map([("SECURITY_ATTRIBUTES", 24)])
   let ir : UnitIr = {
     schema: "mbtwin-ir2",
     source: "test",
@@ -50,9 +50,9 @@ test "emit_create_event_a_null_abi" {
             ty: ty_ptr(ty_valuetype("SECURITY_ATTRIBUTES")),
             flags: 0,
           },
-          { name: "bManualReset", ty: ty_valuetype("BOOL"), flags: 0 },
-          { name: "bInitialState", ty: ty_valuetype("BOOL"), flags: 0 },
-          { name: "lpName", ty: ty_valuetype("PSTR"), flags: 0 },
+          { name: "bManualReset", ty: ty_valuetype("BOOL"), flags: 0, },
+          { name: "bInitialState", ty: ty_valuetype("BOOL"), flags: 0, },
+          { name: "lpName", ty: ty_valuetype("PSTR"), flags: 0, },
         ],
       },
     ],
@@ -85,7 +85,7 @@ test "rdl_create_event_a_null_abi" {
     Err(e) => abort(e)
     Ok(t) => t
   }
-  let sizes : Map[String, Int] = Map([("SECURITY_ATTRIBUTES", 24)])
+  let sizes : Map[String, Int32] = Map([("SECURITY_ATTRIBUTES", 24)])
   let ir = parse_rdl(text, "synchapi.rdl", ["CreateEventA"], sizes)
   assert_eq(ir.methods.length(), 1)
   let mbt = emit_mbt(ensure_struct_sizes(ir), "Synchapi")
@@ -99,7 +99,7 @@ test "rdl_create_event_a_null_abi" {
 
 ///|
 test "emit_methods_sorted_by_name" {
-  let sizes : Map[String, Int] = Map([])
+  let sizes : Map[String, Int32] = Map([])
   let ir : UnitIr = {
     schema: "mbtwin-ir2",
     source: "test",
@@ -110,8 +110,8 @@ test "emit_methods_sorted_by_name" {
         ret: ty_simple("u4"),
         ret_flags: 0,
         params: [
-          { name: "hHandle", ty: ty_simple("usize"), flags: 0 },
-          { name: "dwMilliseconds", ty: ty_simple("u4"), flags: 0 },
+          { name: "hHandle", ty: ty_simple("usize"), flags: 0, },
+          { name: "dwMilliseconds", ty: ty_simple("u4"), flags: 0, },
         ],
       },
       {
@@ -119,7 +119,7 @@ test "emit_methods_sorted_by_name" {
         dll: "KERNEL32.dll",
         ret: ty_void(),
         ret_flags: 0,
-        params: [{ name: "dwMilliseconds", ty: ty_simple("u4"), flags: 0 }],
+        params: [{ name: "dwMilliseconds", ty: ty_simple("u4"), flags: 0, }],
       },
       {
         name: "CreateEventA",
@@ -164,7 +164,7 @@ test "emit_methods_sorted_by_name" {
 
 ///|
 test "emit_coord_by_value_abi" {
-  let sizes : Map[String, Int] = Map([("COORD", 4)])
+  let sizes : Map[String, Int32] = Map([("COORD", 4)])
   let ir : UnitIr = {
     schema: "mbtwin-ir2",
     source: "test",
@@ -175,8 +175,8 @@ test "emit_coord_by_value_abi" {
         ret: ty_valuetype("BOOL"),
         ret_flags: 0,
         params: [
-          { name: "hConsoleOutput", ty: ty_simple("usize"), flags: 0 },
-          { name: "dwCursorPosition", ty: ty_valuetype("COORD"), flags: 0 },
+          { name: "hConsoleOutput", ty: ty_simple("usize"), flags: 0, },
+          { name: "dwCursorPosition", ty: ty_valuetype("COORD"), flags: 0, },
         ],
       },
       {
@@ -184,7 +184,7 @@ test "emit_coord_by_value_abi" {
         dll: "KERNEL32.dll",
         ret: ty_valuetype("COORD"),
         ret_flags: 0,
-        params: [{ name: "hConsoleOutput", ty: ty_simple("usize"), flags: 0 }],
+        params: [{ name: "hConsoleOutput", ty: ty_simple("usize"), flags: 0, }],
       },
     ],
     struct_sizes: sizes,
@@ -207,7 +207,9 @@ test "emit_coord_by_value_abi" {
     content="true",
   )
   inspect(
-    mbt.contains("fn get_largest_console_window_size(h_console_output : UInt64) -> Int32"),
+    mbt.contains(
+      "fn get_largest_console_window_size(h_console_output : UInt64) -> Int32",
+    ),
     content="true",
   )
   inspect(mbt.contains("COORD by-value"), content="true")
@@ -217,7 +219,7 @@ test "emit_coord_by_value_abi" {
 
 ///|
 test "emit_small_rect_and_point_by_value" {
-  let sizes : Map[String, Int] = Map([])
+  let sizes : Map[String, Int32] = Map([])
   let ir : UnitIr = {
     schema: "mbtwin-ir2",
     source: "test",
@@ -227,7 +229,7 @@ test "emit_small_rect_and_point_by_value" {
         dll: "KERNEL32.dll",
         ret: ty_void(),
         ret_flags: 0,
-        params: [{ name: "rc", ty: ty_valuetype("SMALL_RECT"), flags: 0 }],
+        params: [{ name: "rc", ty: ty_valuetype("SMALL_RECT"), flags: 0, }],
       },
       {
         name: "FakePointRet",
@@ -250,7 +252,10 @@ test "emit_small_rect_and_point_by_value" {
     bitfields: [],
   }
   let mbt = emit_mbt(ir, "Test")
-  inspect(mbt.contains("fn fake_small_rect_in(rc : Int64) -> Unit"), content="true")
+  inspect(
+    mbt.contains("fn fake_small_rect_in(rc : Int64) -> Unit"),
+    content="true",
+  )
   inspect(mbt.contains("fn fake_point_ret() -> Int64"), content="true")
   inspect(mbt.contains("SMALL_RECT by-value"), content="true")
   inspect(mbt.contains("POINT by-value"), content="true")
@@ -260,15 +265,21 @@ test "emit_small_rect_and_point_by_value" {
 test "sanitize_param_name_basics" {
   assert_eq(sanitize_param_name("lpBuffer"), "lp_buffer")
   assert_eq(sanitize_param_name("nSize"), "n_size")
-  assert_eq(sanitize_param_name("TotalMemoryInKilobytes"), "total_memory_in_kilobytes")
+  assert_eq(
+    sanitize_param_name("TotalMemoryInKilobytes"),
+    "total_memory_in_kilobytes",
+  )
   assert_eq(sanitize_param_name(""), "")
   assert_eq(sanitize_param_name("  "), "")
   assert_eq(sanitize_param_name("2bad"), "p_2bad")
   assert_eq(sanitize_param_name("fn"), "fn_")
   assert_eq(sanitize_param_name("lp-Buffer"), "lp_buffer")
-  assert_eq(param_arg_name({ name: "", ty: ty_simple("u4"), flags: 0 }, 3), "arg3")
   assert_eq(
-    param_arg_name({ name: "lpBuffer", ty: ty_simple("u4"), flags: 0 }, 0),
+    param_arg_name({ name: "", ty: ty_simple("u4"), flags: 0, }, 3),
+    "arg3",
+  )
+  assert_eq(
+    param_arg_name({ name: "lpBuffer", ty: ty_simple("u4"), flags: 0, }, 0),
     "lp_buffer",
   )
 }

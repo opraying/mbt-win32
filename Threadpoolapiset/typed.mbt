@@ -1,219 +1,317 @@
 ///|
 /// Typed helpers over Threadpoolapiset sys bindings.
-
 #cfg(platform="windows")
 pub fn try_cancel_threadpool_io(pio : UInt64) -> Unit {
   cancel_threadpool_io(pio)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_cancel_threadpool_io(pio : UInt64) -> Unit {
   ignore(pio)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_close_threadpool(ptpp : UInt64) -> Unit {
   close_threadpool(ptpp)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_close_threadpool(ptpp : UInt64) -> Unit {
   ignore(ptpp)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_close_threadpool_cleanup_group(ptpcg : UInt64) -> Unit {
   close_threadpool_cleanup_group(ptpcg)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_close_threadpool_cleanup_group(ptpcg : UInt64) -> Unit {
   ignore(ptpcg)
   ()
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_close_threadpool_cleanup_group_members(ptpcg : UInt64, f_cancel_pending_callbacks : Int32, pv_cleanup_context : UInt64) -> Unit {
-  close_threadpool_cleanup_group_members(ptpcg, f_cancel_pending_callbacks, pv_cleanup_context)
+pub fn try_close_threadpool_cleanup_group_members(
+  ptpcg : UInt64,
+  f_cancel_pending_callbacks : Int32,
+  pv_cleanup_context : UInt64,
+) -> Unit {
+  close_threadpool_cleanup_group_members(
+    ptpcg, f_cancel_pending_callbacks, pv_cleanup_context,
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_close_threadpool_cleanup_group_members(ptpcg : UInt64, f_cancel_pending_callbacks : Int32, pv_cleanup_context : UInt64) -> Unit {
+pub fn try_close_threadpool_cleanup_group_members(
+  ptpcg : UInt64,
+  f_cancel_pending_callbacks : Int32,
+  pv_cleanup_context : UInt64,
+) -> Unit {
   ignore(ptpcg)
   ignore(f_cancel_pending_callbacks)
   ignore(pv_cleanup_context)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_close_threadpool_io(pio : UInt64) -> Unit {
   close_threadpool_io(pio)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_close_threadpool_io(pio : UInt64) -> Unit {
   ignore(pio)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_close_threadpool_timer(pti : UInt64) -> Unit {
   close_threadpool_timer(pti)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_close_threadpool_timer(pti : UInt64) -> Unit {
   ignore(pti)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_close_threadpool_wait(pwa : UInt64) -> Unit {
   close_threadpool_wait(pwa)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_close_threadpool_wait(pwa : UInt64) -> Unit {
   ignore(pwa)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_close_threadpool_work(pwk : UInt64) -> Unit {
   close_threadpool_work(pwk)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_close_threadpool_work(pwk : UInt64) -> Unit {
   ignore(pwk)
   ()
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_create_threadpool(reserved : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_create_threadpool(
+  reserved : UInt64,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_handle(create_threadpool(reserved))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_create_threadpool(reserved : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_create_threadpool(
+  reserved : UInt64,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(reserved)
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_create_threadpool_cleanup_group() -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_create_threadpool_cleanup_group() -> Result[
+  UInt64,
+  @Win32Runtime.Win32Error,
+] {
   @Win32Runtime.result_from_handle(create_threadpool_cleanup_group())
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_create_threadpool_cleanup_group() -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_create_threadpool_cleanup_group() -> Result[
+  UInt64,
+  @Win32Runtime.Win32Error,
+] {
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_is_threadpool_timer_set(pti : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_is_threadpool_timer_set(
+  pti : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(is_threadpool_timer_set(pti))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_is_threadpool_timer_set(pti : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_is_threadpool_timer_set(
+  pti : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(pti)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt32) -> Unit {
+pub fn try_set_threadpool_thread_maximum(
+  ptpp : UInt64,
+  cthrd_most : UInt32,
+) -> Unit {
   set_threadpool_thread_maximum(ptpp, cthrd_most)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_set_threadpool_thread_maximum(ptpp : UInt64, cthrd_most : UInt32) -> Unit {
+pub fn try_set_threadpool_thread_maximum(
+  ptpp : UInt64,
+  cthrd_most : UInt32,
+) -> Unit {
   ignore(ptpp)
   ignore(cthrd_most)
   ()
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_threadpool_thread_minimum`")
-pub fn try_set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_threadpool_thread_minimum_sys(ptpp, cthrd_mic))
+pub fn try_set_threadpool_thread_minimum(
+  ptpp : UInt64,
+  cthrd_mic : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(
+    set_threadpool_thread_minimum_sys(ptpp, cthrd_mic),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_threadpool_thread_minimum`")
-pub fn try_set_threadpool_thread_minimum(ptpp : UInt64, cthrd_mic : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_set_threadpool_thread_minimum(
+  ptpp : UInt64,
+  cthrd_mic : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(ptpp)
   ignore(cthrd_mic)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_start_threadpool_io(pio : UInt64) -> Unit {
   start_threadpool_io(pio)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_start_threadpool_io(pio : UInt64) -> Unit {
   ignore(pio)
   ()
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_submit_threadpool_work(pwk : UInt64) -> Unit {
   submit_threadpool_work(pwk)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_submit_threadpool_work(pwk : UInt64) -> Unit {
   ignore(pwk)
   ()
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_wait_for_threadpool_io_callbacks(pio : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_io_callbacks(
+  pio : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   wait_for_threadpool_io_callbacks(pio, f_cancel_pending_callbacks)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_wait_for_threadpool_io_callbacks(pio : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_io_callbacks(
+  pio : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   ignore(pio)
   ignore(f_cancel_pending_callbacks)
   ()
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_wait_for_threadpool_timer_callbacks(pti : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_timer_callbacks(
+  pti : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   wait_for_threadpool_timer_callbacks(pti, f_cancel_pending_callbacks)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_wait_for_threadpool_timer_callbacks(pti : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_timer_callbacks(
+  pti : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   ignore(pti)
   ignore(f_cancel_pending_callbacks)
   ()
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_wait_callbacks(
+  pwa : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   wait_for_threadpool_wait_callbacks(pwa, f_cancel_pending_callbacks)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_wait_for_threadpool_wait_callbacks(pwa : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_wait_callbacks(
+  pwa : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   ignore(pwa)
   ignore(f_cancel_pending_callbacks)
   ()
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_work_callbacks(
+  pwk : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   wait_for_threadpool_work_callbacks(pwk, f_cancel_pending_callbacks)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_wait_for_threadpool_work_callbacks(pwk : UInt64, f_cancel_pending_callbacks : Int32) -> Unit {
+pub fn try_wait_for_threadpool_work_callbacks(
+  pwk : UInt64,
+  f_cancel_pending_callbacks : Int32,
+) -> Unit {
   ignore(pwk)
   ignore(f_cancel_pending_callbacks)
   ()
@@ -244,10 +342,10 @@ pub type ThreadpoolCallback = () -> Unit
 let tp_slots : Map[UInt64, ThreadpoolCallback] = Map([])
 
 ///|
-let tp_next_id : Ref[UInt64] = { val: 1UL }
+let tp_next_id : Ref[UInt64] = { val: 1UL, }
 
 ///|
-let tp_bound : Ref[Bool] = { val: false }
+let tp_bound : Ref[Bool] = { val: false, }
 
 ///|
 extern "C" fn tp_bind_dispatch_ffi(cb : FuncRef[(UInt64) -> Unit]) -> Unit = "win32_tp_bind_dispatch"
@@ -259,7 +357,7 @@ extern "C" fn tp_work_create_ffi(slot : UInt64) -> UInt64 = "win32_tp_work_creat
 extern "C" fn tp_work_submit_ffi(work : UInt64) -> Unit = "win32_tp_work_submit"
 
 ///|
-extern "C" fn tp_work_wait_ffi(work : UInt64, cancel_pending : Int) -> Unit = "win32_tp_work_wait"
+extern "C" fn tp_work_wait_ffi(work : UInt64, cancel_pending : Int32) -> Unit = "win32_tp_work_wait"
 
 ///|
 extern "C" fn tp_work_close_ffi(work : UInt64) -> Unit = "win32_tp_work_close"
@@ -300,7 +398,7 @@ fn tp_register(f : ThreadpoolCallback) -> UInt64 {
 
 ///|
 /// Registered work/timer closures not yet closed (0 = no leaks).
-pub fn live_threadpool_callbacks() -> Int {
+pub fn live_threadpool_callbacks() -> Int32 {
   tp_slots.length()
 }
 
@@ -326,7 +424,7 @@ pub fn ThreadpoolWork::new(
     tp_slots.remove(slot)
     @Win32Runtime.raise_win32_error(err)
   }
-  { slot, ptr: { val: ptr } }
+  { slot, ptr: { val: ptr, }, }
 }
 
 ///|
@@ -346,7 +444,7 @@ pub fn ThreadpoolWork::submit(
 /// ones instead). No-op after `close()`.
 pub fn ThreadpoolWork::wait(
   self : ThreadpoolWork,
-  cancel_pending? : Bool = false,
+  cancel_pending~ : Bool = false,
 ) -> Unit {
   if self.ptr.val != 0UL {
     tp_work_wait_ffi(self.ptr.val, if cancel_pending { 1 } else { 0 })
@@ -400,7 +498,7 @@ pub fn ThreadpoolTimer::new(
     @Win32Runtime.raise_win32_error(err)
   }
   tp_timer_set_ffi(ptr, due_ms, period_ms)
-  { slot, ptr: { val: ptr } }
+  { slot, ptr: { val: ptr, }, }
 }
 
 ///|

@@ -165,7 +165,7 @@ pub fn bind_loopback(
 #cfg(platform="windows")
 pub fn listen_socket(
   s : UInt64,
-  backlog : Int,
+  backlog : Int32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let rc = listen(s, backlog)
   if rc == SOCKET_ERROR {
@@ -177,7 +177,7 @@ pub fn listen_socket(
 #cfg(not(platform="windows"))
 pub fn listen_socket(
   s : UInt64,
-  backlog : Int,
+  backlog : Int32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(s)
   ignore(backlog)
@@ -194,7 +194,11 @@ pub fn accept_socket(s : UInt64) -> UInt64 raise @Win32Runtime.Win32Failure {
   @Win32Runtime.write_i32_le(len_arr, 0, SIZEOF_SOCKADDR)
   let addrlen = Bytes::from_array(len_arr)
   defer @Win32Runtime.keep_alive(addrlen)
-  let conn = accept(s, @Win32Runtime.bytes_ptr(addr), @Win32Runtime.bytes_ptr(addrlen))
+  let conn = accept(
+    s,
+    @Win32Runtime.bytes_ptr(addr),
+    @Win32Runtime.bytes_ptr(addrlen),
+  )
   if conn == INVALID_SOCKET {
     raise_wsa_error(wsa_get_last_error().reinterpret_as_uint())
   }
@@ -261,7 +265,7 @@ pub fn local_port(s : UInt64) -> UInt16 raise @Win32Runtime.Win32Failure {
 pub fn send_bytes(
   s : UInt64,
   data : Bytes,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   if data.length() == 0 {
     return 0
   }
@@ -278,7 +282,7 @@ pub fn send_bytes(
 pub fn send_bytes(
   s : UInt64,
   data : Bytes,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(s)
   ignore(data)
   raise_wsa_error(50U)
@@ -289,7 +293,7 @@ pub fn send_bytes(
 #cfg(platform="windows")
 pub fn recv_bytes(
   s : UInt64,
-  max_len : Int,
+  max_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   if max_len <= 0 {
     return b""
@@ -309,7 +313,7 @@ pub fn recv_bytes(
 #cfg(not(platform="windows"))
 pub fn recv_bytes(
   s : UInt64,
-  max_len : Int,
+  max_len : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(s)
   ignore(max_len)
@@ -319,7 +323,10 @@ pub fn recv_bytes(
 ///|
 /// Send all of `data` on a connected socket, looping over partial `send`s.
 #cfg(platform="windows")
-pub fn send_all(s : UInt64, data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn send_all(
+  s : UInt64,
+  data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let total = data.length()
   let base = @Win32Runtime.bytes_ptr(data)
   let mut off = 0
@@ -336,7 +343,10 @@ pub fn send_all(s : UInt64, data : Bytes) -> Unit raise @Win32Runtime.Win32Failu
 
 ///|
 #cfg(not(platform="windows"))
-pub fn send_all(s : UInt64, data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn send_all(
+  s : UInt64,
+  data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(s)
   ignore(data)
   raise_wsa_error(50U)

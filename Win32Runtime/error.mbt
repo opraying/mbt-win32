@@ -15,7 +15,7 @@ pub(all) suberror Win32Failure {
   /// that has it, running build). Raised by the availability guards on
   /// bindings above the floor (`availability.mbt`); `code()` is
   /// `ERROR_OLD_WIN_VERSION` (1150).
-  RequiresWindows(String, Int, Int)
+  RequiresWindows(String, Int32, Int32)
 }
 
 ///|
@@ -69,11 +69,16 @@ pub fn Win32Failure::domain(self : Win32Failure) -> String {
 pub fn Win32Failure::is_unavailable(self : Win32Failure) -> Bool {
   match self {
     RequiresWindows(_, _, _) => true
-    Win32ErrorCode(code) => code == 120U || code == 127U
-    HResultError(hr) => {
-      let u = hr.reinterpret_as_uint()
-      u == 0x80004001U || u == 0x80070078U || u == 0x8007007FU
-    }
+    Win32ErrorCode(code) =>
+      match code {
+        120U | 127U => true
+        _ => false
+      }
+    HResultError(hr) =>
+      match hr.reinterpret_as_uint() {
+        0x80004001U | 0x80070078U | 0x8007007FU => true
+        _ => false
+      }
   }
 }
 
@@ -84,11 +89,16 @@ pub fn Win32Failure::is_unavailable(self : Win32Failure) -> Bool {
 pub fn Win32Failure::is_timeout(self : Win32Failure) -> Bool {
   match self {
     RequiresWindows(_, _, _) => false
-    Win32ErrorCode(code) => code == 258U || code == 1460U || code == 12002U
-    HResultError(hr) => {
-      let u = hr.reinterpret_as_uint()
-      hr == E_ASYNC_TIMEOUT || u == 0x8001011FU || u == 0x80072EE2U
-    }
+    Win32ErrorCode(code) =>
+      match code {
+        258U | 1460U | 12002U => true
+        _ => false
+      }
+    HResultError(hr) =>
+      match hr.reinterpret_as_uint() {
+        0x8001011FU | 0x80072EE2U => true
+        _ => hr == E_ASYNC_TIMEOUT
+      }
   }
 }
 
@@ -110,18 +120,17 @@ pub fn Win32Failure::is_cancelled(self : Win32Failure) -> Bool {
 ///|
 /// `Win32Error(5): Access is denied.` / `HResult(0x80070005): Access is denied.`
 /// (the message part is omitted when the system has no text, e.g. off Windows).
-pub impl Show for Win32Failure with output(self, logger) {
+pub impl Show for Win32Failure with fn output(self, logger) {
   match self {
     Win32ErrorCode(code) => logger.write_string("Win32Error(\{code})")
     HResultError(hr) =>
       logger.write_string(
         "HResult(0x\{hr.reinterpret_as_uint().to_string(radix=16).pad_start(8, '0')})",
       )
-    RequiresWindows(api, build, running) => {
+    RequiresWindows(api, build, running) =>
       logger.write_string(
         "RequiresWindows(\{api} needs Windows build \{build}; running build \{running})",
       )
-    }
   }
   let msg = self.message()
   if msg != "" {
@@ -155,13 +164,13 @@ pub fn hresult_from_win32(err : UInt32) -> Int32 {
 
 ///|
 /// `HRESULT_FACILITY(hr)`: bits 16..26.
-pub fn hresult_facility(hr : Int32) -> Int {
+pub fn hresult_facility(hr : Int32) -> Int32 {
   ((hr.reinterpret_as_uint() >> 16) & 0x1FFFU).reinterpret_as_int()
 }
 
 ///|
 /// `HRESULT_CODE(hr)`: low 16 bits.
-pub fn hresult_code(hr : Int32) -> Int {
+pub fn hresult_code(hr : Int32) -> Int32 {
   (hr.reinterpret_as_uint() & 0xFFFFU).reinterpret_as_int()
 }
 
@@ -238,6 +247,7 @@ pub fn check_win32_handle(h : UInt64) -> UInt64 raise Win32Failure {
   }
   h
 }
+
 ///|
 /// Raise `Win32Failure::Win32ErrorCode(code)` unless `code` is `ERROR_SUCCESS`
 /// (`0`). For APIs that return a `WIN32_ERROR` / `LSTATUS` (registry, …).
@@ -253,6 +263,7 @@ pub fn check_win32_error(code : UInt32) -> Unit raise Win32Failure {
 pub fn[T] raise_not_implemented() -> T raise Win32Failure {
   raise Win32ErrorCode(120U)
 }
+
 ///|
 /// Raise `Win32Failure::HResultError(HRESULT_FROM_NT(status))` when
 /// `!NT_SUCCESS(status)` (`status < 0`). For APIs returning `NTSTATUS`

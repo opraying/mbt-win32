@@ -1,10 +1,10 @@
 ///|
 /// Number of CPU samples kept for the sparkline.
-const HISTORY : Int = 60
+const HISTORY : Int32 = 60
 
 ///|
 /// Number of rows in the "top processes" table.
-const TOP_N : Int = 5
+const TOP_N : Int32 = 5
 
 ///|
 /// One row of the top-processes table.
@@ -23,12 +23,12 @@ struct Sampler {
   history : Array[Double]
   mut mem : @Sysinfoapi.MemoryStatus?
   mut top : Array[TopProc]
-  mut samples : Int
+  mut samples : Int32
 }
 
 ///|
 fn Sampler::new() -> Sampler {
-  { prev: None, history: [], mem: None, top: [], samples: 0 }
+  { prev: None, history: [], mem: None, top: [], samples: 0, }
 }
 
 ///|
@@ -87,14 +87,14 @@ fn Sampler::sample(self : Sampler) -> Unit raise @Win32Runtime.Win32Failure {
 ///|
 /// Top `n` processes by working set. Processes we may not open (protected,
 /// other sessions, exited meanwhile) are skipped.
-fn top_processes(n : Int) -> Array[TopProc] raise @Win32Runtime.Win32Failure {
+fn top_processes(n : Int32) -> Array[TopProc] raise @Win32Runtime.Win32Failure {
   let rows : Array[TopProc] = []
   for p in @Tlhelp32.list_processes() {
     if p.pid == 0U {
       continue
     }
     let ws = @Psapi.process_memory(p.pid).working_set catch { _ => continue }
-    rows.push({ pid: p.pid, name: p.exe_name, working_set: ws })
+    rows.push({ pid: p.pid, name: p.exe_name, working_set: ws, })
   }
   rows.sort_by((a, b) => b.working_set.compare(a.working_set))
   if rows.length() > n {

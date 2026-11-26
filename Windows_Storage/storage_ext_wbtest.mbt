@@ -1,16 +1,13 @@
 ///|
 fn make_storage_fake_buffer(
   initial : Bytes,
-) -> (
-  @Windows_Storage_Streams.IBuffer,
-  FixedArray[Byte],
-) raise @Win32Runtime.Win32Failure {
+) -> (@Windows_Storage_Streams.IBuffer, FixedArray[Byte]) raise @Win32Runtime.Win32Failure {
   let cap = if initial.length() > 0 { initial.length() } else { 1 }
   let backing = FixedArray::make(cap, b'\x00')
   for i in 0..<initial.length() {
     backing[i] = initial[i]
   }
-  let cur_len : Ref[UInt32] = { val: initial.length().reinterpret_as_uint() }
+  let cur_len : Ref[UInt32] = { val: initial.length().reinterpret_as_uint(), }
   let obj = @Win32Runtime.ComObject::new_multi(
     [
       {
@@ -92,7 +89,7 @@ fn make_storage_completed_op(
 
 ///|
 fn make_storage_completed_action(
-  fail_hr? : Int32 = 0,
+  fail_hr~ : Int32 = 0,
 ) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let action_iid = @Windows_Foundation.IAsyncAction::iid()
   let status : UInt32 = if fail_hr == 0 { 1U } else { 3U }
@@ -122,11 +119,7 @@ fn make_storage_completed_action(
         methods: [
           _ => (),
           args => @Win32Runtime.write_result_u64(args[0], 0UL),
-          _ => {
-            if fail_hr != 0 {
-              @Win32Runtime.raise_hresult(fail_hr)
-            }
-          },
+          _ => if fail_hr != 0 { @Win32Runtime.raise_hresult(fail_hr) },
         ],
         fp_masks: [0, 0, 0],
         inspectable: true,
@@ -250,7 +243,8 @@ fn make_fake_storage_folder_obj(
             let fname = @Win32Runtime.hstring_arg(args[0])
             let fobj = match files.get(fname) {
               Some(f) => f
-              None => @Win32Runtime.raise_hresult(0x80070002U.reinterpret_as_int())
+              None =>
+                @Win32Runtime.raise_hresult(0x80070002U.reinterpret_as_int())
             }
             let op = make_storage_completed_op(
               IStorageFolder::get_file_async_result_iid(),
@@ -310,10 +304,11 @@ fn make_fake_property_value(
   v : FakePropVal,
 ) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {
   // IPropertyValue has 35 methods (slots 6..40); we populate slots 6..19.
-  let methods : Array[(FixedArray[UInt64]) -> Unit raise @Win32Runtime.Win32Failure] = Array::make(
-    14,
-    _ => @Win32Runtime.raise_hresult(0x80004001U.reinterpret_as_int()),
-  )
+  let methods : Array[
+    (FixedArray[UInt64]) -> Unit raise @Win32Runtime.Win32Failure,
+  ] = Array::make(14, _ => {
+    @Win32Runtime.raise_hresult(0x80004001U.reinterpret_as_int())
+  })
   // slot 11 (idx 5): GetInt32
   methods[5] = args => {
     match v {
@@ -324,25 +319,31 @@ fn make_fake_property_value(
   // slot 16 (idx 10): GetDouble
   methods[10] = args => {
     match v {
-      F64(d) => @Win32Runtime.write_result_u64(args[0], d.reinterpret_as_uint64())
+      F64(d) =>
+        @Win32Runtime.write_result_u64(args[0], d.reinterpret_as_uint64())
       _ => @Win32Runtime.raise_hresult(0x80004002U.reinterpret_as_int())
     }
   }
   // slot 18 (idx 12): GetBoolean
   methods[12] = args => {
     match v {
-      BoolVal(b) => {
-        @Win32Runtime.write_result_u8(args[0], if b { b'\x01' } else { b'\x00' })
-      }
+      BoolVal(b) =>
+        @Win32Runtime.write_result_u8(
+          args[0],
+          if b {
+            b'\x01'
+          } else {
+            b'\x00'
+          },
+        )
       _ => @Win32Runtime.raise_hresult(0x80004002U.reinterpret_as_int())
     }
   }
   // slot 19 (idx 13): GetString
   methods[13] = args => {
     match v {
-      Str(s) => {
+      Str(s) =>
         @Win32Runtime.write_result_u64(args[0], @Win32Runtime.hstring_result(s))
-      }
       _ => @Win32Runtime.raise_hresult(0x80004002U.reinterpret_as_int())
     }
   }
@@ -376,12 +377,11 @@ fn make_fake_container_obj(
           args => {
             let k = @Win32Runtime.hstring_arg(args[0])
             match values_map.get(k) {
-              Some(p) => {
+              Some(p) =>
                 @Win32Runtime.write_result_u64(
                   args[1],
                   @Win32Runtime.com_result(p.clone()),
                 )
-              }
               None => @Win32Runtime.raise_hresult(E_BOUNDS_STORAGE)
             }
           },
@@ -397,7 +397,11 @@ fn make_fake_container_obj(
             let k = @Win32Runtime.hstring_arg(args[0])
             @Win32Runtime.write_result_u8(
               args[1],
-              if values_map.contains(k) { b'\x01' } else { b'\x00' },
+              if values_map.contains(k) {
+                b'\x01'
+              } else {
+                b'\x00'
+              },
             )
           },
           // slot 9: GetView
@@ -414,7 +418,11 @@ fn make_fake_container_obj(
             values_map[k] = borrowed.clone()
             @Win32Runtime.write_result_u8(
               args[2],
-              if replaced { b'\x01' } else { b'\x00' },
+              if replaced {
+                b'\x01'
+              } else {
+                b'\x00'
+              },
             )
           },
           // slot 11: Remove(key)
@@ -503,16 +511,26 @@ test "ApplicationData and ApplicationDataContainer (mock COM)" {
     "LocalState", "C:\\App\\LocalState", files, kept_objs,
   )
   let roaming_folder_obj = make_fake_storage_folder_obj(
-    "RoamingState", "C:\\App\\RoamingState", Map([]), kept_objs,
+    "RoamingState",
+    "C:\\App\\RoamingState",
+    Map([]),
+    kept_objs,
   )
   let temp_folder_obj = make_fake_storage_folder_obj(
-    "TempState", "C:\\App\\TempState", Map([]), kept_objs,
+    "TempState",
+    "C:\\App\\TempState",
+    Map([]),
+    kept_objs,
   )
   let local_settings_obj = make_fake_container_obj(
-    "LocalSettings", Map([]), kept_objs,
+    "LocalSettings",
+    Map([]),
+    kept_objs,
   )
   let roaming_settings_obj = make_fake_container_obj(
-    "RoamingSettings", Map([]), kept_objs,
+    "RoamingSettings",
+    Map([]),
+    kept_objs,
   )
   let app_data_obj = @Win32Runtime.ComObject::new(
     [ApplicationData::iid()],
@@ -661,7 +679,7 @@ async test "StorageFolder, StorageFile, FileIO, and PathIO helpers (mock COM)" {
   let files : Map[String, @Win32Runtime.ComObject] = Map([])
   let text_store : Map[String, String] = Map([])
   let byte_store : Map[String, Bytes] = Map([])
-  let fail_next_write : Ref[Bool] = { val: false }
+  let fail_next_write : Ref[Bool] = { val: false, }
 
   let folder_obj = make_fake_storage_folder_obj(
     "Docs", "C:\\Docs", files, kept_objs,
@@ -679,7 +697,10 @@ async test "StorageFolder, StorageFile, FileIO, and PathIO helpers (mock COM)" {
         let op = make_storage_completed_op(
           IFileIOStatics::read_text_async_result_iid(),
           fn(out) raise @Win32Runtime.Win32Failure {
-            @Win32Runtime.write_result_u64(out, @Win32Runtime.hstring_result(txt))
+            @Win32Runtime.write_result_u64(
+              out,
+              @Win32Runtime.hstring_result(txt),
+            )
           },
         )
         @Win32Runtime.write_result_u64(args[1], @Win32Runtime.com_result(op))
@@ -693,7 +714,10 @@ async test "StorageFolder, StorageFile, FileIO, and PathIO helpers (mock COM)" {
         let op = make_storage_completed_op(
           IFileIOStatics::read_text_async_result_iid(),
           fn(out) raise @Win32Runtime.Win32Failure {
-            @Win32Runtime.write_result_u64(out, @Win32Runtime.hstring_result(txt))
+            @Win32Runtime.write_result_u64(
+              out,
+              @Win32Runtime.hstring_result(txt),
+            )
           },
         )
         @Win32Runtime.write_result_u64(args[2], @Win32Runtime.com_result(op))
@@ -714,7 +738,9 @@ async test "StorageFolder, StorageFile, FileIO, and PathIO helpers (mock COM)" {
         let p = f.item_path()
         let op = if fail_next_write.val {
           fail_next_write.val = false
-          make_storage_completed_action(fail_hr=0x80070005U.reinterpret_as_int())
+          make_storage_completed_action(
+            fail_hr=0x80070005U.reinterpret_as_int(),
+          )
         } else {
           text_store[p] = @Win32Runtime.hstring_arg(args[1])
           make_storage_completed_action()
@@ -780,7 +806,10 @@ async test "StorageFolder, StorageFile, FileIO, and PathIO helpers (mock COM)" {
         let op = make_storage_completed_op(
           IPathIOStatics::read_text_async_result_iid(),
           fn(out) raise @Win32Runtime.Win32Failure {
-            @Win32Runtime.write_result_u64(out, @Win32Runtime.hstring_result(txt))
+            @Win32Runtime.write_result_u64(
+              out,
+              @Win32Runtime.hstring_result(txt),
+            )
           },
         )
         @Win32Runtime.write_result_u64(args[2], @Win32Runtime.com_result(op))
@@ -931,21 +960,15 @@ async fn check_non_windows_stubs() -> Unit {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    ignore(local_folder_path())
-  } catch {
+  ignore(local_folder_path()) catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    ignore(roaming_folder_path())
-  } catch {
+  ignore(roaming_folder_path()) catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    ignore(temporary_folder_path())
-  } catch {
+  ignore(temporary_folder_path()) catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
@@ -963,27 +986,19 @@ async fn check_non_windows_stubs() -> Unit {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    ignore(path_read_text_async("C:\\a.txt"))
-  } catch {
+  ignore(path_read_text_async("C:\\a.txt")) catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    path_write_text_async("C:\\a.txt", "x")
-  } catch {
+  path_write_text_async("C:\\a.txt", "x") catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    ignore(path_read_bytes_async("C:\\a.bin"))
-  } catch {
+  ignore(path_read_bytes_async("C:\\a.bin")) catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }
-  try {
-    path_write_bytes_async("C:\\a.bin", b"x"[:])
-  } catch {
+  path_write_bytes_async("C:\\a.bin", b"x"[:]) catch {
     @Win32Runtime.HResultError(_) => err_count += 1
     _ => ()
   }

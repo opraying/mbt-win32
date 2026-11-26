@@ -78,7 +78,7 @@ fn strip_trailing_backslash(s : String) -> String {
 ///|
 #cfg(platform="windows")
 /// `HResultError` code (hex) and its system message.
-fn describe(e : @Win32Runtime.Win32Failure) -> (Int, String) {
+fn describe(e : @Win32Runtime.Win32Failure) -> (Int32, String) {
   match e {
     HResultError(hr) => (hr, e.message())
     _ => abort("expected HResultError, got \{e}")
@@ -112,14 +112,16 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
   }
   // on_completed: the callback runs on a WinRT pool thread under the GIL
   // while this thread parks with the GIL released.
-  let got : Ref[String] = { val: "" }
+  let got : Ref[String] = { val: "", }
   let mkfile = sub.create_file_op("a.txt", options=GenerateUniqueName)
-  mkfile.on_completed(r => match r {
-    Ok(file) => {
-      got.val = "ok"
-      ignore(file.release())
+  mkfile.on_completed(r => {
+    match r {
+      Ok(file) => {
+        got.val = "ok"
+        ignore(file.release())
+      }
+      Err(e) => got.val = "err \{e}"
     }
-    Err(e) => got.val = "err \{e}"
   })
   let mut spins = 0
   while got.val == "" && spins < 1500 {
@@ -152,7 +154,9 @@ fn storage_checks() -> String raise @Win32Runtime.Win32Failure {
     e => describe(e)
   }
   if dup_hr >= 0 || miss_hr >= 0 || dup_msg == "" || miss_msg == "" {
-    abort("error details: dup=\{dup_hr} '\{dup_msg}' missing=\{miss_hr} '\{miss_msg}'")
+    abort(
+      "error details: dup=\{dup_hr} '\{dup_msg}' missing=\{miss_hr} '\{miss_msg}'",
+    )
   }
   // Merged IAsyncAction overload with an enum option.
   let del = item.delete_op(option=PermanentDelete)
@@ -184,7 +188,7 @@ fn cancel_checks(windir : String) -> String raise @Win32Runtime.Win32Failure {
   let canceled = outcome(() => ignore(b.wait(timeout_ms=15000).release()))
   b.release()
   // Callback dropped by release() before completion never runs.
-  let ran : Ref[Bool] = { val: false }
+  let ran : Ref[Bool] = { val: false, }
   let c = sys32.get_files_op()
   c.on_completed(r => {
     ran.val = true

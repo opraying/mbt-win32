@@ -35,7 +35,9 @@ fn create_child(parent : UInt64, id : UInt64) -> UInt64 {
   @Win32Runtime.keep_alive(class_w)
   @Win32Runtime.keep_alive(text_w)
   if h == 0UL {
-    abort("CreateWindowExW(STATIC child) failed: GetLastError=\{@Win32Runtime.get_last_error()}")
+    abort(
+      "CreateWindowExW(STATIC child) failed: GetLastError=\{@Win32Runtime.get_last_error()}",
+    )
   }
   h
 }
@@ -45,17 +47,20 @@ fn create_child(parent : UInt64, id : UInt64) -> UInt64 {
 fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   let class_name = "MbtWin32CallbackSmokeClass"
   let title = "MbtWin32CallbackSmoke"
-  let (hwnd, _atom) = @Winuser.create_message_window(
-    class_name,
-    title,
-    fn(_h, _m, _w, _l) { @Win32Runtime.WNDPROC_DEFAULT },
-  )
+  let (hwnd, _atom) = @Winuser.create_message_window(class_name, title, fn(
+    _h,
+    _m,
+    _w,
+    _l,
+  ) {
+    @Win32Runtime.WNDPROC_DEFAULT
+  })
   let c1 = create_child(hwnd, 1UL)
   let c2 = create_child(hwnd, 2UL)
 
   // 1. EnumWindows: count top-level windows and find ours by HWND + title.
-  let count : Ref[Int] = { val: 0 }
-  let found : Ref[Bool] = { val: false }
+  let count : Ref[Int32] = { val: 0, }
+  let found : Ref[Bool] = { val: false, }
   let completed = @Winuser.enum_windows(fn(h) {
     count.val += 1
     if h == hwnd && @Winuser.window_text(h) == title {
@@ -64,11 +69,13 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
     true
   })
   if !completed || count.val < 1 || !found.val {
-    abort("enum_windows: completed=\{completed} count=\{count.val} found=\{found.val}")
+    abort(
+      "enum_windows: completed=\{completed} count=\{count.val} found=\{found.val}",
+    )
   }
 
   // Early stop: returning false stops and is not an error.
-  let visited : Ref[Int] = { val: 0 }
+  let visited : Ref[Int32] = { val: 0, }
   let stopped = !@Winuser.enum_windows(fn(_h) {
     visited.val += 1
     false
@@ -90,7 +97,9 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
     _ => false
   }
   if !raised || @Win32Runtime.registered_enum_proc_count() != 0 {
-    abort("enum_windows raise: raised=\{raised} slots=\{@Win32Runtime.registered_enum_proc_count()}")
+    abort(
+      "enum_windows raise: raised=\{raised} slots=\{@Win32Runtime.registered_enum_proc_count()}",
+    )
   }
 
   // 2. EnumChildWindows: exactly our two children (nested enum inside enum).
@@ -98,7 +107,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   if kids.length() != 2 || !kids.contains(c1) || !kids.contains(c2) {
     abort("enum_child_windows: got \{kids.length()} children")
   }
-  let nested : Ref[Int] = { val: 0 }
+  let nested : Ref[Int32] = { val: 0, }
   let _ = @Winuser.enum_windows(fn(h) raise @Win32Runtime.Win32Failure {
     if h == hwnd {
       nested.val = @Winuser.child_windows(h).length()
@@ -110,7 +119,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   }
 
   // 3. spawn_thread: closure on a new OS thread under the GIL.
-  let counter : Ref[Int] = { val: 0 }
+  let counter : Ref[Int32] = { val: 0, }
   let t1 = @Win32Runtime.spawn_thread(fn() {
     counter.val += 1
     42U
@@ -144,7 +153,9 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   let handlers = @Win32Runtime.registered_wndproc_count()
   let handles = @Win32Runtime.live_handles()
   if slots != 0 || threads != 0 || handlers != 0 || handles != 0L {
-    abort("Leak detected: slots=\{slots} threads=\{threads} handlers=\{handlers} handles=\{handles}")
+    abort(
+      "Leak detected: slots=\{slots} threads=\{threads} handlers=\{handlers} handles=\{handles}",
+    )
   }
   println(
     "callback_smoke ok: top_level=\{count.val} found_self=\{found.val} children=\{kids.length()} thread_exit=\{code1} worker_children=\{code2} leaks=0",
@@ -162,7 +173,9 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   let t = @Win32Runtime.spawn_thread(fn() { 42U })
   let code = @Win32Runtime.join_thread(t)
   ignore(t.close())
-  println("callback_smoke: run on Windows (MSVC + vcvars64); host thread exit=\{code}")
+  println(
+    "callback_smoke: run on Windows (MSVC + vcvars64); host thread exit=\{code}",
+  )
 }
 
 ///|

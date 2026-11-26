@@ -105,7 +105,11 @@ pub fn parse_iid(
 #cfg(platform="windows")
 pub fn guid_to_string(g : @Win32Runtime.Guid) -> String {
   let buf = FixedArray::make(64 * 2, b'\x00')
-  let n = string_from_guid2(g.to_bytes(), @Win32Runtime.fixed_bytes_ptr(buf), 64)
+  let n = string_from_guid2(
+    g.to_bytes(),
+    @Win32Runtime.fixed_bytes_ptr(buf),
+    64,
+  )
   if n <= 1 {
     ""
   } else {
@@ -119,6 +123,7 @@ pub fn guid_to_string(g : @Win32Runtime.Guid) -> String {
   ignore(g)
   ""
 }
+
 ///|
 /// Read a NUL-terminated UTF-16 string allocated by the COM task allocator
 /// (e.g. an `LPWSTR` out-param of `SHGetKnownFolderPath` /
@@ -192,7 +197,7 @@ pub fn[T : @Win32Runtime.IsComInterface] create_instance_as(
 /// Initialize COM on the current thread (`co_init_sta` or `co_init_mta` when
 /// `multithreaded=true`), run `f()`, and always call `co_uninit()` on exit.
 pub fn[R] with_com_apartment(
-  multithreaded? : Bool = false,
+  multithreaded~ : Bool = false,
   f : () -> R raise @Win32Runtime.Win32Failure,
 ) -> R raise @Win32Runtime.Win32Failure {
   if multithreaded {

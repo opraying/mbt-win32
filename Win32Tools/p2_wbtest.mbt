@@ -63,12 +63,18 @@ test "WIN-05 & WIN-08: winmd extraction of GUIDs, PKEYs, union offsets, fixed ar
   )
   // WIN-08 [NativeBitfield] metadata on DCB
   assert_true(
-    ir.bitfields.any(fn(bf) { bf.struct_name == "DCB" && bf.field_name == "fBinary" }),
+    ir.bitfields.any(fn(bf) {
+      bf.struct_name == "DCB" && bf.field_name == "fBinary"
+    }),
   )
   let mbt = emit_mbt(ir, "MetaP2Test")
-  assert_true(mbt.contains("pub fn clsid_file_open_dialog() -> @Win32Runtime.Guid"))
   assert_true(
-    mbt.contains("pub fn pkey_device_friendly_name() -> @Win32Runtime.PropertyKey"),
+    mbt.contains("pub fn clsid_file_open_dialog() -> @Win32Runtime.Guid"),
+  )
+  assert_true(
+    mbt.contains(
+      "pub fn pkey_device_friendly_name() -> @Win32Runtime.PropertyKey",
+    ),
   )
   assert_true(mbt.contains("pub const LEN_LOGFONTW_lfFaceName : Int = 32"))
   assert_true(mbt.contains("pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int = 2"))
@@ -85,11 +91,7 @@ test "WIN-04: Win32 typed_structs, COM query/to_base/checked, and Win32 COM impl
   let cfg = parse_config(
     "[unit]\nframework = \"P2ComTest\"\n[allowlist]\nRegisterDragDrop = true\n[interfaces]\nIDropTarget = true\nIDWriteTextRenderer = true\nIDWritePixelSnapping = true\nIUnknown = true\n[typed_structs]\nPOINTL = true\n[implement]\nIDropTarget = true\nIDWriteTextRenderer = true\n",
   )
-  let wir = winmd_ir_wir(
-    winmd,
-    cfg.allowlist,
-    ifaces=cfg.interfaces,
-  )
+  let wir = winmd_ir_wir(winmd, cfg.allowlist, ifaces=cfg.interfaces)
   let ir = match UnitIr::from_hir_bytes(wir) {
     Ok(x) => x
     Err(e) => fail(e)
@@ -105,12 +107,26 @@ test "WIN-04: Win32 typed_structs, COM query/to_base/checked, and Win32 COM impl
   assert_true(mbt.contains("pub fn POINTL::from_buf"))
   assert_true(mbt.contains("pub fn POINTL::to_buf"))
   // COM ComInterface + IsComInterface impl + query + query_as/cast_as + to_base + checked
-  assert_true(mbt.contains("pub impl @Win32Runtime.ComInterface for IDropTarget"))
-  assert_true(mbt.contains("pub impl @Win32Runtime.IsComInterface for IDropTarget"))
+  assert_true(
+    mbt.contains("pub impl @Win32Runtime.ComInterface for IDropTarget"),
+  )
+  assert_true(
+    mbt.contains("pub impl @Win32Runtime.IsComInterface for IDropTarget"),
+  )
   assert_true(mbt.contains("pub fn IDropTarget::query"))
-  assert_true(mbt.contains("pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::query_as("))
-  assert_true(mbt.contains("pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::cast_as("))
-  assert_true(mbt.contains("pub fn IDWriteTextRenderer::to_id_write_pixel_snapping"))
+  assert_true(
+    mbt.contains(
+      "pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::query_as(",
+    ),
+  )
+  assert_true(
+    mbt.contains(
+      "pub fn[T : @Win32Runtime.IsComInterface] IDropTarget::cast_as(",
+    ),
+  )
+  assert_true(
+    mbt.contains("pub fn IDWriteTextRenderer::to_id_write_pixel_snapping"),
+  )
   assert_true(mbt.contains("_checked("))
   // Win32 COM [implement]
   assert_true(mbt.contains("pub(all) struct IDropTargetImpl"))

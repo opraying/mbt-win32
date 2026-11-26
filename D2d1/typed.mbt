@@ -129,7 +129,7 @@ pub fn D2d1RoundedRect::new(
   radius_x : Float,
   radius_y : Float,
 ) -> D2d1RoundedRect {
-  { rect, radius_x, radius_y }
+  { rect, radius_x, radius_y, }
 }
 
 ///|
@@ -150,7 +150,7 @@ pub fn D2d1RoundedRect::to_bytes(self : D2d1RoundedRect) -> Bytes {
 pub fn D2d1RectF::infinite() -> D2d1RectF {
   let flt_max = Float::reinterpret_from_uint(0x7F7FFFFFU)
   let neg_flt_max = Float::reinterpret_from_uint(0xFF7FFFFFU)
-  { left: neg_flt_max, top: neg_flt_max, right: flt_max, bottom: flt_max }
+  { left: neg_flt_max, top: neg_flt_max, right: flt_max, bottom: flt_max, }
 }
 
 ///|
@@ -173,15 +173,15 @@ pub struct D2d1LayerParameters {
 /// `mask_transform = identity`, `opacity = 1.0`, `opacity_brush = 0UL`,
 /// `layer_options = 0` (`D2D1_LAYER_OPTIONS_NONE`).
 pub fn D2d1LayerParameters::new(
-  content_bounds? : D2d1RectF = D2d1RectF::infinite(),
-  geometric_mask? : UInt64 = 0UL,
-  mask_antialias_mode? : Int32 = 0,
-  mask_transform? : (Float, Float, Float, Float, Float, Float) = (
+  content_bounds~ : D2d1RectF = D2d1RectF::infinite(),
+  geometric_mask~ : UInt64 = 0UL,
+  mask_antialias_mode~ : Int32 = 0,
+  mask_transform~ : (Float, Float, Float, Float, Float, Float) = (
     1.0, 0.0, 0.0, 1.0, 0.0, 0.0,
   ),
-  opacity? : Float = 1.0,
-  opacity_brush? : UInt64 = 0UL,
-  layer_options? : Int32 = 0,
+  opacity~ : Float = 1.0,
+  opacity_brush~ : UInt64 = 0UL,
+  layer_options~ : Int32 = 0,
 ) -> D2d1LayerParameters {
   {
     content_bounds,
@@ -256,7 +256,12 @@ pub fn create_factory(
   let opts = Bytes::make(SIZEOF_D2D1_FACTORY_OPTIONS, b'\x00')
   defer @Win32Runtime.keep_alive(opts)
   let out = Bytes::make(8, b'\x00')
-  let hr = d2d1_create_factory(factory_type, iid.to_bytes(), @Win32Runtime.bytes_ptr(opts), out)
+  let hr = d2d1_create_factory(
+    factory_type,
+    iid.to_bytes(),
+    @Win32Runtime.bytes_ptr(opts),
+    out,
+  )
   @Win32Runtime.check_hresult(hr)
   match @Win32Runtime.ComPtr::from_raw(@Win32Runtime.read_u64_le(out, 0)) {
     Some(p) => p
@@ -529,7 +534,7 @@ pub fn ID2D1DeviceContext::draw_text_layout_at(
   brush : ID2D1SolidColorBrush,
   options~ : Int32 = D2D1_DRAW_TEXT_OPTIONS_NONE,
 ) -> Unit {
-  let origin = D2D_POINT_2F::{ x, y }.to_bytes()
+  let origin = D2D_POINT_2F::{ x, y, }.to_bytes()
   defer @Win32Runtime.keep_alive(origin)
   defer @Win32Runtime.keep_alive_com(brush.as_com_ptr())
   self.draw_text_layout(origin, text_layout, brush.raw_ptr(), options)
@@ -587,25 +592,25 @@ pub fn D2d1Matrix3x2F::new(
   dx : Float,
   dy : Float,
 ) -> D2d1Matrix3x2F {
-  { m11, m12, m21, m22, dx, dy }
+  { m11, m12, m21, m22, dx, dy, }
 }
 
 ///|
 pub fn D2d1Matrix3x2F::identity() -> D2d1Matrix3x2F {
-  { m11: 1.0, m12: 0.0, m21: 0.0, m22: 1.0, dx: 0.0, dy: 0.0 }
+  { m11: 1.0, m12: 0.0, m21: 0.0, m22: 1.0, dx: 0.0, dy: 0.0, }
 }
 
 ///|
 pub fn D2d1Matrix3x2F::translation(x : Float, y : Float) -> D2d1Matrix3x2F {
-  { m11: 1.0, m12: 0.0, m21: 0.0, m22: 1.0, dx: x, dy: y }
+  { m11: 1.0, m12: 0.0, m21: 0.0, m22: 1.0, dx: x, dy: y, }
 }
 
 ///|
 pub fn D2d1Matrix3x2F::scale(
   sx : Float,
   sy : Float,
-  center_x? : Float = 0.0,
-  center_y? : Float = 0.0,
+  center_x~ : Float = 0.0,
+  center_y~ : Float = 0.0,
 ) -> D2d1Matrix3x2F {
   {
     m11: sx,
@@ -700,7 +705,7 @@ pub fn D2d1DrawTextOptions::without(
 }
 
 ///|
-pub impl BitOr for D2d1DrawTextOptions with lor(a, b) {
+pub impl BitOr for D2d1DrawTextOptions with fn lor(a, b) {
   D2d1DrawTextOptions(a.0 | b.0)
 }
 
@@ -708,7 +713,7 @@ pub impl BitOr for D2d1DrawTextOptions with lor(a, b) {
 pub extend D2d1DrawTextOptions with BitOr::{lor}
 
 ///|
-pub impl BitAnd for D2d1DrawTextOptions with land(a, b) {
+pub impl BitAnd for D2d1DrawTextOptions with fn land(a, b) {
   D2d1DrawTextOptions(a.0 & b.0)
 }
 
@@ -716,7 +721,7 @@ pub impl BitAnd for D2d1DrawTextOptions with land(a, b) {
 pub extend D2d1DrawTextOptions with BitAnd::{land}
 
 ///|
-pub impl BitXOr for D2d1DrawTextOptions with lxor(a, b) {
+pub impl BitXOr for D2d1DrawTextOptions with fn lxor(a, b) {
   D2d1DrawTextOptions(a.0 ^ b.0)
 }
 
@@ -794,7 +799,7 @@ pub fn D2d1BitmapOptions::without(
 }
 
 ///|
-pub impl BitOr for D2d1BitmapOptions with lor(a, b) {
+pub impl BitOr for D2d1BitmapOptions with fn lor(a, b) {
   D2d1BitmapOptions(a.0 | b.0)
 }
 
@@ -802,7 +807,7 @@ pub impl BitOr for D2d1BitmapOptions with lor(a, b) {
 pub extend D2d1BitmapOptions with BitOr::{lor}
 
 ///|
-pub impl BitAnd for D2d1BitmapOptions with land(a, b) {
+pub impl BitAnd for D2d1BitmapOptions with fn land(a, b) {
   D2d1BitmapOptions(a.0 & b.0)
 }
 
@@ -810,7 +815,7 @@ pub impl BitAnd for D2d1BitmapOptions with land(a, b) {
 pub extend D2d1BitmapOptions with BitAnd::{land}
 
 ///|
-pub impl BitXOr for D2d1BitmapOptions with lxor(a, b) {
+pub impl BitXOr for D2d1BitmapOptions with fn lxor(a, b) {
   D2d1BitmapOptions(a.0 ^ b.0)
 }
 
@@ -851,9 +856,7 @@ pub fn D2d1DeviceContextOptions::from_bits(
 }
 
 ///|
-pub fn D2d1DeviceContextOptions::bits(
-  self : D2d1DeviceContextOptions,
-) -> Int32 {
+pub fn D2d1DeviceContextOptions::bits(self : D2d1DeviceContextOptions) -> Int32 {
   self.0
 }
 
@@ -881,7 +884,7 @@ pub fn D2d1DeviceContextOptions::without(
 }
 
 ///|
-pub impl BitOr for D2d1DeviceContextOptions with lor(a, b) {
+pub impl BitOr for D2d1DeviceContextOptions with fn lor(a, b) {
   D2d1DeviceContextOptions(a.0 | b.0)
 }
 
@@ -889,7 +892,7 @@ pub impl BitOr for D2d1DeviceContextOptions with lor(a, b) {
 pub extend D2d1DeviceContextOptions with BitOr::{lor}
 
 ///|
-pub impl BitAnd for D2d1DeviceContextOptions with land(a, b) {
+pub impl BitAnd for D2d1DeviceContextOptions with fn land(a, b) {
   D2d1DeviceContextOptions(a.0 & b.0)
 }
 
@@ -897,7 +900,7 @@ pub impl BitAnd for D2d1DeviceContextOptions with land(a, b) {
 pub extend D2d1DeviceContextOptions with BitAnd::{land}
 
 ///|
-pub impl BitXOr for D2d1DeviceContextOptions with lxor(a, b) {
+pub impl BitXOr for D2d1DeviceContextOptions with fn lxor(a, b) {
   D2d1DeviceContextOptions(a.0 ^ b.0)
 }
 
@@ -935,26 +938,10 @@ fn d2d_bitmap_props_bgra8(dpi_x : Float, dpi_y : Float) -> Bytes {
   let props = FixedArray::make(SIZEOF_D2D1_BITMAP_PROPERTIES, b'\x00')
   let pf = OFF_D2D1_BITMAP_PROPERTIES_pixelFormat
   // DXGI_FORMAT_B8G8R8A8_UNORM = 87, D2D1_ALPHA_MODE_PREMULTIPLIED = 1
-  @Win32Runtime.write_u32_le(
-    props,
-    pf + OFF_D2D1_PIXEL_FORMAT_format,
-    87U,
-  )
-  @Win32Runtime.write_u32_le(
-    props,
-    pf + OFF_D2D1_PIXEL_FORMAT_alphaMode,
-    1U,
-  )
-  @Win32Runtime.write_f32_le(
-    props,
-    OFF_D2D1_BITMAP_PROPERTIES_dpiX,
-    dpi_x,
-  )
-  @Win32Runtime.write_f32_le(
-    props,
-    OFF_D2D1_BITMAP_PROPERTIES_dpiY,
-    dpi_y,
-  )
+  @Win32Runtime.write_u32_le(props, pf + OFF_D2D1_PIXEL_FORMAT_format, 87U)
+  @Win32Runtime.write_u32_le(props, pf + OFF_D2D1_PIXEL_FORMAT_alphaMode, 1U)
+  @Win32Runtime.write_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiX, dpi_x)
+  @Win32Runtime.write_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiY, dpi_y)
   Bytes::from_array(props)
 }
 
@@ -989,7 +976,7 @@ fn d2d_create_bitmap_bgra8_with(
     pixels.start_offset(),
   )
   create_fn(
-    D2D_SIZE_U::{ width, height },
+    D2D_SIZE_U::{ width, height, },
     src_ptr,
     pitch,
     @Win32Runtime.bytes_ptr(props),
@@ -1016,8 +1003,8 @@ pub fn ID2D1DeviceContext::draw_bitmap_rect(
   self : ID2D1DeviceContext,
   bitmap : ID2D1Bitmap,
   dst : D2d1RectF,
-  opacity? : Float = 1.0,
-  interpolation_mode? : Int32 = 1,
+  opacity~ : Float = 1.0,
+  interpolation_mode~ : Int32 = 1,
   src? : D2d1RectF,
 ) -> Unit {
   d2d_draw_bitmap_with(
@@ -1058,8 +1045,8 @@ pub fn ID2D1DeviceContext::create_bitmap_bgra8(
   height : UInt32,
   pixels : BytesView,
   stride? : UInt32,
-  dpi_x? : Float = 96.0,
-  dpi_y? : Float = 96.0,
+  dpi_x~ : Float = 96.0,
+  dpi_y~ : Float = 96.0,
 ) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
   d2d_create_bitmap_bgra8_with(
     fn(sz, p, pitch, props) raise @Win32Runtime.Win32Failure {
@@ -1094,8 +1081,8 @@ pub fn ID2D1HwndRenderTarget::draw_bitmap_rect(
   self : ID2D1HwndRenderTarget,
   bitmap : ID2D1Bitmap,
   dst : D2d1RectF,
-  opacity? : Float = 1.0,
-  interpolation_mode? : Int32 = 1,
+  opacity~ : Float = 1.0,
+  interpolation_mode~ : Int32 = 1,
   src? : D2d1RectF,
 ) -> Unit {
   d2d_draw_bitmap_with(
@@ -1136,8 +1123,8 @@ pub fn ID2D1HwndRenderTarget::create_bitmap_bgra8(
   height : UInt32,
   pixels : BytesView,
   stride? : UInt32,
-  dpi_x? : Float = 96.0,
-  dpi_y? : Float = 96.0,
+  dpi_x~ : Float = 96.0,
+  dpi_y~ : Float = 96.0,
 ) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
   d2d_create_bitmap_bgra8_with(
     fn(sz, p, pitch, props) raise @Win32Runtime.Win32Failure {

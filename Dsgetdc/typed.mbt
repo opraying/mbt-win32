@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Dsgetdc sys bindings.
 /// WIN32_ERROR (`0` = success); wide names via `wide_cstr_ptr`.
-
 #cfg(platform="windows")
 #deprecated("use `ds_deregister_dns_host_records`")
 pub fn deregister_dns_host_records_w(
@@ -28,6 +27,7 @@ pub fn deregister_dns_host_records_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_deregister_dns_host_records`")
 pub fn deregister_dns_host_records_w(
@@ -45,6 +45,7 @@ pub fn deregister_dns_host_records_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `ds_enumerate_domain_trusts`")
 pub fn enumerate_domain_trusts_w(
@@ -67,6 +68,7 @@ pub fn enumerate_domain_trusts_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_enumerate_domain_trusts`")
 pub fn enumerate_domain_trusts_w(
@@ -82,16 +84,19 @@ pub fn enumerate_domain_trusts_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_dc_close_w(get_dc_context_handle : UInt64) -> Unit {
   ds_get_dc_close_w(get_dc_context_handle)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_dc_close_w(get_dc_context_handle : UInt64) -> Unit {
   ignore(get_dc_context_handle)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `ds_get_dc_name`")
 pub fn get_dc_name_w(
@@ -120,6 +125,7 @@ pub fn get_dc_name_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_get_dc_name`")
 pub fn get_dc_name_w(
@@ -139,6 +145,7 @@ pub fn get_dc_name_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_dc_next_w(
   get_dc_context_handle : UInt64,
@@ -147,10 +154,7 @@ pub fn get_dc_next_w(
   dns_host_name : UInt64,
 ) -> Result[Unit, UInt32] {
   let st = ds_get_dc_next_w(
-    get_dc_context_handle,
-    sock_address_count,
-    sock_addresses,
-    dns_host_name,
+    get_dc_context_handle, sock_address_count, sock_addresses, dns_host_name,
   )
   if st == 0U {
     Ok(())
@@ -159,6 +163,7 @@ pub fn get_dc_next_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_dc_next_w(
   get_dc_context_handle : UInt64,
@@ -173,6 +178,7 @@ pub fn get_dc_next_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `ds_get_dc_open`")
 pub fn get_dc_open_w(
@@ -203,6 +209,7 @@ pub fn get_dc_open_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_get_dc_open`")
 pub fn get_dc_open_w(
@@ -224,6 +231,7 @@ pub fn get_dc_open_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `ds_get_dc_site_coverage`")
 pub fn get_dc_site_coverage_w(
@@ -244,6 +252,7 @@ pub fn get_dc_site_coverage_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_get_dc_site_coverage`")
 pub fn get_dc_site_coverage_w(
@@ -257,6 +266,7 @@ pub fn get_dc_site_coverage_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `ds_get_site_name`")
 pub fn get_site_name_w(
@@ -275,6 +285,7 @@ pub fn get_site_name_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_get_site_name`")
 pub fn get_site_name_w(
@@ -286,11 +297,14 @@ pub fn get_site_name_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `ds_validate_subnet_name`")
 pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {
   defer @Win32Runtime.keep_alive(subnet_name_w_z)
-  let st = ds_validate_subnet_name_w(@Win32Runtime.wide_cstr_ptr(subnet_name_w_z))
+  let st = ds_validate_subnet_name_w(
+    @Win32Runtime.wide_cstr_ptr(subnet_name_w_z),
+  )
   if st == 0U {
     Ok(())
   } else {
@@ -298,6 +312,7 @@ pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `ds_validate_subnet_name`")
 pub fn validate_subnet_name_w(subnet_name_w_z : Bytes) -> Result[Unit, UInt32] {

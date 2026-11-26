@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Schannel sys bindings.
 /// Schannel SSL helpers: HRESULT → `result_from_hresult`.
-
 #cfg(platform="windows")
 pub fn deserialize_certificate_store(
   serialized_certificate_store : Bytes,
@@ -9,14 +8,14 @@ pub fn deserialize_certificate_store(
 ) -> Result[Unit, Int32] {
   // Windows 10 1903+ (bound lazily): HRESULT_FROM_WIN32(ERROR_OLD_WIN_VERSION) below that.
   let hr = ssl_deserialize_certificate_store(
-    serialized_certificate_store,
-    pp_cert_context,
+    serialized_certificate_store, pp_cert_context,
   ) catch {
     _ => return Err(@Win32Runtime.hresult_from_win32(1150U))
   }
   @Win32Runtime.result_from_hresult(hr)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn deserialize_certificate_store(
   serialized_certificate_store : Bytes,
@@ -27,6 +26,7 @@ pub fn deserialize_certificate_store(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_extensions(
   client_hello : UInt64,
@@ -37,18 +37,15 @@ pub fn get_extensions(
   flags : Int32,
 ) -> Result[Unit, Int32] {
   let hr = ssl_get_extensions(
-    client_hello,
-    client_hello_byte_size,
-    generic_extensions,
-    generic_extensions_count,
-    bytes_to_read,
-    flags,
+    client_hello, client_hello_byte_size, generic_extensions, generic_extensions_count,
+    bytes_to_read, flags,
   ) catch {
     _ => return Err(@Win32Runtime.hresult_from_win32(1150U))
   }
   @Win32Runtime.result_from_hresult(hr)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_extensions(
   client_hello : UInt64,
@@ -67,6 +64,7 @@ pub fn get_extensions(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_server_identity(
   client_hello : UInt64,
@@ -77,15 +75,12 @@ pub fn get_server_identity(
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
     ssl_get_server_identity(
-      client_hello,
-      client_hello_size,
-      server_identity,
-      server_identity_size,
-      flags,
+      client_hello, client_hello_size, server_identity, server_identity_size, flags,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_server_identity(
   client_hello : UInt64,

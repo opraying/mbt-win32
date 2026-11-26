@@ -1,5 +1,7 @@
 import {
   "spike/pkg_a",
 }
+
 pkgtype(kind: "executable")
+
 supported_targets = "native"

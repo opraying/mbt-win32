@@ -27,6 +27,7 @@ pub fn null_ptr() -> UInt64 {
   0UL
 }
 
+///|
 #borrow(b)
 extern "C" fn win32_bytes_ptr(b : Bytes) -> UInt64 = "win32_bytes_ptr"
 
@@ -61,6 +62,7 @@ pub fn cstr_ptr(b : Bytes) -> UInt64 {
 pub fn wide_cstr_ptr(b : Bytes) -> UInt64 {
   win32_bytes_ptr(b)
 }
+
 ///|
 /// `wide_cstr_ptr` for an optional UTF-16 C string: `None` -> `NULL` (`0`).
 pub fn wide_cstr_ptr_opt(b : Bytes?) -> UInt64 {
@@ -69,6 +71,7 @@ pub fn wide_cstr_ptr_opt(b : Bytes?) -> UInt64 {
     None => 0UL
   }
 }
+
 ///|
 /// `bytes_ptr` for an optional caller buffer: `None` -> `NULL` (`0`).
 pub fn bytes_ptr_opt(b : Bytes?) -> UInt64 {

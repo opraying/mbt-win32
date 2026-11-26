@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Ws2tcpip sys bindings.
 /// status / Winsock (`0` = success) → `Result`.
-
 #cfg(platform="windows")
 pub fn try_get_addr_info_w(
   p_node_name : UInt64,
@@ -17,6 +16,7 @@ pub fn try_get_addr_info_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_get_addr_info_w(
   p_node_name : UInt64,
@@ -31,6 +31,7 @@ pub fn try_get_addr_info_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_get_name_info_w(
   p_sockaddr : Bytes,
@@ -41,7 +42,10 @@ pub fn try_get_name_info_w(
   service_buffer_size : UInt32,
   flags : Int32,
 ) -> Result[Unit, Int32] {
-  let st = get_name_info_w(p_sockaddr, sockaddr_length, p_node_buffer, node_buffer_size, p_service_buffer, service_buffer_size, flags)
+  let st = get_name_info_w(
+    p_sockaddr, sockaddr_length, p_node_buffer, node_buffer_size, p_service_buffer,
+    service_buffer_size, flags,
+  )
   if st == 0 {
     Ok(())
   } else {
@@ -49,6 +53,7 @@ pub fn try_get_name_info_w(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_get_name_info_w(
   p_sockaddr : Bytes,
@@ -69,8 +74,14 @@ pub fn try_get_name_info_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_inet_ntop_w(
+  family : Int32,
+  p_addr : UInt64,
+  p_string_buf : UInt64,
+  string_buf_size : UInt64,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   let p = inet_ntop_w(family, p_addr, p_string_buf, string_buf_size)
   if p == 0UL {
     Err(@Win32Runtime.get_last_error())
@@ -79,8 +90,14 @@ pub fn try_inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, s
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_inet_ntop_w(
+  family : Int32,
+  p_addr : UInt64,
+  p_string_buf : UInt64,
+  string_buf_size : UInt64,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(family)
   ignore(p_addr)
   ignore(p_string_buf)
@@ -88,8 +105,13 @@ pub fn try_inet_ntop_w(family : Int32, p_addr : UInt64, p_string_buf : UInt64, s
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_inet_pton_w(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Result[Unit, Int32] {
+pub fn try_inet_pton_w(
+  family : Int32,
+  psz_addr_string : UInt64,
+  p_addr_buf : UInt64,
+) -> Result[Unit, Int32] {
   let st = inet_pton_w_sys(family, psz_addr_string, p_addr_buf)
   if st == 1 {
     Ok(())
@@ -98,14 +120,20 @@ pub fn try_inet_pton_w(family : Int32, psz_addr_string : UInt64, p_addr_buf : UI
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_inet_pton_w(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Result[Unit, Int32] {
+pub fn try_inet_pton_w(
+  family : Int32,
+  psz_addr_string : UInt64,
+  p_addr_buf : UInt64,
+) -> Result[Unit, Int32] {
   ignore(family)
   ignore(psz_addr_string)
   ignore(p_addr_buf)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_getaddrinfo(
   p_node_name : UInt64,
@@ -121,6 +149,7 @@ pub fn try_getaddrinfo(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_getaddrinfo(
   p_node_name : UInt64,
@@ -135,8 +164,14 @@ pub fn try_getaddrinfo(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_inet_ntop(
+  family : Int32,
+  p_addr : UInt64,
+  p_string_buf : UInt64,
+  string_buf_size : UInt64,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   let p = inet_ntop(family, p_addr, p_string_buf, string_buf_size)
   if p == 0UL {
     Err(@Win32Runtime.get_last_error())
@@ -145,8 +180,14 @@ pub fn try_inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, str
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, string_buf_size : UInt64) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn try_inet_ntop(
+  family : Int32,
+  p_addr : UInt64,
+  p_string_buf : UInt64,
+  string_buf_size : UInt64,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(family)
   ignore(p_addr)
   ignore(p_string_buf)
@@ -154,8 +195,13 @@ pub fn try_inet_ntop(family : Int32, p_addr : UInt64, p_string_buf : UInt64, str
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_inet_pton(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Result[Unit, Int32] {
+pub fn try_inet_pton(
+  family : Int32,
+  psz_addr_string : UInt64,
+  p_addr_buf : UInt64,
+) -> Result[Unit, Int32] {
   let st = inet_pton_sys(family, psz_addr_string, p_addr_buf)
   if st == 1 {
     Ok(())
@@ -164,8 +210,13 @@ pub fn try_inet_pton(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_inet_pton(family : Int32, psz_addr_string : UInt64, p_addr_buf : UInt64) -> Result[Unit, Int32] {
+pub fn try_inet_pton(
+  family : Int32,
+  psz_addr_string : UInt64,
+  p_addr_buf : UInt64,
+) -> Result[Unit, Int32] {
   ignore(family)
   ignore(psz_addr_string)
   ignore(p_addr_buf)

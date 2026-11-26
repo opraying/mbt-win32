@@ -4,10 +4,7 @@ extern "C" fn win32_read_utf8_file(path : String) -> String = "win32_read_utf8_f
 
 ///|
 #borrow(path, contents)
-extern "C" fn win32_write_utf8_file(
-  path : String,
-  contents : String,
-) -> Int32 = "win32_write_utf8_file"
+extern "C" fn win32_write_utf8_file(path : String, contents : String) -> Int32 = "win32_write_utf8_file"
 
 ///|
 #borrow(path)
@@ -37,10 +34,10 @@ extern "C" fn win32_winmd_ir_json(
   enum_csv : String,
   iface_csv : String,
   layout_csv : String,
-  closure_depth : Int,
+  closure_depth : Int32,
   guid_csv : String,
   pkey_csv : String,
-  arch_mask : Int,
+  arch_mask : Int32,
 ) -> String = "win32_winmd_ir_json"
 
 ///|
@@ -53,10 +50,10 @@ extern "C" fn win32_winmd_ir_wir(
   enum_csv : String,
   iface_csv : String,
   layout_csv : String,
-  closure_depth : Int,
+  closure_depth : Int32,
   guid_csv : String,
   pkey_csv : String,
-  arch_mask : Int,
+  arch_mask : Int32,
 ) -> Bytes = "win32_winmd_ir_wir"
 
 ///|
@@ -90,7 +87,7 @@ pub fn gen_timing_enabled() -> Bool {
 
 ///|
 /// Elapsed microseconds since `t0` (clamped to non-negative Int).
-pub fn elapsed_us(t0 : Int64) -> Int {
+pub fn elapsed_us(t0 : Int64) -> Int32 {
   let d = win32_now_us() - t0
   if d < 0L {
     0
@@ -103,9 +100,9 @@ pub fn elapsed_us(t0 : Int64) -> Int {
 
 ///|
 /// Format microseconds as milliseconds with one decimal (`4.2`).
-pub fn fmt_ms(us : Int) -> String {
+pub fn fmt_ms(us : Int32) -> String {
   let whole = us / 1000
-  let frac = (us % 1000) / 100
+  let frac = us % 1000 / 100
   "\{whole}.\{frac}"
 }
 
@@ -146,14 +143,14 @@ fn allow_csv(allow : Array[String]) -> String {
 pub fn winmd_ir_json(
   path : String,
   allow : Array[String],
-  consts? : Array[String] = [],
-  enums? : Array[String] = [],
-  ifaces? : Array[String] = [],
-  layouts? : Array[String] = [],
-  closure_depth? : Int = 0,
-  guids? : Array[String] = [],
-  pkeys? : Array[String] = [],
-  arch? : Int = ARCH_DEFAULT,
+  consts~ : Array[String] = [],
+  enums~ : Array[String] = [],
+  ifaces~ : Array[String] = [],
+  layouts~ : Array[String] = [],
+  closure_depth~ : Int32 = 0,
+  guids~ : Array[String] = [],
+  pkeys~ : Array[String] = [],
+  arch~ : Int32 = ARCH_DEFAULT,
 ) -> String {
   win32_winmd_ir_json(
     path,
@@ -173,14 +170,14 @@ pub fn winmd_ir_json(
 pub fn winmd_ir_wir(
   path : String,
   allow : Array[String],
-  consts? : Array[String] = [],
-  enums? : Array[String] = [],
-  ifaces? : Array[String] = [],
-  layouts? : Array[String] = [],
-  closure_depth? : Int = 0,
-  guids? : Array[String] = [],
-  pkeys? : Array[String] = [],
-  arch? : Int = ARCH_DEFAULT,
+  consts~ : Array[String] = [],
+  enums~ : Array[String] = [],
+  ifaces~ : Array[String] = [],
+  layouts~ : Array[String] = [],
+  closure_depth~ : Int32 = 0,
+  guids~ : Array[String] = [],
+  pkeys~ : Array[String] = [],
+  arch~ : Int32 = ARCH_DEFAULT,
 ) -> Bytes {
   win32_winmd_ir_wir(
     path,
@@ -207,7 +204,10 @@ pub fn read_utf8_file(path : String) -> Result[String, String] {
 }
 
 ///|
-pub fn write_utf8_file(path : String, contents : String) -> Result[Unit, String] {
+pub fn write_utf8_file(
+  path : String,
+  contents : String,
+) -> Result[Unit, String] {
   let rc = win32_write_utf8_file(path, contents)
   if rc == 0 {
     Ok(())
@@ -222,7 +222,10 @@ pub fn mkdir_p(path : String) -> Unit {
 }
 
 ///|
-pub fn symlink_or_copy(link_path : String, target_rel : String) -> Result[Unit, String] {
+pub fn symlink_or_copy(
+  link_path : String,
+  target_rel : String,
+) -> Result[Unit, String] {
   let rc = win32_symlink_or_copy(link_path, target_rel)
   if rc == 0 {
     Ok(())

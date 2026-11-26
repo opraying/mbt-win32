@@ -37,34 +37,81 @@ fn normalize_type(ty : TypeIr) -> TypeIr {
   }
   let n = ty.name
   match n {
-    "PSTR" | "PCSTR" | "LPSTR" | "LPCSTR" | "PBYTE" | "LPBYTE" | "PUCHAR" | "PCHAR" =>
-      { kind: "ptr", name: n, inner: Some(ty_simple("u1")) }
+    "PSTR"
+    | "PCSTR"
+    | "LPSTR"
+    | "LPCSTR"
+    | "PBYTE"
+    | "LPBYTE"
+    | "PUCHAR"
+    | "PCHAR" => { kind: "ptr", name: n, inner: Some(ty_simple("u1")), }
     "PWSTR" | "PCWSTR" | "LPWSTR" | "LPCWSTR" | "BSTR" =>
-      { kind: "ptr", name: n, inner: Some(ty_simple("u2")) }
+      { kind: "ptr", name: n, inner: Some(ty_simple("u2")), }
     "PVOID" | "LPVOID" | "LPCVOID" | "PSID" | "PSECURITY_DESCRIPTOR" =>
-      { kind: "ptr", name: n, inner: Some(ty_simple("void")) }
+      { kind: "ptr", name: n, inner: Some(ty_simple("void")), }
     "PDWORD" | "LPDWORD" | "PUINT" | "PULONG" =>
-      { kind: "ptr", name: n, inner: Some(ty_simple("u4")) }
-    "PBOOL" | "LPBOOL" => { kind: "ptr", name: n, inner: Some(ty_simple("i4")) }
+      { kind: "ptr", name: n, inner: Some(ty_simple("u4")), }
+    "PBOOL" | "LPBOOL" =>
+      { kind: "ptr", name: n, inner: Some(ty_simple("i4")), }
     "PHANDLE" | "LPHANDLE" =>
-      { kind: "ptr", name: n, inner: Some(ty_simple("usize")) }
+      { kind: "ptr", name: n, inner: Some(ty_simple("usize")), }
     "BOOL" | "HRESULT" | "NTSTATUS" => ty_named("i4", n)
     "BOOLEAN" => ty_named("u1", n)
-    "DWORD" | "UINT" | "ULONG" | "WIN32_ERROR" | "ERROR_CODE" => ty_named("u4", n)
-    "DWORD64" | "ULONGLONG" | "ULONG_PTR" | "UINT_PTR" | "SIZE_T" | "DWORD_PTR" =>
-      ty_named("u8", n)
+    "DWORD" | "UINT" | "ULONG" | "WIN32_ERROR" | "ERROR_CODE" =>
+      ty_named("u4", n)
+    "DWORD64"
+    | "ULONGLONG"
+    | "ULONG_PTR"
+    | "UINT_PTR"
+    | "SIZE_T"
+    | "DWORD_PTR" => ty_named("u8", n)
     "WPARAM" => ty_named("usize", n)
     "LPARAM" | "LRESULT" | "LONG_PTR" | "INT_PTR" | "SSIZE_T" =>
       ty_named("isize", n)
-    "HANDLE" | "HMODULE" | "HINSTANCE" | "HWND" | "HGLOBAL" | "HLOCAL" | "FARPROC"
-    | "PROC" | "HKEY" | "HDC" | "HFONT" | "HICON" | "HBITMAP" | "HINTERNET"
-    | "SOCKET" | "HTHEME" | "SC_HANDLE" | "SERVICE_STATUS_HANDLE"
-    | "BCRYPT_ALG_HANDLE" | "BCRYPT_HASH_HANDLE" | "BCRYPT_KEY_HANDLE"
-    | "BCRYPT_SECRET_HANDLE" | "NCRYPT_HANDLE" | "NCRYPT_KEY_HANDLE"
-    | "NCRYPT_PROV_HANDLE" | "HCRYPTPROV" | "HCRYPTHASH" | "HCRYPTKEY" | "HPCON"
-    | "HMONITOR" | "HDESK" | "HWINSTA" | "HDWP" | "HIMAGELIST" | "HGLRC"
-    | "HACCEL" | "HKL" | "HRGN" | "HPALETTE" | "HBRUSH" | "HPEN" | "HRSRC"
-    | "HRAWINPUT" | "HSTRING" => ty_named("usize", n)
+    "HANDLE"
+    | "HMODULE"
+    | "HINSTANCE"
+    | "HWND"
+    | "HGLOBAL"
+    | "HLOCAL"
+    | "FARPROC"
+    | "PROC"
+    | "HKEY"
+    | "HDC"
+    | "HFONT"
+    | "HICON"
+    | "HBITMAP"
+    | "HINTERNET"
+    | "SOCKET"
+    | "HTHEME"
+    | "SC_HANDLE"
+    | "SERVICE_STATUS_HANDLE"
+    | "BCRYPT_ALG_HANDLE"
+    | "BCRYPT_HASH_HANDLE"
+    | "BCRYPT_KEY_HANDLE"
+    | "BCRYPT_SECRET_HANDLE"
+    | "NCRYPT_HANDLE"
+    | "NCRYPT_KEY_HANDLE"
+    | "NCRYPT_PROV_HANDLE"
+    | "HCRYPTPROV"
+    | "HCRYPTHASH"
+    | "HCRYPTKEY"
+    | "HPCON"
+    | "HMONITOR"
+    | "HDESK"
+    | "HWINSTA"
+    | "HDWP"
+    | "HIMAGELIST"
+    | "HGLRC"
+    | "HACCEL"
+    | "HKL"
+    | "HRGN"
+    | "HPALETTE"
+    | "HBRUSH"
+    | "HPEN"
+    | "HRSRC"
+    | "HRAWINPUT"
+    | "HSTRING" => ty_named("usize", n)
     _ => ty
   }
 }
@@ -133,7 +180,7 @@ fn byval_struct_note(name : String) -> String {
 ///|
 /// Integer register type for a by-value struct of `size` bytes, when MSVC
 /// x64 passes/returns it in one integer register (sizes 1/2/4/8).
-fn reg_struct_type(size : Int) -> String? {
+fn reg_struct_type(size : Int32) -> String? {
   match size {
     1 => Some("Byte")
     2 => Some("UInt16")
@@ -146,7 +193,10 @@ fn reg_struct_type(size : Int) -> String? {
 ///|
 /// Generic (not hand-mapped like `COORD`) by-value struct: `Some((name, size))`
 /// when `ty0` is a named valuetype whose x64 size is known.
-fn generic_byval_struct(ty0 : TypeIr, sizes : Map[String, Int]) -> (String, Int)? {
+fn generic_byval_struct(
+  ty0 : TypeIr,
+  sizes : Map[String, Int32],
+) -> (String, Int32)? {
   let ty = normalize_type(ty0)
   if ty.kind != "valuetype" || ty.name.is_empty() {
     return None
@@ -157,7 +207,12 @@ fn generic_byval_struct(ty0 : TypeIr, sizes : Map[String, Int]) -> (String, Int)
   match sizes.get(ty.name) {
     Some(sz) => if sz > 0 { Some((ty.name, sz)) } else { None }
     // `System.Guid` (winmd spelling of `GUID`) has no TypeDef row.
-    None => if ty.name == "Guid" || ty.name == "GUID" { Some((ty.name, 16)) } else { None }
+    None =>
+      if ty.name == "Guid" || ty.name == "GUID" {
+        Some((ty.name, 16))
+      } else {
+        None
+      }
   }
 }
 
@@ -257,7 +312,8 @@ fn byval_note(arg : String, ty0 : TypeIr) -> String {
   } else if ty.kind == "valuetype" && !ty.name.is_empty() {
     match map_byval_struct(ty.name) {
       Some(_) => "/// - `\{arg}`: \{byval_struct_note(ty.name)}\n"
-      None => "/// - `\{arg}`: `\{ty.name}` by-value (size unknown: Int32 fallback, do not rely on it)\n"
+      None =>
+        "/// - `\{arg}`: `\{ty.name}` by-value (size unknown: Int32 fallback, do not rely on it)\n"
     }
   } else {
     ""
@@ -275,14 +331,14 @@ pub struct RawPtrConfig {
 
 ///|
 pub fn RawPtrConfig::new(
-  params? : Map[String, Array[String]] = Map([]),
-  types? : Array[String] = [],
+  params~ : Map[String, Array[String]] = Map([]),
+  types~ : Array[String] = [],
 ) -> RawPtrConfig {
   let t : Map[String, Bool] = Map([])
   for n in types {
     t.set(n, true)
   }
-  { params, types: t }
+  { params, types: t, }
 }
 
 ///|
@@ -290,7 +346,11 @@ fn ptr_inner_struct_name(nt : TypeIr) -> String {
   match nt.inner {
     Some(inner) => {
       let inn = normalize_type(inner)
-      if inn.kind == "valuetype" { inn.name } else { "" }
+      if inn.kind == "valuetype" {
+        inn.name
+      } else {
+        ""
+      }
     }
     None => ""
   }
@@ -321,7 +381,11 @@ fn is_raw_ptr_param(
 fn raw_ptr_note(arg : String, nt : TypeIr) -> String {
   let sname = ptr_inner_struct_name(nt)
   let what = if sname.is_empty() {
-    if nt.name.is_empty() { "ptr" } else { "pointer typedef `\{nt.name}`" }
+    if nt.name.is_empty() {
+      "ptr"
+    } else {
+      "pointer typedef `\{nt.name}`"
+    }
   } else {
     "`*\{sname}`"
   }
@@ -343,8 +407,11 @@ pub fn raw_ptr_unknown(ir : UnitIr, raw : RawPtrConfig) -> Array[String] {
       None => out.push(mname)
       Some(m) =>
         for want in params {
-          let ok = m.params.iter().any(p => raw_param_matches(p, want) &&
-            normalize_type(p.ty).kind == "ptr")
+          let ok = m.params
+            .iter()
+            .any(p => {
+              raw_param_matches(p, want) && normalize_type(p.ty).kind == "ptr"
+            })
           if !ok {
             out.push("\{mname}.\{want}")
           }
@@ -382,7 +449,7 @@ priv struct MethodSig {
 ///|
 fn method_sig(
   m : MethodIr,
-  sizes : Map[String, Int],
+  sizes : Map[String, Int32],
   renames : Map[String, String],
   raw : RawPtrConfig,
 ) -> MethodSig {
@@ -398,7 +465,8 @@ fn method_sig(
   if is_mbt_keyword(fn_name) {
     fn_name = fn_name + "_"
   }
-  let mut notes = "///|\n/// Win32 API `\{m.name}` (`\{m.dll}`).\n" + doc_line(win32_summary(m.name))
+  let mut notes = "///|\n/// Win32 API `\{m.name}` (`\{m.dll}`).\n" +
+    doc_line(win32_summary(m.name))
   let mut borrow_args = ""
   let seen_params : Map[String, Bool] = Map([])
   // By-value struct return (MSVC x64): sizes 1/2/4/8 come back in RAX; any
@@ -484,7 +552,7 @@ fn method_sig(
     params.push((arg, ty))
     i = i + 1
   }
-  { fn_name, notes, borrow_args, params, ret }
+  { fn_name, notes, borrow_args, params, ret, }
 }
 
 ///|
@@ -499,12 +567,12 @@ pub fn nogil_symbol(group : String, name : String) -> String {
 /// GIL-releasing C trampoline (`nogil_symbol`) instead of the DLL export.
 fn emit_method(
   m : MethodIr,
-  sizes? : Map[String, Int] = Map([]),
-  renames? : Map[String, String] = Map([]),
-  nogil_group? : String = "",
-  raw? : RawPtrConfig = RawPtrConfig::new(),
-  doc_url? : String = "",
-  since? : String = "",
+  sizes~ : Map[String, Int32] = Map([]),
+  renames~ : Map[String, String] = Map([]),
+  nogil_group~ : String = "",
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
+  doc_url~ : String = "",
+  since~ : String = "",
 ) -> String {
   let sig = method_sig(m, sizes, renames, raw)
   let mut params_s = ""
@@ -544,9 +612,9 @@ pub fn lazy_symbol(group : String, name : String) -> String {
 /// or winmd `[SupportedOSPlatform]`; build 0 = before Windows 10.
 pub fn method_since(
   ir : UnitIr,
-  overrides : Map[String, Int],
+  overrides : Map[String, Int32],
   name : String,
-) -> (Int, String)? {
+) -> (Int32, String)? {
   match overrides.get(name) {
     Some(b) => Some((b, "\{windows_release_name(b)} (build \{b}; `[since]`)"))
     None =>
@@ -561,8 +629,8 @@ pub fn method_since(
 /// APIs of `ir` newer than `min_build` (sorted): bound lazily.
 pub fn lazy_methods(
   ir : UnitIr,
-  min_build : Int,
-  overrides : Map[String, Int],
+  min_build : Int32,
+  overrides : Map[String, Int32],
 ) -> Array[String] {
   let out : Array[String] = []
   if min_build <= 0 {
@@ -586,14 +654,14 @@ pub fn lazy_methods(
 fn emit_lazy_method(
   m : MethodIr,
   group : String,
-  build : Int,
+  build : Int32,
   since : String,
-  min_build : Int,
-  sizes? : Map[String, Int] = Map([]),
-  renames? : Map[String, String] = Map([]),
-  raw? : RawPtrConfig = RawPtrConfig::new(),
-  doc_url? : String = "",
-  nogil? : Bool = false,
+  min_build : Int32,
+  sizes~ : Map[String, Int32] = Map([]),
+  renames~ : Map[String, String] = Map([]),
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
+  doc_url~ : String = "",
+  nogil~ : Bool = false,
 ) -> String {
   let sig = method_sig(m, sizes, renames, raw)
   let mut params_s = ""
@@ -665,10 +733,10 @@ pub fn emit_lazy_c(
   ir : UnitIr,
   group : String,
   deferred : Array[String],
-  builds : Map[String, Int],
-  renames? : Map[String, String] = Map([]),
-  raw? : RawPtrConfig = RawPtrConfig::new(),
-  nogil? : Array[String] = [],
+  builds : Map[String, Int32],
+  renames~ : Map[String, String] = Map([]),
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
+  nogil~ : Array[String] = [],
 ) -> String {
   let want : Map[String, Bool] = Map([])
   for n in deferred {
@@ -788,8 +856,8 @@ pub fn emit_nogil_c(
   ir : UnitIr,
   group : String,
   nogil : Array[String],
-  renames? : Map[String, String] = Map([]),
-  raw? : RawPtrConfig = RawPtrConfig::new(),
+  renames~ : Map[String, String] = Map([]),
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
 ) -> String {
   let want : Map[String, Bool] = Map([])
   for n in nogil {
@@ -799,7 +867,9 @@ pub fn emit_nogil_c(
   buf.write_string(
     "// Generated by Win32Tools. Do not edit.\n// [nogil] GIL-releasing trampolines for opraying/win32/\{group} (see Win32Tools/TRANSLATOR.md).\n",
   )
-  buf.write_string("#include <moonbit.h>\n#include <stdint.h>\n\n#ifdef _WIN32\n")
+  buf.write_string(
+    "#include <moonbit.h>\n#include <stdint.h>\n\n#ifdef _WIN32\n",
+  )
   buf.write_string(
     "// Win32Runtime/runtime.c\nint32_t win32_gil_release(void);\nvoid win32_gil_restore(int32_t token);\n",
   )
@@ -921,7 +991,10 @@ fn emit_const_decl(c : ConstIr) -> String? {
     "u64" => Some("\{doc}pub const \{cname} : UInt64 = \{c.value}UL\n")
     "f32" => Some("\{doc}pub const \{cname} : Float = (\{c.value} : Float)\n")
     "f64" => Some("\{doc}pub const \{cname} : Double = \{c.value}\n")
-    "str" => Some("\{doc}pub const \{cname} : String = \"\{escape_mbt_str(c.value)}\"\n")
+    "str" =>
+      Some(
+        "\{doc}pub const \{cname} : String = \"\{escape_mbt_str(c.value)}\"\n",
+      )
     _ => None
   }
 }
@@ -945,7 +1018,7 @@ fn sorted_consts(xs : Array[ConstIr]) -> Array[ConstIr] {
 }
 
 ///|
-fn offset_cmp(a : FieldOffsetIr, b : FieldOffsetIr) -> Int {
+fn offset_cmp(a : FieldOffsetIr, b : FieldOffsetIr) -> Int32 {
   let sc = a.struct_name.lexical_compare(b.struct_name)
   if sc != 0 {
     return sc
@@ -981,17 +1054,17 @@ fn sorted_offsets(xs : Array[FieldOffsetIr]) -> Array[FieldOffsetIr] {
 pub fn emit_mbt(
   ir : UnitIr,
   group : String,
-  explicit_sizes? : Map[String, Int] = Map([]),
-  renames? : Map[String, String] = Map([]),
-  nogil? : Array[String] = [],
-  raw? : RawPtrConfig = RawPtrConfig::new(),
-  layouts? : Array[String] = [],
-  offset_scope? : Bool = false,
-  typed? : Map[String, String] = Map([]),
-  min_build? : Int = 0,
-  since? : Map[String, Int] = Map([]),
-  typed_structs? : Array[String] = [],
-  implement? : Array[String] = [],
+  explicit_sizes~ : Map[String, Int32] = Map([]),
+  renames~ : Map[String, String] = Map([]),
+  nogil~ : Array[String] = [],
+  raw~ : RawPtrConfig = RawPtrConfig::new(),
+  layouts~ : Array[String] = [],
+  offset_scope~ : Bool = false,
+  typed~ : Map[String, String] = Map([]),
+  min_build~ : Int32 = 0,
+  since~ : Map[String, Int32] = Map([]),
+  typed_structs~ : Array[String] = [],
+  implement~ : Array[String] = [],
 ) -> String {
   let renames = typed_renames(ir, typed, renames)
   let nogil_set : Map[String, Bool] = Map([])
@@ -1050,7 +1123,8 @@ pub fn emit_mbt(
   let scoped_offsets : Array[FieldOffsetIr] = []
   let seen_offsets : Map[String, Bool] = Map([])
   for off in sorted_offsets(ir.struct_offsets) {
-    if referenced.contains(off.struct_name) || explicit_sizes.contains(off.struct_name) {
+    if referenced.contains(off.struct_name) ||
+      explicit_sizes.contains(off.struct_name) {
       let key = "\{off.struct_name}_\{off.field_name}"
       if !seen_offsets.contains(key) {
         seen_offsets.set(key, true)
@@ -1059,24 +1133,22 @@ pub fn emit_mbt(
     }
   }
   for off in scoped_offsets {
-    out = out + "///|\n/// `offsetof(\{off.struct_name}, \{off.field_name})` (x64 bytes).\n"
+    out = out +
+      "///|\n/// `offsetof(\{off.struct_name}, \{off.field_name})` (x64 bytes).\n"
     out = out +
       "pub const OFF_\{off.struct_name}_\{off.field_name} : Int = \{off.offset}\n"
   }
   if scoped_offsets.length() > 0 {
     out = out + "\n"
   }
-  out = out + emit_array_and_bitfield_consts(ir, referenced, explicit_sizes, seen_offsets)
+  out = out +
+    emit_array_and_bitfield_consts(ir, referenced, explicit_sizes, seen_offsets)
   let iface_names : Map[String, Bool] = Map([])
   for iface in ir.interfaces {
     iface_names.set(iface.name, true)
   }
   let (typed_structs_code, emitted_structs) = emit_win32_typed_structs(
-    ir,
-    typed_structs,
-    referenced,
-    explicit_sizes,
-    iface_names,
+    ir, typed_structs, referenced, explicit_sizes, iface_names,
   )
   out = out + typed_structs_code
   // Emit allowlisted constants & enum values (sorted lexically, deduplicated).
@@ -1209,7 +1281,7 @@ fn sorted_interfaces(xs : Array[InterfaceIr]) -> Array[InterfaceIr] {
 }
 
 ///|
-fn hex_digits(v : UInt32, width : Int, upper : Bool) -> String {
+fn hex_digits(v : UInt32, width : Int32, upper : Bool) -> String {
   let alphabet = if upper { "0123456789ABCDEF" } else { "0123456789abcdef" }
   let chars = alphabet.to_array()
   let mut out = ""
@@ -1232,7 +1304,11 @@ fn format_guid_uuid(g : GuidIr) -> String {
   let mut d4b = ""
   let mut i = 0
   while i < 8 {
-    let b = if i < g.data4.length() { g.data4[i].to_int().reinterpret_as_uint() } else { 0U }
+    let b = if i < g.data4.length() {
+      g.data4[i].to_int().reinterpret_as_uint()
+    } else {
+      0U
+    }
     let s = hex_digits(b, 2, false)
     if i < 2 {
       d4a = d4a + s
@@ -1337,10 +1413,10 @@ priv enum ComArg {
   /// Plain register/stack value: the `UInt64` expression to pass.
   Val(String)
   /// By-value struct of size 1/2/4/8 given as `Bytes`: integer register bits.
-  RegStruct(String, Int)
+  RegStruct(String, Int32)
   /// By-value struct of any other size given as `Bytes`: pointer to a fresh
   /// caller copy (`copy` local name, size).
-  CopyStruct(String, String, Int)
+  CopyStruct(String, String, Int32)
 }
 
 ///|
@@ -1348,7 +1424,7 @@ fn emit_com_method(
   iface_name : String,
   m : ComMethodIr,
   seen_names : Map[String, Bool],
-  sizes? : Map[String, Int] = Map([]),
+  sizes~ : Map[String, Int32] = Map([]),
 ) -> String {
   if m.slot == 2 && m.name == "Release" {
     return "// vtable[2]: Release -> see \{iface_name}::release()\n"
@@ -1357,7 +1433,7 @@ fn emit_com_method(
   // By-value struct return: MSVC C++ member functions always return a
   // user-defined type through a hidden pointer passed right after `this`
   // (RAX = that pointer), whatever its size.
-  let ret_struct : (String, Int)? = {
+  let ret_struct : (String, Int32)? = {
     let rt = normalize_type(m.ret)
     if rt.kind == "valuetype" && !rt.name.is_empty() {
       match sizes.get(rt.name) {
@@ -1474,14 +1550,16 @@ fn emit_com_method(
   let pre : Array[String] = []
   let post : Array[String] = []
   match ret_struct {
-    Some((_, sz)) => pre.push("let struct_ret = @Win32Runtime.struct_alloc(\{sz})")
+    Some((_, sz)) =>
+      pre.push("let struct_ret = @Win32Runtime.struct_alloc(\{sz})")
     None => ()
   }
   let arg_exprs : Array[String] = []
   for ca in call_args {
     match ca {
       Val(s) => arg_exprs.push(s)
-      RegStruct(a, sz) => arg_exprs.push("@Win32Runtime.struct_arg(\{a}, \{sz})")
+      RegStruct(a, sz) =>
+        arg_exprs.push("@Win32Runtime.struct_arg(\{a}, \{sz})")
       CopyStruct(a, copy, sz) => {
         pre.push("let \{copy} = @Win32Runtime.struct_copy(\{a}, \{sz})")
         post.push("@Win32Runtime.keep_alive(\{copy})")
@@ -1548,7 +1626,11 @@ fn emit_com_method(
     let lines : Array[String] = pre.copy()
     let tail = if ret_wrap == "unit" || ret_wrap == "struct" {
       lines.push(wrap(call_s))
-      if ret_wrap == "struct" { Some("struct_ret") } else { None }
+      if ret_wrap == "struct" {
+        Some("struct_ret")
+      } else {
+        None
+      }
     } else {
       lines.push("let result = \{wrap(call_s)}")
       Some("result")
@@ -1567,17 +1649,18 @@ fn emit_com_method(
     doc = doc + d
   }
   let (msum, mlink) = win32_doc("\{iface_name}.\{m.name}")
-  let mdocs = doc_line(msum) + (if mlink.is_empty() { "" } else { "/// Docs: <\{mlink}>\n" })
+  let mdocs = doc_line(msum) +
+    (if mlink.is_empty() { "" } else { "/// Docs: <\{mlink}>\n" })
   "///|\n/// vtable[\{m.slot}]: `\{iface_name}::\{m.name}`\n\{mdocs}\{doc}pub fn \{iface_name}::\{fn_name}(\{sig_params}) -> \{ret_ty} {\n  \{body}\n}\n"
 }
 
 ///|
 fn emit_interface(
   iface : InterfaceIr,
-  sizes? : Map[String, Int] = Map([]),
-  doc_url? : String = "",
-  iface_names? : Map[String, Bool] = Map([]),
-  emitted_structs? : Map[String, Int] = Map([]),
+  sizes~ : Map[String, Int32] = Map([]),
+  doc_url~ : String = "",
+  iface_names~ : Map[String, Bool] = Map([]),
+  emitted_structs~ : Map[String, Int32] = Map([]),
 ) -> String {
   let mut out = ""
   let snake = to_snake(iface.name)
@@ -1585,8 +1668,10 @@ fn emit_interface(
     Some(g) => {
       let uuid = format_guid_uuid(g)
       let d1 = "0x" + hex_digits(g.data1, 8, true) + "U"
-      let d2 = "0x" + hex_digits(g.data2.to_int().reinterpret_as_uint(), 4, true)
-      let d3 = "0x" + hex_digits(g.data3.to_int().reinterpret_as_uint(), 4, true)
+      let d2 = "0x" +
+        hex_digits(g.data2.to_int().reinterpret_as_uint(), 4, true)
+      let d3 = "0x" +
+        hex_digits(g.data3.to_int().reinterpret_as_uint(), 4, true)
       out = out + "///|\n"
       out = out + "/// `IID_\{iface.name}` = `{\{uuid}}`.\n"
       out = out + "pub fn iid_\{snake}() -> @Win32Runtime.Guid {\n"
@@ -1615,19 +1700,24 @@ fn emit_interface(
     " (inherits `\{iface.base}`)"
   }
   out = out + "///|\n"
-  out = out + "/// COM interface `\{iface.name}`\{inherits}.\n" + doc_line(win32_summary(iface.name))
+  out = out +
+    "/// COM interface `\{iface.name}`\{inherits}.\n" +
+    doc_line(win32_summary(iface.name))
   if !doc_url.is_empty() {
     out = out + "/// Docs: <\{doc_url}>\n"
   }
   out = out + "pub struct \{iface.name}(@Win32Runtime.ComPtr)\n\n"
   out = out + "///|\n"
-  out = out + "/// Adopt an owned `ComPtr` that already is a `\{iface.name}` (no QueryInterface).\n"
-  out = out + "pub fn \{iface.name}::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> \{iface.name} {\n"
+  out = out +
+    "/// Adopt an owned `ComPtr` that already is a `\{iface.name}` (no QueryInterface).\n"
+  out = out +
+    "pub fn \{iface.name}::from_com_ptr(ptr : @Win32Runtime.ComPtr) -> \{iface.name} {\n"
   out = out + "  \{iface.name}(ptr)\n"
   out = out + "}\n\n"
   out = out + "///|\n"
   out = out + "/// Adopt a raw `+1` interface pointer (`None` for NULL).\n"
-  out = out + "pub fn \{iface.name}::from_raw(raw : UInt64) -> \{iface.name}? {\n"
+  out = out +
+    "pub fn \{iface.name}::from_raw(raw : UInt64) -> \{iface.name}? {\n"
   out = out + "  match @Win32Runtime.ComPtr::from_raw(raw) {\n"
   out = out + "    Some(ptr) => Some(\{iface.name}(ptr))\n"
   out = out + "    None => None\n"
@@ -1635,17 +1725,22 @@ fn emit_interface(
   out = out + "}\n\n"
   out = out + "///|\n"
   out = out + "/// The underlying `ComPtr` (still owned by `self`).\n"
-  out = out + "pub fn \{iface.name}::as_com_ptr(self : \{iface.name}) -> @Win32Runtime.ComPtr {\n"
+  out = out +
+    "pub fn \{iface.name}::as_com_ptr(self : \{iface.name}) -> @Win32Runtime.ComPtr {\n"
   out = out + "  self.0\n"
   out = out + "}\n\n"
   out = out + "///|\n"
-  out = out + "/// Raw interface address (`0` once released); keep `self` alive while it is used.\n"
-  out = out + "pub fn \{iface.name}::raw_ptr(self : \{iface.name}) -> UInt64 {\n"
+  out = out +
+    "/// Raw interface address (`0` once released); keep `self` alive while it is used.\n"
+  out = out +
+    "pub fn \{iface.name}::raw_ptr(self : \{iface.name}) -> UInt64 {\n"
   out = out + "  self.0.raw()\n"
   out = out + "}\n\n"
   out = out + "///|\n"
-  out = out + "/// `IUnknown::Release` (idempotent; returns the new reference count).\n"
-  out = out + "pub fn \{iface.name}::release(self : \{iface.name}) -> UInt32 {\n"
+  out = out +
+    "/// `IUnknown::Release` (idempotent; returns the new reference count).\n"
+  out = out +
+    "pub fn \{iface.name}::release(self : \{iface.name}) -> UInt32 {\n"
   out = out + "  self.0.release()\n"
   out = out + "}\n"
   let seen_names : Map[String, Bool] = Map([
@@ -1663,32 +1758,51 @@ fn emit_interface(
     seen_names.set("iid", true)
     seen_names.set("query", true)
     out = out + "\n///|\n/// IID of `\{iface.name}`.\n"
-    out = out + "pub fn \{iface.name}::iid() -> @Win32Runtime.Guid {\n  iid_\{snake}()\n}\n"
+    out = out +
+      "pub fn \{iface.name}::iid() -> @Win32Runtime.Guid {\n  iid_\{snake}()\n}\n"
     out = out + "\n///|\n/// `QueryInterface` `obj` for `\{iface.name}`.\n"
-    out = out + "pub fn \{iface.name}::query(obj : @Win32Runtime.ComPtr) -> \{iface.name} raise @Win32Runtime.Win32Failure {\n  \{iface.name}(obj.query_interface(\{iface.name}::iid()))\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_iid(_) {\n  \{iface.name}::iid()\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_from_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
-    out = out + "\n///|\n#deprecated(\"use \{iface.name}::iid / \{iface.name}::from_com_ptr\")\npub extend \{iface.name} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with iid() {\n  \{iface.name}::iid()\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with from_com_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
-    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
+    out = out +
+      "pub fn \{iface.name}::query(obj : @Win32Runtime.ComPtr) -> \{iface.name} raise @Win32Runtime.Win32Failure {\n  \{iface.name}(obj.query_interface(\{iface.name}::iid()))\n}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_iid(_) {\n  \{iface.name}::iid()\n}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.ComInterface for \{iface.name} with com_from_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
+    out = out +
+      "\n///|\n#deprecated(\"use \{iface.name}::iid / \{iface.name}::from_com_ptr\")\npub extend \{iface.name} with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with iid() {\n  \{iface.name}::iid()\n}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with from_com_ptr(p) {\n  \{iface.name}::from_com_ptr(p)\n}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.IsComInterface for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
   } else {
-    out = out + "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
+    out = out +
+      "\n///|\npub impl @Win32Runtime.AsComPtr for \{iface.name} with as_com_ptr(self) {\n  self.0\n}\n"
   }
   out = out + "\n///|\n/// `IUnknown::QueryInterface` for an arbitrary IID.\n"
-  out = out + "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.0.query_interface(iid)\n}\n"
-  out = out + "\n///|\n/// Query this COM object for another typed COM interface `T`.\n"
-  out = out + "pub fn[T : @Win32Runtime.ComInterface] \{iface.name}::cast(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.0.query_as()\n}\n"
-  out = out + "\n///|\n/// Query this COM object for another typed COM interface `T : IsComInterface`.\n"
-  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::query_as(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.0.query_interface_as()\n}\n"
-  out = out + "\n///|\n/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.\n"
-  out = out + "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::cast_as(self : \{iface.name}) -> T? {\n  try Some(self.0.query_interface_as()) catch {\n    _ => None\n  }\n}\n"
+  out = out +
+    "pub fn \{iface.name}::query_interface(self : \{iface.name}, iid : @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {\n  self.0.query_interface(iid)\n}\n"
+  out = out +
+    "\n///|\n/// Query this COM object for another typed COM interface `T`.\n"
+  out = out +
+    "pub fn[T : @Win32Runtime.ComInterface] \{iface.name}::cast(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.0.query_as()\n}\n"
+  out = out +
+    "\n///|\n/// Query this COM object for another typed COM interface `T : IsComInterface`.\n"
+  out = out +
+    "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::query_as(self : \{iface.name}) -> T raise @Win32Runtime.Win32Failure {\n  self.0.query_interface_as()\n}\n"
+  out = out +
+    "\n///|\n/// Try querying this COM object for `T : IsComInterface`; returns `None` if unsupported.\n"
+  out = out +
+    "pub fn[T : @Win32Runtime.IsComInterface] \{iface.name}::cast_as(self : \{iface.name}) -> T? {\n  try Some(self.0.query_interface_as()) catch {\n    _ => None\n  }\n}\n"
   if !iface.base.is_empty() && iface_names.contains(iface.base) {
     let base_fn = "to_" + to_snake(iface.base)
     seen_names.set(base_fn, true)
-    out = out + "\n///|\n/// Upcast `\{iface.name}` to its base interface `\{iface.base}` (increments refcount).\n"
-    out = out + "pub fn \{iface.name}::\{base_fn}(self : \{iface.name}) -> \{iface.base} {\n  \{iface.base}::from_com_ptr(self.0.clone())\n}\n"
+    out = out +
+      "\n///|\n/// Upcast `\{iface.name}` to its base interface `\{iface.base}` (increments refcount).\n"
+    out = out +
+      "pub fn \{iface.name}::\{base_fn}(self : \{iface.name}) -> \{iface.base} {\n  \{iface.base}::from_com_ptr(self.0.clone())\n}\n"
   }
   for m in iface.methods {
     let before_names = seen_names.keys().collect()
@@ -1786,7 +1900,11 @@ fn sort_strings(xs : Array[String]) -> Array[String] {
 }
 
 ///|
-pub fn emit_link_json(ir : UnitIr, pkg_name : String, libs : Array[String]) -> String {
+pub fn emit_link_json(
+  ir : UnitIr,
+  pkg_name : String,
+  libs : Array[String],
+) -> String {
   let seen_dlls : Map[String, Bool] = Map([])
   let dll_list : Array[String] = []
   let seen_libs : Map[String, Bool] = Map([])

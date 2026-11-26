@@ -14,7 +14,7 @@
 ///|
 /// Pack the first `size` (≤ 8) bytes of `b` little-endian into register bits.
 /// Missing bytes (when `b` is shorter than `size`) read as zero.
-pub fn struct_arg(b : Bytes, size : Int) -> UInt64 {
+pub fn struct_arg(b : Bytes, size : Int32) -> UInt64 {
   let n = if size > 8 { 8 } else { size }
   let mut v = 0UL
   let mut i = 0
@@ -29,7 +29,7 @@ pub fn struct_arg(b : Bytes, size : Int) -> UInt64 {
 
 ///|
 /// `struct_arg` over a `FixedArray[Byte]` scratch buffer (no `Bytes` copy).
-pub fn struct_arg_fixed(b : FixedArray[Byte], size : Int) -> UInt64 {
+pub fn struct_arg_fixed(b : FixedArray[Byte], size : Int32) -> UInt64 {
   let n = if size > 8 { 8 } else { size }
   let mut v = 0UL
   for i in 0..<n {
@@ -42,7 +42,7 @@ pub fn struct_arg_fixed(b : FixedArray[Byte], size : Int) -> UInt64 {
 
 ///|
 /// Unpack `size` (≤ 8) little-endian bytes of a returned register into `Bytes`.
-pub fn struct_from_bits(bits : UInt64, size : Int) -> Bytes {
+pub fn struct_from_bits(bits : UInt64, size : Int32) -> Bytes {
   let n = if size > 8 { 8 } else if size < 0 { 0 } else { size }
   let buf = FixedArray::make(n, b'\x00')
   let mut i = 0
@@ -56,7 +56,7 @@ pub fn struct_from_bits(bits : UInt64, size : Int) -> Bytes {
 ///|
 /// Fresh zero-padded (or truncated) `size`-byte copy of `b`: the caller copy
 /// a by-value struct argument larger than 8 bytes is passed through.
-pub fn struct_copy(b : Bytes, size : Int) -> Bytes {
+pub fn struct_copy(b : Bytes, size : Int32) -> Bytes {
   let n = if size < 0 { 0 } else { size }
   let buf = FixedArray::make(n, b'\x00')
   let mut i = 0
@@ -69,41 +69,42 @@ pub fn struct_copy(b : Bytes, size : Int) -> Bytes {
 
 ///|
 /// Zeroed `size`-byte buffer for a hidden struct return pointer.
-pub fn struct_alloc(size : Int) -> Bytes {
+pub fn struct_alloc(size : Int32) -> Bytes {
   Bytes::make(if size < 0 { 0 } else { size }, b'\x00')
 }
 
 ///|
 /// Read a little-endian `FLOAT` (e.g. a `D2D1_SIZE_F` field).
-pub fn read_f32_le(b : Bytes, off : Int) -> Float {
+pub fn read_f32_le(b : Bytes, off : Int32) -> Float {
   Float::reinterpret_from_uint(read_u32_le(b, off))
 }
 
 ///|
 /// Read a little-endian `DOUBLE`.
-pub fn read_f64_le(b : Bytes, off : Int) -> Double {
+pub fn read_f64_le(b : Bytes, off : Int32) -> Double {
   read_u64_le(b, off).reinterpret_as_double()
 }
 
 ///|
 /// Write a little-endian `FLOAT`.
-pub fn write_f32_le(buf : FixedArray[Byte], off : Int, v : Float) -> Unit {
+pub fn write_f32_le(buf : FixedArray[Byte], off : Int32, v : Float) -> Unit {
   write_u32_le(buf, off, v.reinterpret_as_uint())
 }
 
 ///|
 /// Write a little-endian `DOUBLE`.
-pub fn write_f64_le(buf : FixedArray[Byte], off : Int, v : Double) -> Unit {
+pub fn write_f64_le(buf : FixedArray[Byte], off : Int32, v : Double) -> Unit {
   write_u64_le(buf, off, v.reinterpret_as_uint64())
 }
+
 ///|
 /// `read_f32_le` over a `FixedArray[Byte]` scratch buffer (no `Bytes` copy).
-pub fn read_f32_le_fixed(b : FixedArray[Byte], off : Int) -> Float {
+pub fn read_f32_le_fixed(b : FixedArray[Byte], off : Int32) -> Float {
   Float::reinterpret_from_uint(read_u32_le_fixed(b, off))
 }
 
 ///|
 /// `read_f64_le` over a `FixedArray[Byte]` scratch buffer (no `Bytes` copy).
-pub fn read_f64_le_fixed(b : FixedArray[Byte], off : Int) -> Double {
+pub fn read_f64_le_fixed(b : FixedArray[Byte], off : Int32) -> Double {
   read_u64_le_fixed(b, off).reinterpret_as_double()
 }

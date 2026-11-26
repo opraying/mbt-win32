@@ -10,7 +10,7 @@ pub const WIN32_DOCS_PATH : String = "_cache/win32-docs.tsv"
 pub const WINRT_DOCS_PATH : String = "_cache/winrt-docs.tsv"
 
 ///|
-let docs_enabled : Ref[Bool] = { val: false }
+let docs_enabled : Ref[Bool] = { val: false, }
 
 ///|
 /// Turn docs lookups on (main, `generate`).
@@ -99,7 +99,11 @@ pub fn winrt_class_of_iface(name : String) -> String {
 /// Summary of WinRT member `mname` (metadata ABI name: `CopyAsync`,
 /// `get_Path`, `add_Changed`) of interface `ns.iface`: the interface's own
 /// entry, then the runtime class it belongs to (`winrt_class_of_iface`).
-pub fn winrt_member_summary(ns : String, iface : String, mname : String) -> String {
+pub fn winrt_member_summary(
+  ns : String,
+  iface : String,
+  mname : String,
+) -> String {
   if !docs_enabled.val {
     return ""
   }
@@ -140,13 +144,16 @@ pub fn doc_line(summary : String) -> String {
     "/// \{summary}\n"
   }
 }
+
 ///|
 /// learn.microsoft.com page of WinRT member `mname` of `full`
 /// (`Windows.Storage.IStorageFile` + `CopyAsync` →
 /// `…/uwp/api/windows.storage.istoragefile.copyasync`; generic arity
 /// `\u{60}1` → `-1`; property / event accessors drop their prefix).
 pub fn winrt_member_link(full : String, mname : String) -> String {
-  let name = if mname.has_prefix("get_") || mname.has_prefix("put_") || mname.has_prefix("add_") {
+  let name = if mname.has_prefix("get_") ||
+    mname.has_prefix("put_") ||
+    mname.has_prefix("add_") {
     mname.clamped_view(start=4).to_owned()
   } else if mname.has_prefix("remove_") {
     mname.clamped_view(start=7).to_owned()

@@ -64,7 +64,7 @@ pub fn create_factory1(
 ///|
 #cfg(platform="windows")
 pub fn create_factory2(
-  flags : UInt,
+  flags : UInt32,
   iid : @Win32Runtime.Guid,
 ) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(8, b'\x00')
@@ -82,7 +82,7 @@ pub fn create_factory2(
 ///|
 #cfg(not(platform="windows"))
 pub fn create_factory2(
-  flags : UInt,
+  flags : UInt32,
   iid : @Win32Runtime.Guid,
 ) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   ignore(flags)
@@ -109,7 +109,7 @@ pub fn[T : @Win32Runtime.IsComInterface] create_factory1_as() -> T raise @Win32R
 /// Create a typed DXGI 1.3+ factory interface `T` (e.g. `IDXGIFactory2`)
 /// via `CreateDXGIFactory2`.
 pub fn[T : @Win32Runtime.IsComInterface] create_factory2_as(
-  flags : UInt,
+  flags : UInt32,
 ) -> T raise @Win32Runtime.Win32Failure {
   T::from_com_ptr(create_factory2(flags, T::iid()))
 }

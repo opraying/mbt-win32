@@ -1,8 +1,6 @@
 ///|
 /// Typed helpers over Hidpi sys bindings.
 /// HidP_*: HIDP_STATUS (`0x00110000` = `HIDP_STATUS_SUCCESS`).
-
-
 #cfg(platform="windows")
 pub fn get_button_caps(
   report_type : Int32,
@@ -11,11 +9,8 @@ pub fn get_button_caps(
   preparsed_data : UInt64,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_get_button_caps(
-      report_type,
-      button_caps,
-      button_caps_length,
-      preparsed_data,
-    )
+    report_type, button_caps, button_caps_length, preparsed_data,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -24,6 +19,7 @@ pub fn get_button_caps(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_button_caps(
   report_type : Int32,
@@ -38,8 +34,12 @@ pub fn get_button_caps(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn get_caps(preparsed_data : UInt64, capabilities : Bytes) -> Result[Unit, UInt32] {
+pub fn get_caps(
+  preparsed_data : UInt64,
+  capabilities : Bytes,
+) -> Result[Unit, UInt32] {
   let st = hid_p_get_caps(preparsed_data, capabilities)
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
@@ -49,13 +49,18 @@ pub fn get_caps(preparsed_data : UInt64, capabilities : Bytes) -> Result[Unit, U
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn get_caps(preparsed_data : UInt64, capabilities : Bytes) -> Result[Unit, UInt32] {
+pub fn get_caps(
+  preparsed_data : UInt64,
+  capabilities : Bytes,
+) -> Result[Unit, UInt32] {
   ignore(preparsed_data)
   ignore(capabilities)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_usage_value(
   report_type : Int32,
@@ -68,15 +73,9 @@ pub fn get_usage_value(
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_get_usage_value(
-      report_type,
-      usage_page,
-      link_collection,
-      usage,
-      usage_value,
-      preparsed_data,
-      report,
-      report_length,
-    )
+    report_type, usage_page, link_collection, usage, usage_value, preparsed_data,
+    report, report_length,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -85,6 +84,7 @@ pub fn get_usage_value(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_usage_value(
   report_type : Int32,
@@ -107,6 +107,7 @@ pub fn get_usage_value(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_usages(
   report_type : Int32,
@@ -119,15 +120,9 @@ pub fn get_usages(
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_get_usages(
-      report_type,
-      usage_page,
-      link_collection,
-      usage_list,
-      usage_length,
-      preparsed_data,
-      report,
-      report_length,
-    )
+    report_type, usage_page, link_collection, usage_list, usage_length, preparsed_data,
+    report, report_length,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -136,6 +131,7 @@ pub fn get_usages(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_usages(
   report_type : Int32,
@@ -158,6 +154,7 @@ pub fn get_usages(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_value_caps(
   report_type : Int32,
@@ -166,11 +163,8 @@ pub fn get_value_caps(
   preparsed_data : UInt64,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_get_value_caps(
-      report_type,
-      value_caps,
-      value_caps_length,
-      preparsed_data,
-    )
+    report_type, value_caps, value_caps_length, preparsed_data,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -179,6 +173,7 @@ pub fn get_value_caps(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_value_caps(
   report_type : Int32,
@@ -193,6 +188,7 @@ pub fn get_value_caps(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn initialize_report_for_id(
   report_type : Int32,
@@ -202,12 +198,8 @@ pub fn initialize_report_for_id(
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_initialize_report_for_id(
-      report_type,
-      report_id,
-      preparsed_data,
-      report,
-      report_length,
-    )
+    report_type, report_id, preparsed_data, report, report_length,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -216,6 +208,7 @@ pub fn initialize_report_for_id(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn initialize_report_for_id(
   report_type : Int32,
@@ -232,18 +225,27 @@ pub fn initialize_report_for_id(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn max_data_list_length(report_type : Int32, preparsed_data : UInt64) -> UInt32 {
+pub fn max_data_list_length(
+  report_type : Int32,
+  preparsed_data : UInt64,
+) -> UInt32 {
   hid_p_max_data_list_length(report_type, preparsed_data)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn max_data_list_length(report_type : Int32, preparsed_data : UInt64) -> UInt32 {
+pub fn max_data_list_length(
+  report_type : Int32,
+  preparsed_data : UInt64,
+) -> UInt32 {
   ignore(report_type)
   ignore(preparsed_data)
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn max_usage_list_length(
   report_type : Int32,
@@ -253,6 +255,7 @@ pub fn max_usage_list_length(
   hid_p_max_usage_list_length(report_type, usage_page, preparsed_data)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn max_usage_list_length(
   report_type : Int32,
@@ -265,6 +268,7 @@ pub fn max_usage_list_length(
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn set_usage_value(
   report_type : Int32,
@@ -277,15 +281,9 @@ pub fn set_usage_value(
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_set_usage_value(
-      report_type,
-      usage_page,
-      link_collection,
-      usage,
-      usage_value,
-      preparsed_data,
-      report,
-      report_length,
-    )
+    report_type, usage_page, link_collection, usage, usage_value, preparsed_data,
+    report, report_length,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -294,6 +292,7 @@ pub fn set_usage_value(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn set_usage_value(
   report_type : Int32,
@@ -316,6 +315,7 @@ pub fn set_usage_value(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn set_usages(
   report_type : Int32,
@@ -328,15 +328,9 @@ pub fn set_usages(
   report_length : UInt32,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_set_usages(
-      report_type,
-      usage_page,
-      link_collection,
-      usage_list,
-      usage_length,
-      preparsed_data,
-      report,
-      report_length,
-    )
+    report_type, usage_page, link_collection, usage_list, usage_length, preparsed_data,
+    report, report_length,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -345,6 +339,7 @@ pub fn set_usages(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn set_usages(
   report_type : Int32,
@@ -367,6 +362,7 @@ pub fn set_usages(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn usage_list_difference(
   previous_usage_list : UInt64,
@@ -376,12 +372,8 @@ pub fn usage_list_difference(
   usage_list_length : UInt32,
 ) -> Result[Unit, UInt32] {
   let st = hid_p_usage_list_difference(
-      previous_usage_list,
-      current_usage_list,
-      break_usage_list,
-      make_usage_list,
-      usage_list_length,
-    )
+    previous_usage_list, current_usage_list, break_usage_list, make_usage_list, usage_list_length,
+  )
   let st = st.reinterpret_as_uint()
   if st == 0x00110000U {
     Ok(())
@@ -390,6 +382,7 @@ pub fn usage_list_difference(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn usage_list_difference(
   previous_usage_list : UInt64,

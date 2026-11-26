@@ -73,7 +73,9 @@ fn run_smoke() -> Unit {
     let (code, out) = @Processthreadsapi.run_command_capture(
       "cmd.exe /c echo hello-mbt",
     )
-    let text = @Win32Runtime.from_cstr_slice(out, out.length()).trim().to_owned()
+    let text = @Win32Runtime.from_cstr_slice(out, out.length())
+      .trim()
+      .to_owned()
     if code != 0 {
       abort("child exit code \{code}")
     }

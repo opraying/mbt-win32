@@ -99,10 +99,16 @@ test "winmd WIR5 resolves typedef kinds, optional params, delegates and floats" 
     ),
   )
   assert_true(
-    extern_line(mbt, "EnumWindows").contains("(lp_enum_func : UInt64, l_param : Int64)"),
+    extern_line(mbt, "EnumWindows").contains(
+      "(lp_enum_func : UInt64, l_param : Int64)",
+    ),
   )
-  assert_true(extern_line(mbt, "GetStdHandle").contains("(n_std_handle : UInt32)"))
-  assert_true(extern_line(mbt, "RegQueryValueExW").contains("lp_reserved : UInt64"))
+  assert_true(
+    extern_line(mbt, "GetStdHandle").contains("(n_std_handle : UInt32)"),
+  )
+  assert_true(
+    extern_line(mbt, "RegQueryValueExW").contains("lp_reserved : UInt64"),
+  )
   // r4 COM param: DrawRectangle(rect, brush, FLOAT strokeWidth, style) at slot 16.
   assert_true(
     mbt.contains(
@@ -122,7 +128,8 @@ test "winmd WIR5 resolves typedef kinds, optional params, delegates and floats" 
     ),
   )
   // JSON fallback resolves identically.
-  let jir = match UnitIr::from_json_text(winmd_ir_json(winmd, allow, ifaces~), Map([])) {
+  let jir = match
+    UnitIr::from_json_text(winmd_ir_json(winmd, allow, ifaces~), Map([])) {
     Err(e) => abort(e)
     Ok(x) => x
   }
@@ -181,12 +188,17 @@ test "emit has no P*-prefix pointer heuristic and maps optional / callback / LPA
   let mbt = emit_mbt(ir, "SigTest")
   let line = extern_line(mbt, "Legacy")
   assert_eq(
-    line,
-    "pub extern \"C\" fn legacy(dw_flags : Int32, lp_overlapped : UInt64, lp_info : Bytes, lpfn : UInt64, w_param : UInt64, l_param : Int64, h_wnd : UInt64, x : Float, y : Double, s : Int16) -> Int64 = \"Legacy\"",
+    line, "pub extern \"C\" fn legacy(dw_flags : Int32, lp_overlapped : UInt64, lp_info : Bytes, lpfn : UInt64, w_param : UInt64, l_param : Int64, h_wnd : UInt64, x : Float, y : Double, s : Int16) -> Int64 = \"Legacy\"",
   )
   assert_true(mbt.contains("#borrow(lp_info)\n"))
-  assert_true(mbt.contains("/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)"))
-  assert_true(mbt.contains("/// - `lpfn`: callback `WNDENUMPROC` (code address)"))
+  assert_true(
+    mbt.contains(
+      "/// - `lp_overlapped`: `*OVERLAPPED` (addr; optional, 0=NULL)",
+    ),
+  )
+  assert_true(
+    mbt.contains("/// - `lpfn`: callback `WNDENUMPROC` (code address)"),
+  )
 }
 
 ///|
@@ -205,7 +217,7 @@ test "COM emit routes r4/r8 and 64-bit returns through callf trampolines" {
         guid: None,
         base: "",
         methods: [
-          { slot: 3, name: "GetWidth", ret: ty_simple("r4"), params: [] },
+          { slot: 3, name: "GetWidth", ret: ty_simple("r4"), params: [], },
           {
             slot: 4,
             name: "Scale",
@@ -286,7 +298,7 @@ test "WIR5 roundtrip keeps param flags and typedef names on primitive kinds" {
           make_param("a", ty_named("u4", "PROCESS_CREATION_FLAGS"), flags=0x13),
           make_param(
             "b",
-            { kind: "ptr", name: "PWSTR", inner: Some(ty_simple("u2")) },
+            { kind: "ptr", name: "PWSTR", inner: Some(ty_simple("u2")), },
             flags=PARAM_FLAG_RESERVED,
           ),
         ],

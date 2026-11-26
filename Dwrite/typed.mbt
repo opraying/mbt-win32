@@ -94,12 +94,6 @@ pub fn IDWriteFactory::create_system_text_format(
   let fonts = self.system_font_collection()
   defer ignore(fonts.release())
   self.create_text_format_checked(
-    font_family,
-    fonts,
-    weight,
-    style,
-    stretch,
-    font_size,
-    locale,
+    font_family, fonts, weight, style, stretch, font_size, locale,
   )
 }

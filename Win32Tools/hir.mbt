@@ -16,15 +16,12 @@
 /// InterfaceIr:
 ///   str name, str ns, u8 has_guid, [u32 data1, u16 data2, u16 data3, u8[8] data4],
 ///   str base, u32 n_methods, (u32 slot, str name, TypeIr ret, u32 n_params, (str, u32 flags, TypeIr)…)…
-
 #borrow(path)
 extern "C" fn win32_read_bytes_file(path : String) -> Bytes = "win32_read_bytes_file"
 
+///|
 #borrow(path, contents)
-extern "C" fn win32_write_bytes_file(
-  path : String,
-  contents : Bytes,
-) -> Int32 = "win32_write_bytes_file"
+extern "C" fn win32_write_bytes_file(path : String, contents : Bytes) -> Int32 = "win32_write_bytes_file"
 
 ///|
 pub fn read_bytes_file(path : String) -> Bytes? {
@@ -40,7 +37,10 @@ pub fn read_bytes_file(path : String) -> Bytes? {
 }
 
 ///|
-pub fn write_bytes_file(path : String, contents : Bytes) -> Result[Unit, String] {
+pub fn write_bytes_file(
+  path : String,
+  contents : Bytes,
+) -> Result[Unit, String] {
   if win32_write_bytes_file(path, contents) != 0 {
     Err("write_bytes_file failed: \{path}")
   } else {
@@ -55,23 +55,23 @@ struct HirBuf {
 
 ///|
 fn HirBuf::new() -> HirBuf {
-  { bytes: [] }
+  { bytes: [], }
 }
 
 ///|
-fn HirBuf::put_u8(self : HirBuf, v : Int) -> Unit {
+fn HirBuf::put_u8(self : HirBuf, v : Int32) -> Unit {
   self.bytes.push((v & 0xff).to_byte())
 }
 
 ///|
-fn HirBuf::put_u16(self : HirBuf, v : Int) -> Unit {
+fn HirBuf::put_u16(self : HirBuf, v : Int32) -> Unit {
   let x = v.reinterpret_as_uint()
   self.put_u8((x & 255U).reinterpret_as_int())
   self.put_u8(((x >> 8) & 255U).reinterpret_as_int())
 }
 
 ///|
-fn HirBuf::put_u32(self : HirBuf, v : Int) -> Unit {
+fn HirBuf::put_u32(self : HirBuf, v : Int32) -> Unit {
   let x = v.reinterpret_as_uint()
   self.put_u8((x & 255U).reinterpret_as_int())
   self.put_u8(((x >> 8) & 255U).reinterpret_as_int())
@@ -216,7 +216,11 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
     w.put_u16(g.guid.data2.to_int())
     w.put_u16(g.guid.data3.to_int())
     for k in 0..<8 {
-      let b = if k < g.guid.data4.length() { g.guid.data4[k].to_int() } else { 0 }
+      let b = if k < g.guid.data4.length() {
+        g.guid.data4[k].to_int()
+      } else {
+        0
+      }
       w.put_u8(b)
     }
   }
@@ -227,7 +231,11 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
     w.put_u16(pk.guid.data2.to_int())
     w.put_u16(pk.guid.data3.to_int())
     for k in 0..<8 {
-      let b = if k < pk.guid.data4.length() { pk.guid.data4[k].to_int() } else { 0 }
+      let b = if k < pk.guid.data4.length() {
+        pk.guid.data4[k].to_int()
+      } else {
+        0
+      }
       w.put_u8(b)
     }
     w.put_u32(pk.pid.reinterpret_as_int())
@@ -256,11 +264,11 @@ pub fn UnitIr::to_hir_bytes(self : UnitIr) -> Bytes {
 ///|
 struct HirReader {
   data : Bytes
-  mut i : Int
+  mut i : Int32
 }
 
 ///|
-fn HirReader::u8(self : HirReader) -> Result[Int, String] {
+fn HirReader::u8(self : HirReader) -> Result[Int32, String] {
   if self.i + 1 > self.data.length() {
     return Err("wir truncated at \{self.i}")
   }
@@ -270,7 +278,7 @@ fn HirReader::u8(self : HirReader) -> Result[Int, String] {
 }
 
 ///|
-fn HirReader::u16(self : HirReader) -> Result[Int, String] {
+fn HirReader::u16(self : HirReader) -> Result[Int32, String] {
   if self.i + 2 > self.data.length() {
     return Err("wir truncated at \{self.i}")
   }
@@ -281,7 +289,7 @@ fn HirReader::u16(self : HirReader) -> Result[Int, String] {
 }
 
 ///|
-fn HirReader::u32(self : HirReader) -> Result[Int, String] {
+fn HirReader::u32(self : HirReader) -> Result[Int32, String] {
   if self.i + 4 > self.data.length() {
     return Err("wir truncated at \{self.i}")
   }
@@ -321,16 +329,15 @@ fn HirReader::ty(self : HirReader) -> Result[TypeIr, String] {
         Ok(name) =>
           match self.u8() {
             Err(e) => Err(e)
-            Ok(flag) => {
+            Ok(flag) =>
               if flag == 0 {
-                Ok({ kind: kind, name: name, inner: None })
+                Ok({ kind, name, inner: None, })
               } else {
                 match self.ty() {
                   Err(e) => Err(e)
-                  Ok(inner) => Ok({ kind: kind, name: name, inner: Some(inner) })
+                  Ok(inner) => Ok({ kind, name, inner: Some(inner), })
                 }
               }
-            }
           }
       }
   }
@@ -366,17 +373,11 @@ fn HirReader::read_method(self : HirReader) -> Result[MethodIr, String] {
                         }
                         match self.ty() {
                           Err(e) => return Err(e)
-                          Ok(t) => params.push({ name: pname, ty: t, flags })
+                          Ok(t) => params.push({ name: pname, ty: t, flags, })
                         }
                         i = i + 1
                       }
-                      Ok({
-                        name: name,
-                        dll: dll,
-                        ret: ret,
-                        ret_flags: ret_flags,
-                        params: params,
-                      })
+                      Ok({ name, dll, ret, ret_flags, params, })
                     }
                   }
               }
@@ -423,7 +424,7 @@ fn HirReader::read_interface(self : HirReader) -> Result[InterfaceIr, String] {
       }
       k = k + 1
     }
-    Some({ data1: d1, data2: d2, data3: d3, data4: d4 })
+    Some({ data1: d1, data2: d2, data3: d3, data4: d4, })
   }
   let base = match self.str() {
     Err(e) => return Err(e)
@@ -467,13 +468,13 @@ fn HirReader::read_interface(self : HirReader) -> Result[InterfaceIr, String] {
         Err(e) => return Err(e)
         Ok(t) => t
       }
-      params.push({ name: pname, ty: pty, flags })
+      params.push({ name: pname, ty: pty, flags, })
       j = j + 1
     }
-    methods.push({ slot: slot, name: mname, ret: ret, params: params })
+    methods.push({ slot, name: mname, ret, params, })
     i = i + 1
   }
-  Ok({ name: name, ns: ns, guid: guid, base: base, methods: methods })
+  Ok({ name, ns, guid, base, methods, })
 }
 
 ///|
@@ -482,12 +483,12 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
     return Err("wir too short")
   }
   if data[0].to_int() != 'W'.to_int() ||
-      data[1].to_int() != 'I'.to_int() ||
-      data[2].to_int() != 'R'.to_int() ||
-      data[3].to_int() != '5'.to_int() {
+    data[1].to_int() != 'I'.to_int() ||
+    data[2].to_int() != 'R'.to_int() ||
+    data[3].to_int() != '5'.to_int() {
     return Err("bad wir magic")
   }
-  let r : HirReader = { data: data, i: 4 }
+  let r : HirReader = { data, i: 4, }
   let schema = match r.str() {
     Err(e) => return Err(e)
     Ok(s) => s
@@ -513,7 +514,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
     Err(e) => return Err(e)
     Ok(n) => n
   }
-  let sizes : Map[String, Int] = Map([])
+  let sizes : Map[String, Int32] = Map([])
   i = 0
   while i < ns {
     let k = match r.str() {
@@ -546,7 +547,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       Err(e) => return Err(e)
       Ok(s) => s
     }
-    constants.push({ name: cname, ty: cty, value: cval })
+    constants.push({ name: cname, ty: cty, value: cval, })
     i = i + 1
   }
   let no = match r.u32() {
@@ -568,7 +569,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       Err(e) => return Err(e)
       Ok(n) => n
     }
-    offsets.push({ struct_name: sname, field_name: fname, offset: off })
+    offsets.push({ struct_name: sname, field_name: fname, offset: off, })
     i = i + 1
   }
   let ni = match r.u32() {
@@ -670,7 +671,10 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
           Ok(b) => d4.push(b.to_byte())
         }
       }
-      guids.push({ name: gname, guid: { data1: d1, data2: d2, data3: d3, data4: d4 } })
+      guids.push({
+        name: gname,
+        guid: { data1: d1, data2: d2, data3: d3, data4: d4, },
+      })
       i = i + 1
     }
   }
@@ -711,7 +715,7 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       }
       property_keys.push({
         name: pname,
-        guid: { data1: d1, data2: d2, data3: d3, data4: d4 },
+        guid: { data1: d1, data2: d2, data3: d3, data4: d4, },
         pid,
       })
       i = i + 1
@@ -803,22 +807,20 @@ pub fn UnitIr::from_hir_bytes(data : Bytes) -> Result[UnitIr, String] {
       i = i + 1
     }
   }
-  Ok(
-    {
-      schema: schema,
-      source: source,
-      methods: methods,
-      struct_sizes: sizes,
-      constants: constants,
-      struct_offsets: offsets,
-      interfaces: interfaces,
-      doc_urls: doc_urls,
-      last_error: last_error,
-      min_os: min_os,
-      guids: guids,
-      property_keys: property_keys,
-      struct_fields: struct_fields,
-      bitfields: bitfields,
-    },
-  )
+  Ok({
+    schema,
+    source,
+    methods,
+    struct_sizes: sizes,
+    constants,
+    struct_offsets: offsets,
+    interfaces,
+    doc_urls,
+    last_error,
+    min_os,
+    guids,
+    property_keys,
+    struct_fields,
+    bitfields,
+  })
 }

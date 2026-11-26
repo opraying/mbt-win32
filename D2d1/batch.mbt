@@ -84,10 +84,7 @@ pub const D2D1_BATCH_OP_STROKE_GEOMETRY : Byte = b'\x12'
 
 ///|
 #borrow(buf)
-extern "C" fn win32_d2d1_batch_validate_ffi(
-  buf : Bytes,
-  len : Int32,
-) -> Int32 = "win32_d2d1_batch_validate"
+extern "C" fn win32_d2d1_batch_validate_ffi(buf : Bytes, len : Int32) -> Int32 = "win32_d2d1_batch_validate"
 
 ///|
 #borrow(buf, out_hr_4b)
@@ -156,22 +153,22 @@ fn batch_push_rect(
 /// `ID2D1DeviceContext` in a single C/COM FFI call.
 pub struct DrawBatch {
   priv buf : Array[Byte]
-  priv mut count : Int
+  priv mut count : Int32
 }
 
 ///|
-pub fn DrawBatch::new(capacity? : Int = 256) -> DrawBatch {
+pub fn DrawBatch::new(capacity~ : Int32 = 256) -> DrawBatch {
   let buf : Array[Byte] = Array(capacity~)
-  { buf, count: 0 }
+  { buf, count: 0, }
 }
 
 ///|
-pub fn DrawBatch::command_count(self : DrawBatch) -> Int {
+pub fn DrawBatch::command_count(self : DrawBatch) -> Int32 {
   self.count
 }
 
 ///|
-pub fn DrawBatch::byte_length(self : DrawBatch) -> Int {
+pub fn DrawBatch::byte_length(self : DrawBatch) -> Int32 {
   self.buf.length()
 }
 
@@ -192,7 +189,7 @@ pub fn DrawBatch::clear_color(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
+  a~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_CLEAR)
   batch_push_rgba(self.buf, r, g, b, a)
@@ -232,7 +229,7 @@ pub fn DrawBatch::push_clip(
   top : Float,
   right : Float,
   bottom : Float,
-  antialias_mode? : Int32 = D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+  antialias_mode~ : Int32 = D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_PUSH_CLIP)
   batch_push_rect(self.buf, left, top, right, bottom)
@@ -256,7 +253,7 @@ pub fn DrawBatch::fill_rect(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
+  a~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_FILL_RECT)
   batch_push_rect(self.buf, left, top, right, bottom)
@@ -274,8 +271,8 @@ pub fn DrawBatch::stroke_rect(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
-  stroke_width? : Float = 1.0,
+  a~ : Float = 1.0,
+  stroke_width~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_STROKE_RECT)
   batch_push_rect(self.buf, left, top, right, bottom)
@@ -296,7 +293,7 @@ pub fn DrawBatch::fill_rounded_rect(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
+  a~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_FILL_ROUNDED_RECT)
   batch_push_rect(self.buf, left, top, right, bottom)
@@ -318,8 +315,8 @@ pub fn DrawBatch::stroke_rounded_rect(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
-  stroke_width? : Float = 1.0,
+  a~ : Float = 1.0,
+  stroke_width~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_STROKE_ROUNDED_RECT)
   batch_push_rect(self.buf, left, top, right, bottom)
@@ -340,7 +337,7 @@ pub fn DrawBatch::fill_ellipse(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
+  a~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_FILL_ELLIPSE)
   batch_push_rect(self.buf, cx, cy, rx, ry)
@@ -358,8 +355,8 @@ pub fn DrawBatch::stroke_ellipse(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
-  stroke_width? : Float = 1.0,
+  a~ : Float = 1.0,
+  stroke_width~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_STROKE_ELLIPSE)
   batch_push_rect(self.buf, cx, cy, rx, ry)
@@ -378,8 +375,8 @@ pub fn DrawBatch::draw_line(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
-  stroke_width? : Float = 1.0,
+  a~ : Float = 1.0,
+  stroke_width~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_DRAW_LINE)
   batch_push_rect(self.buf, x0, y0, x1, y1)
@@ -398,8 +395,8 @@ pub fn DrawBatch::draw_bitmap(
   dst_top : Float,
   dst_right : Float,
   dst_bottom : Float,
-  opacity? : Float = 1.0,
-  interpolation_mode? : Int32 = D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,
+  opacity~ : Float = 1.0,
+  interpolation_mode~ : Int32 = D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,
   src_rect? : D2d1RectF,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_DRAW_BITMAP)
@@ -423,8 +420,8 @@ pub fn DrawBatch::draw_text_layout(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
-  options? : Int32 = D2D1_DRAW_TEXT_OPTIONS_NONE,
+  a~ : Float = 1.0,
+  options~ : Int32 = D2D1_DRAW_TEXT_OPTIONS_NONE,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_DRAW_TEXT_LAYOUT)
   batch_push_u64_le(self.buf, layout_ptr)
@@ -463,7 +460,7 @@ pub fn DrawBatch::fill_geometry(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
+  a~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_FILL_GEOMETRY)
   batch_push_u64_le(self.buf, geometry_ptr)
@@ -478,8 +475,8 @@ pub fn DrawBatch::stroke_geometry(
   r : Float,
   g : Float,
   b : Float,
-  a? : Float = 1.0,
-  stroke_width? : Float = 1.0,
+  a~ : Float = 1.0,
+  stroke_width~ : Float = 1.0,
 ) -> Unit {
   self.buf.push(D2D1_BATCH_OP_STROKE_GEOMETRY)
   batch_push_u64_le(self.buf, geometry_ptr)
@@ -492,7 +489,7 @@ pub fn DrawBatch::stroke_geometry(
 /// Validate a flat draw command buffer without executing it.
 /// Returns the command count (`>= 0`) or a negative error code (`-1` unknown
 /// opcode, `-2` truncated payload).
-pub fn validate_draw_batch(commands : Bytes) -> Int {
+pub fn validate_draw_batch(commands : Bytes) -> Int32 {
   let n = win32_d2d1_batch_validate_ffi(commands, commands.length())
   @Win32Runtime.keep_alive(commands)
   n
@@ -503,7 +500,7 @@ fn execute_batch_raw(
   target : @Win32Runtime.ComPtr,
   commands : Bytes,
   brush : ID2D1SolidColorBrush?,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let out_hr = FixedArray::make(4, b'\x00')
   let brush_raw = match brush {
     Some(b) => b.raw_ptr()
@@ -538,7 +535,7 @@ pub fn ID2D1RenderTarget::execute_batch(
   self : ID2D1RenderTarget,
   commands : Bytes,
   brush? : ID2D1SolidColorBrush,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   execute_batch_raw(self.as_com_ptr(), commands, brush)
 }
 
@@ -549,7 +546,7 @@ pub fn ID2D1DeviceContext::execute_batch(
   self : ID2D1DeviceContext,
   commands : Bytes,
   brush? : ID2D1SolidColorBrush,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   execute_batch_raw(self.as_com_ptr(), commands, brush)
 }
 
@@ -558,7 +555,7 @@ pub fn DrawBatch::execute_on_render_target(
   self : DrawBatch,
   target : ID2D1RenderTarget,
   brush? : ID2D1SolidColorBrush,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   target.execute_batch(self.to_bytes(), brush?)
 }
 
@@ -567,7 +564,7 @@ pub fn DrawBatch::execute_on_device_context(
   self : DrawBatch,
   dc : ID2D1DeviceContext,
   brush? : ID2D1SolidColorBrush,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   dc.execute_batch(self.to_bytes(), brush?)
 }
 
@@ -578,7 +575,7 @@ fn d2d1_e_invalidarg() -> Int32 {
 
 ///|
 fn validate_rgba8_span(
-  buf_len : Int,
+  buf_len : Int32,
   width : UInt32,
   height : UInt32,
   stride : UInt32?,
@@ -633,8 +630,8 @@ pub fn ID2D1Bitmap::upload_rgba8(
   width : UInt32,
   height : UInt32,
   stride? : UInt32,
-  dst_left? : UInt32 = 0U,
-  dst_top? : UInt32 = 0U,
+  dst_left~ : UInt32 = 0U,
+  dst_top~ : UInt32 = 0U,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let pitch = validate_rgba8_span(pixels.length(), width, height, stride)
   let dst = encode_rect_u_bytes(dst_left, dst_top, width, height)
@@ -656,8 +653,8 @@ pub fn ID2D1Bitmap::upload_rgba8_fixed(
   width : UInt32,
   height : UInt32,
   stride? : UInt32,
-  dst_left? : UInt32 = 0U,
-  dst_top? : UInt32 = 0U,
+  dst_left~ : UInt32 = 0U,
+  dst_top~ : UInt32 = 0U,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let pitch = validate_rgba8_span(pixels.length(), width, height, stride)
   let dst = encode_rect_u_bytes(dst_left, dst_top, width, height)
@@ -679,8 +676,8 @@ pub fn ID2D1Bitmap1::upload_rgba8(
   width : UInt32,
   height : UInt32,
   stride? : UInt32,
-  dst_left? : UInt32 = 0U,
-  dst_top? : UInt32 = 0U,
+  dst_left~ : UInt32 = 0U,
+  dst_top~ : UInt32 = 0U,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let pitch = validate_rgba8_span(pixels.length(), width, height, stride)
   let dst = encode_rect_u_bytes(dst_left, dst_top, width, height)
@@ -702,8 +699,8 @@ pub fn ID2D1Bitmap1::upload_rgba8_fixed(
   width : UInt32,
   height : UInt32,
   stride? : UInt32,
-  dst_left? : UInt32 = 0U,
-  dst_top? : UInt32 = 0U,
+  dst_left~ : UInt32 = 0U,
+  dst_top~ : UInt32 = 0U,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let pitch = validate_rgba8_span(pixels.length(), width, height, stride)
   let dst = encode_rect_u_bytes(dst_left, dst_top, width, height)
@@ -762,7 +759,9 @@ fn encode_bitmap_props1(
   @Win32Runtime.write_f32_le(b, OFF_D2D1_BITMAP_PROPERTIES1_dpiX, dpi_x)
   @Win32Runtime.write_f32_le(b, OFF_D2D1_BITMAP_PROPERTIES1_dpiY, dpi_y)
   @Win32Runtime.write_i32_le(
-    b, OFF_D2D1_BITMAP_PROPERTIES1_bitmapOptions, options,
+    b,
+    OFF_D2D1_BITMAP_PROPERTIES1_bitmapOptions,
+    options,
   )
   Bytes::from_array(b)
 }
@@ -776,10 +775,10 @@ pub fn ID2D1RenderTarget::create_rgba8_bitmap(
   height : UInt32,
   pixels? : Bytes,
   stride? : UInt32,
-  premultiplied? : Bool = true,
-  bgra? : Bool = false,
-  dpi_x? : Float = 96.0,
-  dpi_y? : Float = 96.0,
+  premultiplied~ : Bool = true,
+  bgra~ : Bool = false,
+  dpi_x~ : Float = 96.0,
+  dpi_y~ : Float = 96.0,
 ) -> ID2D1Bitmap raise @Win32Runtime.Win32Failure {
   if width == 0U || height == 0U {
     @Win32Runtime.raise_hresult(d2d1_e_invalidarg())
@@ -805,7 +804,7 @@ pub fn ID2D1RenderTarget::create_rgba8_bitmap(
   let props = encode_bitmap_props(fmt, alpha, dpi_x, dpi_y)
   defer @Win32Runtime.keep_alive(props)
   self.create_bitmap_checked(
-    { width, height },
+    { width, height, },
     src_ptr,
     pitch,
     @Win32Runtime.bytes_ptr(props),
@@ -821,11 +820,11 @@ pub fn ID2D1DeviceContext::create_rgba8_bitmap(
   height : UInt32,
   pixels? : Bytes,
   stride? : UInt32,
-  premultiplied? : Bool = true,
-  bgra? : Bool = false,
-  options? : Int32 = D2D1_BITMAP_OPTIONS_NONE,
-  dpi_x? : Float = 96.0,
-  dpi_y? : Float = 96.0,
+  premultiplied~ : Bool = true,
+  bgra~ : Bool = false,
+  options~ : Int32 = D2D1_BITMAP_OPTIONS_NONE,
+  dpi_x~ : Float = 96.0,
+  dpi_y~ : Float = 96.0,
 ) -> ID2D1Bitmap1 raise @Win32Runtime.Win32Failure {
   if width == 0U || height == 0U {
     @Win32Runtime.raise_hresult(d2d1_e_invalidarg())
@@ -851,7 +850,7 @@ pub fn ID2D1DeviceContext::create_rgba8_bitmap(
   let props = encode_bitmap_props1(fmt, alpha, dpi_x, dpi_y, options)
   defer @Win32Runtime.keep_alive(props)
   self.create_bitmap_v57_checked(
-    { width, height },
+    { width, height, },
     src_ptr,
     pitch,
     @Win32Runtime.bytes_ptr(props),

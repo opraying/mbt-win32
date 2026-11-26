@@ -6,6 +6,7 @@
 /// `HRESULT`). These aliases exist for hand-written code and docs — they do
 /// not change the generated ABI.
 
+///|
 /// Opaque kernel / user object handle (pointer-sized). Sentinel:
 /// `@Foundation.INVALID_HANDLE_VALUE`.
 pub type HANDLE = UInt64

@@ -63,8 +63,8 @@ pub struct PseudoConsole {
 /// Raises `RequiresWindows` on non-Windows hosts or `Win32Failure` on failure.
 #cfg(platform="windows")
 pub fn PseudoConsole::create(
-  cols~ : Int,
-  rows~ : Int,
+  cols~ : Int32,
+  rows~ : Int32,
 ) -> PseudoConsole raise @Win32Runtime.Win32Failure {
   let out_hr = FixedArray::make(4, b'\x00')
   let handle = win32_conpty_create_ffi(cols, rows, out_hr)
@@ -76,20 +76,14 @@ pub fn PseudoConsole::create(
 ///|
 #cfg(not(platform="windows"))
 pub fn PseudoConsole::create(
-  cols~ : Int,
-  rows~ : Int,
+  cols~ : Int32,
+  rows~ : Int32,
 ) -> PseudoConsole raise @Win32Runtime.Win32Failure {
   ignore(cols)
   ignore(rows)
   if false {
     let h = win32_conpty_create_ffi(0, 0, FixedArray::make(4, b'\x00'))
-    let _ = win32_conpty_write_ffi(
-      h,
-      b"",
-      0,
-      0,
-      FixedArray::make(4, b'\x00'),
-    )
+    let _ = win32_conpty_write_ffi(h, b"", 0, 0, FixedArray::make(4, b'\x00'))
     let _ = win32_conpty_read_ffi(
       h,
       FixedArray::make(0, b'\x00'),
@@ -99,9 +93,11 @@ pub fn PseudoConsole::create(
     let _ = win32_conpty_resize_ffi(h, 0, 0)
     let _ = win32_conpty_hpcon_ffi(h)
     win32_conpty_close_ffi(h)
-    ignore(PseudoConsole::{ handle: h })
+    ignore(PseudoConsole::{ handle: h, })
   }
-  raise @Win32Runtime.requires_windows("Consoleapi.PseudoConsole::create", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Consoleapi.PseudoConsole::create", 17763,
+  )
 }
 
 ///|
@@ -110,7 +106,7 @@ pub fn PseudoConsole::create(
 pub fn PseudoConsole::write(
   self : PseudoConsole,
   data : BytesView,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let err_buf = FixedArray::make(4, b'\x00')
   defer @Win32Runtime.keep_alive(data.data())
   let n = win32_conpty_write_ffi(
@@ -133,7 +129,7 @@ pub fn PseudoConsole::write(
 pub fn PseudoConsole::read(
   self : PseudoConsole,
   buf : FixedArray[Byte],
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let err_buf = FixedArray::make(4, b'\x00')
   defer @Win32Runtime.keep_alive_fixed(buf)
   let n = win32_conpty_read_ffi(self.handle, buf, buf.length(), err_buf)
@@ -148,8 +144,8 @@ pub fn PseudoConsole::read(
 /// Resize the pseudo-console (`ResizePseudoConsole`) to `cols x rows`.
 pub fn PseudoConsole::resize(
   self : PseudoConsole,
-  cols~ : Int,
-  rows~ : Int,
+  cols~ : Int32,
+  rows~ : Int32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let hr = win32_conpty_resize_ffi(self.handle, cols, rows)
   @Win32Runtime.check_hresult(hr)

@@ -35,14 +35,14 @@ extern "C" fn win32_ptr_write_u32_ffi(addr : UInt64, v : UInt32) -> Unit = "win3
 extern "C" fn win32_ptr_write_u64_ffi(addr : UInt64, v : UInt64) -> Unit = "win32_ptr_write_u64"
 
 ///|
-extern "C" fn win32_ptr_read_bytes_ffi(src : UInt64, len : Int) -> Bytes = "win32_ptr_read_bytes"
+extern "C" fn win32_ptr_read_bytes_ffi(src : UInt64, len : Int32) -> Bytes = "win32_ptr_read_bytes"
 
 ///|
 #borrow(src)
 extern "C" fn win32_ptr_copy_from_bytes_ffi(
   dst : UInt64,
   src : Bytes,
-  len : Int,
+  len : Int32,
 ) -> Unit = "win32_ptr_copy_from_bytes"
 
 ///|
@@ -50,8 +50,8 @@ extern "C" fn win32_ptr_copy_from_bytes_ffi(
 extern "C" fn win32_ptr_copy_from_bytes_slice_ffi(
   dst : UInt64,
   data : Bytes,
-  offset : Int,
-  len : Int,
+  offset : Int32,
+  len : Int32,
 ) -> Unit = "win32_ptr_copy_from_bytes_slice"
 
 ///|
@@ -87,7 +87,7 @@ pub fn ptr_is_null(addr : UInt64) -> Bool {
 
 ///|
 /// Byte-offset a raw address (returns `0UL` if `addr` is NULL).
-pub fn ptr_offset(addr : UInt64, byte_offset : Int) -> UInt64 {
+pub fn ptr_offset(addr : UInt64, byte_offset : Int32) -> UInt64 {
   if addr == 0UL {
     0UL
   } else {
@@ -146,7 +146,7 @@ pub fn ptr_write_u64(addr : UInt64, v : UInt64) -> Unit {
 ///|
 /// Copy `len` bytes from raw address `src` into a fresh `Bytes` (single allocation).
 /// Returns empty `Bytes` if `src == 0` or `len <= 0`.
-pub fn ptr_read_bytes(src : UInt64, len : Int) -> Bytes {
+pub fn ptr_read_bytes(src : UInt64, len : Int32) -> Bytes {
   if src == 0UL || len <= 0 {
     return b""
   }
@@ -175,7 +175,7 @@ pub fn ptr_write_bytes_view(dst : UInt64, src : BytesView) -> Unit {
 
 ///|
 /// Read an unsigned 16-bit little-endian integer from `b` at `off`.
-pub fn read_u16_le(b : Bytes, off : Int) -> UInt16 {
+pub fn read_u16_le(b : Bytes, off : Int32) -> UInt16 {
   let b0 = b[off].to_int()
   let b1 = b[off + 1].to_int()
   (b0 | (b1 << 8)).to_uint16()
@@ -183,27 +183,27 @@ pub fn read_u16_le(b : Bytes, off : Int) -> UInt16 {
 
 ///|
 /// Read a signed 16-bit little-endian integer (sign-extended to `Int32`).
-pub fn read_i16_le(b : Bytes, off : Int) -> Int32 {
+pub fn read_i16_le(b : Bytes, off : Int32) -> Int32 {
   let u = read_u16_le(b, off).to_int()
-  (u << 16) >> 16
+  u << 16 >> 16
 }
 
 ///|
 /// Read a signed 32-bit little-endian integer from `b` at `off`.
-pub fn read_i32_le(b : Bytes, off : Int) -> Int32 {
+pub fn read_i32_le(b : Bytes, off : Int32) -> Int32 {
   read_u32_le(b, off).reinterpret_as_int()
 }
 
 ///|
 /// Read a signed 64-bit little-endian integer from `b` at `off`.
-pub fn read_i64_le(b : Bytes, off : Int) -> Int64 {
+pub fn read_i64_le(b : Bytes, off : Int32) -> Int64 {
   read_u64_le(b, off).reinterpret_as_int64()
 }
 
 ///|
 /// Read an unsigned 16-bit little-endian integer directly from a
 /// `FixedArray[Byte]` without allocating an intermediate `Bytes`.
-pub fn read_u16_le_fixed(b : FixedArray[Byte], off : Int) -> UInt16 {
+pub fn read_u16_le_fixed(b : FixedArray[Byte], off : Int32) -> UInt16 {
   let b0 = b[off].to_int()
   let b1 = b[off + 1].to_int()
   (b0 | (b1 << 8)).to_uint16()
@@ -211,14 +211,14 @@ pub fn read_u16_le_fixed(b : FixedArray[Byte], off : Int) -> UInt16 {
 
 ///|
 /// Read a signed 16-bit little-endian integer directly from a `FixedArray[Byte]`.
-pub fn read_i16_le_fixed(b : FixedArray[Byte], off : Int) -> Int32 {
+pub fn read_i16_le_fixed(b : FixedArray[Byte], off : Int32) -> Int32 {
   let u = read_u16_le_fixed(b, off).to_int()
-  (u << 16) >> 16
+  u << 16 >> 16
 }
 
 ///|
 /// Read an unsigned 32-bit little-endian integer directly from a `FixedArray[Byte]`.
-pub fn read_u32_le_fixed(b : FixedArray[Byte], off : Int) -> UInt32 {
+pub fn read_u32_le_fixed(b : FixedArray[Byte], off : Int32) -> UInt32 {
   let b0 = b[off].to_int()
   let b1 = b[off + 1].to_int()
   let b2 = b[off + 2].to_int()
@@ -228,13 +228,13 @@ pub fn read_u32_le_fixed(b : FixedArray[Byte], off : Int) -> UInt32 {
 
 ///|
 /// Read a signed 32-bit little-endian integer directly from a `FixedArray[Byte]`.
-pub fn read_i32_le_fixed(b : FixedArray[Byte], off : Int) -> Int32 {
+pub fn read_i32_le_fixed(b : FixedArray[Byte], off : Int32) -> Int32 {
   read_u32_le_fixed(b, off).reinterpret_as_int()
 }
 
 ///|
 /// Read an unsigned 64-bit little-endian integer directly from a `FixedArray[Byte]`.
-pub fn read_u64_le_fixed(b : FixedArray[Byte], off : Int) -> UInt64 {
+pub fn read_u64_le_fixed(b : FixedArray[Byte], off : Int32) -> UInt64 {
   let lo = read_u32_le_fixed(b, off).to_uint64()
   let hi = read_u32_le_fixed(b, off + 4).to_uint64()
   lo | (hi << 32)
@@ -242,13 +242,13 @@ pub fn read_u64_le_fixed(b : FixedArray[Byte], off : Int) -> UInt64 {
 
 ///|
 /// Read a signed 64-bit little-endian integer directly from a `FixedArray[Byte]`.
-pub fn read_i64_le_fixed(b : FixedArray[Byte], off : Int) -> Int64 {
+pub fn read_i64_le_fixed(b : FixedArray[Byte], off : Int32) -> Int64 {
   read_u64_le_fixed(b, off).reinterpret_as_int64()
 }
 
 ///|
 /// Write `v` as 16-bit little-endian into `buf` at `off`.
-pub fn write_u16_le(buf : FixedArray[Byte], off : Int, v : UInt16) -> Unit {
+pub fn write_u16_le(buf : FixedArray[Byte], off : Int32, v : UInt16) -> Unit {
   let x = v.to_int()
   buf[off] = (x & 0xFF).to_byte()
   buf[off + 1] = ((x >> 8) & 0xFF).to_byte()
@@ -256,7 +256,7 @@ pub fn write_u16_le(buf : FixedArray[Byte], off : Int, v : UInt16) -> Unit {
 
 ///|
 /// Write the low 16 bits of `v` as a little-endian signed 16-bit integer.
-pub fn write_i16_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
+pub fn write_i16_le(buf : FixedArray[Byte], off : Int32, v : Int32) -> Unit {
   let x = v & 0xFFFF
   buf[off] = (x & 0xFF).to_byte()
   buf[off + 1] = ((x >> 8) & 0xFF).to_byte()
@@ -264,7 +264,7 @@ pub fn write_i16_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
 
 ///|
 /// Write `v` as 32-bit little-endian into `buf` at `off`.
-pub fn write_u32_le(buf : FixedArray[Byte], off : Int, v : UInt32) -> Unit {
+pub fn write_u32_le(buf : FixedArray[Byte], off : Int32, v : UInt32) -> Unit {
   let x = v.reinterpret_as_int()
   buf[off] = (x & 0xFF).to_byte()
   buf[off + 1] = ((x >> 8) & 0xFF).to_byte()
@@ -274,13 +274,13 @@ pub fn write_u32_le(buf : FixedArray[Byte], off : Int, v : UInt32) -> Unit {
 
 ///|
 /// Write signed `v` as 32-bit little-endian into `buf` at `off`.
-pub fn write_i32_le(buf : FixedArray[Byte], off : Int, v : Int32) -> Unit {
+pub fn write_i32_le(buf : FixedArray[Byte], off : Int32, v : Int32) -> Unit {
   write_u32_le(buf, off, v.reinterpret_as_uint())
 }
 
 ///|
 /// Write `v` as 64-bit little-endian into `buf` at `off`.
-pub fn write_u64_le(buf : FixedArray[Byte], off : Int, v : UInt64) -> Unit {
+pub fn write_u64_le(buf : FixedArray[Byte], off : Int32, v : UInt64) -> Unit {
   write_u32_le(buf, off, (v & 0xFFFFFFFFUL).to_uint())
   write_u32_le(buf, off + 4, ((v >> 32) & 0xFFFFFFFFUL).to_uint())
 }
@@ -306,9 +306,10 @@ pub fn monotonic_now_ns() -> Int64 {
 
 ///|
 /// Write signed `v` as 64-bit little-endian into `buf` at `off`.
-pub fn write_i64_le(buf : FixedArray[Byte], off : Int, v : Int64) -> Unit {
+pub fn write_i64_le(buf : FixedArray[Byte], off : Int32, v : Int64) -> Unit {
   write_u64_le(buf, off, v.reinterpret_as_uint64())
 }
+
 ///|
 /// `keep_alive` for an optional buffer (no-op for `None`).
 pub fn keep_alive_opt(b : Bytes?) -> Unit {
@@ -316,6 +317,7 @@ pub fn keep_alive_opt(b : Bytes?) -> Unit {
     keep_alive(x)
   }
 }
+
 ///|
 /// `keep_alive_fixed` for an optional caller buffer.
 pub fn keep_alive_fixed_opt(b : FixedArray[Byte]?) -> Unit {
@@ -337,6 +339,6 @@ pub fn fixed_bytes_ptr_opt(b : FixedArray[Byte]?) -> UInt64 {
 ///|
 /// A zeroed caller buffer for `units` UTF-16 code units (e.g. `MAX_PATH`), to
 /// pass to a wrapper's `[Out] PWSTR` parameter; decode with `from_wide_fixed`.
-pub fn wide_buffer(units : Int) -> FixedArray[Byte] {
+pub fn wide_buffer(units : Int32) -> FixedArray[Byte] {
   FixedArray::make((if units < 0 { 0 } else { units }) * 2, b'\x00')
 }

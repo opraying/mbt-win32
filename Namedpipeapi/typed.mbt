@@ -1,13 +1,12 @@
 ///|
 /// Typed helpers over Namedpipeapi sys bindings.
 /// HANDLE / BOOL → `result_from_handle` / `result_from_bool`; wide names via `wide_cstr_ptr`.
-
 #cfg(platform="windows")
 #deprecated("use `create_named_pipe`")
 pub fn try_create_named_pipe_w(
   name_w_z : Bytes,
-  dw_open_mode : UInt,
-  dw_pipe_mode : UInt,
+  dw_open_mode : UInt32,
+  dw_pipe_mode : UInt32,
   n_max_instances : UInt32,
   n_out_buffer_size : UInt32,
   n_in_buffer_size : UInt32,
@@ -29,12 +28,13 @@ pub fn try_create_named_pipe_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `create_named_pipe`")
 pub fn try_create_named_pipe_w(
   name_w_z : Bytes,
-  dw_open_mode : UInt,
-  dw_pipe_mode : UInt,
+  dw_open_mode : UInt32,
+  dw_pipe_mode : UInt32,
   n_max_instances : UInt32,
   n_out_buffer_size : UInt32,
   n_in_buffer_size : UInt32,
@@ -52,6 +52,7 @@ pub fn try_create_named_pipe_w(
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `create_pipe`")
 pub fn create_anon_pipe(
@@ -60,9 +61,12 @@ pub fn create_anon_pipe(
   lp_pipe_attributes : UInt64,
   n_size : UInt32,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(create_pipe_sys(h_read_pipe, h_write_pipe, lp_pipe_attributes, n_size))
+  @Win32Runtime.result_from_bool(
+    create_pipe_sys(h_read_pipe, h_write_pipe, lp_pipe_attributes, n_size),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `create_pipe`")
 pub fn create_anon_pipe(
@@ -78,19 +82,26 @@ pub fn create_anon_pipe(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `disconnect_named_pipe`")
-pub fn disconnect(h_named_pipe : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn disconnect(
+  h_named_pipe : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(disconnect_named_pipe_sys(h_named_pipe))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `disconnect_named_pipe`")
-pub fn disconnect(h_named_pipe : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn disconnect(
+  h_named_pipe : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_named_pipe)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_info(
   h_named_pipe : UInt64,
@@ -100,10 +111,13 @@ pub fn get_info(
   lp_max_instances : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    get_named_pipe_info(h_named_pipe, lp_flags, lp_out_buffer_size, lp_in_buffer_size, lp_max_instances),
+    get_named_pipe_info(
+      h_named_pipe, lp_flags, lp_out_buffer_size, lp_in_buffer_size, lp_max_instances,
+    ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_info(
   h_named_pipe : UInt64,
@@ -120,16 +134,26 @@ pub fn get_info(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `wait_named_pipe`")
-pub fn wait_w(name_w_z : Bytes, n_time_out : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn wait_w(
+  name_w_z : Bytes,
+  n_time_out : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(name_w_z)
-  @Win32Runtime.result_from_bool(wait_named_pipe_w(@Win32Runtime.wide_cstr_ptr(name_w_z), n_time_out))
+  @Win32Runtime.result_from_bool(
+    wait_named_pipe_w(@Win32Runtime.wide_cstr_ptr(name_w_z), n_time_out),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `wait_named_pipe`")
-pub fn wait_w(name_w_z : Bytes, n_time_out : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn wait_w(
+  name_w_z : Bytes,
+  n_time_out : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(name_w_z)
   ignore(n_time_out)
   Ok(())
@@ -154,7 +178,9 @@ pub fn create_anonymous_pipe() -> (
 ) raise @Win32Runtime.Win32Failure {
   let r = Bytes::make(8, b'\x00')
   let w = Bytes::make(8, b'\x00')
-  @Win32Runtime.check_win32_bool(create_pipe_sys(r, w, @Win32Runtime.null_ptr(), 0U))
+  @Win32Runtime.check_win32_bool(
+    create_pipe_sys(r, w, @Win32Runtime.null_ptr(), 0U),
+  )
   let read_end = @Win32Runtime.OwnedHandle::from_raw_checked(
     @Win32Runtime.read_u64_le(r, 0),
   )
@@ -179,7 +205,7 @@ pub fn create_anonymous_pipe() -> (
 pub fn pipe_write(
   h : @Win32Runtime.OwnedHandle,
   data : Bytes,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   @Fileapi.write_handle(h.raw(), data)
 }
 
@@ -187,7 +213,7 @@ pub fn pipe_write(
 /// One read of up to `max` bytes; empty at EOF (writer closed).
 pub fn pipe_read(
   h : @Win32Runtime.OwnedHandle,
-  max : Int,
+  max : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   @Fileapi.read_handle(h.raw(), max)
 }

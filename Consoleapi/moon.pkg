@@ -6,9 +6,5 @@ import {
 
 options(
   "native-stub": [ "conpty.c" ],
-  link: {
-    "native": {
-      "stub-cc-flags": "-O2 -DNDEBUG",
-    },
-  },
+  link: { "native": { "stub-cc-flags": "-O2 -DNDEBUG" } },
 )

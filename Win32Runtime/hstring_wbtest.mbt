@@ -49,7 +49,7 @@ test "HString ASCII, CJK, emoji surrogate pairs, and empty roundtrip" {
 #borrow(utf16_bytes, out8)
 extern "C" fn win32_hstring_create_from_utf16_ffi(
   utf16_bytes : Bytes,
-  code_units : Int,
+  code_units : Int32,
   out8 : FixedArray[Byte],
 ) -> Int32 = "win32_hstring_create_from_utf16"
 

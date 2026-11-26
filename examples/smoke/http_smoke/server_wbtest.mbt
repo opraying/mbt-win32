@@ -27,13 +27,12 @@ test "format_response + route" {
   let r = format_response(404, "Not Found", [("A", "b")], b"hi")
   let s = @Win32Runtime.from_cstr_slice(r, r.length())
   assert_eq(
-    s,
-    "HTTP/1.1 404 Not Found\r\nA: b\r\nContent-Length: 2\r\nConnection: close\r\n\r\nhi",
+    s, "HTTP/1.1 404 Not Found\r\nA: b\r\nContent-Length: 2\r\nConnection: close\r\n\r\nhi",
   )
-  guard route({ verb: "GET", path: "/hang", headers: [], body: b"" }) is Hang else {
+  guard route({ verb: "GET", path: "/hang", headers: [], body: b"", }) is Hang else {
     fail("hang route")
   }
-  guard route({ verb: "GET", path: "/nope", headers: [], body: b"" })
+  guard route({ verb: "GET", path: "/nope", headers: [], body: b"", })
     is Respond(404, _, _, _) else {
     fail("404 route")
   }

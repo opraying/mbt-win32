@@ -17,7 +17,7 @@
 ///|
 /// Sign-extend the low 16 bits of `v` as a Win32 `SHORT`.
 fn i16_lo(v : Int32) -> Int32 {
-  (v << 16) >> 16
+  v << 16 >> 16
 }
 
 ///|
@@ -51,7 +51,12 @@ pub fn coord_unpack(c : Int32) -> (Int32, Int32) {
 
 ///|
 /// Pack `SMALL_RECT { Left, Top, Right, Bottom }` into by-value `Int64`.
-pub fn small_rect_pack(left : Int32, top : Int32, right : Int32, bottom : Int32) -> Int64 {
+pub fn small_rect_pack(
+  left : Int32,
+  top : Int32,
+  right : Int32,
+  bottom : Int32,
+) -> Int64 {
   let l = (left.reinterpret_as_uint() & 0xFFFFU).to_uint64()
   let t = (top.reinterpret_as_uint() & 0xFFFFU).to_uint64()
   let r = (right.reinterpret_as_uint() & 0xFFFFU).to_uint64()
@@ -76,5 +81,7 @@ pub fn point_x(p : Int64) -> Int32 {
 ///|
 /// Unpack `POINT.y` from a packed by-value `Int64`.
 pub fn point_y(p : Int64) -> Int32 {
-  ((p.reinterpret_as_uint64() >> 32) & 0xFFFFFFFFUL).to_uint().reinterpret_as_int()
+  ((p.reinterpret_as_uint64() >> 32) & 0xFFFFFFFFUL)
+  .to_uint()
+  .reinterpret_as_int()
 }

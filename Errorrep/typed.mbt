@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Errorrep sys bindings (faultrep.dll).
 /// BOOL → `result_from_bool`; wide app names via `wide_cstr_ptr`.
-
 #cfg(platform="windows")
 #deprecated("use `add_er_excluded_application`")
 pub fn try_add_er_excluded_application_w(
@@ -13,6 +12,7 @@ pub fn try_add_er_excluded_application_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `add_er_excluded_application`")
 pub fn try_add_er_excluded_application_w(
@@ -22,6 +22,7 @@ pub fn try_add_er_excluded_application_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `wer_report_hang`")
 pub fn try_wer_report_hang(
@@ -33,6 +34,7 @@ pub fn try_wer_report_hang(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `wer_report_hang`")
 pub fn try_wer_report_hang(

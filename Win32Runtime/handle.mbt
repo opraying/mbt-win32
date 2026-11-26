@@ -33,7 +33,7 @@ pub extend HandleKind with Eq::{equal, not_equal}
 pub extend HandleKind with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HandleKind with output(self, logger) {
+pub impl Show for HandleKind with fn output(self, logger) {
   logger.write_string(
     match self {
       Kernel => "Kernel"
@@ -50,7 +50,7 @@ pub extend HandleKind with Show::{output, to_string}
 pub extend HandleKind with @debug.Debug::{to_repr}
 
 ///|
-fn HandleKind::to_code(self : HandleKind) -> Int {
+fn HandleKind::to_code(self : HandleKind) -> Int32 {
   match self {
     Kernel => 0
     WinHttp => 1
@@ -59,7 +59,7 @@ fn HandleKind::to_code(self : HandleKind) -> Int {
 }
 
 ///|
-fn HandleKind::from_code(code : Int) -> HandleKind {
+fn HandleKind::from_code(code : Int32) -> HandleKind {
   match code {
     1 => WinHttp
     2 => CertStore
@@ -70,12 +70,12 @@ fn HandleKind::from_code(code : Int) -> HandleKind {
 ///|
 extern "C" fn win32_handle_wrap_kind_ffi(
   raw : UInt64,
-  kind : Int,
+  kind : Int32,
 ) -> OwnedHandle = "win32_handle_wrap_kind"
 
 ///|
 #borrow(h)
-extern "C" fn win32_handle_kind_ffi(h : OwnedHandle) -> Int = "win32_handle_kind"
+extern "C" fn win32_handle_kind_ffi(h : OwnedHandle) -> Int32 = "win32_handle_kind"
 
 ///|
 #borrow(h)
@@ -85,7 +85,7 @@ extern "C" fn win32_handle_close_flags_ffi(
 ) -> Int32 = "win32_handle_close_flags"
 
 ///|
-extern "C" fn win32_live_handles_kind_ffi(kind : Int) -> Int64 = "win32_live_handles_kind"
+extern "C" fn win32_live_handles_kind_ffi(kind : Int32) -> Int64 = "win32_live_handles_kind"
 
 ///|
 extern "C" fn win32_handle_wrap_ffi(raw : UInt64) -> OwnedHandle = "win32_handle_wrap"
@@ -197,7 +197,7 @@ pub fn OwnedHandle::take(self : OwnedHandle) -> UInt64 {
 
 ///|
 /// Identity equality on the raw `HANDLE` value (closed/taken handles compare as `0`).
-pub impl Eq for OwnedHandle with equal(self, other) {
+pub impl Eq for OwnedHandle with fn equal(self, other) {
   self.raw() == other.raw()
 }
 
@@ -206,7 +206,7 @@ pub extend OwnedHandle with Eq::{equal, not_equal}
 
 ///|
 /// Hash of the raw `HANDLE` value (consistent with `Eq`).
-pub impl Hash for OwnedHandle with hash_combine(self, hasher) {
+pub impl Hash for OwnedHandle with fn hash_combine(self, hasher) {
   hasher.combine_uint64(self.raw())
 }
 
@@ -215,7 +215,7 @@ pub extend OwnedHandle with Hash::{hash_combine, hash}
 
 ///|
 /// `OwnedHandle(0x1234)`.
-pub impl Show for OwnedHandle with output(self, logger) {
+pub impl Show for OwnedHandle with fn output(self, logger) {
   logger.write_string("OwnedHandle(0x\{self.raw().to_string(radix=16)})")
 }
 
@@ -223,7 +223,7 @@ pub impl Show for OwnedHandle with output(self, logger) {
 pub extend OwnedHandle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OwnedHandle with to_repr(self) {
+pub impl @debug.Debug for OwnedHandle with fn to_repr(self) {
   @debug.Repr::ctor("OwnedHandle", [
     (None, @debug.Repr::literal("0x\{self.raw().to_string(radix=16)}")),
   ])
@@ -239,6 +239,7 @@ pub extend OwnedHandle with @debug.Debug::{to_repr}
 pub fn live_handles() -> Int64 {
   win32_live_handles_ffi()
 }
+
 ///|
 #borrow(h)
 extern "C" fn win32_keep_alive_handle_ffi(h : OwnedHandle) -> Unit = "win32_keep_alive_com"

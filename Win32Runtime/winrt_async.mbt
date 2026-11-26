@@ -25,7 +25,7 @@ extern "C" fn winrt_async_handler_new_ffi(iid16 : Bytes) -> UInt64 = "win32_winr
 extern "C" fn winrt_async_handler_wait_ffi(
   raw : UInt64,
   timeout_ms : UInt32,
-) -> Int = "win32_winrt_handler_wait"
+) -> Int32 = "win32_winrt_handler_wait"
 
 ///|
 extern "C" fn winrt_async_live_handlers_ffi() -> Int64 = "win32_winrt_live_handlers"
@@ -35,13 +35,16 @@ extern "C" fn winrt_async_live_handlers_ffi() -> Int64 = "win32_winrt_live_handl
 extern "C" fn winrt_progress_handler_new_ffi(iid16 : Bytes) -> UInt64 = "win32_winrt_progress_handler_new"
 
 ///|
-extern "C" fn winrt_progress_seq_ffi(raw : UInt64) -> Int = "win32_winrt_progress_seq"
+extern "C" fn winrt_progress_seq_ffi(raw : UInt64) -> Int32 = "win32_winrt_progress_seq"
 
 ///|
 extern "C" fn winrt_progress_value_ffi(raw : UInt64) -> UInt64 = "win32_winrt_progress_value"
 
 ///|
-extern "C" fn winrt_handler_set_waker_ffi(raw : UInt64, waker : UInt64) -> Int = "win32_winrt_handler_set_waker"
+extern "C" fn winrt_handler_set_waker_ffi(
+  raw : UInt64,
+  waker : UInt64,
+) -> Int32 = "win32_winrt_handler_set_waker"
 
 ///|
 #borrow(read_fd_out8)
@@ -64,13 +67,13 @@ extern "C" fn winrt_live_wakers_ffi() -> Int64 = "win32_winrt_live_wakers"
 
 ///|
 /// `Sleep(ms)` with the GIL released (polling waits).
-extern "C" fn sleep_ms_gil_released(ms : UInt) -> Unit = "win32_winrt_sleep_gil_released"
+extern "C" fn sleep_ms_gil_released(ms : UInt32) -> Unit = "win32_winrt_sleep_gil_released"
 
 ///|
 /// Sleep `ms` milliseconds with the GIL released, so completion callbacks
 /// (`AsyncOperation::on_completed`, WinRT events) can run meanwhile on their
 /// threads. Use it to park the home thread while waiting for a callback.
-pub fn sleep_gil_released(ms : UInt) -> Unit {
+pub fn sleep_gil_released(ms : UInt32) -> Unit {
   sleep_ms_gil_released(ms)
 }
 
@@ -103,7 +106,7 @@ pub extend AsyncStatus with @debug.Debug::{to_repr}
 
 ///|
 /// From the ABI value (`0` Started, `1` Completed, `2` Canceled, `3` Error).
-pub fn AsyncStatus::from_int(v : Int) -> AsyncStatus? {
+pub fn AsyncStatus::from_int(v : Int32) -> AsyncStatus? {
   match v {
     0 => Some(Started)
     1 => Some(Completed)
@@ -115,7 +118,7 @@ pub fn AsyncStatus::from_int(v : Int) -> AsyncStatus? {
 
 ///|
 /// The ABI value.
-pub fn AsyncStatus::to_int(self : AsyncStatus) -> Int {
+pub fn AsyncStatus::to_int(self : AsyncStatus) -> Int32 {
   match self {
     Started => 0
     Completed => 1
@@ -136,7 +139,7 @@ pub fn AsyncStatus::name(self : AsyncStatus) -> String {
 }
 
 ///|
-pub impl Show for AsyncStatus with output(self, logger) {
+pub impl Show for AsyncStatus with fn output(self, logger) {
   logger.write_string(self.name())
 }
 
@@ -145,19 +148,19 @@ pub extend AsyncStatus with Show::{output, to_string}
 
 ///|
 /// `HRESULT_FROM_WIN32(ERROR_TIMEOUT)`, raised when `wait` times out.
-pub const E_ASYNC_TIMEOUT : Int = 0x800705B4
+pub const E_ASYNC_TIMEOUT : Int32 = 0x800705B4
 
 ///|
 /// `HRESULT_FROM_WIN32(ERROR_CANCELLED)`, raised for a canceled operation.
-pub const E_ASYNC_CANCELED : Int = 0x800704C7
+pub const E_ASYNC_CANCELED : Int32 = 0x800704C7
 
 ///|
 /// `E_ILLEGAL_DELEGATE_ASSIGNMENT`: a completion handler is already attached.
-pub const E_ILLEGAL_DELEGATE_ASSIGNMENT : Int = 0x80000018
+pub const E_ILLEGAL_DELEGATE_ASSIGNMENT : Int32 = 0x80000018
 
 ///|
 /// `INFINITE` wait (the default `timeout_ms`).
-pub const ASYNC_WAIT_INFINITE : UInt = 0xFFFFFFFFU
+pub const ASYNC_WAIT_INFINITE : UInt32 = 0xFFFFFFFFU
 
 ///|
 /// `IAsyncInfo` {00000036-0000-0000-C000-000000000046}.
@@ -170,9 +173,9 @@ fn iid_iasync_info_rt() -> Guid {
 pub struct AsyncOperation[T] {
   priv ptr : ComPtr
   priv handler_iid : Guid
-  priv completed_slot : Int
-  priv results_slot : Int
-  priv result_size : Int
+  priv completed_slot : Int32
+  priv results_slot : Int32
+  priv result_size : Int32
   priv decode : (FixedArray[Byte]) -> T raise Win32Failure
   priv completion : Ref[ComPtr?]
   priv callback : Ref[WinRtDelegate?]
@@ -187,9 +190,9 @@ pub struct AsyncOperation[T] {
 pub fn[T] AsyncOperation::new(
   ptr : ComPtr,
   handler_iid~ : Guid,
-  completed_slot~ : Int,
-  results_slot~ : Int,
-  result_size~ : Int,
+  completed_slot~ : Int32,
+  results_slot~ : Int32,
+  result_size~ : Int32,
   decode : (FixedArray[Byte]) -> T raise Win32Failure,
 ) -> AsyncOperation[T] {
   {
@@ -199,8 +202,8 @@ pub fn[T] AsyncOperation::new(
     results_slot,
     result_size,
     decode,
-    completion: { val: None },
-    callback: { val: None },
+    completion: { val: None, },
+    callback: { val: None, },
   }
 }
 
@@ -231,7 +234,9 @@ pub fn[T] AsyncOperation::as_com(self : AsyncOperation[T]) -> ComPtr {
 }
 
 ///|
-fn[T] AsyncOperation::info(self : AsyncOperation[T]) -> ComPtr raise Win32Failure {
+fn[T] AsyncOperation::info(
+  self : AsyncOperation[T],
+) -> ComPtr raise Win32Failure {
   self.ptr.query_interface(iid_iasync_info_rt())
 }
 
@@ -246,13 +251,15 @@ pub fn[T] AsyncOperation::status(
   check_hresult(info.call1(7, fixed_bytes_ptr(out)))
   match AsyncStatus::from_int(read_i32_le_fixed(out, 0)) {
     Some(s) => s
-    None => raise_hresult((0x80004005U).reinterpret_as_int())
+    None => raise_hresult(0x80004005U.reinterpret_as_int())
   }
 }
 
 ///|
 /// `IAsyncInfo::get_Id`.
-pub fn[T] AsyncOperation::id(self : AsyncOperation[T]) -> UInt raise Win32Failure {
+pub fn[T] AsyncOperation::id(
+  self : AsyncOperation[T],
+) -> UInt32 raise Win32Failure {
   let info = self.info()
   defer ignore(info.release())
   let out = FixedArray::make(8, b'\x00')
@@ -264,7 +271,7 @@ pub fn[T] AsyncOperation::id(self : AsyncOperation[T]) -> UInt raise Win32Failur
 /// `IAsyncInfo::get_ErrorCode` (`S_OK` unless the status is `Error`).
 pub fn[T] AsyncOperation::error_code(
   self : AsyncOperation[T],
-) -> Int raise Win32Failure {
+) -> Int32 raise Win32Failure {
   let info = self.info()
   defer ignore(info.release())
   let out = FixedArray::make(8, b'\x00')
@@ -276,7 +283,9 @@ pub fn[T] AsyncOperation::error_code(
 /// `IAsyncInfo::Cancel` (asynchronous: the operation finishes as `Canceled`, or
 /// still `Completed` if it was already done; a pending `wait` or
 /// `on_completed` callback observes that final status).
-pub fn[T] AsyncOperation::cancel(self : AsyncOperation[T]) -> Unit raise Win32Failure {
+pub fn[T] AsyncOperation::cancel(
+  self : AsyncOperation[T],
+) -> Unit raise Win32Failure {
   let info = self.info()
   defer ignore(info.release())
   check_hresult(info.call0(9))
@@ -309,14 +318,22 @@ fn[T] AsyncOperation::finish(
     Canceled => raise_hresult(E_ASYNC_CANCELED)
     Error => {
       let code = self.error_code()
-      raise_hresult(if code < 0 { code } else { (0x80004005U).reinterpret_as_int() })
+      raise_hresult(
+        if code < 0 {
+          code
+        } else {
+          0x80004005U.reinterpret_as_int()
+        },
+      )
     }
-    Started => raise_hresult((0x8000000EU).reinterpret_as_int()) // E_ILLEGAL_METHOD_CALL
+    Started => raise_hresult(0x8000000EU.reinterpret_as_int()) // E_ILLEGAL_METHOD_CALL
   }
 }
 
 ///|
-fn[T] AsyncOperation::timed_out(self : AsyncOperation[T]) -> T raise Win32Failure {
+fn[T] AsyncOperation::timed_out(
+  self : AsyncOperation[T],
+) -> T raise Win32Failure {
   self.cancel() catch {
     _ => () // best effort
   }
@@ -333,7 +350,7 @@ fn[T] AsyncOperation::timed_out(self : AsyncOperation[T]) -> T raise Win32Failur
 /// again after completion returns the result again.
 pub fn[T] AsyncOperation::wait(
   self : AsyncOperation[T],
-  timeout_ms? : UInt = ASYNC_WAIT_INFINITE,
+  timeout_ms~ : UInt32 = ASYNC_WAIT_INFINITE,
 ) -> T raise Win32Failure {
   let st = self.status()
   if st != Started {
@@ -416,7 +433,7 @@ pub fn[T] AsyncOperation::attach_waker(
 /// doubling to 16 ms); no completion handler is attached.
 pub fn[T] AsyncOperation::wait_poll(
   self : AsyncOperation[T],
-  timeout_ms? : UInt = ASYNC_WAIT_INFINITE,
+  timeout_ms~ : UInt32 = ASYNC_WAIT_INFINITE,
 ) -> T raise Win32Failure {
   let mut waited = 0U
   let mut step = 1U
@@ -457,8 +474,8 @@ pub fn[T] AsyncOperation::on_completed(
   let d = WinRtDelegate::new(self.handler_iid, fn(_op, status) {
     let r : Result[T, Win32Failure] = match
       AsyncStatus::from_int((status & 0xFFFFFFFFUL).to_int()) {
-      Some(st) => try Ok(me.finish(st)) catch { e => Err(e) }
-      None => Err(HResultError((0x80004005U).reinterpret_as_int()))
+      Some(st) => Ok(me.finish(st)) catch { e => Err(e) }
+      None => Err(HResultError(0x80004005U.reinterpret_as_int()))
     }
     match me.callback.val {
       Some(d) => d.close()
@@ -522,7 +539,7 @@ pub fn AsyncWaker::new() -> (AsyncWaker, UInt64) raise Win32Failure {
   if raw == 0UL {
     raise_win32_error(get_last_error())
   }
-  ({ raw, closed: { val: false } }, read_u64_le_fixed(out, 0))
+  ({ raw, closed: { val: false, }, }, read_u64_le_fixed(out, 0))
 }
 
 ///|
@@ -584,7 +601,7 @@ pub fn[T, P] AsyncOperationWithProgress::new(
   ptr : ComPtr,
   handler_iid~ : Guid,
   progress_iid~ : Guid,
-  result_size~ : Int,
+  result_size~ : Int32,
   decode : (FixedArray[Byte]) -> T raise Win32Failure,
   decode_progress : (UInt64) -> P,
 ) -> AsyncOperationWithProgress[T, P] {
@@ -599,8 +616,8 @@ pub fn[T, P] AsyncOperationWithProgress::new(
     ),
     progress_iid,
     decode_progress,
-    progress: { val: None },
-    probe: { val: None },
+    progress: { val: None, },
+    probe: { val: None, },
   }
 }
 
@@ -614,8 +631,8 @@ pub fn[T, P] AsyncOperationWithProgress::new_struct_progress(
   ptr : ComPtr,
   handler_iid~ : Guid,
   progress_iid~ : Guid,
-  result_size~ : Int,
-  progress_size~ : Int,
+  result_size~ : Int32,
+  progress_size~ : Int32,
   decode : (FixedArray[Byte]) -> T raise Win32Failure,
   decode_progress : (Bytes) -> P,
 ) -> AsyncOperationWithProgress[T, P] {
@@ -678,7 +695,7 @@ pub fn[T, P] AsyncOperationWithProgress::cancel(
 ///|
 pub fn[T, P] AsyncOperationWithProgress::wait(
   self : AsyncOperationWithProgress[T, P],
-  timeout_ms? : UInt = ASYNC_WAIT_INFINITE,
+  timeout_ms~ : UInt32 = ASYNC_WAIT_INFINITE,
 ) -> T raise Win32Failure {
   self.op.wait(timeout_ms~)
 }
@@ -686,7 +703,7 @@ pub fn[T, P] AsyncOperationWithProgress::wait(
 ///|
 pub fn[T, P] AsyncOperationWithProgress::wait_poll(
   self : AsyncOperationWithProgress[T, P],
-  timeout_ms? : UInt = ASYNC_WAIT_INFINITE,
+  timeout_ms~ : UInt32 = ASYNC_WAIT_INFINITE,
 ) -> T raise Win32Failure {
   self.op.wait_poll(timeout_ms~)
 }
@@ -744,7 +761,7 @@ pub fn[T, P] AsyncOperationWithProgress::attach_progress_waker(
   }
   check_hresult(self.op.as_com().call1(6, raw))
   self.probe.val = Some(h)
-  { h, decode: self.decode_progress, seen: { val: 0 } }
+  { h, decode: self.decode_progress, seen: { val: 0, }, }
 }
 
 ///|
@@ -776,7 +793,7 @@ pub fn[T, P] AsyncOperationWithProgress::release(
 pub struct AsyncProgressProbe[P] {
   priv h : ComPtr
   priv decode : (UInt64) -> P
-  priv seen : Ref[Int]
+  priv seen : Ref[Int32]
 }
 
 ///|

@@ -17,16 +17,23 @@ options(
     "moonbitlang/core/async/raw_fd",
     "moonbitlang/core/async/types",
   ],
-  "native-stub": [ "ptr.c", "runtime.c", "winrt_async.c", "winrt_event.c", "com_object.c", "availability.c", "ole_types.c" ],
+  "native-stub": [
+    "ptr.c",
+    "runtime.c",
+    "winrt_async.c",
+    "winrt_event.c",
+    "com_object.c",
+    "availability.c",
+    "ole_types.c",
+  ],
   link: {
     "native": {
-      "exports": [
-        "win32_mbt_wndproc_dispatch",
-      ],
+      "exports": [ "win32_mbt_wndproc_dispatch" ],
       "stub-cc-flags": "-O2 -DNDEBUG",
     },
   },
 )
 
 // @types is used only by the #cfg(platform="windows") descriptor conversion.
+
 warnings = "-unused_package"

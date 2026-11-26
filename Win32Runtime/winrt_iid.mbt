@@ -22,7 +22,7 @@
 ///   `cinterface(IInspectable)` for fundamental types.
 
 ///|
-fn sha1_rotl(x : UInt, n : Int) -> UInt {
+fn sha1_rotl(x : UInt32, n : Int32) -> UInt32 {
   (x << n) | (x >> (32 - n))
 }
 
@@ -41,10 +41,10 @@ pub fn sha1(data : Bytes) -> Bytes {
   for i in 0..<8 {
     msg[total - 1 - i] = ((bitlen >> (i * 8)) & 0xFFUL).to_byte()
   }
-  let h : FixedArray[UInt] = [
+  let h : FixedArray[UInt32] = [
     0x67452301U, 0xEFCDAB89U, 0x98BADCFEU, 0x10325476U, 0xC3D2E1F0U,
   ]
-  let w : FixedArray[UInt] = FixedArray::make(80, 0U)
+  let w : FixedArray[UInt32] = FixedArray::make(80, 0U)
   let mut off = 0
   while off < total {
     for t in 0..<16 {
@@ -97,7 +97,7 @@ pub fn sha1(data : Bytes) -> Bytes {
 }
 
 ///|
-fn hex_digit(v : Int) -> Char {
+fn hex_digit(v : Int32) -> Char {
   let d = v & 0xF
   if d < 10 {
     (0x30 + d).unsafe_to_char()
@@ -119,7 +119,7 @@ pub fn hex_lower(b : Bytes) -> String {
 }
 
 ///|
-fn write_hex_u(sb : StringBuilder, v : UInt64, digits : Int) -> Unit {
+fn write_hex_u(sb : StringBuilder, v : UInt64, digits : Int32) -> Unit {
   let mut i = digits - 1
   while i >= 0 {
     sb.write_char(hex_digit(((v >> (i * 4)) & 0xFUL).to_int()))
@@ -149,14 +149,13 @@ pub fn Guid::to_string(self : Guid) -> String {
 }
 
 ///|
-fn hex_value(c : Char) -> Int {
-  let v = c.to_int()
-  if v >= 0x30 && v <= 0x39 {
-    v - 0x30
-  } else if v >= 0x61 && v <= 0x66 {
-    v - 0x61 + 10
-  } else if v >= 0x41 && v <= 0x46 {
-    v - 0x41 + 10
+fn hex_value(c : Char) -> Int32 {
+  if c is ('0'..<='9') {
+    c.to_int() - '0'.to_int()
+  } else if c is ('a'..<='f') {
+    c.to_int() - 'a'.to_int() + 10
+  } else if c is ('A'..<='F') {
+    c.to_int() - 'A'.to_int() + 10
   } else {
     -1
   }
@@ -179,7 +178,7 @@ pub fn Guid::parse(s : String) -> Guid? {
   if end - start != 36 {
     return None
   }
-  let nibbles : Array[Int] = []
+  let nibbles : Array[Int32] = []
   for i in start..<end {
     let pos = i - start
     if pos == 8 || pos == 13 || pos == 18 || pos == 23 {
@@ -314,8 +313,8 @@ pub fn winrt_signature_iid(signature : String) -> Guid {
 ///|
 fn winrt_signature_iid_uncached(signature : String) -> Guid {
   let ns : FixedArray[Byte] = [
-    b'\x11', b'\xf4', b'\x7a', b'\xd5', b'\x7b', b'\x73', b'\x42', b'\xc0',
-    b'\xab', b'\xae', b'\x87', b'\x8b', b'\x1e', b'\x16', b'\xad', b'\xee',
+    b'\x11', b'\xf4', b'\x7a', b'\xd5', b'\x7b', b'\x73', b'\x42', b'\xc0', b'\xab',
+    b'\xae', b'\x87', b'\x8b', b'\x1e', b'\x16', b'\xad', b'\xee',
   ]
   let sig = utf8_bytes(signature)
   let input = FixedArray::make(16 + sig.length(), b'\x00')
@@ -335,8 +334,7 @@ fn winrt_signature_iid_uncached(signature : String) -> Guid {
 ///|
 /// IID of `generic<args...>`, e.g.
 /// `winrt_parameterized_iid(IAsyncOperation\`1, [WINRT_SIG_STRING])`.
-let parameterized_iid_cache : Map[UInt, Array[(Guid, Array[String], Guid)]] = Map(
-  [],
+let parameterized_iid_cache : Map[UInt32, Array[(Guid, Array[String], Guid)]] = Map([],
 )
 
 ///|

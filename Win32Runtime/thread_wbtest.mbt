@@ -43,6 +43,7 @@ test "spawn_thread many workers serialize on shared state" {
   assert_eq(counter.val, 8000)
   assert_eq(live_threads(), 0)
 }
+
 ///|
 extern "C" fn test_gil_free_elsewhere_ffi() -> Int32 = "win32_test_gil_free_elsewhere"
 
@@ -88,15 +89,13 @@ test "with_threads adopts on entry, releases on exit, nests" {
 
 ///|
 test "with_threads releases when f raises" {
-  let held_inside : Ref[Bool] = { val: false }
-  let res : Result[Int, Win32Failure] = try {
-    Ok(
-      with_threads(fn() -> Int raise Win32Failure {
-        held_inside.val = gil_held()
-        raise Win32ErrorCode(5U)
-      }),
-    )
-  } catch {
+  let held_inside : Ref[Bool] = { val: false, }
+  let res : Result[Int32, Win32Failure] = Ok(
+    with_threads(fn() -> Int32 raise Win32Failure {
+      held_inside.val = gil_held()
+      raise Win32ErrorCode(5U)
+    }),
+  ) catch {
     e => Err(e)
   }
   assert_true(held_inside.val)
@@ -108,7 +107,7 @@ test "with_threads releases when f raises" {
 ///|
 test "ThreadScope keeps ownership across workers; close is idempotent" {
   let scope = ThreadScope::enter()
-  let total : Ref[Int] = { val: 0 }
+  let total : Ref[Int32] = { val: 0, }
   for i in 0..<3 {
     let h = spawn_thread(fn() {
       total.val += i

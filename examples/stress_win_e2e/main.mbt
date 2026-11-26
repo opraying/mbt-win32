@@ -62,7 +62,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     let mut ops = 0L
 
     // 1. Multi-threaded Win32 CreateThread + ThreadpoolWork + Event stress
-    let shared : Ref[Int] = { val: 0 }
+    let shared : Ref[Int32] = { val: 0, }
     let done = @Synchapi.Event::new(true, false)
     let workers : Array[@Win32Runtime.OwnedHandle] = []
     for _ in 0..<4 {
@@ -75,7 +75,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
         }),
       )
     }
-    let pool_done : Ref[Int] = { val: 0 }
+    let pool_done : Ref[Int32] = { val: 0, }
     let works : Array[@Threadpoolapiset.ThreadpoolWork] = []
     for _ in 0..<8 {
       works.push(
@@ -129,7 +129,11 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     for _ in 0..<100 {
       let dc = @Wingdi.MemoryDC::new(64, 64)
       let brush = @Wingdi.GdiObject::solid_brush(@Wingdi.rgb(30, 144, 255))
-      let pen = @Wingdi.GdiObject::pen(@Wingdi.PS_SOLID, 1, @Wingdi.rgb(255, 0, 0))
+      let pen = @Wingdi.GdiObject::pen(
+        @Wingdi.PS_SOLID,
+        1,
+        @Wingdi.rgb(255, 0, 0),
+      )
       dc.with_object(pen, () => {
         dc.with_object(brush, () => dc.rectangle(4, 4, 60, 60))
       })
@@ -163,7 +167,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     // WinRT PropertySet + EventDelegate churn
     for _ in 0..<25 {
       let ps = @WinRT.PropertySet::new()
-      let events : Ref[Int] = { val: 0 }
+      let events : Ref[Int32] = { val: 0, }
       let reg = ps.add_map_changed(_ev => events.val += 1)
       ignore(ps.insert_int32("a", 1))
       reg.remove()
@@ -182,7 +186,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
       folder.release()
       op.release()
       let cb = folder_statics.get_folder_from_path_op(temp_dir)
-      let fired : Ref[Int] = { val: 0 }
+      let fired : Ref[Int32] = { val: 0, }
       cb.on_completed(r => {
         match r {
           Ok(f) => f.release()
@@ -230,7 +234,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     }
     cal_factory.release()
     ops = ops + 50L
-    let calls : Ref[Int] = { val: 0 }
+    let calls : Ref[Int32] = { val: 0, }
     let obj = @Windows_Foundation.IStringable::implement({
       to_string: () => {
         calls.val += 1
@@ -239,7 +243,7 @@ fn run_windows_stress() -> Unit raise @Win32Runtime.Win32Failure {
     })
     let sw = @Windows_Foundation.IStringable::query(obj.com())
     let callers : Array[@Win32Runtime.OwnedHandle] = []
-    let bad : Ref[Int] = { val: 0 }
+    let bad : Ref[Int32] = { val: 0, }
     for _ in 0..<4 {
       callers.push(
         @Win32Runtime.spawn_thread(fn() {

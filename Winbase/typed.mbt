@@ -1,125 +1,139 @@
 ///|
 /// Typed helpers over Winbase sys bindings.
 /// BOOL → `result_from_bool`.
-
 #cfg(platform="windows")
 #deprecated("use `convert_fiber_to_thread`")
 pub fn try_convert_fiber_to_thread() -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(convert_fiber_to_thread_sys())
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `convert_fiber_to_thread`")
 pub fn try_convert_fiber_to_thread() -> Result[Unit, @Win32Runtime.Win32Error] {
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_is_system_resume_automatic() -> Bool {
   @Win32Runtime.bool_from_win32(is_system_resume_automatic())
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_is_system_resume_automatic() -> Bool {
   false
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `pulse_event`")
-pub fn try_pulse_event(h_event : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_pulse_event(
+  h_event : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(pulse_event_sys(h_event))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `pulse_event`")
-pub fn try_pulse_event(h_event : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_pulse_event(
+  h_event : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_event)
   Ok(())
 }
 
-///| Deepen additions
-
-
-
-
+///|
+/// Deepen additions
 #cfg(platform="windows")
 pub fn delete_atom_value(n_atom : UInt16) -> UInt16 {
   delete_atom(n_atom)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn delete_atom_value(n_atom : UInt16) -> UInt16 {
   ignore(n_atom)
   (0 : UInt16)
 }
 
-
-
-
-
+///|
 #cfg(platform="windows")
-pub fn atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt32 {
+pub fn atom_name_w(
+  n_atom : UInt16,
+  lp_buffer : UInt64,
+  n_size : Int32,
+) -> UInt32 {
   get_atom_name_w(n_atom, lp_buffer, n_size)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn atom_name_w(n_atom : UInt16, lp_buffer : UInt64, n_size : Int32) -> UInt32 {
+pub fn atom_name_w(
+  n_atom : UInt16,
+  lp_buffer : UInt64,
+  n_size : Int32,
+) -> UInt32 {
   ignore(n_atom)
   ignore(lp_buffer)
   ignore(n_size)
   0U
 }
 
-
-
-
-
+///|
 #cfg(platform="windows")
 pub fn global_delete_atom_value(n_atom : UInt16) -> UInt16 {
   global_delete_atom(n_atom)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn global_delete_atom_value(n_atom : UInt16) -> UInt16 {
   ignore(n_atom)
   (0 : UInt16)
 }
 
-
-
-
-
+///|
 #cfg(platform="windows")
-pub fn try_init_atom_table(n_size : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_init_atom_table(
+  n_size : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(init_atom_table(n_size))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_init_atom_table(n_size : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_init_atom_table(
+  n_size : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(n_size)
   Ok(())
 }
 
-
+///|
 #cfg(platform="windows")
 pub fn handle_count(u_number : UInt32) -> UInt32 {
   set_handle_count(u_number)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn handle_count(u_number : UInt32) -> UInt32 {
   ignore(u_number)
   0U
 }
 
-
+///|
 #cfg(platform="windows")
-pub fn thread_execution_state(es_flags : UInt) -> UInt {
+pub fn thread_execution_state(es_flags : UInt32) -> UInt32 {
   set_thread_execution_state(es_flags)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn thread_execution_state(es_flags : UInt) -> UInt {
+pub fn thread_execution_state(es_flags : UInt32) -> UInt32 {
   ignore(es_flags)
   0
 }
@@ -169,7 +183,9 @@ pub fn user_name() -> String raise @Win32Runtime.Win32Failure {
 /// `LocalFree` for buffers the system allocated (e.g. `ConvertSidToStringSidW`,
 /// `CommandLineToArgvW`). Raises if `LocalFree` reports failure.
 #cfg(platform="windows")
-pub fn local_free_checked(mem : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn local_free_checked(
+  mem : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   if mem == 0UL {
     return
   }
@@ -180,7 +196,9 @@ pub fn local_free_checked(mem : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 
 ///|
 #cfg(not(platform="windows"))
-pub fn local_free_checked(mem : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn local_free_checked(
+  mem : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(mem)
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }

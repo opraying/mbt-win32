@@ -45,7 +45,7 @@ const INTERVAL_MS : UInt32 = 500U
 const SMOKE_INTERVAL_MS : UInt32 = 50U
 
 ///|
-const SMOKE_FRAMES : Int = 5
+const SMOKE_FRAMES : Int32 = 5
 
 ///|
 const WS_EX_TOOLWINDOW : UInt32 = 0x00000080U
@@ -66,12 +66,12 @@ struct App {
   mut back : @Wingdi.MemoryDC?
   mut win : @Winuser.Window?
   mut failure : String?
-  mut frames : Int
-  mut paints : Int
-  mut presents : Int
-  mut relayouts : Int
-  mut spark_changes : Int
-  mut prev_spark : (Int, Int, Array[UInt32])?
+  mut frames : Int32
+  mut paints : Int32
+  mut presents : Int32
+  mut relayouts : Int32
+  mut spark_changes : Int32
+  mut prev_spark : (Int32, Int32, Array[UInt32])?
   mut gdi_baseline : UInt32
   mut gdi_end : UInt32
 }
@@ -134,7 +134,11 @@ fn App::invalidate(self : App) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// WM_SIZE: re-create the back buffer at the new client size and re-layout.
-fn App::resize(self : App, w : Int, h : Int) -> Unit raise @Win32Runtime.Win32Failure {
+fn App::resize(
+  self : App,
+  w : Int32,
+  h : Int32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   if w <= 0 || h <= 0 {
     return // minimised
   }
@@ -156,7 +160,10 @@ fn App::resize(self : App, w : Int, h : Int) -> Unit raise @Win32Runtime.Win32Fa
 
 ///|
 /// (Re-)create the DPI-dependent fonts / pens / brushes.
-fn App::set_dpi(self : App, dpi : UInt32) -> Unit raise @Win32Runtime.Win32Failure {
+fn App::set_dpi(
+  self : App,
+  dpi : UInt32,
+) -> Unit raise @Win32Runtime.Win32Failure {
   match self.gfx {
     Some(g) => {
       if g.dpi == dpi {
@@ -191,7 +198,10 @@ fn App::release(self : App) -> Unit raise @Win32Runtime.Win32Failure {
 }
 
 ///|
-fn App::present(self : App, hdc : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+fn App::present(
+  self : App,
+  hdc : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   if !self.visible {
     return // no display surface behind a non-interactive window station
   }
@@ -250,11 +260,11 @@ fn App::handler(self : App) -> @Win32Runtime.WndProc {
     } else if msg == @Winuser.WM_DPICHANGED {
       let dpi = (wp & 0xFFFFUL).to_uint()
       // lParam: RECT* with the suggested new outer window rectangle.
-      let rd = (i : Int) => @Win32Runtime.ptr_read_u32(
-          @Win32Runtime.ptr_offset(lp, i * 4),
-        ).reinterpret_as_int()
+      let rd = (i : Int32) => {
+        @Win32Runtime.ptr_read_u32(@Win32Runtime.ptr_offset(lp, i * 4)).reinterpret_as_int()
+      }
       let suggested = @Win32Runtime.Rect::new(rd(0), rd(1), rd(2), rd(3))
-      (try {
+      try {
         self.set_dpi(dpi)
         match self.win {
           Some(win) => win.set_bounds(suggested)
@@ -262,7 +272,7 @@ fn App::handler(self : App) -> @Win32Runtime.WndProc {
         }
       } catch {
         e => self.fail("WM_DPICHANGED: \{e}")
-      })
+      }
       0L
     } else if msg == @Winuser.WM_DESTROY {
       if !self.smoke {
@@ -289,7 +299,7 @@ fn App::tick(self : App) -> Unit raise @Win32Runtime.Win32Failure {
 }
 
 ///|
-fn diff_count(a : Array[UInt32], b : Array[UInt32]) -> Int {
+fn diff_count(a : Array[UInt32], b : Array[UInt32]) -> Int32 {
   let mut n = 0
   for i in 0..<a.length() {
     if i >= b.length() || a[i] != b[i] {
@@ -355,7 +365,10 @@ fn App::smoke_tick(self : App) -> Unit raise @Win32Runtime.Win32Failure {
     self.present_probe()
   }
   match self.back {
-    Some(b) => self.prev_spark = Some((b.width(), b.height(), spark_pixels(b, self.dpi())))
+    Some(b) =>
+      self.prev_spark = Some(
+        (b.width(), b.height(), spark_pixels(b, self.dpi())),
+      )
     None => ()
   }
   if self.frames >= SMOKE_FRAMES {
@@ -423,7 +436,9 @@ fn run(smoke : Bool) -> String raise @Win32Runtime.Win32Failure {
     // Warm-up frame (first real CPU sample).
     app.sampler.sample()
     app.frame()
-    win.show(cmd=if smoke { @Winuser.SW_SHOWNOACTIVATE } else { @Winuser.SW_SHOW })
+    win.show(
+      cmd=if smoke { @Winuser.SW_SHOWNOACTIVATE } else { @Winuser.SW_SHOW },
+    )
     |> ignore
     win.update()
     if smoke {
@@ -435,7 +450,11 @@ fn run(smoke : Bool) -> String raise @Win32Runtime.Win32Failure {
     }
     win.set_timer(
       TIMER_ID,
-      if smoke { SMOKE_INTERVAL_MS } else { INTERVAL_MS },
+      if smoke {
+        SMOKE_INTERVAL_MS
+      } else {
+        INTERVAL_MS
+      },
       on_tick=() => app.tick() catch { e => app.fail("tick: \{e}") },
     )
     @Winuser.run_message_loop()
@@ -467,9 +486,7 @@ fn run(smoke : Bool) -> String raise @Win32Runtime.Win32Failure {
     )
   }
   if app.paints < SMOKE_FRAMES || app.presents < SMOKE_FRAMES {
-    abort(
-      "sysmon_app FAILED: paints=\{app.paints} presents=\{app.presents}",
-    )
+    abort("sysmon_app FAILED: paints=\{app.paints} presents=\{app.presents}")
   }
   if app.gdi_end != app.gdi_baseline {
     abort(

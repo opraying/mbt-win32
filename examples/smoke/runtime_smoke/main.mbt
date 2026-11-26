@@ -4,7 +4,6 @@
 /// - `OwnedHandle` RAII wrapper over real `CreateEventW` / `CloseHandle`
 /// - `SystemTime` & `FileTime` codecs over `GetSystemTime` / `GetSystemTimeAsFileTime`
 /// - `Win32Failure` structured error handling
-
 #cfg(platform="windows")
 fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   // 1. UTF-16LE roundtrip with real Win32 GetTempPathW
@@ -17,22 +16,37 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   // 2. OwnedHandle over real CreateEventW + SetEvent + WaitForSingleObject + close()
   let before = @Win32Runtime.live_handles()
   let raw_ev = @Win32Runtime.with_wide_cstr("Local\\mbt_win32_runtime_smoke", name_p => {
-    @Synchapi.create_event_w(@Win32Runtime.null_ptr(), @Foundation.TRUE, @Foundation.FALSE, name_p)
+    @Synchapi.create_event_w(
+      @Win32Runtime.null_ptr(),
+      @Foundation.TRUE,
+      @Foundation.FALSE,
+      name_p,
+    )
   })
   let ev = @Win32Runtime.OwnedHandle::from_raw_checked(raw_ev)
-  println("OwnedHandle raw=\{ev.raw()} live=\{@Win32Runtime.live_handles() - before}")
+  println(
+    "OwnedHandle raw=\{ev.raw()} live=\{@Win32Runtime.live_handles() - before}",
+  )
   @Win32Runtime.check_win32_bool(@Synchapi.set_event_sys(ev.raw()))
   let w = @Synchapi.wait_for_single_object(ev.raw(), 0U)
-  println("WaitForSingleObject=\{w} (WAIT_OBJECT_0=\{@Foundation.WAIT_OBJECT_0})")
+  println(
+    "WaitForSingleObject=\{w} (WAIT_OBJECT_0=\{@Foundation.WAIT_OBJECT_0})",
+  )
   match ev.close() {
-    Ok(_) => println("OwnedHandle::close ok, live=\{@Win32Runtime.live_handles() - before}")
+    Ok(_) =>
+      println(
+        "OwnedHandle::close ok, live=\{@Win32Runtime.live_handles() - before}",
+      )
     Err(e) => abort("OwnedHandle::close failed: \{e}")
   }
 
   // 3. Named value structs: SystemTime & FileTime
   let st_bytes = @Sysinfoapi.system_time_bytes()
   match @Win32Runtime.SystemTime::from_bytes(st_bytes) {
-    Some(st) => println("SystemTime=\{st.year}-\{st.month}-\{st.day} \{st.hour}:\{st.minute}:\{st.second}")
+    Some(st) =>
+      println(
+        "SystemTime=\{st.year}-\{st.month}-\{st.day} \{st.hour}:\{st.minute}:\{st.second}",
+      )
     None => abort("SystemTime decode failed")
   }
   let ft_bytes = @Sysinfoapi.system_time_as_file_time_bytes()
@@ -58,9 +72,12 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   let unk = bc.query_interface(@Win32Runtime.iid_iunknown())
   let rc1 = unk.release()
   let rc2 = bc.release()
-  println("COM CreateBindCtx QI(IUnknown)+Release ok: raw=\{raw_bc} rc1=\{rc1} rc2=\{rc2}")
+  println(
+    "COM CreateBindCtx QI(IUnknown)+Release ok: raw=\{raw_bc} rc1=\{rc1} rc2=\{rc2}",
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   let _ = @Foundation.TRUE
@@ -75,9 +92,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 fn main {
-  try {
-    run_smoke()
-  } catch {
+  run_smoke() catch {
     e => abort("runtime_smoke failed: \{e}")
   }
 }

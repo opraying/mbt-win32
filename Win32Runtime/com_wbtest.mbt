@@ -1,8 +1,8 @@
 ///|
-extern "C" fn win32_test_mock_com_new(tag : Int) -> UInt64 = "win32_test_mock_com_new"
+extern "C" fn win32_test_mock_com_new(tag : Int32) -> UInt64 = "win32_test_mock_com_new"
 
 ///|
-extern "C" fn win32_test_mock_com_refcount(raw : UInt64) -> Int = "win32_test_mock_com_refcount"
+extern "C" fn win32_test_mock_com_refcount(raw : UInt64) -> Int32 = "win32_test_mock_com_refcount"
 
 ///|
 extern "C" fn win32_test_mock_com_live() -> Int64 = "win32_test_mock_com_live"
@@ -48,7 +48,9 @@ test "ComPtr lifecycle, AddRef/Release, QueryInterface, vtable call" {
   }
   assert_true(qi_ok)
   // QueryInterface with unknown IID raises E_NOINTERFACE (0x80004002)
-  let bad_iid = Guid::new(1U, 2, 3, b'\x01', b'\x02', b'\x03', b'\x04', b'\x05', b'\x06', b'\x07', b'\x08')
+  let bad_iid = Guid::new(
+    1U, 2, 3, b'\x01', b'\x02', b'\x03', b'\x04', b'\x05', b'\x06', b'\x07', b'\x08',
+  )
   let qi_hr = try {
     let _ = p.query_interface(bad_iid)
     0
@@ -56,14 +58,14 @@ test "ComPtr lifecycle, AddRef/Release, QueryInterface, vtable call" {
     HResultError(hr) => hr
     _ => 0
   }
-  assert_eq(qi_hr, (0x80004002U).reinterpret_as_int())
+  assert_eq(qi_hr, 0x80004002U.reinterpret_as_int())
   // Vtable slot 3: mock_add(10, 25, &out) -> tag(100) + 10 + 25 = 135
   let out_buf = FixedArray::make(8, b'\x00')
   let hr_add = p.call3(3, 10UL, 25UL, fixed_bytes_ptr(out_buf))
   assert_eq(hr_add, 0)
   assert_eq(read_u64_le(Bytes::from_array(out_buf), 0), 135UL)
   // Vtable slot 4: mock_fail() -> E_FAIL (0x80004005)
-  assert_eq(p.call0(4), (0x80004005U).reinterpret_as_int())
+  assert_eq(p.call0(4), 0x80004005U.reinterpret_as_int())
   // Release both wrappers -> mock object freed
   assert_eq(p2.release(), 1U)
   assert_eq(p.release(), 0U)
@@ -100,11 +102,21 @@ test "ComPtr callf: mixed int/float args and float/double returns" {
   let f = p.callf_f32(6, f32_arg(2.5), f64_arg(4.0), 0UL, 0UL, 0UL, 0UL, 0b11)
   assert_eq(f, 17.0)
   // slot 7: sum_d(1, 2, 3, d=0.5, 4, f=0.25) = 10.75
-  let d = p.callf_f64(7, 1UL, 2UL, 3UL, f64_arg(0.5), 4UL, f64_arg(0.25), 0b101000)
+  let d = p.callf_f64(
+    7,
+    1UL,
+    2UL,
+    3UL,
+    f64_arg(0.5),
+    4UL,
+    f64_arg(0.25),
+    0b101000,
+  )
   assert_eq(d, 10.75)
   assert_eq(p.release(), 0U)
   assert_eq(win32_test_mock_com_live(), base_mock)
 }
+
 ///|
 test "ComPtr call12 / callf12: >6 args incl. FP stack slots" {
   let base_mock = win32_test_mock_com_live()
@@ -114,7 +126,9 @@ test "ComPtr call12 / callf12: >6 args incl. FP stack slots" {
     None => abort("expected ComPtr")
   }
   // slot 9: sum12(1..12) = sum(i*i) = 650
-  let s = p.call12(9, 1UL, 2UL, 3UL, 4UL, 5UL, 6UL, 7UL, 8UL, 9UL, 10UL, 11UL, 12UL)
+  let s = p.call12(
+    9, 1UL, 2UL, 3UL, 4UL, 5UL, 6UL, 7UL, 8UL, 9UL, 10UL, 11UL, 12UL,
+  )
   assert_eq(s, 650)
   // slot 8: wide(a=1, b=0.5, c=2, d=0.25, e=3, f=4, g=0.125, h=6, out) + tag 5
   let out_buf = FixedArray::make(8, b'\x00')
@@ -136,7 +150,10 @@ test "ComPtr call12 / callf12: >6 args incl. FP stack slots" {
   )
   assert_eq(r, 5L)
   // 1 + 5 + 2 + 25 + 3 + 4 + 125 + 6 + 5 = 176
-  assert_eq(read_u64_le(Bytes::from_array(out_buf), 0).reinterpret_as_double(), 176.0)
+  assert_eq(
+    read_u64_le(Bytes::from_array(out_buf), 0).reinterpret_as_double(),
+    176.0,
+  )
   // callf12_f64 on a <=6-arg FP method still works (slot 7)
   let d = p.callf12_f64(
     7,
@@ -217,7 +234,7 @@ test "co_initialize_apartment and co_create_instance host fallback" {
     HResultError(hr) => hr
     _ => 0
   }
-  assert_eq(init_res, (0x80004001U).reinterpret_as_int())
+  assert_eq(init_res, 0x80004001U.reinterpret_as_int())
   co_uninitialize()
   let inst_res = try {
     let _ = co_create_instance(iid_iunknown(), iid_iunknown())
@@ -226,7 +243,7 @@ test "co_initialize_apartment and co_create_instance host fallback" {
     HResultError(hr) => hr
     _ => 0
   }
-  assert_eq(inst_res, (0x80004001U).reinterpret_as_int())
+  assert_eq(inst_res, 0x80004001U.reinterpret_as_int())
 
   // Verify zero-heap-allocation TLS out-slot stack (including >16 deep heap fallback + mock COM write)
   let base_mock = win32_test_mock_com_live()

@@ -7,9 +7,5 @@ import {
 
 options(
   "native-stub": [ "winsqlite_stub.c" ],
-  link: {
-    "native": {
-      "stub-cc-flags": "-O2 -DNDEBUG",
-    },
-  },
+  link: { "native": { "stub-cc-flags": "-O2 -DNDEBUG" } },
 )

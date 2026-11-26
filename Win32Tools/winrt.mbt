@@ -63,7 +63,7 @@ pub struct RtType {
   /// ginst: argument types (may contain `var` inside generic definitions)
   args : Array[RtType]
   /// var: generic parameter index
-  idx : Int
+  idx : Int32
   /// struct: instance fields in layout order
   fields : Array[RtField]
   /// byref / array element
@@ -116,7 +116,7 @@ pub struct RtTypeDef {
   /// `[ContractVersion]`: API contract (`Windows.Foundation.UniversalApiContract`)
   /// and version (`major << 16 | minor`); `""` / 0 when absent.
   contract : String
-  contract_ver : Int
+  contract_ver : Int32
 }
 
 ///|
@@ -208,16 +208,18 @@ fn rt_type_from_json(j : Json) -> RtType {
           Some(Number(n, ..)) => n.to_int()
           _ => -1
         },
-        fields: rt_arr(obj, "fields").filter_map(fj => match fj {
-          Object(f) =>
-            Some({
-              name: rt_str(f, "name"),
-              ty: match f.get("t") {
-                Some(t) => rt_type_from_json(t)
-                None => rt_unknown()
-              },
-            })
-          _ => None
+        fields: rt_arr(obj, "fields").filter_map(fj => {
+          match fj {
+            Object(f) =>
+              Some({
+                name: rt_str(f, "name"),
+                ty: match f.get("t") {
+                  Some(t) => rt_type_from_json(t)
+                  None => rt_unknown()
+                },
+              })
+            _ => None
+          }
         }),
         inner: match obj.get("t") {
           Some(Object(_) as inner) => Some(rt_type_from_json(inner))
@@ -307,7 +309,7 @@ pub fn RtUnit::from_json_text(text : String) -> Result[RtUnit, String] {
       None => ()
     }
   }
-  Ok({ types, missing: rt_strs(obj, "missing"), refs })
+  Ok({ types, missing: rt_strs(obj, "missing"), refs, })
 }
 
 // ---------------------------------------------------------------------------
@@ -444,7 +446,7 @@ pub struct RtGenSpec {
 }
 
 ///|
-fn rt_parse_spec(chars : Array[Char], pos : Ref[Int]) -> RtGenSpec? {
+fn rt_parse_spec(chars : Array[Char], pos : Ref[Int32]) -> RtGenSpec? {
   let sb = StringBuilder()
   while pos.val < chars.length() {
     let ch = chars[pos.val]
@@ -479,7 +481,7 @@ fn rt_parse_spec(chars : Array[Char], pos : Ref[Int]) -> RtGenSpec? {
       }
     }
   }
-  Some({ name, args })
+  Some({ name, args, })
 }
 
 ///|
@@ -488,7 +490,7 @@ fn rt_parse_spec(chars : Array[Char], pos : Ref[Int]) -> RtGenSpec? {
 /// or nested instantiations). `None` when malformed or not generic.
 pub fn parse_winrt_generic(s : String) -> RtGenSpec? {
   let chars = s.to_array()
-  let pos : Ref[Int] = { val: 0 }
+  let pos : Ref[Int32] = { val: 0, }
   match rt_parse_spec(chars, pos) {
     Some(sp) if pos.val == chars.length() && sp.args.length() > 0 => Some(sp)
     _ => None
@@ -497,7 +499,7 @@ pub fn parse_winrt_generic(s : String) -> RtGenSpec? {
 
 ///|
 fn rt_mk(k : String, t : String, sig : String) -> RtType {
-  { ..rt_unknown(), k, t, sig }
+  { ..rt_unknown(), k, t, sig, }
 }
 
 ///|
@@ -529,7 +531,11 @@ fn rt_builtin(name : String) -> RtType? {
 }
 
 ///|
-fn rt_collect_spec(sp : RtGenSpec, out : Array[String], seen : Map[String, Bool]) -> Unit {
+fn rt_collect_spec(
+  sp : RtGenSpec,
+  out : Array[String],
+  seen : Map[String, Bool],
+) -> Unit {
   let tok = if sp.args.length() > 0 {
     sp.name
   } else if rt_builtin(sp.name) is Some(_) {
@@ -549,7 +555,9 @@ fn rt_collect_spec(sp : RtGenSpec, out : Array[String], seen : Map[String, Bool]
 ///|
 /// Extra reader inputs for `generics`: generic definitions (emitted as types)
 /// and `=Full.Name` references for non-builtin arguments.
-pub fn winrt_generic_inputs(generics : Array[String]) -> Result[Array[String], String] {
+pub fn winrt_generic_inputs(
+  generics : Array[String],
+) -> Result[Array[String], String] {
   let out : Array[String] = []
   let seen : Map[String, Bool] = Map([])
   for g in generics {
@@ -601,14 +609,14 @@ fn rt_subst(t : RtType, targs : Array[RtType]) -> RtType {
   match t.k {
     "var" => if t.idx >= 0 && t.idx < targs.length() { targs[t.idx] } else { t }
     "byref" | "array" | "ptr" =>
-      { ..t, inner: t.inner.map(i => rt_subst(i, targs)) }
+      { ..t, inner: t.inner.map(i => rt_subst(i, targs)), }
     "ginst" =>
       if t.args.is_empty() {
         t
       } else {
         let args = t.args.map(a => rt_subst(a, targs))
         let argsigs = args.map(a => a.sig)
-        { ..t, args, argsigs, sig: rt_pinterface_sig(t.guid, argsigs) }
+        { ..t, args, argsigs, sig: rt_pinterface_sig(t.guid, argsigs), }
       }
     _ => t
   }
@@ -639,8 +647,8 @@ priv struct RtMap {
   /// wrapper type name (code "wrap") / struct helper suffix (code "struct")
   wrap : String
   /// ABI size / alignment of one value (8 for pointers / HSTRING)
-  size : Int
-  align : Int
+  size : Int32
+  align : Int32
 }
 
 ///|
@@ -649,9 +657,9 @@ priv struct RtStruct {
   mbt : String
   snake : String
   full : String
-  size : Int
-  align : Int
-  fields : Array[(String, RtMap, Int)]
+  size : Int32
+  align : Int32
+  fields : Array[(String, RtMap, Int32)]
   mut used_read : Bool
   mut used_read_fixed : Bool
   mut used_write : Bool
@@ -666,8 +674,8 @@ priv struct RtEmitter {
   type_names : Map[String, Bool] // MoonBit type names already taken
   externals : Map[String, String] // full name -> package of a [winrt] dep
   implement : Map[String, Bool] // wrappers that get IFoo::implement
-  contracts : Map[String, (String, Int)] // full name -> ([ContractVersion] contract, major)
-  min_build : Int // windows-target.toml floor (0 = no guards)
+  contracts : Map[String, (String, Int32)] // full name -> ([ContractVersion] contract, major)
+  min_build : Int32 // windows-target.toml floor (0 = no guards)
   mut out : StringBuilder
   mut use_guid : Bool
   mut use_out : Bool
@@ -703,7 +711,7 @@ fn rt_prim_mbt(p : String) -> String? {
 }
 
 ///|
-fn rt_prim_size(p : String) -> Int {
+fn rt_prim_size(p : String) -> Int32 {
   match p {
     "b1" | "u1" | "i1" => 1
     "i2" | "u2" | "c2" => 2
@@ -717,7 +725,7 @@ fn rt_prim_map(code : String) -> RtMap? {
   match rt_prim_mbt(code) {
     Some(m) => {
       let n = rt_prim_size(code)
-      Some({ mbt: m, code, wrap: "", size: n, align: n })
+      Some({ mbt: m, code, wrap: "", size: n, align: n, })
     }
     None => None
   }
@@ -725,7 +733,7 @@ fn rt_prim_map(code : String) -> RtMap? {
 
 ///|
 fn rt_ptr_map(mbt : String, code : String, wrap : String) -> RtMap {
-  { mbt, code, wrap, size: 8, align: 8 }
+  { mbt, code, wrap, size: 8, align: 8, }
 }
 
 ///|
@@ -743,7 +751,7 @@ fn rt_is_iface(m : RtMap) -> Bool {
 }
 
 ///|
-fn rt_align_up(n : Int, a : Int) -> Int {
+fn rt_align_up(n : Int32, a : Int32) -> Int32 {
   if a <= 1 {
     n
   } else {
@@ -759,16 +767,21 @@ fn RtEmitter::map_type(self : RtEmitter, t : RtType) -> RtMap? {
       match self.enums.get(t.n) {
         // Projected (same-namespace) enum: typed MoonBit enum / flags newtype.
         Some((name, u)) =>
-          Some({ mbt: name, code: "e" + u, wrap: name, size: 4, align: 4 })
+          Some({ mbt: name, code: "e" + u, wrap: name, size: 4, align: 4, })
         None =>
           match self.externals.get(t.n) {
             // Enum projected by a `[winrt] deps` package.
             Some(p) => {
               let name = "@\{p}.\{rt_short(t.n)}"
               let u = if t.u == "u4" { "u4" } else { "i4" }
-              Some({ mbt: name, code: "e" + u, wrap: name, size: 4, align: 4 })
+              Some({ mbt: name, code: "e" + u, wrap: name, size: 4, align: 4, })
             }
-            None => if t.u == "u4" { rt_prim_map("u4") } else { rt_prim_map("i4") }
+            None =>
+              if t.u == "u4" {
+                rt_prim_map("u4")
+              } else {
+                rt_prim_map("i4")
+              }
           }
       }
     "struct" =>
@@ -777,7 +790,13 @@ fn RtEmitter::map_type(self : RtEmitter, t : RtType) -> RtMap? {
         None => self.struct_map(t)
       }
     "guid" =>
-      Some({ mbt: "@Win32Runtime.Guid", code: "guid", wrap: "", size: 16, align: 4 })
+      Some({
+        mbt: "@Win32Runtime.Guid",
+        code: "guid",
+        wrap: "",
+        size: 16,
+        align: 4,
+      })
     "string" => Some(rt_ptr_map("String", "string", ""))
     "object" | "delegate" => Some(rt_ptr_map("@Win32Runtime.ComPtr", "com", ""))
     "ginst" =>
@@ -981,7 +1000,9 @@ fn RtEmitter::emit_async_wrapper(
   match progress_ty {
     Some(_) => {
       self.line("  match on_progress {")
-      self.line("    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)")
+      self.line(
+        "    Some(cb) => @Win32Runtime.wait_async_with_progress(w_op, cb)",
+      )
       self.line("    None => @Win32Runtime.wait_async(w_op.operation())")
       self.line("  }")
     }
@@ -1000,7 +1021,7 @@ fn RtEmitter::struct_map(self : RtEmitter, t : RtType) -> RtMap? {
       if t.fields.is_empty() {
         return None
       }
-      let fields : Array[(String, RtMap, Int)] = []
+      let fields : Array[(String, RtMap, Int32)] = []
       let mut off = 0
       let mut align = 1
       for f in t.fields {
@@ -1036,7 +1057,13 @@ fn RtEmitter::struct_map(self : RtEmitter, t : RtType) -> RtMap? {
       s
     }
   }
-  Some({ mbt: s.mbt, code: "struct", wrap: s.snake, size: s.size, align: s.align })
+  Some({
+    mbt: s.mbt,
+    code: "struct",
+    wrap: s.snake,
+    size: s.size,
+    align: s.align,
+  })
 }
 
 ///|
@@ -1045,7 +1072,7 @@ fn RtEmitter::mark(
   self : RtEmitter,
   m : RtMap,
   write : Bool,
-  fixed? : Bool = false,
+  fixed~ : Bool = false,
 ) -> Unit {
   if m.code == "guid" {
     if write {
@@ -1120,7 +1147,7 @@ fn rt_arg_expr(m : RtMap, v : String) -> String {
 }
 
 ///|
-fn rt_off(base : String, n : Int) -> String {
+fn rt_off(base : String, n : Int32) -> String {
   if n == 0 {
     base
   } else {
@@ -1138,7 +1165,7 @@ fn RtEmitter::read_expr(
   m : RtMap,
   b : String,
   o : String,
-  fixed? : Bool = false,
+  fixed~ : Bool = false,
 ) -> String {
   let sfx = if fixed { "_fixed" } else { "" }
   match m.code {
@@ -1230,7 +1257,8 @@ fn RtEmitter::out_expr(
     "ei4" | "eu4" => self.read_expr(m, buf, "0", fixed=true)
     "i8" => "@Win32Runtime.read_i64_le_fixed(\{buf}, 0)"
     "u8" => "@Win32Runtime.read_u64_le_fixed(\{buf}, 0)"
-    "f4" => "Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(\{buf}, 0))"
+    "f4" =>
+      "Float::reinterpret_from_uint(@Win32Runtime.read_u32_le_fixed(\{buf}, 0))"
     "f8" => "@Win32Runtime.read_u64_le_fixed(\{buf}, 0).reinterpret_as_double()"
     "guid" | "struct" => self.read_expr(m, buf, "0", fixed=true)
     "async" => {
@@ -1274,18 +1302,8 @@ fn RtEmitter::out_expr(
 ///|
 fn rt_reserved_methods() -> Array[String] {
   [
-    "iid",
-    "from_com",
-    "from_com_ptr",
-    "query",
-    "query_available",
-    "cast",
-    "query_as",
-    "cast_as",
-    "as_com",
-    "as_com_ptr",
-    "release",
-    "completed_handler_iid",
+    "iid", "from_com", "from_com_ptr", "query", "query_available", "cast", "query_as",
+    "cast_as", "as_com", "as_com_ptr", "release", "completed_handler_iid",
   ]
 }
 
@@ -1374,7 +1392,9 @@ fn RtEmitter::emit_result_iids(
       self.line(
         "/// IID of the completion handler for `\{mname}`'s async result (pass to",
       )
-      self.line("/// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).")
+      self.line(
+        "/// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).",
+      )
       self.line(
         "pub fn \{wrapper}::\{mname}_completed_handler_iid() -> @Win32Runtime.Guid {",
       )
@@ -1390,7 +1410,9 @@ fn RtEmitter::emit_result_iids(
     self.line(
       "/// IID of the completion handler for `\{mname}`'s `\{t.n}` (pass to",
     )
-    self.line("/// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).")
+    self.line(
+      "/// `@WinRT.await_async`; a returned `AsyncOperation` already carries it).",
+    )
     self.line(
       "pub fn \{wrapper}::\{mname}_completed_handler_iid() -> @Win32Runtime.Guid {",
     )
@@ -1422,8 +1444,8 @@ fn RtEmitter::emit_method(
   m : RtMethod,
   mname : String,
   targs : Array[RtType],
-  vis? : String = "pub ",
-  iids? : Bool = true,
+  vis~ : String = "pub ",
+  iids~ : Bool = true,
 ) -> (String, Array[String])? {
   let sig_params : Array[String] = []
   let prelude : Array[String] = []
@@ -1447,15 +1469,11 @@ fn RtEmitter::emit_method(
     args.push(ptr)
     arm64_args.push(ptr)
     let o = opt && rt_is_iface(mp)
-    ({ mbt: if o { mp.mbt + "?" } else { mp.mbt }, expr: "", ty }, buf)
+    ({ mbt: if o { mp.mbt + "?" } else { mp.mbt }, expr: "", ty, }, buf)
   }
   for i, p in m.params {
     let t = rt_subst(p.ty, targs)
-    let base = if p.name.is_empty() {
-      "arg\{i}"
-    } else {
-      winrt_snake(p.name)
-    }
+    let base = if p.name.is_empty() { "arg\{i}" } else { winrt_snake(p.name) }
     let mut pn = rt_ident(base)
     if pn.has_prefix("w_") || used.contains(pn) {
       pn = pn + "_\{i}"
@@ -1470,7 +1488,9 @@ fn RtEmitter::emit_method(
         unsupported = "out " + p.name + ": " + rt_describe(arr)
         break
       }
-      outs.push(self.recv_out(em, arr, outs.length(), prelude, args, arm64_args~))
+      outs.push(
+        self.recv_out(em, arr, outs.length(), prelude, args, arm64_args~),
+      )
       continue
     }
     if t.k == "byref" || p.is_out {
@@ -1497,9 +1517,7 @@ fn RtEmitter::emit_method(
         args.push(fb_ptr)
         arm64_args.push(fb_len)
         arm64_args.push(fb_ptr)
-        post.push(
-          "for w_i = 0; w_i < \{pn}.length(); w_i = w_i + 1 {",
-        )
+        post.push("for w_i = 0; w_i < \{pn}.length(); w_i = w_i + 1 {")
         post.push(
           "  \{pn}[w_i] = \{self.read_expr(em, fb, "w_i * \{em.size}", fixed=true)}",
         )
@@ -1527,7 +1545,7 @@ fn RtEmitter::emit_method(
         continue
       }
       let (o, buf) = value_out(mp, inner, true)
-      outs.push({ ..o, expr: self.out_expr(mp, buf, rt_is_iface(mp)) })
+      outs.push({ ..o, expr: self.out_expr(mp, buf, rt_is_iface(mp)), })
       continue
     }
     if t.k == "array" {
@@ -1612,7 +1630,10 @@ fn RtEmitter::emit_method(
         None => None
       }
       match em {
-        Some(em) => outs.push(self.recv_out(em, rt, outs.length(), prelude, args, arm64_args~))
+        Some(em) =>
+          outs.push(
+            self.recv_out(em, rt, outs.length(), prelude, args, arm64_args~),
+          )
         None => unsupported = "return " + rt_describe(rt)
       }
     } else {
@@ -1699,7 +1720,7 @@ fn RtEmitter::emit_method(
   for s in prelude {
     self.line("  " + s)
   }
-  fn fmt_call(a : Array[String], msk : Int) -> String {
+  fn fmt_call(a : Array[String], msk : Int32) -> String {
     if msk != 0 {
       let padded = a.copy()
       let width = if a.length() <= 6 { 6 } else { 12 }
@@ -1748,9 +1769,11 @@ fn RtEmitter::emit_method(
   self.line("}")
   match async_info {
     Some((async_ty, progress_ty)) if emit_op_async => {
-      let call_args = sig_params.map(s => match s.split(" : ").next() {
-        Some(n) => n.to_owned()
-        None => s
+      let call_args = sig_params.map(s => {
+        match s.split(" : ").next() {
+          Some(n) => n.to_owned()
+          None => s
+        }
       })
       self.emit_async_wrapper(
         td,
@@ -1787,11 +1810,7 @@ fn RtEmitter::hfa_scalars(
   if mp.code != "struct" {
     return None
   }
-  fn collect(
-    m : RtMap,
-    ex : String,
-    out : Array[(String, String)],
-  ) -> String? {
+  fn collect(m : RtMap, ex : String, out : Array[(String, String)]) -> String? {
     if m.code == "f4" {
       out.push((ex, "f32_arg"))
       return Some("f4")
@@ -1807,7 +1826,9 @@ fn RtEmitter::hfa_scalars(
       if s.snake == m.wrap {
         let mut kind = ""
         for f in s.fields {
-          guard collect(f.1, "\{ex}.\{f.0}", out) is Some(fk) else { return None }
+          guard collect(f.1, "\{ex}.\{f.0}", out) is Some(fk) else {
+            return None
+          }
           if kind.is_empty() {
             kind = fk
           } else if kind != fk {
@@ -1832,7 +1853,7 @@ fn RtEmitter::pinned_copy(
   self : RtEmitter,
   mp : RtMap,
   pn : String,
-  i : Int,
+  i : Int32,
   prelude : Array[String],
 ) -> String {
   if mp.code == "guid" {
@@ -1854,11 +1875,11 @@ fn RtEmitter::pass_array(
   self : RtEmitter,
   em : RtMap,
   pn : String,
-  i : Int,
+  i : Int32,
   sig_params : Array[String],
   prelude : Array[String],
   args : Array[String],
-  arm64_args? : Array[String] = [],
+  arm64_args~ : Array[String] = [],
 ) -> Unit {
   if em.code == "u1" {
     sig_params.push("\{pn} : Bytes")
@@ -1913,10 +1934,10 @@ fn RtEmitter::recv_out(
   self : RtEmitter,
   em : RtMap,
   arr : RtType,
-  k : Int,
+  k : Int32,
   prelude : Array[String],
   args : Array[String],
-  arm64_args? : Array[String] = [],
+  arm64_args~ : Array[String] = [],
 ) -> RtOut {
   let nb = "w_n\{k}"
   let pb = "w_p\{k}"
@@ -1929,7 +1950,7 @@ fn RtEmitter::recv_out(
   self.use_out = true
   if em.code == "u1" {
     self.use_recv_bytes = true
-    return { mbt: "Bytes", expr: "winrt_recv_bytes(\{nb}, \{pb})", ty: arr }
+    return { mbt: "Bytes", expr: "winrt_recv_bytes(\{nb}, \{pb})", ty: arr, }
   }
   self.use_recv = true
   let elem = self.read_expr(em, "w_b", "w_o")
@@ -1964,7 +1985,11 @@ fn RtEmitter::contract_cond(self : RtEmitter, full : String) -> String? {
 
 ///|
 /// The runtime guard line for `full` (a type newer than the floor), or "".
-fn RtEmitter::contract_guard(self : RtEmitter, full : String, indent : String) -> String {
+fn RtEmitter::contract_guard(
+  self : RtEmitter,
+  full : String,
+  indent : String,
+) -> String {
   guard self.contracts.get(full) is Some((c, major)) else { return "" }
   if !contract_above_floor(c, major, self.min_build) {
     return ""
@@ -1999,7 +2024,9 @@ fn RtEmitter::emit_wrapper(
   self.line("/// \{doc}: an owned interface pointer.")
   self.out.write_string(doc_line(winrt_type_summary(td.ns, td.name)))
   self.since_doc(td.full_name())
-  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
+  self.line(
+    "/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>",
+  )
   self.line("pub struct \{wrapper}(@Win32Runtime.ComPtr)")
   self.line("")
   self.line("///|")
@@ -2048,7 +2075,11 @@ fn RtEmitter::emit_wrapper(
   self.line(
     "pub fn \{wrapper}::query(obj : @Win32Runtime.ComPtr) -> \{wrapper} raise @Win32Runtime.Win32Failure {",
   )
-  let guard_q = if targs.is_empty() { self.contract_guard(td.full_name(), "  ") } else { "" }
+  let guard_q = if targs.is_empty() {
+    self.contract_guard(td.full_name(), "  ")
+  } else {
+    ""
+  }
   if !guard_q.is_empty() {
     self.out.write_string(guard_q)
   }
@@ -2107,9 +2138,7 @@ fn RtEmitter::emit_wrapper(
   )
   self.line("")
   self.line("///|")
-  self.line(
-    "pub impl @Win32Runtime.IsComInterface for \{wrapper} with iid() {",
-  )
+  self.line("pub impl @Win32Runtime.IsComInterface for \{wrapper} with iid() {")
   self.line("  \{wrapper}::iid()")
   self.line("}")
   self.line("")
@@ -2178,7 +2207,7 @@ fn RtEmitter::emit_wrapper(
   // prefix of the next): one public method with the extra parameters as
   // labelled optional arguments.
   let families = rt_overload_families(td.methods)
-  let in_family : Map[Int, Bool] = Map([])
+  let in_family : Map[Int32, Bool] = Map([])
   for f in families {
     for m in f {
       in_family.set(m.slot, true)
@@ -2187,13 +2216,13 @@ fn RtEmitter::emit_wrapper(
   // Plain methods whose metadata name is unique in this interface use it
   // even when an `[Overload]` name exists (`GetFilesAsyncOverloadDefault...`
   // → `get_files_async`).
-  let abi_count : Map[String, Int] = Map([])
+  let abi_count : Map[String, Int32] = Map([])
   for m in td.methods {
     if !m.special {
       abi_count.set(m.abi, abi_count.get(m.abi).unwrap_or(0) + 1)
     }
   }
-  let done : Map[Int, Bool] = Map([])
+  let done : Map[Int32, Bool] = Map([])
   for m in td.methods {
     if in_family.contains(m.slot) {
       if done.contains(m.slot) {
@@ -2219,7 +2248,7 @@ fn RtEmitter::emit_wrapper(
       m.name != m.abi &&
       abi_count.get(m.abi) == Some(1) &&
       !taken.contains(winrt_method_name(m.abi, false)) {
-      self.emit_one(td, wrapper, { ..m, name: m.abi }, targs, taken, emitted)
+      self.emit_one(td, wrapper, { ..m, name: m.abi, }, targs, taken, emitted)
     } else {
       self.emit_one(td, wrapper, m, targs, taken, emitted)
     }
@@ -2228,9 +2257,7 @@ fn RtEmitter::emit_wrapper(
   if !taken.contains("tap") {
     self.line("")
     self.line("///|")
-    self.line(
-      "pub extend \{wrapper} with @Win32Runtime.AsComPtr::{tap}",
-    )
+    self.line("pub extend \{wrapper} with @Win32Runtime.AsComPtr::{tap}")
   }
   if self.implement.contains(wrapper) {
     self.emit_implement(td, wrapper, targs, title)
@@ -2269,7 +2296,9 @@ fn RtEmitter::impl_arg(
       Some(name)
     }
     "wrap" => {
-      pre.push("let \{name} = \{m.wrap}::from_com(@Win32Runtime.borrow_com(\{a}))")
+      pre.push(
+        "let \{name} = \{m.wrap}::from_com(@Win32Runtime.borrow_com(\{a}))",
+      )
       pre.push("defer \{name}.release()")
       Some(name)
     }
@@ -2439,7 +2468,11 @@ fn RtEmitter::emit_implement(
 }
 
 ///|
-fn rt_take_name(taken : Map[String, Bool], base : String, slot : Int) -> String {
+fn rt_take_name(
+  taken : Map[String, Bool],
+  base : String,
+  slot : Int32,
+) -> String {
   let mut mname = base
   if taken.contains(mname) {
     mname = base + "_"
@@ -2584,28 +2617,47 @@ fn RtEmitter::emit_family(
   }
   let all = sigs[sigs.length() - 1].1
   let base_n = sigs[0].1.length()
-  let names = all.map(s => match s.split(" : ").next() { Some(n) => n.to_owned(); None => s })
+  let names = all.map(s => {
+    match s.split(" : ").next() {
+      Some(n) => n.to_owned()
+      None => s
+    }
+  })
   let tys = all.map(s => {
     let parts = s.split(" : ").collect()
-    if parts.length() >= 2 { parts[1].to_owned() } else { "" }
+    if parts.length() >= 2 {
+      parts[1].to_owned()
+    } else {
+      ""
+    }
   })
   let sig_s : Array[String] = []
   for i, n in names {
-    sig_s.push(if i < base_n { "\{n} : \{tys[i]}" } else { "\{n}? : \{tys[i]}" })
+    sig_s.push(
+      if i < base_n {
+        "\{n} : \{tys[i]}"
+      } else {
+        "\{n}? : \{tys[i]}"
+      },
+    )
   }
   let ret = sigs[0].0
   self.line("")
   self.line("///|")
   self.line(
     "/// `\{td.name}::\{longest.abi}` overloads: " +
-    fam.map(m => "`\{m.name}` (slot \{m.slot}, \{m.params.length()} params)").join(", ") +
+    fam
+    .map(m => "`\{m.name}` (slot \{m.slot}, \{m.params.length()} params)")
+    .join(", ") +
     ".",
   )
   self.line(
     "/// Optional arguments select the overload; giving only some of one overload's",
   )
   self.line("/// extra arguments raises `E_INVALIDARG`.")
-  self.out.write_string(doc_line(winrt_member_summary(td.ns, td.name, longest.abi)))
+  self.out.write_string(
+    doc_line(winrt_member_summary(td.ns, td.name, longest.abi)),
+  )
   self.out.write_string(winrt_member_link(td.full_name(), longest.abi))
   let params_s = if sig_s.is_empty() { "" } else { ", " + sig_s.join(", ") }
   self.line(
@@ -2616,18 +2668,30 @@ fn RtEmitter::emit_family(
     let e = extras[0]
     let base_args = names[:base_n].to_owned()
     self.line("  match \{e} {")
-    self.line("    Some(\{e}) => self.\{privs[1]}(\{[..base_args, e].join(", ")})")
+    self.line(
+      "    Some(\{e}) => self.\{privs[1]}(\{[..base_args, e].join(", ")})",
+    )
     self.line("    None => self.\{privs[0]}(\{base_args.join(", ")})")
     self.line("  }")
   } else {
     self.line("  match (\{extras.join(", ")}) {")
     for k, s in sigs {
       let n_k = s.1.length() - base_n
-      let pats = extras.mapi((j, e) => if j < n_k { "Some(\{e})" } else { "None" })
-      self.line("    (\{pats.join(", ")}) => self.\{privs[k]}(\{names[:base_n + n_k].to_owned().join(", ")})")
+      let pats = extras.mapi((j, e) => {
+        if j < n_k {
+          "Some(\{e})"
+        } else {
+          "None"
+        }
+      })
+      self.line(
+        "    (\{pats.join(", ")}) => self.\{privs[k]}(\{names[:base_n + n_k].to_owned().join(", ")})",
+      )
     }
-    if fam.length() < (1 << extras.length()) {
-      self.line("    _ => @Win32Runtime.raise_hresult(-2147024809) // E_INVALIDARG")
+    if fam.length() < 1 << extras.length() {
+      self.line(
+        "    _ => @Win32Runtime.raise_hresult(-2147024809) // E_INVALIDARG",
+      )
     }
     self.line("  }")
   }
@@ -2755,7 +2819,9 @@ fn RtEmitter::emit_enum(self : RtEmitter, td : RtTypeDef) -> Unit {
     self.line("")
     self.line("///|")
     self.line("/// `\{td.full_name()}::\{name}` = `\{lit}`.")
-    self.out.write_string(doc_line(winrt_summary("F:\{td.full_name()}.\{name}")))
+    self.out.write_string(
+      doc_line(winrt_summary("F:\{td.full_name()}.\{name}")),
+    )
     self.line("pub const \{prefix}_\{winrt_screaming(name)} : \{ty} = \{lit}")
   }
   match self.enums.get(td.full_name()) {
@@ -2782,7 +2848,11 @@ fn rt_variant(name : String) -> String {
 ///|
 /// `Int32` WinRT enum → MoonBit `enum` with one constructor per member plus
 /// `Unrecognized(Int)` for values this projection does not know.
-fn RtEmitter::emit_enum_type(self : RtEmitter, td : RtTypeDef, mbt : String) -> Unit {
+fn RtEmitter::emit_enum_type(
+  self : RtEmitter,
+  td : RtTypeDef,
+  mbt : String,
+) -> Unit {
   let names = td.values.map(v => rt_variant(v.0))
   let mut other = "Unrecognized"
   while names.contains(other) {
@@ -2790,12 +2860,18 @@ fn RtEmitter::emit_enum_type(self : RtEmitter, td : RtTypeDef, mbt : String) -> 
   }
   self.line("")
   self.line("///|")
-  self.line("/// `\{td.full_name()}` (WinRT enum, Int32). `\{other}(v)` carries values")
-  self.line("/// newer than this projection; `to_int` / `from_int` give the ABI value")
+  self.line(
+    "/// `\{td.full_name()}` (WinRT enum, Int32). `\{other}(v)` carries values",
+  )
+  self.line(
+    "/// newer than this projection; `to_int` / `from_int` give the ABI value",
+  )
   self.line("/// (the `\{prefix_of(td)}_*` constants stay for `Int` interop).")
   self.out.write_string(doc_line(winrt_summary("T:\{td.full_name()}")))
   self.since_doc(td.full_name())
-  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
+  self.line(
+    "/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>",
+  )
   self.line("#derive(Eq, Hash, Debug)")
   self.line("pub(all) enum \{mbt} {")
   for n in names {
@@ -2803,9 +2879,10 @@ fn RtEmitter::emit_enum_type(self : RtEmitter, td : RtTypeDef, mbt : String) -> 
   }
   self.line("  \{other}(Int)")
   self.line("}")
-  for tr in [
-    "Eq::{equal, not_equal}", "Hash::{hash_combine, hash}", "@debug.Debug::{to_repr}",
-  ] {
+  for
+    tr in [
+      "Eq::{equal, not_equal}", "Hash::{hash_combine, hash}", "@debug.Debug::{to_repr}",
+    ] {
     self.line("")
     self.line("///|")
     self.line("pub extend \{mbt} with \{tr}")
@@ -2866,7 +2943,11 @@ fn prefix_of(td : RtTypeDef) -> String {
 /// `UInt32` (`[Flags]`) WinRT enum → MoonBit newtype over the bits with one
 /// constructor function per member, `|` / `&`, `contains` and a `Show` that
 /// lists the member names.
-fn RtEmitter::emit_flags_type(self : RtEmitter, td : RtTypeDef, mbt : String) -> Unit {
+fn RtEmitter::emit_flags_type(
+  self : RtEmitter,
+  td : RtTypeDef,
+  mbt : String,
+) -> Unit {
   let reserved = [
     "bits", "from_bits", "contains", "is_empty", "without", "lor", "land", "lxor",
     "output", "to_string", "hash", "hash_combine", "equal", "not_equal", "to_repr",
@@ -2881,17 +2962,24 @@ fn RtEmitter::emit_flags_type(self : RtEmitter, td : RtTypeDef, mbt : String) ->
   }
   self.line("")
   self.line("///|")
-  self.line("/// `\{td.full_name()}` (WinRT `[Flags]` enum, UInt32): the raw bits, combined")
-  self.line("/// with `|` (e.g. `\{mbt}::\{fns[fns.length() - 1]}() | ...`); the")
+  self.line(
+    "/// `\{td.full_name()}` (WinRT `[Flags]` enum, UInt32): the raw bits, combined",
+  )
+  self.line(
+    "/// with `|` (e.g. `\{mbt}::\{fns[fns.length() - 1]}() | ...`); the",
+  )
   self.line("/// `\{prefix_of(td)}_*` constants stay for `UInt` interop.")
   self.out.write_string(doc_line(winrt_summary("T:\{td.full_name()}")))
   self.since_doc(td.full_name())
-  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
+  self.line(
+    "/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>",
+  )
   self.line("#derive(Eq, Hash, Debug)")
   self.line("pub(all) struct \{mbt}(UInt)")
-  for tr in [
-    "Eq::{equal, not_equal}", "Hash::{hash_combine, hash}", "@debug.Debug::{to_repr}",
-  ] {
+  for
+    tr in [
+      "Eq::{equal, not_equal}", "Hash::{hash_combine, hash}", "@debug.Debug::{to_repr}",
+    ] {
     self.line("")
     self.line("///|")
     self.line("pub extend \{mbt} with \{tr}")
@@ -2979,7 +3067,9 @@ fn RtEmitter::emit_flags_type(self : RtEmitter, td : RtTypeDef, mbt : String) ->
   self.line("  let mut first = true")
   for v in td.values {
     if v.1 != 0L {
-      self.line("  if (self.0 & \{v.1}U) == \{v.1}U && (rest & \{v.1}U) != 0U {")
+      self.line(
+        "  if (self.0 & \{v.1}U) == \{v.1}U && (rest & \{v.1}U) != 0U {",
+      )
       self.line("    if !first {")
       self.line("      logger.write_string(\" | \")")
       self.line("    }")
@@ -3009,11 +3099,21 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
     "/// `\{s.full}` (WinRT struct; \{s.size} bytes, align \{s.align}).",
   )
   self.out.write_string(doc_line(winrt_summary("T:\{s.full}")))
-  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{s.full.to_lower()}>")
+  self.line(
+    "/// Docs: <https://learn.microsoft.com/uwp/api/\{s.full.to_lower()}>",
+  )
   // Debug for assert_eq / debug(); Hash only when every field is hashable
   // (core has no `Hash for Float`).
-  let hashable = s.fields.iter().all(f => f.1.code != "f4" && f.1.code != "struct")
-  self.line(if hashable { "#derive(Eq, Hash, Debug)" } else { "#derive(Eq, Debug)" })
+  let hashable = s.fields
+    .iter()
+    .all(f => f.1.code != "f4" && f.1.code != "struct")
+  self.line(
+    if hashable {
+      "#derive(Eq, Hash, Debug)"
+    } else {
+      "#derive(Eq, Debug)"
+    },
+  )
   self.line("pub(all) struct \{s.mbt} {")
   for f in s.fields {
     self.line("  \{f.0} : \{f.1.mbt}")
@@ -3034,7 +3134,9 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
     self.line("")
     self.line("///|")
     self.line("fn winrt_read_\{s.snake}(b : Bytes, off : Int) -> \{s.mbt} {")
-    let parts = s.fields.map(f => "\{f.0}: \{self.read_expr(f.1, "b", rt_off("off", f.2))}")
+    let parts = s.fields.map(f => {
+      "\{f.0}: \{self.read_expr(f.1, "b", rt_off("off", f.2))}"
+    })
     self.line("  \{s.mbt}::{ \{parts.join(", ")} }")
     self.line("}")
   }
@@ -3044,7 +3146,9 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
     self.line(
       "fn winrt_read_\{s.snake}_fixed(b : FixedArray[Byte], off : Int) -> \{s.mbt} {",
     )
-    let parts = s.fields.map(f => "\{f.0}: \{self.read_expr(f.1, "b", rt_off("off", f.2), fixed=true)}")
+    let parts = s.fields.map(f => {
+      "\{f.0}: \{self.read_expr(f.1, "b", rt_off("off", f.2), fixed=true)}"
+    })
     self.line("  \{s.mbt}::{ \{parts.join(", ")} }")
     self.line("}")
   }
@@ -3055,7 +3159,9 @@ fn RtEmitter::emit_struct(self : RtEmitter, s : RtStruct) -> Unit {
       "fn winrt_write_\{s.snake}(buf : FixedArray[Byte], off : Int, v : \{s.mbt}) -> Unit {",
     )
     for f in s.fields {
-      self.line("  " + self.write_stmt(f.1, "buf", rt_off("off", f.2), "v.\{f.0}"))
+      self.line(
+        "  " + self.write_stmt(f.1, "buf", rt_off("off", f.2), "v.\{f.0}"),
+      )
     }
     self.line("}")
   }
@@ -3079,7 +3185,9 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
   self.line("/// Runtime class name of `\{td.full_name()}`.")
   self.out.write_string(doc_line(winrt_summary("T:\{td.full_name()}")))
   self.since_doc(td.full_name())
-  self.line("/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>")
+  self.line(
+    "/// Docs: <https://learn.microsoft.com/uwp/api/\{td.full_name().to_lower()}>",
+  )
   self.line("pub const \{cls_const} : String = \"\{td.full_name()}\"")
   if !td.sig.is_empty() && !td.sig.contains("?") {
     self.line("")
@@ -3120,7 +3228,9 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
           if self.contract_cond(td.full_name()) is Some(cond) {
             self.line("")
             self.line("///|")
-            self.line("/// Whether `\{td.name}` is available on the running Windows.")
+            self.line(
+              "/// Whether `\{td.name}` is available on the running Windows.",
+            )
             self.line("pub fn \{snake}_new_available() -> Bool {")
             self.line("  \{cond}")
             self.line("}")
@@ -3136,7 +3246,9 @@ fn RtEmitter::emit_class(self : RtEmitter, td : RtTypeDef) -> Unit {
           if self.contract_cond(td.full_name()) is Some(cond) {
             self.line("")
             self.line("///|")
-            self.line("/// Whether `\{td.name}` is available on the running Windows.")
+            self.line(
+              "/// Whether `\{td.name}` is available on the running Windows.",
+            )
             self.line("pub fn \{snake}_new_available() -> Bool {")
             self.line("  \{cond}")
             self.line("}")
@@ -3211,12 +3323,12 @@ pub fn emit_winrt_mbt(
   pkg : String,
   ns : String,
   source : String,
-  generics? : Array[String] = [],
-  externals? : Map[String, String] = Map([]),
-  implement? : Array[String] = [],
-  min_build? : Int = 0,
+  generics~ : Array[String] = [],
+  externals~ : Map[String, String] = Map([]),
+  implement~ : Array[String] = [],
+  min_build~ : Int32 = 0,
 ) -> String {
-  let contracts : Map[String, (String, Int)] = Map([])
+  let contracts : Map[String, (String, Int32)] = Map([])
   for t in unit.types {
     if !t.contract.is_empty() {
       contracts.set(t.full_name(), (t.contract, t.contract_ver >> 16))
@@ -3283,7 +3395,7 @@ pub fn emit_winrt_mbt(
     }
     ginsts.set(t.sig, wrapper)
     type_names.set(wrapper, true)
-    insts.push({ display: g, wrapper, def: d, args: t.args, sig: t.sig })
+    insts.push({ display: g, wrapper, def: d, args: t.args, sig: t.sig, })
   }
   let body : RtEmitter = {
     ifaces,
@@ -3311,7 +3423,9 @@ pub fn emit_winrt_mbt(
   }
   for g in bad {
     body.line("")
-    body.line("// generic instantiation \{g}: unresolved (check [winrt] generics)")
+    body.line(
+      "// generic instantiation \{g}: unresolved (check [winrt] generics)",
+    )
   }
   for t in rt_sorted_types(unit.types, "enum") {
     body.emit_enum(t)

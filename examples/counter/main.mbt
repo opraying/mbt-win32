@@ -10,7 +10,7 @@ fn main {
     let label = win.add_label("Count: 0")
     let button = win.add_button("Increment", on_click=fn() {
       count.val += 1
-      try label.set_text("Count: \{count.val}") catch {
+      label.set_text("Count: \{count.val}") catch {
         _ => ()
       }
     })

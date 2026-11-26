@@ -9,7 +9,7 @@ fn find_iface(ir : UnitIr, name : String) -> InterfaceIr? {
 }
 
 ///|
-fn find_com_method(iface : InterfaceIr, slot : Int) -> ComMethodIr? {
+fn find_com_method(iface : InterfaceIr, slot : Int32) -> ComMethodIr? {
   for m in iface.methods {
     if m.slot == slot {
       return Some(m)
@@ -62,13 +62,19 @@ test "parse_config parses optional interfaces section (array, multiline, bool)" 
   assert_eq(cfg3.interfaces[0], "IDXGIFactory")
 
   // Omitted [interfaces] stays empty (100% backwards-compatible).
-  let legacy = parse_config("[unit]\nframework = \"Sysinfoapi\"\n[allowlist]\nGetTickCount = true\n")
+  let legacy = parse_config(
+    "[unit]\nframework = \"Sysinfoapi\"\n[allowlist]\nGetTickCount = true\n",
+  )
   assert_eq(legacy.interfaces.length(), 0)
 }
 
 ///|
 test "ir_cache_path changes when interfaces change and uses wir6" {
-  let p0 = ir_cache_path("metadata/win32/sysinfoapi.rdl", ["GetTickCount"], "Sysinfoapi")
+  let p0 = ir_cache_path(
+    "metadata/win32/sysinfoapi.rdl",
+    ["GetTickCount"],
+    "Sysinfoapi",
+  )
   let p1 = ir_cache_path(
     "metadata/win32/sysinfoapi.rdl",
     ["GetTickCount"],
@@ -100,17 +106,14 @@ test "wir5 roundtrip preserves COM interfaces, GUIDs, and vtable slots" {
       {
         name: "ITest",
         ns: "Windows.Win32.Test",
-        guid: Some(
-          {
-            data1: 0x12345678U,
-            data2: 0x9ABC,
-            data3: 0xDEF0,
-            data4: [
-              b'\x11', b'\x22', b'\x33', b'\x44', b'\x55', b'\x66', b'\x77',
-              b'\x88',
-            ],
-          },
-        ),
+        guid: Some({
+          data1: 0x12345678U,
+          data2: 0x9ABC,
+          data3: 0xDEF0,
+          data4: [
+            b'\x11', b'\x22', b'\x33', b'\x44', b'\x55', b'\x66', b'\x77', b'\x88',
+          ],
+        }),
         base: "IUnknown",
         methods: [
           {
@@ -118,19 +121,19 @@ test "wir5 roundtrip preserves COM interfaces, GUIDs, and vtable slots" {
             name: "QueryInterface",
             ret: ty_valuetype("HRESULT"),
             params: [
-              { name: "riid", ty: ty_ptr(ty_valuetype("Guid")), flags: 0 },
-              { name: "ppvObject", ty: ty_ptr(ty_ptr(ty_void())), flags: 0 },
+              { name: "riid", ty: ty_ptr(ty_valuetype("Guid")), flags: 0, },
+              { name: "ppvObject", ty: ty_ptr(ty_ptr(ty_void())), flags: 0, },
             ],
           },
-          { slot: 1, name: "AddRef", ret: ty_simple("u4"), params: [] },
-          { slot: 2, name: "Release", ret: ty_simple("u4"), params: [] },
+          { slot: 1, name: "AddRef", ret: ty_simple("u4"), params: [], },
+          { slot: 2, name: "Release", ret: ty_simple("u4"), params: [], },
           {
             slot: 3,
             name: "DoWork",
             ret: ty_valuetype("HRESULT"),
             params: [
-              { name: "index", ty: ty_simple("u4"), flags: 0 },
-              { name: "target", ty: ty_class("IUnknown"), flags: 0 },
+              { name: "index", ty: ty_simple("u4"), flags: 0, },
+              { name: "target", ty: ty_class("IUnknown"), flags: 0, },
             ],
           },
         ],
@@ -159,7 +162,8 @@ test "wir5 roundtrip preserves COM interfaces, GUIDs, and vtable slots" {
   assert_eq(iface.methods[3].params[1].ty.kind, "class")
   match iface.guid {
     None => abort("missing guid")
-    Some(g) => assert_eq(format_guid_uuid(g), "12345678-9abc-def0-1122-334455667788")
+    Some(g) =>
+      assert_eq(format_guid_uuid(g), "12345678-9abc-def0-1122-334455667788")
   }
 }
 
@@ -169,7 +173,13 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
     schema: "mbtwin-ir5",
     source: "test",
     methods: [
-      { name: "GetTickCount", dll: "KERNEL32.dll", ret: ty_simple("u4"), ret_flags: 0, params: [] },
+      {
+        name: "GetTickCount",
+        dll: "KERNEL32.dll",
+        ret: ty_simple("u4"),
+        ret_flags: 0,
+        params: [],
+      },
     ],
     struct_sizes: Map([]),
     constants: [],
@@ -205,20 +215,22 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
             name: "TooMany",
             ret: ty_valuetype("HRESULT"),
             params: [
-              { name: "a0", ty: ty_simple("u4"), flags: 0 },
-              { name: "a1", ty: ty_simple("u4"), flags: 0 },
-              { name: "a2", ty: ty_simple("u4"), flags: 0 },
-              { name: "a3", ty: ty_simple("u4"), flags: 0 },
-              { name: "a4", ty: ty_simple("u4"), flags: 0 },
-              { name: "a5", ty: ty_simple("u4"), flags: 0 },
-              { name: "a6", ty: ty_simple("u4"), flags: 0 },
+              { name: "a0", ty: ty_simple("u4"), flags: 0, },
+              { name: "a1", ty: ty_simple("u4"), flags: 0, },
+              { name: "a2", ty: ty_simple("u4"), flags: 0, },
+              { name: "a3", ty: ty_simple("u4"), flags: 0, },
+              { name: "a4", ty: ty_simple("u4"), flags: 0, },
+              { name: "a5", ty: ty_simple("u4"), flags: 0, },
+              { name: "a6", ty: ty_simple("u4"), flags: 0, },
             ],
           },
           {
             slot: 4,
             name: "BigStruct",
             ret: ty_valuetype("HRESULT"),
-            params: [{ name: "desc", ty: ty_valuetype("BIG_UNKNOWN_DESC"), flags: 0 }],
+            params: [
+              { name: "desc", ty: ty_valuetype("BIG_UNKNOWN_DESC"), flags: 0, },
+            ],
           },
         ],
       },
@@ -238,9 +250,7 @@ test "emit_mbt skips >6 params and unsupported by-value structs with comments, a
     ),
   )
   assert_true(
-    mbt.contains(
-      "pub extend IEdge with @Win32Runtime.AsComPtr::{tap}",
-    ),
+    mbt.contains("pub extend IEdge with @Win32Runtime.AsComPtr::{tap}"),
   )
   assert_true(
     mbt.contains(
@@ -296,7 +306,10 @@ test "winmd real extraction for IUnknown, IDXGIObject, IDXGIFactory, IDXGIFactor
   assert_eq(dxgi_obj.methods.length(), 7)
   assert_eq(find_com_method(dxgi_obj, 0).unwrap().name, "QueryInterface")
   assert_eq(find_com_method(dxgi_obj, 3).unwrap().name, "SetPrivateData")
-  assert_eq(find_com_method(dxgi_obj, 4).unwrap().name, "SetPrivateDataInterface")
+  assert_eq(
+    find_com_method(dxgi_obj, 4).unwrap().name,
+    "SetPrivateDataInterface",
+  )
   assert_eq(find_com_method(dxgi_obj, 5).unwrap().name, "GetPrivateData")
   assert_eq(find_com_method(dxgi_obj, 6).unwrap().name, "GetParent")
 
@@ -312,7 +325,10 @@ test "winmd real extraction for IUnknown, IDXGIObject, IDXGIFactory, IDXGIFactor
   assert_eq(find_com_method(dxgi_fac, 8).unwrap().name, "MakeWindowAssociation")
   assert_eq(find_com_method(dxgi_fac, 9).unwrap().name, "GetWindowAssociation")
   assert_eq(find_com_method(dxgi_fac, 10).unwrap().name, "CreateSwapChain")
-  assert_eq(find_com_method(dxgi_fac, 11).unwrap().name, "CreateSoftwareAdapter")
+  assert_eq(
+    find_com_method(dxgi_fac, 11).unwrap().name,
+    "CreateSoftwareAdapter",
+  )
 
   // 4. IDXGIFactory1 (inherits IDXGIFactory -> IDXGIObject -> IUnknown)
   let dxgi_fac1 = find_iface(ir, "IDXGIFactory1").unwrap()
@@ -352,13 +368,23 @@ test "winmd real extraction for IUnknown, IDXGIObject, IDXGIFactory, IDXGIFactor
   assert_true(mbt.contains("pub fn IDXGIFactory::as_com_ptr("))
   assert_true(mbt.contains("pub fn IDXGIFactory::raw_ptr("))
   assert_true(mbt.contains("pub fn IDXGIFactory::release("))
-  assert_true(mbt.contains("pub extend IDXGIFactory with @Win32Runtime.AsComPtr::{tap}"))
+  assert_true(
+    mbt.contains("pub extend IDXGIFactory with @Win32Runtime.AsComPtr::{tap}"),
+  )
   assert_true(mbt.contains("pub fn IDXGIFactory::enum_adapters("))
   assert_true(mbt.contains("self.0.call2(7,"))
   assert_true(mbt.contains("pub fn IDXGIFactory1::enum_adapters1("))
   assert_true(mbt.contains("self.0.call2(12,"))
-  assert_true(mbt.contains("pub fn IDXGIFactory1::is_current(self : IDXGIFactory1) -> Int32 {\n  self.0.call0(13)\n}"))
-  assert_true(mbt.contains("pub fn ID2D1Factory::reload_system_metrics(self : ID2D1Factory) -> Int32 {\n  self.0.call0(3)\n}"))
+  assert_true(
+    mbt.contains(
+      "pub fn IDXGIFactory1::is_current(self : IDXGIFactory1) -> Int32 {\n  self.0.call0(13)\n}",
+    ),
+  )
+  assert_true(
+    mbt.contains(
+      "pub fn ID2D1Factory::reload_system_metrics(self : ID2D1Factory) -> Int32 {\n  self.0.call0(3)\n}",
+    ),
+  )
   assert_true(mbt.contains("pub fn ID2D1Factory::get_desktop_dpi("))
   assert_true(mbt.contains("ignore(self.0.call2(4,"))
   // Verify `module` keyword is escaped in CreateSoftwareAdapter (no [0035] warning).
@@ -372,12 +398,12 @@ test "winmd real extraction for IUnknown, IDXGIObject, IDXGIFactory, IDXGIFactor
 ///|
 test "is_mbt_keyword and sanitize_param_name escape MoonBit v0.10.20 keywords" {
   let kws = [
-    "using", "declare", "raise", "noraise", "async", "test", "extern", "trait",
-    "impl", "derive", "suberror", "is", "as", "in", "mut", "let", "fn", "pub",
-    "priv", "struct", "enum", "type", "typealias", "const", "letrec", "loop",
-    "while", "for", "break", "continue", "return", "if", "else", "match", "try",
-    "catch", "throw", "defer", "import", "package", "module", "readonly",
-    "where", "lexmatch", "ref", "super", "local",
+    "using", "declare", "raise", "noraise", "async", "test", "extern", "trait", "impl",
+    "derive", "suberror", "is", "as", "in", "mut", "let", "fn", "pub", "priv", "struct",
+    "enum", "type", "typealias", "const", "letrec", "loop", "while", "for", "break",
+    "continue", "return", "if", "else", "match", "try", "catch", "throw", "defer",
+    "import", "package", "module", "readonly", "where", "lexmatch", "ref", "super",
+    "local",
   ]
   for kw in kws {
     assert_true(is_mbt_keyword(kw))
@@ -400,10 +426,10 @@ test "emit_mbt disambiguates overloaded COM methods, keyword names, and duplicat
         ret: ty_simple("u4"),
         ret_flags: 0,
         params: [
-          { name: "x_2", ty: ty_simple("u4"), flags: 0 },
-          { name: "x", ty: ty_simple("u4"), flags: 0 },
-          { name: "x", ty: ty_simple("u4"), flags: 0 },
-          { name: "Module", ty: ty_simple("usize"), flags: 0 },
+          { name: "x_2", ty: ty_simple("u4"), flags: 0, },
+          { name: "x", ty: ty_simple("u4"), flags: 0, },
+          { name: "x", ty: ty_simple("u4"), flags: 0, },
+          { name: "Module", ty: ty_simple("usize"), flags: 0, },
         ],
       },
     ],
@@ -422,9 +448,9 @@ test "emit_mbt disambiguates overloaded COM methods, keyword names, and duplicat
             name: "DrawLine",
             ret: ty_void(),
             params: [
-              { name: "x_2", ty: ty_simple("u4"), flags: 0 },
-              { name: "x", ty: ty_simple("u4"), flags: 0 },
-              { name: "x", ty: ty_simple("u4"), flags: 0 },
+              { name: "x_2", ty: ty_simple("u4"), flags: 0, },
+              { name: "x", ty: ty_simple("u4"), flags: 0, },
+              { name: "x", ty: ty_simple("u4"), flags: 0, },
             ],
           },
           {
@@ -432,16 +458,11 @@ test "emit_mbt disambiguates overloaded COM methods, keyword names, and duplicat
             name: "DrawLine",
             ret: ty_void(),
             params: [
-              { name: "module", ty: ty_simple("u4"), flags: 0 },
-              { name: "name", ty: ty_valuetype("HSTRING"), flags: 0 },
+              { name: "module", ty: ty_simple("u4"), flags: 0, },
+              { name: "name", ty: ty_valuetype("HSTRING"), flags: 0, },
             ],
           },
-          {
-            slot: 5,
-            name: "Module",
-            ret: ty_simple("u4"),
-            params: [],
-          },
+          { slot: 5, name: "Module", ret: ty_simple("u4"), params: [], },
         ],
       },
     ],
@@ -483,11 +504,7 @@ test "winmd real extraction for IInspectable, IDXGIAdapter1, ID2D1Factory, IDWri
     return
   }
   let want = [
-    "IInspectable",
-    "IDXGIAdapter1",
-    "ID2D1Factory",
-    "IDWriteFactory",
-    "ID3D11Device",
+    "IInspectable", "IDXGIAdapter1", "ID2D1Factory", "IDWriteFactory", "ID3D11Device",
     "IWICImagingFactory",
   ]
   let wir = winmd_ir_wir(winmd, [], ifaces=want)
@@ -589,7 +606,7 @@ test "COM emit omits tap from AsComPtr extend when interface already defines Tap
         ns: "Test",
         guid: None,
         base: "IUnknown",
-        methods: [{ slot: 3, name: "Tap", ret: ty_void(), params: [] }],
+        methods: [{ slot: 3, name: "Tap", ret: ty_void(), params: [], }],
       },
     ],
     doc_urls: Map([]),

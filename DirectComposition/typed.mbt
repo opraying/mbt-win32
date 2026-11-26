@@ -97,7 +97,7 @@ pub fn create_device3(
 /// Create a typed DirectComposition factory/device interface `T`
 /// (e.g. `IDCompositionDevice`) via `DCompositionCreateDevice`.
 pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(
-  dxgi_device? : UInt64 = 0UL,
+  dxgi_device~ : UInt64 = 0UL,
 ) -> T raise @Win32Runtime.Win32Failure {
   T::from_com_ptr(create_device(dxgi_device, T::iid()))
 }
@@ -114,7 +114,7 @@ pub fn[T : @Win32Runtime.IsComInterface] create_device_as(
 /// Create a typed DirectComposition device interface `T` (e.g. `IDCompositionDesktopDevice`,
 /// `IDCompositionDevice2`) via `DCompositionCreateDevice2`.
 pub fn[T : @Win32Runtime.IsComInterface] create_device2_as(
-  rendering_device? : UInt64 = 0UL,
+  rendering_device~ : UInt64 = 0UL,
 ) -> T raise @Win32Runtime.Win32Failure {
   T::from_com_ptr(create_device2(rendering_device, T::iid()))
 }
@@ -123,7 +123,7 @@ pub fn[T : @Win32Runtime.IsComInterface] create_device2_as(
 /// Create a typed DirectComposition device interface `T` (e.g. `IDCompositionDevice3`)
 /// via `DCompositionCreateDevice3`.
 pub fn[T : @Win32Runtime.IsComInterface] create_device3_as(
-  rendering_device? : UInt64 = 0UL,
+  rendering_device~ : UInt64 = 0UL,
 ) -> T raise @Win32Runtime.Win32Failure {
   T::from_com_ptr(create_device3(rendering_device, T::iid()))
 }
@@ -133,7 +133,7 @@ pub fn[T : @Win32Runtime.IsComInterface] create_device3_as(
 /// returning a typed `IDCompositionDesktopDevice`.
 #cfg(platform="windows")
 pub fn create_desktop_device(
-  rendering_device? : UInt64 = 0UL,
+  rendering_device~ : UInt64 = 0UL,
 ) -> IDCompositionDesktopDevice raise @Win32Runtime.Win32Failure {
   IDCompositionDesktopDevice::from_com_ptr(
     create_device2(rendering_device, iid_id_composition_desktop_device()),
@@ -143,7 +143,7 @@ pub fn create_desktop_device(
 ///|
 #cfg(not(platform="windows"))
 pub fn create_desktop_device(
-  rendering_device? : UInt64 = 0UL,
+  rendering_device~ : UInt64 = 0UL,
 ) -> IDCompositionDesktopDevice raise @Win32Runtime.Win32Failure {
   ignore(rendering_device)
   @Win32Runtime.raise_hresult(0x80004001U.reinterpret_as_int())

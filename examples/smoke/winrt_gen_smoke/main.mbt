@@ -329,11 +329,16 @@ fn property_value_abi_check() -> String raise @Win32Runtime.Win32Failure {
     abort("PropertyValue Guid: type=\{gt} value=\{gv.to_string()}")
   }
   // Point: 8-byte struct in an integer register; Rect: 16 bytes by pointer.
-  let pt : @Windows_Foundation.Point = { x: 1.5, y: -2.25 }
+  let pt : @Windows_Foundation.Point = { x: 1.5, y: -2.25, }
   let (ptt, ptv) = pv_round_trip(statics.create_point(pt), pv => pv.get_point())
-  let rc : @Windows_Foundation.Rect = { x: 1.0, y: 2.0, width: 30.5, height: 40.25 }
+  let rc : @Windows_Foundation.Rect = {
+    x: 1.0,
+    y: 2.0,
+    width: 30.5,
+    height: 40.25,
+  }
   let (_, rcv) = pv_round_trip(statics.create_rect(rc), pv => pv.get_rect())
-  let sz : @Windows_Foundation.Size = { width: 640.0, height: 480.0 }
+  let sz : @Windows_Foundation.Size = { width: 640.0, height: 480.0, }
   let (_, szv) = pv_round_trip(statics.create_size(sz), pv => pv.get_size())
   if ptt != @Windows_Foundation.PropertyType::Point ||
     ptv != pt ||
@@ -344,16 +349,17 @@ fn property_value_abi_check() -> String raise @Win32Runtime.Win32Failure {
     )
   }
   // DateTime (single-field struct -> Int64).
-  let (_, dt) = pv_round_trip(
-    statics.create_date_time(133000000000000000L),
-    pv => pv.get_date_time(),
-  )
+  let (_, dt) = pv_round_trip(statics.create_date_time(133000000000000000L), pv => {
+    pv.get_date_time()
+  })
   if dt != 133000000000000000L {
     abort("PropertyValue DateTime: \{dt}")
   }
   // Pass-array Int32 -> receive-array (CoTaskMemFree'd).
   let ints = [7, -1, 2147483647, 0]
-  let (it, iv) = pv_round_trip(statics.create_int32_array(ints), pv => pv.get_int32_array())
+  let (it, iv) = pv_round_trip(statics.create_int32_array(ints), pv => {
+    pv.get_int32_array()
+  })
   if it != @Windows_Foundation.PropertyType::Int32Array || iv != ints {
     abort(
       "PropertyValue Int32Array: type=\{it} value=\{iv.map(x => x.to_string()).join(",")}",
@@ -361,25 +367,30 @@ fn property_value_abi_check() -> String raise @Win32Runtime.Win32Failure {
   }
   // HSTRING arrays (each element created / adopted + deleted).
   let strs = ["alpha", "", "日本🚀"]
-  let (_, sv) = pv_round_trip(statics.create_string_array(strs), pv => pv.get_string_array())
+  let (_, sv) = pv_round_trip(statics.create_string_array(strs), pv => {
+    pv.get_string_array()
+  })
   if sv != strs {
     abort("PropertyValue StringArray: \{sv.join(",")}")
   }
   // UInt8 array as Bytes; Point array (struct elements).
   let raw = b"\x00\x01\xfe\xff"
-  let (_, bv) = pv_round_trip(statics.create_u_int8_array(raw), pv => pv.get_u_int8_array())
-  let pts : Array[@Windows_Foundation.Point] = [pt, { x: 0.0, y: 9.0 }]
-  let (_, pv2) = pv_round_trip(statics.create_point_array(pts), pv => pv.get_point_array())
+  let (_, bv) = pv_round_trip(statics.create_u_int8_array(raw), pv => {
+    pv.get_u_int8_array()
+  })
+  let pts : Array[@Windows_Foundation.Point] = [pt, { x: 0.0, y: 9.0, }]
+  let (_, pv2) = pv_round_trip(statics.create_point_array(pts), pv => {
+    pv.get_point_array()
+  })
   if bv != raw || pv2.length() != 2 || pv2[0] != pt || pv2[1] != pts[1] {
     abort("PropertyValue UInt8Array / PointArray mismatch")
   }
   // Interface pass-array / receive-array (Array[ComPtr?]).
   let a = statics.create_int32(1)
   let b = statics.create_string("b")
-  let (_, objs) = pv_round_trip(
-    statics.create_inspectable_array([a, b]),
-    pv => pv.get_inspectable_array(),
-  )
+  let (_, objs) = pv_round_trip(statics.create_inspectable_array([a, b]), pv => {
+    pv.get_inspectable_array()
+  })
   ignore(a.release())
   ignore(b.release())
   let n_objs = objs.length()

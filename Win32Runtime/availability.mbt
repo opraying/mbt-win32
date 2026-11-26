@@ -9,18 +9,21 @@
 /// raise `RequiresWindows` instead of crashing.
 
 ///|
-extern "C" fn win32_os_build_ffi() -> Int = "win32_os_build"
+extern "C" fn win32_os_build_ffi() -> Int32 = "win32_os_build"
 
 ///|
-extern "C" fn win32_min_os_build_ffi() -> Int = "win32_min_os_build"
+extern "C" fn win32_min_os_build_ffi() -> Int32 = "win32_min_os_build"
 
 ///|
 #borrow(name)
-extern "C" fn win32_api_contract_present_ffi(name : String, major : Int) -> Int = "win32_api_contract_present"
+extern "C" fn win32_api_contract_present_ffi(
+  name : String,
+  major : Int32,
+) -> Int32 = "win32_api_contract_present"
 
 ///|
 #borrow(dll, name)
-extern "C" fn win32_export_available_ffi(dll : String, name : String) -> Int = "win32_export_available"
+extern "C" fn win32_export_available_ffi(dll : String, name : String) -> Int32 = "win32_export_available"
 
 ///|
 /// Whether System32 `dll` exports `name` on the running Windows (the
@@ -35,27 +38,30 @@ pub fn export_available(dll : String, name : String) -> Bool {
 /// The running Windows build number (`RtlGetVersion`, cached after the
 /// first call: one C call + load afterwards). On non-Windows hosts it is
 /// 99999, so availability guards never raise in host tests.
-pub fn os_build() -> Int {
+pub fn os_build() -> Int32 {
   win32_os_build_ffi()
 }
 
 ///|
 /// The configured minimum Windows build (`windows-target.toml`).
-pub fn min_os_build() -> Int {
+pub fn min_os_build() -> Int32 {
   win32_min_os_build_ffi()
 }
 
 ///|
 /// The failure availability guards raise: `api` needs Windows build
 /// `build` and this is `os_build()`.
-pub fn requires_windows(api : String, build : Int) -> Win32Failure {
+pub fn requires_windows(api : String, build : Int32) -> Win32Failure {
   RequiresWindows(api, build, os_build())
 }
 
 ///|
 /// Raise `RequiresWindows(api, build, os_build())` when the running Windows
 /// is older than `build`. Cached: one C call and a compare.
-pub fn require_os_build(build : Int, api~ : String) -> Unit raise Win32Failure {
+pub fn require_os_build(
+  build : Int32,
+  api~ : String,
+) -> Unit raise Win32Failure {
   if os_build() < build {
     raise requires_windows(api, build)
   }
@@ -70,7 +76,7 @@ let contract_cache : Map[String, Bool] = Map([])
 /// building and hashing the `Map` key (~390 ns → a few ns per guarded call).
 priv struct ContractMemo {
   contract : String
-  major : Int
+  major : Int32
   present : Bool
 }
 
@@ -82,7 +88,7 @@ let contract_memo : Array[ContractMemo] = []
 /// (contract, major) for the process. Works before `RoInitialize` (joins
 /// the MTA for the query). `false` when WinRT is unavailable (not cached,
 /// so a later call can still succeed).
-pub fn api_contract_present(contract : String, major : Int) -> Bool {
+pub fn api_contract_present(contract : String, major : Int32) -> Bool {
   for m in contract_memo {
     if physical_equal(m.contract, contract) && m.major == major {
       return m.present
@@ -92,7 +98,7 @@ pub fn api_contract_present(contract : String, major : Int) -> Bool {
   match contract_cache.get(key) {
     Some(v) => {
       if contract_memo.length() < 64 {
-        contract_memo.push({ contract, major, present: v })
+        contract_memo.push({ contract, major, present: v, })
       }
       v
     }
@@ -101,7 +107,7 @@ pub fn api_contract_present(contract : String, major : Int) -> Bool {
       if r == 0 || r == 1 {
         contract_cache.set(key, r == 1)
         if contract_memo.length() < 64 {
-          contract_memo.push({ contract, major, present: r == 1 })
+          contract_memo.push({ contract, major, present: r == 1, })
         }
       }
       r == 1
@@ -115,8 +121,8 @@ pub fn api_contract_present(contract : String, major : Int) -> Bool {
 /// present (`build` is the first Windows build that ships it).
 pub fn require_api_contract(
   contract : String,
-  major : Int,
-  build : Int,
+  major : Int32,
+  build : Int32,
   api~ : String,
 ) -> Unit raise Win32Failure {
   if !api_contract_present(contract, major) {

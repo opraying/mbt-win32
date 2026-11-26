@@ -13,10 +13,10 @@
 /// Every COM object is released (asserts `live_com_ptrs() == 0`).
 
 ///|
-let width : UInt = 64U
+let width : UInt32 = 64U
 
 ///|
-let height : UInt = 48U
+let height : UInt32 = 48U
 
 ///|
 fn point_f(x : Float, y : Float) -> Bytes {
@@ -27,7 +27,7 @@ fn point_f(x : Float, y : Float) -> Bytes {
 }
 
 ///|
-fn size_u(w : UInt, h : UInt) -> Bytes {
+fn size_u(w : UInt32, h : UInt32) -> Bytes {
   let buf = FixedArray::make(8, b'\x00')
   @Win32Runtime.write_u32_le(buf, 0, w)
   @Win32Runtime.write_u32_le(buf, 4, h)
@@ -69,7 +69,8 @@ fn create_wic_factory() -> @Wincodec.IWICImagingFactory raise @Win32Runtime.Win3
     out,
   )
   @Win32Runtime.check_hresult(hr)
-  match @Wincodec.IWICImagingFactory::from_raw(@Win32Runtime.read_u64_le(out, 0)) {
+  match
+    @Wincodec.IWICImagingFactory::from_raw(@Win32Runtime.read_u64_le(out, 0)) {
     Some(f) => f
     None => {
       @Win32Runtime.check_hresult(0x80004003U.reinterpret_as_int())
@@ -142,13 +143,20 @@ fn run_probes() -> String raise @Win32Runtime.Win32Failure {
   let fmt = @Win32Runtime.read_u32_le(pf, 0)
   let alpha = @Win32Runtime.read_u32_le(pf, 4)
   // DXGI_FORMAT_B8G8R8A8_UNORM (87), D2D1_ALPHA_MODE_PREMULTIPLIED (1)
-  if fmt != 87U || alpha != @D2d1.D2D1_ALPHA_MODE_PREMULTIPLIED.reinterpret_as_uint() {
-    abort("ID2D1RenderTarget::GetPixelFormat mismatch: format=\{fmt} alpha=\{alpha}")
+  if fmt != 87U ||
+    alpha != @D2d1.D2D1_ALPHA_MODE_PREMULTIPLIED.reinterpret_as_uint() {
+    abort(
+      "ID2D1RenderTarget::GetPixelFormat mismatch: format=\{fmt} alpha=\{alpha}",
+    )
   }
 
   // 2. COM by-value struct param: CreateBitmap(D2D_SIZE_U{16, 8} in RDX, ...).
   let props = FixedArray::make(@D2d1.SIZEOF_D2D1_BITMAP_PROPERTIES, b'\x00')
-  @Win32Runtime.write_u32_le(props, @D2d1.OFF_D2D1_BITMAP_PROPERTIES_pixelFormat, 87U)
+  @Win32Runtime.write_u32_le(
+    props,
+    @D2d1.OFF_D2D1_BITMAP_PROPERTIES_pixelFormat,
+    87U,
+  )
   @Win32Runtime.write_u32_le(
     props,
     @D2d1.OFF_D2D1_BITMAP_PROPERTIES_pixelFormat + 4,

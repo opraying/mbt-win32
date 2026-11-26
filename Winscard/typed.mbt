@@ -1,8 +1,6 @@
 ///|
 /// Typed helpers over Winscard sys bindings.
 /// Smart Card: LONG status (`0` = `SCARD_S_SUCCESS`).
-
-
 #cfg(platform="windows")
 pub fn audit(h_context : UInt64, dw_event : UInt32) -> Result[Unit, Int32] {
   let st = s_card_audit(h_context, dw_event)
@@ -13,6 +11,7 @@ pub fn audit(h_context : UInt64, dw_event : UInt32) -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn audit(h_context : UInt64, dw_event : UInt32) -> Result[Unit, Int32] {
   ignore(h_context)
@@ -20,6 +19,7 @@ pub fn audit(h_context : UInt64, dw_event : UInt32) -> Result[Unit, Int32] {
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn begin_transaction(h_card : UInt64) -> Result[Unit, Int32] {
   let st = s_card_begin_transaction(h_card)
@@ -30,12 +30,14 @@ pub fn begin_transaction(h_card : UInt64) -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn begin_transaction(h_card : UInt64) -> Result[Unit, Int32] {
   ignore(h_card)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn cancel(h_context : UInt64) -> Result[Unit, Int32] {
   let st = s_card_cancel(h_context)
@@ -46,14 +48,19 @@ pub fn cancel(h_context : UInt64) -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn cancel(h_context : UInt64) -> Result[Unit, Int32] {
   ignore(h_context)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn disconnect(h_card : UInt64, dw_disposition : UInt32) -> Result[Unit, Int32] {
+pub fn disconnect(
+  h_card : UInt64,
+  dw_disposition : UInt32,
+) -> Result[Unit, Int32] {
   let st = s_card_disconnect(h_card, dw_disposition)
   if st == 0 {
     Ok(())
@@ -62,13 +69,18 @@ pub fn disconnect(h_card : UInt64, dw_disposition : UInt32) -> Result[Unit, Int3
   }
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn disconnect(h_card : UInt64, dw_disposition : UInt32) -> Result[Unit, Int32] {
+pub fn disconnect(
+  h_card : UInt64,
+  dw_disposition : UInt32,
+) -> Result[Unit, Int32] {
   ignore(h_card)
   ignore(dw_disposition)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn end_transaction(
   h_card : UInt64,
@@ -82,6 +94,7 @@ pub fn end_transaction(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn end_transaction(
   h_card : UInt64,
@@ -92,17 +105,18 @@ pub fn end_transaction(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn establish_context(
-  dw_scope : UInt,
+  dw_scope : UInt32,
   ph_context : Bytes,
 ) -> Result[Unit, Int32] {
   let st = s_card_establish_context(
-      dw_scope,
-      @Win32Runtime.null_ptr(),
-      @Win32Runtime.null_ptr(),
-      ph_context,
-    )
+    dw_scope,
+    @Win32Runtime.null_ptr(),
+    @Win32Runtime.null_ptr(),
+    ph_context,
+  )
   if st == 0 {
     Ok(())
   } else {
@@ -110,9 +124,10 @@ pub fn establish_context(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn establish_context(
-  dw_scope : UInt,
+  dw_scope : UInt32,
   ph_context : Bytes,
 ) -> Result[Unit, Int32] {
   ignore(dw_scope)
@@ -120,6 +135,7 @@ pub fn establish_context(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn free_memory(h_context : UInt64, pv_mem : UInt64) -> Result[Unit, Int32] {
   let st = s_card_free_memory(h_context, pv_mem)
@@ -130,6 +146,7 @@ pub fn free_memory(h_context : UInt64, pv_mem : UInt64) -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_memory(h_context : UInt64, pv_mem : UInt64) -> Result[Unit, Int32] {
   ignore(h_context)
@@ -137,6 +154,7 @@ pub fn free_memory(h_context : UInt64, pv_mem : UInt64) -> Result[Unit, Int32] {
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_transmit_count(
   h_card : UInt64,
@@ -150,6 +168,7 @@ pub fn get_transmit_count(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_transmit_count(
   h_card : UInt64,
@@ -160,6 +179,7 @@ pub fn get_transmit_count(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn is_valid_context(h_context : UInt64) -> Result[Unit, Int32] {
   let st = s_card_is_valid_context(h_context)
@@ -170,12 +190,14 @@ pub fn is_valid_context(h_context : UInt64) -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn is_valid_context(h_context : UInt64) -> Result[Unit, Int32] {
   ignore(h_context)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn reconnect(
   h_card : UInt64,
@@ -185,12 +207,8 @@ pub fn reconnect(
   pdw_active_protocol : UInt64,
 ) -> Result[Unit, Int32] {
   let st = s_card_reconnect(
-      h_card,
-      dw_share_mode,
-      dw_preferred_protocols,
-      dw_initialization,
-      pdw_active_protocol,
-    )
+    h_card, dw_share_mode, dw_preferred_protocols, dw_initialization, pdw_active_protocol,
+  )
   if st == 0 {
     Ok(())
   } else {
@@ -198,6 +216,7 @@ pub fn reconnect(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn reconnect(
   h_card : UInt64,
@@ -214,6 +233,7 @@ pub fn reconnect(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn release_context(h_context : UInt64) -> Result[Unit, Int32] {
   let st = s_card_release_context(h_context)
@@ -224,6 +244,7 @@ pub fn release_context(h_context : UInt64) -> Result[Unit, Int32] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn release_context(h_context : UInt64) -> Result[Unit, Int32] {
   ignore(h_context)

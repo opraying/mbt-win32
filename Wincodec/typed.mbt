@@ -245,8 +245,8 @@ pub fn IWICImagingFactory::save_bitmap_png(
 /// The lock is released before returning, also on failure.
 pub fn IWICBitmap::read_pixel_u32(
   self : IWICBitmap,
-  x : Int,
-  y : Int,
+  x : Int32,
+  y : Int32,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
   let rect = WicRect::new(x, y, 1, 1).to_bytes()
   let out = Bytes::make(8, b'\x00')
@@ -272,7 +272,10 @@ pub fn IWICBitmap::read_pixel_u32(
   defer @Win32Runtime.keep_alive(cb)
   defer @Win32Runtime.keep_alive(pv)
   @Win32Runtime.check_hresult(
-    lock.get_data_pointer(@Win32Runtime.bytes_ptr(cb), @Win32Runtime.bytes_ptr(pv)),
+    lock.get_data_pointer(
+      @Win32Runtime.bytes_ptr(cb),
+      @Win32Runtime.bytes_ptr(pv),
+    ),
   )
   let data = @Win32Runtime.read_u64_le(pv, 0)
   if data == 0UL || @Win32Runtime.read_u32_le(cb, 0) < 4U {
@@ -399,7 +402,7 @@ pub fn rgba_to_pbgra(rgba : Bytes) -> Bytes {
 /// Decode an encoded image buffer in memory into `(width, height, pbgra_pixels)`
 /// with premultiplied 32bpp BGRA layout (`GUID_WICPixelFormat32bppPBGRA`).
 /// Returns `None` on empty/invalid data, oversized dimensions, or failure.
-pub fn decode_image_pbgra(data : Bytes) -> (Int, Int, Bytes)? {
+pub fn decode_image_pbgra(data : Bytes) -> (Int32, Int32, Bytes)? {
   if data.length() == 0 {
     return None
   }

@@ -1,26 +1,29 @@
 ///|
 /// Typed helpers over Sysinfoapi sys bindings.
-
 #cfg(platform="windows")
 pub fn tick_ms() -> UInt32 {
   get_tick_count()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn tick_ms() -> UInt32 {
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn tick_ms64() -> UInt64 {
   get_tick_count64()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn tick_ms64() -> UInt64 {
   0UL
 }
 
+///|
 #cfg(platform="windows")
 pub fn system_info_bytes() -> Bytes {
   let buf = Bytes::make(SIZEOF_SYSTEM_INFO, 0)
@@ -28,21 +31,26 @@ pub fn system_info_bytes() -> Bytes {
   buf
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn system_info_bytes() -> Bytes {
   Bytes::make(SIZEOF_SYSTEM_INFO, 0)
 }
 
+///|
 #cfg(platform="windows")
-pub fn number_of_processors() -> UInt {
+pub fn number_of_processors() -> UInt32 {
   let buf = system_info_bytes()
   @Win32Runtime.read_u32_le(buf, 32)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn number_of_processors() -> UInt {
+pub fn number_of_processors() -> UInt32 {
   0U
 }
+
+///|
 #cfg(platform="windows")
 pub fn system_time_bytes() -> Bytes {
   let buf = Bytes::make(SIZEOF_SYSTEMTIME, 0)
@@ -50,11 +58,13 @@ pub fn system_time_bytes() -> Bytes {
   buf
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn system_time_bytes() -> Bytes {
   Bytes::make(SIZEOF_SYSTEMTIME, 0)
 }
 
+///|
 #cfg(platform="windows")
 pub fn system_time_as_file_time_bytes() -> Bytes {
   let buf = Bytes::make(SIZEOF_FILETIME, 0)
@@ -62,58 +72,79 @@ pub fn system_time_as_file_time_bytes() -> Bytes {
   buf
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn system_time_as_file_time_bytes() -> Bytes {
   Bytes::make(SIZEOF_FILETIME, 0)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_system_time`")
-pub fn try_set_system_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_set_system_time(
+  lp_system_time : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(set_system_time_sys(lp_system_time))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_system_time`")
-pub fn try_set_system_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_set_system_time(
+  lp_system_time : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_system_time)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_local_time`")
-pub fn try_set_local_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_set_local_time(
+  lp_system_time : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(set_local_time_sys(lp_system_time))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_local_time`")
-pub fn try_set_local_time(lp_system_time : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_set_local_time(
+  lp_system_time : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_system_time)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn memory_status_ex_bytes() -> Bytes {
   let raw = FixedArray::make(SIZEOF_MEMORYSTATUSEX, b'\x00')
   // dwLength at offset 0 = 64
-  @Win32Runtime.write_u32_le(raw, 0, SIZEOF_MEMORYSTATUSEX.reinterpret_as_uint())
+  @Win32Runtime.write_u32_le(
+    raw,
+    0,
+    SIZEOF_MEMORYSTATUSEX.reinterpret_as_uint(),
+  )
   let buf = Bytes::from_array(raw)
   ignore(global_memory_status_ex(buf))
   buf
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn memory_status_ex_bytes() -> Bytes {
   Bytes::make(SIZEOF_MEMORYSTATUSEX, 0)
 }
 
+///|
 #cfg(platform="windows")
 pub fn windows_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
   defer @Win32Runtime.keep_alive(lp_buffer)
   get_windows_directory_w(@Win32Runtime.bytes_ptr(lp_buffer), u_size)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn windows_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
   ignore(lp_buffer)
@@ -121,12 +152,14 @@ pub fn windows_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn system_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
   defer @Win32Runtime.keep_alive(lp_buffer)
   get_system_directory_w(@Win32Runtime.bytes_ptr(lp_buffer), u_size)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn system_directory_w(lp_buffer : Bytes, u_size : UInt32) -> UInt32 {
   ignore(lp_buffer)
@@ -170,20 +203,27 @@ pub fn memory_status() -> MemoryStatus raise @Win32Runtime.Win32Failure {
   let buf = Bytes::from_array(raw)
   @Win32Runtime.check_win32_bool(global_memory_status_ex(buf))
   {
-    load_percent: @Win32Runtime.read_u32_le(buf, OFF_MEMORYSTATUSEX_dwMemoryLoad),
+    load_percent: @Win32Runtime.read_u32_le(
+      buf,
+      OFF_MEMORYSTATUSEX_dwMemoryLoad,
+    ),
     total_phys: @Win32Runtime.read_u64_le(buf, OFF_MEMORYSTATUSEX_ullTotalPhys),
     avail_phys: @Win32Runtime.read_u64_le(buf, OFF_MEMORYSTATUSEX_ullAvailPhys),
     total_page_file: @Win32Runtime.read_u64_le(
-      buf, OFF_MEMORYSTATUSEX_ullTotalPageFile,
+      buf,
+      OFF_MEMORYSTATUSEX_ullTotalPageFile,
     ),
     avail_page_file: @Win32Runtime.read_u64_le(
-      buf, OFF_MEMORYSTATUSEX_ullAvailPageFile,
+      buf,
+      OFF_MEMORYSTATUSEX_ullAvailPageFile,
     ),
     total_virtual: @Win32Runtime.read_u64_le(
-      buf, OFF_MEMORYSTATUSEX_ullTotalVirtual,
+      buf,
+      OFF_MEMORYSTATUSEX_ullTotalVirtual,
     ),
     avail_virtual: @Win32Runtime.read_u64_le(
-      buf, OFF_MEMORYSTATUSEX_ullAvailVirtual,
+      buf,
+      OFF_MEMORYSTATUSEX_ullAvailVirtual,
     ),
   }
 }
@@ -224,13 +264,10 @@ fn parse_u32_si(s : String) -> UInt32 raise @Win32Runtime.Win32Failure {
 #cfg(platform="windows")
 pub fn os_version() -> OsVersion raise @Win32Runtime.Win32Failure {
   let key = @Winreg.reg_open_key(
-    HKEY_LOCAL_MACHINE_SI, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+    HKEY_LOCAL_MACHINE_SI,
+    "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
   )
-  defer {
-    key.close() catch {
-      _ => ()
-    }
-  }
+  defer (key.close() catch { _ => () })
   let major = @Winreg.reg_get_dword(key, "CurrentMajorVersionNumber")
   let minor = @Winreg.reg_get_dword(key, "CurrentMinorVersionNumber")
   let build = parse_u32_si(@Winreg.reg_get_string(key, "CurrentBuildNumber"))
@@ -240,7 +277,7 @@ pub fn os_version() -> OsVersion raise @Win32Runtime.Win32Failure {
     0U
   }
   let product_name = @Winreg.reg_get_string(key, "ProductName")
-  { major, minor, build, ubr, product_name }
+  { major, minor, build, ubr, product_name, }
 }
 
 ///|

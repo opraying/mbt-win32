@@ -1,17 +1,18 @@
 ///|
 /// Typed helpers over Dsrole sys bindings.
 /// DWORD status (`0` = success); `DsRoleFreeMemory` stays Unit.
-
 #cfg(platform="windows")
 pub fn free_memory(buffer : UInt64) -> Unit {
   ds_role_free_memory(buffer)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn free_memory(buffer : UInt64) -> Unit {
   ignore(buffer)
 }
 
+///|
 #cfg(platform="windows")
 pub fn get_primary_domain_information(
   lp_server : UInt64,
@@ -26,6 +27,7 @@ pub fn get_primary_domain_information(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_primary_domain_information(
   lp_server : UInt64,

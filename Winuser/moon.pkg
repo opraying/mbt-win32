@@ -6,10 +6,11 @@ import {
 }
 
 options(
-  "native-stub": [ "shell_drop.c", "dwm_dark_mode.c", "desktop_ext.c", "nogil.generated.c" ],
-  link: {
-    "native": {
-      "stub-cc-flags": "-O2 -DNDEBUG",
-    },
-  },
+  "native-stub": [
+    "shell_drop.c",
+    "dwm_dark_mode.c",
+    "desktop_ext.c",
+    "nogil.generated.c",
+  ],
+  link: { "native": { "stub-cc-flags": "-O2 -DNDEBUG" } },
 )

@@ -1,12 +1,12 @@
 ///|
 /// Typed helpers over Handleapi sys bindings.
-
 #cfg(platform="windows")
 #deprecated("use `close_handle`")
 pub fn close(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(close_handle_sys(h))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `close_handle`")
 pub fn close(h : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {

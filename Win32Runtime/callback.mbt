@@ -22,10 +22,10 @@ pub const WNDPROC_DEFAULT : Int64 = -9223372036854775808L
 let wndproc_handlers : Map[UInt64, WndProc] = Map([])
 
 ///|
-let default_wndproc : Ref[WndProc?] = { val: None }
+let default_wndproc : Ref[WndProc?] = { val: None, }
 
 ///|
-let wndproc_bound : Ref[Bool] = { val: false }
+let wndproc_bound : Ref[Bool] = { val: false, }
 
 ///|
 extern "C" fn win32_wndproc_bind_dispatch(
@@ -83,10 +83,10 @@ pub const SUBCLASSPROC_DEFAULT : Int64 = -9223372036854775808L
 let subclassproc_handlers : Map[(UInt64, UInt64), SubclassProc] = Map([])
 
 ///|
-let default_subclassproc : Ref[SubclassProc?] = { val: None }
+let default_subclassproc : Ref[SubclassProc?] = { val: None, }
 
 ///|
-let subclassproc_bound : Ref[Bool] = { val: false }
+let subclassproc_bound : Ref[Bool] = { val: false, }
 
 ///|
 extern "C" fn win32_subclassproc_bind_dispatch(
@@ -106,10 +106,12 @@ pub fn win32_mbt_subclassproc_dispatch(
   dw_ref_data : UInt64,
 ) -> Int64 {
   match subclassproc_handlers.get((hwnd, u_id_subclass)) {
-    Some(handler) => handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
+    Some(handler) =>
+      handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
     None =>
       match default_subclassproc.val {
-        Some(handler) => handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
+        Some(handler) =>
+          handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
         None => SUBCLASSPROC_DEFAULT
       }
   }
@@ -119,7 +121,14 @@ pub fn win32_mbt_subclassproc_dispatch(
 fn ensure_subclassproc_bound() -> Unit {
   if !subclassproc_bound.val {
     subclassproc_bound.val = true
-    win32_subclassproc_bind_dispatch(fn(hwnd, msg, wparam, lparam, uid, ref_data) {
+    win32_subclassproc_bind_dispatch(fn(
+      hwnd,
+      msg,
+      wparam,
+      lparam,
+      uid,
+      ref_data,
+    ) {
       win32_mbt_subclassproc_dispatch(hwnd, msg, wparam, lparam, uid, ref_data)
     })
   }
@@ -158,7 +167,7 @@ pub fn subclassproc_addr() -> UInt64 {
 
 ///|
 /// Number of currently registered `SUBCLASSPROC` handlers (leak checks).
-pub fn registered_subclassproc_count() -> Int {
+pub fn registered_subclassproc_count() -> Int32 {
   subclassproc_handlers.length()
 }
 
@@ -194,7 +203,7 @@ pub fn wndproc_addr() -> UInt64 {
 
 ///|
 /// Number of currently registered per-HWND handlers (useful for leak checks).
-pub fn registered_wndproc_count() -> Int {
+pub fn registered_wndproc_count() -> Int32 {
   wndproc_handlers.length()
 }
 
@@ -234,7 +243,7 @@ pub struct Subscription {
 ///|
 /// Create a `Subscription` backed by `on_cancel`.
 pub fn Subscription::new(on_cancel : () -> Unit) -> Subscription {
-  { cancel_fn: Some(on_cancel), active_fn: fn() { true } }
+  { cancel_fn: Some(on_cancel), active_fn: fn() { true }, }
 }
 
 ///|
@@ -244,13 +253,13 @@ pub fn Subscription::with_active(
   cancel : () -> Unit,
   is_active : () -> Bool,
 ) -> Subscription {
-  { cancel_fn: Some(cancel), active_fn: is_active }
+  { cancel_fn: Some(cancel), active_fn: is_active, }
 }
 
 ///|
 /// Inert `Subscription` that is already inactive (`is_active() == false`).
 pub fn Subscription::empty() -> Subscription {
-  { cancel_fn: None, active_fn: fn() { false } }
+  { cancel_fn: None, active_fn: fn() { false }, }
 }
 
 ///|
@@ -297,12 +306,10 @@ priv struct TimerEntry {
 let timer_entries : Map[UInt64, TimerEntry] = Map([])
 
 ///|
-let timer_bound : Ref[Bool] = { val: false }
+let timer_bound : Ref[Bool] = { val: false, }
 
 ///|
-extern "C" fn win32_timer_bind_dispatch(
-  cb : FuncRef[(UInt64) -> Unit],
-) -> Unit = "win32_timer_bind_dispatch"
+extern "C" fn win32_timer_bind_dispatch(cb : FuncRef[(UInt64) -> Unit]) -> Unit = "win32_timer_bind_dispatch"
 
 ///|
 extern "C" fn win32_timer_set_ffi(elapse_ms : UInt32) -> UInt64 = "win32_timer_set"
@@ -338,7 +345,7 @@ fn ensure_timer_bound() -> Unit {
 
 ///|
 /// Number of currently active `on_timeout` timers (useful for leak checks).
-pub fn registered_timer_count() -> Int {
+pub fn registered_timer_count() -> Int32 {
   timer_entries.length()
 }
 
@@ -349,9 +356,9 @@ pub fn registered_timer_count() -> Int {
 /// calling thread's message loop under the GIL); on non-Windows hosts creates
 /// a cancellable host timer registration.
 pub fn on_timeout(
-  ms : Int,
+  ms : Int32,
   f : () -> Unit,
-  once? : Bool = true,
+  once~ : Bool = true,
 ) -> Subscription {
   ensure_timer_bound()
   let elapse = if ms < 0 { 0U } else { ms.reinterpret_as_uint() }
@@ -359,7 +366,7 @@ pub fn on_timeout(
   if timer_id == 0UL {
     return Subscription::empty()
   }
-  let entry : TimerEntry = { f, once, active: true }
+  let entry : TimerEntry = { f, once, active: true, }
   timer_entries[timer_id] = entry
   Subscription::with_active(
     fn() {
@@ -387,7 +394,7 @@ pub fn EventSubscription::new(
   token : Int64,
   revoke : (Int64) -> Unit,
 ) -> EventSubscription {
-  { token_val: token, revoke_fn: Some(revoke) }
+  { token_val: token, revoke_fn: Some(revoke), }
 }
 
 ///|
@@ -419,8 +426,7 @@ pub fn EventSubscription::unsubscribe(self : EventSubscription) -> Unit {
 pub fn EventSubscription::to_subscription(
   self : EventSubscription,
 ) -> Subscription {
-  Subscription::with_active(
-    fn() { self.unsubscribe() },
-    fn() { self.is_active() },
-  )
+  Subscription::with_active(fn() { self.unsubscribe() }, fn() {
+    self.is_active()
+  })
 }

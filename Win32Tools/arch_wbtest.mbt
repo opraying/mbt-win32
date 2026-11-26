@@ -13,7 +13,12 @@ test "parse_arch_mask and ir_cache_path separate x64 and arm64" {
   let p_default = ir_cache_path(src, allow, "Sysinfoapi")
   let p_x64 = ir_cache_path(src, allow, "Sysinfoapi", arch=ARCH_X64)
   let p_arm64 = ir_cache_path(src, allow, "Sysinfoapi", arch=ARCH_ARM64)
-  let p_both = ir_cache_path(src, allow, "Sysinfoapi", arch=ARCH_X64 | ARCH_ARM64)
+  let p_both = ir_cache_path(
+    src,
+    allow,
+    "Sysinfoapi",
+    arch=ARCH_X64 | ARCH_ARM64,
+  )
   assert_eq(p_default, p_x64)
   assert_true(p_x64 != p_arm64)
   assert_true(p_arm64 != p_both)
@@ -58,7 +63,11 @@ test "SupportedArchitecture filters X64 vs Arm64 methods and structs in winmd" {
   // X86-only method (e.g. SetWindowLongA is X86|X64? Wait: RtlAddFunctionTable is X64|Arm64 only).
   // When requesting X86 only, RtlAddFunctionTable (X64|Arm64) must be filtered out,
   // while universal GetTickCount remains.
-  let wir_x86 = winmd_ir_wir(winmd, ["RtlAddFunctionTable", "GetTickCount"], arch=ARCH_X86)
+  let wir_x86 = winmd_ir_wir(
+    winmd,
+    ["RtlAddFunctionTable", "GetTickCount"],
+    arch=ARCH_X86,
+  )
   let ir_x86 = UnitIr::from_hir_bytes(wir_x86).unwrap()
   assert_eq(ir_x86.methods.length(), 1)
   assert_eq(ir_x86.methods[0].name, "GetTickCount")

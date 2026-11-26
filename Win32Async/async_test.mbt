@@ -1,28 +1,28 @@
 ///|
 extern "C" fn fake_async_new(
-  status : Int,
-  error : Int,
+  status : Int32,
+  error : Int32,
   result : UInt64,
 ) -> UInt64 = "win32_test_fake_async_new"
 
 ///|
 extern "C" fn fake_async_complete(
   raw : UInt64,
-  status : Int,
-  error : Int,
+  status : Int32,
+  error : Int32,
   result : UInt64,
-  delay_ms : UInt,
-) -> Int = "win32_test_fake_async_complete"
+  delay_ms : UInt32,
+) -> Int32 = "win32_test_fake_async_complete"
 
 ///|
 extern "C" fn fake_async_progress_complete(
   raw : UInt64,
-  count : UInt,
-  status : Int,
-  error : Int,
+  count : UInt32,
+  status : Int32,
+  error : Int32,
   result : UInt64,
-  delay_ms : UInt,
-) -> Int = "win32_test_fake_async_progress_complete"
+  delay_ms : UInt32,
+) -> Int32 = "win32_test_fake_async_progress_complete"
 
 ///|
 extern "C" fn fake_async_live() -> Int64 = "win32_test_fake_async_live"
@@ -33,7 +33,10 @@ fn guid(s : String) -> @Win32Runtime.Guid {
 }
 
 ///|
-fn fake_op(status : Int, result : UInt64) -> @Win32Runtime.AsyncOperation[UInt64] {
+fn fake_op(
+  status : Int32,
+  result : UInt64,
+) -> @Win32Runtime.AsyncOperation[UInt64] {
   @Win32Runtime.AsyncOperation::new(
     @Win32Runtime.ComPtr::from_raw(fake_async_new(status, 0, result)).unwrap(),
     handler_iid=guid("fcdcf02c-e5d8-4478-915a-4d90b74b83a5"),
@@ -45,7 +48,10 @@ fn fake_op(status : Int, result : UInt64) -> @Win32Runtime.AsyncOperation[UInt64
 }
 
 ///|
-fn fake_progress_op() -> @Win32Runtime.AsyncOperationWithProgress[UInt64, UInt64] {
+fn fake_progress_op() -> @Win32Runtime.AsyncOperationWithProgress[
+  UInt64,
+  UInt64,
+] {
   @Win32Runtime.AsyncOperationWithProgress::new(
     @Win32Runtime.ComPtr::from_raw(fake_async_new(0x200, 0, 0UL)).unwrap(),
     handler_iid=guid("e85df41d-6aa7-46e3-a8e2-f009d840c627"),
@@ -109,14 +115,16 @@ async fn concurrent_awaits() -> Unit {
   let b = fake_op(0, 0UL)
   assert_eq(fake_async_complete(a.as_com().raw(), 1, 0, 1UL, 60U), 1)
   assert_eq(fake_async_complete(b.as_com().raw(), 1, 0, 2UL, 30U), 1)
-  let ticks : Ref[Int] = { val: 0 }
+  let ticks : Ref[Int32] = { val: 0, }
   let order : Array[UInt64] = []
   @async.with_task_group(g => {
     g.spawn_bg(() => order.push(@Win32Runtime.wait_async(a)))
     g.spawn_bg(() => order.push(@Win32Runtime.wait_async(b)))
-    g.spawn_bg(() => for _ in 0..<5 {
-      @async.sleep(5)
-      ticks.val += 1
+    g.spawn_bg(() => {
+      for _ in 0..<5 {
+        @async.sleep(5)
+        ticks.val += 1
+      }
     })
   })
   assert_eq(order, [2UL, 1UL])
@@ -177,6 +185,7 @@ fn blocking_progress() -> Unit raise {
   op.release()
   assert_eq(counters(), base)
 }
+
 ///|
 /// Async tests run concurrently; the leak checks need these in sequence.
 async test "wait_async: completion, errors, concurrency, cancellation, progress" {

@@ -20,7 +20,7 @@ pub const SLGP_RAWPATH : UInt32 = 4U
 #cfg(platform="windows")
 /// Wide-char capacity of the scratch buffers used by the `IShellLinkW` getters
 /// (`INFOTIPSIZE` = 1024 covers description; paths/arguments fit as well).
-const SHELL_LINK_CCH : Int = 1024
+const SHELL_LINK_CCH : Int32 = 1024
 
 ///|
 /// `SHCreateItemFromParsingName(path, NULL, IID_IShellItem)`.
@@ -109,7 +109,9 @@ fn shell_link_get(
 ) -> String raise @Win32Runtime.Win32Failure {
   let buf = Bytes::make(SHELL_LINK_CCH * 2, b'\x00')
   defer @Win32Runtime.keep_alive(buf)
-  @Win32Runtime.check_hresult(getter(@Win32Runtime.bytes_ptr(buf), SHELL_LINK_CCH))
+  @Win32Runtime.check_hresult(
+    getter(@Win32Runtime.bytes_ptr(buf), SHELL_LINK_CCH),
+  )
   @Win32Runtime.from_wide_cstr(buf)
 }
 
@@ -258,7 +260,9 @@ pub fn IShellLinkW::save_lnk(
 
 ///|
 /// Load an existing `.lnk` into a new `ShellLink` object (`IPersistFile::Load`).
-pub fn shell_link_load(path : String) -> IShellLinkW raise @Win32Runtime.Win32Failure {
+pub fn shell_link_load(
+  path : String,
+) -> IShellLinkW raise @Win32Runtime.Win32Failure {
   let link = shell_link_new()
   errdefer ignore(link.release())
   let pf = link.persist_file()
@@ -339,7 +343,7 @@ pub fn IFileOpenDialog::file_name(
 /// `IFileDialog::SetOptions` (`FOS_*` bit set; replaces all options).
 pub fn IFileOpenDialog::put_options(
   self : IFileOpenDialog,
-  fos : UInt,
+  fos : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_options(fos))
 }
@@ -348,13 +352,14 @@ pub fn IFileOpenDialog::put_options(
 /// `IFileDialog::GetOptions` (`FOS_*` bit set).
 pub fn IFileOpenDialog::options(
   self : IFileOpenDialog,
-) -> UInt raise @Win32Runtime.Win32Failure {
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(4, b'\x00')
   defer @Win32Runtime.keep_alive(out)
   @Win32Runtime.check_hresult(self.get_options(@Win32Runtime.bytes_ptr(out)))
   @Win32Runtime.read_u32_le(out, 0)
 }
 
+///|
 fn file_dialog_put_file_types(
   set_fn : (UInt32, UInt64) -> Int32,
   types : ArrayView[(String, String)],
@@ -399,17 +404,14 @@ pub fn IFileOpenDialog::put_file_types(
   self : IFileOpenDialog,
   types : ArrayView[(String, String)],
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  file_dialog_put_file_types(
-    fn(c, p) { self.set_file_types(c, p) },
-    types,
-  )
+  file_dialog_put_file_types(fn(c, p) { self.set_file_types(c, p) }, types)
 }
 
 ///|
 /// `IFileDialog::SetFileTypeIndex` (1-based index into the file types).
 pub fn IFileOpenDialog::put_file_type_index(
   self : IFileOpenDialog,
-  index : UInt,
+  index : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   @Win32Runtime.check_hresult(self.set_file_type_index(index))
 }
@@ -418,7 +420,7 @@ pub fn IFileOpenDialog::put_file_type_index(
 /// `IFileDialog::GetFileTypeIndex` (1-based).
 pub fn IFileOpenDialog::file_type_index(
   self : IFileOpenDialog,
-) -> UInt raise @Win32Runtime.Win32Failure {
+) -> UInt32 raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(4, b'\x00')
   defer @Win32Runtime.keep_alive(out)
   let hr = self.get_file_type_index(@Win32Runtime.bytes_ptr(out))
@@ -515,17 +517,14 @@ pub fn IFileSaveDialog::put_file_types(
   self : IFileSaveDialog,
   types : ArrayView[(String, String)],
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  file_dialog_put_file_types(
-    fn(c, p) { self.set_file_types(c, p) },
-    types,
-  )
+  file_dialog_put_file_types(fn(c, p) { self.set_file_types(c, p) }, types)
 }
 
 ///|
 /// `IFileDialog::SetOptions` on `IFileSaveDialog` (`FOS_*` bit set).
 pub fn IFileSaveDialog::put_options(
   self : IFileSaveDialog,
-  fos : UInt,
+  fos : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   self.set_options_checked(fos)
 }

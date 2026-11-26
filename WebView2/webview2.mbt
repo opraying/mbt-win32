@@ -25,7 +25,7 @@ pub const COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT : Int32 = 1
 pub const COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS : Int32 = 2
 
 ///|
-pub const SIZEOF_WEBVIEW2_RECT : Int = 16
+pub const SIZEOF_WEBVIEW2_RECT : Int32 = 16
 
 ///|
 fn parse_iid(s : String) -> @Win32Runtime.Guid {
@@ -127,7 +127,7 @@ pub fn WebView2Rect::new(
   right : Int32,
   bottom : Int32,
 ) -> WebView2Rect {
-  { left, top, right, bottom }
+  { left, top, right, bottom, }
 }
 
 ///|
@@ -141,7 +141,7 @@ pub fn WebView2Rect::to_bytes(self : WebView2Rect) -> Bytes {
 }
 
 ///|
-pub fn WebView2Rect::from_bytes(b : Bytes, off? : Int = 0) -> WebView2Rect? {
+pub fn WebView2Rect::from_bytes(b : Bytes, off~ : Int32 = 0) -> WebView2Rect? {
   if off < 0 || b.length() - off < SIZEOF_WEBVIEW2_RECT {
     return None
   }
@@ -287,7 +287,9 @@ extern "C" fn win32_wv2_com_remove_event_ffi(
 // ---------------------------------------------------------------------------
 
 ///|
-fn adopt_com_out(buf : FixedArray[Byte]) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
+fn adopt_com_out(
+  buf : FixedArray[Byte],
+) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure {
   let raw = @Win32Runtime.read_u64_le_fixed(buf, 0)
   @Win32Runtime.keep_alive_fixed(buf)
   match @Win32Runtime.ComPtr::from_raw(raw) {
@@ -416,8 +418,8 @@ pub fn is_available() -> Bool {
 /// (`CreateWebViewEnvironmentWithOptionsInternal`) or `WebView2Loader.dll` fallback.
 pub fn create_environment(
   on_completed : (Result[WebView2Environment, @Win32Runtime.Win32Failure]) -> Unit,
-  browser_executable_folder? : String = "",
-  user_data_folder? : String = "",
+  browser_executable_folder~ : String = "",
+  user_data_folder~ : String = "",
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let obj = @Win32Runtime.ComObject::new(
     [iid_icorewebview2_create_environment_completed_handler()],
@@ -459,13 +461,15 @@ pub struct WebView2Environment {
 }
 
 ///|
-pub fn WebView2Environment::from_com_ptr(com : @Win32Runtime.ComPtr) -> WebView2Environment {
+pub fn WebView2Environment::from_com_ptr(
+  com : @Win32Runtime.ComPtr,
+) -> WebView2Environment {
   { com, }
 }
 
 ///|
 pub fn WebView2Environment::from_raw(raw : UInt64) -> WebView2Environment? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -492,7 +496,7 @@ pub fn WebView2Environment::iid() -> @Win32Runtime.Guid {
 pub fn WebView2Environment::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> WebView2Environment raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_icorewebview2_environment()) }
+  { com: ptr.query_interface(iid_icorewebview2_environment()), }
 }
 
 ///|
@@ -503,7 +507,7 @@ pub fn[T : @Win32Runtime.ComInterface] WebView2Environment::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for WebView2Environment with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for WebView2Environment with fn as_com_ptr(self) {
   self.com
 }
 
@@ -511,30 +515,39 @@ pub impl @Win32Runtime.AsComPtr for WebView2Environment with as_com_ptr(self) {
 pub extend WebView2Environment with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2Environment with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for WebView2Environment with fn com_iid(_) {
   iid_icorewebview2_environment()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2Environment with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for WebView2Environment with fn com_from_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub extend WebView2Environment with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend WebView2Environment with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Environment with iid() {
+pub impl @Win32Runtime.IsComInterface for WebView2Environment with fn iid() {
   iid_icorewebview2_environment()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Environment with from_com_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.IsComInterface for WebView2Environment with fn from_com_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Environment with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for WebView2Environment with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
@@ -594,13 +607,15 @@ pub struct WebView2Controller {
 }
 
 ///|
-pub fn WebView2Controller::from_com_ptr(com : @Win32Runtime.ComPtr) -> WebView2Controller {
+pub fn WebView2Controller::from_com_ptr(
+  com : @Win32Runtime.ComPtr,
+) -> WebView2Controller {
   { com, }
 }
 
 ///|
 pub fn WebView2Controller::from_raw(raw : UInt64) -> WebView2Controller? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -627,7 +642,7 @@ pub fn WebView2Controller::iid() -> @Win32Runtime.Guid {
 pub fn WebView2Controller::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> WebView2Controller raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_icorewebview2_controller()) }
+  { com: ptr.query_interface(iid_icorewebview2_controller()), }
 }
 
 ///|
@@ -638,7 +653,7 @@ pub fn[T : @Win32Runtime.ComInterface] WebView2Controller::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for WebView2Controller with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for WebView2Controller with fn as_com_ptr(self) {
   self.com
 }
 
@@ -646,30 +661,39 @@ pub impl @Win32Runtime.AsComPtr for WebView2Controller with as_com_ptr(self) {
 pub extend WebView2Controller with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2Controller with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for WebView2Controller with fn com_iid(_) {
   iid_icorewebview2_controller()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2Controller with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for WebView2Controller with fn com_from_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub extend WebView2Controller with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend WebView2Controller with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Controller with iid() {
+pub impl @Win32Runtime.IsComInterface for WebView2Controller with fn iid() {
   iid_icorewebview2_controller()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Controller with from_com_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.IsComInterface for WebView2Controller with fn from_com_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Controller with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for WebView2Controller with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
@@ -748,7 +772,7 @@ pub fn WebView2Controller::put_zoom_factor(
 ///|
 pub fn WebView2Controller::move_focus(
   self : WebView2Controller,
-  reason? : Int32 = COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC,
+  reason~ : Int32 = COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let hr = win32_wv2_com_put_i32_ffi(self.com.raw(), 12, reason)
   @Win32Runtime.keep_alive_com(self.com)
@@ -792,7 +816,7 @@ pub fn WebView2::from_com_ptr(com : @Win32Runtime.ComPtr) -> WebView2 {
 
 ///|
 pub fn WebView2::from_raw(raw : UInt64) -> WebView2? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -819,7 +843,7 @@ pub fn WebView2::iid() -> @Win32Runtime.Guid {
 pub fn WebView2::query(
   ptr : @Win32Runtime.ComPtr,
 ) -> WebView2 raise @Win32Runtime.Win32Failure {
-  { com: ptr.query_interface(iid_icorewebview2()) }
+  { com: ptr.query_interface(iid_icorewebview2()), }
 }
 
 ///|
@@ -830,7 +854,7 @@ pub fn[T : @Win32Runtime.ComInterface] WebView2::cast(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for WebView2 with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for WebView2 with fn as_com_ptr(self) {
   self.com
 }
 
@@ -838,30 +862,30 @@ pub impl @Win32Runtime.AsComPtr for WebView2 with as_com_ptr(self) {
 pub extend WebView2 with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2 with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for WebView2 with fn com_iid(_) {
   iid_icorewebview2()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2 with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for WebView2 with fn com_from_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
 pub extend WebView2 with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2 with iid() {
+pub impl @Win32Runtime.IsComInterface for WebView2 with fn iid() {
   iid_icorewebview2()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2 with from_com_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.IsComInterface for WebView2 with fn from_com_ptr(ptr) {
+  { com: ptr, }
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2 with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for WebView2 with fn as_com_ptr(self) {
   self.com
 }
 
@@ -899,7 +923,7 @@ pub fn WebView2::navigate_to_string(
 pub fn WebView2::add_script_to_execute_on_document_created(
   self : WebView2,
   script : String,
-  on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
+  on_completed~ : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let handler_opt : @Win32Runtime.ComPtr? = match on_completed {
     Some(cb) =>
@@ -915,7 +939,12 @@ pub fn WebView2::add_script_to_execute_on_document_created(
     Some(h) => h.raw()
     None => 0UL
   }
-  let hr = win32_wv2_com_call_wstr_handler_ffi(self.com.raw(), 27, script, h_raw)
+  let hr = win32_wv2_com_call_wstr_handler_ffi(
+    self.com.raw(),
+    27,
+    script,
+    h_raw,
+  )
   @Win32Runtime.keep_alive_com(self.com)
   match handler_opt {
     Some(h) => ignore(h.release())
@@ -936,7 +965,7 @@ pub fn WebView2::remove_script_to_execute_on_document_created(
 pub fn WebView2::execute_script(
   self : WebView2,
   script : String,
-  on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
+  on_completed~ : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let handler_opt : @Win32Runtime.ComPtr? = match on_completed {
     Some(cb) =>
@@ -952,7 +981,12 @@ pub fn WebView2::execute_script(
     Some(h) => h.raw()
     None => 0UL
   }
-  let hr = win32_wv2_com_call_wstr_handler_ffi(self.com.raw(), 29, script, h_raw)
+  let hr = win32_wv2_com_call_wstr_handler_ffi(
+    self.com.raw(),
+    29,
+    script,
+    h_raw,
+  )
   @Win32Runtime.keep_alive_com(self.com)
   match handler_opt {
     Some(h) => ignore(h.release())
@@ -962,7 +996,9 @@ pub fn WebView2::execute_script(
 }
 
 ///|
-pub fn WebView2::reload(self : WebView2) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2::reload(
+  self : WebView2,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_call0(self.com, 31)
 }
 
@@ -983,22 +1019,30 @@ pub fn WebView2::post_web_message_as_string(
 }
 
 ///|
-pub fn WebView2::can_go_back(self : WebView2) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2::can_go_back(
+  self : WebView2,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 38)
 }
 
 ///|
-pub fn WebView2::can_go_forward(self : WebView2) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2::can_go_forward(
+  self : WebView2,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 39)
 }
 
 ///|
-pub fn WebView2::go_back(self : WebView2) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2::go_back(
+  self : WebView2,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_call0(self.com, 40)
 }
 
 ///|
-pub fn WebView2::go_forward(self : WebView2) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2::go_forward(
+  self : WebView2,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_call0(self.com, 41)
 }
 
@@ -1008,7 +1052,9 @@ pub fn WebView2::stop(self : WebView2) -> Unit raise @Win32Runtime.Win32Failure 
 }
 
 ///|
-pub fn WebView2::document_title(self : WebView2) -> String raise @Win32Runtime.Win32Failure {
+pub fn WebView2::document_title(
+  self : WebView2,
+) -> String raise @Win32Runtime.Win32Failure {
   com_get_wstr(self.com, 48)
 }
 
@@ -1141,7 +1187,7 @@ pub fn navigate_to_string(
 pub fn execute_script(
   webview : WebView2,
   script : String,
-  on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
+  on_completed~ : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   webview.execute_script(script, on_completed~)
 }
@@ -1166,7 +1212,7 @@ pub fn post_web_message_as_json(
 pub fn add_script_to_execute_on_document_created(
   webview : WebView2,
   script : String,
-  on_completed? : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
+  on_completed~ : ((Result[String, @Win32Runtime.Win32Failure]) -> Unit)? = None,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   webview.add_script_to_execute_on_document_created(script, on_completed~)
 }
@@ -1204,13 +1250,15 @@ pub struct WebView2Settings {
 }
 
 ///|
-pub fn WebView2Settings::from_com_ptr(com : @Win32Runtime.ComPtr) -> WebView2Settings {
+pub fn WebView2Settings::from_com_ptr(
+  com : @Win32Runtime.ComPtr,
+) -> WebView2Settings {
   { com, }
 }
 
 ///|
 pub fn WebView2Settings::from_raw(raw : UInt64) -> WebView2Settings? {
-  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c })
+  @Win32Runtime.ComPtr::from_raw(raw).map(c => { com: c, })
 }
 
 ///|
@@ -1229,7 +1277,7 @@ pub fn WebView2Settings::iid() -> @Win32Runtime.Guid {
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for WebView2Settings with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for WebView2Settings with fn as_com_ptr(self) {
   self.com
 }
 
@@ -1237,120 +1285,174 @@ pub impl @Win32Runtime.AsComPtr for WebView2Settings with as_com_ptr(self) {
 pub extend WebView2Settings with @Win32Runtime.AsComPtr::{as_com_ptr}
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2Settings with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for WebView2Settings with fn com_iid(_) {
   iid_icorewebview2_settings()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2Settings with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for WebView2Settings with fn com_from_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub extend WebView2Settings with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend WebView2Settings with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Settings with iid() {
+pub impl @Win32Runtime.IsComInterface for WebView2Settings with fn iid() {
   iid_icorewebview2_settings()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Settings with from_com_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.IsComInterface for WebView2Settings with fn from_com_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2Settings with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for WebView2Settings with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
 ///|
-pub fn WebView2Settings::is_script_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::is_script_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 3)
 }
 
 ///|
-pub fn WebView2Settings::put_is_script_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_is_script_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 4, v)
 }
 
 ///|
-pub fn WebView2Settings::is_web_message_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::is_web_message_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 5)
 }
 
 ///|
-pub fn WebView2Settings::put_is_web_message_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_is_web_message_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 6, v)
 }
 
 ///|
-pub fn WebView2Settings::are_default_script_dialogs_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::are_default_script_dialogs_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 7)
 }
 
 ///|
-pub fn WebView2Settings::put_are_default_script_dialogs_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_are_default_script_dialogs_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 8, v)
 }
 
 ///|
-pub fn WebView2Settings::is_status_bar_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::is_status_bar_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 9)
 }
 
 ///|
-pub fn WebView2Settings::put_is_status_bar_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_is_status_bar_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 10, v)
 }
 
 ///|
-pub fn WebView2Settings::are_dev_tools_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::are_dev_tools_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 11)
 }
 
 ///|
-pub fn WebView2Settings::put_are_dev_tools_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_are_dev_tools_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 12, v)
 }
 
 ///|
-pub fn WebView2Settings::are_default_context_menus_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::are_default_context_menus_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 13)
 }
 
 ///|
-pub fn WebView2Settings::put_are_default_context_menus_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_are_default_context_menus_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 14, v)
 }
 
 ///|
-pub fn WebView2Settings::are_host_objects_allowed(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::are_host_objects_allowed(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 15)
 }
 
 ///|
-pub fn WebView2Settings::put_are_host_objects_allowed(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_are_host_objects_allowed(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 16, v)
 }
 
 ///|
-pub fn WebView2Settings::is_zoom_control_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::is_zoom_control_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 17)
 }
 
 ///|
-pub fn WebView2Settings::put_is_zoom_control_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_is_zoom_control_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 18, v)
 }
 
 ///|
-pub fn WebView2Settings::is_built_in_error_page_enabled(self : WebView2Settings) -> Bool raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::is_built_in_error_page_enabled(
+  self : WebView2Settings,
+) -> Bool raise @Win32Runtime.Win32Failure {
   com_get_bool(self.com, 19)
 }
 
 ///|
-pub fn WebView2Settings::put_is_built_in_error_page_enabled(self : WebView2Settings, v : Bool) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn WebView2Settings::put_is_built_in_error_page_enabled(
+  self : WebView2Settings,
+  v : Bool,
+) -> Unit raise @Win32Runtime.Win32Failure {
   com_put_bool(self.com, 20, v)
 }
 
@@ -1379,38 +1481,53 @@ pub fn WebView2WebMessageReceivedEventArgs::release(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for WebView2WebMessageReceivedEventArgs with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for WebView2WebMessageReceivedEventArgs with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
 ///|
-pub extend WebView2WebMessageReceivedEventArgs with @Win32Runtime.AsComPtr::{as_com_ptr}
+pub extend WebView2WebMessageReceivedEventArgs with @Win32Runtime.AsComPtr::{
+  as_com_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2WebMessageReceivedEventArgs with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for WebView2WebMessageReceivedEventArgs with fn com_iid(
+  _,
+) {
   iid_icorewebview2_web_message_received_event_args()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2WebMessageReceivedEventArgs with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for WebView2WebMessageReceivedEventArgs with fn com_from_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub extend WebView2WebMessageReceivedEventArgs with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend WebView2WebMessageReceivedEventArgs with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs with iid() {
+pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs with fn iid() {
   iid_icorewebview2_web_message_received_event_args()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs with from_com_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs with fn from_com_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for WebView2WebMessageReceivedEventArgs with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
@@ -1455,38 +1572,53 @@ pub fn WebView2NavigationStartingEventArgs::release(
 }
 
 ///|
-pub impl @Win32Runtime.AsComPtr for WebView2NavigationStartingEventArgs with as_com_ptr(self) {
+pub impl @Win32Runtime.AsComPtr for WebView2NavigationStartingEventArgs with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 
 ///|
-pub extend WebView2NavigationStartingEventArgs with @Win32Runtime.AsComPtr::{as_com_ptr}
+pub extend WebView2NavigationStartingEventArgs with @Win32Runtime.AsComPtr::{
+  as_com_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2NavigationStartingEventArgs with com_iid(_) {
+pub impl @Win32Runtime.ComInterface for WebView2NavigationStartingEventArgs with fn com_iid(
+  _,
+) {
   iid_icorewebview2_navigation_starting_event_args()
 }
 
 ///|
-pub impl @Win32Runtime.ComInterface for WebView2NavigationStartingEventArgs with com_from_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.ComInterface for WebView2NavigationStartingEventArgs with fn com_from_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub extend WebView2NavigationStartingEventArgs with @Win32Runtime.ComInterface::{com_iid, com_from_ptr}
+pub extend WebView2NavigationStartingEventArgs with @Win32Runtime.ComInterface::{
+  com_iid,
+  com_from_ptr,
+}
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs with iid() {
+pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs with fn iid() {
   iid_icorewebview2_navigation_starting_event_args()
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs with from_com_ptr(ptr) {
-  { com: ptr }
+pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs with fn from_com_ptr(
+  ptr,
+) {
+  { com: ptr, }
 }
 
 ///|
-pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs with as_com_ptr(self) {
+pub impl @Win32Runtime.IsComInterface for WebView2NavigationStartingEventArgs with fn as_com_ptr(
+  self,
+) {
   self.com
 }
 

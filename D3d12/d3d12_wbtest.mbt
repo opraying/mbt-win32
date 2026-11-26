@@ -4,19 +4,67 @@ extern "C" fn win32_d3d12_mock_lifecycle_self_test_ffi() -> Int32 = "win32_d3d12
 ///|
 test "D3d12 Wave 22 IIDs, struct codecs, availability, and mock COM ABI lifecycle" {
   let iids = [
-    ("ID3D12Object", iid_id3d12_object(), "c4fec28f-7966-4e95-9f94-f431cb56c3b8"),
-    ("ID3D12DeviceChild", iid_id3d12_device_child(), "905db94b-a00c-4140-9df5-2b64ca9ea357"),
-    ("ID3D12Device", iid_id3d12_device(), "189819f1-1db6-4b57-be54-1821339b85f7"),
-    ("ID3D12CommandQueue", iid_id3d12_command_queue(), "0ec870a6-5d7e-4c22-8cfc-5baae07616ed"),
-    ("ID3D12CommandAllocator", iid_id3d12_command_allocator(), "6102dee4-af59-4b09-b999-b44d73f09b24"),
-    ("ID3D12CommandList", iid_id3d12_command_list(), "7116d91c-e7e4-47ce-b8c6-ec8168f437e5"),
-    ("ID3D12GraphicsCommandList", iid_id3d12_graphics_command_list(), "5b160d0f-ac1b-4185-8ba8-b3ae42a5a455"),
-    ("ID3D12Pageable", iid_id3d12_pageable(), "63ee58fb-1268-4835-86da-f008ce62f0d6"),
-    ("ID3D12Resource", iid_id3d12_resource(), "696442be-a72e-4059-bc79-5b5c98040fad"),
-    ("ID3D12DescriptorHeap", iid_id3d12_descriptor_heap(), "8efb471d-616c-4f49-90f7-127bb763fa51"),
+    (
+      "ID3D12Object",
+      iid_id3d12_object(),
+      "c4fec28f-7966-4e95-9f94-f431cb56c3b8",
+    ),
+    (
+      "ID3D12DeviceChild",
+      iid_id3d12_device_child(),
+      "905db94b-a00c-4140-9df5-2b64ca9ea357",
+    ),
+    (
+      "ID3D12Device",
+      iid_id3d12_device(),
+      "189819f1-1db6-4b57-be54-1821339b85f7",
+    ),
+    (
+      "ID3D12CommandQueue",
+      iid_id3d12_command_queue(),
+      "0ec870a6-5d7e-4c22-8cfc-5baae07616ed",
+    ),
+    (
+      "ID3D12CommandAllocator",
+      iid_id3d12_command_allocator(),
+      "6102dee4-af59-4b09-b999-b44d73f09b24",
+    ),
+    (
+      "ID3D12CommandList",
+      iid_id3d12_command_list(),
+      "7116d91c-e7e4-47ce-b8c6-ec8168f437e5",
+    ),
+    (
+      "ID3D12GraphicsCommandList",
+      iid_id3d12_graphics_command_list(),
+      "5b160d0f-ac1b-4185-8ba8-b3ae42a5a455",
+    ),
+    (
+      "ID3D12Pageable",
+      iid_id3d12_pageable(),
+      "63ee58fb-1268-4835-86da-f008ce62f0d6",
+    ),
+    (
+      "ID3D12Resource",
+      iid_id3d12_resource(),
+      "696442be-a72e-4059-bc79-5b5c98040fad",
+    ),
+    (
+      "ID3D12DescriptorHeap",
+      iid_id3d12_descriptor_heap(),
+      "8efb471d-616c-4f49-90f7-127bb763fa51",
+    ),
     ("ID3D12Fence", iid_id3d12_fence(), "0a753dcf-c4d8-4b91-adf6-be5a60d95a76"),
-    ("ID3D12PipelineState", iid_id3d12_pipeline_state(), "765a30f3-f624-4c6f-a828-ace948622445"),
-    ("ID3D12RootSignature", iid_id3d12_root_signature(), "c54a6b66-72df-4ee8-8be5-a946a1429214"),
+    (
+      "ID3D12PipelineState",
+      iid_id3d12_pipeline_state(),
+      "765a30f3-f624-4c6f-a828-ace948622445",
+    ),
+    (
+      "ID3D12RootSignature",
+      iid_id3d12_root_signature(),
+      "c54a6b66-72df-4ee8-8be5-a946a1429214",
+    ),
     ("ID3D12Debug", iid_id3d12_debug(), "344488b7-6846-474b-b989-f027448245e0"),
     ("ID3DBlob", iid_id3d_blob(), "8ba5fb08-5195-40e2-ac58-0d989c3a0102"),
   ]
@@ -55,7 +103,10 @@ test "D3d12 Wave 22 IIDs, struct codecs, availability, and mock COM ABI lifecycl
   assert_eq(rd_b.length(), SIZEOF_D3D12_RESOURCE_DESC)
   assert_eq(@Win32Runtime.read_i32_le(rd_b, 0), D3D12_RESOURCE_DIMENSION_BUFFER)
   assert_eq(@Win32Runtime.read_u64_le(rd_b, 16), 1024UL)
-  assert_eq(@Win32Runtime.read_u32_le(rd_b, 48), D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS)
+  assert_eq(
+    @Win32Runtime.read_u32_le(rd_b, 48),
+    D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
+  )
   assert_eq(D3d12ResourceDesc::from_bytes(rd_b), rd)
 
   let rsd = D3d12RootSignatureDesc::empty(

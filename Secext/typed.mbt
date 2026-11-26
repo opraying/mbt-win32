@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Secext sys bindings.
 /// BOOL → `result_from_bool`; account names via `wide_cstr_ptr`.
-
 #cfg(platform="windows")
 #deprecated("use `get_computer_object_name`")
 pub fn computer_object_name_w(
@@ -14,6 +13,7 @@ pub fn computer_object_name_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_computer_object_name`")
 pub fn computer_object_name_w(
@@ -27,6 +27,7 @@ pub fn computer_object_name_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_user_name_ex`")
 pub fn user_name_ex_w(
@@ -39,6 +40,7 @@ pub fn user_name_ex_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_user_name_ex`")
 pub fn user_name_ex_w(
@@ -52,6 +54,7 @@ pub fn user_name_ex_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `translate_name`")
 pub fn try_translate_name_w(
@@ -73,6 +76,7 @@ pub fn try_translate_name_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `translate_name`")
 pub fn try_translate_name_w(

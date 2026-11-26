@@ -15,14 +15,14 @@ struct HttpRequest {
 
 ///|
 enum Reply {
-  Respond(Int, String, Array[(String, String)], Bytes)
+  Respond(Int32, String, Array[(String, String)], Bytes)
   /// Read the request, never answer; wait for the client to hang up.
   Hang
 }
 
 ///|
 /// Index just past the first `\r\n\r\n`, if present.
-fn find_header_end(buf : Array[Byte]) -> Int? {
+fn find_header_end(buf : Array[Byte]) -> Int32? {
   for i = 3; i < buf.length(); i = i + 1 {
     if buf[i - 3] == b'\r' &&
       buf[i - 2] == b'\n' &&
@@ -38,11 +38,7 @@ fn find_header_end(buf : Array[Byte]) -> Int? {
 fn lower_ascii(s : String) -> String {
   let sb = StringBuilder()
   for c in s {
-    if c >= 'A' && c <= 'Z' {
-      sb.write_char((c.to_int() + 32).unsafe_to_char())
-    } else {
-      sb.write_char(c)
-    }
+    sb.write_char(c.to_ascii_lowercase())
   }
   sb.to_string()
 }
@@ -83,7 +79,9 @@ fn parse_request_head(
     }
     match line.find(":") {
       Some(i) =>
-        headers.push((line[:i].trim().to_owned(), line[i + 1:].trim().to_owned()))
+        headers.push(
+          (line[:i].trim().to_owned(), line[i + 1:].trim().to_owned()),
+        )
       None => return None
     }
   }
@@ -96,7 +94,7 @@ fn parse_request_head(
 
 ///|
 /// Decimal `Content-Length` (0 when absent; `None` when malformed).
-fn content_length(headers : Array[(String, String)]) -> Int? {
+fn content_length(headers : Array[(String, String)]) -> Int32? {
   match header_value(headers, "Content-Length") {
     None => Some(0)
     Some(v) => {
@@ -125,7 +123,7 @@ fn push_ascii(out : Array[Byte], s : String) -> Unit {
 ///|
 /// Serialize a response with `Content-Length` and `Connection: close`.
 fn format_response(
-  status : Int,
+  status : Int32,
   reason : String,
   headers : Array[(String, String)],
   body : Bytes,
@@ -135,7 +133,10 @@ fn format_response(
   for kv in headers {
     push_ascii(out, "\{kv.0}: \{kv.1}\r\n")
   }
-  push_ascii(out, "Content-Length: \{body.length()}\r\nConnection: close\r\n\r\n")
+  push_ascii(
+    out,
+    "Content-Length: \{body.length()}\r\nConnection: close\r\n\r\n",
+  )
   for b in body {
     out.push(b)
   }
@@ -167,7 +168,8 @@ fn route(req : HttpRequest) -> Reply {
         req.body,
       )
     ("GET", "/hang") => Hang
-    _ => Respond(404, "Not Found", [("Content-Type", "text/plain")], b"not found")
+    _ =>
+      Respond(404, "Not Found", [("Content-Type", "text/plain")], b"not found")
   }
 }
 
@@ -222,7 +224,7 @@ fn read_request(conn : UInt64) -> HttpRequest raise @Win32Runtime.Win32Failure {
     }
   }
   let body = Bytes::makei(need, fn(i) { acc[head_end + i] })
-  { verb, path, headers, body }
+  { verb, path, headers, body, }
 }
 
 ///|
@@ -252,16 +254,12 @@ fn serve_connection(
 #cfg(platform="windows")
 fn serve(
   listener : UInt64,
-  count : Int,
+  count : Int32,
   state : ServerState,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   for _ in 0..<count {
     let conn = @Winsock2.accept_socket(listener)
-    errdefer {
-      @Winsock2.close_socket(conn) catch {
-        _ => ()
-      }
-    }
+    errdefer (@Winsock2.close_socket(conn) catch { _ => () })
     serve_connection(conn, state)
     @Winsock2.close_socket(conn)
   }

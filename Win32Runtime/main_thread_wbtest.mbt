@@ -1,6 +1,6 @@
 ///|
 test "Subscription cancel is idempotent and tracks active state (W7)" {
-  let calls : Ref[Int] = { val: 0 }
+  let calls : Ref[Int32] = { val: 0, }
   let sub = Subscription::new(fn() { calls.val += 1 })
   assert_true(sub.is_active())
   sub.cancel()
@@ -19,10 +19,10 @@ test "Subscription::with_active, empty, combine" {
   empty.cancel()
   assert_true(!empty.is_active())
 
-  let flag1 : Ref[Bool] = { val: true }
-  let flag2 : Ref[Bool] = { val: true }
-  let c1 : Ref[Int] = { val: 0 }
-  let c2 : Ref[Int] = { val: 0 }
+  let flag1 : Ref[Bool] = { val: true, }
+  let flag2 : Ref[Bool] = { val: true, }
+  let c1 : Ref[Int32] = { val: 0, }
+  let c2 : Ref[Int32] = { val: 0, }
   let s1 = Subscription::with_active(
     fn() {
       c1.val += 1
@@ -54,7 +54,7 @@ test "Subscription::with_active, empty, combine" {
 ///|
 test "on_timeout one-shot, repeat, and idempotent cancel" {
   let before = registered_timer_count()
-  let hits : Ref[Int] = { val: 0 }
+  let hits : Ref[Int32] = { val: 0, }
   let sub = on_timeout(25, fn() { hits.val += 1 })
   assert_true(sub.is_active())
   assert_eq(registered_timer_count(), before + 1)
@@ -72,7 +72,7 @@ test "on_timeout one-shot, repeat, and idempotent cancel" {
   sub.cancel()
   assert_eq(hits.val, 1)
 
-  let rep_hits : Ref[Int] = { val: 0 }
+  let rep_hits : Ref[Int32] = { val: 0, }
   let rep = on_timeout(10, fn() { rep_hits.val += 1 }, once=false)
   assert_true(rep.is_active())
   assert_eq(registered_timer_count(), before + 1)
@@ -106,7 +106,7 @@ test "user_default_locale_name and system_is_dark_mode on host" {
 
 ///|
 test "MainLoopWaker coalesces 50 wakes, re-arms, and suppresses after close" {
-  let hits : Ref[Int] = { val: 0 }
+  let hits : Ref[Int32] = { val: 0, }
   let waker = MainLoopWaker::new(fn() { hits.val += 1 })
   assert_true(waker.is_active())
   for _ in 0..<50 {
@@ -138,10 +138,10 @@ test "MainThreadMarker, is_main_thread, and dispatch_main (W6)" {
   assert_true(is_main_thread())
   assert_true(MainThreadMarker::obtain() is Some(_))
   ignore(MainThreadMarker::assert_main())
-  let v : Int = MainThreadMarker::run_on_main(fn(_mtm) { 42 })
+  let v : Int32 = MainThreadMarker::run_on_main(fn(_mtm) { 42 })
   assert_eq(v, 42)
-  let worker_is_main : Ref[Bool] = { val: true }
-  let worker_marker_none : Ref[Bool] = { val: false }
+  let worker_is_main : Ref[Bool] = { val: true, }
+  let worker_marker_none : Ref[Bool] = { val: false, }
   let h = spawn_thread(fn() {
     worker_is_main.val = is_main_thread()
     worker_marker_none.val = MainThreadMarker::obtain() is None
@@ -150,8 +150,8 @@ test "MainThreadMarker, is_main_thread, and dispatch_main (W6)" {
   assert_eq(wait_handle(h, 5000U), WAIT_OBJECT_0_RAW)
   assert_true(!worker_is_main.val)
   assert_true(worker_marker_none.val)
-  let ran : Array[Int] = []
-  let woke : Ref[Int] = { val: 0 }
+  let ran : Array[Int32] = []
+  let woke : Ref[Int32] = { val: 0, }
   set_main_dispatcher(Some(fn() { woke.val += 1 }))
   defer set_main_dispatcher(None)
   dispatch_main(fn() { ran.push(1) })

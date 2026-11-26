@@ -31,10 +31,8 @@ test "Wincodec decode_image_pbgra and rgba_to_pbgra conversion" {
 
   // 4 RGBA pixels: opaque red, transparent blue, semi-transparent white, mixed RGB
   let rgba = Bytes::from_array([
-    b'\xFF', b'\x10', b'\x20', b'\xFF',
-    b'\x12', b'\x34', b'\x56', b'\x00',
-    b'\xFF', b'\xFF', b'\xFF', b'\x80',
-    b'\xC8', b'\x64', b'\x32', b'\x80',
+    b'\xFF', b'\x10', b'\x20', b'\xFF', b'\x12', b'\x34', b'\x56', b'\x00', b'\xFF',
+    b'\xFF', b'\xFF', b'\x80', b'\xC8', b'\x64', b'\x32', b'\x80',
   ])
   let pbgra = rgba_to_pbgra(rgba)
   assert_eq(pbgra.length(), 16)

@@ -138,7 +138,7 @@ pub fn DisplayMonitorInfo::work_height(self : DisplayMonitorInfo) -> Int32 {
 #cfg(platform="windows")
 pub fn dpi_for_monitor(
   hmonitor : UInt64,
-  dpi_type? : Int32 = MDT_EFFECTIVE_DPI,
+  dpi_type~ : Int32 = MDT_EFFECTIVE_DPI,
 ) -> (UInt32, UInt32) {
   if hmonitor == 0UL {
     return (DEFAULT_DPI, DEFAULT_DPI)
@@ -159,7 +159,7 @@ pub fn dpi_for_monitor(
 #cfg(not(platform="windows"))
 pub fn dpi_for_monitor(
   hmonitor : UInt64,
-  dpi_type? : Int32 = MDT_EFFECTIVE_DPI,
+  dpi_type~ : Int32 = MDT_EFFECTIVE_DPI,
 ) -> (UInt32, UInt32) {
   ignore(hmonitor)
   ignore(dpi_type)
@@ -170,7 +170,7 @@ pub fn dpi_for_monitor(
 /// Return the horizontal DPI scale factor for `hmonitor` (`dpi_x / 96.0`).
 pub fn dpi_scale_for_monitor(
   hmonitor : UInt64,
-  dpi_type? : Int32 = MDT_EFFECTIVE_DPI,
+  dpi_type~ : Int32 = MDT_EFFECTIVE_DPI,
 ) -> Double {
   let (dx, _) = dpi_for_monitor(hmonitor, dpi_type~)
   dpi_to_scale(dx)
@@ -191,7 +191,7 @@ pub fn dpi_scale_for_window(hwnd : UInt64) -> Double {
 #cfg(platform="windows")
 pub fn monitor_info(
   hmonitor : UInt64,
-  dpi_type? : Int32 = MDT_EFFECTIVE_DPI,
+  dpi_type~ : Int32 = MDT_EFFECTIVE_DPI,
 ) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure {
   if hmonitor == 0UL {
     @Win32Runtime.raise_win32_error(TK_ERROR_INVALID_WINDOW_HANDLE)
@@ -237,7 +237,7 @@ pub fn monitor_info(
 #cfg(not(platform="windows"))
 pub fn monitor_info(
   hmonitor : UInt64,
-  dpi_type? : Int32 = MDT_EFFECTIVE_DPI,
+  dpi_type~ : Int32 = MDT_EFFECTIVE_DPI,
 ) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure {
   ignore(hmonitor)
   ignore(dpi_type)
@@ -291,7 +291,7 @@ pub fn enum_display_monitors() -> Array[DisplayMonitorInfo] raise @Win32Runtime.
 pub fn monitor_from_point(
   x : Int32,
   y : Int32,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> UInt64 {
   win32_winuser_monitor_from_point_ffi(x, y, flags)
 }
@@ -301,7 +301,7 @@ pub fn monitor_from_point(
 pub fn monitor_from_point(
   x : Int32,
   y : Int32,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> UInt64 {
   ignore(x)
   ignore(y)
@@ -314,7 +314,7 @@ pub fn monitor_from_point(
 #cfg(platform="windows")
 pub fn monitor_from_rect(
   rect : @Win32Runtime.Rect,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> UInt64 {
   win32_winuser_monitor_from_rect_ffi(
     rect.left,
@@ -329,7 +329,7 @@ pub fn monitor_from_rect(
 #cfg(not(platform="windows"))
 pub fn monitor_from_rect(
   rect : @Win32Runtime.Rect,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> UInt64 {
   ignore(rect)
   ignore(flags)
@@ -341,7 +341,7 @@ pub fn monitor_from_rect(
 #cfg(platform="windows")
 pub fn monitor_for_window(
   hwnd : UInt64,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure {
   let hmon = monitor_from_window(hwnd, flags)
   if hmon == 0UL {
@@ -354,7 +354,7 @@ pub fn monitor_for_window(
 #cfg(not(platform="windows"))
 pub fn monitor_for_window(
   hwnd : UInt64,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure {
   ignore(hwnd)
   ignore(flags)
@@ -373,7 +373,7 @@ pub fn Window::dpi_scale(
 /// Display monitor hosting this window.
 pub fn Window::monitor(
   self : Window,
-  flags? : UInt32 = MONITOR_DEFAULTTONEAREST,
+  flags~ : UInt32 = MONITOR_DEFAULTTONEAREST,
 ) -> DisplayMonitorInfo raise @Win32Runtime.Win32Failure {
   monitor_for_window(self.live_hwnd(), flags~)
 }
@@ -420,10 +420,10 @@ pub fn Window::create_secondary(
   owner? : Window,
   rect? : @Win32Runtime.Rect,
   monitor? : DisplayMonitorInfo,
-  centered? : Bool = false,
-  style? : UInt32 = WS_OVERLAPPEDWINDOW,
-  ex_style? : UInt32 = 0U,
-  visible? : Bool = false,
+  centered~ : Bool = false,
+  style~ : UInt32 = WS_OVERLAPPEDWINDOW,
+  ex_style~ : UInt32 = 0U,
+  visible~ : Bool = false,
   handler? : @Win32Runtime.WndProc,
 ) -> Window raise @Win32Runtime.Win32Failure {
   let owner_hwnd = match owner {
@@ -435,7 +435,8 @@ pub fn Window::create_secondary(
     Some(r) =>
       if centered {
         match monitor {
-          Some(m) => center_rect_in_work_area(m.work_area, r.width(), r.height())
+          Some(m) =>
+            center_rect_in_work_area(m.work_area, r.width(), r.height())
           None => r
         }
       } else {
@@ -495,8 +496,8 @@ pub struct WindowManager {
 ///|
 pub fn WindowManager::new(
   class_name : String,
-  quit_when_empty? : Bool = true,
-  style? : UInt32 = 0U,
+  quit_when_empty~ : Bool = true,
+  style~ : UInt32 = 0U,
   default_handler? : @Win32Runtime.WndProc,
 ) -> WindowManager raise @Win32Runtime.Win32Failure {
   let proc : @Win32Runtime.WndProc = match default_handler {
@@ -504,7 +505,7 @@ pub fn WindowManager::new(
     None => fn(_h, _msg, _wp, _lp) { @Win32Runtime.WNDPROC_DEFAULT }
   }
   let cls = WindowClass::register(class_name, proc, style~)
-  { cls, windows: Map([]), quit_when_empty, disposed: false }
+  { cls, windows: Map([]), quit_when_empty, disposed: false, }
 }
 
 ///|
@@ -514,10 +515,10 @@ pub fn WindowManager::create_window(
   owner? : Window,
   rect? : @Win32Runtime.Rect,
   monitor? : DisplayMonitorInfo,
-  centered? : Bool = false,
-  style? : UInt32 = WS_OVERLAPPEDWINDOW,
-  ex_style? : UInt32 = 0U,
-  visible? : Bool = false,
+  centered~ : Bool = false,
+  style~ : UInt32 = WS_OVERLAPPEDWINDOW,
+  ex_style~ : UInt32 = 0U,
+  visible~ : Bool = false,
   handler? : @Win32Runtime.WndProc,
 ) -> Window raise @Win32Runtime.Win32Failure {
   if self.disposed {
@@ -550,7 +551,7 @@ pub fn WindowManager::create_window(
 }
 
 ///|
-pub fn WindowManager::live_count(self : WindowManager) -> Int {
+pub fn WindowManager::live_count(self : WindowManager) -> Int32 {
   let mut count = 0
   for _, w in self.windows {
     if w.is_alive() {
@@ -707,7 +708,7 @@ pub fn decode_wm_hotkey(wparam : UInt64, lparam : UInt64) -> HotkeyEvent {
   let id = (wparam & 0xFFFF_FFFFUL).to_uint().reinterpret_as_int()
   let modifiers = (lparam & 0xFFFFUL).to_uint()
   let virtual_key = ((lparam >> 16) & 0xFFFFUL).to_uint()
-  { id, modifiers, virtual_key }
+  { id, modifiers, virtual_key, }
 }
 
 ///|
@@ -728,7 +729,7 @@ pub fn GlobalHotkey::register(
   vk : UInt32,
 ) -> GlobalHotkey raise @Win32Runtime.Win32Failure {
   register_hot_key(hwnd, id, modifiers, vk)
-  { hwnd, id, modifiers, virtual_key: vk, registered: true }
+  { hwnd, id, modifiers, virtual_key: vk, registered: true, }
 }
 
 ///|

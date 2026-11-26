@@ -23,7 +23,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   @Winsock2.listen_socket(listener, 8)
   let port = @Winsock2.local_port(listener)
   check(port.to_int() != 0, "ephemeral port")
-  let state : ServerState = { served: [], error: None }
+  let state : ServerState = { served: [], error: None, }
   let worker = @Win32Runtime.spawn_thread(fn() {
     serve(listener, 4, state) catch {
       e => {
@@ -41,10 +41,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   ])
   check(hello.status == 200, "GET /hello status \{hello.status}")
   check(hello.body == b"hello-mbt", "GET /hello body")
-  check(
-    hello.header("x-mbt-server") == Some("wave11"),
-    "X-Mbt-Server header",
-  )
+  check(hello.header("x-mbt-server") == Some("wave11"), "X-Mbt-Server header")
   check(
     hello.header("X-Echo-Client") == Some("http-smoke"),
     "request header round-trip",
@@ -56,10 +53,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
     ("Content-Type", "application/octet-stream"),
   ])
   check(echo.status == 200, "POST /echo status \{echo.status}")
-  check(
-    echo.body.length() == big.length(),
-    "echo length \{echo.body.length()}",
-  )
+  check(echo.body.length() == big.length(), "echo length \{echo.body.length()}")
   check(echo.body == big, "echo bytes")
 
   // 3. 404.
@@ -111,7 +105,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   let _ = @Winhttp.live_internet_handles()
   let _ = @Winsock2.INVALID_SOCKET
   // Host-side dry run of the server's pure pipeline (no sockets).
-  let state : ServerState = { served: [], error: None }
+  let state : ServerState = { served: [], error: None, }
   let raw = "GET /hello HTTP/1.1\r\nX-Mbt-Client: host\r\n\r\n"
   let acc : Array[Byte] = []
   for c in raw {
@@ -120,10 +114,16 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   guard find_header_end(acc) is Some(_) else { return }
   guard parse_request_head(raw) is Some((verb, path, headers)) else { return }
   guard content_length(headers) is Some(n) else { return }
-  let req : HttpRequest = { verb, path, headers, body: Bytes::make(n, b'\x00') }
+  let req : HttpRequest = {
+    verb,
+    path,
+    headers,
+    body: Bytes::make(n, b'\x00'),
+  }
   state.served.push("\{req.verb} \{req.path}")
   let bytes = match route(req) {
-    Respond(status, reason, hs, body) => format_response(status, reason, hs, body)
+    Respond(status, reason, hs, body) =>
+      format_response(status, reason, hs, body)
     Hang => b""
   }
   if bytes.length() == 0 {

@@ -1,1 +1,4 @@
-fn main { println("b=\{@pkg_b.b_value()}") }
+///|
+fn main {
+  println("b=\{@pkg_b.b_value()}")
+}

@@ -34,7 +34,9 @@ test "WinRT contract versions map to builds" {
   assert_eq(contract_build(uac, 10), Some(19041))
   assert_false(contract_above_floor(uac, 7, 17763))
   assert_true(contract_above_floor(uac, 10, 17763))
-  assert_false(contract_above_floor("Windows.Foundation.FoundationContract", 1, 17763))
+  assert_false(
+    contract_above_floor("Windows.Foundation.FoundationContract", 1, 17763),
+  )
   // Unknown contracts are guarded beyond v1.
   assert_true(contract_above_floor("Contoso.Contract", 2, 17763))
   assert_false(contract_above_floor("Contoso.Contract", 1, 17763))
@@ -51,7 +53,13 @@ fn min_os_test_ir() -> UnitIr {
         dll: "IPHLPAPI.dll",
         ret: ty_named("u4", "WIN32_ERROR"),
         ret_flags: 0,
-        params: [make_param("connectivityHint", ty_ptr(ty_valuetype("NL_NETWORK_CONNECTIVITY_HINT")), flags=PARAM_FLAG_OUT)],
+        params: [
+          make_param(
+            "connectivityHint",
+            ty_ptr(ty_valuetype("NL_NETWORK_CONNECTIVITY_HINT")),
+            flags=PARAM_FLAG_OUT,
+          ),
+        ],
       },
       {
         name: "GetTickCount64",
@@ -102,9 +110,19 @@ test "emit_mbt binds above-floor APIs lazily, never as a static extern" {
   let out = emit_mbt(ir, "Netioapi", min_build=17763)
   assert_false(out.contains("= \"GetNetworkConnectivityHint\""))
   assert_true(out.contains("win32_lazy_Netioapi_GetNetworkConnectivityHint"))
-  assert_true(out.contains("@Win32Runtime.requires_windows(\"GetNetworkConnectivityHint\", 19041)"))
-  assert_true(out.contains("/// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable())."))
-  assert_true(out.contains("pub fn get_network_connectivity_hint_available() -> Bool {"))
+  assert_true(
+    out.contains(
+      "@Win32Runtime.requires_windows(\"GetNetworkConnectivityHint\", 19041)",
+    ),
+  )
+  assert_true(
+    out.contains(
+      "/// Since: Windows 10 2004 (build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).",
+    ),
+  )
+  assert_true(
+    out.contains("pub fn get_network_connectivity_hint_available() -> Bool {"),
+  )
   // Floor-or-older APIs stay static.
   assert_true(out.contains("= \"GetTickCount64\""))
   let c = emit_lazy_c(
@@ -127,7 +145,9 @@ test "WinRT doc helpers" {
     "/// Docs: <https://learn.microsoft.com/uwp/api/windows.storage.istoragefile.copyasync>\n",
   )
   assert_eq(
-    winrt_member_link("Windows.Foundation.Collections.IVector\u{60}1", "get_Size"),
+    winrt_member_link(
+      "Windows.Foundation.Collections.IVector\u{60}1", "get_Size",
+    ),
     "/// Docs: <https://learn.microsoft.com/uwp/api/windows.foundation.collections.ivector-1.size>\n",
   )
   // Lookups are off outside `generate`.
@@ -135,9 +155,10 @@ test "WinRT doc helpers" {
   assert_eq(doc_line(""), "")
   assert_eq(doc_line("Sleeps."), "/// Sleeps.\n")
 }
+
 ///|
 #borrow(path)
-extern "C" fn win32_docs_available(path : String) -> Int = "win32_docs_available"
+extern "C" fn win32_docs_available(path : String) -> Int32 = "win32_docs_available"
 
 ///|
 test "docs TSV binary search (prefix keys, tabs, misses)" {

@@ -2,35 +2,48 @@
 /// - **Overlay**: c-procedural
 ///
 /// Typed helpers over Fileapi sys bindings.
-
 #cfg(platform="windows")
 #deprecated("use `delete_file`")
-pub fn try_delete_file_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_delete_file_a(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(delete_file_a(@Win32Runtime.cstr_ptr(path_z)))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `delete_file`")
-pub fn try_delete_file_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_delete_file_a(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `delete_file`")
-pub fn try_delete_file_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_delete_file_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
-  @Win32Runtime.result_from_bool(delete_file_w(@Win32Runtime.wide_cstr_ptr(path_z)))
+  @Win32Runtime.result_from_bool(
+    delete_file_w(@Win32Runtime.wide_cstr_ptr(path_z)),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `delete_file`")
-pub fn try_delete_file_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_delete_file_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
@@ -38,6 +51,7 @@ pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
   get_file_attributes_a(@Win32Runtime.cstr_ptr(path_z))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
@@ -45,6 +59,7 @@ pub fn try_get_file_attributes_a(path_z : Bytes) -> UInt32 {
   0xFFFFFFFFU
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
@@ -52,6 +67,7 @@ pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
   get_file_attributes_w(@Win32Runtime.wide_cstr_ptr(path_z))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_file_attributes`")
 pub fn try_get_file_attributes_w(path_z : Bytes) -> UInt32 {
@@ -66,6 +82,7 @@ pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(flush_file_buffers_sys(h_file))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_file)
@@ -75,12 +92,17 @@ pub fn flush(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 ///|
 /// Close a directory find handle (`FindClose`).
 #cfg(platform="windows")
-pub fn close_find(h_find_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn close_find(
+  h_find_file : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(find_close_sys(h_find_file))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn close_find(h_find_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn close_find(
+  h_find_file : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_find_file)
   Ok(())
 }
@@ -102,12 +124,13 @@ pub fn close_find_checked(
 ///|
 /// Query the file type (`FILE_TYPE_*`) of `h_file` (`GetFileType`).
 #cfg(platform="windows")
-pub fn file_type(h_file : UInt64) -> UInt {
+pub fn file_type(h_file : UInt64) -> UInt32 {
   get_file_type(h_file)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn file_type(h_file : UInt64) -> UInt {
+pub fn file_type(h_file : UInt64) -> UInt32 {
   ignore(h_file)
   0
 }
@@ -119,19 +142,21 @@ pub fn are_ansi() -> Bool {
   @Win32Runtime.bool_from_win32(are_file_apis_ansi())
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn are_ansi() -> Bool {
   false
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `create_file`")
 pub fn try_create_file_w(
   path_z : Bytes,
   dw_desired_access : UInt32,
-  dw_share_mode : UInt,
-  dw_creation_disposition : UInt,
-  dw_flags_and_attributes : UInt,
+  dw_share_mode : UInt32,
+  dw_creation_disposition : UInt32,
+  dw_flags_and_attributes : UInt32,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   let h = create_file_w(
@@ -146,14 +171,15 @@ pub fn try_create_file_w(
   @Win32Runtime.result_from_handle(h)
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `create_file`")
 pub fn try_create_file_w(
   path_z : Bytes,
   dw_desired_access : UInt32,
-  dw_share_mode : UInt,
-  dw_creation_disposition : UInt,
-  dw_flags_and_attributes : UInt,
+  dw_share_mode : UInt32,
+  dw_creation_disposition : UInt32,
+  dw_flags_and_attributes : UInt32,
 ) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(path_z)
   ignore(dw_desired_access)
@@ -163,32 +189,49 @@ pub fn try_create_file_w(
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `create_directory`")
-pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_create_directory_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
   @Win32Runtime.result_from_bool(
-    create_directory_w(@Win32Runtime.wide_cstr_ptr(path_z), @Win32Runtime.null_ptr()),
+    create_directory_w(
+      @Win32Runtime.wide_cstr_ptr(path_z),
+      @Win32Runtime.null_ptr(),
+    ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `create_directory`")
-pub fn try_create_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_create_directory_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `remove_directory`")
-pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_remove_directory_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
-  @Win32Runtime.result_from_bool(remove_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)))
+  @Win32Runtime.result_from_bool(
+    remove_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `remove_directory`")
-pub fn try_remove_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_remove_directory_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
@@ -200,6 +243,7 @@ pub fn set_end(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(set_end_of_file_sys(h_file))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn set_end(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_file)
@@ -211,7 +255,10 @@ pub fn set_end(h_file : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
 pub fn temp_path_string() -> String {
   let cap = 262
   let buf = FixedArray::make(cap * 2, b'\x00')
-  let n = get_temp_path_w(cap.reinterpret_as_uint(), @Win32Runtime.fixed_bytes_ptr(buf))
+  let n = get_temp_path_w(
+    cap.reinterpret_as_uint(),
+    @Win32Runtime.fixed_bytes_ptr(buf),
+  )
   if n == 0U {
     return ""
   }
@@ -253,20 +300,14 @@ pub fn file_attributes(path : String) -> UInt32 {
   0xFFFFFFFFU
 }
 
-
-
-
-
-
-
 ///|
 #cfg(platform="windows")
 pub fn create_file_owned(
   path : String,
   dw_desired_access : UInt32,
-  dw_share_mode : UInt,
-  dw_creation_disposition : UInt,
-  dw_flags_and_attributes : UInt,
+  dw_share_mode : UInt32,
+  dw_creation_disposition : UInt32,
+  dw_flags_and_attributes : UInt32,
 ) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let h = @Win32Runtime.with_wide_cstr(path, fn(ptr) {
     create_file_w(
@@ -287,9 +328,9 @@ pub fn create_file_owned(
 pub fn create_file_owned(
   path : String,
   dw_desired_access : UInt32,
-  dw_share_mode : UInt,
-  dw_creation_disposition : UInt,
-  dw_flags_and_attributes : UInt,
+  dw_share_mode : UInt32,
+  dw_creation_disposition : UInt32,
+  dw_flags_and_attributes : UInt32,
 ) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(dw_desired_access)
@@ -300,7 +341,7 @@ pub fn create_file_owned(
 }
 
 ///|
-const IO_CHUNK : Int = 65536
+const IO_CHUNK : Int32 = 65536
 
 ///|
 /// `INVALID_FILE_ATTRIBUTES`.
@@ -331,7 +372,9 @@ fn[T] file_fail(code : UInt32) -> T raise @Win32Runtime.Win32Failure {
 }
 
 ///|
-fn close_checked(h : @Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure {
+fn close_checked(
+  h : @Win32Runtime.OwnedHandle,
+) -> Unit raise @Win32Runtime.Win32Failure {
   match h.close() {
     Ok(_) => ()
     Err(code) => file_fail(code)
@@ -354,7 +397,7 @@ pub fn new_overlapped(offset : UInt64) -> Bytes {
 pub fn write_handle_view(
   h : UInt64,
   data : BytesView,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   let backing = data.data()
   defer @Win32Runtime.keep_alive(backing)
   let base = @Win32Runtime.ptr_offset(
@@ -390,7 +433,7 @@ pub fn write_handle_view(
 pub fn write_handle_view(
   h : UInt64,
   data : BytesView,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   ignore(h)
   ignore(data)
   file_fail(ERROR_NOT_SUPPORTED_RAW)
@@ -402,7 +445,7 @@ pub fn write_handle_view(
 pub fn write_handle(
   h : UInt64,
   data : Bytes,
-) -> Int raise @Win32Runtime.Win32Failure {
+) -> Int32 raise @Win32Runtime.Win32Failure {
   write_handle_view(h, data[:])
 }
 
@@ -413,7 +456,7 @@ pub fn write_handle(
 #cfg(platform="windows")
 pub fn read_handle(
   h : UInt64,
-  max : Int,
+  max : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   let buf = Bytes::make(if max > 0 { max } else { 1 }, b'\x00')
   let n = Bytes::make(4, b'\x00')
@@ -441,7 +484,7 @@ pub fn read_handle(
 #cfg(not(platform="windows"))
 pub fn read_handle(
   h : UInt64,
-  max : Int,
+  max : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(h)
   ignore(max)
@@ -532,7 +575,7 @@ pub fn open_overlapped(
     @Foundation.GENERIC_READ | @Foundation.GENERIC_WRITE,
     @Foundation.FILE_SHARE_READ,
     disposition,
-    (FILE_FLAG_OVERLAPPED_RAW | @Foundation.FILE_ATTRIBUTE_NORMAL),
+    FILE_FLAG_OVERLAPPED_RAW | @Foundation.FILE_ATTRIBUTE_NORMAL,
   )
 }
 
@@ -720,7 +763,7 @@ pub extend DirEntry with Eq::{equal, not_equal}
 pub extend DirEntry with @debug.Debug::{to_repr}
 
 ///|
-pub impl Show for DirEntry with output(self, logger) {
+pub impl Show for DirEntry with fn output(self, logger) {
   logger.write_string(
     "DirEntry(name=\{self.name}, is_dir=\{self.is_dir}, size=\{self.size})",
   )
@@ -749,14 +792,8 @@ fn decode_win32_find_entry(buf : Bytes) -> DirEntry {
     buf,
     OFF_WIN32_FIND_DATAW_dwFileAttributes,
   )
-  let hi = @Win32Runtime.read_u32_le(
-    buf,
-    OFF_WIN32_FIND_DATAW_nFileSizeHigh,
-  ).to_uint64()
-  let lo = @Win32Runtime.read_u32_le(
-    buf,
-    OFF_WIN32_FIND_DATAW_nFileSizeLow,
-  ).to_uint64()
+  let hi = @Win32Runtime.read_u32_le(buf, OFF_WIN32_FIND_DATAW_nFileSizeHigh).to_uint64()
+  let lo = @Win32Runtime.read_u32_le(buf, OFF_WIN32_FIND_DATAW_nFileSizeLow).to_uint64()
   {
     name,
     is_dir: (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0U,
@@ -772,7 +809,7 @@ fn decode_win32_find_entry(buf : Bytes) -> DirEntry {
 #cfg(platform="windows")
 pub fn read_dir(
   path : String,
-  include_dots? : Bool = false,
+  include_dots~ : Bool = false,
 ) -> Array[DirEntry] raise @Win32Runtime.Win32Failure {
   let pat = if path.has_suffix("\\") || path.has_suffix("/") {
     path + "*"
@@ -813,7 +850,7 @@ pub fn read_dir(
 #cfg(not(platform="windows"))
 pub fn read_dir(
   path : String,
-  include_dots? : Bool = false,
+  include_dots~ : Bool = false,
 ) -> Array[DirEntry] raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(include_dots)

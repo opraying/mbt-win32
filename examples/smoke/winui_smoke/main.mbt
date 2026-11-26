@@ -19,7 +19,7 @@ const TIMER_ID : UInt64 = 1UL
 
 ///|
 #cfg(platform="windows")
-const QUIT_CODE : Int = 7
+const QUIT_CODE : Int32 = 7
 
 ///|
 #cfg(platform="windows")
@@ -32,11 +32,11 @@ fn check(ok : Bool, what : String) -> Unit {
 ///|
 #cfg(platform="windows")
 fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
-  let ticks : Ref[Int] = { val: 0 }
-  let app_msgs : Ref[Int] = { val: 0 }
-  let saw_create : Ref[Bool] = { val: false }
-  let saw_destroy : Ref[Bool] = { val: false }
-  let on_tick_calls : Ref[Int] = { val: 0 }
+  let ticks : Ref[Int32] = { val: 0, }
+  let app_msgs : Ref[Int32] = { val: 0, }
+  let saw_create : Ref[Bool] = { val: false, }
+  let saw_destroy : Ref[Bool] = { val: false, }
+  let on_tick_calls : Ref[Int32] = { val: 0, }
   let handler : @Win32Runtime.WndProc = fn(_h, msg, wp, lp) {
     if msg == @Winuser.WM_CREATE {
       saw_create.val = true
@@ -81,7 +81,10 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
     win.set_title(title2)
     check(win.title() == title2, "set_title round trip")
     let rc = win.client_rect()
-    check(rc.width() > 0 && rc.height() > 0, "client rect \{rc.width()}x\{rc.height()}")
+    check(
+      rc.width() > 0 && rc.height() > 0,
+      "client rect \{rc.width()}x\{rc.height()}",
+    )
     check(!win.show(cmd=@Winuser.SW_HIDE), "window was hidden")
     // Synchronous send.
     let sent = win.send_message(WM_APP_ADD, wparam=40UL, lparam=2L)

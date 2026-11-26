@@ -1,20 +1,13 @@
 ///|
 test "D2d1RoundedRect::to_bytes encodes 24-byte LE layout" {
-  let rr = D2d1RoundedRect::new(
-    D2d1RectF::new(1.0, 2.0, 10.5, 20.5),
-    4.0,
-    6.0,
-  )
+  let rr = D2d1RoundedRect::new(D2d1RectF::new(1.0, 2.0, 10.5, 20.5), 4.0, 6.0)
   let b = rr.to_bytes()
   assert_eq(b.length(), SIZEOF_D2D1_ROUNDED_RECT)
   assert_eq(b.length(), 24)
   assert_eq(@Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_rect + 0), 1.0)
   assert_eq(@Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_rect + 4), 2.0)
   assert_eq(@Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_rect + 8), 10.5)
-  assert_eq(
-    @Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_rect + 12),
-    20.5,
-  )
+  assert_eq(@Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_rect + 12), 20.5)
   assert_eq(@Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_radiusX), 4.0)
   assert_eq(@Win32Runtime.read_f32_le(b, OFF_D2D1_ROUNDED_RECT_radiusY), 6.0)
 }
@@ -128,9 +121,30 @@ test "D2d1 Wave 21 DrawBatch wire encoding, validation, and C mock COM replay" {
   batch.push_clip(0.0, 0.0, 100.0, 100.0)
   batch.fill_rect(10.0, 20.0, 50.0, 60.0, 1.0, 0.0, 0.0, a=1.0)
   // Same color -> brush SetColor is deduplicated in C replay loop.
-  batch.stroke_rect(10.0, 20.0, 50.0, 60.0, 1.0, 0.0, 0.0, a=1.0, stroke_width=2.0)
+  batch.stroke_rect(
+    10.0,
+    20.0,
+    50.0,
+    60.0,
+    1.0,
+    0.0,
+    0.0,
+    a=1.0,
+    stroke_width=2.0,
+  )
   batch.fill_rounded_rect(5.0, 5.0, 25.0, 25.0, 4.0, 4.0, 0.0, 1.0, 0.0)
-  batch.stroke_rounded_rect(5.0, 5.0, 25.0, 25.0, 4.0, 4.0, 0.0, 0.0, 1.0, stroke_width=1.5)
+  batch.stroke_rounded_rect(
+    5.0,
+    5.0,
+    25.0,
+    25.0,
+    4.0,
+    4.0,
+    0.0,
+    0.0,
+    1.0,
+    stroke_width=1.5,
+  )
   batch.fill_ellipse(30.0, 30.0, 10.0, 12.0, 0.5, 0.5, 0.5)
   batch.stroke_ellipse(30.0, 30.0, 10.0, 12.0, 0.5, 0.5, 0.5, stroke_width=1.0)
   batch.draw_line(0.0, 0.0, 40.0, 40.0, 1.0, 1.0, 0.0, stroke_width=3.0)
@@ -241,13 +255,13 @@ test "D2d1 Stage 3 matrix, bitflags, and bitmap properties" {
   assert_true(!dt.is_empty())
   assert_true(dt.contains(D2d1DrawTextOptions::no_snap()))
   assert_true(dt.contains(D2d1DrawTextOptions::clip()))
-  assert_eq((dt ^ D2d1DrawTextOptions::clip()), D2d1DrawTextOptions::no_snap())
+  assert_eq(dt ^ D2d1DrawTextOptions::clip(), D2d1DrawTextOptions::no_snap())
   assert_eq(
     dt.without(D2d1DrawTextOptions::no_snap()),
     D2d1DrawTextOptions::clip(),
   )
   assert_eq(
-    (dt & D2d1DrawTextOptions::enable_color_font()),
+    dt & D2d1DrawTextOptions::enable_color_font(),
     D2d1DrawTextOptions::empty(),
   )
 
@@ -258,7 +272,7 @@ test "D2d1 Stage 3 matrix, bitflags, and bitmap properties" {
     D2d1BitmapOptions::gdi_compatible(),
   )
   assert_eq(
-    (bo ^ D2d1BitmapOptions::gdi_compatible()),
+    bo ^ D2d1BitmapOptions::gdi_compatible(),
     D2d1BitmapOptions::target(),
   )
 
@@ -282,6 +296,12 @@ test "D2d1 Stage 3 matrix, bitflags, and bitmap properties" {
     ),
     1U,
   )
-  assert_eq(@Win32Runtime.read_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiX), 96.0)
-  assert_eq(@Win32Runtime.read_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiY), 144.0)
+  assert_eq(
+    @Win32Runtime.read_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiX),
+    96.0,
+  )
+  assert_eq(
+    @Win32Runtime.read_f32_le(props, OFF_D2D1_BITMAP_PROPERTIES_dpiY),
+    144.0,
+  )
 }

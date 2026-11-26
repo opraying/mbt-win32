@@ -34,12 +34,14 @@ fn habit_async_timeout(url : String) -> Unit {
 
 ///|
 /// §3.4 Handle a button click.
-fn habit_button_click(win : @Winuser.Window) -> @Winuser.Control raise @Win32Runtime.Win32Failure {
+fn habit_button_click(
+  win : @Winuser.Window,
+) -> @Winuser.Control raise @Win32Runtime.Win32Failure {
   let count = Ref(0)
   let label = win.add_label("Count: 0")
   win.add_button("Increment", on_click=fn() {
     count.val += 1
-    try label.set_text("Count: \{count.val}") catch {
+    label.set_text("Count: \{count.val}") catch {
       _ => ()
     }
   })

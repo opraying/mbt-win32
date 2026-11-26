@@ -247,7 +247,7 @@ fn remove_bounds(
 /// to the `actual` element count returned.
 fn get_many_with(
   count : UInt32,
-  fill : (Array[String]) -> UInt raise @Win32Runtime.Win32Failure,
+  fill : (Array[String]) -> UInt32 raise @Win32Runtime.Win32Failure,
 ) -> Array[String] raise @Win32Runtime.Win32Failure {
   let n = count.reinterpret_as_int()
   if n == 0 {
@@ -369,7 +369,7 @@ pub fn string_iterable(
   let snapshot = items.to_owned()
   @Windows_Foundation_Collections.IIterable_String::implement({
     first: () => {
-      let pos : Ref[Int] = { val: 0 }
+      let pos : Ref[Int32] = { val: 0, }
       let it = @Windows_Foundation_Collections.IIterator_String::implement({
         current: () => {
           guard pos.val < snapshot.length() else {
@@ -411,7 +411,7 @@ pub fn StringIterator::first(
 ) -> StringIterator raise @Win32Runtime.Win32Failure {
   let able = @Windows_Foundation_Collections.IIterable_String::query(obj)
   defer able.release()
-  { com: able.first().as_com() }
+  { com: able.first().as_com(), }
 }
 
 ///|
@@ -490,7 +490,9 @@ fn StringVectorView::gen(
 pub fn StringVectorView::from_com(
   obj : @Win32Runtime.ComPtr,
 ) -> StringVectorView raise @Win32Runtime.Win32Failure {
-  { com: @Windows_Foundation_Collections.IVectorView_String::query(obj).as_com() }
+  {
+    com: @Windows_Foundation_Collections.IVectorView_String::query(obj).as_com(),
+  }
 }
 
 ///|
@@ -571,7 +573,7 @@ fn StringVector::gen(
 pub fn StringVector::from_com(
   obj : @Win32Runtime.ComPtr,
 ) -> StringVector raise @Win32Runtime.Win32Failure {
-  { com: @Windows_Foundation_Collections.IVector_String::query(obj).as_com() }
+  { com: @Windows_Foundation_Collections.IVector_String::query(obj).as_com(), }
 }
 
 ///|
@@ -581,7 +583,7 @@ pub fn StringVector::new_file_type_filter() -> StringVector raise @Win32Runtime.
   let opts = @Windows_Storage.query_options_new()
   defer opts.release()
   match opts.file_type_filter() {
-    Some(v) => { com: v.as_com() }
+    Some(v) => { com: v.as_com(), }
     None => @Win32Runtime.raise_hresult(E_POINTER)
   }
 }
@@ -614,7 +616,7 @@ pub fn StringVector::get_at(
 pub fn StringVector::view(
   self : StringVector,
 ) -> StringVectorView raise @Win32Runtime.Win32Failure {
-  { com: self.gen().get_view().as_com() }
+  { com: self.gen().get_view().as_com(), }
 }
 
 ///|
@@ -755,7 +757,9 @@ pub fn StringMap::new() -> StringMap raise @Win32Runtime.Win32Failure {
 pub fn StringMap::from_com(
   obj : @Win32Runtime.ComPtr,
 ) -> StringMap raise @Win32Runtime.Win32Failure {
-  { com: @Windows_Foundation_Collections.IMap_String_String::query(obj).as_com() }
+  {
+    com: @Windows_Foundation_Collections.IMap_String_String::query(obj).as_com(),
+  }
 }
 
 ///|
@@ -855,7 +859,7 @@ pub fn StringMap::keys(
 pub fn StringMap::view(
   self : StringMap,
 ) -> StringMapView raise @Win32Runtime.Win32Failure {
-  { com: self.gen().get_view().as_com() }
+  { com: self.gen().get_view().as_com(), }
 }
 
 ///|
@@ -1111,7 +1115,9 @@ pub fn PropertySet::new() -> PropertySet raise @Win32Runtime.Win32Failure {
 pub fn PropertySet::from_com(
   obj : @Win32Runtime.ComPtr,
 ) -> PropertySet raise @Win32Runtime.Win32Failure {
-  { com: @Windows_Foundation_Collections.IMap_String_Object::query(obj).as_com() }
+  {
+    com: @Windows_Foundation_Collections.IMap_String_Object::query(obj).as_com(),
+  }
 }
 
 ///|
@@ -1294,7 +1300,7 @@ pub fn PropertySet::iter2(
 pub fn PropertySet::view(
   self : PropertySet,
 ) -> InspectableMapView raise @Win32Runtime.Win32Failure {
-  { com: self.gen().get_view().as_com() }
+  { com: self.gen().get_view().as_com(), }
 }
 
 ///|

@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Minidumpapiset sys bindings.
 /// Minidump: BOOL → `result_from_bool`.
-
 #cfg(platform="windows")
 #deprecated("use `mini_dump_read_dump_stream`")
 pub fn read_dump_stream(
@@ -13,15 +12,12 @@ pub fn read_dump_stream(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     mini_dump_read_dump_stream_sys(
-      base_of_dump,
-      stream_number,
-      dir,
-      stream_pointer,
-      stream_size,
+      base_of_dump, stream_number, dir, stream_pointer, stream_size,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `mini_dump_read_dump_stream`")
 pub fn read_dump_stream(
@@ -39,6 +35,7 @@ pub fn read_dump_stream(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `mini_dump_write_dump`")
 pub fn write_dump(
@@ -52,17 +49,13 @@ pub fn write_dump(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     mini_dump_write_dump_sys(
-      h_process,
-      process_id,
-      h_file,
-      dump_type,
-      exception_param,
-      user_stream_param,
+      h_process, process_id, h_file, dump_type, exception_param, user_stream_param,
       callback_param,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `mini_dump_write_dump`")
 pub fn write_dump(

@@ -101,24 +101,22 @@ test "winrt emitter: slots, propget naming, IIDs, outs, generics, classes" {
        "self.0.callf_i64(8, @Win32Runtime.f64_arg(factor), @Win32Runtime.fixed_bytes_ptr(w_out0), 0UL, 0UL, 0UL, 0UL, 1).to_int()",
       // Try pattern (out param + Boolean retval) -> Option; interface outs
       // adopt into the wrapper before the flag is checked (no leak on false).
-       "pub fn IFoo::try_get(self : IFoo, key : Kind) -> IFoo? raise", "key.to_int().reinterpret_as_uint().to_uint64()", "let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
+       "pub fn IFoo::try_get(self : IFoo, key : Kind) -> IFoo? raise", "key.to_int().reinterpret_as_uint().to_uint64()",
+      "let w_r0 = winrt_adopt_opt(winrt_out_u64(w_out0)).map(p => IFoo::from_com(p))",
       "if w_out1[0] != b'\\x00' { w_r0 } else { None }",
       // IAsyncOperation<String> -> async fn load_async -> String + load_op + IID helpers.
        "pub fn IFoo::load_op(self : IFoo) -> @Win32Runtime.AsyncOperation[String] raise",
       "completed_slot=6, results_slot=8, result_size=8, w_b => ", "@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x9FC2B0BBU, 0xE446, 0x44E2, 0xAA619CAB8F636AF2UL), [\"string\"])",
-      "pub async fn IFoo::load_async(self : IFoo) -> String {",
-      "pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo? {",
-      "pub fn[T : @Win32Runtime.IsComInterface] IFoo::query_as(",
-      "pub fn[T : @Win32Runtime.IsComInterface] IFoo::cast_as(",
-      "pub extend IFoo with @Win32Runtime.AsComPtr::{tap}",
-      "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",
+      "pub async fn IFoo::load_async(self : IFoo) -> String {", "pub fn[T : @Win32Runtime.AsComPtr] IFoo::cast(x : T) -> IFoo? {",
+      "pub fn[T : @Win32Runtime.IsComInterface] IFoo::query_as(", "pub fn[T : @Win32Runtime.IsComInterface] IFoo::cast_as(",
+      "pub extend IFoo with @Win32Runtime.AsComPtr::{tap}", "pub fn IFoo::load_async_completed_handler_iid() -> @Win32Runtime.Guid {",
       // UInt8 pass-array -> Bytes (length + pointer).
        "pub fn IFoo::bytes(self : IFoo, data : Bytes) -> Unit raise", "self.0.call2(11, data.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.bytes_ptr(data))",
       // Reserved helper name collision -> suffix.
        "pub fn IFoo::query_(self : IFoo) -> Unit raise",
       // Enums and runtime classes.
-       "pub const KIND_SECOND : Int = -1", "pub(all) enum Kind {", "-1 => Second", "Unrecognized(v) => v", "pub const FOO_CLASS : String = \"Test.Ns.Foo\"",
-      "pub const FOO_SIG : String = \"rc(Test.Ns.Foo;{11111111-2222-3333-4444-555555555555})\"",
+       "pub const KIND_SECOND : Int = -1", "pub(all) enum Kind {", "-1 => Second",
+      "Unrecognized(v) => v", "pub const FOO_CLASS : String = \"Test.Ns.Foo\"", "pub const FOO_SIG : String = \"rc(Test.Ns.Foo;{11111111-2222-3333-4444-555555555555})\"",
       "pub fn foo_new() -> IFoo raise @Win32Runtime.Win32Failure {", "pub fn foo_statics() -> IFooStatics raise @Win32Runtime.Win32Failure {",
       "@Roapi.ro_get_activation_factory(FOO_CLASS, IFooStatics::iid())", "// methods=7 skipped=0",
     ] {
@@ -265,22 +263,22 @@ test "winrt emitter: Guid, structs, arrays, by-ref in, nullable getters" {
     s in [
       // Guid return: 16-byte retval buffer; Guid in: pointer to a pinned copy.
       "pub fn IAbi::get_guid(self : IAbi) -> @Win32Runtime.Guid raise", "let w_out0 = FixedArray::make(16, b'\\x00')",
-      "winrt_guid_at_fixed(w_out0, 0)", "let w_b0 = value.to_bytes()",
-      "self.0.call1(7, @Win32Runtime.bytes_ptr(w_b0))",
+      "winrt_guid_at_fixed(w_out0, 0)", "let w_b0 = value.to_bytes()", "self.0.call1(7, @Win32Runtime.bytes_ptr(w_b0))",
       // 8-byte struct by value: raw bits in an integer register (no fp_mask).
        "pub fn IAbi::put_point(self : IAbi, value : Point) -> Unit raise", "self.0.call1(8, @Win32Runtime.struct_arg_fixed(w_v0, 8))",
       // 16-byte struct (f4, b1 padded, f8 at offset 8): pointer to a copy; out buffer 16.
        "pub fn IAbi::get_rect(self : IAbi) -> Rect raise", "winrt_read_rect_fixed(w_out0, 0)",
-      "self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_v0))", "defer @Win32Runtime.keep_alive_fixed(w_v0)", "/// `T.Rect` (WinRT struct; 16 bytes, align 8).",
-      "pub(all) struct Rect {", "  height : Double", "flag: (b[off + 4] != b'\\x00'), height: @Win32Runtime.read_f64_le_fixed(b, off + 8)",
+      "self.0.call1(10, @Win32Runtime.fixed_bytes_ptr(w_v0))", "defer @Win32Runtime.keep_alive_fixed(w_v0)",
+      "/// `T.Rect` (WinRT struct; 16 bytes, align 8).", "pub(all) struct Rect {",
+      "  height : Double", "flag: (b[off + 4] != b'\\x00'), height: @Win32Runtime.read_f64_le_fixed(b, off + 8)",
       "@Win32Runtime.write_f64_le(buf, off + 8, v.height)",
       // Receive-array of HSTRING: (UInt32*, T**), elements adopted, CoTaskMemFree.
        "pub fn IAbi::get_strings(self : IAbi) -> Array[String] raise", "self.0.call2(11, @Win32Runtime.fixed_bytes_ptr(w_n0), @Win32Runtime.fixed_bytes_ptr(w_p0))",
       "winrt_recv_array(w_n0, w_p0, 8, (w_b, w_o) => winrt_take_string(@Win32Runtime.read_u64_le(w_b, w_o)))",
       "extern \"C\" fn winrt_co_task_mem_free(p : UInt64) -> Unit = \"CoTaskMemFree\"",
       // Pass-array Int32: length + pointer to a pinned packed copy.
-       "pub fn IAbi::put_ints(self : IAbi, value : ArrayView[Int]) -> Unit raise", "@Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)",
-      "self.0.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))",
+       "pub fn IAbi::put_ints(self : IAbi, value : ArrayView[Int]) -> Unit raise",
+      "@Win32Runtime.write_i32_le(w_a0, w_i * 4, w_e)", "self.0.call2(12, value.length().reinterpret_as_uint().to_uint64(), @Win32Runtime.fixed_bytes_ptr(w_a0))",
       // Fill-array: caller capacity, overwritten in place.
        "pub fn IAbi::fill(self : IAbi, items : Array[UInt]) -> UInt raise", "items[w_i] = @Win32Runtime.read_u32_le_fixed(w_f0, w_i * 4)",
       "pub impl @Win32Runtime.IsComInterface for IAbi with iid() {",
@@ -301,13 +299,20 @@ test "winrt emitter: Guid, structs, arrays, by-ref in, nullable getters" {
   assert_false(out.contains("fn winrt_read_point("))
   // Out / fill buffers are read in place: no per-call Bytes copy.
   assert_false(out.contains("Bytes::from_array"))
-  assert_true(out.contains("fn winrt_read_rect_fixed(b : FixedArray[Byte], off : Int) -> Rect {"))
+  assert_true(
+    out.contains(
+      "fn winrt_read_rect_fixed(b : FixedArray[Byte], off : Int) -> Rect {",
+    ),
+  )
   assert_true(out.contains("fn winrt_write_point("))
 }
 
 ///|
 test "winrt generics: spec parsing, reader inputs, wrapper names" {
-  let sp = match parse_winrt_generic("Windows.Foundation.Collections.IMap`2<String, Windows.Foundation.Collections.IVector`1<Int32>>") {
+  let sp = match
+    parse_winrt_generic(
+      "Windows.Foundation.Collections.IMap`2<String, Windows.Foundation.Collections.IVector`1<Int32>>",
+    ) {
     Some(s) => s
     None => fail("parse")
   }
@@ -318,7 +323,10 @@ test "winrt generics: spec parsing, reader inputs, wrapper names" {
   assert_true(parse_winrt_generic("Ns.IVector`1") is None)
   assert_true(parse_winrt_generic("Ns.IVector`1<String") is None)
   assert_true(parse_winrt_generic("Ns.IVector`1<String>x") is None)
-  match winrt_generic_inputs(["A.IVector`1<String>", "A.IAsyncOperation`1<B.Folder>", "A.IVector`1<B.Folder>"]) {
+  match
+    winrt_generic_inputs([
+      "A.IVector`1<String>", "A.IAsyncOperation`1<B.Folder>", "A.IVector`1<B.Folder>",
+    ]) {
     Ok(xs) => assert_eq(xs, ["A.IVector`1", "A.IAsyncOperation`1", "=B.Folder"])
     Err(e) => fail(e)
   }
@@ -326,7 +334,9 @@ test "winrt generics: spec parsing, reader inputs, wrapper names" {
   let cfg = parse_config(
     "[winrt]\nnamespace = \"A\"\ngenerics = [\n  \"A.IMap`2<String, Object>\",  # comment\n  \"A.IVector`1<String>\",\n]\n",
   )
-  assert_eq(cfg.winrt_generics, ["A.IMap`2<String, Object>", "A.IVector`1<String>"])
+  assert_eq(cfg.winrt_generics, [
+    "A.IMap`2<String, Object>", "A.IVector`1<String>",
+  ])
   let one = parse_config("[winrt]\ngenerics = [\"A.IVector`1<String>\"]\n")
   assert_eq(one.winrt_generics, ["A.IVector`1<String>"])
 }
@@ -427,7 +437,10 @@ test "winrt reader: struct fields, generic defs, refs (skipped when absent)" {
   match unit.refs.get("Windows.Storage.StorageFolder") {
     Some(r) => {
       assert_eq(r.k, "class")
-      assert_eq(r.sig, "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})")
+      assert_eq(
+        r.sig,
+        "rc(Windows.Storage.StorageFolder;{72d1cb78-b3ef-4f75-a80b-6fd9dae2944b})",
+      )
     }
     None => fail("refs")
   }
@@ -437,17 +450,24 @@ test "winrt reader: struct fields, generic defs, refs (skipped when absent)" {
   ])
   assert_true(out.contains("pub struct IVector_String(@Win32Runtime.ComPtr)"))
   assert_true(out.contains("#alias(\"_[_]\")\npub fn IVector_String::get_at("))
-  assert_true(out.contains("#alias(\"_[_]=_\")\npub fn IVector_String::set_at("))
-  assert_true(out.contains("pub fn IAsyncOperation_StorageFolder::get_results("))
+  assert_true(
+    out.contains("#alias(\"_[_]=_\")\npub fn IVector_String::set_at("),
+  )
+  assert_true(
+    out.contains("pub fn IAsyncOperation_StorageFolder::get_results("),
+  )
   // IVector<T> instances get snapshot iteration over Size + GetAt.
   assert_true(
     out.contains(
       "pub fn IVector_String::iter(self : IVector_String) -> Iter[String] raise @Win32Runtime.Win32Failure {",
     ),
   )
-  assert_true(out.contains("    w_items.push(self.get_at(w_i.reinterpret_as_uint()))"))
+  assert_true(
+    out.contains("    w_items.push(self.get_at(w_i.reinterpret_as_uint()))"),
+  )
   assert_false(out.contains("IAsyncOperation_StorageFolder::iter("))
 }
+
 ///|
 let winrt_fixture2 : String =
   #|{"types":[
@@ -472,12 +492,10 @@ test "winrt emitter: flags enums, overload families, async shapes" {
   for
     s in [
       // [Flags] (UInt32) enum -> newtype struct with member constructors + BitOr.
-       "pub(all) struct Attrs(UInt)", "pub fn Attrs::read_only() -> Attrs",
-      "pub impl BitOr for Attrs", "pub impl BitXOr for Attrs",
-      "pub extend Attrs with BitXOr::{lxor}",
-      "pub fn Attrs::without(self : Attrs, other : Attrs) -> Attrs {",
-      "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool",
-      "pub fn IBar::attrs(self : IBar) -> Attrs raise", "Attrs::from_bits(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
+      "pub(all) struct Attrs(UInt)", "pub fn Attrs::read_only() -> Attrs", "pub impl BitOr for Attrs",
+      "pub impl BitXOr for Attrs", "pub extend Attrs with BitXOr::{lxor}", "pub fn Attrs::without(self : Attrs, other : Attrs) -> Attrs {",
+      "pub fn Attrs::contains(self : Attrs, other : Attrs) -> Bool", "pub fn IBar::attrs(self : IBar) -> Attrs raise",
+      "Attrs::from_bits(@Win32Runtime.read_u32_le_fixed(w_out0, 0))",
       // Overload family -> *_op + awaitable async fn.
        "pub fn IBar::open_op(self : IBar, name : String, attrs? : Attrs) -> @Win32Runtime.AsyncOperation[Unit] raise",
       "pub async fn IBar::open(self : IBar, name : String, attrs? : Attrs) -> Unit {",
@@ -488,8 +506,7 @@ test "winrt emitter: flags enums, overload families, async shapes" {
       // WithProgress<UInt, UInt>: fetch_op + async fn fetch(on_progress?).
        "pub fn IBar::fetch_op(self : IBar) -> @Win32Runtime.AsyncOperationWithProgress[UInt, UInt] raise",
       "pub async fn IBar::fetch(self : IBar, on_progress? : (UInt) -> Unit) -> UInt {",
-      "@Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(",
-      "progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), [\"u4\", \"u4\"]), result_size=8, w_b => ",
+      "@Win32Runtime.AsyncOperationWithProgress::new(winrt_adopt(", "progress_iid=@Win32Runtime.winrt_parameterized_iid(winrt_guid(0x55690902U, 0x0AAB, 0x421A, 0x8778F8CE5026D758UL), [\"u4\", \"u4\"]), result_size=8, w_b => ",
       ", v => v.to_uint())",
     ] {
     if !out.contains(s) {
@@ -499,6 +516,7 @@ test "winrt emitter: flags enums, overload families, async shapes" {
   assert_eq(missing, [])
   assert_false(out.contains("pub fn IBar::open_overload_default"))
 }
+
 ///|
 test "winrt emitter: [winrt] implement" {
   let unit = match RtUnit::from_json_text(winrt_fixture) {
@@ -515,7 +533,8 @@ test "winrt emitter: [winrt] implement" {
       "  set_name : (String) -> Unit raise @Win32Runtime.Win32Failure", "  query : () -> Unit raise @Win32Runtime.Win32Failure",
       "pub fn IFoo::implement(impl_ : IFooImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure {",
       "[IFoo::iid()],", "@Win32Runtime.write_result_u64(w_a[0], @Win32Runtime.hstring_result(w_r))",
-      "(impl_.set_name)(@Win32Runtime.hstring_arg(w_a[0]))", "inspectable=true,", "class_name=\"Test.Ns.IFoo\",",
+      "(impl_.set_name)(@Win32Runtime.hstring_arg(w_a[0]))", "inspectable=true,",
+      "class_name=\"Test.Ns.IFoo\",",
     ] {
     if !out.contains(s) {
       missing.push(s)
@@ -525,12 +544,16 @@ test "winrt emitter: [winrt] implement" {
   // Double parameter, out parameter, array: not implementable. An async
   // result is an interface like any other (the closure returns the ComPtr).
   assert_eq(
-    out.split("_ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)").count() -
+    out
+    .split("_ => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL)")
+    .count() -
     1,
     3,
   )
   assert_true(
-    out.contains("  load_async : () -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure"),
+    out.contains(
+      "  load_async : () -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure",
+    ),
   )
   assert_false(out.contains("  scale :"))
   assert_false(out.contains("  try_get :"))
@@ -547,8 +570,18 @@ test "winrt emitter: ContractVersion > floor emits D9 Since line and _available 
     Ok(u) => u
     Err(e) => fail(e)
   }
-  let out = emit_winrt_mbt(unit, "Test_Ns", "Test.Ns", "fixture", min_build=17763)
-  assert_true(out.contains("/// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable())."))
+  let out = emit_winrt_mbt(
+    unit,
+    "Test_Ns",
+    "Test.Ns",
+    "fixture",
+    min_build=17763,
+  )
+  assert_true(
+    out.contains(
+      "/// Since: `Windows.Foundation.UniversalApiContract` v10 (Windows 10 2004, build 19041) (floor build 17763); older systems raise Win32Failure (is_unavailable()).",
+    ),
+  )
   assert_true(out.contains("pub fn IFuture::query_available() -> Bool"))
   assert_true(out.contains("pub fn future_new_available() -> Bool"))
   assert_true(out.contains("pub fn future_statics_available() -> Bool"))

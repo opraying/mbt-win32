@@ -13,7 +13,7 @@
 fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   // 1. Thread pool work items + Event.
   let done = @Synchapi.Event::new(true, false)
-  let counter : Ref[Int] = { val: 0 }
+  let counter : Ref[Int32] = { val: 0, }
   let works : Array[@Threadpoolapiset.ThreadpoolWork] = []
   for _ in 0..<8 {
     works.push(
@@ -39,7 +39,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   }
 
   // Reused work object: submit 3x, wait for all callbacks.
-  let reuse : Ref[Int] = { val: 0 }
+  let reuse : Ref[Int32] = { val: 0, }
   let rw = @Threadpoolapiset.ThreadpoolWork::new(fn() { reuse.val += 1 })
   rw.submit()
   rw.submit()
@@ -52,7 +52,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   }
 
   // 2. Periodic thread pool timer.
-  let ticks : Ref[Int] = { val: 0 }
+  let ticks : Ref[Int32] = { val: 0, }
   let timer = @Threadpoolapiset.ThreadpoolTimer::new(
     fn() { ticks.val += 1 },
     10U,
@@ -67,7 +67,7 @@ fn run_smoke() -> Unit raise @Win32Runtime.Win32Failure {
   }
 
   // 3. sleep_ms while a spawn_thread worker runs (used to deadlock).
-  let flag : Ref[Bool] = { val: false }
+  let flag : Ref[Bool] = { val: false, }
   let t = @Win32Runtime.spawn_thread(fn() {
     @Synchapi.sleep_ms(5U) // workers may sleep GIL-released too
     flag.val = true

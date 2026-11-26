@@ -2,7 +2,7 @@
 fn abi_unit(
   methods : Array[MethodIr],
   interfaces : Array[InterfaceIr],
-  sizes : Map[String, Int],
+  sizes : Map[String, Int32],
 ) -> UnitIr {
   {
     schema: "mbtwin-ir5",
@@ -23,7 +23,7 @@ fn abi_unit(
 }
 
 ///|
-fn abi_sizes() -> Map[String, Int] {
+fn abi_sizes() -> Map[String, Int32] {
   Map([
     ("D2D_SIZE_F", 8),
     ("D2D_SIZE_U", 8),
@@ -45,14 +45,27 @@ test "COM by-value struct return uses hidden pointer after this and returns Byte
         guid: None,
         base: "IUnknown",
         methods: [
-          { slot: 53, name: "GetSize", ret: ty_valuetype("D2D_SIZE_F"), params: [] },
+          {
+            slot: 53,
+            name: "GetSize",
+            ret: ty_valuetype("D2D_SIZE_F"),
+            params: [],
+          },
           {
             slot: 54,
             name: "GetColorAt",
             ret: ty_valuetype("D2D1_COLOR_F"),
-            params: [make_param("x", ty_simple("r4")), make_param("y", ty_simple("u4"))],
+            params: [
+              make_param("x", ty_simple("r4")),
+              make_param("y", ty_simple("u4")),
+            ],
           },
-          { slot: 55, name: "GetMystery", ret: ty_valuetype("UNKNOWN_SZ"), params: [] },
+          {
+            slot: 55,
+            name: "GetMystery",
+            ret: ty_valuetype("UNKNOWN_SZ"),
+            params: [],
+          },
         ],
       },
     ],
@@ -167,7 +180,10 @@ test "COM methods with 7..12 args use call7..call12 or callf12_*" {
               p("fontStretch", "i4"),
               p("fontSize", "r4"),
               make_param("localeName", ty_ptr(ty_simple("u2"))),
-              make_param("textFormat", ty_ptr(ty_ptr(ty_class("IDWriteTextFormat")))),
+              make_param(
+                "textFormat",
+                ty_ptr(ty_ptr(ty_class("IDWriteTextFormat"))),
+              ),
             ],
           },
           {
@@ -225,7 +241,9 @@ test "COM methods with 7..12 args use call7..call12 or callf12_*" {
       "  self.0.call12(16, a.to_uint64(), b.to_uint64(), c.to_uint64(), d.to_uint64(), e.to_uint64(), f.to_uint64(), g.to_uint64(), h.to_uint64(), i.to_uint64(), j.to_uint64(), k.to_uint64(), l.to_uint64())\n",
     ),
   )
-  assert_true(mbt.contains("// skipped IDw::Thirteen (vtable[17]): 13 params (>12)"))
+  assert_true(
+    mbt.contains("// skipped IDw::Thirteen (vtable[17]): 13 params (>12)"),
+  )
 }
 
 ///|
@@ -266,7 +284,12 @@ test "flat by-value structs: register ints for 1/2/4/8, hidden pointers otherwis
       },
     ],
     [],
-    Map([("D2D_POINT_2F", 8), ("D2D_MATRIX_3X2_F", 24), ("D2D1_COLOR_F", 16), ("WORD2", 2)]),
+    Map([
+      ("D2D_POINT_2F", 8),
+      ("D2D_MATRIX_3X2_F", 24),
+      ("D2D1_COLOR_F", 16),
+      ("WORD2", 2),
+    ]),
   )
   let mbt = emit_mbt(ir, "Flat")
   assert_true(
@@ -328,7 +351,12 @@ test "[rename] maps Sys extern names and COM struct sizes are scoped" {
         guid: None,
         base: "IUnknown",
         methods: [
-          { slot: 3, name: "GetSize", ret: ty_valuetype("D2D_SIZE_F"), params: [] },
+          {
+            slot: 3,
+            name: "GetSize",
+            ret: ty_valuetype("D2D_SIZE_F"),
+            params: [],
+          },
         ],
       },
     ],

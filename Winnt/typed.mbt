@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Winnt sys bindings.
 /// CRC / stack back-trace stay values; `RtlGetProductInfo` is BOOL.
-
 #cfg(platform="windows")
 pub fn capture_stack_back_trace(
   frames_to_skip : UInt32,
@@ -9,9 +8,12 @@ pub fn capture_stack_back_trace(
   back_trace : Bytes,
   back_trace_hash : UInt64,
 ) -> UInt16 {
-  rtl_capture_stack_back_trace(frames_to_skip, frames_to_capture, back_trace, back_trace_hash)
+  rtl_capture_stack_back_trace(
+    frames_to_skip, frames_to_capture, back_trace, back_trace_hash,
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn capture_stack_back_trace(
   frames_to_skip : UInt32,
@@ -26,11 +28,13 @@ pub fn capture_stack_back_trace(
   (0 : UInt16)
 }
 
+///|
 #cfg(platform="windows")
 pub fn crc32(buffer : UInt64, size : UInt64, initial_crc : UInt32) -> UInt32 {
   rtl_crc32(buffer, size, initial_crc)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn crc32(buffer : UInt64, size : UInt64, initial_crc : UInt32) -> UInt32 {
   ignore(buffer)
@@ -39,11 +43,13 @@ pub fn crc32(buffer : UInt64, size : UInt64, initial_crc : UInt32) -> UInt32 {
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64) -> UInt64 {
   rtl_crc64(buffer, size, initial_crc)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64) -> UInt64 {
   ignore(buffer)
@@ -52,6 +58,7 @@ pub fn crc64(buffer : UInt64, size : UInt64, initial_crc : UInt64) -> UInt64 {
   0UL
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `rtl_get_product_info`")
 pub fn get_product_info(
@@ -63,15 +70,12 @@ pub fn get_product_info(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
     rtl_get_product_info_sys(
-      os_major_version,
-      os_minor_version,
-      sp_major_version,
-      sp_minor_version,
-      returned_product_type,
+      os_major_version, os_minor_version, sp_major_version, sp_minor_version, returned_product_type,
     ).to_int(),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `rtl_get_product_info`")
 pub fn get_product_info(

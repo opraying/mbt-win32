@@ -1,27 +1,30 @@
 ///|
 /// Typed helpers over Consoleapi3 sys bindings.
 /// BOOL → `result_from_bool`; HWND / counts returned directly.
-
 #cfg(platform="windows")
 pub fn window() -> UInt64 {
   get_console_window()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn window() -> UInt64 {
   0UL
 }
 
+///|
 #cfg(platform="windows")
 pub fn alias_exes_length_w() -> UInt32 {
   get_console_alias_exes_length_w()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn alias_exes_length_w() -> UInt32 {
   0U
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_console_aliases_length`")
 pub fn aliases_length_w(exe_name_w_z : Bytes) -> UInt32 {
@@ -29,6 +32,7 @@ pub fn aliases_length_w(exe_name_w_z : Bytes) -> UInt32 {
   get_console_aliases_length_w(@Win32Runtime.wide_cstr_ptr(exe_name_w_z))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_console_aliases_length`")
 pub fn aliases_length_w(exe_name_w_z : Bytes) -> UInt32 {
@@ -36,6 +40,7 @@ pub fn aliases_length_w(exe_name_w_z : Bytes) -> UInt32 {
   0U
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `add_console_alias`")
 pub fn try_add_alias_w(
@@ -55,6 +60,7 @@ pub fn try_add_alias_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `add_console_alias`")
 pub fn try_add_alias_w(
@@ -68,6 +74,7 @@ pub fn try_add_alias_w(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `expunge_console_command_history`")
 pub fn expunge_command_history_w(exe_name_w_z : Bytes) -> Unit {
@@ -75,12 +82,14 @@ pub fn expunge_command_history_w(exe_name_w_z : Bytes) -> Unit {
   expunge_console_command_history_w(@Win32Runtime.wide_cstr_ptr(exe_name_w_z))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `expunge_console_command_history`")
 pub fn expunge_command_history_w(exe_name_w_z : Bytes) -> Unit {
   ignore(exe_name_w_z)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_console_alias`")
 pub fn alias_w(
@@ -99,6 +108,7 @@ pub fn alias_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_console_alias`")
 pub fn alias_w(
@@ -112,24 +122,32 @@ pub fn alias_w(
   0U
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_console_display_mode`")
-pub fn try_get_display_mode(lp_mode_flags : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_get_display_mode(
+  lp_mode_flags : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(get_console_display_mode_sys(lp_mode_flags))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_console_display_mode`")
-pub fn try_get_display_mode(lp_mode_flags : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_get_display_mode(
+  lp_mode_flags : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_mode_flags)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn font_size(h_console_output : UInt64, n_font : UInt32) -> Int32 {
   get_console_font_size(h_console_output, n_font)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn font_size(h_console_output : UInt64, n_font : UInt32) -> Int32 {
   ignore(h_console_output)
@@ -137,57 +155,90 @@ pub fn font_size(h_console_output : UInt64, n_font : UInt32) -> Int32 {
   0
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_console_history_info`")
-pub fn try_get_history_info(lp_console_history_info : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(get_console_history_info_sys(lp_console_history_info))
+pub fn try_get_history_info(
+  lp_console_history_info : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(
+    get_console_history_info_sys(lp_console_history_info),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_console_history_info`")
-pub fn try_get_history_info(lp_console_history_info : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_get_history_info(
+  lp_console_history_info : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_console_history_info)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_console_history_info`")
-pub fn try_set_history_info(lp_console_history_info : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(set_console_history_info_sys(lp_console_history_info))
+pub fn try_set_history_info(
+  lp_console_history_info : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(
+    set_console_history_info_sys(lp_console_history_info),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_console_history_info`")
-pub fn try_set_history_info(lp_console_history_info : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_set_history_info(
+  lp_console_history_info : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_console_history_info)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn process_list(lpdw_process_list : Bytes, dw_process_count : UInt32) -> UInt32 {
+pub fn process_list(
+  lpdw_process_list : Bytes,
+  dw_process_count : UInt32,
+) -> UInt32 {
   get_console_process_list(lpdw_process_list, dw_process_count)
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn process_list(lpdw_process_list : Bytes, dw_process_count : UInt32) -> UInt32 {
+pub fn process_list(
+  lpdw_process_list : Bytes,
+  dw_process_count : UInt32,
+) -> UInt32 {
   ignore(lpdw_process_list)
   ignore(dw_process_count)
   0U
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_console_selection_info`")
-pub fn try_get_selection_info(lp_console_selection_info : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(get_console_selection_info_sys(lp_console_selection_info))
+pub fn try_get_selection_info(
+  lp_console_selection_info : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(
+    get_console_selection_info_sys(lp_console_selection_info),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_console_selection_info`")
-pub fn try_get_selection_info(lp_console_selection_info : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_get_selection_info(
+  lp_console_selection_info : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_console_selection_info)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_current_console_font`")
 pub fn try_get_current_font(
@@ -198,12 +249,17 @@ pub fn try_get_current_font(
   @Win32Runtime.result_from_bool(
     get_current_console_font_sys(
       h_console_output,
-      if b_maximum_window { 1 } else { 0 },
+      if b_maximum_window {
+        1
+      } else {
+        0
+      },
       lp_console_current_font,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_current_console_font`")
 pub fn try_get_current_font(
@@ -217,6 +273,7 @@ pub fn try_get_current_font(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_current_console_font_ex`")
 pub fn try_get_current_font_ex(
@@ -227,12 +284,17 @@ pub fn try_get_current_font_ex(
   @Win32Runtime.result_from_bool(
     get_current_console_font_ex_sys(
       h_console_output,
-      if b_maximum_window { 1 } else { 0 },
+      if b_maximum_window {
+        1
+      } else {
+        0
+      },
       lp_console_current_font_ex,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_current_console_font_ex`")
 pub fn try_get_current_font_ex(
@@ -246,6 +308,7 @@ pub fn try_get_current_font_ex(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_current_console_font_ex`")
 pub fn try_set_current_font_ex(
@@ -256,12 +319,17 @@ pub fn try_set_current_font_ex(
   @Win32Runtime.result_from_bool(
     set_current_console_font_ex_sys(
       h_console_output,
-      if b_maximum_window { 1 } else { 0 },
+      if b_maximum_window {
+        1
+      } else {
+        0
+      },
       lp_console_current_font_ex,
     ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_current_console_font_ex`")
 pub fn try_set_current_font_ex(
@@ -275,19 +343,28 @@ pub fn try_set_current_font_ex(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_number_of_console_mouse_buttons`")
-pub fn try_get_number_of_mouse_buttons(lp_number_of_mouse_buttons : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
-  @Win32Runtime.result_from_bool(get_number_of_console_mouse_buttons_sys(lp_number_of_mouse_buttons))
+pub fn try_get_number_of_mouse_buttons(
+  lp_number_of_mouse_buttons : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
+  @Win32Runtime.result_from_bool(
+    get_number_of_console_mouse_buttons_sys(lp_number_of_mouse_buttons),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_number_of_console_mouse_buttons`")
-pub fn try_get_number_of_mouse_buttons(lp_number_of_mouse_buttons : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_get_number_of_mouse_buttons(
+  lp_number_of_mouse_buttons : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(lp_number_of_mouse_buttons)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_console_display_mode`")
 pub fn try_set_display_mode(
@@ -296,10 +373,13 @@ pub fn try_set_display_mode(
   lp_new_screen_buffer_dimensions : UInt64,
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(
-    set_console_display_mode_sys(h_console_output, dw_flags, lp_new_screen_buffer_dimensions),
+    set_console_display_mode_sys(
+      h_console_output, dw_flags, lp_new_screen_buffer_dimensions,
+    ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_console_display_mode`")
 pub fn try_set_display_mode(
@@ -313,6 +393,7 @@ pub fn try_set_display_mode(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_console_number_of_commands`")
 pub fn try_set_number_of_commands_w(
@@ -321,10 +402,14 @@ pub fn try_set_number_of_commands_w(
 ) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(exe_name_w_z)
   @Win32Runtime.result_from_bool(
-    set_console_number_of_commands_w(number, @Win32Runtime.wide_cstr_ptr(exe_name_w_z)),
+    set_console_number_of_commands_w(
+      number,
+      @Win32Runtime.wide_cstr_ptr(exe_name_w_z),
+    ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_console_number_of_commands`")
 pub fn try_set_number_of_commands_w(

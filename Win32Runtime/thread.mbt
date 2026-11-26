@@ -208,7 +208,7 @@ pub struct ThreadScope {
 /// inside a foreign callback).
 pub fn ThreadScope::enter() -> ThreadScope {
   win32_gil_source_acquire_ffi()
-  { open: { val: true } }
+  { open: { val: true, }, }
 }
 
 ///|
@@ -278,7 +278,7 @@ pub struct MainThreadMarker {
 /// Obtain `Some(MainThreadMarker)` iff called on the main / UI thread.
 pub fn MainThreadMarker::obtain() -> MainThreadMarker? {
   if is_main_thread() {
-    Some({ _unit: () })
+    Some({ _unit: (), })
   } else {
     None
   }
@@ -305,7 +305,7 @@ pub fn[X] MainThreadMarker::run_on_main(
 let main_dispatch_queue : Array[() -> Unit] = []
 
 ///|
-let main_dispatcher_wake : Ref[(() -> Unit)?] = { val: None }
+let main_dispatcher_wake : Ref[(() -> Unit)?] = { val: None, }
 
 ///|
 /// Install (or clear with `None`) the wake hook used by `dispatch_main` to
@@ -371,7 +371,7 @@ extern "C" fn win32_waker_close_ffi(w : MainLoopWaker) -> Unit = "win32_waker_cl
 /// Create an active `MainLoopWaker` that runs `on_wake` on the main loop when
 /// woken. Acquires a GIL source until `close()` or GC finalization.
 pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
-  let box : WakerBox = { handler: on_wake }
+  let box : WakerBox = { handler: on_wake, }
   win32_waker_create_ffi(box, fn(b) { (b.handler)() })
 }
 
@@ -404,7 +404,7 @@ pub fn MainLoopWaker::to_subscription(self : MainLoopWaker) -> Subscription {
 /// Run all queued `dispatch_main` callbacks and pending `MainLoopWaker`s on
 /// the main / UI thread and return the number executed. Called by `@Winuser`'s
 /// message loop.
-pub fn drain_main_dispatches() -> Int {
+pub fn drain_main_dispatches() -> Int32 {
   let mut count = win32_waker_drain_pending_ffi()
   while !main_dispatch_queue.is_empty() {
     let batch = main_dispatch_queue.copy()
@@ -426,16 +426,14 @@ pub async fn[X] MainThreadMarker::run_on_main_async(
   f : (MainThreadMarker) -> X raise,
 ) -> X {
   if is_main_thread() {
-    return f({ _unit: () })
+    return f({ _unit: (), })
   }
   let (waker, r) = open_waker()
   defer r.close()
   defer waker.close()
-  let slot : Ref[Result[X, Error]?] = { val: None }
+  let slot : Ref[Result[X, Error]?] = { val: None, }
   dispatch_main(fn() {
-    let res : Result[X, Error] = try Ok(f({ _unit: () })) catch {
-      e => Err(e)
-    }
+    let res : Result[X, Error] = Ok(f({ _unit: (), })) catch { e => Err(e) }
     slot.val = Some(res)
     waker.signal()
   })

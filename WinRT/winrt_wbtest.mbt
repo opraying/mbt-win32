@@ -34,7 +34,10 @@ test "native completion handler COM lifecycle (host)" {
 /// Generated IIDs / class constants vs the SDK header uuids and the
 /// hand-derived parameterized instances.
 test "generated async / storage / json IIDs == computed" {
-  assert_eq(iid_iasync_info().to_string(), "00000036-0000-0000-c000-000000000046")
+  assert_eq(
+    iid_iasync_info().to_string(),
+    "00000036-0000-0000-c000-000000000046",
+  )
   assert_eq(
     iid_iasync_action().to_string(),
     "5a648006-843a-4da9-865b-9d26e5dfad7b",
@@ -63,7 +66,10 @@ test "generated async / storage / json IIDs == computed" {
     iid_ijson_object().to_string(),
     "064e24dd-29c2-4f83-9ac1-9ee11578beb3",
   )
-  assert_eq(iid_ijson_value().to_string(), "a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e")
+  assert_eq(
+    iid_ijson_value().to_string(),
+    "a3219ecb-f0b3-4dcd-beee-19d48cd3ed1e",
+  )
   assert_eq(
     @Windows_Storage.IAsyncOperation_StorageFolder::iid(),
     iid_iasync_operation(sig_storage_folder()),
@@ -87,7 +93,10 @@ test "generated async / storage / json IIDs == computed" {
   assert_eq(STORAGE_FOLDER_CLASS, @Windows_Storage.STORAGE_FOLDER_CLASS)
   assert_eq(PATH_IO_CLASS, @Windows_Storage.PATH_IO_CLASS)
   assert_eq(JSON_OBJECT_CLASS, @Windows_Data_Json.JSON_OBJECT_CLASS)
-  assert_eq(AsyncStatus::from_int(@Windows_Foundation.ASYNC_STATUS_ERROR), Some(Error))
+  assert_eq(
+    AsyncStatus::from_int(@Windows_Foundation.ASYNC_STATUS_ERROR),
+    Some(Error),
+  )
 }
 
 ///|
@@ -202,9 +211,7 @@ fn run_winrt_stage3_platform() -> Unit raise {
       false
     e => raise e
   }
-  defer (if did_init {
-    @Win32Runtime.co_uninitialize()
-  })
+  defer (if did_init { @Win32Runtime.co_uninitialize() })
   let sv = StringVector::new_file_type_filter()
   defer sv.release()
   sv.append(".txt")

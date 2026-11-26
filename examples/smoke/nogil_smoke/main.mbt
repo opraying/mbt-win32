@@ -18,7 +18,7 @@ fn run_smoke() -> Unit {
   try {
     // 1. Event wait: worker computes, sleeps (generated, nogil), signals.
     let ev = @Synchapi.Event::new(true, false)
-    let work : Ref[UInt64] = { val: 0UL }
+    let work : Ref[UInt64] = { val: 0UL, }
     let t1 = @Win32Runtime.spawn_thread(fn() {
       let mut acc = 0UL
       for i = 1; i <= 100000; i = i + 1 {
@@ -94,7 +94,9 @@ fn run_smoke() -> Unit {
     let c2 = @Win32Runtime.join_thread(t2)
     ignore(t2.close())
     if n != payload.length() {
-      abort("recv returned \{n} (wsa error \{recv_err}; 10060 = deadlock/timeout)")
+      abort(
+        "recv returned \{n} (wsa error \{recv_err}; 10060 = deadlock/timeout)",
+      )
     }
     let got = Bytes::makei(n, fn(i) { buf[i] })
     if got != payload || c2 != 0U {

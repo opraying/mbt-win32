@@ -1,12 +1,12 @@
 ///|
 /// Typed helpers over Dmoreg sys bindings.
 /// DMO register helpers: HRESULT → `result_from_hresult`.
-
 #cfg(platform="windows")
 pub fn get_name(clsid_dmo : Bytes, sz_name : UInt64) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(dmo_get_name(clsid_dmo, sz_name))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn get_name(clsid_dmo : Bytes, sz_name : UInt64) -> Result[Unit, Int32] {
   ignore(clsid_dmo)
@@ -14,6 +14,7 @@ pub fn get_name(clsid_dmo : Bytes, sz_name : UInt64) -> Result[Unit, Int32] {
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn register(
   sz_name : UInt64,
@@ -26,10 +27,14 @@ pub fn register(
   p_out_types : Bytes,
 ) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(
-    dmo_register(sz_name, clsid_dmo, guid_category, dw_flags, c_in_types, p_in_types, c_out_types, p_out_types),
+    dmo_register(
+      sz_name, clsid_dmo, guid_category, dw_flags, c_in_types, p_in_types, c_out_types,
+      p_out_types,
+    ),
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn register(
   sz_name : UInt64,
@@ -52,13 +57,21 @@ pub fn register(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn unregister(clsid_dmo : Bytes, guid_category : Bytes) -> Result[Unit, Int32] {
+pub fn unregister(
+  clsid_dmo : Bytes,
+  guid_category : Bytes,
+) -> Result[Unit, Int32] {
   @Win32Runtime.result_from_hresult(dmo_unregister(clsid_dmo, guid_category))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn unregister(clsid_dmo : Bytes, guid_category : Bytes) -> Result[Unit, Int32] {
+pub fn unregister(
+  clsid_dmo : Bytes,
+  guid_category : Bytes,
+) -> Result[Unit, Int32] {
   ignore(clsid_dmo)
   ignore(guid_category)
   Ok(())

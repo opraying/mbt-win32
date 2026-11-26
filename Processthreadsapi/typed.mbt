@@ -10,6 +10,7 @@ pub fn current_process() -> UInt64 {
   get_current_process()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn current_process() -> UInt64 {
   0UL
@@ -22,6 +23,7 @@ pub fn current_process_id() -> UInt32 {
   get_current_process_id()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn current_process_id() -> UInt32 {
   0U
@@ -34,6 +36,7 @@ pub fn current_thread() -> UInt64 {
   get_current_thread()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn current_thread() -> UInt64 {
   0UL
@@ -46,6 +49,7 @@ pub fn current_thread_id() -> UInt32 {
   get_current_thread_id()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn current_thread_id() -> UInt32 {
   0U
@@ -58,12 +62,14 @@ pub fn process_id(process : UInt64) -> UInt32 {
   get_process_id(process)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn process_id(process : UInt64) -> UInt32 {
   ignore(process)
   0U
 }
 
+///|
 /// `TLS_OUT_OF_INDEXES` (`0xFFFFFFFF`) is treated as failure.
 #cfg(platform="windows")
 pub fn alloc_tls() -> Result[UInt32, @Win32Runtime.Win32Error] {
@@ -75,64 +81,94 @@ pub fn alloc_tls() -> Result[UInt32, @Win32Runtime.Win32Error] {
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn alloc_tls() -> Result[UInt32, @Win32Runtime.Win32Error] {
   Ok(0U)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `tls_free`")
-pub fn free_tls(dw_tls_index : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn free_tls(
+  dw_tls_index : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(tls_free_sys(dw_tls_index))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `tls_free`")
-pub fn free_tls(dw_tls_index : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn free_tls(
+  dw_tls_index : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dw_tls_index)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `tls_set_value`")
-pub fn set_tls(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_tls(
+  dw_tls_index : UInt32,
+  lp_tls_value : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(tls_set_value_sys(dw_tls_index, lp_tls_value))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `tls_set_value`")
-pub fn set_tls(dw_tls_index : UInt32, lp_tls_value : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_tls(
+  dw_tls_index : UInt32,
+  lp_tls_value : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(dw_tls_index)
   ignore(lp_tls_value)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `get_exit_code_process`")
-pub fn exit_code(h_process : UInt64) -> Result[UInt32, @Win32Runtime.Win32Error] {
+pub fn exit_code(
+  h_process : UInt64,
+) -> Result[UInt32, @Win32Runtime.Win32Error] {
   let buf = Bytes::make(4, 0)
-  match @Win32Runtime.result_from_bool(get_exit_code_process_sys(h_process, buf)) {
+  match
+    @Win32Runtime.result_from_bool(get_exit_code_process_sys(h_process, buf)) {
     Ok(_) => Ok(@Win32Runtime.read_u32_le(buf, 0))
     Err(e) => Err(e)
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_exit_code_process`")
-pub fn exit_code(h_process : UInt64) -> Result[UInt32, @Win32Runtime.Win32Error] {
+pub fn exit_code(
+  h_process : UInt64,
+) -> Result[UInt32, @Win32Runtime.Win32Error] {
   ignore(h_process)
   Ok(0U)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `terminate_process`")
-pub fn terminate(h_process : UInt64, u_exit_code : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn terminate(
+  h_process : UInt64,
+  u_exit_code : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(terminate_process_sys(h_process, u_exit_code))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `terminate_process`")
-pub fn terminate(h_process : UInt64, u_exit_code : UInt32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn terminate(
+  h_process : UInt64,
+  u_exit_code : UInt32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_process)
   ignore(u_exit_code)
   Ok(())
@@ -156,7 +192,7 @@ const INFINITE_PT : UInt32 = 0xFFFFFFFFU
 #cfg(platform="windows")
 pub fn run_command_capture(
   cmdline : String,
-) -> (Int, Bytes) raise @Win32Runtime.Win32Failure {
+) -> (Int32, Bytes) raise @Win32Runtime.Win32Failure {
   // 1. Inheritable anonymous pipe.
   let sa = FixedArray::make(SIZEOF_SECURITY_ATTRIBUTES, b'\x00')
   @Win32Runtime.write_u32_le(
@@ -168,7 +204,12 @@ pub fn run_command_capture(
   let sa_b = Bytes::from_array(sa)
   let rd8 = Bytes::make(8, 0)
   let wr8 = Bytes::make(8, 0)
-  let ok = @Namedpipeapi.create_pipe_sys(rd8, wr8, @Win32Runtime.bytes_ptr(sa_b), 0U)
+  let ok = @Namedpipeapi.create_pipe_sys(
+    rd8,
+    wr8,
+    @Win32Runtime.bytes_ptr(sa_b),
+    0U,
+  )
   @Win32Runtime.keep_alive(sa_b)
   @Win32Runtime.check_win32_bool(ok)
   let read_h = @Win32Runtime.OwnedHandle::from_raw_checked(
@@ -185,7 +226,11 @@ pub fn run_command_capture(
   }
   // 2. Parent's read end must not leak into the child.
   @Win32Runtime.check_win32_bool(
-    @Handleapi.set_handle_information(read_h.raw(), @Handleapi.HANDLE_FLAG_INHERIT, 0),
+    @Handleapi.set_handle_information(
+      read_h.raw(),
+      @Handleapi.HANDLE_FLAG_INHERIT,
+      0,
+    ),
   )
   // 3. STARTUPINFOW with redirected stdout.
   let si = FixedArray::make(SIZEOF_STARTUPINFOW, b'\x00')
@@ -283,14 +328,17 @@ pub fn run_command_capture(
   for i in 0..<out.length() {
     captured[i] = out[i]
   }
-  (@Win32Runtime.read_u32_le(code, 0).reinterpret_as_int(), Bytes::from_array(captured))
+  (
+    @Win32Runtime.read_u32_le(code, 0).reinterpret_as_int(),
+    Bytes::from_array(captured),
+  )
 }
 
 ///|
 #cfg(not(platform="windows"))
 pub fn run_command_capture(
   cmdline : String,
-) -> (Int, Bytes) raise @Win32Runtime.Win32Failure {
+) -> (Int32, Bytes) raise @Win32Runtime.Win32Failure {
   ignore(cmdline)
   let _ = STARTF_USESTDHANDLES
   let _ = CREATE_NO_WINDOW
@@ -348,10 +396,18 @@ pub fn system_times() -> SystemTimes raise @Win32Runtime.Win32Failure {
 #cfg(platform="windows")
 pub fn open_process_owned(
   pid : UInt32,
-  desired_access? : UInt32 = 0x00101000U,
-  inherit_handle? : Bool = false,
+  desired_access~ : UInt32 = 0x00101000U,
+  inherit_handle~ : Bool = false,
 ) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
-  let raw = open_process(desired_access, if inherit_handle { 1 } else { 0 }, pid)
+  let raw = open_process(
+    desired_access,
+    if inherit_handle {
+      1
+    } else {
+      0
+    },
+    pid,
+  )
   @Win32Runtime.OwnedHandle::from_raw_checked(raw)
 }
 
@@ -359,8 +415,8 @@ pub fn open_process_owned(
 #cfg(not(platform="windows"))
 pub fn open_process_owned(
   pid : UInt32,
-  desired_access? : UInt32 = 0x00101000U,
-  inherit_handle? : Bool = false,
+  desired_access~ : UInt32 = 0x00101000U,
+  inherit_handle~ : Bool = false,
 ) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(pid)
   ignore(desired_access)
@@ -374,7 +430,7 @@ pub fn open_process_owned(
 #cfg(platform="windows")
 pub fn open_process_token_owned(
   process : @Win32Runtime.OwnedHandle,
-  desired_access? : UInt32 = 0x0008U,
+  desired_access~ : UInt32 = 0x0008U,
 ) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(8, 0)
   defer @Win32Runtime.keep_alive(out)
@@ -388,7 +444,7 @@ pub fn open_process_token_owned(
 #cfg(not(platform="windows"))
 pub fn open_process_token_owned(
   process : @Win32Runtime.OwnedHandle,
-  desired_access? : UInt32 = 0x0008U,
+  desired_access~ : UInt32 = 0x0008U,
 ) -> @Win32Runtime.OwnedHandle raise @Win32Runtime.Win32Failure {
   ignore(process)
   ignore(desired_access)
@@ -424,7 +480,9 @@ pub fn set_process_priority_class(
   process : @Win32Runtime.OwnedHandle,
   priority_class : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.check_win32_bool(set_priority_class(process.raw(), priority_class))
+  @Win32Runtime.check_win32_bool(
+    set_priority_class(process.raw(), priority_class),
+  )
 }
 
 ///|

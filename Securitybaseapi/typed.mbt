@@ -1,139 +1,187 @@
 ///|
 /// Typed helpers over Securitybaseapi sys bindings.
-
 #cfg(platform="windows")
-pub fn try_are_all_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Bool {
-  @Win32Runtime.bool_from_win32(are_all_accesses_granted(granted_access, desired_access))
+pub fn try_are_all_accesses_granted(
+  granted_access : UInt32,
+  desired_access : UInt32,
+) -> Bool {
+  @Win32Runtime.bool_from_win32(
+    are_all_accesses_granted(granted_access, desired_access),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_are_all_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Bool {
+pub fn try_are_all_accesses_granted(
+  granted_access : UInt32,
+  desired_access : UInt32,
+) -> Bool {
   ignore(granted_access)
   ignore(desired_access)
   false
 }
 
+///|
 #cfg(platform="windows")
-pub fn try_are_any_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Bool {
-  @Win32Runtime.bool_from_win32(are_any_accesses_granted(granted_access, desired_access))
+pub fn try_are_any_accesses_granted(
+  granted_access : UInt32,
+  desired_access : UInt32,
+) -> Bool {
+  @Win32Runtime.bool_from_win32(
+    are_any_accesses_granted(granted_access, desired_access),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn try_are_any_accesses_granted(granted_access : UInt32, desired_access : UInt32) -> Bool {
+pub fn try_are_any_accesses_granted(
+  granted_access : UInt32,
+  desired_access : UInt32,
+) -> Bool {
   ignore(granted_access)
   ignore(desired_access)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_free_sid(p_sid : UInt64) -> UInt64 {
   free_sid(p_sid)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_free_sid(p_sid : UInt64) -> UInt64 {
   ignore(p_sid)
   0UL
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_get_length_sid(p_sid : UInt64) -> UInt32 {
   get_length_sid(p_sid)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_get_length_sid(p_sid : UInt64) -> UInt32 {
   ignore(p_sid)
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_get_sid_length_required(n_sub_authority_count : Byte) -> UInt32 {
   get_sid_length_required(n_sub_authority_count)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_get_sid_length_required(n_sub_authority_count : Byte) -> UInt32 {
   ignore(n_sub_authority_count)
   0U
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `impersonate_logged_on_user`")
-pub fn try_impersonate_logged_on_user(h_token : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_impersonate_logged_on_user(
+  h_token : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(impersonate_logged_on_user_sys(h_token))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `impersonate_logged_on_user`")
-pub fn try_impersonate_logged_on_user(h_token : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_impersonate_logged_on_user(
+  h_token : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(h_token)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `impersonate_self`")
-pub fn try_impersonate_self(impersonation_level : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_impersonate_self(
+  impersonation_level : Int32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(impersonate_self_sys(impersonation_level))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `impersonate_self`")
-pub fn try_impersonate_self(impersonation_level : Int32) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn try_impersonate_self(
+  impersonation_level : Int32,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(impersonation_level)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_is_token_restricted(token_handle : UInt64) -> Bool {
   @Win32Runtime.bool_from_win32(is_token_restricted(token_handle))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_is_token_restricted(token_handle : UInt64) -> Bool {
   ignore(token_handle)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_is_valid_acl(p_acl : Bytes) -> Bool {
   @Win32Runtime.bool_from_win32(is_valid_acl(p_acl))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_is_valid_acl(p_acl : Bytes) -> Bool {
   ignore(p_acl)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_is_valid_security_descriptor(p_security_descriptor : UInt64) -> Bool {
-  @Win32Runtime.bool_from_win32(is_valid_security_descriptor(p_security_descriptor))
+  @Win32Runtime.bool_from_win32(
+    is_valid_security_descriptor(p_security_descriptor),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_is_valid_security_descriptor(p_security_descriptor : UInt64) -> Bool {
   ignore(p_security_descriptor)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_is_valid_sid(p_sid : UInt64) -> Bool {
   @Win32Runtime.bool_from_win32(is_valid_sid(p_sid))
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_is_valid_sid(p_sid : UInt64) -> Bool {
   ignore(p_sid)
   false
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `revert_to_self`")
 pub fn try_revert_to_self() -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(revert_to_self_sys())
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `revert_to_self`")
 pub fn try_revert_to_self() -> Result[Unit, @Win32Runtime.Win32Error] {

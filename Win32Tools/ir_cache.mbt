@@ -10,21 +10,21 @@ pub const IR_CACHE_SCHEMA : String = "wir12"
 
 ///|
 /// `SupportedArchitectureAttribute` bitmask constants (`Windows.Win32.Foundation.Metadata.Architecture`).
-pub const ARCH_X86 : Int = 1
+pub const ARCH_X86 : Int32 = 1
 
 ///|
-pub const ARCH_X64 : Int = 2
+pub const ARCH_X64 : Int32 = 2
 
 ///|
-pub const ARCH_ARM64 : Int = 4
+pub const ARCH_ARM64 : Int32 = 4
 
 ///|
-pub const ARCH_DEFAULT : Int = 2
+pub const ARCH_DEFAULT : Int32 = 2
 
 ///|
 /// Parse an architecture spec (`"x64"`, `"arm64"`, `"aarch64"`, `"x86"`,
 /// `"x64|arm64"`, `"2"`, `"4"`, `"6"`, ...) into a bitmask (`0` if empty/unknown).
-pub fn parse_arch_mask(spec : String) -> Int {
+pub fn parse_arch_mask(spec : String) -> Int32 {
   let s = spec.trim().to_lower()
   if s.is_empty() {
     return 0
@@ -56,11 +56,14 @@ pub fn parse_arch_mask(spec : String) -> Int {
   mask
 }
 
-let ir_cache_hits : Array[Int] = [0]
-let ir_cache_misses : Array[Int] = [0]
+///|
+let ir_cache_hits : Array[Int32] = [0]
 
 ///|
-pub fn ir_cache_stats() -> (Int, Int) {
+let ir_cache_misses : Array[Int32] = [0]
+
+///|
+pub fn ir_cache_stats() -> (Int32, Int32) {
   (ir_cache_hits[0], ir_cache_misses[0])
 }
 
@@ -73,7 +76,7 @@ pub fn ir_cache_reset_stats() -> Unit {
 ///|
 fn fnv1a_hex(s : String) -> String {
   // 32-bit FNV-1a over UTF-16 code units (stable enough for allowlist keys)
-  let mut h : UInt = 2166136261U
+  let mut h : UInt32 = 2166136261U
   for c in s.to_array() {
     h = h ^ c.to_int().reinterpret_as_uint()
     h = h * 16777619U
@@ -113,18 +116,20 @@ pub fn ir_cache_path(
   source : String,
   allow : Array[String],
   pkg : String,
-  consts? : Array[String] = [],
-  enums? : Array[String] = [],
-  ifaces? : Array[String] = [],
-  layouts? : Array[String] = [],
-  closure_depth? : Int = 0,
-  guids? : Array[String] = [],
-  pkeys? : Array[String] = [],
-  arch? : Int = 2,
+  consts~ : Array[String] = [],
+  enums~ : Array[String] = [],
+  ifaces~ : Array[String] = [],
+  layouts~ : Array[String] = [],
+  closure_depth~ : Int32 = 0,
+  guids~ : Array[String] = [],
+  pkeys~ : Array[String] = [],
+  arch~ : Int32 = 2,
 ) -> String {
   let fp = win32_file_fingerprint(source)
   let src_key = fnv1a_hex(source + "|" + fp)
-  let al_key = if consts.length() == 0 && enums.length() == 0 && ifaces.length() == 0 {
+  let al_key = if consts.length() == 0 &&
+    enums.length() == 0 &&
+    ifaces.length() == 0 {
     allowlist_key(allow)
   } else {
     fnv1a_hex(

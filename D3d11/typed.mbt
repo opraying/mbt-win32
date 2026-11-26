@@ -79,12 +79,10 @@ pub fn create_device_default(
 /// falling back to `D3D_DRIVER_TYPE_WARP` when hardware creation fails.
 #cfg(platform="windows")
 pub fn create_bgra_device(
-  driver_type? : Int32 = D3D_DRIVER_TYPE_HARDWARE,
+  driver_type~ : Int32 = D3D_DRIVER_TYPE_HARDWARE,
 ) -> (ID3D11Device, ID3D11DeviceContext, Int32) raise @Win32Runtime.Win32Failure {
   let flags = D3D11_CREATE_DEVICE_BGRA_SUPPORT
-  let (dev, ctx, fl) = try {
-    create_device_default(driver_type, flags)
-  } catch {
+  let (dev, ctx, fl) = create_device_default(driver_type, flags) catch {
     err =>
       if driver_type != D3D_DRIVER_TYPE_WARP {
         create_device_default(D3D_DRIVER_TYPE_WARP, flags)
@@ -92,17 +90,13 @@ pub fn create_bgra_device(
         raise err
       }
   }
-  (
-    ID3D11Device::from_com_ptr(dev),
-    ID3D11DeviceContext::from_com_ptr(ctx),
-    fl,
-  )
+  (ID3D11Device::from_com_ptr(dev), ID3D11DeviceContext::from_com_ptr(ctx), fl)
 }
 
 ///|
 #cfg(not(platform="windows"))
 pub fn create_bgra_device(
-  driver_type? : Int32 = D3D_DRIVER_TYPE_HARDWARE,
+  driver_type~ : Int32 = D3D_DRIVER_TYPE_HARDWARE,
 ) -> (ID3D11Device, ID3D11DeviceContext, Int32) raise @Win32Runtime.Win32Failure {
   ignore(driver_type)
   @Win32Runtime.raise_hresult(0x80004001U.reinterpret_as_int())

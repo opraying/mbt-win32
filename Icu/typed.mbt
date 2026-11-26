@@ -1,34 +1,38 @@
 ///|
 /// Typed helpers over Icu sys bindings.
 /// Character property queries → `Bool`; case/digit helpers pass through.
-
 #cfg(platform="windows")
 pub fn char_digit_value(c : Int32) -> Int32 {
   u_char_digit_value(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn char_digit_value(c : Int32) -> Int32 {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn char_type(c : Int32) -> Byte {
   u_char_type(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn char_type(c : Int32) -> Byte {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn fold_case(c : Int32, options : UInt32) -> Int32 {
   u_fold_case(c, options)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn fold_case(c : Int32, options : UInt32) -> Int32 {
   ignore(c)
@@ -36,11 +40,13 @@ pub fn fold_case(c : Int32, options : UInt32) -> Int32 {
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn has_binary_property(c : Int32, which : Int32) -> Bool {
   u_has_binary_property(c, which).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn has_binary_property(c : Int32, which : Int32) -> Bool {
   ignore(c)
@@ -48,44 +54,52 @@ pub fn has_binary_property(c : Int32, which : Int32) -> Bool {
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn is_u_white_space(c : Int32) -> Bool {
   u_is_u_white_space(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn is_u_white_space(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn is_alpha(c : Int32) -> Bool {
   u_isalpha(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn is_alpha(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn is_digit(c : Int32) -> Bool {
   u_isdigit(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn is_digit(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn strcmp(s1 : UInt64, s2 : UInt64) -> Int32 {
   u_strcmp(s1, s2)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn strcmp(s1 : UInt64, s2 : UInt64) -> Int32 {
   ignore(s1)
@@ -93,156 +107,183 @@ pub fn strcmp(s1 : UInt64, s2 : UInt64) -> Int32 {
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn strlen(s : UInt64) -> Int32 {
   u_strlen(s)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn strlen(s : UInt64) -> Int32 {
   ignore(s)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn to_lower(c : Int32) -> Int32 {
   u_tolower(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn to_lower(c : Int32) -> Int32 {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn to_upper(c : Int32) -> Int32 {
   u_toupper(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn to_upper(c : Int32) -> Int32 {
   ignore(c)
   0
 }
 
-///| Deepen additions
-
+///|
+/// Deepen additions
 #cfg(platform="windows")
 pub fn try_u_isspace(c : Int32) -> Bool {
   u_isspace(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_isspace(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_isblank(c : Int32) -> Bool {
   u_isblank(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_isblank(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_ispunct(c : Int32) -> Bool {
   u_ispunct(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_ispunct(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_isalnum(c : Int32) -> Bool {
   u_isalnum(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_isalnum(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_isupper(c : Int32) -> Bool {
   u_isupper(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_isupper(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_islower(c : Int32) -> Bool {
   u_islower(c).to_int() != 0
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_islower(c : Int32) -> Bool {
   ignore(c)
   false
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_totitle(c : Int32) -> Int32 {
   u_totitle(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_totitle(c : Int32) -> Int32 {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_char_direction(c : Int32) -> Int32 {
   u_char_direction(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_char_direction(c : Int32) -> Int32 {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_char_mirror(c : Int32) -> Int32 {
   u_char_mirror(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_char_mirror(c : Int32) -> Int32 {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_get_combining_class(c : Int32) -> Byte {
   u_get_combining_class(c)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_get_combining_class(c : Int32) -> Byte {
   ignore(c)
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_digit(ch : Int32, radix : Byte) -> Int32 {
   u_digit(ch, radix)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_digit(ch : Int32, radix : Byte) -> Int32 {
   ignore(ch)
@@ -250,11 +291,13 @@ pub fn try_u_digit(ch : Int32, radix : Byte) -> Int32 {
   0
 }
 
+///|
 #cfg(platform="windows")
 pub fn try_u_for_digit(digit : Int32, radix : Byte) -> Int32 {
   u_for_digit(digit, radix)
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn try_u_for_digit(digit : Int32, radix : Byte) -> Int32 {
   ignore(digit)
@@ -358,9 +401,7 @@ extern "C" fn win32_icu_unumf_open_skel_ffi(
 
 ///|
 #borrow(ec)
-extern "C" fn win32_icu_unumf_open_result_ffi(
-  ec : FixedArray[Int32],
-) -> UInt64 = "win32_icu_unumf_open_result"
+extern "C" fn win32_icu_unumf_open_result_ffi(ec : FixedArray[Int32]) -> UInt64 = "win32_icu_unumf_open_result"
 
 ///|
 #borrow(ec)
@@ -464,7 +505,7 @@ fn check_icu_ec(ec : Int32) -> Unit raise @Win32Runtime.Win32Failure {
     @Win32Runtime.raise_not_implemented()
   }
   if ec > 0 {
-    @Win32Runtime.raise_hresult((0x80004005U).reinterpret_as_int())
+    @Win32Runtime.raise_hresult(0x80004005U.reinterpret_as_int())
   }
 }
 
@@ -491,7 +532,7 @@ fn icu_read_utf16(
     }
     return @Win32Runtime.from_wide_slice(Bytes::from_array(buf), n)
   }
-  @Win32Runtime.raise_hresult((0x80004005U).reinterpret_as_int())
+  @Win32Runtime.raise_hresult(0x80004005U.reinterpret_as_int())
 }
 
 ///|
@@ -550,9 +591,9 @@ pub fn ubrk_close(bi : UInt64) -> Unit {
 /// `UBRK_LINE=2`, `UBRK_SENTENCE=3`).
 pub fn segment_utf16(
   text : String,
-  break_type? : Int32 = 1,
-  locale? : String = "",
-) -> Array[(Int, Int, Int32)] raise @Win32Runtime.Win32Failure {
+  break_type~ : Int32 = 1,
+  locale~ : String = "",
+) -> Array[(Int32, Int32, Int32)] raise @Win32Runtime.Win32Failure {
   if !icu_available() {
     @Win32Runtime.raise_not_implemented()
   }
@@ -568,7 +609,7 @@ pub fn segment_utf16(
     text.length(),
   )
   defer ubrk_close(bi)
-  let out : Array[(Int, Int, Int32)] = []
+  let out : Array[(Int32, Int32, Int32)] = []
   let mut prev = ubrk_first(bi)
   if prev < 0 {
     return out
@@ -658,8 +699,8 @@ pub fn unumf_close(fmt : UInt64) -> Unit {
 /// One-shot `Intl.NumberFormat` helper over `unumf_*`.
 pub fn format_number(
   value : Double,
-  skeleton? : String = "",
-  locale? : String = "",
+  skeleton~ : String = "",
+  locale~ : String = "",
 ) -> String raise @Win32Runtime.Win32Failure {
   let fmt = unumf_open_for_skeleton_and_locale(skeleton, locale)
   defer unumf_close(fmt)
@@ -675,8 +716,8 @@ pub fn udat_open(
   time_style : Int32,
   date_style : Int32,
   locale : String,
-  tz_id? : String = "",
-  pattern? : String = "",
+  tz_id~ : String = "",
+  pattern~ : String = "",
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ec : FixedArray[Int32] = FixedArray::make(1, 0)
   let loc = @Win32Runtime.to_cstr(locale)
@@ -709,11 +750,11 @@ pub fn udat_close(fmt : UInt64) -> Unit {
 /// One-shot `Intl.DateTimeFormat` helper over `udat_*` (`date_ms`: ms since Unix epoch).
 pub fn format_date(
   date_ms : Double,
-  date_style? : Int32 = UDAT_MEDIUM,
-  time_style? : Int32 = UDAT_MEDIUM,
-  locale? : String = "",
-  tz_id? : String = "",
-  pattern? : String = "",
+  date_style~ : Int32 = UDAT_MEDIUM,
+  time_style~ : Int32 = UDAT_MEDIUM,
+  locale~ : String = "",
+  tz_id~ : String = "",
+  pattern~ : String = "",
 ) -> String raise @Win32Runtime.Win32Failure {
   let fmt = udat_open(time_style, date_style, locale, tz_id~, pattern~)
   defer udat_close(fmt)
@@ -724,7 +765,7 @@ pub fn format_date(
 /// Open an ICU `UPluralRules` (`uplrules_openForType`).
 pub fn uplrules_open(
   locale : String,
-  plural_type? : Int32 = UPLURAL_TYPE_CARDINAL,
+  plural_type~ : Int32 = UPLURAL_TYPE_CARDINAL,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   let ec : FixedArray[Int32] = FixedArray::make(1, 0)
   let loc = @Win32Runtime.to_cstr(locale)
@@ -755,8 +796,8 @@ pub fn uplrules_close(rules : UInt64) -> Unit {
 /// One-shot `Intl.PluralRules` helper (`"zero"`, `"one"`, `"two"`, `"few"`, `"many"`, `"other"`).
 pub fn plural_select(
   number : Double,
-  locale? : String = "",
-  plural_type? : Int32 = UPLURAL_TYPE_CARDINAL,
+  locale~ : String = "",
+  plural_type~ : Int32 = UPLURAL_TYPE_CARDINAL,
 ) -> String raise @Win32Runtime.Win32Failure {
   let rules = uplrules_open(locale, plural_type~)
   defer uplrules_close(rules)
@@ -791,7 +832,7 @@ pub fn ucol_close(coll : UInt64) -> Unit {
 pub fn collate_compare(
   a : String,
   b : String,
-  locale? : String = "",
+  locale~ : String = "",
 ) -> Int32 raise @Win32Runtime.Win32Failure {
   let coll = ucol_open(locale)
   defer ucol_close(coll)

@@ -1,97 +1,144 @@
 ///|
 /// Typed helpers over Processenv sys bindings.
-
 #cfg(platform="windows")
 #deprecated("use `get_std_handle`")
-pub fn std_handle(n_std_handle : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn std_handle(
+  n_std_handle : UInt32,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_handle(get_std_handle_sys(n_std_handle))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `get_std_handle`")
-pub fn std_handle(n_std_handle : UInt) -> Result[UInt64, @Win32Runtime.Win32Error] {
+pub fn std_handle(
+  n_std_handle : UInt32,
+) -> Result[UInt64, @Win32Runtime.Win32Error] {
   ignore(n_std_handle)
   Ok(0UL)
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_std_handle`")
-pub fn set_std(n_std_handle : UInt, h_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_std(
+  n_std_handle : UInt32,
+  h_handle : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   @Win32Runtime.result_from_bool(set_std_handle_sys(n_std_handle, h_handle))
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_std_handle`")
-pub fn set_std(n_std_handle : UInt, h_handle : UInt64) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_std(
+  n_std_handle : UInt32,
+  h_handle : UInt64,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(n_std_handle)
   ignore(h_handle)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_current_directory`")
-pub fn set_directory_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_directory_a(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
-  @Win32Runtime.result_from_bool(set_current_directory_a(@Win32Runtime.cstr_ptr(path_z)))
+  @Win32Runtime.result_from_bool(
+    set_current_directory_a(@Win32Runtime.cstr_ptr(path_z)),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_current_directory`")
-pub fn set_directory_a(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_directory_a(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_current_directory`")
-pub fn set_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_directory_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   defer @Win32Runtime.keep_alive(path_z)
-  @Win32Runtime.result_from_bool(set_current_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)))
+  @Win32Runtime.result_from_bool(
+    set_current_directory_w(@Win32Runtime.wide_cstr_ptr(path_z)),
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_current_directory`")
-pub fn set_directory_w(path_z : Bytes) -> Result[Unit, @Win32Runtime.Win32Error] {
+pub fn set_directory_w(
+  path_z : Bytes,
+) -> Result[Unit, @Win32Runtime.Win32Error] {
   ignore(path_z)
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
-pub fn current_directory_a(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt32 {
+pub fn current_directory_a(
+  n_buffer_length : UInt32,
+  lp_buffer : Bytes,
+) -> UInt32 {
   defer @Win32Runtime.keep_alive(lp_buffer)
   get_current_directory_a(n_buffer_length, @Win32Runtime.bytes_ptr(lp_buffer))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn current_directory_a(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt32 {
+pub fn current_directory_a(
+  n_buffer_length : UInt32,
+  lp_buffer : Bytes,
+) -> UInt32 {
   ignore(n_buffer_length)
   ignore(lp_buffer)
   0U
 }
 
+///|
 #cfg(platform="windows")
-pub fn current_directory_w(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt32 {
+pub fn current_directory_w(
+  n_buffer_length : UInt32,
+  lp_buffer : Bytes,
+) -> UInt32 {
   defer @Win32Runtime.keep_alive(lp_buffer)
   get_current_directory_w(n_buffer_length, @Win32Runtime.bytes_ptr(lp_buffer))
 }
 
+///|
 #cfg(not(platform="windows"))
-pub fn current_directory_w(n_buffer_length : UInt32, lp_buffer : Bytes) -> UInt32 {
+pub fn current_directory_w(
+  n_buffer_length : UInt32,
+  lp_buffer : Bytes,
+) -> UInt32 {
   ignore(n_buffer_length)
   ignore(lp_buffer)
   0U
 }
 
+///|
 #cfg(platform="windows")
 pub fn command_line_w() -> UInt64 {
   get_command_line_w()
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn command_line_w() -> UInt64 {
   0UL
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_environment_variable`")
 pub fn try_set_environment_variable_w(
@@ -108,6 +155,7 @@ pub fn try_set_environment_variable_w(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_environment_variable`")
 pub fn try_set_environment_variable_w(
@@ -165,7 +213,10 @@ pub fn env_get(name : String) -> String? raise @Win32Runtime.Win32Failure {
 ///|
 /// `SetEnvironmentVariableW(name, value)` for the current process.
 #cfg(platform="windows")
-pub fn env_set(name : String, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn env_set(
+  name : String,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let ok = @Win32Runtime.with_wide_cstr(name, n => {
     @Win32Runtime.with_wide_cstr(value, v => set_environment_variable_w(n, v))
   })
@@ -174,7 +225,10 @@ pub fn env_set(name : String, value : String) -> Unit raise @Win32Runtime.Win32F
 
 ///|
 #cfg(not(platform="windows"))
-pub fn env_set(name : String, value : String) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn env_set(
+  name : String,
+  value : String,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(name)
   ignore(value)
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED

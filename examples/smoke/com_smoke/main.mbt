@@ -39,16 +39,12 @@ fn run_smoke() -> Unit {
   let screen_w = @Winuser.system_metrics(@Winuser.SM_CXSCREEN)
   let screen_h = @Winuser.system_metrics(@Winuser.SM_CYSCREEN)
 
-  try {
-    @Combaseapi.co_init_sta()
-  } catch {
+  @Combaseapi.co_init_sta() catch {
     e => abort("co_init_sta failed: \{e}")
   }
 
   let iid_str = "{770aae78-f26f-4dba-a829-253c83d1b387}"
-  let parsed_iid = try {
-    @Combaseapi.parse_iid(iid_str)
-  } catch {
+  let parsed_iid = @Combaseapi.parse_iid(iid_str) catch {
     e => {
       @Combaseapi.co_uninit()
       abort("parse_iid failed: \{e}")
@@ -88,15 +84,13 @@ fn run_smoke() -> Unit {
     abort("IDXGIFactory1::is_current() returned 0 on fresh factory")
   }
 
-  let unk = try {
-    factory.as_com_ptr().query_interface(@Win32Runtime.iid_iunknown())
-  } catch {
-    e => {
-      let _ = factory.release()
-      @Combaseapi.co_uninit()
-      abort("QueryInterface(IUnknown) failed: \{e}")
+  let unk = factory.as_com_ptr().query_interface(@Win32Runtime.iid_iunknown()) catch {
+      e => {
+        let _ = factory.release()
+        @Combaseapi.co_uninit()
+        abort("QueryInterface(IUnknown) failed: \{e}")
+      }
     }
-  }
   if unk.is_null() {
     let _ = unk.release()
     let _ = factory.release()

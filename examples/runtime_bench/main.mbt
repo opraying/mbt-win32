@@ -26,7 +26,10 @@ fn median(xs : Array[Int64]) -> Int64 {
 
 ///|
 /// Median ns/op of `f` (which runs `n` operations) over 5 rounds after one warm-up.
-fn measure(n : Int, f : (Int) -> Unit raise @Win32Runtime.Win32Failure) -> Int64 raise @Win32Runtime.Win32Failure {
+fn measure(
+  n : Int32,
+  f : (Int32) -> Unit raise @Win32Runtime.Win32Failure,
+) -> Int64 raise @Win32Runtime.Win32Failure {
   f(n / 10 + 1)
   let rounds : Array[Int64] = []
   for _ in 0..<5 {
@@ -39,115 +42,210 @@ fn measure(n : Int, f : (Int) -> Unit raise @Win32Runtime.Win32Failure) -> Int64
 }
 
 ///|
-let sink : Ref[UInt64] = { val: 0UL }
+let sink : Ref[UInt64] = { val: 0UL, }
 
 ///|
 #cfg(platform="windows")
 fn sync_benches() -> Array[(String, Int64)] raise @Win32Runtime.Win32Failure {
   let out : Array[(String, Int64)] = []
-  out.push(("win32_static_GetTickCount64", measure(2_000_000, n => {
-    for _ in 0..<n {
-      sink.val += @Sysinfoapi.get_tick_count64()
-    }
-  })))
-  out.push(("win32_static_GetCurrentProcessId", measure(2_000_000, n => {
-    for _ in 0..<n {
-      sink.val += @Processthreadsapi.get_current_process_id().to_uint64()
-    }
-  })))
+  out.push(
+    (
+      "win32_static_GetTickCount64",
+      measure(2_000_000, n => {
+        for _ in 0..<n {
+          sink.val += @Sysinfoapi.get_tick_count64()
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "win32_static_GetCurrentProcessId",
+      measure(2_000_000, n => {
+        for _ in 0..<n {
+          sink.val += @Processthreadsapi.get_current_process_id().to_uint64()
+        }
+      }),
+    ),
+  )
   let ev = @Synchapi.create_event(true, true)
-  out.push(("win32_typed_SetEvent", measure(500_000, n => {
-    for _ in 0..<n {
-      @Synchapi.set_event(ev)
-    }
-  })))
-  out.push(("win32_nogil_WaitForSingleObject", measure(500_000, n => {
-    for _ in 0..<n {
-      sink.val += @Synchapi.wait_for_single_object(ev.raw(), 0U).to_uint64()
-    }
-  })))
-  out.push(("win32_nogil_WaitForSingleObject_gil_held", @Win32Runtime.with_threads(() => {
-    measure(500_000, n => {
-      for _ in 0..<n {
-        sink.val += @Synchapi.wait_for_single_object(ev.raw(), 0U).to_uint64()
-      }
-    })
-  })))
+  out.push(
+    (
+      "win32_typed_SetEvent",
+      measure(500_000, n => {
+        for _ in 0..<n {
+          @Synchapi.set_event(ev)
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "win32_nogil_WaitForSingleObject",
+      measure(500_000, n => {
+        for _ in 0..<n {
+          sink.val += @Synchapi.wait_for_single_object(ev.raw(), 0U).to_uint64()
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "win32_nogil_WaitForSingleObject_gil_held",
+      @Win32Runtime.with_threads(() => {
+        measure(500_000, n => {
+          for _ in 0..<n {
+            sink.val += @Synchapi.wait_for_single_object(ev.raw(), 0U).to_uint64()
+          }
+        })
+      }),
+    ),
+  )
   @Handleapi.close_handle(ev)
   // COM / WinRT.
   let stream = @Windows_Storage_Streams.in_memory_random_access_stream_new()
   let com = stream.as_com()
-  out.push(("com_addref_release", measure(1_000_000, n => {
-    for _ in 0..<n {
-      ignore(com.clone().release())
-    }
-  })))
+  out.push(
+    (
+      "com_addref_release",
+      measure(1_000_000, n => {
+        for _ in 0..<n {
+          ignore(com.clone().release())
+        }
+      }),
+    ),
+  )
   let class = @Windows_Storage_Streams.IN_MEMORY_RANDOM_ACCESS_STREAM_CLASS
-  out.push(("hstring_create_delete_51ch", measure(1_000_000, n => {
-    for _ in 0..<n {
-      @Win32Runtime.HString::from_string(class).delete()
-    }
-  })))
+  out.push(
+    (
+      "hstring_create_delete_51ch",
+      measure(1_000_000, n => {
+        for _ in 0..<n {
+          @Win32Runtime.HString::from_string(class).delete()
+        }
+      }),
+    ),
+  )
   let h = @Win32Runtime.HString::from_string(class)
-  out.push(("hstring_to_string_51ch", measure(1_000_000, n => {
-    for _ in 0..<n {
-      sink.val += h.to_string().length().to_uint64()
-    }
-  })))
+  out.push(
+    (
+      "hstring_to_string_51ch",
+      measure(1_000_000, n => {
+        for _ in 0..<n {
+          sink.val += h.to_string().length().to_uint64()
+        }
+      }),
+    ),
+  )
   h.delete()
-  out.push(("winrt_ro_activate_instance", measure(50_000, n => {
-    for _ in 0..<n {
-      ignore(@Roapi.ro_activate_instance(class).release())
-    }
-  })))
-  out.push(("winrt_activate_default_iface", measure(50_000, n => {
-    for _ in 0..<n {
-      @Windows_Storage_Streams.in_memory_random_access_stream_new().release()
-    }
-  })))
-  out.push(("winrt_statics_accessor", measure(50_000, n => {
-    for _ in 0..<n {
-      @Windows_Storage_Streams.random_access_stream_statics().release()
-    }
-  })))
-  out.push(("winrt_method_call_size", measure(1_000_000, n => {
-    for _ in 0..<n {
-      sink.val += stream.size()
-    }
-  })))
-  out.push(("winrt_iid", measure(1_000_000, n => {
-    for _ in 0..<n {
-      sink.val += @Windows_Storage_Streams.IRandomAccessStream::iid().data1.to_uint64()
-    }
-  })))
-  out.push(("winrt_query_interface", measure(500_000, n => {
-    for _ in 0..<n {
-      ignore(com.query_interface(@Windows_Storage_Streams.IRandomAccessStream::iid()).release())
-    }
-  })))
-  let generic = @Win32Runtime.Guid::parse("9fc2b0bb-e446-44e2-aa61-9cab8f636af2").unwrap()
-  out.push(("winrt_parameterized_iid", measure(200_000, n => {
-    for _ in 0..<n {
-      sink.val += @Win32Runtime.winrt_parameterized_iid(generic, ["u8", "u8"]).data1.to_uint64()
-    }
-  })))
+  out.push(
+    (
+      "winrt_ro_activate_instance",
+      measure(50_000, n => {
+        for _ in 0..<n {
+          ignore(@Roapi.ro_activate_instance(class).release())
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "winrt_activate_default_iface",
+      measure(50_000, n => {
+        for _ in 0..<n {
+          @Windows_Storage_Streams.in_memory_random_access_stream_new().release()
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "winrt_statics_accessor",
+      measure(50_000, n => {
+        for _ in 0..<n {
+          @Windows_Storage_Streams.random_access_stream_statics().release()
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "winrt_method_call_size",
+      measure(1_000_000, n => {
+        for _ in 0..<n {
+          sink.val += stream.size()
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "winrt_iid",
+      measure(1_000_000, n => {
+        for _ in 0..<n {
+          sink.val += @Windows_Storage_Streams.IRandomAccessStream::iid().data1.to_uint64()
+        }
+      }),
+    ),
+  )
+  out.push(
+    (
+      "winrt_query_interface",
+      measure(500_000, n => {
+        for _ in 0..<n {
+          ignore(
+            com
+            .query_interface(
+              @Windows_Storage_Streams.IRandomAccessStream::iid(),
+            )
+            .release(),
+          )
+        }
+      }),
+    ),
+  )
+  let generic = @Win32Runtime.Guid::parse(
+    "9fc2b0bb-e446-44e2-aa61-9cab8f636af2",
+  ).unwrap()
+  out.push(
+    (
+      "winrt_parameterized_iid",
+      measure(200_000, n => {
+        for _ in 0..<n {
+          sink.val += @Win32Runtime.winrt_parameterized_iid(generic, [
+            "u8", "u8",
+          ]).data1.to_uint64()
+        }
+      }),
+    ),
+  )
   let os = stream.get_output_stream_at(0UL)
-  out.push(("winrt_async_op_create_release", measure(100_000, n => {
-    for _ in 0..<n {
-      os.flush_op().release()
-    }
-  })))
+  out.push(
+    (
+      "winrt_async_op_create_release",
+      measure(100_000, n => {
+        for _ in 0..<n {
+          os.flush_op().release()
+        }
+      }),
+    ),
+  )
   os.release()
-  out.push(("availability_contract_guard", measure(1_000_000, n => {
-    for _ in 0..<n {
-      @Win32Runtime.require_api_contract(
-        "Windows.Foundation.UniversalApiContract",
-        10,
-        19041,
-        api="Bench.IFoo",
-      )
-    }
-  })))
+  out.push(
+    (
+      "availability_contract_guard",
+      measure(1_000_000, n => {
+        for _ in 0..<n {
+          @Win32Runtime.require_api_contract(
+            "Windows.Foundation.UniversalApiContract",
+            10,
+            19041,
+            api="Bench.IFoo",
+          )
+        }
+      }),
+    ),
+  )
   stream.release()
   out
 }

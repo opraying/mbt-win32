@@ -16,7 +16,9 @@ fn[T] unsupported_platform() -> T raise @Win32Runtime.Win32Failure {
 pub fn open_session(
   user_agent : String,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.with_wide_cstr(user_agent, fn(agent_ptr) raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.with_wide_cstr(user_agent, fn(
+    agent_ptr,
+  ) raise @Win32Runtime.Win32Failure {
     let h = win_http_open(
       agent_ptr,
       WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
@@ -45,7 +47,9 @@ pub fn connect(
   host : String,
   port : UInt16,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
-  @Win32Runtime.with_wide_cstr(host, fn(host_ptr) raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.with_wide_cstr(host, fn(
+    host_ptr,
+  ) raise @Win32Runtime.Win32Failure {
     let h = win_http_connect(session, host_ptr, port, 0U)
     @Win32Runtime.check_win32_handle(h)
   })
@@ -83,7 +87,7 @@ pub fn close_handle(h : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
 
 ///|
 /// `WINHTTP_INTERNET_SCHEME_HTTPS` (`URL_COMPONENTS.nScheme`).
-const INTERNET_SCHEME_HTTPS_RAW : Int = 2
+const INTERNET_SCHEME_HTTPS_RAW : Int32 = 2
 
 ///|
 /// `ERROR_INSUFFICIENT_BUFFER`.
@@ -146,11 +150,7 @@ pub fn[T] with_internet(
   f : (InternetHandle) -> T raise @Win32Runtime.Win32Failure,
 ) -> T raise @Win32Runtime.Win32Failure {
   let h = InternetHandle::from_raw_checked(raw)
-  errdefer {
-    h.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (h.close() catch { _ => () })
   let r = f(h)
   h.close()
   r
@@ -169,7 +169,7 @@ pub(all) struct UrlParts {
 ///|
 /// Response of `http_request`.
 pub(all) struct HttpResponse {
-  status : Int
+  status : Int32
   /// Response headers in wire order (status line excluded).
   headers : Array[(String, String)]
   body : Bytes
@@ -179,11 +179,7 @@ pub(all) struct HttpResponse {
 fn ascii_lower(s : String) -> String {
   let sb = StringBuilder()
   for c in s {
-    if c >= 'A' && c <= 'Z' {
-      sb.write_char((c.to_int() + 32).unsafe_to_char())
-    } else {
-      sb.write_char(c)
-    }
+    sb.write_char(c.to_ascii_lowercase())
   }
   sb.to_string()
 }
@@ -216,9 +212,7 @@ pub fn parse_raw_headers(raw : String) -> Array[(String, String)] {
     }
     match line.find(":") {
       Some(i) =>
-        out.push(
-          (line[:i].trim().to_owned(), line[i + 1:].trim().to_owned()),
-        )
+        out.push((line[:i].trim().to_owned(), line[i + 1:].trim().to_owned()))
       None => out.push((line.trim().to_owned(), ""))
     }
   }
@@ -246,7 +240,7 @@ fn is_loopback_host(host : String) -> Bool {
 
 ///|
 #cfg(platform="windows")
-fn read_component(uc : Bytes, ptr_off : Int, len_off : Int) -> String {
+fn read_component(uc : Bytes, ptr_off : Int32, len_off : Int32) -> String {
   let p = @Win32Runtime.read_u64_le(uc, ptr_off)
   let n = @Win32Runtime.read_i32_le(uc, len_off)
   if p == 0UL || n <= 0 {
@@ -269,13 +263,21 @@ pub fn crack_url(url : String) -> UrlParts raise @Win32Runtime.Win32Failure {
     SIZEOF_URL_COMPONENTS.reinterpret_as_uint(),
   )
   // Length -1 => return pointers into the caller's URL buffer.
-  @Win32Runtime.write_u32_le(arr, OFF_URL_COMPONENTS_dwSchemeLength, 0xFFFFFFFFU)
+  @Win32Runtime.write_u32_le(
+    arr,
+    OFF_URL_COMPONENTS_dwSchemeLength,
+    0xFFFFFFFFU,
+  )
   @Win32Runtime.write_u32_le(
     arr,
     OFF_URL_COMPONENTS_dwHostNameLength,
     0xFFFFFFFFU,
   )
-  @Win32Runtime.write_u32_le(arr, OFF_URL_COMPONENTS_dwUrlPathLength, 0xFFFFFFFFU)
+  @Win32Runtime.write_u32_le(
+    arr,
+    OFF_URL_COMPONENTS_dwUrlPathLength,
+    0xFFFFFFFFU,
+  )
   @Win32Runtime.write_u32_le(
     arr,
     OFF_URL_COMPONENTS_dwExtraInfoLength,
@@ -287,19 +289,29 @@ pub fn crack_url(url : String) -> UrlParts raise @Win32Runtime.Win32Failure {
   )
   let scheme = @Win32Runtime.read_i32_le(uc, OFF_URL_COMPONENTS_nScheme)
   let host = read_component(
-    uc, OFF_URL_COMPONENTS_lpszHostName, OFF_URL_COMPONENTS_dwHostNameLength,
+    uc,
+    OFF_URL_COMPONENTS_lpszHostName,
+    OFF_URL_COMPONENTS_dwHostNameLength,
   )
   let path = read_component(
-    uc, OFF_URL_COMPONENTS_lpszUrlPath, OFF_URL_COMPONENTS_dwUrlPathLength,
+    uc,
+    OFF_URL_COMPONENTS_lpszUrlPath,
+    OFF_URL_COMPONENTS_dwUrlPathLength,
   )
   let extra = read_component(
-    uc, OFF_URL_COMPONENTS_lpszExtraInfo, OFF_URL_COMPONENTS_dwExtraInfoLength,
+    uc,
+    OFF_URL_COMPONENTS_lpszExtraInfo,
+    OFF_URL_COMPONENTS_dwExtraInfoLength,
   )
   {
     secure: scheme == INTERNET_SCHEME_HTTPS_RAW,
     host,
     port: @Win32Runtime.read_u16_le(uc, OFF_URL_COMPONENTS_nPort),
-    path: if path == "" { "/" + extra } else { path + extra },
+    path: if path == "" {
+      "/" + extra
+    } else {
+      path + extra
+    },
   }
 }
 
@@ -314,7 +326,7 @@ pub fn crack_url(url : String) -> UrlParts raise @Win32Runtime.Win32Failure {
 
 ///|
 #cfg(platform="windows")
-fn query_status_code(req : UInt64) -> Int raise @Win32Runtime.Win32Failure {
+fn query_status_code(req : UInt64) -> Int32 raise @Win32Runtime.Win32Failure {
   let out = Bytes::make(4, b'\x00')
   defer @Win32Runtime.keep_alive(out)
   let len_arr = FixedArray::make(4, b'\x00')
@@ -392,7 +404,12 @@ fn read_body(req : UInt64) -> Bytes raise @Win32Runtime.Win32Failure {
     }
     let buf = FixedArray::make(n, b'\x00')
     @Win32Runtime.check_win32_bool(
-      win_http_read_data(req, @Win32Runtime.fixed_bytes_ptr(buf), n.reinterpret_as_uint(), nread),
+      win_http_read_data(
+        req,
+        @Win32Runtime.fixed_bytes_ptr(buf),
+        n.reinterpret_as_uint(),
+        nread,
+      ),
     )
     let got = @Win32Runtime.read_i32_le(nread, 0)
     if got <= 0 {
@@ -449,7 +466,7 @@ fn send_on_request(
   let status = query_status_code(r)
   let headers = parse_raw_headers(query_raw_headers(r))
   let body = read_body(r)
-  { status, headers, body }
+  { status, headers, body, }
 }
 
 ///|
@@ -465,7 +482,7 @@ fn http_request_with_proxy(
   url : String,
   headers : ArrayView[(String, String)],
   body : Bytes,
-  timeout_ms : Int,
+  timeout_ms : Int32,
   user_agent : String,
   proxy_access : UInt32,
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
@@ -532,13 +549,19 @@ fn http_request_with_proxy(
 pub fn http_request(
   verb : String,
   url : String,
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes = b"",
-  timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-win32/1.0",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes = b"",
+  timeout_ms~ : Int32 = 30000,
+  user_agent~ : String = "mbt-win32/1.0",
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
   http_request_with_proxy(
-    verb, url, headers, body, timeout_ms, user_agent, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+    verb,
+    url,
+    headers,
+    body,
+    timeout_ms,
+    user_agent,
+    WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
   )
 }
 
@@ -547,10 +570,10 @@ pub fn http_request(
 pub fn http_request(
   verb : String,
   url : String,
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes = b"",
-  timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-win32/1.0",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes = b"",
+  timeout_ms~ : Int32 = 30000,
+  user_agent~ : String = "mbt-win32/1.0",
 ) -> HttpResponse raise @Win32Runtime.Win32Failure {
   ignore(verb)
   ignore(url)
@@ -570,10 +593,10 @@ pub fn http_request(
 #cfg(platform="windows")
 pub fn http_request_bytes(
   url : String,
-  method_? : String = "GET",
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes? = None,
-) -> (Int, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
+  method_~ : String = "GET",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes? = None,
+) -> (Int32, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
   let payload = match body {
     Some(b) => b
     None => b""
@@ -594,10 +617,10 @@ pub fn http_request_bytes(
 #cfg(not(platform="windows"))
 pub fn http_request_bytes(
   url : String,
-  method_? : String = "GET",
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes? = None,
-) -> (Int, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
+  method_~ : String = "GET",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes? = None,
+) -> (Int32, Array[(String, String)], Bytes) raise @Win32Runtime.Win32Failure {
   ignore(url)
   ignore(method_)
   ignore(headers)
@@ -634,7 +657,7 @@ fn string_to_utf8_bytes(s : String) -> Bytes {
 }
 
 ///|
-fn truncate_utf8_bytes(s : String, max_bytes : Int) -> Bytes {
+fn truncate_utf8_bytes(s : String, max_bytes : Int32) -> Bytes {
   if max_bytes <= 0 {
     return b""
   }
@@ -673,7 +696,7 @@ fn truncate_utf8_bytes(s : String, max_bytes : Int) -> Bytes {
 }
 
 ///|
-fn normalize_ws_close_code(code : Int) -> UInt16 {
+fn normalize_ws_close_code(code : Int32) -> UInt16 {
   if code == 1005 {
     1000U.to_uint16()
   } else if code < 0 || code > 65535 {
@@ -747,7 +770,11 @@ fn validate_negotiated_protocol(
   let trimmed = match actual {
     Some(s) => {
       let t = ascii_trim(s)
-      if t.is_empty() { None } else { Some(t) }
+      if t.is_empty() {
+        None
+      } else {
+        Some(t)
+      }
     }
     None => None
   }
@@ -763,13 +790,16 @@ fn validate_negotiated_protocol(
       }
       @Win32Runtime.raise_win32_error(ERROR_WINHTTP_INVALID_SERVER_RESPONSE)
     }
-    None => @Win32Runtime.raise_win32_error(ERROR_WINHTTP_INVALID_SERVER_RESPONSE)
+    None =>
+      @Win32Runtime.raise_win32_error(ERROR_WINHTTP_INVALID_SERVER_RESPONSE)
   }
 }
 
 ///|
 #cfg(platform="windows")
-fn set_request_disable_cookies(req : UInt64) -> Unit raise @Win32Runtime.Win32Failure {
+fn set_request_disable_cookies(
+  req : UInt64,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let val = FixedArray::make(4, b'\x00')
   @Win32Runtime.write_u32_le(val, 0, WINHTTP_DISABLE_COOKIES)
   let buf = Bytes::from_array(val)
@@ -834,7 +864,7 @@ pub struct HttpStream {
   priv session : InternetHandle
   priv conn : InternetHandle
   priv req : InternetHandle
-  priv status : Int
+  priv status : Int32
   priv resp_headers : Array[(String, String)]
   priv eof : Ref[Bool]
   priv closed : Ref[Bool]
@@ -847,14 +877,14 @@ pub struct HttpStream {
 #cfg(platform="windows")
 pub fn open_http_stream(
   url : String,
-  method_? : String = "GET",
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes? = None,
-  resolve_timeout_ms? : Int = 30000,
-  connect_timeout_ms? : Int = 30000,
-  send_timeout_ms? : Int = 30000,
-  receive_timeout_ms? : Int = 86400000,
-  user_agent? : String = "mbt-win32/1.0",
+  method_~ : String = "GET",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes? = None,
+  resolve_timeout_ms~ : Int32 = 30000,
+  connect_timeout_ms~ : Int32 = 30000,
+  send_timeout_ms~ : Int32 = 30000,
+  receive_timeout_ms~ : Int32 = 86400000,
+  user_agent~ : String = "mbt-win32/1.0",
 ) -> HttpStream raise @Win32Runtime.Win32Failure {
   let parts = crack_url(url)
   let access = if is_loopback_host(parts.host) {
@@ -872,11 +902,7 @@ pub fn open_http_stream(
     )
   })
   let session = InternetHandle::from_raw_checked(session_raw)
-  errdefer {
-    session.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (session.close() catch { _ => () })
   @Win32Runtime.check_win32_bool(
     win_http_set_timeouts(
       session.raw(),
@@ -890,11 +916,7 @@ pub fn open_http_stream(
     win_http_connect(session.raw(), h, parts.port, 0U)
   })
   let conn = InternetHandle::from_raw_checked(conn_raw)
-  errdefer {
-    conn.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (conn.close() catch { _ => () })
   let flags = if parts.secure { WINHTTP_FLAG_SECURE } else { 0U }
   let accept_types = Bytes::make(8, b'\x00')
   let req_raw = @Win32Runtime.with_wide_cstr(method_, fn(m) {
@@ -911,11 +933,7 @@ pub fn open_http_stream(
     })
   })
   let req = InternetHandle::from_raw_checked(req_raw)
-  errdefer {
-    req.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (req.close() catch { _ => () })
   set_request_disable_cookies(req.raw())
   let payload = match body {
     Some(b) => b
@@ -930,8 +948,8 @@ pub fn open_http_stream(
     req,
     status,
     resp_headers,
-    eof: { val: false },
-    closed: { val: false },
+    eof: { val: false, },
+    closed: { val: false, },
   }
 }
 
@@ -939,14 +957,14 @@ pub fn open_http_stream(
 #cfg(not(platform="windows"))
 pub fn open_http_stream(
   url : String,
-  method_? : String = "GET",
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes? = None,
-  resolve_timeout_ms? : Int = 30000,
-  connect_timeout_ms? : Int = 30000,
-  send_timeout_ms? : Int = 30000,
-  receive_timeout_ms? : Int = 86400000,
-  user_agent? : String = "mbt-win32/1.0",
+  method_~ : String = "GET",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes? = None,
+  resolve_timeout_ms~ : Int32 = 30000,
+  connect_timeout_ms~ : Int32 = 30000,
+  send_timeout_ms~ : Int32 = 30000,
+  receive_timeout_ms~ : Int32 = 86400000,
+  user_agent~ : String = "mbt-win32/1.0",
 ) -> HttpStream raise @Win32Runtime.Win32Failure {
   ignore(url)
   ignore(method_)
@@ -965,8 +983,8 @@ pub fn open_http_stream(
       req: h,
       status: 0,
       resp_headers: [],
-      eof: { val: false },
-      closed: { val: false },
+      eof: { val: false, },
+      closed: { val: false, },
     }
   }
   raise @Win32Runtime.requires_windows("Winhttp.open_http_stream", 17763)
@@ -974,7 +992,7 @@ pub fn open_http_stream(
 
 ///|
 /// HTTP status code (e.g. `200`).
-pub fn HttpStream::status_code(self : HttpStream) -> Int {
+pub fn HttpStream::status_code(self : HttpStream) -> Int32 {
   self.status
 }
 
@@ -1008,7 +1026,7 @@ pub fn HttpStream::is_open(self : HttpStream) -> Bool {
 #cfg(platform="windows")
 pub fn HttpStream::read_chunk(
   self : HttpStream,
-  max_bytes? : Int = 65536,
+  max_bytes~ : Int32 = 65536,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   if max_bytes <= 0 {
     @Win32Runtime.raise_win32_error(87U) // ERROR_INVALID_PARAMETER
@@ -1051,7 +1069,7 @@ pub fn HttpStream::read_chunk(
 #cfg(not(platform="windows"))
 pub fn HttpStream::read_chunk(
   self : HttpStream,
-  max_bytes? : Int = 65536,
+  max_bytes~ : Int32 = 65536,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
   ignore(self)
   ignore(max_bytes)
@@ -1061,7 +1079,9 @@ pub fn HttpStream::read_chunk(
 ///|
 /// Close the underlying WinHTTP handles (`req`, `conn`, `session`). Idempotent.
 #cfg(platform="windows")
-pub fn HttpStream::close(self : HttpStream) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn HttpStream::close(
+  self : HttpStream,
+) -> Unit raise @Win32Runtime.Win32Failure {
   if self.closed.val {
     return
   }
@@ -1085,7 +1105,9 @@ pub fn HttpStream::close(self : HttpStream) -> Unit raise @Win32Runtime.Win32Fai
 
 ///|
 #cfg(not(platform="windows"))
-pub fn HttpStream::close(self : HttpStream) -> Unit raise @Win32Runtime.Win32Failure {
+pub fn HttpStream::close(
+  self : HttpStream,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore((self.session, self.conn, self.req, self.eof, self.closed))
   raise @Win32Runtime.requires_windows("Winhttp.HttpStream::close", 17763)
 }
@@ -1110,7 +1132,7 @@ pub struct WinHttpWebSocket {
   priv ws : InternetHandle
   priv negotiated_protocol : String?
   priv peer_closed : Ref[Bool]
-  priv peer_close_code : Ref[Int?]
+  priv peer_close_code : Ref[Int32?]
   priv closed : Ref[Bool]
 }
 
@@ -1120,10 +1142,10 @@ pub struct WinHttpWebSocket {
 #cfg(platform="windows")
 pub fn connect_websocket(
   url : String,
-  protocols? : ArrayView[String] = [],
-  headers? : ArrayView[(String, String)] = [],
-  timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-win32/1.0",
+  protocols~ : ArrayView[String] = [],
+  headers~ : ArrayView[(String, String)] = [],
+  timeout_ms~ : Int32 = 30000,
+  user_agent~ : String = "mbt-win32/1.0",
 ) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure {
   let http_url = rewrite_ws_url(url)
   let parts = crack_url(http_url)
@@ -1143,11 +1165,7 @@ pub fn connect_websocket(
     )
   })
   let session = InternetHandle::from_raw_checked(session_raw)
-  errdefer {
-    session.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (session.close() catch { _ => () })
   @Win32Runtime.check_win32_bool(
     win_http_set_timeouts(
       session.raw(),
@@ -1161,11 +1179,7 @@ pub fn connect_websocket(
     win_http_connect(session.raw(), h, parts.port, 0U)
   })
   let conn = InternetHandle::from_raw_checked(conn_raw)
-  errdefer {
-    conn.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (conn.close() catch { _ => () })
   let flags = if parts.secure { WINHTTP_FLAG_SECURE } else { 0U }
   let accept_types = Bytes::make(8, b'\x00')
   let req_raw = @Win32Runtime.with_wide_cstr("GET", fn(m) {
@@ -1182,11 +1196,7 @@ pub fn connect_websocket(
     })
   })
   let req = InternetHandle::from_raw_checked(req_raw)
-  errdefer {
-    req.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (req.close() catch { _ => () })
   set_request_disable_cookies(req.raw())
   @Win32Runtime.check_win32_bool(
     win_http_set_option(
@@ -1216,9 +1226,9 @@ pub fn connect_websocket(
     conn,
     ws,
     negotiated_protocol,
-    peer_closed: { val: false },
-    peer_close_code: { val: None },
-    closed: { val: false },
+    peer_closed: { val: false, },
+    peer_close_code: { val: None, },
+    closed: { val: false, },
   }
 }
 
@@ -1226,10 +1236,10 @@ pub fn connect_websocket(
 #cfg(not(platform="windows"))
 pub fn connect_websocket(
   url : String,
-  protocols? : ArrayView[String] = [],
-  headers? : ArrayView[(String, String)] = [],
-  timeout_ms? : Int = 30000,
-  user_agent? : String = "mbt-win32/1.0",
+  protocols~ : ArrayView[String] = [],
+  headers~ : ArrayView[(String, String)] = [],
+  timeout_ms~ : Int32 = 30000,
+  user_agent~ : String = "mbt-win32/1.0",
 ) -> WinHttpWebSocket raise @Win32Runtime.Win32Failure {
   ignore(url)
   ignore(protocols)
@@ -1249,9 +1259,9 @@ pub fn connect_websocket(
       conn: h,
       ws: h,
       negotiated_protocol: None,
-      peer_closed: { val: false },
-      peer_close_code: { val: None },
-      closed: { val: false },
+      peer_closed: { val: false, },
+      peer_close_code: { val: None, },
+      closed: { val: false, },
     }
   }
   raise @Win32Runtime.requires_windows("Winhttp.connect_websocket", 17763)
@@ -1265,7 +1275,7 @@ pub fn WinHttpWebSocket::protocol(self : WinHttpWebSocket) -> String? {
 
 ///|
 /// Close status code received from the peer (`None` if not yet closed by peer).
-pub fn WinHttpWebSocket::close_status(self : WinHttpWebSocket) -> Int? {
+pub fn WinHttpWebSocket::close_status(self : WinHttpWebSocket) -> Int32? {
   self.peer_close_code.val
 }
 
@@ -1309,7 +1319,9 @@ pub fn WinHttpWebSocket::send_text(
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(self)
   ignore(text)
-  raise @Win32Runtime.requires_windows("Winhttp.WinHttpWebSocket::send_text", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Winhttp.WinHttpWebSocket::send_text", 17763,
+  )
 }
 
 ///|
@@ -1345,7 +1357,9 @@ pub fn WinHttpWebSocket::send_bytes(
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(self)
   ignore(data)
-  raise @Win32Runtime.requires_windows("Winhttp.WinHttpWebSocket::send_bytes", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Winhttp.WinHttpWebSocket::send_bytes", 17763,
+  )
 }
 
 ///|
@@ -1420,7 +1434,9 @@ pub fn WinHttpWebSocket::receive(
   self : WinHttpWebSocket,
 ) -> WsMessage? raise @Win32Runtime.Win32Failure {
   ignore(self)
-  raise @Win32Runtime.requires_windows("Winhttp.WinHttpWebSocket::receive", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Winhttp.WinHttpWebSocket::receive", 17763,
+  )
 }
 
 ///|
@@ -1430,8 +1446,8 @@ pub fn WinHttpWebSocket::receive(
 #cfg(platform="windows")
 pub fn WinHttpWebSocket::close(
   self : WinHttpWebSocket,
-  code? : Int = 1000,
-  reason? : String = "",
+  code~ : Int32 = 1000,
+  reason~ : String = "",
 ) -> Unit raise @Win32Runtime.Win32Failure {
   if self.closed.val {
     return
@@ -1481,8 +1497,8 @@ pub fn WinHttpWebSocket::close(
 #cfg(not(platform="windows"))
 pub fn WinHttpWebSocket::close(
   self : WinHttpWebSocket,
-  code? : Int = 1000,
-  reason? : String = "",
+  code~ : Int32 = 1000,
+  reason~ : String = "",
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore((self.session, self.conn, self.ws, self.peer_closed, self.closed))
   ignore(code)
@@ -1497,8 +1513,8 @@ pub fn WinHttpWebSocket::close(
 #cfg(platform="windows")
 pub fn WinHttpWebSocket::shutdown(
   self : WinHttpWebSocket,
-  code? : Int = 1000,
-  reason? : String = "",
+  code~ : Int32 = 1000,
+  reason~ : String = "",
 ) -> Unit raise @Win32Runtime.Win32Failure {
   if self.closed.val || !self.ws.is_open() {
     @Win32Runtime.raise_win32_error(6U) // ERROR_INVALID_HANDLE
@@ -1525,11 +1541,13 @@ pub fn WinHttpWebSocket::shutdown(
 #cfg(not(platform="windows"))
 pub fn WinHttpWebSocket::shutdown(
   self : WinHttpWebSocket,
-  code? : Int = 1000,
-  reason? : String = "",
+  code~ : Int32 = 1000,
+  reason~ : String = "",
 ) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(self)
   ignore(code)
   ignore(reason)
-  raise @Win32Runtime.requires_windows("Winhttp.WinHttpWebSocket::shutdown", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Winhttp.WinHttpWebSocket::shutdown", 17763,
+  )
 }

@@ -1,7 +1,6 @@
 ///|
 /// Smoke using **Typed** helpers where available (windows-rs `windows` style),
 /// falling back to Sys only when needed.
-
 #cfg(platform="windows")
 fn smoke() -> Unit {
   @Errhandlingapi.set_error(12345678U)
@@ -37,6 +36,7 @@ fn smoke() -> Unit {
   println("hello: ok")
 }
 
+///|
 #cfg(not(platform="windows"))
 fn smoke() -> Unit {
   let _ = @Sysinfoapi.WIN32_PACKAGE

@@ -66,7 +66,9 @@ fn run_smoke() -> Unit {
     // 2. System
     let ms = @Sysinfoapi.memory_status()
     check(
-      ms.total_phys > 0UL && ms.avail_phys <= ms.total_phys && ms.load_percent <= 100U,
+      ms.total_phys > 0UL &&
+      ms.avail_phys <= ms.total_phys &&
+      ms.load_percent <= 100U,
       "memory_status",
     )
     let os = @Sysinfoapi.os_version()

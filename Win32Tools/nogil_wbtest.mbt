@@ -66,7 +66,9 @@ test "parse_config reads [nogil]" {
 
 ///|
 test "emit_mbt binds [nogil] externs to the package trampoline" {
-  let out = emit_mbt(nogil_test_ir(), "T", nogil=["WaitForSingleObject", "Sleep"])
+  let out = emit_mbt(nogil_test_ir(), "T", nogil=[
+    "WaitForSingleObject", "Sleep",
+  ])
   assert_true(
     out.contains(
       "pub extern \"C\" fn wait_for_single_object(h_handle : UInt64, dw_milliseconds : UInt32) -> UInt32 = \"win32_nogil_T_WaitForSingleObject\"",
@@ -83,7 +85,9 @@ test "emit_mbt binds [nogil] externs to the package trampoline" {
 
 ///|
 test "emit_nogil_c mirrors the extern ABI and preserves GetLastError" {
-  let c = emit_nogil_c(nogil_test_ir(), "T", ["GetMessageW", "Sleep", "WaitForSingleObject"])
+  let c = emit_nogil_c(nogil_test_ir(), "T", [
+    "GetMessageW", "Sleep", "WaitForSingleObject",
+  ])
   assert_true(c.contains("#ifdef _WIN32"))
   assert_true(
     c.contains(
@@ -95,7 +99,9 @@ test "emit_nogil_c mirrors the extern ABI and preserves GetLastError" {
       "MOONBIT_FFI_EXPORT uint32_t win32_nogil_T_WaitForSingleObject(uint64_t a0, uint32_t a1) {",
     ),
   )
-  assert_true(c.contains("MOONBIT_FFI_EXPORT void win32_nogil_T_Sleep(uint32_t a0) {"))
+  assert_true(
+    c.contains("MOONBIT_FFI_EXPORT void win32_nogil_T_Sleep(uint32_t a0) {"),
+  )
   assert_true(c.contains("  Sleep(a0);\n"))
   // Release → call → save error → restore → SetLastError, in that order.
   let seq = [
@@ -116,17 +122,24 @@ test "emit_nogil_c mirrors the extern ABI and preserves GetLastError" {
   }
   assert_false(c.contains("SetEvent"))
   // Host builds compile an empty unit.
-  assert_true(c.contains("#else\ntypedef int win32_nogil_T_host_empty_unit;\n#endif\n"))
+  assert_true(
+    c.contains("#else\ntypedef int win32_nogil_T_host_empty_unit;\n#endif\n"),
+  )
 }
 
 ///|
 test "nogil_unknown and moon.pkg checks" {
-  assert_eq(nogil_unknown(nogil_test_ir(), ["Sleep", "Zzz", "Nope"]), ["Nope", "Zzz"])
+  assert_eq(nogil_unknown(nogil_test_ir(), ["Sleep", "Zzz", "Nope"]), [
+    "Nope", "Zzz",
+  ])
   assert_eq(
     nogil_moon_pkg_problems(
       "import {\n  \"opraying/win32/Win32Runtime\",\n}\noptions(\n  \"native-stub\": [ \"nogil.generated.c\" ],\n)\n",
     ).length(),
     0,
   )
-  assert_eq(nogil_moon_pkg_problems("supported_targets = \"native\"\n").length(), 2)
+  assert_eq(
+    nogil_moon_pkg_problems("supported_targets = \"native\"\n").length(),
+    2,
+  )
 }

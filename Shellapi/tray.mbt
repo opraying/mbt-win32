@@ -158,8 +158,8 @@ extern "C" fn win32_shell_track_tray_popup_ffi(
 ///|
 fn write_wide_field(
   buf : FixedArray[Byte],
-  off : Int,
-  max_units : Int,
+  off : Int32,
+  max_units : Int32,
   text : String,
 ) -> Unit {
   if max_units <= 0 {
@@ -186,13 +186,13 @@ pub fn encode_notify_icon_data_w(
   hwnd : UInt64,
   id : UInt32,
   flags : UInt32,
-  callback_message? : UInt32 = 0U,
-  icon? : UInt64 = 0UL,
-  tooltip? : String = "",
-  info? : String = "",
-  info_title? : String = "",
-  info_flags? : UInt32 = 0U,
-  version? : UInt32 = 0U,
+  callback_message~ : UInt32 = 0U,
+  icon~ : UInt64 = 0UL,
+  tooltip~ : String = "",
+  info~ : String = "",
+  info_title~ : String = "",
+  info_flags~ : UInt32 = 0U,
+  version~ : UInt32 = 0U,
 ) -> Bytes {
   let buf = FixedArray::make(SIZEOF_NOTIFYICONDATAW, b'\x00')
   @Win32Runtime.write_u32_le(
@@ -204,20 +204,31 @@ pub fn encode_notify_icon_data_w(
   @Win32Runtime.write_u32_le(buf, OFF_NOTIFYICONDATAW_uID, id)
   @Win32Runtime.write_u32_le(buf, OFF_NOTIFYICONDATAW_uFlags, flags)
   @Win32Runtime.write_u32_le(
-    buf, OFF_NOTIFYICONDATAW_uCallbackMessage, callback_message,
+    buf,
+    OFF_NOTIFYICONDATAW_uCallbackMessage,
+    callback_message,
   )
   @Win32Runtime.write_u64_le(buf, OFF_NOTIFYICONDATAW_hIcon, icon)
   if (flags & NIF_TIP) != 0U {
     write_wide_field(
-      buf, OFF_NOTIFYICONDATAW_szTip, LEN_NOTIFYICONDATAW_szTip, tooltip,
+      buf,
+      OFF_NOTIFYICONDATAW_szTip,
+      LEN_NOTIFYICONDATAW_szTip,
+      tooltip,
     )
   }
   if (flags & NIF_INFO) != 0U {
     write_wide_field(
-      buf, OFF_NOTIFYICONDATAW_szInfo, LEN_NOTIFYICONDATAW_szInfo, info,
+      buf,
+      OFF_NOTIFYICONDATAW_szInfo,
+      LEN_NOTIFYICONDATAW_szInfo,
+      info,
     )
     write_wide_field(
-      buf, OFF_NOTIFYICONDATAW_szInfoTitle, LEN_NOTIFYICONDATAW_szInfoTitle, info_title,
+      buf,
+      OFF_NOTIFYICONDATAW_szInfoTitle,
+      LEN_NOTIFYICONDATAW_szInfoTitle,
+      info_title,
     )
     @Win32Runtime.write_u32_le(buf, OFF_NOTIFYICONDATAW_dwInfoFlags, info_flags)
   }
@@ -264,7 +275,7 @@ fn sign_ext16(v : UInt64) -> Int32 {
 pub fn decode_tray_callback(
   wparam : UInt64,
   lparam : UInt64,
-  version4? : Bool = false,
+  version4~ : Bool = false,
 ) -> TrayEvent {
   let (id, code, x, y) = if version4 {
     let code = (lparam & 0xFFFFUL).to_uint()
@@ -305,8 +316,8 @@ pub(all) enum TrayMenuItem {
 pub fn TrayMenuItem::action(
   id : UInt32,
   label : String,
-  enabled? : Bool = true,
-  checked? : Bool = false,
+  enabled~ : Bool = true,
+  checked~ : Bool = false,
 ) -> TrayMenuItem {
   Action(id~, label~, enabled~, checked~)
 }
@@ -316,7 +327,7 @@ pub fn TrayMenuItem::action(
 /// system icons must not be destroyed with `destroy_icon_handle`.
 #cfg(platform="windows")
 pub fn load_system_icon(
-  resource_id? : UInt32 = IDI_APPLICATION,
+  resource_id~ : UInt32 = IDI_APPLICATION,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   let h = win32_shell_load_system_icon_ffi(resource_id)
   if h == 0UL {
@@ -328,7 +339,7 @@ pub fn load_system_icon(
 ///|
 #cfg(not(platform="windows"))
 pub fn load_system_icon(
-  resource_id? : UInt32 = IDI_APPLICATION,
+  resource_id~ : UInt32 = IDI_APPLICATION,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(resource_id)
   raise @Win32Runtime.requires_windows("Shellapi.load_system_icon", 17763)
@@ -339,7 +350,7 @@ pub fn load_system_icon(
 #cfg(platform="windows")
 pub fn load_resource_icon(
   resource_id : UInt32,
-  hinstance? : UInt64 = 0UL,
+  hinstance~ : UInt64 = 0UL,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   let h = win32_shell_load_resource_icon_ffi(hinstance, resource_id)
   if h == 0UL {
@@ -352,7 +363,7 @@ pub fn load_resource_icon(
 #cfg(not(platform="windows"))
 pub fn load_resource_icon(
   resource_id : UInt32,
-  hinstance? : UInt64 = 0UL,
+  hinstance~ : UInt64 = 0UL,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(resource_id)
   ignore(hinstance)
@@ -365,8 +376,8 @@ pub fn load_resource_icon(
 #cfg(platform="windows")
 pub fn load_icon_from_file(
   path : String,
-  width? : Int32 = 0,
-  height? : Int32 = 0,
+  width~ : Int32 = 0,
+  height~ : Int32 = 0,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   let wide = @Win32Runtime.to_wide_cstr(path)
   let h = win32_shell_load_icon_file_ffi(wide, width, height)
@@ -381,8 +392,8 @@ pub fn load_icon_from_file(
 #cfg(not(platform="windows"))
 pub fn load_icon_from_file(
   path : String,
-  width? : Int32 = 0,
-  height? : Int32 = 0,
+  width~ : Int32 = 0,
+  height~ : Int32 = 0,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
   ignore(path)
   ignore(width)
@@ -419,7 +430,7 @@ pub fn show_tray_popup_menu(
   hmenu : UInt64,
   x? : Int32,
   y? : Int32,
-  flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
+  flags~ : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
   if hwnd == 0UL || hmenu == 0UL {
     @Win32Runtime.raise_win32_error(87U) // ERROR_INVALID_PARAMETER
@@ -438,7 +449,7 @@ pub fn show_tray_popup_menu(
   hmenu : UInt64,
   x? : Int32,
   y? : Int32,
-  flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
+  flags~ : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
   ignore(hwnd)
   ignore(hmenu)
@@ -463,7 +474,10 @@ pub struct TrayIcon {
 
 ///|
 #cfg(platform="windows")
-fn notify_icon_call(msg : UInt32, data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+fn notify_icon_call(
+  msg : UInt32,
+  data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   let ok = shell_notify_icon_w(msg, data)
   @Win32Runtime.keep_alive(data)
   if ok == 0 {
@@ -474,7 +488,10 @@ fn notify_icon_call(msg : UInt32, data : Bytes) -> Unit raise @Win32Runtime.Win3
 
 ///|
 #cfg(not(platform="windows"))
-fn notify_icon_call(msg : UInt32, data : Bytes) -> Unit raise @Win32Runtime.Win32Failure {
+fn notify_icon_call(
+  msg : UInt32,
+  data : Bytes,
+) -> Unit raise @Win32Runtime.Win32Failure {
   ignore(msg)
   ignore(data)
   raise @Win32Runtime.requires_windows("Shellapi.TrayIcon", 17763)
@@ -485,11 +502,11 @@ fn notify_icon_call(msg : UInt32, data : Bytes) -> Unit raise @Win32Runtime.Win3
 pub fn TrayIcon::add(
   hwnd : UInt64,
   id : UInt32,
-  callback_message? : UInt32 = 0x8001U,
-  icon? : UInt64 = 0UL,
-  owns_icon? : Bool = false,
-  tooltip? : String = "",
-  use_version4? : Bool = false,
+  callback_message~ : UInt32 = 0x8001U,
+  icon~ : UInt64 = 0UL,
+  owns_icon~ : Bool = false,
+  tooltip~ : String = "",
+  use_version4~ : Bool = false,
 ) -> TrayIcon raise @Win32Runtime.Win32Failure {
   let mut flags = 0U
   if callback_message != 0U {
@@ -579,7 +596,7 @@ pub fn TrayIcon::modify(
   self : TrayIcon,
   callback_message? : UInt32,
   icon? : UInt64,
-  owns_icon? : Bool = false,
+  owns_icon~ : Bool = false,
   tooltip? : String,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   if !self.added {
@@ -642,7 +659,7 @@ pub fn TrayIcon::set_tooltip(
 pub fn TrayIcon::set_icon(
   self : TrayIcon,
   icon : UInt64,
-  owns_icon? : Bool = false,
+  owns_icon~ : Bool = false,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   self.modify(icon~, owns_icon~)
 }
@@ -660,7 +677,7 @@ pub fn TrayIcon::show_balloon(
   self : TrayIcon,
   title : String,
   message : String,
-  info_flags? : UInt32 = NIIF_INFO,
+  info_flags~ : UInt32 = NIIF_INFO,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   if !self.added {
     @Win32Runtime.raise_win32_error(6U)
@@ -684,7 +701,7 @@ pub fn TrayIcon::show_hmenu(
   hmenu : UInt64,
   x? : Int32,
   y? : Int32,
-  flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
+  flags~ : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
   show_tray_popup_menu(self.hwnd, hmenu, x?, y?, flags~)
 }
@@ -698,7 +715,7 @@ pub fn TrayIcon::show_context_menu(
   items : ArrayView[TrayMenuItem],
   x? : Int32,
   y? : Int32,
-  flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
+  flags~ : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
 ) -> UInt32? raise @Win32Runtime.Win32Failure {
   let hmenu = win32_shell_create_popup_menu_ffi()
   if hmenu == 0UL {
@@ -754,7 +771,7 @@ pub fn TrayIcon::show_context_menu(
   items : ArrayView[TrayMenuItem],
   x? : Int32,
   y? : Int32,
-  flags? : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
+  flags~ : UInt32 = TPM_LEFTALIGN | TPM_RIGHTBUTTON,
 ) -> UInt32? raise @Win32Runtime.Win32Failure {
   ignore(self)
   ignore(items)
@@ -766,7 +783,9 @@ pub fn TrayIcon::show_context_menu(
   let _ = TRAY_MF_DISABLED
   let _ = TRAY_MF_CHECKED
   let _ = TRAY_MF_SEPARATOR
-  raise @Win32Runtime.requires_windows("Shellapi.TrayIcon::show_context_menu", 17763)
+  raise @Win32Runtime.requires_windows(
+    "Shellapi.TrayIcon::show_context_menu", 17763,
+  )
 }
 
 ///|

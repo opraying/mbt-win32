@@ -48,7 +48,9 @@ fn strip_trailing_backslash(path : String) -> String {
 
 ///|
 #cfg(platform="windows")
-fn item_name(com : @Win32Runtime.ComPtr) -> String raise @Win32Runtime.Win32Failure {
+fn item_name(
+  com : @Win32Runtime.ComPtr,
+) -> String raise @Win32Runtime.Win32Failure {
   let item = @Windows_Storage.IStorageItem::query(com)
   defer item.release()
   item.name()
@@ -81,10 +83,10 @@ async fn storage_check() -> String {
   defer op.release()
   @Win32Runtime.wait_async(op)
   // Two WinRT awaits in flight at once plus a ticking task.
-  let read_back : Ref[String] = { val: "" }
+  let read_back : Ref[String] = { val: "", }
   let names : Array[String] = []
-  let ticks : Ref[Int] = { val: 0 }
-  let done : Ref[Bool] = { val: false }
+  let ticks : Ref[Int32] = { val: 0, }
+  let done : Ref[Bool] = { val: false, }
   @async.with_task_group(g => {
     g.spawn_bg(() => {
       while !done.val {
@@ -142,9 +144,11 @@ async fn storage_check() -> String {
   defer big.release()
   let wop = out.write_op(big)
   defer wop.release()
-  let freports : Ref[Int] = { val: 0 }
-  let fwritten = @Win32Runtime.wait_async_with_progress(wop, _ => freports.val += 1)
-  if fwritten != (16U << 20) {
+  let freports : Ref[Int32] = { val: 0, }
+  let fwritten = @Win32Runtime.wait_async_with_progress(wop, _ => {
+    freports.val += 1
+  })
+  if fwritten != 16U << 20 {
     abort("file WriteAsync wrote \{fwritten}")
   }
   // Clean up.
@@ -158,7 +162,9 @@ async fn storage_check() -> String {
 
 ///|
 #cfg(platform="windows")
-fn bytes_buffer(n : Int) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
+fn bytes_buffer(
+  n : Int32,
+) -> @Windows_Storage_Streams.IBuffer raise @Win32Runtime.Win32Failure {
   let w = @Windows_Storage_Streams.data_writer_new()
   defer w.release()
   w.write_bytes(Bytes::make(n, b'\x5a'))
@@ -178,8 +184,10 @@ async fn streams_check() -> String {
   defer out.release()
   let wop = out.write_op(buf)
   defer wop.release()
-  let wreports : Ref[Int] = { val: 0 }
-  let written = @Win32Runtime.wait_async_with_progress(wop, _ => wreports.val += 1)
+  let wreports : Ref[Int32] = { val: 0, }
+  let written = @Win32Runtime.wait_async_with_progress(wop, _ => {
+    wreports.val += 1
+  })
   if written != n.reinterpret_as_uint() || mem.size() != n.to_uint64() {
     abort("WriteAsync wrote \{written}, size \{mem.size()}")
   }
@@ -193,14 +201,18 @@ async fn streams_check() -> String {
   defer dst.release()
   let cop = ras.copy_op(src, dst)
   defer cop.release()
-  let last : Ref[UInt64] = { val: 0UL }
-  let creports : Ref[Int] = { val: 0 }
+  let last : Ref[UInt64] = { val: 0UL, }
+  let creports : Ref[Int32] = { val: 0, }
   let copied = @Win32Runtime.wait_async_with_progress(cop, p => {
     creports.val += 1
     last.val = p
   })
-  if copied != n.to_uint64() || mem2.size() != n.to_uint64() || last.val > copied {
-    abort("CopyAsync copied \{copied}, size \{mem2.size()}, last progress \{last.val}")
+  if copied != n.to_uint64() ||
+    mem2.size() != n.to_uint64() ||
+    last.val > copied {
+    abort(
+      "CopyAsync copied \{copied}, size \{mem2.size()}, last progress \{last.val}",
+    )
   }
   // Cancellation: a 64 MiB copy with a 1 ms budget.
   let big = @Windows_Storage_Streams.in_memory_random_access_stream_new()
@@ -227,9 +239,9 @@ async fn streams_check() -> String {
   defer content.release()
   let hop = content.buffer_all_op()
   defer hop.release()
-  let hreports : Ref[Int] = { val: 0 }
-  let hfirst : Ref[UInt64] = { val: 0UL }
-  let hlast : Ref[UInt64] = { val: 0UL }
+  let hreports : Ref[Int32] = { val: 0, }
+  let hfirst : Ref[UInt64] = { val: 0UL, }
+  let hlast : Ref[UInt64] = { val: 0UL, }
   let hbuffered = @Win32Runtime.wait_async_with_progress(hop, p => {
     if p < hlast.val {
       abort("BufferAllAsync progress went backwards: \{p} < \{hlast.val}")
@@ -257,8 +269,8 @@ async fn streams_check() -> String {
   defer fdst.release()
   let fop = ras.copy_op(fsrc, fdst)
   defer fop.release()
-  let freports : Ref[Int] = { val: 0 }
-  let flast : Ref[UInt64] = { val: 0UL }
+  let freports : Ref[Int32] = { val: 0, }
+  let flast : Ref[UInt64] = { val: 0UL, }
   let fcopied = @Win32Runtime.wait_async_with_progress(fop, p => {
     if p < flast.val {
       abort("progress went backwards: \{p} < \{flast.val}")
@@ -278,7 +290,7 @@ async fn streams_check() -> String {
   defer gdst.release()
   let gop = ras.copy_op(gsrc, gdst)
   defer gop.release()
-  let greports : Ref[Int] = { val: 0 }
+  let greports : Ref[Int32] = { val: 0, }
   gop.on_progress(_ => greports.val += 1)
   ignore(gop.wait(timeout_ms=30000))
   let bsrc = big.get_input_stream_at(0UL)
@@ -296,7 +308,8 @@ async fn streams_check() -> String {
   let cancel = match (r, status) {
     (None, Canceled) => "canceled"
     (Some(_), Completed) => "completed-first"
-    _ => abort("cancel mismatch: finished=\{r is Some(_)} status=\{status.name()}")
+    _ =>
+      abort("cancel mismatch: finished=\{r is Some(_)} status=\{status.name()}")
   }
   "http_progress=\{hreports.val} events(first=\{hfirst.val} last=\{hlast.val} of \{hbuffered}) write=\{written}(\{wreports.val} reports) copy=\{copied}(\{creports.val} reports) copy64M=\{fcopied}(\{freports.val} reports, last=\{flast.val}; blocking on_progress \{greports.val}) cancel=\{cancel}"
 }
@@ -370,12 +383,8 @@ async fn run_smoke() -> Unit {
   @Roapi.ro_init_mta() catch {
     e => abort("ro_init_mta failed: \{e}")
   }
-  let storage = storage_check() catch {
-    e => abort("storage failed: \{e}")
-  }
-  let streams = streams_check() catch {
-    e => abort("streams failed: \{e}")
-  }
+  let storage = storage_check() catch { e => abort("storage failed: \{e}") }
+  let streams = streams_check() catch { e => abort("streams failed: \{e}") }
   let dispatcher = dispatcher_check() catch {
     e => abort("dispatcher failed: \{e}")
   }

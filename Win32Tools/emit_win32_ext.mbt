@@ -101,7 +101,7 @@ fn emit_property_keys_section(
 fn emit_array_and_bitfield_consts(
   ir : UnitIr,
   referenced : Map[String, Bool],
-  explicit_sizes : Map[String, Int],
+  explicit_sizes : Map[String, Int32],
   seen_offsets : Map[String, Bool],
 ) -> String {
   let sb = StringBuilder()
@@ -190,21 +190,24 @@ priv struct StructFieldCodec {
   zero_expr : String
   read_fixed_expr : String // takes (buf_var, off_expr)
   write_expr : String // takes (buf_var, off_expr, val_expr)
-  array_len : Int
-  elem_size : Int
+  array_len : Int32
+  elem_size : Int32
 }
 
 ///|
 fn sanitize_struct_field_name(raw : String) -> String {
   let mut s = to_snake(raw)
-  while s.has_prefix("_") {
-    s = s[1:].to_owned()
-  }
+  s = s.trim_start(chars="_").to_owned()
   if s.is_empty() {
     return "field"
   }
-  if is_mbt_keyword(s) || s == "size" || s == "zero" || s == "from_buf" ||
-    s == "from_fixed" || s == "to_buf" || s == "to_bytes" {
+  if is_mbt_keyword(s) ||
+    s == "size" ||
+    s == "zero" ||
+    s == "from_buf" ||
+    s == "from_fixed" ||
+    s == "to_buf" ||
+    s == "to_bytes" {
     s = s + "_"
   }
   s
@@ -213,115 +216,106 @@ fn sanitize_struct_field_name(raw : String) -> String {
 ///|
 fn struct_scalar_codec(
   ty0 : TypeIr,
-  emitted_structs : Map[String, Int],
+  emitted_structs : Map[String, Int32],
 ) -> (String, String, String, String)? {
   let ty = normalize_type(ty0)
   match ty.kind {
     "u1" | "i1" =>
-      Some((
-        "Byte",
-        "b'\\x00'",
-        "\{ty_read_fixed_placeholder}[0]",
-        "\{ty_write_placeholder}",
-      ))
+      Some(
+        (
+          "Byte",
+          "b'\\x00'",
+          "\{ty_read_fixed_placeholder}[0]",
+          "\{ty_write_placeholder}",
+        ),
+      )
     "bool" =>
-      Some((
-        "Bool",
-        "false",
-        "(\{ty_read_fixed_placeholder}[0] != b'\\x00')",
-        "if \{ty_val_placeholder} { b'\\x01' } else { b'\\x00' }",
-      ))
-    "u2" =>
-      Some((
-        "UInt16",
-        "(0 : UInt16)",
-        "@Win32Runtime.read_u16_le_fixed",
-        "@Win32Runtime.write_u16_le",
-      ))
-    "i2" =>
-      Some((
-        "Int16",
-        "(0 : Int16)",
-        "I16",
-        "I16",
-      ))
-    "u4" =>
-      Some((
-        "UInt32",
-        "0U",
-        "@Win32Runtime.read_u32_le_fixed",
-        "@Win32Runtime.write_u32_le",
-      ))
-    "i4" =>
-      if ty.name == "BOOL" {
-        Some((
+      Some(
+        (
           "Bool",
           "false",
-          "BOOL",
-          "BOOL",
-        ))
+          "(\{ty_read_fixed_placeholder}[0] != b'\\x00')",
+          "if \{ty_val_placeholder} { b'\\x01' } else { b'\\x00' }",
+        ),
+      )
+    "u2" =>
+      Some(
+        (
+          "UInt16", "(0 : UInt16)", "@Win32Runtime.read_u16_le_fixed", "@Win32Runtime.write_u16_le",
+        ),
+      )
+    "i2" => Some(("Int16", "(0 : Int16)", "I16", "I16"))
+    "u4" =>
+      Some(
+        (
+          "UInt32", "0U", "@Win32Runtime.read_u32_le_fixed", "@Win32Runtime.write_u32_le",
+        ),
+      )
+    "i4" =>
+      if ty.name == "BOOL" {
+        Some(("Bool", "false", "BOOL", "BOOL"))
       } else {
-        Some((
-          "Int32",
-          "0",
-          "@Win32Runtime.read_i32_le_fixed",
-          "@Win32Runtime.write_i32_le",
-        ))
+        Some(
+          (
+            "Int32", "0", "@Win32Runtime.read_i32_le_fixed", "@Win32Runtime.write_i32_le",
+          ),
+        )
       }
     "u8" | "usize" | "ptr" | "class" | "fnptr" =>
-      Some((
-        "UInt64",
-        "0UL",
-        "@Win32Runtime.read_u64_le_fixed",
-        "@Win32Runtime.write_u64_le",
-      ))
+      Some(
+        (
+          "UInt64", "0UL", "@Win32Runtime.read_u64_le_fixed", "@Win32Runtime.write_u64_le",
+        ),
+      )
     "i8" =>
-      Some((
-        "Int64",
-        "0L",
-        "@Win32Runtime.read_i64_le_fixed",
-        "@Win32Runtime.write_i64_le",
-      ))
+      Some(
+        (
+          "Int64", "0L", "@Win32Runtime.read_i64_le_fixed", "@Win32Runtime.write_i64_le",
+        ),
+      )
     "isize" =>
       if isize_moon_type(ty.name) == "Int64" {
-        Some((
-          "Int64",
-          "0L",
-          "@Win32Runtime.read_i64_le_fixed",
-          "@Win32Runtime.write_i64_le",
-        ))
+        Some(
+          (
+            "Int64", "0L", "@Win32Runtime.read_i64_le_fixed", "@Win32Runtime.write_i64_le",
+          ),
+        )
       } else {
-        Some((
-          "UInt64",
-          "0UL",
-          "@Win32Runtime.read_u64_le_fixed",
-          "@Win32Runtime.write_u64_le",
-        ))
+        Some(
+          (
+            "UInt64", "0UL", "@Win32Runtime.read_u64_le_fixed", "@Win32Runtime.write_u64_le",
+          ),
+        )
       }
     "r4" =>
-      Some((
-        "Float",
-        "(0.0 : Float)",
-        "@Win32Runtime.read_f32_le_fixed",
-        "@Win32Runtime.write_f32_le",
-      ))
+      Some(
+        (
+          "Float", "(0.0 : Float)", "@Win32Runtime.read_f32_le_fixed", "@Win32Runtime.write_f32_le",
+        ),
+      )
     "r8" =>
-      Some((
-        "Double",
-        "0.0",
-        "@Win32Runtime.read_f64_le_fixed",
-        "@Win32Runtime.write_f64_le",
-      ))
+      Some(
+        (
+          "Double", "0.0", "@Win32Runtime.read_f64_le_fixed", "@Win32Runtime.write_f64_le",
+        ),
+      )
     "valuetype" =>
       if ty.name == "Guid" || ty.name == "GUID" {
-        Some((
-          "@Win32Runtime.Guid",
-          "@Win32Runtime.Guid::new(0U, (0 : UInt16), (0 : UInt16), b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00')",
-          "GUID",
-          "GUID",
-        ))
+        Some(
+          (
+            "@Win32Runtime.Guid", "@Win32Runtime.Guid::new(0U, (0 : UInt16), (0 : UInt16), b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00', b'\\x00')",
+            "GUID", "GUID",
+          ),
+        )
       } else if emitted_structs.contains(ty.name) {
-        Some((ty.name, "\{ty.name}::zero()", "STRUCT:\{ty.name}", "STRUCT:\{ty.name}"))
+        Some(
+          (
+            ty.name,
+            "\{ty.name}::zero()",
+            "STRUCT:\{ty.name}",
+            "STRUCT:\{ty.name}",
+          ),
+        )
       } else {
         None
       }
@@ -331,15 +325,15 @@ fn struct_scalar_codec(
 
 ///|
 let ty_read_fixed_placeholder : String = "__BYTE_READ__"
+
+///|
 let ty_write_placeholder : String = "__BYTE_WRITE__"
+
+///|
 let ty_val_placeholder : String = "__VAL__"
 
 ///|
-fn render_field_read(
-  tag : String,
-  buf : String,
-  off : String,
-) -> String {
+fn render_field_read(tag : String, buf : String, off : String) -> String {
   if tag.has_prefix("__BYTE_READ__") {
     "\{buf}[\{off}]"
   } else if tag.has_prefix("(__BYTE_READ__") {
@@ -383,8 +377,12 @@ fn render_field_write(
 }
 
 ///|
-fn off_expr(base : String, delta : Int) -> String {
-  if delta == 0 { base } else { "\{base} + \{delta}" }
+fn off_expr(base : String, delta : Int32) -> String {
+  if delta == 0 {
+    base
+  } else {
+    "\{base} + \{delta}"
+  }
 }
 
 ///|
@@ -392,9 +390,9 @@ fn emit_win32_typed_structs(
   ir : UnitIr,
   typed_structs : Array[String],
   referenced : Map[String, Bool],
-  explicit_sizes : Map[String, Int],
+  explicit_sizes : Map[String, Int32],
   iface_names : Map[String, Bool],
-) -> (String, Map[String, Int]) {
+) -> (String, Map[String, Int32]) {
   if typed_structs.is_empty() {
     return ("", Map([]))
   }
@@ -419,7 +417,10 @@ fn emit_win32_typed_structs(
       continue
     }
     let want = want_set.contains(sname) ||
-      (emit_all && (referenced.contains(sname) || explicit_sizes.contains(sname)))
+      (
+        emit_all &&
+        (referenced.contains(sname) || explicit_sizes.contains(sname))
+      )
     if !want {
       continue
     }
@@ -442,7 +443,7 @@ fn emit_win32_typed_structs(
   }
   let sorted_cands = sort_strings(candidates)
   // Fixpoint: keep structs whose field types are primitives or other emitted structs.
-  let emitted : Map[String, Int] = Map([])
+  let emitted : Map[String, Int32] = Map([])
   let mut changed = true
   while changed {
     changed = false
@@ -451,7 +452,9 @@ fn emit_win32_typed_structs(
         continue
       }
       let fields = by_struct.get(sname).unwrap_or([])
-      let ok = fields.iter().all(f => struct_scalar_codec(f.ty, emitted) is Some(_))
+      let ok = fields
+        .iter()
+        .all(f => struct_scalar_codec(f.ty, emitted) is Some(_))
       if ok {
         emitted.set(sname, ir.struct_sizes.get(sname).unwrap_or(0))
         changed = true
@@ -499,7 +502,9 @@ fn emit_win32_typed_structs(
         ),
       )
     }
-    sb.write_string("///|\n/// Typed Win32 struct `\{sname}` (\{sz} bytes, x64 layout).\n")
+    sb.write_string(
+      "///|\n/// Typed Win32 struct `\{sname}` (\{sz} bytes, x64 layout).\n",
+    )
     sb.write_string("pub(all) struct \{sname} {\n")
     for pair in codecs {
       let c = pair.1
@@ -559,7 +564,9 @@ fn emit_win32_typed_structs(
       }
     }
     sb.write_string("}\n\n")
-    sb.write_string("///|\npub fn \{sname}::to_bytes(self : \{sname}) -> Bytes {\n")
+    sb.write_string(
+      "///|\npub fn \{sname}::to_bytes(self : \{sname}) -> Bytes {\n",
+    )
     sb.write_string("  let buf = FixedArray::make(\{sz}, b'\\x00')\n")
     sb.write_string("  self.to_buf(buf)\n")
     sb.write_string("  Bytes::from_array(buf)\n}\n\n")
@@ -571,7 +578,12 @@ fn emit_win32_typed_structs(
 fn is_com_wide_str_in(p : ParamIr, nt : TypeIr) -> Bool {
   nt.kind == "ptr" &&
   (p.flags & PARAM_FLAG_OUT) == 0 &&
-  (nt.name == "PWSTR" || nt.name == "PCWSTR" || nt.name == "LPWSTR" || nt.name == "LPCWSTR")
+  (
+    nt.name == "PWSTR" ||
+    nt.name == "PCWSTR" ||
+    nt.name == "LPWSTR" ||
+    nt.name == "LPCWSTR"
+  )
 }
 
 ///|
@@ -579,8 +591,8 @@ fn com_checked_out_kind(
   p : ParamIr,
   nt : TypeIr,
   iface_names : Map[String, Bool],
-  emitted_structs : Map[String, Int],
-) -> (String, String, Int)? {
+  emitted_structs : Map[String, Int32],
+) -> (String, String, Int32)? {
   // Returns (mbt_out_ty, kind_tag, buf_size)
   if nt.kind != "ptr" ||
     (p.flags & PARAM_FLAG_OUT) == 0 ||
@@ -593,7 +605,9 @@ fn com_checked_out_kind(
   if p.nullable() &&
     inner.kind != "class" &&
     inner.kind != "valuetype" &&
-    !(inner.kind == "ptr" && inner.inner is Some(t2) && normalize_type(t2).kind == "void") {
+    !(inner.kind == "ptr" &&
+    inner.inner is Some(t2) &&
+    normalize_type(t2).kind == "void") {
     return None
   }
   match inner.kind {
@@ -639,9 +653,9 @@ fn emit_com_checked_method(
   m : ComMethodIr,
   raw_fn_name : String,
   seen_names : Map[String, Bool],
-  sizes : Map[String, Int],
+  sizes : Map[String, Int32],
   iface_names : Map[String, Bool],
-  emitted_structs : Map[String, Int],
+  emitted_structs : Map[String, Int32],
 ) -> String {
   let rt = normalize_type(m.ret)
   if rt.kind != "i4" || rt.name != "HRESULT" {
@@ -739,14 +753,18 @@ fn emit_com_checked_method(
         sig_params.push("\{arg}? : \{sn}")
         pre.push("let \{b} = \{arg}.map(v => v.to_bytes())")
         pre.push("defer @Win32Runtime.keep_alive_opt(\{b})")
-        call_args.push("match \{b} { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }")
+        call_args.push(
+          "match \{b} { Some(x) => @Win32Runtime.bytes_ptr(x); None => 0UL }",
+        )
       } else {
         sig_params.push("\{arg} : \{sn}")
         pre.push("let \{b} = \{arg}.to_bytes()")
         pre.push("defer @Win32Runtime.keep_alive(\{b})")
         call_args.push("@Win32Runtime.bytes_ptr(\{b})")
       }
-    } else if p.nullable() && (p.flags & PARAM_FLAG_OUT) != 0 && nt.kind == "ptr" {
+    } else if p.nullable() &&
+      (p.flags & PARAM_FLAG_OUT) != 0 &&
+      nt.kind == "ptr" {
       sig_params.push("\{arg}? : UInt64 = 0UL")
       call_args.push(arg)
     } else {
@@ -812,9 +830,9 @@ fn emit_com_checked_method(
 ///|
 fn com_impl_param_spec(
   ty0 : TypeIr,
-  idx : Int,
-  sizes : Map[String, Int],
-  emitted_structs : Map[String, Int],
+  idx : Int32,
+  sizes : Map[String, Int32],
+  emitted_structs : Map[String, Int32],
 ) -> (String, String, Bool)? {
   // Returns (mbt_param_ty, decode_from_args_expr, is_fp)
   let ty = normalize_type(ty0)
@@ -828,10 +846,12 @@ fn com_impl_param_spec(
         Some(("Int32", "args[\{idx}].to_uint().reinterpret_as_int()", false))
       }
     "u4" => Some(("UInt32", "args[\{idx}].to_uint()", false))
-    "i2" => Some(("Int16", "Int16::from_int(args[\{idx}].to_uint().to_int())", false))
+    "i2" =>
+      Some(("Int16", "Int16::from_int(args[\{idx}].to_uint().to_int())", false))
     "u2" => Some(("UInt16", "args[\{idx}].to_uint().to_uint16()", false))
     "u1" => Some(("Byte", "args[\{idx}].to_byte()", false))
-    "i1" => Some(("Int32", "args[\{idx}].to_uint().reinterpret_as_int()", false))
+    "i1" =>
+      Some(("Int32", "args[\{idx}].to_uint().reinterpret_as_int()", false))
     "bool" => Some(("Bool", "((args[\{idx}] & 0xFFUL) != 0UL)", false))
     "i8" => Some(("Int64", "args[\{idx}].reinterpret_as_int64()", false))
     "u8" | "usize" | "ptr" | "class" | "fnptr" =>
@@ -890,7 +910,7 @@ fn collect_iface_chain_iids(
 fn emit_win32_com_implement(
   ir : UnitIr,
   implement : Array[String],
-  emitted_structs : Map[String, Int],
+  emitted_structs : Map[String, Int32],
 ) -> String {
   if implement.is_empty() || ir.interfaces.is_empty() {
     return ""
@@ -909,7 +929,7 @@ fn emit_win32_com_implement(
       continue
     }
     let impl_name = "\{iface.name}Impl"
-    let slots : Array[(String, Array[String], Array[String], Int)] = []
+    let slots : Array[(String, Array[String], Array[String], Int32)] = []
     let seen_mnames : Map[String, Bool] = Map([])
     // Collect vtable slots >= 3 in exact slot order.
     let methods_sorted = iface.methods.copy()
@@ -984,11 +1004,7 @@ fn emit_win32_com_implement(
     sb.write_string("pub fn \{impl_name}::default() -> \{impl_name} {\n  {\n")
     for entry in slots {
       let (mname, ptys, _, fp_mask) = entry
-      let wilds = if fp_mask >= 0 {
-        ptys.map(_ => "_").join(", ")
-      } else {
-        "_"
-      }
+      let wilds = if fp_mask >= 0 { ptys.map(_ => "_").join(", ") } else { "_" }
       if wilds.is_empty() {
         sb.write_string(
           "    \{mname}: () => @Win32Runtime.raise_hresult(@Win32Runtime.E_NOTIMPL),\n",

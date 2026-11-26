@@ -69,7 +69,12 @@ test "Dwrite Wave 21 TextMeasureBatch encoding and C mock COM replay" {
 
   // Truncated request buffer is rejected with E_INVALIDARG (0x80070057).
   let bad = Bytes::make(8, b'\x01')
-  let bad_rc = win32_dwrite_batch_self_test_ffi(bad, bad.length(), out, out.length())
+  let bad_rc = win32_dwrite_batch_self_test_ffi(
+    bad,
+    bad.length(),
+    out,
+    out.length(),
+  )
   assert_eq(bad_rc, 0x80070057U.reinterpret_as_int())
 
   batch.clear()
@@ -89,7 +94,12 @@ test "Dwrite Wave 22 parallel ThreadPool batch shaper parity & error handling" {
       _ => long_300 // >= 256 code units (dyn_wstr malloc path)
     }
     let max_w : Float = if i % 5 == 0 { 100.0 } else { 500.0 }
-    batch.push_raw(0xABCDUL + i.to_uint64(), text, max_width=max_w, max_height=300.0)
+    batch.push_raw(
+      0xABCDUL + i.to_uint64(),
+      text,
+      max_width=max_w,
+      max_height=300.0,
+    )
   }
   assert_eq(batch.length(), 64)
   let req = batch.to_bytes()

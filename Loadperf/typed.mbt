@@ -2,22 +2,8 @@
 /// Typed helpers over Loadperf sys bindings.
 /// DWORD status (`0` = success); wide paths via `wide_cstr_ptr`.
 
-
-
-
-
-
-
-///| Deepen additions
-
-
-
-
-
-
-
-
-
+///|
+/// Deepen additions
 #cfg(platform="windows")
 #deprecated("use `install_perf_dll`")
 pub fn install_perf_dll_a_raw(
@@ -39,6 +25,7 @@ pub fn install_perf_dll_a_raw(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `install_perf_dll`")
 pub fn install_perf_dll_a_raw(
@@ -52,6 +39,7 @@ pub fn install_perf_dll_a_raw(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `load_perf_counter_text_strings`")
 pub fn load_perf_counter_text_strings_a_raw(
@@ -61,7 +49,11 @@ pub fn load_perf_counter_text_strings_a_raw(
   defer @Win32Runtime.keep_alive(command_line_z)
   let st = load_perf_counter_text_strings_a(
     @Win32Runtime.cstr_ptr(command_line_z),
-    if quiet { 1 } else { 0 },
+    if quiet {
+      1
+    } else {
+      0
+    },
   )
   if st == 0U {
     Ok(())
@@ -70,6 +62,7 @@ pub fn load_perf_counter_text_strings_a_raw(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `load_perf_counter_text_strings`")
 pub fn load_perf_counter_text_strings_a_raw(
@@ -81,6 +74,7 @@ pub fn load_perf_counter_text_strings_a_raw(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `unload_perf_counter_text_strings`")
 pub fn unload_perf_counter_text_strings_a_raw(
@@ -90,7 +84,11 @@ pub fn unload_perf_counter_text_strings_a_raw(
   defer @Win32Runtime.keep_alive(command_line_z)
   let st = unload_perf_counter_text_strings_a(
     @Win32Runtime.cstr_ptr(command_line_z),
-    if quiet { 1 } else { 0 },
+    if quiet {
+      1
+    } else {
+      0
+    },
   )
   if st == 0U {
     Ok(())
@@ -99,6 +97,7 @@ pub fn unload_perf_counter_text_strings_a_raw(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `unload_perf_counter_text_strings`")
 pub fn unload_perf_counter_text_strings_a_raw(
@@ -110,6 +109,7 @@ pub fn unload_perf_counter_text_strings_a_raw(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `update_perf_name_files`")
 pub fn update_perf_name_files_a_raw(
@@ -134,6 +134,7 @@ pub fn update_perf_name_files_a_raw(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `update_perf_name_files`")
 pub fn update_perf_name_files_a_raw(
@@ -149,6 +150,7 @@ pub fn update_perf_name_files_a_raw(
   Ok(())
 }
 
+///|
 #cfg(platform="windows")
 #deprecated("use `set_service_as_trusted`")
 pub fn set_service_as_trusted_a_raw(
@@ -168,6 +170,7 @@ pub fn set_service_as_trusted_a_raw(
   }
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `set_service_as_trusted`")
 pub fn set_service_as_trusted_a_raw(

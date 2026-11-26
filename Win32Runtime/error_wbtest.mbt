@@ -2,13 +2,13 @@
 test "hresult macros and Win32Failure checks" {
   assert_true(!hresult_failed(0))
   assert_true(!hresult_failed(1))
-  let e_fail = (0x80004005U).reinterpret_as_int()
+  let e_fail = 0x80004005U.reinterpret_as_int()
   assert_true(hresult_failed(e_fail))
   assert_eq(hresult_facility(e_fail), 0)
   assert_eq(hresult_code(e_fail), 0x4005)
   // HRESULT_FROM_WIN32(ERROR_ACCESS_DENIED = 5) == 0x80070005
   let hr5 = hresult_from_win32(5U)
-  assert_eq(hr5, (0x80070005U).reinterpret_as_int())
+  assert_eq(hr5, 0x80070005U.reinterpret_as_int())
   assert_eq(hresult_facility(hr5), 7)
   assert_eq(hresult_code(hr5), 5)
   assert_eq(hresult_from_win32(0U), 0)
@@ -23,7 +23,7 @@ test "check_hresult and check_win32_bool raise Win32Failure" {
     _ => false
   }
   assert_true(ok)
-  let e_fail = (0x80004005U).reinterpret_as_int()
+  let e_fail = 0x80004005U.reinterpret_as_int()
   let got_hr = try {
     check_hresult(e_fail)
     0
@@ -54,11 +54,16 @@ test "check_hresult and check_win32_bool raise Win32Failure" {
 
 ///|
 test "raise_hresult / raise_win32_error raise the matching variant" {
-  let r1 : Result[Int, Win32Failure] = try Ok(raise_hresult(-2147467259)) catch { e => Err(e) } // E_FAIL
+  let r1 : Result[Int32, Win32Failure] = Ok(raise_hresult(-2147467259)) catch {
+    e => Err(e)
+  } // E_FAIL
   assert_eq(r1, Err(HResultError(-2147467259)))
-  let r2 : Result[String, Win32Failure] = try Ok(raise_win32_error(5U)) catch { e => Err(e) }
+  let r2 : Result[String, Win32Failure] = Ok(raise_win32_error(5U)) catch {
+    e => Err(e)
+  }
   assert_eq(r2, Err(Win32ErrorCode(5U)))
 }
+
 ///|
 test "Win32Failure Show / code / message and Result bridges" {
   let denied : Win32Failure = Win32ErrorCode(5U)
@@ -81,7 +86,7 @@ test "Win32Failure Show / code / message and Result bridges" {
   assert_eq(caught, -2147467259)
   assert_eq(unwrap_or_raise(Ok(9)), 9)
   let err_caught = try {
-    let _ : Int = unwrap_or_raise(Err(5U))
+    let _ : Int32 = unwrap_or_raise(Err(5U))
     0U
   } catch {
     Win32ErrorCode(code) => code
@@ -102,21 +107,21 @@ test "Win32Failure domain, is_unavailable, is_timeout, is_cancelled (W1)" {
   assert_eq(not_impl.domain(), "win32")
   assert_true(not_impl.is_unavailable())
   assert_true(Win32ErrorCode(127U).is_unavailable())
-  assert_true(HResultError((0x80004001U).reinterpret_as_int()).is_unavailable())
-  assert_true(HResultError((0x80070078U).reinterpret_as_int()).is_unavailable())
-  assert_true(HResultError((0x8007007FU).reinterpret_as_int()).is_unavailable())
+  assert_true(HResultError(0x80004001U.reinterpret_as_int()).is_unavailable())
+  assert_true(HResultError(0x80070078U.reinterpret_as_int()).is_unavailable())
+  assert_true(HResultError(0x8007007FU.reinterpret_as_int()).is_unavailable())
 
   assert_eq(HResultError(E_ASYNC_TIMEOUT).domain(), "hresult")
   assert_true(Win32ErrorCode(258U).is_timeout())
   assert_true(Win32ErrorCode(1460U).is_timeout())
   assert_true(Win32ErrorCode(12002U).is_timeout())
   assert_true(HResultError(E_ASYNC_TIMEOUT).is_timeout())
-  assert_true(HResultError((0x8001011FU).reinterpret_as_int()).is_timeout())
+  assert_true(HResultError(0x8001011FU.reinterpret_as_int()).is_timeout())
   assert_true(!Win32ErrorCode(5U).is_timeout())
 
   assert_true(Win32ErrorCode(1223U).is_cancelled())
   assert_true(Win32ErrorCode(995U).is_cancelled())
   assert_true(HResultError(E_ASYNC_CANCELED).is_cancelled())
-  assert_true(HResultError((0x80004004U).reinterpret_as_int()).is_cancelled())
+  assert_true(HResultError(0x80004004U.reinterpret_as_int()).is_cancelled())
   assert_true(!Win32ErrorCode(5U).is_cancelled())
 }

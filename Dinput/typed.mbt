@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Dinput sys bindings.
 /// `DirectInput8Create` → HRESULT → `result_from_hresult`.
-
 #cfg(platform="windows")
 pub fn create8(
   hinst : UInt64,
@@ -15,6 +14,7 @@ pub fn create8(
   )
 }
 
+///|
 #cfg(not(platform="windows"))
 pub fn create8(
   hinst : UInt64,

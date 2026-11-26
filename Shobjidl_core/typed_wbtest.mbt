@@ -14,8 +14,8 @@ test "Shobjidl_core Wave 19 cancel HRESULT and filter spec helpers" {
   }
   assert_true(empty_types_failed)
 
-  let captured_count : Ref[UInt32] = { val: 0U }
-  let captured_ptr : Ref[UInt64] = { val: 0UL }
+  let captured_count : Ref[UInt32] = { val: 0U, }
+  let captured_ptr : Ref[UInt64] = { val: 0UL, }
   file_dialog_put_file_types(
     fn(c, p) {
       captured_count.val = c

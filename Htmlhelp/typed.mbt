@@ -1,7 +1,6 @@
 ///|
 /// Typed helpers over Htmlhelp sys bindings.
 /// `HtmlHelpW` returns an HWND; wide file via `wide_cstr_ptr`.
-
 #cfg(platform="windows")
 #deprecated("use `html_help`")
 pub fn help_w(
@@ -11,9 +10,15 @@ pub fn help_w(
   dw_data : UInt64,
 ) -> UInt64 {
   defer @Win32Runtime.keep_alive(file_w_z)
-  html_help_w(hwnd_caller, @Win32Runtime.wide_cstr_ptr(file_w_z), u_command, dw_data)
+  html_help_w(
+    hwnd_caller,
+    @Win32Runtime.wide_cstr_ptr(file_w_z),
+    u_command,
+    dw_data,
+  )
 }
 
+///|
 #cfg(not(platform="windows"))
 #deprecated("use `html_help`")
 pub fn help_w(
