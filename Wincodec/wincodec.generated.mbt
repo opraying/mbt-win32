@@ -1,1 +1,0 @@
-../generated/Wincodec/wincodec.generated.mbt

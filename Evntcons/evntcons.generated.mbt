@@ -1,1 +1,0 @@
-../generated/Evntcons/evntcons.generated.mbt

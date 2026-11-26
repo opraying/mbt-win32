@@ -1,1 +1,0 @@
-../generated/Sqlucode/sqlucode.generated.mbt

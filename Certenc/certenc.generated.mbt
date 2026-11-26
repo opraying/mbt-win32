@@ -1,1 +1,0 @@
-../generated/Certenc/certenc.generated.mbt

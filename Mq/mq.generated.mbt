@@ -1,1 +1,0 @@
-../generated/Mq/mq.generated.mbt

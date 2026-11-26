@@ -1,1 +1,0 @@
-../generated/Ksmedia/ksmedia.generated.mbt

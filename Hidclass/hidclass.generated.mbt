@@ -1,1 +1,0 @@
-../generated/Hidclass/hidclass.generated.mbt

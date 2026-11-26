@@ -1,1 +1,0 @@
-../generated/Intshcut/intshcut.generated.mbt

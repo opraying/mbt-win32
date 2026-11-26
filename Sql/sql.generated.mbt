@@ -1,1 +1,0 @@
-../generated/Sql/sql.generated.mbt

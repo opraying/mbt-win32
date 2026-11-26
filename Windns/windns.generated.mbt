@@ -1,1 +1,0 @@
-../generated/Windns/windns.generated.mbt

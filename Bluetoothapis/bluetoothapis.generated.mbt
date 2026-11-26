@@ -1,1 +1,0 @@
-../generated/Bluetoothapis/bluetoothapis.generated.mbt

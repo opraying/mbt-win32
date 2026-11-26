@@ -1,1 +1,0 @@
-../generated/Sherrors/sherrors.generated.mbt

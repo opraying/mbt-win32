@@ -1,1 +1,0 @@
-../generated/Dsgetdc/dsgetdc.generated.mbt

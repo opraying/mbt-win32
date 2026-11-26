@@ -1,1 +1,0 @@
-../generated/Minwindef/minwindef.generated.mbt

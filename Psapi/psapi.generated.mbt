@@ -1,1 +1,0 @@
-../generated/Psapi/psapi.generated.mbt

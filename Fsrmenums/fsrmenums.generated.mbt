@@ -1,1 +1,0 @@
-../generated/Fsrmenums/fsrmenums.generated.mbt

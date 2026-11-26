@@ -1,1 +1,0 @@
-../generated/Gdiplusenums/gdiplusenums.generated.mbt

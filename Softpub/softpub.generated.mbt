@@ -1,1 +1,0 @@
-../generated/Softpub/softpub.generated.mbt

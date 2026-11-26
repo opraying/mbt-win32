@@ -1,1 +1,0 @@
-../generated/Magnification/magnification.generated.mbt

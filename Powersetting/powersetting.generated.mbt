@@ -1,1 +1,0 @@
-../generated/Powersetting/powersetting.generated.mbt

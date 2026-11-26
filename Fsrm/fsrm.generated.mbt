@@ -1,1 +1,0 @@
-../generated/Fsrm/fsrm.generated.mbt

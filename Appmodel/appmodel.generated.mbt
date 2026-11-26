@@ -1,1 +1,0 @@
-../generated/Appmodel/appmodel.generated.mbt

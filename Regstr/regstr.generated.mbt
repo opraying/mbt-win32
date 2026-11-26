@@ -1,1 +1,0 @@
-../generated/Regstr/regstr.generated.mbt

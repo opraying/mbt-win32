@@ -1,1 +1,0 @@
-../generated/Xmllite/xmllite.generated.mbt

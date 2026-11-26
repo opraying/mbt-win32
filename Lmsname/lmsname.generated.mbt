@@ -1,1 +1,0 @@
-../generated/Lmsname/lmsname.generated.mbt

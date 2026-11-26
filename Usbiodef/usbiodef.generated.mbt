@@ -1,1 +1,0 @@
-../generated/Usbiodef/usbiodef.generated.mbt

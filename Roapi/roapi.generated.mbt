@@ -1,1 +1,0 @@
-../generated/Roapi/roapi.generated.mbt

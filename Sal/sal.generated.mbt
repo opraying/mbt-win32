@@ -1,1 +1,0 @@
-../generated/Sal/sal.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Shellscalingapi/shellscalingapi.generated.mbt

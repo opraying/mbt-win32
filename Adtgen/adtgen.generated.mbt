@@ -1,1 +1,0 @@
-../generated/Adtgen/adtgen.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Shcore/shcore.generated.mbt

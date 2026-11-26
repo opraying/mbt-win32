@@ -1,1 +1,0 @@
-../generated/Mmreg/mmreg.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Shldisp/shldisp.generated.mbt

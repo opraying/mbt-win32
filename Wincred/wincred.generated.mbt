@@ -1,1 +1,0 @@
-../generated/Wincred/wincred.generated.mbt

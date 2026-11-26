@@ -1,1 +1,0 @@
-../generated/Ipmib/ipmib.generated.mbt

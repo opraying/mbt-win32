@@ -1,1 +1,0 @@
-../generated/Reason/reason.generated.mbt

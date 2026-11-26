@@ -1,1 +1,0 @@
-../generated/Mswsock/mswsock.generated.mbt

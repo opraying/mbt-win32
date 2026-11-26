@@ -1,1 +1,0 @@
-../generated/Lmmsg/lmmsg.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Sti/sti.generated.mbt

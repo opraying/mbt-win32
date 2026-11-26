@@ -1,1 +1,0 @@
-../generated/Gameux/gameux.generated.mbt

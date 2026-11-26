@@ -1,1 +1,0 @@
-../generated/Profinfo/profinfo.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Shlobj_core/shlobj_core.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Profileapi/profileapi.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Ioapiset/ioapiset.generated.mbt

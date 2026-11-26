@@ -1,1 +1,0 @@
-../generated/Gdiplusimaging/gdiplusimaging.generated.mbt

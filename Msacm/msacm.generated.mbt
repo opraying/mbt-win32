@@ -1,1 +1,0 @@
-../generated/Msacm/msacm.generated.mbt

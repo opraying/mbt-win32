@@ -1,1 +1,0 @@
-../generated/Propvarutil/propvarutil.generated.mbt

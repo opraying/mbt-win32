@@ -1,1 +1,0 @@
-../generated/Snmp/snmp.generated.mbt

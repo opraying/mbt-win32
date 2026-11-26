@@ -1,1 +1,0 @@
-../generated/Pciprop/pciprop.generated.mbt

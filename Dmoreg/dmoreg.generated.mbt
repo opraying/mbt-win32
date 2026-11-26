@@ -1,1 +1,0 @@
-../generated/Dmoreg/dmoreg.generated.mbt

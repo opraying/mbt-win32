@@ -1,1 +1,0 @@
-../generated/Batclass/batclass.generated.mbt

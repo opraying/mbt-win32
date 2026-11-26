@@ -1,1 +1,0 @@
-../generated/Minwinbase/minwinbase.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Schannel/schannel.generated.mbt

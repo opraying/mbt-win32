@@ -1,1 +1,0 @@
-../generated/Patchapi/patchapi.generated.mbt

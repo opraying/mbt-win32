@@ -1,1 +1,0 @@
-../generated/Realtimeapiset/realtimeapiset.generated.mbt

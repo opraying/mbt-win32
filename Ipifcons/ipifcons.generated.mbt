@@ -1,1 +1,0 @@
-../generated/Ipifcons/ipifcons.generated.mbt

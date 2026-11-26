@@ -1,1 +1,0 @@
-../generated/Uiautomation/uiautomation.generated.mbt

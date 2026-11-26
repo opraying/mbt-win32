@@ -1,1 +1,0 @@
-../generated/Amvideo/amvideo.generated.mbt

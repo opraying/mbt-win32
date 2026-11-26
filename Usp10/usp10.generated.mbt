@@ -1,1 +1,0 @@
-../generated/Usp10/usp10.generated.mbt

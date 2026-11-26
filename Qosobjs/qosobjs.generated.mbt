@@ -1,1 +1,0 @@
-../generated/Qosobjs/qosobjs.generated.mbt

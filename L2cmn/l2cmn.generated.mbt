@@ -1,1 +1,0 @@
-../generated/L2cmn/l2cmn.generated.mbt

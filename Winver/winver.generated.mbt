@@ -1,1 +1,0 @@
-../generated/Winver/winver.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Inaddr/inaddr.generated.mbt

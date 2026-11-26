@@ -1,1 +1,0 @@
-../generated/Shared/shared.generated.mbt

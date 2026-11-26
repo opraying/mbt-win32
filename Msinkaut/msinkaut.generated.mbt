@@ -1,1 +1,0 @@
-../generated/Msinkaut/msinkaut.generated.mbt

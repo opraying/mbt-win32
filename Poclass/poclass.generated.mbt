@@ -1,1 +1,0 @@
-../generated/Poclass/poclass.generated.mbt

@@ -1,1 +1,0 @@
-../generated/MediaFoundation/mediafoundation.generated.mbt

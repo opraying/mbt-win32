@@ -1,1 +1,0 @@
-../generated/Ktmtypes/ktmtypes.generated.mbt

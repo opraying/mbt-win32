@@ -1,1 +1,0 @@
-../generated/Iads/iads.generated.mbt

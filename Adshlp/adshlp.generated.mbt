@@ -1,1 +1,0 @@
-../generated/Adshlp/adshlp.generated.mbt

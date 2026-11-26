@@ -1,1 +1,0 @@
-../generated/Gdiplusmetaheader/gdiplusmetaheader.generated.mbt

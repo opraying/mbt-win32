@@ -1,1 +1,0 @@
-../generated/Excpt/excpt.generated.mbt

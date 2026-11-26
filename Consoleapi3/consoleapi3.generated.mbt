@@ -1,1 +1,0 @@
-../generated/Consoleapi3/consoleapi3.generated.mbt

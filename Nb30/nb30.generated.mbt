@@ -1,1 +1,0 @@
-../generated/Nb30/nb30.generated.mbt

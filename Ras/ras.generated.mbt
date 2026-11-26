@@ -1,1 +1,0 @@
-../generated/Ras/ras.generated.mbt

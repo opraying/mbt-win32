@@ -1,1 +1,0 @@
-../generated/Prntvpt/prntvpt.generated.mbt

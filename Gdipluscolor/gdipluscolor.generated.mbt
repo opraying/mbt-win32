@@ -1,1 +1,0 @@
-../generated/Gdipluscolor/gdipluscolor.generated.mbt

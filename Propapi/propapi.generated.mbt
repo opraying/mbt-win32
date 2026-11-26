@@ -1,1 +1,0 @@
-../generated/Propapi/propapi.generated.mbt

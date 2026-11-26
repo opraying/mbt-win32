@@ -1,1 +1,0 @@
-../generated/Utilapiset/utilapiset.generated.mbt

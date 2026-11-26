@@ -1,1 +1,0 @@
-../generated/Dmort/dmort.generated.mbt

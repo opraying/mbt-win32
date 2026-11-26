@@ -1,1 +1,0 @@
-../generated/Msiquery/msiquery.generated.mbt

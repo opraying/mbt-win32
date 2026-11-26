@@ -1,1 +1,0 @@
-../generated/Devpropdef/devpropdef.generated.mbt

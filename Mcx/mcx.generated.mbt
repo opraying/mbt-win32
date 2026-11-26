@@ -1,1 +1,0 @@
-../generated/Mcx/mcx.generated.mbt

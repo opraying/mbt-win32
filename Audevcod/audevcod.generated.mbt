@@ -1,1 +1,0 @@
-../generated/Audevcod/audevcod.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Jobapi2/jobapi2.generated.mbt

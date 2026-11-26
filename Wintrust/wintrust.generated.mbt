@@ -1,1 +1,0 @@
-../generated/Wintrust/wintrust.generated.mbt

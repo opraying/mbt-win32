@@ -1,1 +1,0 @@
-../generated/Compressapi/compressapi.generated.mbt

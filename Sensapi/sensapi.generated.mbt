@@ -1,1 +1,0 @@
-../generated/Sensapi/sensapi.generated.mbt

@@ -1,1 +1,0 @@
-../generated/Winternl/winternl.generated.mbt

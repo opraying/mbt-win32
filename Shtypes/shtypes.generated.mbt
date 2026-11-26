@@ -1,1 +1,0 @@
-../generated/Shtypes/shtypes.generated.mbt

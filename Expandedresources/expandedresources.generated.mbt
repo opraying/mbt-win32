@@ -1,1 +1,0 @@
-../generated/Expandedresources/expandedresources.generated.mbt

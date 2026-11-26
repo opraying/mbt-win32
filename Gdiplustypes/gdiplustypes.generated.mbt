@@ -1,1 +1,0 @@
-../generated/Gdiplustypes/gdiplustypes.generated.mbt

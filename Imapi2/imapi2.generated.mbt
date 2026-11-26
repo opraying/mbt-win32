@@ -1,1 +1,0 @@
-../generated/Imapi2/imapi2.generated.mbt

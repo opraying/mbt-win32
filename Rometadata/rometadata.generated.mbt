@@ -1,1 +1,0 @@
-../generated/Rometadata/rometadata.generated.mbt

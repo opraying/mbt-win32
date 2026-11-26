@@ -1,1 +1,0 @@
-../generated/Certview/certview.generated.mbt

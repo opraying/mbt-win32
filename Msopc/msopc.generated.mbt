@@ -1,1 +1,0 @@
-../generated/Msopc/msopc.generated.mbt

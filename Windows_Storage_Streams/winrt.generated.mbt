@@ -1,1 +1,0 @@
-../generated/Windows_Storage_Streams/winrt.generated.mbt

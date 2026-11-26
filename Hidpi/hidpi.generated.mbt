@@ -1,1 +1,0 @@
-../generated/Hidpi/hidpi.generated.mbt

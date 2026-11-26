@@ -1,1 +1,0 @@
-../generated/Synchapi/synchapi.generated.mbt

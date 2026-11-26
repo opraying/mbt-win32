@@ -1,1 +1,0 @@
-../generated/Udpmib/udpmib.generated.mbt

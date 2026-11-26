@@ -1,1 +1,0 @@
-../generated/Http/http.generated.mbt

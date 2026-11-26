@@ -1,1 +1,0 @@
-../generated/Lmat/lmat.generated.mbt

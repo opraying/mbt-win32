@@ -1,1 +1,0 @@
-../generated/Windows_Foundation/winrt.generated.mbt

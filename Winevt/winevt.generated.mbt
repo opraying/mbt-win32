@@ -1,1 +1,0 @@
-../generated/Winevt/winevt.generated.mbt

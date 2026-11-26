@@ -1,1 +1,0 @@
-../generated/Dbgprop/dbgprop.generated.mbt

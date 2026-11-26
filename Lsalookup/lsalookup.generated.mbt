@@ -1,1 +1,0 @@
-../generated/Lsalookup/lsalookup.generated.mbt

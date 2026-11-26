@@ -1,1 +1,0 @@
-../generated/Ncryptprotect/ncryptprotect.generated.mbt

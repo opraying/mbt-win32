@@ -1,1 +1,0 @@
-../generated/Stringapiset/stringapiset.generated.mbt

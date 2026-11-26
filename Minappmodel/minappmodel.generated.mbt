@@ -1,1 +1,0 @@
-../generated/Minappmodel/minappmodel.generated.mbt

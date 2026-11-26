@@ -1,1 +1,0 @@
-../generated/Slpublic/slpublic.generated.mbt
