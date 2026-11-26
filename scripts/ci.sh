@@ -35,6 +35,9 @@ node ./scripts/check-c-extern-abi.mjs || fail=1
 echo "==> 6b. MoonBit overlay idiom & ratchet gate (scripts/check-mbt-idioms.mjs)"
 node ./scripts/check-mbt-idioms.mjs || fail=1
 
+echo "==> 6c. moonfmt (tracked MoonBit sources)"
+./scripts/check-fmt.sh || fail=1
+
 BASELINE_DIR="${API_BASELINE_DIR:-/Users/kee/Workspace/mbt-platforms/api-baselines/win32/0.1.0}"
 if [[ -d "${BASELINE_DIR}" ]]; then
   echo "==> 5b. API snapshot diff against ${BASELINE_DIR}"
