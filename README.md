@@ -32,6 +32,16 @@ fn smoke() -> Unit {
 
 The runtime is handles, COM initialization, and the lock around calls. Generated packages are one Win32 header or one WinRT namespace each. Typed wrappers in those packages are the functions an application should call.
 
+## Hand-written sources
+
+Most top-level Win32/WinRT namespace directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `win32`). Focus edits on the hand-written core and generator:
+
+- [Win32Runtime/](Win32Runtime/) — handles, COM, wide strings, callbacks, availability guards, and `Win32Failure`.
+- [Win32Tools/](Win32Tools/) — winmd metadata parser and MoonBit/C stub generator.
+- [Foundation/](Foundation/), [WinRT/](WinRT/), [Win32Async/](Win32Async/), [D3d12/](D3d12/), [WebView2/](WebView2/), and [Winsqlite/](Winsqlite/) — hand-written foundation, WinRT, async, graphics, WebView2, and SQLite packages.
+- Primary typed overlays (non-`*.generated.*` files): [Winuser/](Winuser/), [Audioclient/](Audioclient/), [Consoleapi/](Consoleapi/), [D2d1/](D2d1/), [Dwrite/](Dwrite/), [Shellapi/](Shellapi/).
+- [scripts/](scripts/) — build/Windows-remote/CI entry points ([`win32-build.sh`](scripts/win32-build.sh), [`prebuild.mjs`](scripts/prebuild.mjs), [`win-remote.sh`](scripts/win-remote.sh)).
+
 ## License
 
 Apache-2.0. Copyright the opraying contributors.
