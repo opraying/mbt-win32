@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/DirectComposition",
-  "dlls": ["dcomp.dll"],
-  "msvc_libs": ["dcomp.lib"]
-}

@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ncryptprotect",
-  "dlls": ["ncrypt.dll"],
-  "msvc_libs": ["ncrypt.lib"]
-}

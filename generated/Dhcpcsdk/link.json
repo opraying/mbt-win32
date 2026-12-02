@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Dhcpcsdk",
-  "dlls": ["dhcpcsvc.dll", "dhcpcsvc6.dll"],
-  "msvc_libs": ["dhcpcsvc.lib", "dhcpcsvc6.lib"]
-}

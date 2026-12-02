@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Patchapi",
-  "dlls": ["mspatcha.dll", "mspatchc.dll"],
-  "msvc_libs": ["mspatcha.lib", "mspatchc.lib"]
-}

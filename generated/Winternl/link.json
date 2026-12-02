@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Winternl",
-  "dlls": ["ntdll.dll"],
-  "msvc_libs": ["ntdll.lib"]
-}

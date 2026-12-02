@@ -18,8 +18,13 @@
 /examples/
 **/pkg.generated.mbti
 
-# Generated bindings & C stubs ship in the registry archive.
-!/generated/
-!/generated/**
+# Generated bindings & C stubs ship via dereferenced `<Pkg>/*.generated.*` symlinks.
+# Keep `generated/*/link.json` (used by `scripts/prebuild.mjs`) and drop the
+# duplicate `generated/*/*.generated.*` sources (must come AFTER `!**/*.generated.*`).
 !**/*.generated.mbt
 !**/*.generated.c
+!**/*.generated.h
+/generated/*/*.generated.mbt
+/generated/*/*.generated.c
+/generated/*/*.generated.h
+!/generated/*/link.json

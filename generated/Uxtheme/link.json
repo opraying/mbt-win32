@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Uxtheme",
-  "dlls": ["uxtheme.dll"],
-  "msvc_libs": ["uxtheme.lib"]
-}

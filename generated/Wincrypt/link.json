@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Wincrypt",
-  "dlls": ["crypt32.dll"],
-  "msvc_libs": ["crypt32.lib"]
-}

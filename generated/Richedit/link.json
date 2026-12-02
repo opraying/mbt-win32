@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Richedit",
-  "dlls": [],
-  "msvc_libs": ["user32.lib"]
-}

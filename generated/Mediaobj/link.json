@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Mediaobj",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

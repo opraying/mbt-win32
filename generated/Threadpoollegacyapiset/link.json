@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Threadpoollegacyapiset",
-  "dlls": ["kernel32.dll"],
-  "msvc_libs": ["kernel32.lib"]
-}

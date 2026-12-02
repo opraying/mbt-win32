@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Schannel",
-  "dlls": ["schannel.dll"],
-  "msvc_libs": ["schannel.lib"]
-}

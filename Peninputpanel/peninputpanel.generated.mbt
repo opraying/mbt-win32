@@ -1,0 +1,1 @@
+../generated/Peninputpanel/peninputpanel.generated.mbt

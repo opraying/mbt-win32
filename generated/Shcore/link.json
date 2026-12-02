@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Shcore",
-  "dlls": ["api-ms-win-shcore-stream-winrt-l1-1-0.dll"],
-  "msvc_libs": ["shcore.lib"]
-}

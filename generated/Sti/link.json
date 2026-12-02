@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Sti",
-  "dlls": ["sti.dll"],
-  "msvc_libs": ["sti.lib"]
-}

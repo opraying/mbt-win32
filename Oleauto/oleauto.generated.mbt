@@ -1,0 +1,1 @@
+../generated/Oleauto/oleauto.generated.mbt

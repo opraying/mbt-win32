@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Mmdeviceapi",
-  "dlls": ["ole32.dll"],
-  "msvc_libs": ["ole32.lib"]
-}

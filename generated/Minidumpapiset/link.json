@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Minidumpapiset",
-  "dlls": ["dbghelp.dll"],
-  "msvc_libs": ["dbghelp.lib"]
-}

@@ -18,9 +18,9 @@ scratchpad/**
 scripts/logs/
 
 # `pkg.generated.mbti` is tracked: `moon check` writes the public interface.
-# `*.generated.mbt` stays out of git. `moon package` uses `.moonignore` and
-# ships those bindings. link.json (Sys stubs) stays tracked.
-**/*.generated.mbt
+# Generated stubs & link.json live in the `generated/` git submodule
+# (`opraying/mbt-generated`, branch `win32`). Package-level `<Pkg>/*.generated.*`
+# are relative symlinks into `../generated/<Pkg>/...` and ARE tracked by git.
 
 # winmd + WIR IR / emit-stamp / deps cache (Win32Tools). Local only; see BUILD.md.
 /_cache/

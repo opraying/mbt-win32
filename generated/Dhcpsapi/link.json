@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Dhcpsapi",
-  "dlls": ["dhcpsapi.dll"],
-  "msvc_libs": ["dhcpsapi.lib"]
-}

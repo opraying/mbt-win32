@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Powerbase",
-  "dlls": ["powrprof.dll"],
-  "msvc_libs": ["powrprof.lib"]
-}

@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/XAudio2",
-  "dlls": ["xaudio2_8.dll"],
-  "msvc_libs": ["xaudio2_8.lib"]
-}

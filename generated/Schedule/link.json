@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Schedule",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

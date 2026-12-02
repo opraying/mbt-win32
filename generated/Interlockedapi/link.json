@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Interlockedapi",
-  "dlls": ["kernel32.dll", "ntdll.dll"],
-  "msvc_libs": ["kernel32.lib", "ntdll.lib"]
-}

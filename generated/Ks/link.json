@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ks",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

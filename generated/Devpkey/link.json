@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Devpkey",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

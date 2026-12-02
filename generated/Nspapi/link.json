@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Nspapi",
-  "dlls": ["mswsock.dll"],
-  "msvc_libs": ["mswsock.lib"]
-}

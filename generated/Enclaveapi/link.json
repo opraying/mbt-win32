@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Enclaveapi",
-  "dlls": ["api-ms-win-core-enclave-l1-1-1.dll", "kernel32.dll", "vertdll.dll"],
-  "msvc_libs": ["kernel32.lib", "vertdll.lib"]
-}

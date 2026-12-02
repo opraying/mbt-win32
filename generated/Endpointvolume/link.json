@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Endpointvolume",
-  "dlls": [],
-  "msvc_libs": ["ole32.lib"]
-}

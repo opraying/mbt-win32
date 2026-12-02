@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Iiscnfg",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

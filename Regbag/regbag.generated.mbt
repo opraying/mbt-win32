@@ -1,0 +1,1 @@
+../generated/Regbag/regbag.generated.mbt

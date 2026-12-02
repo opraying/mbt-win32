@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Oleauto",
-  "dlls": ["oleaut32.dll"],
-  "msvc_libs": ["oleaut32.lib"]
-}

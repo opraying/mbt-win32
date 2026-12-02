@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Qos2",
-  "dlls": ["qwave.dll"],
-  "msvc_libs": ["qwave.lib"]
-}

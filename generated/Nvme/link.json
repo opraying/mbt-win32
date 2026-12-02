@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Nvme",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

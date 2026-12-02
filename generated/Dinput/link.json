@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Dinput",
-  "dlls": ["dinput8.dll"],
-  "msvc_libs": ["dinput8.lib"]
-}

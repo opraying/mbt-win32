@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Mgmtapi",
-  "dlls": ["mgmtapi.dll", "snmpapi.dll"],
-  "msvc_libs": ["mgmtapi.lib", "snmpapi.lib"]
-}

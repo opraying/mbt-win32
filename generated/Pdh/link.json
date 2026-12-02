@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Pdh",
-  "dlls": ["pdh.dll"],
-  "msvc_libs": ["pdh.lib"]
-}

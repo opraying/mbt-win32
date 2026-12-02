@@ -1,0 +1,1 @@
+../generated/Lmstats/lmstats.generated.mbt

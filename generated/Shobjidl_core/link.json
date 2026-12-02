@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Shobjidl_core",
-  "dlls": ["shell32.dll"],
-  "msvc_libs": ["shell32.lib"]
-}

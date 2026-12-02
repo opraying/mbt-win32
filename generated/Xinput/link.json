@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Xinput",
-  "dlls": ["xinput1_4.dll"],
-  "msvc_libs": ["xinput.lib", "xinput1_4.lib"]
-}

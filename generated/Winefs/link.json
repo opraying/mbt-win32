@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Winefs",
-  "dlls": ["advapi32.dll"],
-  "msvc_libs": ["advapi32.lib"]
-}

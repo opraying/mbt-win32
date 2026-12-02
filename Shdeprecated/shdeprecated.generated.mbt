@@ -1,0 +1,1 @@
+../generated/Shdeprecated/shdeprecated.generated.mbt

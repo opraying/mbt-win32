@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Werapi",
-  "dlls": ["kernel32.dll", "wer.dll"],
-  "msvc_libs": ["kernel32.lib", "wer.lib"]
-}

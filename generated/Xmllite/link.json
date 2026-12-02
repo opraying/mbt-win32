@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Xmllite",
-  "dlls": ["xmllite.dll"],
-  "msvc_libs": ["xmllite.lib"]
-}

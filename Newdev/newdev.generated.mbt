@@ -1,0 +1,1 @@
+../generated/Newdev/newdev.generated.mbt

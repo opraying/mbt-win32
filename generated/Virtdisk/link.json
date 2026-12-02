@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Virtdisk",
-  "dlls": ["virtdisk.dll"],
-  "msvc_libs": ["virtdisk.lib"]
-}

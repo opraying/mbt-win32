@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Dispatcherqueue",
-  "dlls": [],
-  "msvc_libs": ["coremessaging.lib"]
-}

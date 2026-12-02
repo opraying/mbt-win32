@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ktmw32",
-  "dlls": ["ktmw32.dll"],
-  "msvc_libs": ["ktmw32.lib"]
-}

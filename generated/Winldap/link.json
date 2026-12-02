@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Winldap",
-  "dlls": ["wldap32.dll"],
-  "msvc_libs": ["wldap32.lib"]
-}

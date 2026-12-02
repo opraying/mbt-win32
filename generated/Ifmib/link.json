@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ifmib",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

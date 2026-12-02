@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Msdrm",
-  "dlls": ["msdrm.dll"],
-  "msvc_libs": ["msdrm.lib"]
-}

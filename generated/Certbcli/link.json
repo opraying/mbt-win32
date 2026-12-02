@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Certbcli",
-  "dlls": ["certadm.dll"],
-  "msvc_libs": ["certadm.lib"]
-}

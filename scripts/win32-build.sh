@@ -343,7 +343,7 @@ case "$CMD" in
       --exclude '/_build/' \
       --exclude '/_cache/' \
       --exclude '/_release/' \
-      --exclude '/.git/' \
+      --exclude '.git' \
       --exclude '/.direnv/' \
       --exclude '/.worktrees/' \
       --exclude '*.mbt' \

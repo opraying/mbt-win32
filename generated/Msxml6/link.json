@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Msxml6",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

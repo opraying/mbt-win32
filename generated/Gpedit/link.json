@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Gpedit",
-  "dlls": ["gpedit.dll", "userenv.dll"],
-  "msvc_libs": ["gpedit.lib", "userenv.lib"]
-}

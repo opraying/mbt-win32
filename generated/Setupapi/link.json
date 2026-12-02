@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Setupapi",
-  "dlls": ["setupapi.dll"],
-  "msvc_libs": ["setupapi.lib"]
-}

@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ddeml",
-  "dlls": ["user32.dll"],
-  "msvc_libs": ["user32.lib"]
-}

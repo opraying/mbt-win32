@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ntdsapi",
-  "dlls": ["ntdsapi.dll"],
-  "msvc_libs": ["ntdsapi.lib"]
-}

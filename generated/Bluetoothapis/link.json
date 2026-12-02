@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Bluetoothapis",
-  "dlls": ["bluetoothapis.dll", "bthprops.cpl"],
-  "msvc_libs": ["bthprops.lib"]
-}

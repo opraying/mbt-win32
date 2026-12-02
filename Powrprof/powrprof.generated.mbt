@@ -1,0 +1,1 @@
+../generated/Powrprof/powrprof.generated.mbt

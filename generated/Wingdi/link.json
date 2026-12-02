@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Wingdi",
-  "dlls": ["gdi32.dll"],
-  "msvc_libs": ["gdi32.lib"]
-}

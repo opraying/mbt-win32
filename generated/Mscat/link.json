@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Mscat",
-  "dlls": ["wintrust.dll"],
-  "msvc_libs": ["wintrust.lib"]
-}

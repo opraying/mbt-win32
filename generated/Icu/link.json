@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Icu",
-  "dlls": ["icuuc.dll"],
-  "msvc_libs": ["icuuc.lib"]
-}

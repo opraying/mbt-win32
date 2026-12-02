@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/MediaFoundation",
-  "dlls": ["mfplat.dll", "mfreadwrite.dll"],
-  "msvc_libs": ["mfplat.lib", "mfreadwrite.lib", "mfuuid.lib"]
-}

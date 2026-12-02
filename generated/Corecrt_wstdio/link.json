@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Corecrt_wstdio",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

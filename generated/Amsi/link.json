@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Amsi",
-  "dlls": ["amsi.dll"],
-  "msvc_libs": ["amsi.lib"]
-}

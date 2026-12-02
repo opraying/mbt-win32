@@ -1,0 +1,1 @@
+../generated/Lmalert/lmalert.generated.mbt

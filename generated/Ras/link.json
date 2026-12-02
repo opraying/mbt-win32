@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Ras",
-  "dlls": ["rasapi32.dll"],
-  "msvc_libs": ["rasapi32.lib"]
-}

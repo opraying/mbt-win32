@@ -1,0 +1,1 @@
+../generated/Winscard/winscard.generated.mbt

@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Fibersapi",
-  "dlls": ["kernel32.dll"],
-  "msvc_libs": ["kernel32.lib"]
-}

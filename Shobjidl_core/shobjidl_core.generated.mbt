@@ -1,0 +1,1 @@
+../generated/Shobjidl_core/shobjidl_core.generated.mbt

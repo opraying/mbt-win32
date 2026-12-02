@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Lmaccess",
-  "dlls": ["netapi32.dll"],
-  "msvc_libs": ["netapi32.lib"]
-}

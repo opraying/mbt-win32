@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Fltuserstructures",
-  "dlls": [],
-  "msvc_libs": ["kernel32.lib"]
-}

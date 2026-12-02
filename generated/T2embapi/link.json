@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/T2embapi",
-  "dlls": ["t2embed.dll"],
-  "msvc_libs": ["t2embed.lib"]
-}

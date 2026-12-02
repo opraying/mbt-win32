@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Txfw32",
-  "dlls": ["txfw32.dll"],
-  "msvc_libs": ["txfw32.lib"]
-}

@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Hlink",
-  "dlls": ["hlink.dll"],
-  "msvc_libs": ["hlink.lib"]
-}

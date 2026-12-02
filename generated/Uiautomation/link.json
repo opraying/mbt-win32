@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Uiautomation",
-  "dlls": ["uiautomationcore.dll"],
-  "msvc_libs": ["uiautomationcore.lib"]
-}

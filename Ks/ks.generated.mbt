@@ -1,0 +1,1 @@
+../generated/Ks/ks.generated.mbt

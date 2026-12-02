@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Commctrl",
-  "dlls": ["comctl32.dll"],
-  "msvc_libs": ["comctl32.lib"]
-}

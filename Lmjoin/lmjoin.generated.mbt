@@ -1,0 +1,1 @@
+../generated/Lmjoin/lmjoin.generated.mbt

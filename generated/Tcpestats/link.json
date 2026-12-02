@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Tcpestats",
-  "dlls": [],
-  "msvc_libs": ["iphlpapi.lib"]
-}

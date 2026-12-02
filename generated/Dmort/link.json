@@ -1,5 +1,0 @@
-{
-  "package": "opraying/win32/Dmort",
-  "dlls": ["msdmo.dll"],
-  "msvc_libs": ["msdmo.lib"]
-}

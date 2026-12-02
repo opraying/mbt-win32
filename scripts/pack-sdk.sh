@@ -86,6 +86,7 @@ for pkg_file in */moon.pkg; do
   COPY_LIST+=("${pkg}")
 done
 cp -a "${COPY_LIST[@]}" "${STAGE}/"
+rm -rf "${STAGE}/generated/.git" 2>/dev/null || true
 
 if [[ "${DEREFERENCE}" -eq 1 ]]; then
   if command -v pigz >/dev/null 2>&1; then
