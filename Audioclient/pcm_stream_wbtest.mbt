@@ -9,6 +9,7 @@ test "Audioclient Wave 21 PcmOutputStream mock lifecycle, ring wrap, and clock" 
   assert_eq(live_pcm_streams(), before + 1L)
   assert_eq(stream.sample_rate(), 48000U)
   assert_eq(stream.channels(), 2U)
+  assert_eq(stream.ring_frames(), 8U)
   assert_true(stream.is_mock())
   assert_eq(stream.state(), Created)
 
@@ -166,4 +167,17 @@ test "Audioclient decode_audio_bytes WAV PCM16 and invalid bytes error" {
     _ => true
   }
   assert_true(failed)
+
+  // Crafted WAV with 0xFFFFFFFF chunk_size must not overflow or hang
+  let bad_wav = Bytes::from_array([
+    b'R', b'I', b'F', b'F', 20, 0, 0, 0, b'W', b'A', b'V', b'E', b'J', b'U', b'N',
+    b'K', 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0,
+  ])
+  let failed2 = try {
+    ignore(decode_audio_bytes(bad_wav[:]))
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(failed2)
 }

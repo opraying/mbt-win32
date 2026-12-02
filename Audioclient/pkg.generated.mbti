@@ -379,6 +379,7 @@ pub fn PcmOutputStream::push_f32_bytes(Self, Bytes) -> Int32 raise @Win32Runtime
 pub fn PcmOutputStream::push_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::queued_frames(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::resume_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PcmOutputStream::ring_frames(Self) -> UInt32
 pub fn PcmOutputStream::sample_rate(Self) -> UInt32
 pub fn PcmOutputStream::start(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn PcmOutputStream::state(Self) -> PcmStreamState

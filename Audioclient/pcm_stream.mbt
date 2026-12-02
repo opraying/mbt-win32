@@ -85,6 +85,10 @@ pub fn AudioFrameClock::output_latency_sec(self : AudioFrameClock) -> Double {
 type PcmStreamHandle
 
 ///|
+#external
+priv type NullablePcmStreamHandle
+
+///|
 #cfg(platform="windows")
 #borrow(out_hr_4b)
 extern "C" fn win32_pcm_open_ffi(
@@ -93,18 +97,28 @@ extern "C" fn win32_pcm_open_ffi(
   buffer_ms : UInt32,
   ring_frames : UInt32,
   out_hr_4b : FixedArray[Byte],
-) -> PcmStreamHandle = "win32_pcm_open"
+) -> NullablePcmStreamHandle = "win32_pcm_open"
 
 ///|
 extern "C" fn win32_pcm_open_mock_ffi(
   sample_rate : UInt32,
   channels : UInt32,
   ring_frames : UInt32,
-) -> PcmStreamHandle = "win32_pcm_open_mock"
+) -> NullablePcmStreamHandle = "win32_pcm_open_mock"
 
 ///|
 #borrow(h)
-extern "C" fn win32_pcm_is_null_ffi(h : PcmStreamHandle) -> Bool = "win32_pcm_is_null"
+extern "C" fn win32_pcm_is_null_ffi(h : NullablePcmStreamHandle) -> Bool = "win32_pcm_is_null"
+
+///|
+#borrow(h)
+extern "C" fn win32_pcm_assume_stream_ffi(
+  h : NullablePcmStreamHandle,
+) -> PcmStreamHandle = "win32_pcm_assume_stream"
+
+///|
+#borrow(h)
+extern "C" fn win32_pcm_ring_frames_ffi(h : PcmStreamHandle) -> UInt32 = "win32_pcm_ring_frames"
 
 ///|
 #borrow(h, samples)
@@ -191,15 +205,17 @@ pub fn PcmOutputStream::open(
   ring_frames~ : UInt32 = 0U,
 ) -> PcmOutputStream raise @Win32Runtime.Win32Failure {
   let out_hr = FixedArray::make(4, b'\x00')
-  let handle = win32_pcm_open_ffi(
+  let raw = win32_pcm_open_ffi(
     sample_rate, channels, buffer_ms, ring_frames, out_hr,
   )
   let hr = @Win32Runtime.read_i32_le_fixed(out_hr, 0)
   @Win32Runtime.keep_alive_fixed(out_hr)
-  @Win32Runtime.check_hresult(hr)
-  if win32_pcm_is_null_ffi(handle) {
+  if win32_pcm_is_null_ffi(raw) {
+    @Win32Runtime.check_hresult(hr)
     @Win32Runtime.raise_hresult(e_pointer())
   }
+  let handle = win32_pcm_assume_stream_ffi(raw)
+  @Win32Runtime.check_hresult(hr)
   { handle, sample_rate, channels, is_mock: false, }
 }
 
@@ -231,11 +247,18 @@ pub fn PcmOutputStream::open_mock(
   if sample_rate == 0U || channels == 0U || channels > 8U || ring_frames == 0U {
     @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
   }
-  let handle = win32_pcm_open_mock_ffi(sample_rate, channels, ring_frames)
-  if win32_pcm_is_null_ffi(handle) {
+  let raw = win32_pcm_open_mock_ffi(sample_rate, channels, ring_frames)
+  if win32_pcm_is_null_ffi(raw) {
     @Win32Runtime.raise_hresult(0x8007000EU.reinterpret_as_int())
   }
+  let handle = win32_pcm_assume_stream_ffi(raw)
   { handle, sample_rate, channels, is_mock: true, }
+}
+
+///|
+/// Capacity (in frames) of the software PCM ring buffer.
+pub fn PcmOutputStream::ring_frames(self : PcmOutputStream) -> UInt32 {
+  win32_pcm_ring_frames_ffi(self.handle)
 }
 
 ///|
@@ -409,8 +432,9 @@ pub fn PcmOutputStream::drain_mock_f32_bytes(
     return Bytes::make(0, b'\x00')
   }
   let frame_bytes = self.channels.reinterpret_as_int() * 4
-  let buf = FixedArray::make(max_frames * frame_bytes, b'\x00')
-  let got = win32_pcm_drain_mock_bytes_ffi(self.handle, max_frames, buf)
+  let safe_max = if max_frames > 1048576 { 1048576 } else { max_frames }
+  let buf = FixedArray::make(safe_max * frame_bytes, b'\x00')
+  let got = win32_pcm_drain_mock_bytes_ffi(self.handle, safe_max, buf)
   if got <= 0 {
     @Win32Runtime.keep_alive_fixed(buf)
     return Bytes::make(0, b'\x00')
@@ -430,14 +454,14 @@ extern "C" fn win32_pcm_input_open_ffi(
   buffer_ms : UInt32,
   ring_frames : UInt32,
   out_hr_4b : FixedArray[Byte],
-) -> PcmStreamHandle = "win32_pcm_input_open"
+) -> NullablePcmStreamHandle = "win32_pcm_input_open"
 
 ///|
 extern "C" fn win32_pcm_input_open_mock_ffi(
   sample_rate : UInt32,
   channels : UInt32,
   ring_frames : UInt32,
-) -> PcmStreamHandle = "win32_pcm_input_open_mock"
+) -> NullablePcmStreamHandle = "win32_pcm_input_open_mock"
 
 ///|
 #borrow(h, samples)
@@ -484,15 +508,17 @@ pub fn PcmInputStream::open(
   ring_frames~ : UInt32 = 0U,
 ) -> PcmInputStream raise @Win32Runtime.Win32Failure {
   let out_hr = FixedArray::make(4, b'\x00')
-  let handle = win32_pcm_input_open_ffi(
+  let raw = win32_pcm_input_open_ffi(
     sample_rate, channels, buffer_ms, ring_frames, out_hr,
   )
   let hr = @Win32Runtime.read_i32_le_fixed(out_hr, 0)
   @Win32Runtime.keep_alive_fixed(out_hr)
-  @Win32Runtime.check_hresult(hr)
-  if win32_pcm_is_null_ffi(handle) {
+  if win32_pcm_is_null_ffi(raw) {
+    @Win32Runtime.check_hresult(hr)
     @Win32Runtime.raise_hresult(e_pointer())
   }
+  let handle = win32_pcm_assume_stream_ffi(raw)
+  @Win32Runtime.check_hresult(hr)
   { handle, sample_rate, channels, is_mock: false, }
 }
 
@@ -523,10 +549,11 @@ pub fn PcmInputStream::open_mock(
   if sample_rate == 0U || channels == 0U || channels > 8U || ring_frames == 0U {
     @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
   }
-  let handle = win32_pcm_input_open_mock_ffi(sample_rate, channels, ring_frames)
-  if win32_pcm_is_null_ffi(handle) {
+  let raw = win32_pcm_input_open_mock_ffi(sample_rate, channels, ring_frames)
+  if win32_pcm_is_null_ffi(raw) {
     @Win32Runtime.raise_hresult(0x8007000EU.reinterpret_as_int())
   }
+  let handle = win32_pcm_assume_stream_ffi(raw)
   { handle, sample_rate, channels, is_mock: true, }
 }
 

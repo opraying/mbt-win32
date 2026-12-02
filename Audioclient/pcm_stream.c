@@ -619,8 +619,15 @@ static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
     int32_t running = (s->state == PCM_STATE_RUNNING);
     pcm_unlock(s);
     if (running) {
-      ignore_unused_hr:
-      (void)wasapi_pump_period(s, client, render, clock_obj, dev_frames);
+      int32_t phr = wasapi_pump_period(s, client, render, clock_obj, dev_frames);
+      if (phr == (int32_t)0x88890004u /* AUDCLNT_E_DEVICE_INVALIDATED */ ||
+          phr == (int32_t)0x88890010u /* AUDCLNT_E_SERVICE_NOT_RUNNING */) {
+        pcm_lock(s);
+        s->state = PCM_STATE_SUSPENDED;
+        pcm_unlock(s);
+      } else if (phr < 0) {
+        Sleep(5u);
+      }
     }
   }
   goto cleanup;
@@ -688,6 +695,9 @@ static int32_t wasapi_capture_drain(pcm_stream_t *s, void *capture) {
         capture, &src_bytes, &num_frames, &flags, &dev_pos, &qpc_pos);
     if (hr < 0) {
       return hr;
+    }
+    if (hr == (int32_t)0x08890001u /* AUDCLNT_S_BUFFER_EMPTY */) {
+      break;
     }
     if (num_frames > 0u) {
       pcm_lock(s);
@@ -853,7 +863,15 @@ static DWORD WINAPI pcm_capture_thread_proc(LPVOID param) {
     int32_t running = (s->state == PCM_STATE_RUNNING);
     pcm_unlock(s);
     if (running) {
-      (void)wasapi_capture_drain(s, capture);
+      int32_t chr = wasapi_capture_drain(s, capture);
+      if (chr == (int32_t)0x88890004u /* AUDCLNT_E_DEVICE_INVALIDATED */ ||
+          chr == (int32_t)0x88890010u /* AUDCLNT_E_SERVICE_NOT_RUNNING */) {
+        pcm_lock(s);
+        s->state = PCM_STATE_SUSPENDED;
+        pcm_unlock(s);
+      } else if (chr < 0) {
+        Sleep(5u);
+      }
     }
   }
   goto cap_cleanup;
@@ -973,6 +991,7 @@ static pcm_stream_t *pcm_alloc_stream(
   if (s->ring == NULL) {
     s->closed = 1;
     s->state = PCM_STATE_CLOSED;
+    moonbit_decref(s);
     return NULL;
   }
   s->counted_live = 1;
@@ -1008,8 +1027,15 @@ MOONBIT_FFI_EXPORT void *win32_pcm_open(
   uint32_t eff_buf_ms = buffer_ms < 10u ? 10u : buffer_ms;
   uint32_t eff_ring = ring_frames;
   if (eff_ring == 0u) {
-    uint64_t calc = ((uint64_t)sample_rate * (uint64_t)(eff_buf_ms * 4u)) / 1000u;
-    eff_ring = calc < 2048u ? 2048u : (uint32_t)calc;
+    uint64_t calc = ((uint64_t)sample_rate * ((uint64_t)eff_buf_ms * 4ULL)) / 1000ULL;
+    if (calc < 2048ULL) {
+      calc = 2048ULL;
+    } else if (calc > 1048576ULL) {
+      calc = 1048576ULL;
+    }
+    eff_ring = (uint32_t)calc;
+  } else if (eff_ring > 1048576u) {
+    eff_ring = 1048576u;
   }
   pcm_stream_t *s = pcm_alloc_stream(
       sample_rate, channels, eff_buf_ms, eff_ring, 0);
@@ -1028,7 +1054,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_open(
   if (s->init_done_ev == NULL || s->stop_ev == NULL || s->ctrl_ev == NULL ||
       s->ctrl_done_ev == NULL || s->buffer_ev == NULL) {
     hr = (int32_t)0x8007000Eu;
-    pcm_stream_close_internal(s);
+    moonbit_decref(s);
     if (out_hr_4b != NULL) {
       memcpy(out_hr_4b, &hr, sizeof(hr));
     }
@@ -1037,7 +1063,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_open(
   s->thread = CreateThread(NULL, 0, pcm_render_thread_proc, s, 0, NULL);
   if (s->thread == NULL) {
     hr = (int32_t)0x8007000Eu;
-    pcm_stream_close_internal(s);
+    moonbit_decref(s);
     if (out_hr_4b != NULL) {
       memcpy(out_hr_4b, &hr, sizeof(hr));
     }
@@ -1051,7 +1077,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_open(
     memcpy(out_hr_4b, &hr, sizeof(hr));
   }
   if (hr < 0) {
-    pcm_stream_close_internal(s);
+    moonbit_decref(s);
     return NULL;
   }
   return s;
@@ -1293,6 +1319,18 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_is_null(void *obj) {
   return obj == NULL ? 1 : 0;
 }
 
+MOONBIT_FFI_EXPORT void *win32_pcm_assume_stream(void *obj) {
+  return obj;
+}
+
+MOONBIT_FFI_EXPORT uint32_t win32_pcm_ring_frames(void *obj) {
+  pcm_stream_t *s = (pcm_stream_t *)obj;
+  if (s == NULL) {
+    return 0u;
+  }
+  return s->ring_frames;
+}
+
 /* ============================================================================
  * PcmInputStream FFI (WASAPI eCapture + cross-platform mock)
  * ============================================================================ */
@@ -1326,8 +1364,15 @@ MOONBIT_FFI_EXPORT void *win32_pcm_input_open(
   uint32_t eff_buf_ms = buffer_ms < 10u ? 10u : buffer_ms;
   uint32_t eff_ring = ring_frames;
   if (eff_ring == 0u) {
-    uint64_t calc = ((uint64_t)sample_rate * (uint64_t)(eff_buf_ms * 4u)) / 1000u;
-    eff_ring = calc < 2048u ? 2048u : (uint32_t)calc;
+    uint64_t calc = ((uint64_t)sample_rate * ((uint64_t)eff_buf_ms * 4ULL)) / 1000ULL;
+    if (calc < 2048ULL) {
+      calc = 2048ULL;
+    } else if (calc > 1048576ULL) {
+      calc = 1048576ULL;
+    }
+    eff_ring = (uint32_t)calc;
+  } else if (eff_ring > 1048576u) {
+    eff_ring = 1048576u;
   }
   pcm_stream_t *s =
       pcm_alloc_stream(sample_rate, channels, eff_buf_ms, eff_ring, 0);
@@ -1347,7 +1392,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_input_open(
   if (s->init_done_ev == NULL || s->stop_ev == NULL || s->ctrl_ev == NULL ||
       s->ctrl_done_ev == NULL || s->buffer_ev == NULL) {
     hr = (int32_t)0x8007000Eu;
-    pcm_stream_close_internal(s);
+    moonbit_decref(s);
     if (out_hr_4b != NULL) {
       memcpy(out_hr_4b, &hr, sizeof(hr));
     }
@@ -1356,7 +1401,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_input_open(
   s->thread = CreateThread(NULL, 0, pcm_capture_thread_proc, s, 0, NULL);
   if (s->thread == NULL) {
     hr = (int32_t)0x8007000Eu;
-    pcm_stream_close_internal(s);
+    moonbit_decref(s);
     if (out_hr_4b != NULL) {
       memcpy(out_hr_4b, &hr, sizeof(hr));
     }
@@ -1370,7 +1415,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_input_open(
     memcpy(out_hr_4b, &hr, sizeof(hr));
   }
   if (hr < 0) {
-    pcm_stream_close_internal(s);
+    moonbit_decref(s);
     return NULL;
   }
   return s;
@@ -1466,11 +1511,11 @@ static int win32_try_decode_wav(
   const uint8_t *data_ptr = NULL;
   size_t data_len = 0;
   size_t pos = 12u;
-  while (pos + 8u <= len) {
+  while (pos <= len && len - pos >= 8u) {
     const uint8_t *cid = buf + pos;
     uint32_t csz = win32_rd_u32le(buf + pos + 4u);
     pos += 8u;
-    if (pos + csz > len) {
+    if ((size_t)csz > len - pos) {
       csz = (uint32_t)(len - pos);
     }
     if (memcmp(cid, "fmt ", 4) == 0 && csz >= 16u) {
@@ -1486,7 +1531,11 @@ static int win32_try_decode_wav(
       data_ptr = buf + pos;
       data_len = csz;
     }
-    pos += csz + (csz & 1u);
+    size_t step = (size_t)csz + (size_t)(csz & 1u);
+    if (step > len - pos) {
+      break;
+    }
+    pos += step;
   }
   if (!have_fmt || data_ptr == NULL || channels < 1u || channels > 32u ||
       sample_rate < 1000u || sample_rate > 384000u) {
@@ -1642,6 +1691,10 @@ MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
   if (data == NULL || offset < 0 || len <= 0) {
     return moonbit_make_float_array_raw(0);
   }
+  size_t total_len = (size_t)Moonbit_array_length(data);
+  if ((size_t)offset > total_len || (size_t)len > total_len - (size_t)offset) {
+    return moonbit_make_float_array_raw(0);
+  }
   const uint8_t *ptr = (const uint8_t *)data + (size_t)offset;
 
   float *wav_samples = NULL;
@@ -1760,9 +1813,31 @@ MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
     hr = ((mfsr_read_sample_fn)sr_vt[9])(
         reader, 0xFFFFFFFDu, 0, &sidx, &sflags, &ts, &sample);
     if (hr < 0) {
+      com_safe_release(&sample);
       break;
     }
-    if ((sflags & 2u) != 0u) {
+    if ((sflags & 1u /* MF_SOURCE_READERF_ERROR */) != 0u) {
+      com_safe_release(&sample);
+      hr = (int32_t)0x80004005u;
+      break;
+    }
+    if ((sflags & 0x10u /* MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED */) != 0u) {
+      void *new_mt = NULL;
+      if (((mfsr_get_mt_fn)sr_vt[6])(reader, 0xFFFFFFFDu, &new_mt) >= 0 &&
+          new_mt != NULL) {
+        void **nvt = *(void ***)new_mt;
+        uint32_t nr = 0u, nc = 0u;
+        (void)((mfa_get_u32_fn)nvt[7])(new_mt, &k_mf_mt_audio_samples_per_sec, &nr);
+        (void)((mfa_get_u32_fn)nvt[7])(new_mt, &k_mf_mt_audio_num_channels, &nc);
+        if (nr > 0u && nc > 0u) {
+          dec_rate = nr;
+          dec_ch = nc;
+        }
+        com_safe_release(&cur_mt);
+        cur_mt = new_mt;
+      }
+    }
+    if ((sflags & 2u /* MF_SOURCE_READERF_ENDOFSTREAM */) != 0u) {
       com_safe_release(&sample);
       break;
     }
@@ -1774,35 +1849,43 @@ MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
         uint8_t *bptr = NULL;
         uint32_t bmax = 0;
         uint32_t bcur = 0;
-        if (((mf_buf_lock_fn)buf_vt[3])(mbuf, &bptr, &bmax, &bcur) >= 0 &&
-            bptr != NULL && bcur > 0u) {
-          size_t nfloats = is_float ? (size_t)(bcur / 4u) : (size_t)(bcur / 2u);
-          if (nfloats > 0u) {
-            if (pcm_len + nfloats > pcm_cap) {
-              size_t next_cap = pcm_cap == 0u ? 16384u : pcm_cap * 2u;
-              while (next_cap < pcm_len + nfloats) {
-                next_cap *= 2u;
-              }
-              float *grown = (float *)realloc(pcm, next_cap * sizeof(float));
-              if (grown == NULL) {
+        if (((mf_buf_lock_fn)buf_vt[3])(mbuf, &bptr, &bmax, &bcur) >= 0) {
+          if (bptr != NULL && bcur > 0u) {
+            size_t nfloats = is_float ? (size_t)(bcur / 4u) : (size_t)(bcur / 2u);
+            if (nfloats > 0u) {
+              if (pcm_len + nfloats > (size_t)INT32_MAX) {
                 ((mf_buf_unlock_fn)buf_vt[4])(mbuf);
                 com_safe_release(&mbuf);
                 com_safe_release(&sample);
                 hr = (int32_t)0x8007000Eu;
                 break;
               }
-              pcm = grown;
-              pcm_cap = next_cap;
-            }
-            if (is_float) {
-              memcpy(pcm + pcm_len, bptr, nfloats * sizeof(float));
-            } else {
-              for (size_t i = 0; i < nfloats; i++) {
-                int16_t v = (int16_t)win32_rd_u16le(bptr + i * 2u);
-                pcm[pcm_len + i] = (float)v / 32768.0f;
+              if (pcm_len + nfloats > pcm_cap) {
+                size_t next_cap = pcm_cap == 0u ? 16384u : pcm_cap * 2u;
+                while (next_cap < pcm_len + nfloats) {
+                  next_cap *= 2u;
+                }
+                float *grown = (float *)realloc(pcm, next_cap * sizeof(float));
+                if (grown == NULL) {
+                  ((mf_buf_unlock_fn)buf_vt[4])(mbuf);
+                  com_safe_release(&mbuf);
+                  com_safe_release(&sample);
+                  hr = (int32_t)0x8007000Eu;
+                  break;
+                }
+                pcm = grown;
+                pcm_cap = next_cap;
               }
+              if (is_float) {
+                memcpy(pcm + pcm_len, bptr, nfloats * sizeof(float));
+              } else {
+                for (size_t i = 0; i < nfloats; i++) {
+                  int16_t v = (int16_t)win32_rd_u16le(bptr + i * 2u);
+                  pcm[pcm_len + i] = (float)v / 32768.0f;
+                }
+              }
+              pcm_len += nfloats;
             }
-            pcm_len += nfloats;
           }
           ((mf_buf_unlock_fn)buf_vt[4])(mbuf);
         }
