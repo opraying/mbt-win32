@@ -63,6 +63,8 @@ pub const WIN32_PACKAGE : String = "Audioclient"
 
 pub fn activate_audio_client(@Mmdeviceapi.IMMDevice) -> IAudioClient raise @Win32Runtime.Win32Failure
 
+pub fn decode_audio_bytes(BytesView) -> DecodedAudioPcm raise @Win32Runtime.Win32Failure
+
 pub fn iid_i_audio_capture_client() -> @Win32Runtime.Guid
 
 pub fn iid_i_audio_client() -> @Win32Runtime.Guid
@@ -132,6 +134,17 @@ pub struct CaptureStats {
   mut silent_frames : UInt64
   mut discontinuities : Int32
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DecodedAudioPcm {
+  sample_rate : UInt32
+  channels : UInt32
+  frames : UInt32
+  samples : FixedArray[Float]
+}
+pub fn DecodedAudioPcm::equal(Self, Self) -> Bool
+pub fn DecodedAudioPcm::not_equal(Self, Self) -> Bool
+pub fn DecodedAudioPcm::to_repr(Self) -> @debug.Repr
 
 pub struct IAudioCaptureClient(@Win32Runtime.ComPtr)
 pub fn IAudioCaptureClient::add_ref(Self) -> UInt32
@@ -330,6 +343,24 @@ pub struct MixFormat {
   raw : Bytes
 }
 pub fn MixFormat::from_bytes(Bytes) -> Self raise @Win32Runtime.Win32Failure
+
+pub struct PcmInputStream {
+  // private fields
+}
+pub fn PcmInputStream::available_read_frames(Self) -> UInt32
+pub fn PcmInputStream::channels(Self) -> UInt32
+pub fn PcmInputStream::clear_buffer(Self) -> Unit
+pub fn PcmInputStream::close(Self) -> Unit
+pub fn PcmInputStream::inject_mock_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PcmInputStream::is_mock(Self) -> Bool
+pub fn PcmInputStream::open(sample_rate? : UInt32, channels? : UInt32, buffer_ms? : UInt32, ring_frames? : UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn PcmInputStream::open_mock(sample_rate? : UInt32, channels? : UInt32, ring_frames? : UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn PcmInputStream::pull_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn PcmInputStream::resume_stream(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PcmInputStream::sample_rate(Self) -> UInt32
+pub fn PcmInputStream::start(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn PcmInputStream::state(Self) -> PcmStreamState
+pub fn PcmInputStream::suspend(Self) -> Unit raise @Win32Runtime.Win32Failure
 
 pub struct PcmOutputStream {
   // private fields

@@ -420,3 +420,297 @@ pub fn PcmOutputStream::drain_mock_f32_bytes(
   @Win32Runtime.keep_alive_fixed(buf)
   res
 }
+
+///|
+#cfg(platform="windows")
+#borrow(out_hr_4b)
+extern "C" fn win32_pcm_input_open_ffi(
+  sample_rate : UInt32,
+  channels : UInt32,
+  buffer_ms : UInt32,
+  ring_frames : UInt32,
+  out_hr_4b : FixedArray[Byte],
+) -> PcmStreamHandle = "win32_pcm_input_open"
+
+///|
+extern "C" fn win32_pcm_input_open_mock_ffi(
+  sample_rate : UInt32,
+  channels : UInt32,
+  ring_frames : UInt32,
+) -> PcmStreamHandle = "win32_pcm_input_open_mock"
+
+///|
+#borrow(h, samples)
+extern "C" fn win32_pcm_input_inject_mock_f32_ffi(
+  h : PcmStreamHandle,
+  samples : FixedArray[Float],
+  frame_offset : Int32,
+  frame_count : Int32,
+) -> Int32 = "win32_pcm_input_inject_mock_f32"
+
+///|
+#borrow(h, out_samples)
+extern "C" fn win32_pcm_input_pull_f32_ffi(
+  h : PcmStreamHandle,
+  out_samples : FixedArray[Float],
+  frame_offset : Int32,
+  frame_count : Int32,
+) -> Int32 = "win32_pcm_input_pull_f32"
+
+///|
+#borrow(h)
+extern "C" fn win32_pcm_input_available_frames_ffi(
+  h : PcmStreamHandle,
+) -> UInt32 = "win32_pcm_input_available_frames"
+
+///|
+/// Native float32 interleaved PCM capture stream backed by WASAPI shared-mode
+/// capture (`eCapture` + `IAudioCaptureClient`), plus a cross-platform mock mode.
+pub struct PcmInputStream {
+  priv handle : PcmStreamHandle
+  priv sample_rate : UInt32
+  priv channels : UInt32
+  priv is_mock : Bool
+}
+
+///|
+/// Open a real WASAPI shared-mode float32 interleaved PCM capture stream on the
+/// default console microphone endpoint. Off Windows, raises `RequiresWindows`.
+#cfg(platform="windows")
+pub fn PcmInputStream::open(
+  sample_rate~ : UInt32 = 48000U,
+  channels~ : UInt32 = 1U,
+  buffer_ms~ : UInt32 = 40U,
+  ring_frames~ : UInt32 = 0U,
+) -> PcmInputStream raise @Win32Runtime.Win32Failure {
+  let out_hr = FixedArray::make(4, b'\x00')
+  let handle = win32_pcm_input_open_ffi(
+    sample_rate, channels, buffer_ms, ring_frames, out_hr,
+  )
+  let hr = @Win32Runtime.read_i32_le_fixed(out_hr, 0)
+  @Win32Runtime.keep_alive_fixed(out_hr)
+  @Win32Runtime.check_hresult(hr)
+  if win32_pcm_is_null_ffi(handle) {
+    @Win32Runtime.raise_hresult(e_pointer())
+  }
+  { handle, sample_rate, channels, is_mock: false, }
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn PcmInputStream::open(
+  sample_rate~ : UInt32 = 48000U,
+  channels~ : UInt32 = 1U,
+  buffer_ms~ : UInt32 = 40U,
+  ring_frames~ : UInt32 = 0U,
+) -> PcmInputStream raise @Win32Runtime.Win32Failure {
+  ignore(sample_rate)
+  ignore(channels)
+  ignore(buffer_ms)
+  ignore(ring_frames)
+  raise @Win32Runtime.requires_windows(
+    "Audioclient.PcmInputStream::open", 17763,
+  )
+}
+
+///|
+/// Open a cross-platform in-memory mock PCM capture stream for host testing.
+pub fn PcmInputStream::open_mock(
+  sample_rate~ : UInt32 = 48000U,
+  channels~ : UInt32 = 1U,
+  ring_frames~ : UInt32 = 4096U,
+) -> PcmInputStream raise @Win32Runtime.Win32Failure {
+  if sample_rate == 0U || channels == 0U || channels > 8U || ring_frames == 0U {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let handle = win32_pcm_input_open_mock_ffi(sample_rate, channels, ring_frames)
+  if win32_pcm_is_null_ffi(handle) {
+    @Win32Runtime.raise_hresult(0x8007000EU.reinterpret_as_int())
+  }
+  { handle, sample_rate, channels, is_mock: true, }
+}
+
+///|
+pub fn PcmInputStream::sample_rate(self : PcmInputStream) -> UInt32 {
+  self.sample_rate
+}
+
+///|
+pub fn PcmInputStream::channels(self : PcmInputStream) -> UInt32 {
+  self.channels
+}
+
+///|
+pub fn PcmInputStream::is_mock(self : PcmInputStream) -> Bool {
+  self.is_mock
+}
+
+///|
+pub fn PcmInputStream::state(self : PcmInputStream) -> PcmStreamState {
+  match win32_pcm_state_ffi(self.handle) {
+    0 => Created
+    1 => Running
+    2 => Suspended
+    _ => Closed
+  }
+}
+
+///|
+/// Frames currently buffered in the capture ring waiting to be read.
+pub fn PcmInputStream::available_read_frames(self : PcmInputStream) -> UInt32 {
+  win32_pcm_input_available_frames_ffi(self.handle)
+}
+
+///|
+/// Inject interleaved float32 samples into the capture ring (mock/test loopback).
+pub fn PcmInputStream::inject_mock_f32_samples(
+  self : PcmInputStream,
+  samples : FixedArray[Float],
+  frame_offset~ : Int32 = 0,
+  frame_count~ : Int32 = -1,
+) -> Int32 raise @Win32Runtime.Win32Failure {
+  let ch = self.channels.reinterpret_as_int()
+  if frame_offset < 0 || ch <= 0 {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let total_frames = samples.length() / ch
+  if frame_offset > total_frames {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let avail = total_frames - frame_offset
+  let want = if frame_count < 0 {
+    avail
+  } else if frame_count > avail {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+    0
+  } else {
+    frame_count
+  }
+  let wrote = win32_pcm_input_inject_mock_f32_ffi(
+    self.handle,
+    samples,
+    frame_offset,
+    want,
+  )
+  if wrote == -2 {
+    @Win32Runtime.raise_hresult(AUDCLNT_E_NOT_INITIALIZED)
+  } else if wrote < 0 {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  wrote
+}
+
+///|
+/// Pull up to `frame_count` captured interleaved float32 frames into `out`.
+pub fn PcmInputStream::pull_f32_samples(
+  self : PcmInputStream,
+  out : FixedArray[Float],
+  frame_offset~ : Int32 = 0,
+  frame_count~ : Int32 = -1,
+) -> Int32 raise @Win32Runtime.Win32Failure {
+  let ch = self.channels.reinterpret_as_int()
+  if frame_offset < 0 || ch <= 0 {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let total_frames = out.length() / ch
+  if frame_offset > total_frames {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  let avail = total_frames - frame_offset
+  let want = if frame_count < 0 {
+    avail
+  } else if frame_count > avail {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+    0
+  } else {
+    frame_count
+  }
+  let got = win32_pcm_input_pull_f32_ffi(self.handle, out, frame_offset, want)
+  if got == -2 {
+    @Win32Runtime.raise_hresult(AUDCLNT_E_NOT_INITIALIZED)
+  } else if got < 0 {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  got
+}
+
+///|
+pub fn PcmInputStream::start(
+  self : PcmInputStream,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(win32_pcm_start_ffi(self.handle))
+}
+
+///|
+pub fn PcmInputStream::suspend(
+  self : PcmInputStream,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(win32_pcm_suspend_ffi(self.handle))
+}
+
+///|
+pub fn PcmInputStream::resume_stream(
+  self : PcmInputStream,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.check_hresult(win32_pcm_resume_ffi(self.handle))
+}
+
+///|
+pub fn PcmInputStream::clear_buffer(self : PcmInputStream) -> Unit {
+  win32_pcm_clear_buffer_ffi(self.handle)
+}
+
+///|
+pub fn PcmInputStream::close(self : PcmInputStream) -> Unit {
+  win32_pcm_close_ffi(self.handle)
+}
+
+///|
+/// Decoded interleaved float32 PCM audio returned by `decode_audio_bytes`.
+#derive(Eq, Debug)
+pub(all) struct DecodedAudioPcm {
+  sample_rate : UInt32
+  channels : UInt32
+  frames : UInt32
+  samples : FixedArray[Float]
+}
+
+///|
+pub extend DecodedAudioPcm with Eq::{equal, not_equal}
+
+///|
+pub extend DecodedAudioPcm with @debug.Debug::{to_repr}
+
+///|
+#borrow(data, out_meta)
+extern "C" fn win32_pcm_decode_audio_bytes_ffi(
+  data : Bytes,
+  offset : Int32,
+  len : Int32,
+  out_meta : FixedArray[Int32],
+) -> FixedArray[Float] = "win32_pcm_decode_audio_bytes"
+
+///|
+/// Decode encoded audio bytes (built-in RIFF/WAVE on all hosts; MP3, AAC, M4A,
+/// FLAC, WMA, etc. via lazy-loaded Media Foundation on Windows) into
+/// interleaved float32 PCM samples.
+pub fn decode_audio_bytes(
+  data : BytesView,
+) -> DecodedAudioPcm raise @Win32Runtime.Win32Failure {
+  let backing = data.data()
+  let meta : FixedArray[Int32] = [0, 0, 0, 0]
+  let samples = win32_pcm_decode_audio_bytes_ffi(
+    backing,
+    data.start_offset(),
+    data.length(),
+    meta,
+  )
+  @Win32Runtime.keep_alive(backing)
+  @Win32Runtime.check_hresult(meta[0])
+  {
+    sample_rate: meta[1].reinterpret_as_uint(),
+    channels: meta[2].reinterpret_as_uint(),
+    frames: meta[3].reinterpret_as_uint(),
+    samples,
+  }
+}

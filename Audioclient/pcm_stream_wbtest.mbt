@@ -104,3 +104,66 @@ fn check_audioclient_open_platform() -> Unit raise {
 fn check_audioclient_open_platform() -> Unit {
   ()
 }
+
+///|
+test "Audioclient PcmInputStream mock inject/pull and lifecycle" {
+  let before = live_pcm_streams()
+  let mic = PcmInputStream::open_mock(
+    sample_rate=48000U,
+    channels=2U,
+    ring_frames=16U,
+  )
+  assert_eq(live_pcm_streams(), before + 1L)
+  assert_eq(mic.sample_rate(), 48000U)
+  assert_eq(mic.channels(), 2U)
+  assert_true(mic.is_mock())
+  assert_eq(mic.state(), Created)
+
+  mic.start()
+  assert_eq(mic.state(), Running)
+  let src : FixedArray[Float] = [0.25F, -0.25F, 0.5F, -0.5F]
+  assert_eq(mic.inject_mock_f32_samples(src), 2)
+  assert_eq(mic.available_read_frames(), 2U)
+
+  let dst = FixedArray::make(4, (0.0 : Float))
+  assert_eq(mic.pull_f32_samples(dst), 2)
+  assert_eq(dst[0], 0.25F)
+  assert_eq(dst[1], -0.25F)
+  assert_eq(dst[2], 0.5F)
+  assert_eq(dst[3], -0.5F)
+  assert_eq(mic.available_read_frames(), 0U)
+
+  mic.suspend()
+  assert_eq(mic.state(), Suspended)
+  mic.resume_stream()
+  assert_eq(mic.state(), Running)
+  mic.close()
+  assert_eq(mic.state(), Closed)
+  assert_eq(live_pcm_streams(), before)
+}
+
+///|
+test "Audioclient decode_audio_bytes WAV PCM16 and invalid bytes error" {
+  let wav = Bytes::from_array([
+    b'R', b'I', b'F', b'F', 44, 0, 0, 0, b'W', b'A', b'V', b'E', b'f', b'm', b't',
+    b' ', 16, 0, 0, 0, 1, 0, 1, 0, 0x44, 0xAC, 0, 0, 0x88, 0x58, 0x01, 0, 2, 0, 16,
+    0, b'd', b'a', b't', b'a', 8, 0, 0, 0, 0x00, 0x00, 0x00, 0x40, 0x00, 0xC0, 0xFF,
+    0x7F,
+  ])
+  let dec = decode_audio_bytes(wav[:])
+  assert_eq(dec.sample_rate, 44100U)
+  assert_eq(dec.channels, 1U)
+  assert_eq(dec.frames, 4U)
+  assert_eq(dec.samples.length(), 4)
+  assert_eq(dec.samples[0], 0.0F)
+  assert_eq(dec.samples[1], 0.5F)
+  assert_eq(dec.samples[2], -0.5F)
+
+  let failed = try {
+    ignore(decode_audio_bytes(b"not-valid-audio"[:]))
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(failed)
+}
