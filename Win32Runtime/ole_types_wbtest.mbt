@@ -65,3 +65,22 @@ test "OLE RAII wrappers: Bstr, Variant, PropVariant, SafeArray, PropertyKey" {
   assert_eq(bytes.length(), SIZEOF_PROPERTYKEY)
   assert_eq(PropertyKey::from_bytes(bytes), Some(pk))
 }
+
+///|
+test "Bstr::from_string_view slices ASCII, Unicode, and empty zero-copy" {
+  let b0 = live_bstrs()
+  let src = "[[Hello OLE ✓]]"
+  let b = Bstr::from_string_view(src[2:13])
+  assert_eq(b.to_string(), "Hello OLE ✓")
+  assert_eq(b.len(), 11)
+  assert_eq(live_bstrs(), b0 + 1)
+  b.free()
+  assert_eq(live_bstrs(), b0)
+
+  let empty = Bstr::from_string_view(src[4:4])
+  assert_eq(empty.to_string(), "")
+  assert_true(empty.is_empty())
+  assert_eq(live_bstrs(), b0 + 1)
+  empty.free()
+  assert_eq(live_bstrs(), b0)
+}

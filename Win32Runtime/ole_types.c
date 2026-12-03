@@ -333,6 +333,20 @@ void *win32_bstr_from_string(moonbit_string_t s) {
 }
 
 MOONBIT_FFI_EXPORT
+void *win32_bstr_from_string_slice(
+    moonbit_string_t s, int32_t offset, int32_t len) {
+  int32_t total = s ? (int32_t)Moonbit_array_length(s) : 0;
+  if (s == NULL || offset < 0 || offset >= total || len <= 0) {
+    uint16_t *raw = win_sys_alloc_len(NULL, 0);
+    return win32_bstr_from_raw((uint64_t)(uintptr_t)raw);
+  }
+  int32_t avail = total - offset;
+  int32_t n = len < avail ? len : avail;
+  uint16_t *raw = win_sys_alloc_len((const uint16_t *)s + offset, (uint32_t)n);
+  return win32_bstr_from_raw((uint64_t)(uintptr_t)raw);
+}
+
+MOONBIT_FFI_EXPORT
 moonbit_string_t win32_bstr_to_string(void *obj) {
   win32_bstr_t *b = (win32_bstr_t *)obj;
   if (!b || !b->raw) return moonbit_make_string_raw(0);

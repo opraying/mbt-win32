@@ -19,6 +19,24 @@ pub const BITLEN_DWRITE_CLUSTER_METRICS_isWhitespace : Int32 = 1
 
 pub const BITLEN_DWRITE_CLUSTER_METRICS_padding : Int32 = 11
 
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_isClusterStart : Int32 = 1
+
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_isDiacritic : Int32 = 1
+
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_isZeroWidthSpace : Int32 = 1
+
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_justification : Int32 = 4
+
+pub const BITLEN_DWRITE_SHAPING_GLYPH_PROPERTIES_reserved : Int32 = 9
+
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_canBreakShapingAfter : Int32 = 1
+
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_isShapedAlone : Int32 = 1
+
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_reserved : Int32 = 13
+
+pub const BITLEN_DWRITE_SHAPING_TEXT_PROPERTIES_reserved1 : Int32 = 1
+
 pub const BITOFF_DWRITE_CLUSTER_METRICS_canWrapLineAfter : Int32 = 0
 
 pub const BITOFF_DWRITE_CLUSTER_METRICS_isNewline : Int32 = 2
@@ -30,6 +48,24 @@ pub const BITOFF_DWRITE_CLUSTER_METRICS_isSoftHyphen : Int32 = 3
 pub const BITOFF_DWRITE_CLUSTER_METRICS_isWhitespace : Int32 = 1
 
 pub const BITOFF_DWRITE_CLUSTER_METRICS_padding : Int32 = 5
+
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isClusterStart : Int32 = 4
+
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isDiacritic : Int32 = 5
+
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isZeroWidthSpace : Int32 = 6
+
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_justification : Int32 = 0
+
+pub const BITOFF_DWRITE_SHAPING_GLYPH_PROPERTIES_reserved : Int32 = 7
+
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_canBreakShapingAfter : Int32 = 2
+
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_isShapedAlone : Int32 = 0
+
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved : Int32 = 3
+
+pub const BITOFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved1 : Int32 = 1
 
 pub const DWRITE_FACTORY_TYPE_ISOLATED : Int32 = 1
 
@@ -129,7 +165,11 @@ pub const DWRITE_WORD_WRAPPING_WRAP : Int32 = 0
 
 pub const ELEM_SIZE_DWRITE_PANOSE_values : Int32 = 1
 
+pub const ELEM_SIZE_LOGFONTW_lfFaceName : Int32 = 2
+
 pub const LEN_DWRITE_PANOSE_values : Int32 = 10
+
+pub const LEN_LOGFONTW_lfFaceName : Int32 = 32
 
 pub const OFF_D2D_POINT_2F_x : Int32 = 0
 
@@ -166,6 +206,22 @@ pub const OFF_DWRITE_COLOR_F_b : Int32 = 8
 pub const OFF_DWRITE_COLOR_F_g : Int32 = 4
 
 pub const OFF_DWRITE_COLOR_F_r : Int32 = 0
+
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_baselineOriginX : Int32 = 56
+
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_baselineOriginY : Int32 = 60
+
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_glyphRun : Int32 = 0
+
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_glyphRunDescription : Int32 = 48
+
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_paletteIndex : Int32 = 80
+
+pub const OFF_DWRITE_COLOR_GLYPH_RUN_runColor : Int32 = 64
+
+pub const OFF_DWRITE_FONT_FEATURE_nameTag : Int32 = 0
+
+pub const OFF_DWRITE_FONT_FEATURE_parameter : Int32 = 4
 
 pub const OFF_DWRITE_FONT_METRICS1_Base : Int32 = 0
 
@@ -214,6 +270,12 @@ pub const OFF_DWRITE_FONT_METRICS_underlinePosition : Int32 = 12
 pub const OFF_DWRITE_FONT_METRICS_underlineThickness : Int32 = 14
 
 pub const OFF_DWRITE_FONT_METRICS_xHeight : Int32 = 10
+
+pub const OFF_DWRITE_FONT_PROPERTY_localeName : Int32 = 16
+
+pub const OFF_DWRITE_FONT_PROPERTY_propertyId : Int32 = 0
+
+pub const OFF_DWRITE_FONT_PROPERTY_propertyValue : Int32 = 8
 
 pub const OFF_DWRITE_GLYPH_METRICS_advanceHeight : Int32 = 16
 
@@ -389,6 +451,32 @@ pub const OFF_DWRITE_PANOSE_xAscent : Int32 = 9
 
 pub const OFF_DWRITE_PANOSE_xHeight : Int32 = 9
 
+pub const OFF_DWRITE_SCRIPT_ANALYSIS_script : Int32 = 0
+
+pub const OFF_DWRITE_SCRIPT_ANALYSIS_shapes : Int32 = 4
+
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES__bitfield : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isClusterStart : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isDiacritic : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_isZeroWidthSpace : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_justification : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_GLYPH_PROPERTIES_reserved : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES__bitfield : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_canBreakShapingAfter : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_isShapedAlone : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved : Int32 = 0
+
+pub const OFF_DWRITE_SHAPING_TEXT_PROPERTIES_reserved1 : Int32 = 0
+
 pub const OFF_DWRITE_STRIKETHROUGH_flowDirection : Int32 = 16
 
 pub const OFF_DWRITE_STRIKETHROUGH_localeName : Int32 = 24
@@ -431,6 +519,10 @@ pub const OFF_DWRITE_TRIMMING_delimiterCount : Int32 = 8
 
 pub const OFF_DWRITE_TRIMMING_granularity : Int32 = 0
 
+pub const OFF_DWRITE_TYPOGRAPHIC_FEATURES_featureCount : Int32 = 8
+
+pub const OFF_DWRITE_TYPOGRAPHIC_FEATURES_features : Int32 = 0
+
 pub const OFF_DWRITE_UNDERLINE_flowDirection : Int32 = 20
 
 pub const OFF_DWRITE_UNDERLINE_localeName : Int32 = 24
@@ -455,6 +547,42 @@ pub const OFF_FILETIME_dwHighDateTime : Int32 = 4
 
 pub const OFF_FILETIME_dwLowDateTime : Int32 = 0
 
+pub const OFF_LOGFONTW_lfCharSet : Int32 = 23
+
+pub const OFF_LOGFONTW_lfClipPrecision : Int32 = 25
+
+pub const OFF_LOGFONTW_lfEscapement : Int32 = 8
+
+pub const OFF_LOGFONTW_lfFaceName : Int32 = 28
+
+pub const OFF_LOGFONTW_lfHeight : Int32 = 0
+
+pub const OFF_LOGFONTW_lfItalic : Int32 = 20
+
+pub const OFF_LOGFONTW_lfOrientation : Int32 = 12
+
+pub const OFF_LOGFONTW_lfOutPrecision : Int32 = 24
+
+pub const OFF_LOGFONTW_lfPitchAndFamily : Int32 = 27
+
+pub const OFF_LOGFONTW_lfQuality : Int32 = 26
+
+pub const OFF_LOGFONTW_lfStrikeOut : Int32 = 22
+
+pub const OFF_LOGFONTW_lfUnderline : Int32 = 21
+
+pub const OFF_LOGFONTW_lfWeight : Int32 = 16
+
+pub const OFF_LOGFONTW_lfWidth : Int32 = 4
+
+pub const OFF_RECT_bottom : Int32 = 12
+
+pub const OFF_RECT_left : Int32 = 0
+
+pub const OFF_RECT_right : Int32 = 8
+
+pub const OFF_RECT_top : Int32 = 4
+
 pub const SIZEOF_D2D_POINT_2F : Int32 = 8
 
 pub const SIZEOF_DWRITE_CARET_METRICS : Int32 = 6
@@ -463,9 +591,15 @@ pub const SIZEOF_DWRITE_CLUSTER_METRICS : Int32 = 8
 
 pub const SIZEOF_DWRITE_COLOR_F : Int32 = 16
 
+pub const SIZEOF_DWRITE_COLOR_GLYPH_RUN : Int32 = 88
+
+pub const SIZEOF_DWRITE_FONT_FEATURE : Int32 = 8
+
 pub const SIZEOF_DWRITE_FONT_METRICS : Int32 = 20
 
 pub const SIZEOF_DWRITE_FONT_METRICS1 : Int32 = 48
+
+pub const SIZEOF_DWRITE_FONT_PROPERTY : Int32 = 24
 
 pub const SIZEOF_DWRITE_GLYPH_METRICS : Int32 = 28
 
@@ -487,6 +621,12 @@ pub const SIZEOF_DWRITE_OVERHANG_METRICS : Int32 = 16
 
 pub const SIZEOF_DWRITE_PANOSE : Int32 = 10
 
+pub const SIZEOF_DWRITE_SCRIPT_ANALYSIS : Int32 = 8
+
+pub const SIZEOF_DWRITE_SHAPING_GLYPH_PROPERTIES : Int32 = 2
+
+pub const SIZEOF_DWRITE_SHAPING_TEXT_PROPERTIES : Int32 = 2
+
 pub const SIZEOF_DWRITE_STRIKETHROUGH : Int32 = 40
 
 pub const SIZEOF_DWRITE_TEXT_METRICS : Int32 = 36
@@ -495,17 +635,25 @@ pub const SIZEOF_DWRITE_TEXT_RANGE : Int32 = 8
 
 pub const SIZEOF_DWRITE_TRIMMING : Int32 = 12
 
+pub const SIZEOF_DWRITE_TYPOGRAPHIC_FEATURES : Int32 = 16
+
 pub const SIZEOF_DWRITE_UNDERLINE : Int32 = 40
 
 pub const SIZEOF_DWRITE_UNICODE_RANGE : Int32 = 8
 
 pub const SIZEOF_FILETIME : Int32 = 8
 
+pub const SIZEOF_LOGFONTW : Int32 = 92
+
+pub const SIZEOF_RECT : Int32 = 16
+
 pub const WIN32_PACKAGE : String = "Dwrite"
 
 pub fn create_factory(Int32, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 
 pub fn[T : @Win32Runtime.IsComInterface] create_factory_as(Int32) -> T raise @Win32Runtime.Win32Failure
+
+pub fn iid_id_write_color_glyph_run_enumerator() -> @Win32Runtime.Guid
 
 pub fn iid_id_write_factory() -> @Win32Runtime.Guid
 
@@ -525,7 +673,17 @@ pub fn iid_id_write_font_face() -> @Win32Runtime.Guid
 
 pub fn iid_id_write_font_face3() -> @Win32Runtime.Guid
 
+pub fn iid_id_write_font_face_reference() -> @Win32Runtime.Guid
+
 pub fn iid_id_write_font_fallback() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_font_file() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_font_set() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_gdi_interop() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_glyph_run_analysis() -> @Win32Runtime.Guid
 
 pub fn iid_id_write_in_memory_font_file_loader() -> @Win32Runtime.Guid
 
@@ -533,7 +691,19 @@ pub fn iid_id_write_inline_object() -> @Win32Runtime.Guid
 
 pub fn iid_id_write_localized_strings() -> @Win32Runtime.Guid
 
+pub fn iid_id_write_number_substitution() -> @Win32Runtime.Guid
+
 pub fn iid_id_write_pixel_snapping() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_rendering_params() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_rendering_params1() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_rendering_params2() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_rendering_params3() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_text_analyzer() -> @Win32Runtime.Guid
 
 pub fn iid_id_write_text_format() -> @Win32Runtime.Guid
 
@@ -542,6 +712,8 @@ pub fn iid_id_write_text_layout() -> @Win32Runtime.Guid
 pub fn iid_id_write_text_layout1() -> @Win32Runtime.Guid
 
 pub fn iid_id_write_text_renderer() -> @Win32Runtime.Guid
+
+pub fn iid_id_write_typography() -> @Win32Runtime.Guid
 
 pub fn iid_idwrite_factory() -> @Win32Runtime.Guid
 
@@ -629,6 +801,33 @@ pub fn DWRITE_TEXT_RANGE::to_buf(Self, FixedArray[Byte], off? : Int32) -> Unit
 pub fn DWRITE_TEXT_RANGE::to_bytes(Self) -> Bytes
 pub fn DWRITE_TEXT_RANGE::zero() -> Self
 
+pub struct IDWriteColorGlyphRunEnumerator(@Win32Runtime.ComPtr)
+pub fn IDWriteColorGlyphRunEnumerator::add_ref(Self) -> UInt32
+pub fn IDWriteColorGlyphRunEnumerator::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteColorGlyphRunEnumerator::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteColorGlyphRunEnumerator::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteColorGlyphRunEnumerator::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteColorGlyphRunEnumerator::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteColorGlyphRunEnumerator::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteColorGlyphRunEnumerator::from_raw(UInt64) -> Self?
+pub fn IDWriteColorGlyphRunEnumerator::get_current_run(Self, UInt64) -> Int32
+pub fn IDWriteColorGlyphRunEnumerator::get_current_run_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteColorGlyphRunEnumerator::iid() -> @Win32Runtime.Guid
+pub fn IDWriteColorGlyphRunEnumerator::move_next(Self, UInt64) -> Int32
+pub fn IDWriteColorGlyphRunEnumerator::move_next_checked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDWriteColorGlyphRunEnumerator::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteColorGlyphRunEnumerator::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteColorGlyphRunEnumerator::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteColorGlyphRunEnumerator::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteColorGlyphRunEnumerator::raw_ptr(Self) -> UInt64
+pub fn IDWriteColorGlyphRunEnumerator::release(Self) -> UInt32
+pub fn IDWriteColorGlyphRunEnumerator::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteColorGlyphRunEnumerator
+pub impl @Win32Runtime.ComInterface for IDWriteColorGlyphRunEnumerator
+pub impl @Win32Runtime.IsComInterface for IDWriteColorGlyphRunEnumerator
+
 pub struct IDWriteFactory(@Win32Runtime.ComPtr)
 pub fn IDWriteFactory::add_ref(Self) -> UInt32
 pub fn IDWriteFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -641,38 +840,38 @@ pub fn IDWriteFactory::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDWriteFactory::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory::create_custom_font_collection_checked(Self, UInt64, UInt64, UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory::create_ellipsis_trimming_sign_checked(Self, IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
 pub fn IDWriteFactory::create_font_face_checked(Self, Int32, UInt32, UInt64, UInt32, Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory::create_font_file_reference_checked(Self, String, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_font_file_reference_checked(Self, String, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
 pub fn IDWriteFactory::create_gdi_compatible_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float, Float, UInt64, Bool) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory::create_monitor_rendering_params_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_monitor_rendering_params_checked(Self, UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
-pub fn IDWriteFactory::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_number_substitution_checked(Self, Int32, String, Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_rendering_params(Self, UInt64) -> Int32
-pub fn IDWriteFactory::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_rendering_params_checked(Self) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_system_text_format(Self, String, Float, weight? : Int32, style? : Int32, stretch? : Int32, locale? : String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_text_analyzer(Self, UInt64) -> Int32
-pub fn IDWriteFactory::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_text_analyzer_checked(Self) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory::create_text_format_checked(Self, String, IDWriteFontCollection, Int32, Int32, Int32, Float, String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
 pub fn IDWriteFactory::create_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::create_typography(Self, UInt64) -> Int32
-pub fn IDWriteFactory::create_typography_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::create_typography_checked(Self) -> IDWriteTypography raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDWriteFactory::from_raw(UInt64) -> Self?
 pub fn IDWriteFactory::get_gdi_interop(Self, UInt64) -> Int32
-pub fn IDWriteFactory::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory::get_gdi_interop_checked(Self) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory::iid() -> @Win32Runtime.Guid
@@ -716,41 +915,41 @@ pub fn IDWriteFactory1::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDWriteFactory1::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory1::create_custom_font_collection_checked(Self, UInt64, UInt64, UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory1::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory1::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_custom_rendering_params_v25(Self, Float, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory1::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory1::create_ellipsis_trimming_sign_checked(Self, IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
 pub fn IDWriteFactory1::create_font_face_checked(Self, Int32, UInt32, UInt64, UInt32, Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory1::create_font_file_reference_checked(Self, String, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_font_file_reference_checked(Self, String, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
 pub fn IDWriteFactory1::create_gdi_compatible_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float, Float, UInt64, Bool) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory1::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory1::create_monitor_rendering_params_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_monitor_rendering_params_checked(Self, UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
-pub fn IDWriteFactory1::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_number_substitution_checked(Self, Int32, String, Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_rendering_params(Self, UInt64) -> Int32
-pub fn IDWriteFactory1::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_rendering_params_checked(Self) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_text_analyzer(Self, UInt64) -> Int32
-pub fn IDWriteFactory1::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_text_analyzer_checked(Self) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory1::create_text_format_checked(Self, String, IDWriteFontCollection, Int32, Int32, Int32, Float, String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
 pub fn IDWriteFactory1::create_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::create_typography(Self, UInt64) -> Int32
-pub fn IDWriteFactory1::create_typography_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::create_typography_checked(Self) -> IDWriteTypography raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDWriteFactory1::from_raw(UInt64) -> Self?
 pub fn IDWriteFactory1::get_eudc_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory1::get_eudc_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::get_gdi_interop(Self, UInt64) -> Int32
-pub fn IDWriteFactory1::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory1::get_gdi_interop_checked(Self) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory1::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory1::iid() -> @Win32Runtime.Guid
@@ -786,13 +985,13 @@ pub fn IDWriteFactory2::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDWriteFactory2::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory2::create_custom_font_collection_checked(Self, UInt64, UInt64, UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory2::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory2::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_custom_rendering_params_v25(Self, Float, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory2::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_custom_rendering_params_v29(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory2::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory2::create_ellipsis_trimming_sign_checked(Self, IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
@@ -800,33 +999,33 @@ pub fn IDWriteFactory2::create_font_face_checked(Self, Int32, UInt32, UInt64, UI
 pub fn IDWriteFactory2::create_font_fallback_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory2::create_font_fallback_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory2::create_font_file_reference_checked(Self, String, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_font_file_reference_checked(Self, String, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
 pub fn IDWriteFactory2::create_gdi_compatible_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float, Float, UInt64, Bool) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory2::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_glyph_run_analysis_v30(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory2::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory2::create_monitor_rendering_params_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_monitor_rendering_params_checked(Self, UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
-pub fn IDWriteFactory2::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_number_substitution_checked(Self, Int32, String, Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_rendering_params(Self, UInt64) -> Int32
-pub fn IDWriteFactory2::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_rendering_params_checked(Self) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_text_analyzer(Self, UInt64) -> Int32
-pub fn IDWriteFactory2::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_text_analyzer_checked(Self) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory2::create_text_format_checked(Self, String, IDWriteFontCollection, Int32, Int32, Int32, Float, String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
 pub fn IDWriteFactory2::create_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::create_typography(Self, UInt64) -> Int32
-pub fn IDWriteFactory2::create_typography_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::create_typography_checked(Self) -> IDWriteTypography raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDWriteFactory2::from_raw(UInt64) -> Self?
 pub fn IDWriteFactory2::get_eudc_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory2::get_eudc_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::get_gdi_interop(Self, UInt64) -> Int32
-pub fn IDWriteFactory2::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::get_gdi_interop_checked(Self) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory2::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::get_system_font_fallback(Self, UInt64) -> Int32
@@ -845,7 +1044,7 @@ pub fn IDWriteFactory2::release(Self) -> UInt32
 pub fn IDWriteFactory2::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory2::to_id_write_factory1(Self) -> IDWriteFactory1
 pub fn IDWriteFactory2::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
-pub fn IDWriteFactory2::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory2::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory2::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory2::unregister_font_file_loader(Self, UInt64) -> Int32
@@ -866,53 +1065,53 @@ pub fn IDWriteFactory3::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDWriteFactory3::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory3::create_custom_font_collection_checked(Self, UInt64, UInt64, UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory3::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_custom_rendering_params_v25(Self, Float, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_custom_rendering_params_v29(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_custom_rendering_params_v32(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_custom_rendering_params_v32_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_custom_rendering_params_v32_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory3::create_ellipsis_trimming_sign_checked(Self, IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_collection_from_font_set(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory3::create_font_collection_from_font_set_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_font_collection_from_font_set_checked(Self, IDWriteFontSet) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
 pub fn IDWriteFactory3::create_font_face_checked(Self, Int32, UInt32, UInt64, UInt32, Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_face_reference(Self, UInt64, UInt32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_font_face_reference_checked(Self, UInt64, UInt32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_font_face_reference_checked(Self, IDWriteFontFile, UInt32, Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_face_reference_v34(Self, UInt64, UInt64, UInt32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_font_face_reference_v34_checked(Self, String, UInt64, UInt32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_font_face_reference_v34_checked(Self, String, UInt64, UInt32, Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_fallback_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::create_font_fallback_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory3::create_font_file_reference_checked(Self, String, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_font_file_reference_checked(Self, String, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_font_set_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::create_font_set_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
 pub fn IDWriteFactory3::create_gdi_compatible_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float, Float, UInt64, Bool) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory3::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_glyph_run_analysis_v30(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory3::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_glyph_run_analysis_v31(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory3::create_glyph_run_analysis_v31_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_glyph_run_analysis_v31_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory3::create_monitor_rendering_params_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_monitor_rendering_params_checked(Self, UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
-pub fn IDWriteFactory3::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_number_substitution_checked(Self, Int32, String, Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_rendering_params(Self, UInt64) -> Int32
-pub fn IDWriteFactory3::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_rendering_params_checked(Self) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_text_analyzer(Self, UInt64) -> Int32
-pub fn IDWriteFactory3::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_text_analyzer_checked(Self) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory3::create_text_format_checked(Self, String, IDWriteFontCollection, Int32, Int32, Int32, Float, String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
 pub fn IDWriteFactory3::create_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::create_typography(Self, UInt64) -> Int32
-pub fn IDWriteFactory3::create_typography_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::create_typography_checked(Self) -> IDWriteTypography raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDWriteFactory3::from_raw(UInt64) -> Self?
 pub fn IDWriteFactory3::get_eudc_font_collection(Self, UInt64, Int32) -> Int32
@@ -920,7 +1119,7 @@ pub fn IDWriteFactory3::get_eudc_font_collection_checked(Self, Bool) -> IDWriteF
 pub fn IDWriteFactory3::get_font_download_queue(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::get_font_download_queue_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::get_gdi_interop(Self, UInt64) -> Int32
-pub fn IDWriteFactory3::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::get_gdi_interop_checked(Self) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory3::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::get_system_font_collection_v38(Self, Int32, UInt64, Int32) -> Int32
@@ -928,7 +1127,7 @@ pub fn IDWriteFactory3::get_system_font_collection_v38_checked(Self, Bool, Bool)
 pub fn IDWriteFactory3::get_system_font_fallback(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::get_system_font_fallback_checked(Self) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::get_system_font_set(Self, UInt64) -> Int32
-pub fn IDWriteFactory3::get_system_font_set_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::get_system_font_set_checked(Self) -> IDWriteFontSet raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory3::query_as(Self) -> T raise @Win32Runtime.Win32Failure
@@ -943,7 +1142,7 @@ pub fn IDWriteFactory3::release(Self) -> UInt32
 pub fn IDWriteFactory3::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory3::to_id_write_factory2(Self) -> IDWriteFactory2
 pub fn IDWriteFactory3::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
-pub fn IDWriteFactory3::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory3::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::unregister_font_collection_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory3::unregister_font_collection_loader_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory3::unregister_font_file_loader(Self, UInt64) -> Int32
@@ -968,53 +1167,53 @@ pub fn IDWriteFactory4::compute_glyph_origins_v42_checked(Self, UInt64, Int32, B
 pub fn IDWriteFactory4::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory4::create_custom_font_collection_checked(Self, UInt64, UInt64, UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory4::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_custom_rendering_params_v25(Self, Float, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_custom_rendering_params_v29(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_custom_rendering_params_v32(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_custom_rendering_params_v32_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_custom_rendering_params_v32_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory4::create_ellipsis_trimming_sign_checked(Self, IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_collection_from_font_set(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory4::create_font_collection_from_font_set_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_font_collection_from_font_set_checked(Self, IDWriteFontSet) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
 pub fn IDWriteFactory4::create_font_face_checked(Self, Int32, UInt32, UInt64, UInt32, Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_face_reference(Self, UInt64, UInt32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_font_face_reference_checked(Self, UInt64, UInt32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_font_face_reference_checked(Self, IDWriteFontFile, UInt32, Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_face_reference_v34(Self, UInt64, UInt64, UInt32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_font_face_reference_v34_checked(Self, String, UInt64, UInt32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_font_face_reference_v34_checked(Self, String, UInt64, UInt32, Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_fallback_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::create_font_fallback_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory4::create_font_file_reference_checked(Self, String, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_font_file_reference_checked(Self, String, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_font_set_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::create_font_set_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
 pub fn IDWriteFactory4::create_gdi_compatible_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float, Float, UInt64, Bool) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory4::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_glyph_run_analysis_v30(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory4::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_glyph_run_analysis_v31(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory4::create_glyph_run_analysis_v31_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_glyph_run_analysis_v31_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory4::create_monitor_rendering_params_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_monitor_rendering_params_checked(Self, UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
-pub fn IDWriteFactory4::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_number_substitution_checked(Self, Int32, String, Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_rendering_params(Self, UInt64) -> Int32
-pub fn IDWriteFactory4::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_rendering_params_checked(Self) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_text_analyzer(Self, UInt64) -> Int32
-pub fn IDWriteFactory4::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_text_analyzer_checked(Self) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory4::create_text_format_checked(Self, String, IDWriteFontCollection, Int32, Int32, Int32, Float, String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
 pub fn IDWriteFactory4::create_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::create_typography(Self, UInt64) -> Int32
-pub fn IDWriteFactory4::create_typography_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::create_typography_checked(Self) -> IDWriteTypography raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDWriteFactory4::from_raw(UInt64) -> Self?
 pub fn IDWriteFactory4::get_eudc_font_collection(Self, UInt64, Int32) -> Int32
@@ -1022,7 +1221,7 @@ pub fn IDWriteFactory4::get_eudc_font_collection_checked(Self, Bool) -> IDWriteF
 pub fn IDWriteFactory4::get_font_download_queue(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::get_font_download_queue_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::get_gdi_interop(Self, UInt64) -> Int32
-pub fn IDWriteFactory4::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::get_gdi_interop_checked(Self) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory4::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::get_system_font_collection_v38(Self, Int32, UInt64, Int32) -> Int32
@@ -1030,7 +1229,7 @@ pub fn IDWriteFactory4::get_system_font_collection_v38_checked(Self, Bool, Bool)
 pub fn IDWriteFactory4::get_system_font_fallback(Self, UInt64) -> Int32
 pub fn IDWriteFactory4::get_system_font_fallback_checked(Self) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::get_system_font_set(Self, UInt64) -> Int32
-pub fn IDWriteFactory4::get_system_font_set_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::get_system_font_set_checked(Self) -> IDWriteFontSet raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory4::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory4::query_as(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1045,7 +1244,7 @@ pub fn IDWriteFactory4::release(Self) -> UInt32
 pub fn IDWriteFactory4::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory4::to_id_write_factory3(Self) -> IDWriteFactory3
 pub fn IDWriteFactory4::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
-pub fn IDWriteFactory4::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory4::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::translate_color_glyph_run_v40(Self, Bytes, UInt64, UInt64, Int32, Int32, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory4::translate_color_glyph_run_v40_checked(Self, Bytes, UInt64, UInt64, Int32, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory4::unregister_font_collection_loader(Self, UInt64) -> Int32
@@ -1073,29 +1272,29 @@ pub fn IDWriteFactory5::compute_glyph_origins_v42_checked(Self, UInt64, Int32, B
 pub fn IDWriteFactory5::create_custom_font_collection(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory5::create_custom_font_collection_checked(Self, UInt64, UInt64, UInt32) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_custom_font_file_reference(Self, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory5::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_custom_font_file_reference_checked(Self, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_custom_rendering_params(Self, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_custom_rendering_params_checked(Self, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_custom_rendering_params_v25(Self, Float, Float, Float, Float, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_custom_rendering_params_v25_checked(Self, Float, Float, Float, Float, Int32, Int32) -> IDWriteRenderingParams1 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_custom_rendering_params_v29(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_custom_rendering_params_v29_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams2 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_custom_rendering_params_v32(Self, Float, Float, Float, Float, Int32, Int32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_custom_rendering_params_v32_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_custom_rendering_params_v32_checked(Self, Float, Float, Float, Float, Int32, Int32, Int32) -> IDWriteRenderingParams3 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_ellipsis_trimming_sign(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory5::create_ellipsis_trimming_sign_checked(Self, IDWriteTextFormat) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_collection_from_font_set(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory5::create_font_collection_from_font_set_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_font_collection_from_font_set_checked(Self, IDWriteFontSet) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_face(Self, Int32, UInt32, UInt64, UInt32, Int32, UInt64) -> Int32
 pub fn IDWriteFactory5::create_font_face_checked(Self, Int32, UInt32, UInt64, UInt32, Int32) -> IDWriteFontFace raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_face_reference(Self, UInt64, UInt32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_font_face_reference_checked(Self, UInt64, UInt32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_font_face_reference_checked(Self, IDWriteFontFile, UInt32, Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_face_reference_v34(Self, UInt64, UInt64, UInt32, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_font_face_reference_v34_checked(Self, String, UInt64, UInt32, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_font_face_reference_v34_checked(Self, String, UInt64, UInt32, Int32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_fallback_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::create_font_fallback_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_file_reference(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory5::create_font_file_reference_checked(Self, String, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_font_file_reference_checked(Self, String, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_set_builder(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::create_font_set_builder_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_font_set_builder_v43(Self, UInt64) -> Int32
@@ -1103,29 +1302,29 @@ pub fn IDWriteFactory5::create_font_set_builder_v43_checked(Self) -> @Win32Runti
 pub fn IDWriteFactory5::create_gdi_compatible_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, Float, UInt64, Int32, UInt64) -> Int32
 pub fn IDWriteFactory5::create_gdi_compatible_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float, Float, UInt64, Bool) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_glyph_run_analysis(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory5::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_glyph_run_analysis_checked(Self, UInt64, Float, UInt64, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_glyph_run_analysis_v30(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory5::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_glyph_run_analysis_v30_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_glyph_run_analysis_v31(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float, UInt64) -> Int32
-pub fn IDWriteFactory5::create_glyph_run_analysis_v31_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_glyph_run_analysis_v31_checked(Self, UInt64, UInt64, Int32, Int32, Int32, Int32, Float, Float) -> IDWriteGlyphRunAnalysis raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_http_font_file_loader(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory5::create_http_font_file_loader_checked(Self, referrer_url? : String, extra_headers? : String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_in_memory_font_file_loader(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::create_in_memory_font_file_loader_checked(Self) -> IDWriteInMemoryFontFileLoader raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_monitor_rendering_params(Self, UInt64, UInt64) -> Int32
-pub fn IDWriteFactory5::create_monitor_rendering_params_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_monitor_rendering_params_checked(Self, UInt64) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_number_substitution(Self, Int32, UInt64, Int32, UInt64) -> Int32
-pub fn IDWriteFactory5::create_number_substitution_checked(Self, Int32, String, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_number_substitution_checked(Self, Int32, String, Bool) -> IDWriteNumberSubstitution raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_rendering_params(Self, UInt64) -> Int32
-pub fn IDWriteFactory5::create_rendering_params_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_rendering_params_checked(Self) -> IDWriteRenderingParams raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_text_analyzer(Self, UInt64) -> Int32
-pub fn IDWriteFactory5::create_text_analyzer_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_text_analyzer_checked(Self) -> IDWriteTextAnalyzer raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_text_format(Self, UInt64, UInt64, Int32, Int32, Int32, Float, UInt64, UInt64) -> Int32
 pub fn IDWriteFactory5::create_text_format_checked(Self, String, IDWriteFontCollection, Int32, Int32, Int32, Float, String) -> IDWriteTextFormat raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_text_layout(Self, UInt64, UInt32, UInt64, Float, Float, UInt64) -> Int32
 pub fn IDWriteFactory5::create_text_layout_checked(Self, String, UInt32, IDWriteTextFormat, Float, Float) -> IDWriteTextLayout raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::create_typography(Self, UInt64) -> Int32
-pub fn IDWriteFactory5::create_typography_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::create_typography_checked(Self) -> IDWriteTypography raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::from_com_ptr(@Win32Runtime.ComPtr) -> Self
 pub fn IDWriteFactory5::from_raw(UInt64) -> Self?
 pub fn IDWriteFactory5::get_eudc_font_collection(Self, UInt64, Int32) -> Int32
@@ -1133,7 +1332,7 @@ pub fn IDWriteFactory5::get_eudc_font_collection_checked(Self, Bool) -> IDWriteF
 pub fn IDWriteFactory5::get_font_download_queue(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::get_font_download_queue_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::get_gdi_interop(Self, UInt64) -> Int32
-pub fn IDWriteFactory5::get_gdi_interop_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::get_gdi_interop_checked(Self) -> IDWriteGdiInterop raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::get_system_font_collection(Self, UInt64, Int32) -> Int32
 pub fn IDWriteFactory5::get_system_font_collection_checked(Self, Bool) -> IDWriteFontCollection raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::get_system_font_collection_v38(Self, Int32, UInt64, Int32) -> Int32
@@ -1141,7 +1340,7 @@ pub fn IDWriteFactory5::get_system_font_collection_v38_checked(Self, Bool, Bool)
 pub fn IDWriteFactory5::get_system_font_fallback(Self, UInt64) -> Int32
 pub fn IDWriteFactory5::get_system_font_fallback_checked(Self) -> IDWriteFontFallback raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::get_system_font_set(Self, UInt64) -> Int32
-pub fn IDWriteFactory5::get_system_font_set_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::get_system_font_set_checked(Self) -> IDWriteFontSet raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::iid() -> @Win32Runtime.Guid
 pub fn IDWriteFactory5::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IDWriteFactory5::query_as(Self) -> T raise @Win32Runtime.Win32Failure
@@ -1156,7 +1355,7 @@ pub fn IDWriteFactory5::release(Self) -> UInt32
 pub fn IDWriteFactory5::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFactory5::to_id_write_factory4(Self) -> IDWriteFactory4
 pub fn IDWriteFactory5::translate_color_glyph_run(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32, UInt64) -> Int32
-pub fn IDWriteFactory5::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFactory5::translate_color_glyph_run_checked(Self, Float, Float, UInt64, UInt64, Int32, UInt64, UInt32) -> IDWriteColorGlyphRunEnumerator raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::translate_color_glyph_run_v40(Self, Bytes, UInt64, UInt64, Int32, Int32, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteFactory5::translate_color_glyph_run_v40_checked(Self, Bytes, UInt64, UInt64, Int32, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteFactory5::unpack_font_file(Self, Int32, UInt64, UInt32, UInt64) -> Int32
@@ -1226,7 +1425,7 @@ pub fn IDWriteFontFace::get_glyph_run_outline_checked(Self, Float, UInt64, UInt6
 pub fn IDWriteFontFace::get_index(Self) -> UInt32
 pub fn IDWriteFontFace::get_metrics(Self, UInt64) -> Unit
 pub fn IDWriteFontFace::get_recommended_rendering_mode(Self, Float, Float, Int32, UInt64, UInt64) -> Int32
-pub fn IDWriteFontFace::get_recommended_rendering_mode_checked(Self, Float, Float, Int32, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace::get_recommended_rendering_mode_checked(Self, Float, Float, Int32, IDWriteRenderingParams) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace::get_simulations(Self) -> Int32
 pub fn IDWriteFontFace::get_type(Self) -> Int32
 pub fn IDWriteFontFace::iid() -> @Win32Runtime.Guid
@@ -1240,7 +1439,7 @@ pub fn IDWriteFontFace::release(Self) -> UInt32
 pub fn IDWriteFontFace::release_font_table(Self, UInt64) -> Unit
 pub fn IDWriteFontFace::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFontFace::try_get_font_table(Self, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFontFace::try_get_font_table_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace::try_get_font_table_checked(Self, UInt32) -> (UInt64, UInt32, UInt64, Bool) raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFace
 pub impl @Win32Runtime.ComInterface for IDWriteFontFace
 pub impl @Win32Runtime.IsComInterface for IDWriteFontFace
@@ -1273,7 +1472,7 @@ pub fn IDWriteFontFace3::get_family_names_checked(Self) -> IDWriteLocalizedStrin
 pub fn IDWriteFontFace3::get_files(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace3::get_files_checked(Self, UInt64, font_files? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_font_face_reference(Self, UInt64) -> Int32
-pub fn IDWriteFontFace3::get_font_face_reference_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace3::get_font_face_reference_checked(Self) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_gdi_compatible_glyph_advances(Self, Float, Float, UInt64, Int32, Int32, UInt32, UInt64, UInt64) -> Int32
 pub fn IDWriteFontFace3::get_gdi_compatible_glyph_advances_checked(Self, Float, Float, UInt64, Bool, Bool, UInt32, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_gdi_compatible_glyph_metrics(Self, Float, Float, UInt64, Int32, UInt64, UInt32, UInt64, Int32) -> Int32
@@ -1299,13 +1498,13 @@ pub fn IDWriteFontFace3::get_palette_entries_checked(Self, UInt32, UInt32, UInt3
 pub fn IDWriteFontFace3::get_palette_entry_count(Self) -> UInt32
 pub fn IDWriteFontFace3::get_panose(Self, UInt64) -> Unit
 pub fn IDWriteFontFace3::get_recommended_rendering_mode(Self, Float, Float, Int32, UInt64, UInt64) -> Int32
-pub fn IDWriteFontFace3::get_recommended_rendering_mode_checked(Self, Float, Float, Int32, UInt64) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace3::get_recommended_rendering_mode_checked(Self, Float, Float, Int32, IDWriteRenderingParams) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_recommended_rendering_mode_v27(Self, Float, Float, Float, UInt64, Int32, Int32, Int32, UInt64) -> Int32
 pub fn IDWriteFontFace3::get_recommended_rendering_mode_v27_checked(Self, Float, Float, Float, UInt64, Bool, Int32, Int32) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_recommended_rendering_mode_v34(Self, Float, Float, Float, UInt64, Int32, Int32, Int32, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFontFace3::get_recommended_rendering_mode_v34_checked(Self, Float, Float, Float, UInt64, Bool, Int32, Int32, UInt64) -> (Int32, Int32) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace3::get_recommended_rendering_mode_v34_checked(Self, Float, Float, Float, UInt64, Bool, Int32, Int32, IDWriteRenderingParams) -> (Int32, Int32) raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_recommended_rendering_mode_v44(Self, Float, Float, Float, UInt64, Int32, Int32, Int32, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFontFace3::get_recommended_rendering_mode_v44_checked(Self, Float, Float, Float, UInt64, Bool, Int32, Int32, UInt64) -> (Int32, Int32) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace3::get_recommended_rendering_mode_v44_checked(Self, Float, Float, Float, UInt64, Bool, Int32, Int32, IDWriteRenderingParams) -> (Int32, Int32) raise @Win32Runtime.Win32Failure
 pub fn IDWriteFontFace3::get_simulations(Self) -> Int32
 pub fn IDWriteFontFace3::get_stretch(Self) -> Int32
 pub fn IDWriteFontFace3::get_style(Self) -> Int32
@@ -1333,10 +1532,55 @@ pub fn IDWriteFontFace3::release(Self) -> UInt32
 pub fn IDWriteFontFace3::release_font_table(Self, UInt64) -> Unit
 pub fn IDWriteFontFace3::tap(Self, (Self) -> Unit) -> Self
 pub fn IDWriteFontFace3::try_get_font_table(Self, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int32
-pub fn IDWriteFontFace3::try_get_font_table_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr, Bool) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFace3::try_get_font_table_checked(Self, UInt32) -> (UInt64, UInt32, UInt64, Bool) raise @Win32Runtime.Win32Failure
 pub impl @Win32Runtime.AsComPtr for IDWriteFontFace3
 pub impl @Win32Runtime.ComInterface for IDWriteFontFace3
 pub impl @Win32Runtime.IsComInterface for IDWriteFontFace3
+
+pub struct IDWriteFontFaceReference(@Win32Runtime.ComPtr)
+pub fn IDWriteFontFaceReference::add_ref(Self) -> UInt32
+pub fn IDWriteFontFaceReference::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFaceReference::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFaceReference::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteFontFaceReference::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteFontFaceReference::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteFontFaceReference::create_font_face(Self, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::create_font_face_checked(Self) -> IDWriteFontFace3 raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::create_font_face_with_simulations(Self, Int32, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::create_font_face_with_simulations_checked(Self, Int32) -> IDWriteFontFace3 raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::enqueue_character_download_request(Self, UInt64, UInt32) -> Int32
+pub fn IDWriteFontFaceReference::enqueue_character_download_request_checked(Self, String, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::enqueue_file_fragment_download_request(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::enqueue_file_fragment_download_request_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::enqueue_font_download_request(Self) -> Int32
+pub fn IDWriteFontFaceReference::enqueue_font_download_request_checked(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::enqueue_glyph_download_request(Self, UInt64, UInt32) -> Int32
+pub fn IDWriteFontFaceReference::enqueue_glyph_download_request_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::equals(Self, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteFontFaceReference::from_raw(UInt64) -> Self?
+pub fn IDWriteFontFaceReference::get_file_size(Self) -> UInt64
+pub fn IDWriteFontFaceReference::get_file_time(Self, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::get_file_time_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::get_font_face_index(Self) -> UInt32
+pub fn IDWriteFontFaceReference::get_font_file(Self, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::get_font_file_checked(Self) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::get_local_file_size(Self) -> UInt64
+pub fn IDWriteFontFaceReference::get_locality(Self) -> Int32
+pub fn IDWriteFontFaceReference::get_simulations(Self) -> Int32
+pub fn IDWriteFontFaceReference::iid() -> @Win32Runtime.Guid
+pub fn IDWriteFontFaceReference::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFaceReference::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFaceReference::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontFaceReference::raw_ptr(Self) -> UInt64
+pub fn IDWriteFontFaceReference::release(Self) -> UInt32
+pub fn IDWriteFontFaceReference::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFaceReference
+pub impl @Win32Runtime.ComInterface for IDWriteFontFaceReference
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFaceReference
 
 pub struct IDWriteFontFallback(@Win32Runtime.ComPtr)
 pub fn IDWriteFontFallback::add_ref(Self) -> UInt32
@@ -1363,6 +1607,139 @@ pub impl @Win32Runtime.AsComPtr for IDWriteFontFallback
 pub impl @Win32Runtime.ComInterface for IDWriteFontFallback
 pub impl @Win32Runtime.IsComInterface for IDWriteFontFallback
 
+pub struct IDWriteFontFile(@Win32Runtime.ComPtr)
+pub fn IDWriteFontFile::add_ref(Self) -> UInt32
+pub fn IDWriteFontFile::analyze(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteFontFile::analyze_checked(Self, font_face_type? : UInt64) -> (Bool, Int32, UInt32) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFile::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteFontFile::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFile::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteFontFile::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteFontFile::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteFontFile::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteFontFile::from_raw(UInt64) -> Self?
+pub fn IDWriteFontFile::get_loader(Self, UInt64) -> Int32
+pub fn IDWriteFontFile::get_loader_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFile::get_reference_key(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontFile::get_reference_key_checked(Self) -> (UInt64, UInt32) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFile::iid() -> @Win32Runtime.Guid
+pub fn IDWriteFontFile::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontFile::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFile::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontFile::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontFile::raw_ptr(Self) -> UInt64
+pub fn IDWriteFontFile::release(Self) -> UInt32
+pub fn IDWriteFontFile::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteFontFile
+pub impl @Win32Runtime.ComInterface for IDWriteFontFile
+pub impl @Win32Runtime.IsComInterface for IDWriteFontFile
+
+pub struct IDWriteFontSet(@Win32Runtime.ComPtr)
+pub fn IDWriteFontSet::add_ref(Self) -> UInt32
+pub fn IDWriteFontSet::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteFontSet::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontSet::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteFontSet::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteFontSet::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteFontSet::find_font_face(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteFontSet::find_font_face_checked(Self, IDWriteFontFace) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::find_font_face_reference(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteFontSet::find_font_face_reference_checked(Self, IDWriteFontFaceReference) -> (UInt32, Bool) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteFontSet::from_raw(UInt64) -> Self?
+pub fn IDWriteFontSet::get_font_count(Self) -> UInt32
+pub fn IDWriteFontSet::get_font_face_reference(Self, UInt32, UInt64) -> Int32
+pub fn IDWriteFontSet::get_font_face_reference_checked(Self, UInt32) -> IDWriteFontFaceReference raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::get_matching_fonts(Self, UInt64, Int32, Int32, Int32, UInt64) -> Int32
+pub fn IDWriteFontSet::get_matching_fonts_checked(Self, String, Int32, Int32, Int32) -> Self raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::get_matching_fonts_v12(Self, UInt64, UInt32, UInt64) -> Int32
+pub fn IDWriteFontSet::get_matching_fonts_v12_checked(Self, UInt64, UInt32) -> Self raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::get_property_occurrence_count(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontSet::get_property_occurrence_count_checked(Self, UInt64) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::get_property_values(Self, Int32, UInt64) -> Int32
+pub fn IDWriteFontSet::get_property_values_checked(Self, Int32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::get_property_values_v8(Self, Int32, UInt64, UInt64) -> Int32
+pub fn IDWriteFontSet::get_property_values_v8_checked(Self, Int32, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::get_property_values_v9(Self, UInt32, Int32, UInt64, UInt64) -> Int32
+pub fn IDWriteFontSet::get_property_values_v9_checked(Self, UInt32, Int32) -> (Bool, IDWriteLocalizedStrings) raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::iid() -> @Win32Runtime.Guid
+pub fn IDWriteFontSet::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteFontSet::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteFontSet::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteFontSet::raw_ptr(Self) -> UInt64
+pub fn IDWriteFontSet::release(Self) -> UInt32
+pub fn IDWriteFontSet::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteFontSet
+pub impl @Win32Runtime.ComInterface for IDWriteFontSet
+pub impl @Win32Runtime.IsComInterface for IDWriteFontSet
+
+pub struct IDWriteGdiInterop(@Win32Runtime.ComPtr)
+pub fn IDWriteGdiInterop::add_ref(Self) -> UInt32
+pub fn IDWriteGdiInterop::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteGdiInterop::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGdiInterop::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteGdiInterop::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteGdiInterop::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteGdiInterop::convert_font_face_to_logfont(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteGdiInterop::convert_font_face_to_logfont_checked(Self, IDWriteFontFace, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::convert_font_to_logfont(Self, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteGdiInterop::convert_font_to_logfont_checked(Self, UInt64, UInt64) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::create_bitmap_render_target(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IDWriteGdiInterop::create_bitmap_render_target_checked(Self, UInt64, UInt32, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::create_font_face_from_hdc(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteGdiInterop::create_font_face_from_hdc_checked(Self, UInt64) -> IDWriteFontFace raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::create_font_from_logfont(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteGdiInterop::create_font_from_logfont_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteGdiInterop::from_raw(UInt64) -> Self?
+pub fn IDWriteGdiInterop::iid() -> @Win32Runtime.Guid
+pub fn IDWriteGdiInterop::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGdiInterop::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteGdiInterop::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteGdiInterop::raw_ptr(Self) -> UInt64
+pub fn IDWriteGdiInterop::release(Self) -> UInt32
+pub fn IDWriteGdiInterop::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteGdiInterop
+pub impl @Win32Runtime.ComInterface for IDWriteGdiInterop
+pub impl @Win32Runtime.IsComInterface for IDWriteGdiInterop
+
+pub struct IDWriteGlyphRunAnalysis(@Win32Runtime.ComPtr)
+pub fn IDWriteGlyphRunAnalysis::add_ref(Self) -> UInt32
+pub fn IDWriteGlyphRunAnalysis::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteGlyphRunAnalysis::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGlyphRunAnalysis::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteGlyphRunAnalysis::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteGlyphRunAnalysis::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteGlyphRunAnalysis::create_alpha_texture(Self, Int32, UInt64, UInt64, UInt32) -> Int32
+pub fn IDWriteGlyphRunAnalysis::create_alpha_texture_checked(Self, Int32, UInt64, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteGlyphRunAnalysis::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteGlyphRunAnalysis::from_raw(UInt64) -> Self?
+pub fn IDWriteGlyphRunAnalysis::get_alpha_blend_params(Self, UInt64, UInt64, UInt64, UInt64) -> Int32
+pub fn IDWriteGlyphRunAnalysis::get_alpha_blend_params_checked(Self, IDWriteRenderingParams) -> (Float, Float, Float) raise @Win32Runtime.Win32Failure
+pub fn IDWriteGlyphRunAnalysis::get_alpha_texture_bounds(Self, Int32, UInt64) -> Int32
+pub fn IDWriteGlyphRunAnalysis::get_alpha_texture_bounds_checked(Self, Int32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteGlyphRunAnalysis::iid() -> @Win32Runtime.Guid
+pub fn IDWriteGlyphRunAnalysis::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteGlyphRunAnalysis::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteGlyphRunAnalysis::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteGlyphRunAnalysis::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteGlyphRunAnalysis::raw_ptr(Self) -> UInt64
+pub fn IDWriteGlyphRunAnalysis::release(Self) -> UInt32
+pub fn IDWriteGlyphRunAnalysis::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteGlyphRunAnalysis
+pub impl @Win32Runtime.ComInterface for IDWriteGlyphRunAnalysis
+pub impl @Win32Runtime.IsComInterface for IDWriteGlyphRunAnalysis
+
 pub struct IDWriteInMemoryFontFileLoader(@Win32Runtime.ComPtr)
 pub fn IDWriteInMemoryFontFileLoader::add_ref(Self) -> UInt32
 pub fn IDWriteInMemoryFontFileLoader::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -1373,7 +1750,7 @@ pub fn IDWriteInMemoryFontFileLoader::com_from_ptr(@Win32Runtime.ComPtr) -> Self
 #deprecated
 pub fn IDWriteInMemoryFontFileLoader::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn IDWriteInMemoryFontFileLoader::create_in_memory_font_file_reference(Self, UInt64, UInt64, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteInMemoryFontFileLoader::create_in_memory_font_file_reference_checked(Self, IDWriteFactory, UInt64, UInt32, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteInMemoryFontFileLoader::create_in_memory_font_file_reference_checked(Self, IDWriteFactory, UInt64, UInt32, UInt64) -> IDWriteFontFile raise @Win32Runtime.Win32Failure
 pub fn IDWriteInMemoryFontFileLoader::create_stream_from_key(Self, UInt64, UInt32, UInt64) -> Int32
 pub fn IDWriteInMemoryFontFileLoader::create_stream_from_key_checked(Self, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IDWriteInMemoryFontFileLoader::from_com_ptr(@Win32Runtime.ComPtr) -> Self
@@ -1466,6 +1843,29 @@ pub impl @Win32Runtime.AsComPtr for IDWriteLocalizedStrings
 pub impl @Win32Runtime.ComInterface for IDWriteLocalizedStrings
 pub impl @Win32Runtime.IsComInterface for IDWriteLocalizedStrings
 
+pub struct IDWriteNumberSubstitution(@Win32Runtime.ComPtr)
+pub fn IDWriteNumberSubstitution::add_ref(Self) -> UInt32
+pub fn IDWriteNumberSubstitution::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteNumberSubstitution::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteNumberSubstitution::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteNumberSubstitution::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteNumberSubstitution::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteNumberSubstitution::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteNumberSubstitution::from_raw(UInt64) -> Self?
+pub fn IDWriteNumberSubstitution::iid() -> @Win32Runtime.Guid
+pub fn IDWriteNumberSubstitution::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteNumberSubstitution::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteNumberSubstitution::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteNumberSubstitution::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteNumberSubstitution::raw_ptr(Self) -> UInt64
+pub fn IDWriteNumberSubstitution::release(Self) -> UInt32
+pub fn IDWriteNumberSubstitution::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteNumberSubstitution
+pub impl @Win32Runtime.ComInterface for IDWriteNumberSubstitution
+pub impl @Win32Runtime.IsComInterface for IDWriteNumberSubstitution
+
 pub struct IDWritePixelSnapping(@Win32Runtime.ComPtr)
 pub fn IDWritePixelSnapping::add_ref(Self) -> UInt32
 pub fn IDWritePixelSnapping::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -1494,6 +1894,158 @@ pub fn IDWritePixelSnapping::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IDWritePixelSnapping
 pub impl @Win32Runtime.ComInterface for IDWritePixelSnapping
 pub impl @Win32Runtime.IsComInterface for IDWritePixelSnapping
+
+pub struct IDWriteRenderingParams(@Win32Runtime.ComPtr)
+pub fn IDWriteRenderingParams::add_ref(Self) -> UInt32
+pub fn IDWriteRenderingParams::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteRenderingParams::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteRenderingParams::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteRenderingParams::from_raw(UInt64) -> Self?
+pub fn IDWriteRenderingParams::get_clear_type_level(Self) -> Float
+pub fn IDWriteRenderingParams::get_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams::get_gamma(Self) -> Float
+pub fn IDWriteRenderingParams::get_pixel_geometry(Self) -> Int32
+pub fn IDWriteRenderingParams::get_rendering_mode(Self) -> Int32
+pub fn IDWriteRenderingParams::iid() -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteRenderingParams::raw_ptr(Self) -> UInt64
+pub fn IDWriteRenderingParams::release(Self) -> UInt32
+pub fn IDWriteRenderingParams::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams
+
+pub struct IDWriteRenderingParams1(@Win32Runtime.ComPtr)
+pub fn IDWriteRenderingParams1::add_ref(Self) -> UInt32
+pub fn IDWriteRenderingParams1::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams1::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams1::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteRenderingParams1::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteRenderingParams1::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams1::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteRenderingParams1::from_raw(UInt64) -> Self?
+pub fn IDWriteRenderingParams1::get_clear_type_level(Self) -> Float
+pub fn IDWriteRenderingParams1::get_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams1::get_gamma(Self) -> Float
+pub fn IDWriteRenderingParams1::get_grayscale_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams1::get_pixel_geometry(Self) -> Int32
+pub fn IDWriteRenderingParams1::get_rendering_mode(Self) -> Int32
+pub fn IDWriteRenderingParams1::iid() -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams1::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams1::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams1::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams1::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteRenderingParams1::raw_ptr(Self) -> UInt64
+pub fn IDWriteRenderingParams1::release(Self) -> UInt32
+pub fn IDWriteRenderingParams1::tap(Self, (Self) -> Unit) -> Self
+pub fn IDWriteRenderingParams1::to_id_write_rendering_params(Self) -> IDWriteRenderingParams
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams1
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams1
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams1
+
+pub struct IDWriteRenderingParams2(@Win32Runtime.ComPtr)
+pub fn IDWriteRenderingParams2::add_ref(Self) -> UInt32
+pub fn IDWriteRenderingParams2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams2::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams2::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteRenderingParams2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteRenderingParams2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteRenderingParams2::from_raw(UInt64) -> Self?
+pub fn IDWriteRenderingParams2::get_clear_type_level(Self) -> Float
+pub fn IDWriteRenderingParams2::get_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams2::get_gamma(Self) -> Float
+pub fn IDWriteRenderingParams2::get_grayscale_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams2::get_grid_fit_mode(Self) -> Int32
+pub fn IDWriteRenderingParams2::get_pixel_geometry(Self) -> Int32
+pub fn IDWriteRenderingParams2::get_rendering_mode(Self) -> Int32
+pub fn IDWriteRenderingParams2::iid() -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams2::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams2::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteRenderingParams2::raw_ptr(Self) -> UInt64
+pub fn IDWriteRenderingParams2::release(Self) -> UInt32
+pub fn IDWriteRenderingParams2::tap(Self, (Self) -> Unit) -> Self
+pub fn IDWriteRenderingParams2::to_id_write_rendering_params1(Self) -> IDWriteRenderingParams1
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams2
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams2
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams2
+
+pub struct IDWriteRenderingParams3(@Win32Runtime.ComPtr)
+pub fn IDWriteRenderingParams3::add_ref(Self) -> UInt32
+pub fn IDWriteRenderingParams3::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteRenderingParams3::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams3::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteRenderingParams3::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteRenderingParams3::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams3::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteRenderingParams3::from_raw(UInt64) -> Self?
+pub fn IDWriteRenderingParams3::get_clear_type_level(Self) -> Float
+pub fn IDWriteRenderingParams3::get_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams3::get_gamma(Self) -> Float
+pub fn IDWriteRenderingParams3::get_grayscale_enhanced_contrast(Self) -> Float
+pub fn IDWriteRenderingParams3::get_grid_fit_mode(Self) -> Int32
+pub fn IDWriteRenderingParams3::get_pixel_geometry(Self) -> Int32
+pub fn IDWriteRenderingParams3::get_rendering_mode(Self) -> Int32
+pub fn IDWriteRenderingParams3::get_rendering_mode1(Self) -> Int32
+pub fn IDWriteRenderingParams3::iid() -> @Win32Runtime.Guid
+pub fn IDWriteRenderingParams3::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteRenderingParams3::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams3::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteRenderingParams3::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteRenderingParams3::raw_ptr(Self) -> UInt64
+pub fn IDWriteRenderingParams3::release(Self) -> UInt32
+pub fn IDWriteRenderingParams3::tap(Self, (Self) -> Unit) -> Self
+pub fn IDWriteRenderingParams3::to_id_write_rendering_params2(Self) -> IDWriteRenderingParams2
+pub impl @Win32Runtime.AsComPtr for IDWriteRenderingParams3
+pub impl @Win32Runtime.ComInterface for IDWriteRenderingParams3
+pub impl @Win32Runtime.IsComInterface for IDWriteRenderingParams3
+
+pub struct IDWriteTextAnalyzer(@Win32Runtime.ComPtr)
+pub fn IDWriteTextAnalyzer::add_ref(Self) -> UInt32
+pub fn IDWriteTextAnalyzer::analyze_bidi(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IDWriteTextAnalyzer::analyze_bidi_checked(Self, UInt64, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextAnalyzer::analyze_line_breakpoints(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IDWriteTextAnalyzer::analyze_line_breakpoints_checked(Self, UInt64, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextAnalyzer::analyze_number_substitution(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IDWriteTextAnalyzer::analyze_number_substitution_checked(Self, UInt64, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextAnalyzer::analyze_script(Self, UInt64, UInt32, UInt32, UInt64) -> Int32
+pub fn IDWriteTextAnalyzer::analyze_script_checked(Self, UInt64, UInt32, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextAnalyzer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteTextAnalyzer::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextAnalyzer::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteTextAnalyzer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteTextAnalyzer::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteTextAnalyzer::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteTextAnalyzer::from_raw(UInt64) -> Self?
+pub fn IDWriteTextAnalyzer::iid() -> @Win32Runtime.Guid
+pub fn IDWriteTextAnalyzer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTextAnalyzer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextAnalyzer::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextAnalyzer::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteTextAnalyzer::raw_ptr(Self) -> UInt64
+pub fn IDWriteTextAnalyzer::release(Self) -> UInt32
+pub fn IDWriteTextAnalyzer::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteTextAnalyzer
+pub impl @Win32Runtime.ComInterface for IDWriteTextAnalyzer
+pub impl @Win32Runtime.IsComInterface for IDWriteTextAnalyzer
 
 pub struct IDWriteTextFormat(@Win32Runtime.ComPtr)
 pub fn IDWriteTextFormat::add_ref(Self) -> UInt32
@@ -1627,7 +2179,7 @@ pub fn IDWriteTextLayout::get_text_alignment(Self) -> Int32
 pub fn IDWriteTextLayout::get_trimming(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout::get_trimming_checked(Self, UInt64) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::get_typography(Self, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteTextLayout::get_typography_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextLayout::get_typography_checked(Self, UInt32) -> (IDWriteTypography, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::get_underline(Self, UInt32, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout::get_underline_checked(Self, UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::get_word_wrapping(Self) -> Int32
@@ -1683,7 +2235,7 @@ pub fn IDWriteTextLayout::set_text_alignment_checked(Self, Int32) -> Unit raise 
 pub fn IDWriteTextLayout::set_trimming(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout::set_trimming_checked(Self, UInt64, IDWriteInlineObject) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::set_typography(Self, UInt64, Bytes) -> Int32
-pub fn IDWriteTextLayout::set_typography_checked(Self, UInt64, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextLayout::set_typography_checked(Self, IDWriteTypography, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::set_underline(Self, Int32, Bytes) -> Int32
 pub fn IDWriteTextLayout::set_underline_checked(Self, Bool, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout::set_word_wrapping(Self, Int32) -> Int32
@@ -1769,7 +2321,7 @@ pub fn IDWriteTextLayout1::get_text_alignment(Self) -> Int32
 pub fn IDWriteTextLayout1::get_trimming(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout1::get_trimming_checked(Self, UInt64) -> IDWriteInlineObject raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::get_typography(Self, UInt32, UInt64, UInt64) -> Int32
-pub fn IDWriteTextLayout1::get_typography_checked(Self, UInt32) -> (@Win32Runtime.ComPtr, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextLayout1::get_typography_checked(Self, UInt32) -> (IDWriteTypography, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::get_underline(Self, UInt32, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout1::get_underline_checked(Self, UInt32) -> (Bool, DWRITE_TEXT_RANGE) raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::get_word_wrapping(Self) -> Int32
@@ -1829,7 +2381,7 @@ pub fn IDWriteTextLayout1::set_text_alignment_checked(Self, Int32) -> Unit raise
 pub fn IDWriteTextLayout1::set_trimming(Self, UInt64, UInt64) -> Int32
 pub fn IDWriteTextLayout1::set_trimming_checked(Self, UInt64, IDWriteInlineObject) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::set_typography(Self, UInt64, Bytes) -> Int32
-pub fn IDWriteTextLayout1::set_typography_checked(Self, UInt64, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTextLayout1::set_typography_checked(Self, IDWriteTypography, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::set_underline(Self, Int32, Bytes) -> Int32
 pub fn IDWriteTextLayout1::set_underline_checked(Self, Bool, DWRITE_TEXT_RANGE) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDWriteTextLayout1::set_word_wrapping(Self, Int32) -> Int32
@@ -1890,6 +2442,34 @@ pub(all) struct IDWriteTextRendererImpl {
   draw_inline_object : (UInt64, Float, Float, UInt64, Bool, Bool, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 }
 pub fn IDWriteTextRendererImpl::default() -> Self
+
+pub struct IDWriteTypography(@Win32Runtime.ComPtr)
+pub fn IDWriteTypography::add_font_feature(Self, Bytes) -> Int32
+pub fn IDWriteTypography::add_font_feature_checked(Self, Bytes) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTypography::add_ref(Self) -> UInt32
+pub fn IDWriteTypography::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] IDWriteTypography::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTypography::cast_as(Self) -> T?
+#deprecated
+pub fn IDWriteTypography::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDWriteTypography::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDWriteTypography::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDWriteTypography::from_raw(UInt64) -> Self?
+pub fn IDWriteTypography::get_font_feature(Self, UInt32, UInt64) -> Int32
+pub fn IDWriteTypography::get_font_feature_checked(Self, UInt32, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDWriteTypography::get_font_feature_count(Self) -> UInt32
+pub fn IDWriteTypography::iid() -> @Win32Runtime.Guid
+pub fn IDWriteTypography::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDWriteTypography::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDWriteTypography::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDWriteTypography::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn IDWriteTypography::raw_ptr(Self) -> UInt64
+pub fn IDWriteTypography::release(Self) -> UInt32
+pub fn IDWriteTypography::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDWriteTypography
+pub impl @Win32Runtime.ComInterface for IDWriteTypography
+pub impl @Win32Runtime.IsComInterface for IDWriteTypography
 
 pub struct TextMeasureBatch {
   // private fields

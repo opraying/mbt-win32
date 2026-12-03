@@ -36,6 +36,14 @@ extern "C" fn win32_live_hstrings_ffi() -> Int32 = "win32_live_hstrings"
 extern "C" fn win32_hstring_from_string_ffi(s : String) -> HString = "win32_hstring_from_string"
 
 ///|
+#borrow(s)
+extern "C" fn win32_hstring_from_string_slice_ffi(
+  s : String,
+  offset : Int32,
+  len : Int32,
+) -> HString = "win32_hstring_from_string_slice"
+
+///|
 extern "C" fn win32_hstring_last_hr_ffi() -> Int32 = "win32_hstring_last_hr"
 
 ///|
@@ -50,6 +58,19 @@ pub fn HString::from_string(s : String) -> HString raise Win32Failure {
     return win32_hstring_from_raw_ffi(0UL)
   }
   let h = win32_hstring_from_string_ffi(s)
+  check_hresult(win32_hstring_last_hr_ffi())
+  h
+}
+
+///|
+/// Create an owned WinRT `HString` directly from a `StringView` slice
+/// (UTF-16LE, zero intermediate `String` allocation).
+pub fn HString::from_string_view(s : StringView) -> HString raise Win32Failure {
+  let len = s.length()
+  if len <= 0 {
+    return win32_hstring_from_raw_ffi(0UL)
+  }
+  let h = win32_hstring_from_string_slice_ffi(s.data(), s.start_offset(), len)
   check_hresult(win32_hstring_last_hr_ffi())
   h
 }

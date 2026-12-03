@@ -27,6 +27,21 @@ extern "C" fn win32_wide_slice_to_string_ffi(
 
 ///|
 #borrow(b)
+extern "C" fn win32_wide_bytes_slice_to_string_ffi(
+  b : Bytes,
+  offset : Int32,
+  byte_len : Int32,
+) -> String = "win32_wide_bytes_slice_to_string"
+
+///|
+#borrow(b)
+extern "C" fn win32_wide_fixed_slice_to_string_ffi(
+  b : FixedArray[Byte],
+  code_units : Int32,
+) -> String = "win32_wide_slice_to_string"
+
+///|
+#borrow(b)
 extern "C" fn win32_wide_cstr_to_string_ffi(b : Bytes) -> String = "win32_wide_cstr_to_string"
 
 ///|
@@ -51,6 +66,31 @@ pub fn from_wide_slice(b : Bytes, code_units : Int32) -> String {
     return ""
   }
   win32_wide_slice_to_string_ffi(b, code_units)
+}
+
+///|
+/// Decode a UTF-16LE `BytesView` directly into a MoonBit `String` without
+/// copying the slice into an intermediate `Bytes`. Trailing odd byte (if any)
+/// is ignored.
+pub fn from_wide_bytes_view(b : BytesView) -> String {
+  let byte_len = b.length()
+  if byte_len < 2 {
+    return ""
+  }
+  win32_wide_bytes_slice_to_string_ffi(b.data(), b.start_offset(), byte_len)
+}
+
+///|
+/// Decode `code_units` UTF-16LE code units directly from a `FixedArray[Byte]`
+/// buffer without copying into an intermediate `Bytes`.
+pub fn from_wide_fixed_slice(
+  b : FixedArray[Byte],
+  code_units : Int32,
+) -> String {
+  if code_units <= 0 {
+    return ""
+  }
+  win32_wide_fixed_slice_to_string_ffi(b, code_units)
 }
 
 ///|

@@ -36,6 +36,19 @@ names = [
   "IDWriteFontFace",
   "IDWriteFontFace3",
   "IDWriteLocalizedStrings",
+  "IDWriteRenderingParams",
+  "IDWriteRenderingParams1",
+  "IDWriteRenderingParams2",
+  "IDWriteRenderingParams3",
+  "IDWriteGlyphRunAnalysis",
+  "IDWriteFontFile",
+  "IDWriteTypography",
+  "IDWriteFontFaceReference",
+  "IDWriteNumberSubstitution",
+  "IDWriteTextAnalyzer",
+  "IDWriteGdiInterop",
+  "IDWriteColorGlyphRunEnumerator",
+  "IDWriteFontSet",
 ]
 
 [struct_layouts]

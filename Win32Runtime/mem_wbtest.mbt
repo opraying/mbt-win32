@@ -66,3 +66,19 @@ test "ptr_read_bytes and ptr_write_bytes_view slice roundtrip" {
   ptr_write_bytes_view(base, payload[:])
   assert_eq(ptr_read_bytes(base, 8), payload)
 }
+
+///|
+test "ptr_read_into_fixed copies directly into FixedArray slice" {
+  let src_buf = FixedArray::from_array([
+    b'\x10', b'\x20', b'\x30', b'\x40', b'\x50',
+  ])
+  defer keep_alive_fixed(src_buf)
+  let dst = FixedArray::make(8, b'\xAA')
+  ptr_read_into_fixed(fixed_bytes_ptr(src_buf), dst, 2, 4)
+  assert_eq(Bytes::from_array(dst), b"\xAA\xAA\x10\x20\x30\x40\xAA\xAA")
+  // Null / zero-length / out-of-range are safe no-ops
+  ptr_read_into_fixed(0UL, dst, 0, 4)
+  ptr_read_into_fixed(fixed_bytes_ptr(src_buf), dst, 0, 0)
+  ptr_read_into_fixed(fixed_bytes_ptr(src_buf), dst, 6, 4)
+  assert_eq(Bytes::from_array(dst), b"\xAA\xAA\x10\x20\x30\x40\xAA\xAA")
+}

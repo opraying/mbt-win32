@@ -15,8 +15,7 @@
 #define WIN32_COM_CALL
 #endif
 
-extern int32_t win32_gil_leaf_release(void);
-extern void win32_gil_restore(int32_t token);
+#include "../Win32Runtime/runtime.h"
 
 enum {
   D2D1_BATCH_CMD_CLEAR = 1,

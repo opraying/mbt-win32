@@ -621,3 +621,98 @@ test "COM emit omits tap from AsComPtr extend when interface already defines Tap
   assert_true(mbt.contains("pub fn ITap::tap(self : ITap) -> Unit"))
   assert_false(mbt.contains("pub extend ITap with @Win32Runtime.AsComPtr::"))
 }
+
+///|
+test "COM checked [Out] void** maps to ComPtr only with ComOutPtr or prior GUID*, else UInt64" {
+  let ty_hresult : TypeIr = { kind: "i4", name: "HRESULT", inner: None, }
+  let ty_bool : TypeIr = { kind: "i4", name: "BOOL", inner: None, }
+  let ty_void_pp = ty_ptr(ty_ptr(ty_void()))
+  let ir : UnitIr = {
+    schema: "mbtwin-ir5",
+    source: "test",
+    methods: [],
+    struct_sizes: Map([]),
+    constants: [],
+    struct_offsets: [],
+    interfaces: [
+      {
+        name: "IFontFaceDemo",
+        ns: "Test",
+        guid: None,
+        base: "IUnknown",
+        methods: [
+          {
+            // Non-COM raw out void** (IDWriteFontFace::TryGetFontTable pattern)
+            slot: 3,
+            name: "TryGetFontTable",
+            ret: ty_hresult,
+            params: [
+              make_param("openTypeTableTag", {
+                kind: "u4",
+                name: "",
+                inner: None,
+              }),
+              make_param("tableData", ty_void_pp, flags=PARAM_FLAG_OUT),
+              make_param(
+                "tableSize",
+                ty_ptr({ kind: "u4", name: "", inner: None, }),
+                flags=PARAM_FLAG_OUT,
+              ),
+              make_param("tableContext", ty_void_pp, flags=PARAM_FLAG_OUT),
+              make_param("exists", ty_ptr(ty_bool), flags=PARAM_FLAG_OUT),
+            ],
+          },
+          {
+            // Explicit [ComOutPtr] without preceding GUID*
+            slot: 4,
+            name: "GetComByFlag",
+            ret: ty_hresult,
+            params: [
+              make_param(
+                "ppv",
+                ty_void_pp,
+                flags=PARAM_FLAG_OUT | PARAM_FLAG_COM_OUT_PTR,
+              ),
+            ],
+          },
+          {
+            // Preceding GUID* (riid) QueryInterface / Create* pattern
+            slot: 5,
+            name: "CreateService",
+            ret: ty_hresult,
+            params: [
+              make_param("riid", ty_ptr(ty_valuetype("GUID"))),
+              make_param("ppvObject", ty_void_pp, flags=PARAM_FLAG_OUT),
+            ],
+          },
+        ],
+      },
+    ],
+    doc_urls: Map([]),
+    last_error: Map([]),
+    min_os: Map([]),
+    guids: [],
+    property_keys: [],
+    struct_fields: [],
+    bitfields: [],
+  }
+  let mbt = emit_mbt(ir, "VoidOutTest")
+  // Raw void** -> UInt64 (never wrapped in ComPtr whose finalizer calls Release!)
+  assert_true(
+    mbt.contains(
+      "pub fn IFontFaceDemo::try_get_font_table_checked(self : IFontFaceDemo, open_type_table_tag : UInt32) -> (UInt64, UInt32, UInt64, Bool) raise @Win32Runtime.Win32Failure",
+    ),
+  )
+  // Explicit PARAM_FLAG_COM_OUT_PTR -> ComPtr
+  assert_true(
+    mbt.contains(
+      "pub fn IFontFaceDemo::get_com_by_flag_checked(self : IFontFaceDemo) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure",
+    ),
+  )
+  // Preceding GUID* (riid) -> ComPtr
+  assert_true(
+    mbt.contains(
+      "pub fn IFontFaceDemo::create_service_checked(self : IFontFaceDemo, riid : UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure",
+    ),
+  )
+}

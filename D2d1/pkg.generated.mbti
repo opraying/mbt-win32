@@ -599,6 +599,8 @@ pub fn iid_id2d1_device() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_device_context() -> @Win32Runtime.Guid
 
+pub fn iid_id2d1_drawing_state_block() -> @Win32Runtime.Guid
+
 pub fn iid_id2d1_effect() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_factory() -> @Win32Runtime.Guid
@@ -606,6 +608,8 @@ pub fn iid_id2d1_factory() -> @Win32Runtime.Guid
 pub fn iid_id2d1_factory1() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_geometry() -> @Win32Runtime.Guid
+
+pub fn iid_id2d1_geometry_group() -> @Win32Runtime.Guid
 
 pub fn iid_id2d1_geometry_sink() -> @Win32Runtime.Guid
 
@@ -1165,6 +1169,35 @@ pub impl @Win32Runtime.AsComPtr for ID2D1DeviceContext
 pub impl @Win32Runtime.ComInterface for ID2D1DeviceContext
 pub impl @Win32Runtime.IsComInterface for ID2D1DeviceContext
 
+pub struct ID2D1DrawingStateBlock(@Win32Runtime.ComPtr)
+pub fn ID2D1DrawingStateBlock::add_ref(Self) -> UInt32
+pub fn ID2D1DrawingStateBlock::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1DrawingStateBlock::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DrawingStateBlock::cast_as(Self) -> T?
+#deprecated
+pub fn ID2D1DrawingStateBlock::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1DrawingStateBlock::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1DrawingStateBlock::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1DrawingStateBlock::from_raw(UInt64) -> Self?
+pub fn ID2D1DrawingStateBlock::get_description(Self, UInt64) -> Unit
+pub fn ID2D1DrawingStateBlock::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1DrawingStateBlock::get_text_rendering_params(Self, UInt64) -> Unit
+pub fn ID2D1DrawingStateBlock::iid() -> @Win32Runtime.Guid
+pub fn ID2D1DrawingStateBlock::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1DrawingStateBlock::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1DrawingStateBlock::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1DrawingStateBlock::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1DrawingStateBlock::raw_ptr(Self) -> UInt64
+pub fn ID2D1DrawingStateBlock::release(Self) -> UInt32
+pub fn ID2D1DrawingStateBlock::set_description(Self, UInt64) -> Unit
+pub fn ID2D1DrawingStateBlock::set_text_rendering_params(Self, UInt64) -> Unit
+pub fn ID2D1DrawingStateBlock::tap(Self, (Self) -> Unit) -> Self
+pub fn ID2D1DrawingStateBlock::to_id2d1_resource(Self) -> ID2D1Resource
+pub impl @Win32Runtime.AsComPtr for ID2D1DrawingStateBlock
+pub impl @Win32Runtime.ComInterface for ID2D1DrawingStateBlock
+pub impl @Win32Runtime.IsComInterface for ID2D1DrawingStateBlock
+
 pub struct ID2D1Effect(@Win32Runtime.ComPtr)
 pub fn ID2D1Effect::add_ref(Self) -> UInt32
 pub fn ID2D1Effect::as_com_ptr(Self) -> @Win32Runtime.ComPtr
@@ -1223,13 +1256,13 @@ pub fn ID2D1Factory::com_iid(Unit) -> @Win32Runtime.Guid
 pub fn ID2D1Factory::create_dc_render_target(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory::create_dc_render_target_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_drawing_state_block(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn ID2D1Factory::create_drawing_state_block_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory::create_drawing_state_block_checked(Self, UInt64, UInt64) -> ID2D1DrawingStateBlock raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_dxgi_surface_render_target(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory::create_dxgi_surface_render_target_checked(Self, UInt64, UInt64) -> ID2D1RenderTarget raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_ellipse_geometry(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory::create_ellipse_geometry_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_geometry_group(Self, Int32, UInt64, UInt32, UInt64) -> Int32
-pub fn ID2D1Factory::create_geometry_group_checked(Self, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory::create_geometry_group_checked(Self, Int32, UInt64, UInt32) -> ID2D1GeometryGroup raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_hwnd_render_target(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory::create_hwnd_render_target_checked(Self, UInt64, UInt64) -> ID2D1HwndRenderTarget raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory::create_path_geometry(Self, UInt64) -> Int32
@@ -1276,7 +1309,7 @@ pub fn ID2D1Factory1::create_dc_render_target_checked(Self, UInt64) -> @Win32Run
 pub fn ID2D1Factory1::create_device(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory1::create_device_checked(Self, UInt64) -> ID2D1Device raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::create_drawing_state_block(Self, UInt64, UInt64, UInt64) -> Int32
-pub fn ID2D1Factory1::create_drawing_state_block_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_drawing_state_block_checked(Self, UInt64, UInt64) -> ID2D1DrawingStateBlock raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::create_drawing_state_block_v20(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory1::create_drawing_state_block_v20_checked(Self, UInt64, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::create_dxgi_surface_render_target(Self, UInt64, UInt64, UInt64) -> Int32
@@ -1286,7 +1319,7 @@ pub fn ID2D1Factory1::create_ellipse_geometry_checked(Self, UInt64) -> @Win32Run
 pub fn ID2D1Factory1::create_gdi_metafile(Self, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory1::create_gdi_metafile_checked(Self, UInt64) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::create_geometry_group(Self, Int32, UInt64, UInt32, UInt64) -> Int32
-pub fn ID2D1Factory1::create_geometry_group_checked(Self, Int32, UInt64, UInt32) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1Factory1::create_geometry_group_checked(Self, Int32, UInt64, UInt32) -> ID2D1GeometryGroup raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::create_hwnd_render_target(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn ID2D1Factory1::create_hwnd_render_target_checked(Self, UInt64, UInt64) -> ID2D1HwndRenderTarget raise @Win32Runtime.Win32Failure
 pub fn ID2D1Factory1::create_path_geometry(Self, UInt64) -> Int32
@@ -1383,6 +1416,60 @@ pub fn ID2D1Geometry::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float
 pub impl @Win32Runtime.AsComPtr for ID2D1Geometry
 pub impl @Win32Runtime.ComInterface for ID2D1Geometry
 pub impl @Win32Runtime.IsComInterface for ID2D1Geometry
+
+pub struct ID2D1GeometryGroup(@Win32Runtime.ComPtr)
+pub fn ID2D1GeometryGroup::add_ref(Self) -> UInt32
+pub fn ID2D1GeometryGroup::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.ComInterface] ID2D1GeometryGroup::cast(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometryGroup::cast_as(Self) -> T?
+#deprecated
+pub fn ID2D1GeometryGroup::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ID2D1GeometryGroup::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ID2D1GeometryGroup::combine_with_geometry(Self, UInt64, Int32, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::combine_with_geometry_checked(Self, ID2D1Geometry, Int32, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::compare_with_geometry(Self, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::compare_with_geometry_checked(Self, ID2D1Geometry, UInt64, Float) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::compute_area(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::compute_area_checked(Self, UInt64, Float) -> Float raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::compute_length(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::compute_length_checked(Self, UInt64, Float) -> Float raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::compute_point_at_length(Self, Float, UInt64, Float, UInt64, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::compute_point_at_length_checked(Self, Float, UInt64, Float) -> (D2D_POINT_2F, D2D_POINT_2F) raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::fill_contains_point(Self, Bytes, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::fill_contains_point_checked(Self, D2D_POINT_2F, UInt64, Float) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ID2D1GeometryGroup::from_raw(UInt64) -> Self?
+pub fn ID2D1GeometryGroup::get_bounds(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::get_bounds_checked(Self, UInt64) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::get_factory(Self, UInt64) -> Unit
+pub fn ID2D1GeometryGroup::get_fill_mode(Self) -> Int32
+pub fn ID2D1GeometryGroup::get_source_geometries(Self, UInt64, UInt32) -> Unit
+pub fn ID2D1GeometryGroup::get_source_geometry_count(Self) -> UInt32
+pub fn ID2D1GeometryGroup::get_widened_bounds(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::get_widened_bounds_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float) -> D2D_RECT_F raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::iid() -> @Win32Runtime.Guid
+pub fn ID2D1GeometryGroup::outline(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::outline_checked(Self, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ID2D1GeometryGroup::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::query_interface_v0(Self, UInt64, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::raw_ptr(Self) -> UInt64
+pub fn ID2D1GeometryGroup::release(Self) -> UInt32
+pub fn ID2D1GeometryGroup::simplify(Self, Int32, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::simplify_checked(Self, Int32, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::stroke_contains_point(Self, Bytes, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::stroke_contains_point_checked(Self, D2D_POINT_2F, Float, ID2D1StrokeStyle, UInt64, Float) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::tap(Self, (Self) -> Unit) -> Self
+pub fn ID2D1GeometryGroup::tessellate(Self, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::tessellate_checked(Self, UInt64, Float, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ID2D1GeometryGroup::to_id2d1_geometry(Self) -> ID2D1Geometry
+pub fn ID2D1GeometryGroup::widen(Self, Float, UInt64, UInt64, Float, UInt64) -> Int32
+pub fn ID2D1GeometryGroup::widen_checked(Self, Float, ID2D1StrokeStyle, UInt64, Float, ID2D1SimplifiedGeometrySink) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ID2D1GeometryGroup
+pub impl @Win32Runtime.ComInterface for ID2D1GeometryGroup
+pub impl @Win32Runtime.IsComInterface for ID2D1GeometryGroup
 
 pub struct ID2D1GeometrySink(@Win32Runtime.ComPtr)
 pub fn ID2D1GeometrySink::add_arc(Self, UInt64) -> Unit

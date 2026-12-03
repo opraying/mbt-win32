@@ -587,11 +587,28 @@ fn is_com_wide_str_in(p : ParamIr, nt : TypeIr) -> Bool {
 }
 
 ///|
+fn is_guid_ptr_param(p : ParamIr) -> Bool {
+  let nt = normalize_type(p.ty)
+  if nt.kind != "ptr" || (p.flags & PARAM_FLAG_OUT) != 0 {
+    return false
+  }
+  match nt.inner {
+    Some(inner0) => {
+      let inner = normalize_type(inner0)
+      inner.kind == "valuetype" &&
+      (inner.name == "GUID" || inner.name == "Guid")
+    }
+    None => false
+  }
+}
+
+///|
 fn com_checked_out_kind(
   p : ParamIr,
   nt : TypeIr,
   iface_names : Map[String, Bool],
   emitted_structs : Map[String, Int32],
+  has_prior_guid_ptr : Bool,
 ) -> (String, String, Int32)? {
   // Returns (mbt_out_ty, kind_tag, buf_size)
   if nt.kind != "ptr" ||
@@ -618,7 +635,11 @@ fn com_checked_out_kind(
         Some(("@Win32Runtime.ComPtr", "comptr", 8))
       }
     "ptr" if inner.inner is Some(t2) && normalize_type(t2).kind == "void" =>
-      Some(("@Win32Runtime.ComPtr", "comptr", 8))
+      if (p.flags & PARAM_FLAG_COM_OUT_PTR) != 0 || has_prior_guid_ptr {
+        Some(("@Win32Runtime.ComPtr", "comptr", 8))
+      } else {
+        Some(("UInt64", "u64", 8))
+      }
     "u4" => Some(("UInt32", "u32", 8))
     "i4" =>
       if inner.name == "BOOL" {
@@ -675,6 +696,7 @@ fn emit_com_checked_method(
   let call_args : Array[String] = []
   let outs : Array[(String, String)] = [] // (ty, decode_expr)
   let used : Map[String, Bool] = Map([])
+  let mut seen_guid_ptr = false
   for i, p in m.params {
     let base_arg = param_arg_name(p, i)
     let mut arg = base_arg
@@ -685,7 +707,8 @@ fn emit_com_checked_method(
     }
     used.set(arg, true)
     let nt = normalize_type(p.ty)
-    match com_checked_out_kind(p, nt, iface_names, emitted_structs) {
+    match
+      com_checked_out_kind(p, nt, iface_names, emitted_structs, seen_guid_ptr) {
       Some((oty, okind, osz)) => {
         let b = "w_out_\{outs.length()}"
         if okind.has_prefix("struct:") {
@@ -722,6 +745,9 @@ fn emit_com_checked_method(
         continue
       }
       None => ()
+    }
+    if is_guid_ptr_param(p) {
+      seen_guid_ptr = true
     }
     if is_com_wide_str_in(p, nt) {
       let w = "w_str_\{i}"

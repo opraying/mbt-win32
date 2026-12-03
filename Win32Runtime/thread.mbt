@@ -75,6 +75,9 @@ extern "C" fn win32_thread_exit_code(
 extern "C" fn win32_gil_held_ffi() -> Int32 = "win32_gil_held"
 
 ///|
+extern "C" fn win32_is_realtime_thread_ffi() -> Int32 = "win32_is_realtime_thread"
+
+///|
 /// Runs on the worker thread with the GIL held.
 fn thread_dispatch(slot_id : UInt64) -> UInt32 {
   match thread_slots.get(slot_id) {
@@ -159,6 +162,15 @@ pub fn live_threads() -> Int32 {
 /// Whether the current OS thread holds the MoonBit GIL.
 pub fn gil_held() -> Bool {
   win32_gil_held_ffi() != 0
+}
+
+///|
+/// Whether the calling OS thread is running at real-time / MMCSS priority
+/// (`THREAD_PRIORITY_TIME_CRITICAL` or `REALTIME_PRIORITY_CLASS` on Windows;
+/// always `false` on non-Windows hosts). Real-time audio threads must never
+/// acquire the MoonBit GIL (set `WIN32_ABORT_ON_RT_GIL=1` to abort on violation).
+pub fn is_realtime_thread() -> Bool {
+  win32_is_realtime_thread_ffi() != 0
 }
 
 // ---------------------------------------------------------------------------

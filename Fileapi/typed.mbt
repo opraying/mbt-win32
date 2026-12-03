@@ -264,7 +264,7 @@ pub fn temp_path_string() -> String {
   }
   let len = n.reinterpret_as_int()
   if len < cap {
-    return @Win32Runtime.from_wide_slice(Bytes::from_array(buf), len)
+    return @Win32Runtime.from_wide_fixed_slice(buf, len)
   }
   let buf2 = FixedArray::make((len + 1) * 2, b'\x00')
   let n2 = get_temp_path_w(
@@ -274,10 +274,7 @@ pub fn temp_path_string() -> String {
   if n2 == 0U {
     ""
   } else {
-    @Win32Runtime.from_wide_slice(
-      Bytes::from_array(buf2),
-      n2.reinterpret_as_int(),
-    )
+    @Win32Runtime.from_wide_fixed_slice(buf2, n2.reinterpret_as_int())
   }
 }
 
@@ -786,7 +783,7 @@ fn decode_win32_find_entry(buf : Bytes) -> DirEntry {
   let name = if units == 0 {
     ""
   } else {
-    @Win32Runtime.from_wide_slice(buf[off:off + units * 2].to_owned(), units)
+    @Win32Runtime.from_wide_bytes_view(buf[off:off + units * 2])
   }
   let attributes = @Win32Runtime.read_u32_le(
     buf,

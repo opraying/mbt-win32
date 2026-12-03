@@ -30,3 +30,16 @@ void win32_ptr_copy_from_bytes_slice(
   }
   memcpy((void *)(uintptr_t)dst, data + offset, (size_t)len);
 }
+
+MOONBIT_FFI_EXPORT
+void win32_ptr_copy_to_bytes_slice(
+    uint64_t src, moonbit_bytes_t dst, int32_t offset, int32_t len) {
+  if (src == 0 || dst == NULL || offset < 0 || len <= 0) {
+    return;
+  }
+  int32_t total = (int32_t)Moonbit_array_length(dst);
+  if (offset > total || len > total - offset) {
+    return;
+  }
+  memcpy(dst + offset, (const void *)(uintptr_t)src, (size_t)len);
+}

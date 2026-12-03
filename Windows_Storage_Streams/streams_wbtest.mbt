@@ -438,3 +438,75 @@ async fn run_live_in_memory_stream_roundtrip() -> Unit {
 async test "InMemoryRandomAccessStream roundtrip (Windows live)" {
   run_live_in_memory_stream_roundtrip()
 }
+
+///|
+test "IBuffer zero-copy read/write/utf8/clear helpers and stream RAII wrappers" {
+  let base_com = @Win32Runtime.live_com_ptrs()
+  {
+    let (buf, backing) = make_fake_buffer(16)
+    defer buf.release()
+    let payload = b"xxHello WinRT!yy"
+    buf.write_bytes(payload[2:14])
+    assert_eq(buf.length(), 12U)
+    assert_eq(buf.to_bytes(), b"Hello WinRT!")
+    assert_eq(buf.as_string_utf8(), "Hello WinRT!")
+    // Zero-copy read_into directly into FixedArray slice
+    let dst = FixedArray::make(16, b'\x55')
+    let n = buf.read_into(dst, offset=2)
+    assert_eq(n, 12)
+    assert_eq(Bytes::from_array(dst)[2:14].to_owned(), b"Hello WinRT!")
+    assert_eq(dst[0], b'\x55')
+    assert_eq(dst[14], b'\x55')
+    // Clamped read_into when destination tail is smaller than buffer length
+    let small = FixedArray::make(6, b'\x00')
+    assert_eq(buf.read_into(small, offset=1), 5)
+    assert_eq(Bytes::from_array(small)[1:6].to_owned(), b"Hello")
+    // Clear resets length without freeing backing store
+    buf.clear()
+    assert_eq(buf.length(), 0U)
+    assert_eq(buf.to_bytes(), b"")
+    // Overflow capacity raises E_INVALIDARG (0x80070057)
+    let overflow_ok = try {
+      buf.write_bytes(b"0123456789abcdefX"[:])
+      false
+    } catch {
+      @Win32Runtime.HResultError(hr) => hr.reinterpret_as_uint() == 0x80070057U
+      _ => false
+    }
+    assert_true(overflow_ok)
+    @Win32Runtime.keep_alive_fixed(backing)
+
+    // Scoped reader/writer and extension helpers with mock streams
+    let in_obj = @Win32Runtime.ComObject::new(
+      [IInputStream::iid()],
+      [_ => ()],
+      inspectable=true,
+    )
+    defer in_obj.close()
+    let out_obj = @Win32Runtime.ComObject::new(
+      [IOutputStream::iid()],
+      [_ => ()],
+      inspectable=true,
+    )
+    defer out_obj.close()
+    let in_s = IInputStream::query(in_obj.com())
+    defer in_s.release()
+    let out_s = IOutputStream::query(out_obj.com())
+    defer out_s.release()
+    let r = in_s.to_binary_reader(chunk_size=128)
+    assert_eq(r.chunk_size(), 128)
+    r.close()
+    let w = out_s.to_binary_writer(chunk_size=256)
+    assert_eq(w.chunk_size(), 256)
+    w.close()
+    assert_eq(
+      with_stream_reader(in_s, fn(rd) { rd.chunk_size() }, chunk_size=64),
+      64,
+    )
+    assert_eq(
+      with_stream_writer(out_s, fn(wr) { wr.chunk_size() }, chunk_size=32),
+      32,
+    )
+  }
+  assert_eq(@Win32Runtime.live_com_ptrs(), base_com)
+}

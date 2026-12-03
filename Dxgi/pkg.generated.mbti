@@ -795,7 +795,7 @@ pub fn IDXGIFactory::get_parent_checked(Self, UInt64) -> @Win32Runtime.ComPtr ra
 pub fn IDXGIFactory::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIFactory::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory::get_window_association(Self, UInt64) -> Int32
-pub fn IDXGIFactory::get_window_association_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDXGIFactory::get_window_association_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory::iid() -> @Win32Runtime.Guid
 pub fn IDXGIFactory::make_window_association(Self, UInt64, UInt32) -> Int32
 pub fn IDXGIFactory::make_window_association_checked(Self, UInt64, UInt32) -> Unit raise @Win32Runtime.Win32Failure
@@ -839,7 +839,7 @@ pub fn IDXGIFactory1::get_parent_checked(Self, UInt64) -> @Win32Runtime.ComPtr r
 pub fn IDXGIFactory1::get_private_data(Self, UInt64, UInt64, UInt64) -> Int32
 pub fn IDXGIFactory1::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory1::get_window_association(Self, UInt64) -> Int32
-pub fn IDXGIFactory1::get_window_association_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDXGIFactory1::get_window_association_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory1::iid() -> @Win32Runtime.Guid
 pub fn IDXGIFactory1::is_current(Self) -> Int32
 pub fn IDXGIFactory1::make_window_association(Self, UInt64, UInt32) -> Int32
@@ -892,7 +892,7 @@ pub fn IDXGIFactory2::get_private_data_checked(Self, UInt64, UInt64, UInt64) -> 
 pub fn IDXGIFactory2::get_shared_resource_adapter_luid(Self, UInt64, UInt64) -> Int32
 pub fn IDXGIFactory2::get_shared_resource_adapter_luid_checked(Self, UInt64, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory2::get_window_association(Self, UInt64) -> Int32
-pub fn IDXGIFactory2::get_window_association_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDXGIFactory2::get_window_association_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IDXGIFactory2::iid() -> @Win32Runtime.Guid
 pub fn IDXGIFactory2::is_current(Self) -> Int32
 pub fn IDXGIFactory2::is_windowed_stereo_enabled(Self) -> Int32
@@ -1134,7 +1134,7 @@ pub fn IDXGISwapChain1::get_fullscreen_desc_checked(Self, UInt64) -> Unit raise 
 pub fn IDXGISwapChain1::get_fullscreen_state(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISwapChain1::get_fullscreen_state_checked(Self, p_fullscreen? : UInt64) -> IDXGIOutput raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::get_hwnd(Self, UInt64) -> Int32
-pub fn IDXGISwapChain1::get_hwnd_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDXGISwapChain1::get_hwnd_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::get_last_present_count(Self, UInt64) -> Int32
 pub fn IDXGISwapChain1::get_last_present_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain1::get_parent(Self, UInt64, UInt64) -> Int32
@@ -1213,7 +1213,7 @@ pub fn IDXGISwapChain3::get_fullscreen_desc_checked(Self, UInt64) -> Unit raise 
 pub fn IDXGISwapChain3::get_fullscreen_state(Self, UInt64, UInt64) -> Int32
 pub fn IDXGISwapChain3::get_fullscreen_state_checked(Self, p_fullscreen? : UInt64) -> IDXGIOutput raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::get_hwnd(Self, UInt64) -> Int32
-pub fn IDXGISwapChain3::get_hwnd_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDXGISwapChain3::get_hwnd_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::get_last_present_count(Self, UInt64) -> Int32
 pub fn IDXGISwapChain3::get_last_present_count_checked(Self) -> UInt32 raise @Win32Runtime.Win32Failure
 pub fn IDXGISwapChain3::get_matrix_transform(Self, UInt64) -> Int32

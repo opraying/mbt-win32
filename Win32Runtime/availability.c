@@ -74,26 +74,39 @@ MOONBIT_FFI_EXPORT void *win32_lazy_resolve(void *volatile *slot, const wchar_t 
 MOONBIT_FFI_EXPORT int32_t win32_export_available(moonbit_string_t dll, moonbit_string_t name) {
   int32_t dn = (int32_t)Moonbit_array_length(dll);
   int32_t nn = (int32_t)Moonbit_array_length(name);
-  wchar_t *wdll = (wchar_t *)malloc(((size_t)dn + 1) * sizeof(wchar_t));
-  char *aname = (char *)malloc((size_t)nn + 1);
+  wchar_t wdll_stack[260];
+  char aname_stack[256];
+  wchar_t *wdll = wdll_stack;
+  char *aname = aname_stack;
   void *volatile slot = NULL;
-  int32_t i, ok = 1;
+  int32_t i;
   void *p = NULL;
-  if (wdll == NULL || aname == NULL) {
-    free(wdll);
-    free(aname);
-    return 0;
+  if (dn <= 0 || nn <= 0) return 0;
+  if (dn >= (int32_t)(sizeof(wdll_stack) / sizeof(wdll_stack[0]))) {
+    wdll = (wchar_t *)malloc(((size_t)dn + 1) * sizeof(wchar_t));
+    if (wdll == NULL) return 0;
   }
-  for (i = 0; i < dn; i++) wdll[i] = (wchar_t)dll[i];
+  if (nn >= (int32_t)sizeof(aname_stack)) {
+    aname = (char *)malloc((size_t)nn + 1);
+    if (aname == NULL) {
+      if (wdll != wdll_stack) free(wdll);
+      return 0;
+    }
+  }
+  memcpy(wdll, dll, (size_t)dn * sizeof(wchar_t));
   wdll[dn] = 0;
   for (i = 0; i < nn; i++) {
-    if (name[i] == 0 || name[i] > 0x7F) ok = 0;
+    if (name[i] == 0 || name[i] > 0x7F) {
+      if (wdll != wdll_stack) free(wdll);
+      if (aname != aname_stack) free(aname);
+      return 0;
+    }
     aname[i] = (char)name[i];
   }
   aname[nn] = 0;
-  if (ok && dn > 0 && nn > 0) p = win32_lazy_resolve(&slot, wdll, aname);
-  free(wdll);
-  free(aname);
+  p = win32_lazy_resolve(&slot, wdll, aname);
+  if (wdll != wdll_stack) free(wdll);
+  if (aname != aname_stack) free(aname);
   return p != NULL ? 1 : 0;
 }
 

@@ -467,7 +467,7 @@ pub fn IMFDXGIDeviceManager::iid() -> @Win32Runtime.Guid
 pub fn IMFDXGIDeviceManager::lock_device(Self, UInt64, UInt64, UInt64, Int32) -> Int32
 pub fn IMFDXGIDeviceManager::lock_device_checked(Self, UInt64, UInt64, Bool) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
 pub fn IMFDXGIDeviceManager::open_device_handle(Self, UInt64) -> Int32
-pub fn IMFDXGIDeviceManager::open_device_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFDXGIDeviceManager::open_device_handle_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IMFDXGIDeviceManager::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
 pub fn[T : @Win32Runtime.IsComInterface] IMFDXGIDeviceManager::query_as(Self) -> T raise @Win32Runtime.Win32Failure
 pub fn IMFDXGIDeviceManager::query_interface(Self, @Win32Runtime.Guid) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
@@ -713,7 +713,7 @@ pub fn IMFMediaEngineEx::get_timeline_marker_timer_checked(Self) -> Double raise
 pub fn IMFMediaEngineEx::get_video_aspect_ratio(Self, UInt64, UInt64) -> Int32
 pub fn IMFMediaEngineEx::get_video_aspect_ratio_checked(Self, cx? : UInt64, cy? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineEx::get_video_swapchain_handle(Self, UInt64) -> Int32
-pub fn IMFMediaEngineEx::get_video_swapchain_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaEngineEx::get_video_swapchain_handle_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IMFMediaEngineEx::get_volume(Self) -> Double
 pub fn IMFMediaEngineEx::has_audio(Self) -> Int32
 pub fn IMFMediaEngineEx::has_video(Self) -> Int32
@@ -920,7 +920,7 @@ pub fn IMFMediaType::get_item_type_checked(Self, UInt64) -> Int32 raise @Win32Ru
 pub fn IMFMediaType::get_major_type(Self, UInt64) -> Int32
 pub fn IMFMediaType::get_major_type_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaType::get_representation(Self, Bytes, UInt64) -> Int32
-pub fn IMFMediaType::get_representation_checked(Self, Bytes) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IMFMediaType::get_representation_checked(Self, Bytes) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IMFMediaType::get_string(Self, UInt64, UInt64, UInt32, UInt64) -> Int32
 pub fn IMFMediaType::get_string_checked(Self, UInt64, UInt64, UInt32, pcch_length? : UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IMFMediaType::get_string_length(Self, UInt64, UInt64) -> Int32

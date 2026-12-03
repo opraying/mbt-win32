@@ -201,9 +201,13 @@ pub fn from_cstr_fixed(FixedArray[Byte]) -> String
 
 pub fn from_cstr_slice(Bytes, Int32) -> String
 
+pub fn from_wide_bytes_view(BytesView) -> String
+
 pub fn from_wide_cstr(Bytes) -> String
 
 pub fn from_wide_fixed(FixedArray[Byte]) -> String
+
+pub fn from_wide_fixed_slice(FixedArray[Byte], Int32) -> String
 
 pub fn from_wide_slice(Bytes, Int32) -> String
 
@@ -240,6 +244,8 @@ pub fn iid_iunknown() -> Guid
 pub fn is_arm64() -> Bool
 
 pub fn is_main_thread() -> Bool
+
+pub fn is_realtime_thread() -> Bool
 
 pub fn is_reduce_motion_enabled() -> Bool
 
@@ -320,6 +326,8 @@ pub fn ptr_offset(UInt64, Int32) -> UInt64
 pub fn ptr_read_bytes(UInt64, Int32) -> Bytes
 
 pub fn ptr_read_cstr(UInt64, max_bytes? : Int32) -> String
+
+pub fn ptr_read_into_fixed(UInt64, FixedArray[Byte], Int32, Int32) -> Unit
 
 pub fn ptr_read_u16(UInt64) -> UInt16
 
@@ -656,6 +664,7 @@ pub fn Bstr::equal(Self, Self) -> Bool
 pub fn Bstr::free(Self) -> Unit
 pub fn Bstr::from_raw(UInt64) -> Self
 pub fn Bstr::from_string(String) -> Self raise Win32Failure
+pub fn Bstr::from_string_view(StringView) -> Self raise Win32Failure
 pub fn Bstr::hash(Self) -> Int32
 pub fn Bstr::hash_combine(Self, Hasher) -> Unit
 pub fn Bstr::into_raw(Self) -> UInt64
@@ -792,6 +801,7 @@ pub fn HString::delete(Self) -> Unit
 pub fn HString::equal(Self, Self) -> Bool
 pub fn HString::from_raw(UInt64) -> Self
 pub fn HString::from_string(String) -> Self raise Win32Failure
+pub fn HString::from_string_view(StringView) -> Self raise Win32Failure
 pub fn HString::hash(Self) -> Int32
 pub fn HString::hash_combine(Self, Hasher) -> Unit
 pub fn HString::is_empty(Self) -> Bool

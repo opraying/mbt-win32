@@ -198,6 +198,49 @@ static volatile int64_t g_gil_sources = 0;
 
 #define GIL_HELD() (g_gil_depth > 0 || g_gil_base != 0)
 
+static volatile int32_t g_abort_on_rt_gil = -1; /* -1 unset, 0 off, 1 on */
+
+MOONBIT_FFI_EXPORT
+int32_t win32_is_realtime_thread(void) {
+#ifdef _WIN32
+  int prio = GetThreadPriority(GetCurrentThread());
+  if (prio != THREAD_PRIORITY_ERROR_RETURN &&
+      prio >= THREAD_PRIORITY_TIME_CRITICAL) {
+    return 1;
+  }
+  DWORD pclass = GetPriorityClass(GetCurrentProcess());
+  if (pclass == REALTIME_PRIORITY_CLASS) {
+    return 1;
+  }
+  return 0;
+#else
+  return 0;
+#endif
+}
+
+static int32_t gil_abort_on_rt_enabled(void) {
+  int32_t v = atomic_load_i32(&g_abort_on_rt_gil);
+  if (v >= 0) {
+    return v;
+  }
+#ifdef _WIN32
+  char buf[8];
+  DWORD n = GetEnvironmentVariableA("WIN32_ABORT_ON_RT_GIL", buf, (DWORD)sizeof(buf));
+  v = (n == 1 && buf[0] == '1') ? 1 : 0;
+#else
+  const char *env = getenv("WIN32_ABORT_ON_RT_GIL");
+  v = (env != NULL && env[0] == '1' && env[1] == '\0') ? 1 : 0;
+#endif
+  atomic_store_i32(&g_abort_on_rt_gil, v);
+  return v;
+}
+
+static void gil_check_rt_guard(void) {
+  if (gil_abort_on_rt_enabled() && win32_is_realtime_thread()) {
+    abort();
+  }
+}
+
 static void gil_maybe_drop(void) {
   if (g_gil_base && atomic_load_i64(&g_gil_sources) <= 0) {
     g_gil_base = 0;
@@ -209,6 +252,7 @@ static void gil_maybe_drop(void) {
 
 MOONBIT_FFI_EXPORT
 int32_t win32_gil_enter(void) {
+  gil_check_rt_guard();
   if (GIL_HELD()) {
     g_gil_depth += 1;
     return 0;
@@ -887,7 +931,7 @@ static int32_t close_raw_handle_kind(uint64_t h, int32_t kind, uint32_t flags) {
 #ifdef _WIN32
   BOOL ok = FALSE;
   DWORD err = 0;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   switch (kind) {
   case WIN32_HANDLE_WINHTTP:
     InitOnceExecuteOnce(&g_winhttp_close_once, winhttp_close_init_cb, NULL, NULL);
@@ -1057,7 +1101,7 @@ static uint32_t com_invoke_addref(void *com_obj) {
   if (com_obj == NULL) return 0;
   void **vtbl = com_vtable(com_obj);
   com_addref_fn fn = (com_addref_fn)vtbl[1];
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   uint32_t rc = fn(com_obj);
   win32_gil_restore(tok);
   return rc;
@@ -2389,7 +2433,7 @@ static int32_t hstring_create_raw(const uint16_t *src, uint32_t len, void **out)
   if (g_windows_create_string == NULL) {
     return (int32_t)0x80004001u; /* E_NOTIMPL */
   }
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   int32_t hr = g_windows_create_string(src, len, out);
   win32_gil_restore(tok);
   return hr;
@@ -2399,7 +2443,7 @@ static void hstring_delete_raw(void *raw) {
   if (raw == NULL) return;
   hstring_ensure_api();
   if (g_windows_delete_string == NULL) return;
-  int32_t tok = win32_gil_release();
+  int32_t tok = win32_gil_leaf_release();
   (void)g_windows_delete_string(raw);
   win32_gil_restore(tok);
 }
@@ -2567,6 +2611,34 @@ void *win32_hstring_from_string(moonbit_string_t s) {
 }
 
 MOONBIT_FFI_EXPORT
+void *win32_hstring_from_string_slice(
+    moonbit_string_t s, int32_t offset, int32_t len) {
+  if (s == NULL || offset < 0 || len <= 0) {
+    g_hstring_last_hr = 0;
+    return win32_hstring_from_raw(0);
+  }
+  int32_t total = (int32_t)Moonbit_array_length(s);
+  if (offset >= total) {
+    g_hstring_last_hr = 0;
+    return win32_hstring_from_raw(0);
+  }
+  int32_t avail = total - offset;
+  int32_t n = len < avail ? len : avail;
+  if (n <= 0) {
+    g_hstring_last_hr = 0;
+    return win32_hstring_from_raw(0);
+  }
+  void *raw = NULL;
+  int32_t hr = hstring_create_raw(
+      (const uint16_t *)s + offset, (uint32_t)n, &raw);
+  g_hstring_last_hr = hr;
+  if (hr < 0) {
+    return win32_hstring_from_raw(0);
+  }
+  return win32_hstring_from_raw((uint64_t)(uintptr_t)raw);
+}
+
+MOONBIT_FFI_EXPORT
 int32_t win32_hstring_last_hr(void) {
   return g_hstring_last_hr;
 }
@@ -2670,6 +2742,27 @@ moonbit_string_t win32_wide_slice_to_string(
   }
   moonbit_string_t out = moonbit_make_string_raw(n);
   memcpy(out, b, (size_t)n * 2);
+  return out;
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_string_t win32_wide_bytes_slice_to_string(
+    moonbit_bytes_t b, int32_t offset, int32_t byte_len) {
+  if (b == NULL || offset < 0 || byte_len < 2) {
+    return moonbit_make_string_raw(0);
+  }
+  int32_t total = (int32_t)Moonbit_array_length(b);
+  if (offset >= total) {
+    return moonbit_make_string_raw(0);
+  }
+  int32_t avail = total - offset;
+  int32_t n_bytes = byte_len < avail ? byte_len : avail;
+  int32_t units = n_bytes / 2;
+  if (units <= 0) {
+    return moonbit_make_string_raw(0);
+  }
+  moonbit_string_t out = moonbit_make_string_raw(units);
+  memcpy(out, b + offset, (size_t)units * 2);
   return out;
 }
 

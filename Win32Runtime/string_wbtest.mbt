@@ -86,3 +86,22 @@ test "from_cstr_fixed zero-copy UTF-8 decoding edge cases" {
   let invalid = FixedArray::from_array([b'\xFF', b'\xC3', b'A', b'\x00'])
   assert_eq(from_cstr_fixed(invalid), "\u{FFFD}\u{FFFD}A")
 }
+
+///|
+test "from_wide_bytes_view and from_wide_fixed_slice zero-copy decoding" {
+  let wide = to_wide_cstr("xxHello✓🚀yy")
+  // Skip "xx" (4 bytes) and trailing "yy\0" (6 bytes)
+  let view = wide[4:wide.length() - 6]
+  assert_eq(from_wide_bytes_view(view), "Hello✓🚀")
+  // Odd trailing byte is ignored safely; empty / 1-byte view yields ""
+  assert_eq(from_wide_bytes_view(wide[4:7]), "H")
+  assert_eq(from_wide_bytes_view(wide[4:5]), "")
+  assert_eq(from_wide_bytes_view(wide[4:4]), "")
+  // from_wide_fixed_slice decodes exact code-unit prefix without Bytes copy
+  let fixed = FixedArray::make(wide.length(), b'\x00')
+  for i in 0..<wide.length() {
+    fixed[i] = wide[i]
+  }
+  assert_eq(from_wide_fixed_slice(fixed, 7), "xxHello")
+  assert_eq(from_wide_fixed_slice(fixed, 0), "")
+}

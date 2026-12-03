@@ -38,6 +38,11 @@ pub const PARAM_FLAG_RAII_CLOSE_HANDLE : Int32 = 0x40000
 pub const PARAM_FLAG_DO_NOT_RELEASE : Int32 = 0x80000
 
 ///|
+/// `[ComOutPtr]` (`Windows.Win32.Foundation.Metadata.ComOutPtrAttribute`):
+/// `[Out] void**` parameter receives a COM `IUnknown*` (+1 reference).
+pub const PARAM_FLAG_COM_OUT_PTR : Int32 = 0x100000
+
+///|
 /// `[Optional]` or `[Reserved]` (NULL must be passable).
 pub fn ParamIr::nullable(self : ParamIr) -> Bool {
   (self.flags & (PARAM_FLAG_OPTIONAL | PARAM_FLAG_RESERVED)) != 0

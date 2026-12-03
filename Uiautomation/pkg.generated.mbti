@@ -1657,7 +1657,7 @@ pub fn IUIAutomationElement::get_cached_localized_control_type_checked(Self, UIn
 pub fn IUIAutomationElement::get_cached_name(Self, UInt64) -> Int32
 pub fn IUIAutomationElement::get_cached_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::get_cached_native_window_handle(Self, UInt64) -> Int32
-pub fn IUIAutomationElement::get_cached_native_window_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_cached_native_window_handle_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::get_cached_orientation(Self, UInt64) -> Int32
 pub fn IUIAutomationElement::get_cached_orientation_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::get_cached_parent(Self, UInt64) -> Int32
@@ -1733,7 +1733,7 @@ pub fn IUIAutomationElement::get_current_localized_control_type_checked(Self, UI
 pub fn IUIAutomationElement::get_current_name(Self, UInt64) -> Int32
 pub fn IUIAutomationElement::get_current_name_checked(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::get_current_native_window_handle(Self, UInt64) -> Int32
-pub fn IUIAutomationElement::get_current_native_window_handle_checked(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIAutomationElement::get_current_native_window_handle_checked(Self) -> UInt64 raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::get_current_orientation(Self, UInt64) -> Int32
 pub fn IUIAutomationElement::get_current_orientation_checked(Self) -> Int32 raise @Win32Runtime.Win32Failure
 pub fn IUIAutomationElement::get_current_pattern(Self, Int32, UInt64) -> Int32

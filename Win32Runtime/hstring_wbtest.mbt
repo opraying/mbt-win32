@@ -114,3 +114,19 @@ test "HString roundtrip micro-benchmark" {
   assert_eq(acc, iters * sample.length())
   assert_eq(live_hstrings(), 0)
 }
+
+///|
+test "HString::from_string_view slices ASCII, CJK, emoji, and empty zero-copy" {
+  let base = live_hstrings()
+  let src = "prefix:你好🚀WinRT:suffix"
+  let slice = HString::from_string_view(src[7:16])
+  assert_eq(slice.to_string(), "你好🚀WinRT")
+  assert_eq(live_hstrings(), base + 1)
+  slice.delete()
+  assert_eq(live_hstrings(), base)
+
+  let empty = HString::from_string_view(src[3:3])
+  assert_true(empty.is_empty())
+  assert_eq(empty.raw_ptr(), 0UL)
+  assert_eq(live_hstrings(), base)
+}

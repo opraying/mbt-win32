@@ -176,3 +176,8 @@ test "foreign callback after release acquires the GIL normally" {
   assert_true(r)
   assert_false(gil_held())
 }
+
+///|
+test "is_realtime_thread returns false on normal host thread" {
+  assert_false(is_realtime_thread())
+}

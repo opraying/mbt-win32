@@ -55,6 +55,15 @@ extern "C" fn win32_ptr_copy_from_bytes_slice_ffi(
 ) -> Unit = "win32_ptr_copy_from_bytes_slice"
 
 ///|
+#borrow(dst)
+extern "C" fn win32_ptr_copy_to_bytes_slice_ffi(
+  src : UInt64,
+  dst : FixedArray[Byte],
+  offset : Int32,
+  len : Int32,
+) -> Unit = "win32_ptr_copy_to_bytes_slice"
+
+///|
 /// Prevent the compiler from dropping `b` before this point.
 /// Use after calling a Win32 API that consumed `bytes_ptr(b)` / `cstr_ptr(b)`.
 pub fn keep_alive(b : Bytes) -> Unit {
@@ -171,6 +180,21 @@ pub fn ptr_write_bytes_view(dst : UInt64, src : BytesView) -> Unit {
     return
   }
   win32_ptr_copy_from_bytes_slice_ffi(dst, src.data(), src.start_offset(), len)
+}
+
+///|
+/// Copy `len` bytes directly from raw address `src` into `dst` at `offset`
+/// without allocating an intermediate `Bytes`.
+pub fn ptr_read_into_fixed(
+  src : UInt64,
+  dst : FixedArray[Byte],
+  offset : Int32,
+  len : Int32,
+) -> Unit {
+  if src == 0UL || offset < 0 || len <= 0 {
+    return
+  }
+  win32_ptr_copy_to_bytes_slice_ffi(src, dst, offset, len)
 }
 
 ///|

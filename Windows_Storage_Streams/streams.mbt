@@ -176,9 +176,8 @@ impl @io.BinaryReaderImpl for WinRtStreamReader with fn raw_read_impl(
   }
   let copy_len = if n > max_len { max_len } else { n }
   let raw_ptr = buffer_byte_ptr(out_buf)
-  let data = @Win32Runtime.ptr_read_bytes(raw_ptr, copy_len)
+  @Win32Runtime.ptr_read_into_fixed(raw_ptr, dst, offset, copy_len)
   @Win32Runtime.keep_alive_com(out_buf.as_com())
-  dst.blit_from_bytes(offset, data, 0, copy_len)
   copy_len
 }
 
@@ -297,4 +296,186 @@ pub extend WinRtStreamWriter with @io.BinaryWriter::{
   write,
   write_reader,
   flush_partial_data,
+}
+
+///|
+/// Configured chunk size (in bytes) used by this `WinRtStreamReader`.
+pub fn WinRtStreamReader::chunk_size(self : WinRtStreamReader) -> Int32 {
+  self.chunk_size
+}
+
+///|
+/// Configured chunk size (in bytes) used by this `WinRtStreamWriter`.
+pub fn WinRtStreamWriter::chunk_size(self : WinRtStreamWriter) -> Int32 {
+  self.chunk_size
+}
+
+///|
+/// Copy the valid bytes (`0..<self.length()`) of an `IBuffer` via
+/// `IBufferByteAccess` into a fresh `Bytes`.
+pub fn IBuffer::to_bytes(
+  self : IBuffer,
+) -> Bytes raise @Win32Runtime.Win32Failure {
+  let n = self.length().reinterpret_as_int()
+  if n <= 0 {
+    return b""
+  }
+  let raw_ptr = buffer_byte_ptr(self)
+  let out = @Win32Runtime.ptr_read_bytes(raw_ptr, n)
+  @Win32Runtime.keep_alive_com(self.as_com())
+  out
+}
+
+///|
+/// Copy valid bytes from an `IBuffer` directly into `dst` starting at `offset`
+/// without allocating an intermediate `Bytes`. Returns the number of bytes
+/// copied (clamped to `dst.length() - offset`).
+pub fn IBuffer::read_into(
+  self : IBuffer,
+  dst : FixedArray[Byte],
+  offset~ : Int32 = 0,
+) -> Int32 raise @Win32Runtime.Win32Failure {
+  if offset < 0 || offset >= dst.length() {
+    return 0
+  }
+  let n = self.length().reinterpret_as_int()
+  if n <= 0 {
+    return 0
+  }
+  let avail = dst.length() - offset
+  let copy_len = if n < avail { n } else { avail }
+  let raw_ptr = buffer_byte_ptr(self)
+  @Win32Runtime.ptr_read_into_fixed(raw_ptr, dst, offset, copy_len)
+  @Win32Runtime.keep_alive_com(self.as_com())
+  copy_len
+}
+
+///|
+/// Write `data` (`BytesView`) directly into an `IBuffer`'s backing store via
+/// `IBufferByteAccess` and update `self.set_length(data.length())`. Raises
+/// `E_INVALIDARG` (`0x80070057`) if `data.length()` exceeds `self.capacity()`.
+pub fn IBuffer::write_bytes(
+  self : IBuffer,
+  data : BytesView,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let n = data.length()
+  let cap = self.capacity().reinterpret_as_int()
+  if n > cap {
+    @Win32Runtime.raise_hresult(0x80070057U.reinterpret_as_int())
+  }
+  if n > 0 {
+    let raw_ptr = buffer_byte_ptr(self)
+    @Win32Runtime.ptr_write_bytes_view(raw_ptr, data)
+    @Win32Runtime.keep_alive_com(self.as_com())
+  }
+  self.set_length(n.reinterpret_as_uint())
+}
+
+///|
+/// Decode the valid bytes of an `IBuffer` as UTF-8 (lossy on invalid bytes).
+pub fn IBuffer::as_string_utf8(
+  self : IBuffer,
+) -> String raise @Win32Runtime.Win32Failure {
+  let raw = self.to_bytes()
+  @Win32Runtime.from_cstr_slice(raw, raw.length())
+}
+
+///|
+/// Reset the `IBuffer`'s valid length to `0` without reallocating its backing store.
+pub fn IBuffer::clear(self : IBuffer) -> Unit raise @Win32Runtime.Win32Failure {
+  self.set_length(0U)
+}
+
+///|
+/// Allocate a new WinRT `Buffer` sized to `data.length()` and populate it from
+/// `data` (`BytesView`). Caller owns the returned `IBuffer` (`release()` when done).
+pub fn buffer_from_bytes(
+  data : BytesView,
+) -> IBuffer raise @Win32Runtime.Win32Failure {
+  let buf = default_alloc_buffer(data.length())
+  errdefer buf.release()
+  buf.write_bytes(data)
+  buf
+}
+
+///|
+/// Wrap this `IInputStream` as a `@io.BinaryReader` (`WinRtStreamReader`).
+pub fn IInputStream::to_binary_reader(
+  self : IInputStream,
+  chunk_size~ : Int32 = DEFAULT_STREAM_CHUNK_SIZE,
+) -> WinRtStreamReader {
+  WinRtStreamReader::new(self, chunk_size~)
+}
+
+///|
+/// Wrap this `IOutputStream` as a `@io.BinaryWriter` (`WinRtStreamWriter`).
+pub fn IOutputStream::to_binary_writer(
+  self : IOutputStream,
+  chunk_size~ : Int32 = DEFAULT_STREAM_CHUNK_SIZE,
+) -> WinRtStreamWriter {
+  WinRtStreamWriter::new(self, chunk_size~)
+}
+
+///|
+/// Run `f` with a scoped `WinRtStreamReader` over `stream`, deterministically
+/// releasing the reader and its scratch `IBuffer` on return or error.
+pub fn[T] with_stream_reader(
+  stream : IInputStream,
+  f : (WinRtStreamReader) -> T raise?,
+  chunk_size~ : Int32 = DEFAULT_STREAM_CHUNK_SIZE,
+) -> T raise? {
+  let reader = WinRtStreamReader::new(stream, chunk_size~)
+  defer reader.release()
+  f(reader)
+}
+
+///|
+/// Run `f` with a scoped `WinRtStreamWriter` over `stream`, deterministically
+/// releasing the writer and its scratch `IBuffer` on return or error.
+pub fn[T] with_stream_writer(
+  stream : IOutputStream,
+  f : (WinRtStreamWriter) -> T raise?,
+  chunk_size~ : Int32 = DEFAULT_STREAM_CHUNK_SIZE,
+) -> T raise? {
+  let writer = WinRtStreamWriter::new(stream, chunk_size~)
+  defer writer.release()
+  f(writer)
+}
+
+///|
+/// Read all remaining bytes from `stream` asynchronously using a scoped
+/// `WinRtStreamReader`.
+pub async fn read_all_bytes_async(
+  stream : IInputStream,
+  chunk_size~ : Int32 = DEFAULT_STREAM_CHUNK_SIZE,
+) -> Bytes {
+  let reader = WinRtStreamReader::new(stream, chunk_size~)
+  defer reader.release()
+  reader.read_all()
+}
+
+///|
+/// Copy all remaining bytes from `src` to `dst` asynchronously, flushing `dst`
+/// on completion, and return the total byte count copied.
+pub async fn copy_stream_async(
+  src : IInputStream,
+  dst : IOutputStream,
+  chunk_size~ : Int32 = DEFAULT_STREAM_CHUNK_SIZE,
+) -> Int64 {
+  let reader = WinRtStreamReader::new(src, chunk_size~)
+  defer reader.release()
+  let writer = WinRtStreamWriter::new(dst, chunk_size~)
+  defer writer.release()
+  let mut total = 0L
+  while true {
+    match reader.read() {
+      None => break
+      Some(chunk) => {
+        writer.write(chunk[:])
+        total = total + chunk.length().to_int64()
+      }
+    }
+  }
+  writer.flush_partial_data()
+  total
 }

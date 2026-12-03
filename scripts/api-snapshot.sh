@@ -6,11 +6,18 @@
 #   ./scripts/api-snapshot.sh save [DIR]   # copy current .mbti files to DIR
 #   ./scripts/api-snapshot.sh diff [DIR]   # report removed (breaking) / added lines
 #
-# DIR defaults to ${API_BASELINE_DIR:-/Users/kee/Workspace/mbt-platforms/api-baselines/win32/0.1.0}.
+# DIR defaults to ${API_BASELINE_DIR:-<latest under ../../mbt-platforms/api-baselines/win32>}.
 # Exit 1 when any line was removed or changed (a breaking change), 0 when only additions.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-DEFAULT_DIR="/Users/kee/Workspace/mbt-platforms/api-baselines/win32/0.1.0"
+BASELINE_ROOT="../../mbt-platforms/api-baselines/win32"
+DEFAULT_DIR="${BASELINE_ROOT}/0.1.0"
+if [[ -d "$BASELINE_ROOT" ]]; then
+  latest_dir="$(ls -1d "$BASELINE_ROOT"/*/ 2>/dev/null | sort -V | tail -n 1 || true)"
+  if [[ -n "$latest_dir" ]]; then
+    DEFAULT_DIR="${latest_dir%/}"
+  fi
+fi
 cmd="${1:-}"; dir="${2:-${API_BASELINE_DIR:-$DEFAULT_DIR}}"
 pkgs() {
   for f in */pkg.generated.mbti; do

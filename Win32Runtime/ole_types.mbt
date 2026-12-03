@@ -84,6 +84,14 @@ extern "C" fn win32_bstr_from_raw_ffi(raw : UInt64) -> Bstr = "win32_bstr_from_r
 extern "C" fn win32_bstr_from_string_ffi(s : String) -> Bstr = "win32_bstr_from_string"
 
 ///|
+#borrow(s)
+extern "C" fn win32_bstr_from_string_slice_ffi(
+  s : String,
+  offset : Int32,
+  len : Int32,
+) -> Bstr = "win32_bstr_from_string_slice"
+
+///|
 #borrow(b)
 extern "C" fn win32_bstr_to_string_ffi(b : Bstr) -> String = "win32_bstr_to_string"
 
@@ -110,6 +118,21 @@ extern "C" fn win32_live_bstrs_ffi() -> Int32 = "win32_live_bstrs"
 /// Allocate an owned `BSTR` from a MoonBit `String` (`SysAllocStringLen`).
 pub fn Bstr::from_string(s : String) -> Bstr raise Win32Failure {
   let b = win32_bstr_from_string_ffi(s)
+  if win32_bstr_raw_ptr_ffi(b) == 0UL {
+    raise_hresult(0x8007000E) // E_OUTOFMEMORY
+  }
+  b
+}
+
+///|
+/// Allocate an owned `BSTR` directly from a `StringView` slice
+/// (`SysAllocStringLen`, zero intermediate `String` allocation).
+pub fn Bstr::from_string_view(s : StringView) -> Bstr raise Win32Failure {
+  let b = win32_bstr_from_string_slice_ffi(
+    s.data(),
+    s.start_offset(),
+    s.length(),
+  )
   if win32_bstr_raw_ptr_ffi(b) == 0UL {
     raise_hresult(0x8007000E) // E_OUTOFMEMORY
   }

@@ -2220,6 +2220,7 @@ static void collect_com_sig_typedefs(const Winmd *w, char **ifilt, int ni,
 #define PARAM_FLAG_ARRAY 0x20000u
 #define PARAM_FLAG_RAII_CLOSE_HANDLE 0x40000u
 #define PARAM_FLAG_DO_NOT_RELEASE 0x80000u
+#define PARAM_FLAG_COM_OUT_PTR 0x100000u
 
 static void wir_u8(Buf *b, uint8_t v) { bputc(b, (char)v); }
 static void wir_u16(Buf *b, uint16_t v) {
@@ -2299,7 +2300,8 @@ static int ca_blob_eq_str(const Winmd *w, uint32_t val_idx, const char *want) {
 }
 
 /* Build the Param attribute bitmap (1=[Reserved], 2=[NativeArrayInfo]/[MemorySize],
- * 4=[DoNotRelease]/non-CloseHandle RAIIFree, 8=[RAIIFree("CloseHandle")]) and
+ * 4=[DoNotRelease]/non-CloseHandle RAIIFree, 8=[RAIIFree("CloseHandle")],
+ * 16=[ComOutPtr]) and
  * TypeDef RAIIFree("CloseHandle") table in one CustomAttribute pass. */
 static void build_param_reserved(const Winmd *w) {
   uint32_t nca = rows(w, T_CustomAttribute), np = rows(w, T_Param);
@@ -2348,6 +2350,8 @@ static void build_param_reserved(const Winmd *w) {
         uint32_t val_idx = ridx(row + has_ca + ca_type, B);
         if (ca_blob_eq_str(w, val_idx, "CloseHandle")) g_param_reserved[pidx] |= 8u;
         else g_param_reserved[pidx] |= 4u;
+      } else if (strcmp(aname, "ComOutPtrAttribute") == 0) {
+        g_param_reserved[pidx] |= 16u;
       }
     } else if (ptag == 3u && strcmp(aname, "RAIIFreeAttribute") == 0) {
       uint32_t val_idx = ridx(row + has_ca + ca_type, B);
@@ -2373,6 +2377,7 @@ static uint32_t param_flags_seq(const Winmd *w, uint32_t param_start,
     if (g_param_reserved && (g_param_reserved[pi] & 2u)) flags |= PARAM_FLAG_ARRAY;
     if (g_param_reserved && (g_param_reserved[pi] & 4u)) flags |= PARAM_FLAG_DO_NOT_RELEASE;
     if (g_param_reserved && (g_param_reserved[pi] & 8u)) flags |= PARAM_FLAG_RAII_CLOSE_HANDLE;
+    if (g_param_reserved && (g_param_reserved[pi] & 16u)) flags |= PARAM_FLAG_COM_OUT_PTR;
     return flags;
   }
   return 0;

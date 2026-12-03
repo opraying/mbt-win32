@@ -30,9 +30,26 @@ extern "C" {
  * so the same C compiles cleanly on both MSVC (Windows) and Clang (macOS host tests).
  */
 MOONBIT_FFI_EXPORT int32_t win32_gil_release(void);
+/*
+ * Fast-path GIL release for short non-blocking leaf calls (AddRef, CloseHandle,
+ * WindowsCreateString/DeleteString, D2D1 draw batches): skips unlock/relock
+ * when no foreign thread is waiting on the GIL.
+ */
+MOONBIT_FFI_EXPORT int32_t win32_gil_leaf_release(void);
 MOONBIT_FFI_EXPORT void win32_gil_restore(int32_t token);
 MOONBIT_FFI_EXPORT int32_t win32_gil_enter(void);
 MOONBIT_FFI_EXPORT void win32_gil_exit(int32_t acquired);
+
+#define WIN32_GIL_LEAF_ENTER(tok) int32_t tok = win32_gil_leaf_release()
+#define WIN32_GIL_LEAF_EXIT(tok) win32_gil_restore(tok)
+
+/*
+ * Real-time audio / MMCSS thread detection.
+ * On Windows returns 1 when the calling thread runs at TIME_CRITICAL priority
+ * or inside a REALTIME_PRIORITY_CLASS process; 0 otherwise and on non-Windows
+ * hosts. Set WIN32_ABORT_ON_RT_GIL=1 to abort if an RT thread enters the GIL.
+ */
+MOONBIT_FFI_EXPORT int32_t win32_is_realtime_thread(void);
 
 /*
  * Scoped GIL ownership (ARCHITECTURE.md §3 "GIL ownership").
@@ -260,6 +277,10 @@ MOONBIT_FFI_EXPORT int32_t win32_is_main_thread(void);
 MOONBIT_FFI_EXPORT int32_t win32_hstring_create_from_utf16(
     moonbit_bytes_t utf16_bytes, int32_t code_units, moonbit_bytes_t out8);
 MOONBIT_FFI_EXPORT void *win32_hstring_from_string(moonbit_string_t s);
+MOONBIT_FFI_EXPORT void *win32_hstring_from_string_slice(
+    moonbit_string_t s, int32_t offset, int32_t len);
+MOONBIT_FFI_EXPORT moonbit_string_t win32_wide_bytes_slice_to_string(
+    moonbit_bytes_t b, int32_t offset, int32_t byte_len);
 int32_t win32_hstring_create_utf16_raw(
     const uint16_t *buf, uint32_t len, uint64_t *out);
 MOONBIT_FFI_EXPORT int32_t win32_hstring_last_hr(void);
