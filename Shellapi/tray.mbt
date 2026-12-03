@@ -115,9 +115,9 @@ extern "C" fn win32_shell_load_resource_icon_ffi(
 
 ///|
 #cfg(platform="windows")
-#borrow(wide_path)
+#borrow(path)
 extern "C" fn win32_shell_load_icon_file_ffi(
-  wide_path : Bytes,
+  path : String,
   cx : Int32,
   cy : Int32,
 ) -> UInt64 = "win32_shell_load_icon_file"
@@ -136,12 +136,12 @@ extern "C" fn win32_shell_destroy_menu_ffi(hmenu : UInt64) -> Int32 = "win32_she
 
 ///|
 #cfg(platform="windows")
-#borrow(wide_label)
+#borrow(label)
 extern "C" fn win32_shell_append_menu_w_ffi(
   hmenu : UInt64,
   flags : UInt32,
   id_or_sub : UInt64,
-  wide_label : Bytes,
+  label : String,
 ) -> Int32 = "win32_shell_append_menu_w"
 
 ///|
@@ -379,9 +379,7 @@ pub fn load_icon_from_file(
   width~ : Int32 = 0,
   height~ : Int32 = 0,
 ) -> UInt64 raise @Win32Runtime.Win32Failure {
-  let wide = @Win32Runtime.to_wide_cstr(path)
-  let h = win32_shell_load_icon_file_ffi(wide, width, height)
-  @Win32Runtime.keep_alive(wide)
+  let h = win32_shell_load_icon_file_ffi(path, width, height)
   if h == 0UL {
     @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
   }
@@ -725,13 +723,7 @@ pub fn TrayIcon::show_context_menu(
   for item in items {
     match item {
       Separator =>
-        if win32_shell_append_menu_w_ffi(
-            hmenu,
-            TRAY_MF_SEPARATOR,
-            0UL,
-            Bytes::make(2, b'\x00'),
-          ) ==
-          0 {
+        if win32_shell_append_menu_w_ffi(hmenu, TRAY_MF_SEPARATOR, 0UL, "") == 0 {
           @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
         }
       Action(id~, label~, enabled~, checked~) => {
@@ -742,14 +734,12 @@ pub fn TrayIcon::show_context_menu(
         if checked {
           mflags = mflags | TRAY_MF_CHECKED
         }
-        let wide = @Win32Runtime.to_wide_cstr(label)
         let ok = win32_shell_append_menu_w_ffi(
           hmenu,
           mflags,
           id.to_uint64(),
-          wide,
+          label,
         )
-        @Win32Runtime.keep_alive(wide)
         if ok == 0 {
           @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
         }

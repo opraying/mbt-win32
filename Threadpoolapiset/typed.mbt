@@ -330,13 +330,16 @@ pub fn try_wait_for_threadpool_work_callbacks(
 // (`@Win32Runtime.gil_held()` is `false` again; see `with_threads` to keep
 // it across batches). MoonBit state shared with callbacks needs no lock.
 //
-// Every closure lives in a registration slot until `close()`; objects have
-// no finalizer, so always close them (`live_threadpool_callbacks()` reports
-// leaks).
+// Every closure lives in a registration slot until `close()` or until the
+// object's Perceus finalizer cancels/closes it (`live_threadpool_callbacks()`
+// reports active slots).
 // ---------------------------------------------------------------------------
 
 ///|
 pub type ThreadpoolCallback = () -> Unit
+
+///|
+type TpHandle
 
 ///|
 let tp_slots : Map[UInt64, ThreadpoolCallback] = Map([])
@@ -348,36 +351,52 @@ let tp_next_id : Ref[UInt64] = { val: 1UL, }
 let tp_bound : Ref[Bool] = { val: false, }
 
 ///|
-extern "C" fn tp_bind_dispatch_ffi(cb : FuncRef[(UInt64) -> Unit]) -> Unit = "win32_tp_bind_dispatch"
+extern "C" fn tp_bind_dispatch_ffi(
+  cb : FuncRef[(UInt64, Int32) -> Unit],
+) -> Unit = "win32_tp_bind_dispatch"
 
 ///|
-extern "C" fn tp_work_create_ffi(slot : UInt64) -> UInt64 = "win32_tp_work_create"
+extern "C" fn tp_work_create_ffi(slot : UInt64) -> TpHandle = "win32_tp_work_create"
 
 ///|
-extern "C" fn tp_work_submit_ffi(work : UInt64) -> Unit = "win32_tp_work_submit"
+#borrow(h)
+extern "C" fn tp_box_raw_ffi(h : TpHandle) -> UInt64 = "win32_tp_box_raw"
 
 ///|
-extern "C" fn tp_work_wait_ffi(work : UInt64, cancel_pending : Int32) -> Unit = "win32_tp_work_wait"
+#borrow(h)
+extern "C" fn tp_work_submit_ffi(h : TpHandle) -> Unit = "win32_tp_work_submit"
 
 ///|
-extern "C" fn tp_work_close_ffi(work : UInt64) -> Unit = "win32_tp_work_close"
+#borrow(h)
+extern "C" fn tp_work_wait_ffi(h : TpHandle, cancel_pending : Int32) -> Unit = "win32_tp_work_wait"
 
 ///|
-extern "C" fn tp_timer_create_ffi(slot : UInt64) -> UInt64 = "win32_tp_timer_create"
+#borrow(h)
+extern "C" fn tp_work_close_ffi(h : TpHandle) -> Unit = "win32_tp_work_close"
 
 ///|
+extern "C" fn tp_timer_create_ffi(slot : UInt64) -> TpHandle = "win32_tp_timer_create"
+
+///|
+#borrow(h)
 extern "C" fn tp_timer_set_ffi(
-  timer : UInt64,
+  h : TpHandle,
   due_ms : UInt32,
   period_ms : UInt32,
 ) -> Unit = "win32_tp_timer_set"
 
 ///|
-extern "C" fn tp_timer_shutdown_ffi(timer : UInt64) -> Unit = "win32_tp_timer_shutdown"
+#borrow(h)
+extern "C" fn tp_timer_shutdown_ffi(h : TpHandle) -> Unit = "win32_tp_timer_shutdown"
 
 ///|
-/// Runs on a pool thread with the GIL held.
-fn tp_dispatch(slot : UInt64) -> Unit {
+/// Runs on a pool thread with the GIL held (`op == 0`: run callback, `op < 0`:
+/// unregister slot during Perceus finalization).
+fn tp_dispatch(slot : UInt64, op : Int32) -> Unit {
+  if op < 0 {
+    tp_slots.remove(slot)
+    return
+  }
   match tp_slots.get(slot) {
     Some(f) => f()
     None => ()
@@ -388,7 +407,7 @@ fn tp_dispatch(slot : UInt64) -> Unit {
 fn tp_register(f : ThreadpoolCallback) -> UInt64 {
   if !tp_bound.val {
     tp_bound.val = true
-    tp_bind_dispatch_ffi(fn(slot) { tp_dispatch(slot) })
+    tp_bind_dispatch_ffi(fn(slot, op) { tp_dispatch(slot, op) })
   }
   let id = tp_next_id.val
   tp_next_id.val = id + 1UL
@@ -405,10 +424,12 @@ pub fn live_threadpool_callbacks() -> Int32 {
 ///|
 /// A `TP_WORK` object (default process pool) bound to a MoonBit closure.
 /// `submit()` may be called any number of times; each submission runs the
-/// closure once on a pool thread.
+/// closure once on a pool thread. Dropping an unclosed `ThreadpoolWork`
+/// cancels and closes the underlying handle via its Perceus finalizer.
 pub struct ThreadpoolWork {
   slot : UInt64
   ptr : Ref[UInt64]
+  priv handle : TpHandle
 }
 
 ///|
@@ -418,13 +439,14 @@ pub fn ThreadpoolWork::new(
   f : ThreadpoolCallback,
 ) -> ThreadpoolWork raise @Win32Runtime.Win32Failure {
   let slot = tp_register(f)
-  let ptr = tp_work_create_ffi(slot)
+  let handle = tp_work_create_ffi(slot)
+  let ptr = tp_box_raw_ffi(handle)
   if ptr == 0UL {
     let err = @Win32Runtime.get_last_error()
     tp_slots.remove(slot)
     @Win32Runtime.raise_win32_error(err)
   }
-  { slot, ptr: { val: ptr, }, }
+  { slot, ptr: { val: ptr, }, handle, }
 }
 
 ///|
@@ -435,7 +457,7 @@ pub fn ThreadpoolWork::submit(
   if self.ptr.val == 0UL {
     @Win32Runtime.raise_win32_error(6U)
   }
-  tp_work_submit_ffi(self.ptr.val)
+  tp_work_submit_ffi(self.handle)
 }
 
 ///|
@@ -447,7 +469,7 @@ pub fn ThreadpoolWork::wait(
   cancel_pending~ : Bool = false,
 ) -> Unit {
   if self.ptr.val != 0UL {
-    tp_work_wait_ffi(self.ptr.val, if cancel_pending { 1 } else { 0 })
+    tp_work_wait_ffi(self.handle, if cancel_pending { 1 } else { 0 })
   }
 }
 
@@ -455,10 +477,8 @@ pub fn ThreadpoolWork::wait(
 /// Wait for outstanding callbacks (GIL released), `CloseThreadpoolWork` and
 /// free the registration slot. Idempotent.
 pub fn ThreadpoolWork::close(self : ThreadpoolWork) -> Unit {
-  let p = self.ptr.val
-  if p != 0UL {
-    tp_work_wait_ffi(p, 0)
-    tp_work_close_ffi(p)
+  if self.ptr.val != 0UL {
+    tp_work_close_ffi(self.handle)
     self.ptr.val = 0UL
     tp_slots.remove(self.slot)
   }
@@ -477,9 +497,12 @@ pub fn submit_work(
 
 ///|
 /// A `TP_TIMER` object (default process pool) bound to a MoonBit closure.
+/// Dropping an unclosed `ThreadpoolTimer` cancels and closes the underlying
+/// handle via its Perceus finalizer.
 pub struct ThreadpoolTimer {
   slot : UInt64
   ptr : Ref[UInt64]
+  priv handle : TpHandle
 }
 
 ///|
@@ -491,14 +514,15 @@ pub fn ThreadpoolTimer::new(
   period_ms : UInt32,
 ) -> ThreadpoolTimer raise @Win32Runtime.Win32Failure {
   let slot = tp_register(f)
-  let ptr = tp_timer_create_ffi(slot)
+  let handle = tp_timer_create_ffi(slot)
+  let ptr = tp_box_raw_ffi(handle)
   if ptr == 0UL {
     let err = @Win32Runtime.get_last_error()
     tp_slots.remove(slot)
     @Win32Runtime.raise_win32_error(err)
   }
-  tp_timer_set_ffi(ptr, due_ms, period_ms)
-  { slot, ptr: { val: ptr, }, }
+  tp_timer_set_ffi(handle, due_ms, period_ms)
+  { slot, ptr: { val: ptr, }, handle, }
 }
 
 ///|
@@ -512,16 +536,15 @@ pub fn ThreadpoolTimer::reset(
   if self.ptr.val == 0UL {
     @Win32Runtime.raise_win32_error(6U)
   }
-  tp_timer_set_ffi(self.ptr.val, due_ms, period_ms)
+  tp_timer_set_ffi(self.handle, due_ms, period_ms)
 }
 
 ///|
 /// Cancel the timer, wait (GIL released) for running callbacks, drop pending
 /// ones, `CloseThreadpoolTimer` and free the slot. Idempotent.
 pub fn ThreadpoolTimer::close(self : ThreadpoolTimer) -> Unit {
-  let p = self.ptr.val
-  if p != 0UL {
-    tp_timer_shutdown_ffi(p)
+  if self.ptr.val != 0UL {
+    tp_timer_shutdown_ffi(self.handle)
     self.ptr.val = 0UL
     tp_slots.remove(self.slot)
   }

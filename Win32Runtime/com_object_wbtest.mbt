@@ -381,3 +381,30 @@ test "IsComInterface + ArrayView slice inputs in Win32Runtime" {
   subs[1].cancel()
   assert_eq(fired.val, 11)
 }
+
+///|
+test "ComObject: un-handed-over final Release unregisters closures without leak" {
+  let base = co_counters()
+  let iid = Guid::parse("12345678-1234-1234-1234-123456789abf").unwrap()
+  let hits : Ref[Int32] = { val: 0, }
+  // 1. Direct release without close() or into_com(): co_release must still
+  // drop the closure slot and GIL source.
+  let obj = ComObject::new([iid], [_ => hits.val += 1])
+  assert_eq(live_com_objects(), base.0 + 1L)
+  assert_eq(live_com_object_handlers(), base.1 + 1)
+  assert_eq(obj.com().call0(3), 0)
+  assert_eq(hits.val, 1)
+  ignore(obj.com().release())
+  assert_eq(co_counters(), base)
+
+  // 2. Dropped ComObject whose Perceus ComPtr finalizer performs the final
+  // Release (same lifecycle as dropped WebView2 event subscriptions).
+  fn make_and_drop() -> Unit raise {
+    let transient = ComObject::new([iid], [_ => hits.val += 10])
+    assert_eq(live_com_object_handlers(), base.1 + 1)
+    assert_eq(transient.com().call0(3), 0)
+  }
+  make_and_drop()
+  assert_eq(hits.val, 11)
+  assert_eq(co_counters(), base)
+}

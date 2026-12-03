@@ -12,7 +12,7 @@ pub const ARCH_X86 : Int32 = 1
 
 pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
-pub const EMIT_SCHEMA : String = "31"
+pub const EMIT_SCHEMA : String = "32"
 
 pub const IR_CACHE_SCHEMA : String = "wir13"
 
@@ -86,7 +86,7 @@ pub fn emit_stamp_try_skip(String, String, String, String, Array[String], String
 
 pub fn emit_target_header(Int32) -> String
 
-pub fn emit_typed_wrapper(MethodIr, String, String, Bool, sizes? : Map[String, Int32], raw? : RawPtrConfig, doc_url? : String, narrow_strings? : Bool, sys_raises? : Bool) -> Result[String, String]
+pub fn emit_typed_wrapper(MethodIr, String, String, Bool, sizes? : Map[String, Int32], raw? : RawPtrConfig, doc_url? : String, narrow_strings? : Bool, sys_raises? : Bool, c_symbol? : String) -> Result[String, String]
 
 pub fn emit_winrt_link_json(String) -> String
 

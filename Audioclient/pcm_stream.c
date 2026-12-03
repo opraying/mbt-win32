@@ -1724,14 +1724,13 @@ MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
     return moonbit_make_float_array_raw(0);
   }
 
-  uint8_t *copy = (uint8_t *)malloc((size_t)len);
-  if (copy == NULL) {
+  void *istream = g_mf_apis.sh_create_mem_stream(ptr, (UINT)len);
+  if (istream == NULL) {
     if (out_meta != NULL) {
       out_meta[0] = (int32_t)0x8007000Eu;
     }
     return moonbit_make_float_array_raw(0);
   }
-  memcpy(copy, ptr, (size_t)len);
 
   float *pcm = NULL;
   size_t pcm_len = 0;
@@ -1744,7 +1743,6 @@ MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
   HRESULT co_hr = g_pcm_win.co_init_ex(NULL, 0x0u);
   int should_co_uninit = (co_hr == S_OK || co_hr == S_FALSE);
   int mf_started = 0;
-  void *istream = NULL;
   void *bs = NULL;
   void *reader = NULL;
   void *req_mt = NULL;
@@ -1756,11 +1754,6 @@ MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
   }
   mf_started = 1;
 
-  istream = g_mf_apis.sh_create_mem_stream(copy, (UINT)len);
-  if (istream == NULL) {
-    hr = (int32_t)0x8007000Eu;
-    goto mf_done;
-  }
   hr = (int32_t)g_mf_apis.mf_create_bs(istream, &bs);
   if (hr < 0 || bs == NULL) {
     goto mf_done;
@@ -1908,7 +1901,6 @@ mf_done:
     g_pcm_win.co_uninit();
   }
   win32_gil_restore(tok);
-  free(copy);
 
   if (hr < 0 || pcm == NULL || pcm_len == 0u || pcm_len > (size_t)INT32_MAX) {
     free(pcm);

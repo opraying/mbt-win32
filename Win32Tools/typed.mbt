@@ -217,6 +217,7 @@ pub fn emit_typed_wrapper(
   doc_url~ : String = "",
   narrow_strings~ : Bool = true,
   sys_raises~ : Bool = false,
+  c_symbol~ : String = "",
 ) -> Result[String, String] {
   let sig = method_sig(m, sizes, Map([]), raw)
   if sig.params.length() != m.params.length() {
@@ -225,6 +226,7 @@ pub fn emit_typed_wrapper(
   let params : Array[TypedParam] = []
   let outs : Array[TypedOut] = []
   let used : Map[String, Bool] = Map([])
+  let fixed_out_indices : Map[Int32, Bool] = Map([])
   for i, p in m.params {
     let (arg, sys_ty) = sig.params[i]
     let nt = normalize_type(p.ty)
@@ -300,9 +302,9 @@ pub fn emit_typed_wrapper(
       !is_string_buffer(nt) &&
       out_scalar(nt) is Some((oty, reader)) {
       let v = "\{pname}_out"
-      // An address-taking Sys param gets a mutable FixedArray scratch read in
-      // place; a Bytes-taking one (Sys stable) keeps the Bytes scratch.
-      let reader = if sys_ty == "Bytes" { reader } else { reader + "_fixed" }
+      let use_fixed_extern = sys_ty == "Bytes" && !sys_raises
+      let use_fixed = sys_ty != "Bytes" || use_fixed_extern
+      let reader = if use_fixed { reader + "_fixed" } else { reader }
       let read = if oty == "Bool" {
         "\{reader}(\{v}, 0) != 0"
       } else if oty == "Int64" {
@@ -311,7 +313,11 @@ pub fn emit_typed_wrapper(
         "\{reader}(\{v}, 0)"
       }
       let pre = []
-      let arg = if sys_ty == "Bytes" {
+      let arg = if use_fixed_extern {
+        fixed_out_indices.set(i, true)
+        pre.push("let \{v} = FixedArray::make(8, b'\\x00')")
+        v
+      } else if sys_ty == "Bytes" {
         pre.push("let \{v} = Bytes::make(8, b'\\x00')")
         v
       } else {
@@ -485,7 +491,13 @@ pub fn emit_typed_wrapper(
       body.push(s)
     }
   }
-  let call = "\{sys_name}(\{params.map(p => p.arg).join(", ")})"
+  let out_ffi_name = "\{name}_out_ffi"
+  let call_target = if fixed_out_indices.is_empty() {
+    sys_name
+  } else {
+    out_ffi_name
+  }
+  let call = "\{call_target}(\{params.map(p => p.arg).join(", ")})"
   let out_expr : String = match outs.length() {
     0 => ""
     1 => outs[0].read
@@ -589,7 +601,26 @@ pub fn emit_typed_wrapper(
   } else {
     body
   }
-  let win = "\{doc}#cfg(platform=\"windows\")\npub fn \{name}(\{sig_s}) -> \{ret_s} {\n  \{body.join("\n  ")}\n}\n"
+  let out_ffi_decl = if fixed_out_indices.is_empty() {
+    ""
+  } else {
+    let eff_sym = if c_symbol.is_empty() { m.name } else { c_symbol }
+    let ffi_params : Array[String] = []
+    for j, sp in sig.params {
+      let ty_s = if fixed_out_indices.contains(j) {
+        "FixedArray[Byte]"
+      } else {
+        sp.1
+      }
+      ffi_params.push("\{sp.0} : \{ty_s}")
+    }
+    let mut attrs = "#cfg(platform=\"windows\")\n"
+    if !sig.borrow_args.is_empty() {
+      attrs = attrs + "#borrow(\{sig.borrow_args})\n"
+    }
+    "///|\n\{attrs}extern \"C\" fn \{out_ffi_name}(\{ffi_params.join(", ")}) -> \{sig.ret} = \"\{eff_sym}\"\n\n"
+  }
+  let win = "\{out_ffi_decl}\{doc}#cfg(platform=\"windows\")\npub fn \{name}(\{sig_s}) -> \{ret_s} {\n  \{body.join("\n  ")}\n}\n"
   // Host stub.
   let host_body : Array[String] = []
   for p in params {

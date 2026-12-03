@@ -141,8 +141,8 @@ static uint32_t COMOBJ_CALL co_release(void *self) {
   if (n == 0) {
     if (co_xchg(&o->detached, 1) == 0) {
       comobj_dispatch_fn dispatch = g_comobj_dispatch;
-      if (co_load(&o->handed_over) && dispatch != NULL) {
-        /* method -1: drop the closure table (ComObject::into_com). */
+      if (dispatch != NULL) {
+        /* method -1: drop the closure table even if never handed over or closed. */
         int32_t acquired = win32_gil_callback_enter();
         (void)dispatch(o->slot, -1, 0);
         win32_gil_callback_exit(acquired);

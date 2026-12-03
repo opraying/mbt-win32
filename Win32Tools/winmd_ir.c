@@ -4110,10 +4110,9 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
   uint32_t amask = arch_mask > 0 ? (uint32_t)arch_mask : WINMD_ARCH_X64;
   char *wir;
   moonbit_bytes_t out;
-  int32_t i;
   if (!p) {
     free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   filt = split_csv(f, &nf);
   cfilt = split_csv(c, &nc);
@@ -4128,10 +4127,10 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
   free(p); free(f); free(c); free(e); free(iv); free(lv); free(gv); free(pv);
   if (!wir || n == 0) {
     free(wir);
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
-  out = moonbit_make_bytes((int)n, 0);
-  for (i = 0; i < (int32_t)n; i++) out[i] = (int)(unsigned char)wir[i];
+  out = moonbit_make_bytes_raw((int32_t)n);
+  memcpy(out, wir, n);
   free(wir);
   return out;
 }
@@ -4312,13 +4311,12 @@ moonbit_bytes_t win32_read_bytes_file(moonbit_string_t path) {
   size_t n = 0;
   char *buf;
   moonbit_bytes_t out;
-  int32_t i;
-  if (!fname) return moonbit_make_bytes(0, 0);
+  if (!fname) return moonbit_make_bytes_raw(0);
   buf = read_file(fname, &n);
   free(fname);
-  if (!buf) return moonbit_make_bytes(0, 0);
-  out = moonbit_make_bytes((int)n, 0);
-  for (i = 0; i < (int32_t)n; i++) out[i] = (int)(unsigned char)buf[i];
+  if (!buf) return moonbit_make_bytes_raw(0);
+  out = moonbit_make_bytes_raw((int32_t)n);
+  if (n > 0) memcpy(out, buf, n);
   free(buf);
   return out;
 }

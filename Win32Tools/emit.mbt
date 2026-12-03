@@ -1221,6 +1221,11 @@ pub fn emit_mbt(
       Some(u) => u
       None => win32_doc(m.name).1
     }
+    let c_symbol = if nogil_set.contains(m.name) {
+      nogil_symbol(group, m.name)
+    } else {
+      m.name
+    }
     match
       emit_typed_wrapper(
         m,
@@ -1232,6 +1237,7 @@ pub fn emit_mbt(
         doc_url~,
         narrow_strings=!has_wide_twin(ir, m.name),
         sys_raises=deferred_set.contains(m.name),
+        c_symbol~,
       ) {
       Ok(s) => out = out + s + "\n"
       Err(_) => () // reported by typed_problems before emitting

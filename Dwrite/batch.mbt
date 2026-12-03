@@ -38,11 +38,11 @@ pub impl Show for TextMeasureMetrics with fn output(self, logger) {
 pub extend TextMeasureMetrics with Show::{output, to_string}
 
 ///|
-#borrow(utf16_bytes, out_16b)
+#borrow(text, out_16b)
 extern "C" fn win32_dwrite_measure_one_ffi(
   factory_raw : UInt64,
   format_raw : UInt64,
-  utf16_bytes : Bytes,
+  text : String,
   utf16_len : UInt32,
   max_w : Float,
   max_h : Float,
@@ -189,24 +189,20 @@ pub fn IDWriteFactory::measure_text_metrics(
   max_width~ : Float = 1.0e9,
   max_height~ : Float = 1.0e9,
 ) -> TextMeasureMetrics raise @Win32Runtime.Win32Failure {
-  let wide = @Win32Runtime.to_wide_cstr(text)
   let out = FixedArray::make(16, b'\x00')
+  defer @Win32Runtime.keep_alive_com(self.as_com_ptr())
+  defer @Win32Runtime.keep_alive_com(format.as_com_ptr())
   let hr = win32_dwrite_measure_one_ffi(
     self.raw_ptr(),
     format.raw_ptr(),
-    wide,
+    text,
     text.length().reinterpret_as_uint(),
     max_width,
     max_height,
     out,
   )
-  @Win32Runtime.keep_alive(wide)
-  @Win32Runtime.keep_alive_com(self.as_com_ptr())
-  @Win32Runtime.keep_alive_com(format.as_com_ptr())
   @Win32Runtime.check_hresult(hr)
-  let metrics = decode_measure_metrics(out, 0)
-  @Win32Runtime.keep_alive_fixed(out)
-  metrics
+  decode_measure_metrics(out, 0)
 }
 
 ///|

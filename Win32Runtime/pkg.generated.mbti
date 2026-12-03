@@ -265,6 +265,8 @@ pub fn keep_alive_handle_opt(OwnedHandle?) -> Unit
 
 pub fn keep_alive_opt(Bytes?) -> Unit
 
+pub fn keep_alive_string(String) -> Unit
+
 pub fn live_bstrs() -> Int32
 
 pub fn live_com_object_handlers() -> Int32
@@ -434,6 +436,8 @@ pub async fn sleep_ms(Int32) -> Unit noraise
 pub fn small_rect_pack(Int32, Int32, Int32, Int32) -> Int64
 
 pub fn spawn_thread(() -> UInt32) -> OwnedHandle raise Win32Failure
+
+pub fn string_wide_ptr(String) -> UInt64
 
 pub fn struct_alloc(Int32) -> Bytes
 

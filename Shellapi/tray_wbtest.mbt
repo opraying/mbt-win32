@@ -128,21 +128,11 @@ fn check_shell_tray_platform() -> Unit raise {
   assert_true(icon != 0UL)
   let hmenu = win32_shell_create_popup_menu_ffi()
   assert_true(hmenu != 0UL)
-  let label = @Win32Runtime.to_wide_cstr("Show Window")
   assert_eq(
-    win32_shell_append_menu_w_ffi(hmenu, TRAY_MF_STRING, 101UL, label),
+    win32_shell_append_menu_w_ffi(hmenu, TRAY_MF_STRING, 101UL, "Show Window"),
     1,
   )
-  @Win32Runtime.keep_alive(label)
-  assert_eq(
-    win32_shell_append_menu_w_ffi(
-      hmenu,
-      TRAY_MF_SEPARATOR,
-      0UL,
-      Bytes::make(2, b'\x00'),
-    ),
-    1,
-  )
+  assert_eq(win32_shell_append_menu_w_ffi(hmenu, TRAY_MF_SEPARATOR, 0UL, ""), 1)
   assert_eq(win32_shell_destroy_menu_ffi(hmenu), 1)
   assert_true(!destroy_icon_handle(0UL))
 }

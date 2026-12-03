@@ -530,7 +530,7 @@ fn icu_read_utf16(
     if n <= 0 {
       return ""
     }
-    return @Win32Runtime.from_wide_slice(Bytes::from_array(buf), n)
+    return @Win32Runtime.from_wide_fixed_slice(buf, n)
   }
   @Win32Runtime.raise_hresult(0x80004005U.reinterpret_as_int())
 }
@@ -600,12 +600,11 @@ pub fn segment_utf16(
   if text.length() == 0 {
     return []
   }
-  let wide = @Win32Runtime.to_wide_cstr(text)
-  defer @Win32Runtime.keep_alive(wide)
+  defer @Win32Runtime.keep_alive_string(text)
   let bi = ubrk_open(
     break_type,
     locale,
-    @Win32Runtime.bytes_ptr(wide),
+    @Win32Runtime.string_wide_ptr(text),
     text.length(),
   )
   defer ubrk_close(bi)

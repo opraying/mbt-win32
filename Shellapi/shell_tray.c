@@ -102,14 +102,22 @@ MOONBIT_FFI_EXPORT uint64_t win32_shell_load_resource_icon(
 }
 
 MOONBIT_FFI_EXPORT uint64_t win32_shell_load_icon_file(
-    moonbit_bytes_t wide_path, int32_t cx, int32_t cy) {
+    moonbit_string_t path, int32_t cx, int32_t cy) {
   u32_ensure();
-  if (g_u32.load_image_w == NULL || wide_path == NULL) {
+  if (g_u32.load_image_w == NULL || path == NULL) {
     return 0;
   }
+  moonbit_incref(path);
+  int32_t tok = win32_gil_release();
   HANDLE h = g_u32.load_image_w(
-      NULL, (LPCWSTR)(const void *)wide_path, IMAGE_ICON, (int)cx, (int)cy,
+      NULL, (LPCWSTR)path, IMAGE_ICON, (int)cx, (int)cy,
       LR_LOADFROMFILE | LR_DEFAULTSIZE);
+  DWORD err = h == NULL ? GetLastError() : 0u;
+  win32_gil_restore(tok);
+  moonbit_decref(path);
+  if (h == NULL) {
+    SetLastError(err);
+  }
   return (uint64_t)(uintptr_t)h;
 }
 
@@ -139,18 +147,29 @@ MOONBIT_FFI_EXPORT int32_t win32_shell_destroy_menu(uint64_t hmenu) {
 
 MOONBIT_FFI_EXPORT int32_t win32_shell_append_menu_w(
     uint64_t hmenu, uint32_t flags, uint64_t id_or_sub,
-    moonbit_bytes_t wide_label) {
+    moonbit_string_t label) {
   u32_ensure();
   if (g_u32.append_menu_w == NULL || hmenu == 0) {
     return 0;
   }
-  LPCWSTR label = ((flags & 0x0800u) != 0u || wide_label == NULL)
-                      ? NULL
-                      : (LPCWSTR)(const void *)wide_label;
-  return g_u32.append_menu_w(
-             (HMENU)(uintptr_t)hmenu, (UINT)flags, (UINT_PTR)id_or_sub, label)
-             ? 1
-             : 0;
+  LPCWSTR wlabel = ((flags & 0x0800u) != 0u || label == NULL)
+                       ? NULL
+                       : (LPCWSTR)label;
+  if (label != NULL) {
+    moonbit_incref(label);
+  }
+  int32_t tok = win32_gil_release();
+  BOOL ok = g_u32.append_menu_w(
+      (HMENU)(uintptr_t)hmenu, (UINT)flags, (UINT_PTR)id_or_sub, wlabel);
+  DWORD err = ok ? 0u : GetLastError();
+  win32_gil_restore(tok);
+  if (label != NULL) {
+    moonbit_decref(label);
+  }
+  if (!ok) {
+    SetLastError(err);
+  }
+  return ok ? 1 : 0;
 }
 
 MOONBIT_FFI_EXPORT uint32_t win32_shell_track_tray_popup(
@@ -199,8 +218,8 @@ MOONBIT_FFI_EXPORT uint64_t win32_shell_load_resource_icon(
 }
 
 MOONBIT_FFI_EXPORT uint64_t win32_shell_load_icon_file(
-    moonbit_bytes_t wide_path, int32_t cx, int32_t cy) {
-  (void)wide_path;
+    moonbit_string_t path, int32_t cx, int32_t cy) {
+  (void)path;
   (void)cx;
   (void)cy;
   return 0;
@@ -222,11 +241,11 @@ MOONBIT_FFI_EXPORT int32_t win32_shell_destroy_menu(uint64_t hmenu) {
 
 MOONBIT_FFI_EXPORT int32_t win32_shell_append_menu_w(
     uint64_t hmenu, uint32_t flags, uint64_t id_or_sub,
-    moonbit_bytes_t wide_label) {
+    moonbit_string_t label) {
   (void)hmenu;
   (void)flags;
   (void)id_or_sub;
-  (void)wide_label;
+  (void)label;
   return 0;
 }
 

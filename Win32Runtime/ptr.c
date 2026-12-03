@@ -8,12 +8,18 @@ uint64_t win32_bytes_ptr(moonbit_bytes_t b) {
   return (uint64_t)(uintptr_t)b;
 }
 
+/* moonbit_string_t is contiguous NUL-terminated UTF-16LE (uint16_t*). */
+MOONBIT_FFI_EXPORT
+uint64_t win32_string_wide_ptr(moonbit_string_t s) {
+  return (uint64_t)(uintptr_t)s;
+}
+
 MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_ptr_read_bytes(uint64_t src, int32_t len) {
   if (src == 0 || len <= 0) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
-  moonbit_bytes_t out = moonbit_make_bytes(len, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw(len);
   memcpy(out, (const void *)(uintptr_t)src, (size_t)len);
   return out;
 }

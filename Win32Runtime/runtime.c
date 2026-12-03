@@ -746,6 +746,11 @@ void win32_keep_alive(moonbit_bytes_t b) {
 }
 
 MOONBIT_FFI_EXPORT
+void win32_keep_alive_string(moonbit_string_t s) {
+  g_keep_alive_sink = (uint64_t)(uintptr_t)s;
+}
+
+MOONBIT_FFI_EXPORT
 void win32_keep_alive_com(void *obj) {
   g_keep_alive_sink = (uint64_t)(uintptr_t)obj;
 }
@@ -2662,10 +2667,11 @@ MOONBIT_FFI_EXPORT
 moonbit_string_t win32_hstring_raw_to_string(uint64_t raw) {
   uint32_t len = 0;
   const uint16_t *buf = raw == 0 ? NULL : hstring_raw_buffer((void *)(uintptr_t)raw, &len);
-  moonbit_string_t s = moonbit_make_string((int32_t)len, 0);
-  if (len > 0 && buf != NULL) {
-    memcpy(s, buf, (size_t)len * sizeof(uint16_t));
+  if (buf == NULL || len == 0) {
+    return moonbit_make_string_raw(0);
   }
+  moonbit_string_t s = moonbit_make_string_raw((int32_t)len);
+  memcpy(s, buf, (size_t)len * sizeof(uint16_t));
   return s;
 }
 

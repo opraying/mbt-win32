@@ -51,6 +51,19 @@ extern "C" fn win32_ptr_read_wide_string_ffi(
 ) -> String = "win32_ptr_read_wide_string"
 
 ///|
+#borrow(s)
+extern "C" fn win32_string_wide_ptr_ffi(s : String) -> UInt64 = "win32_string_wide_ptr"
+
+///|
+/// Raw NUL-terminated UTF-16LE (`LPCWSTR`) payload address of a MoonBit `String`
+/// with zero allocations and zero copies.
+/// Caller must keep `s` alive with `defer keep_alive_string(s)` until the callee
+/// finishes reading the pointer.
+pub fn string_wide_ptr(s : String) -> UInt64 {
+  win32_string_wide_ptr_ffi(s)
+}
+
+///|
 /// Encode a MoonBit `String` as NUL-terminated UTF-16LE `Bytes` (for `*W` APIs).
 /// Uses a single-allocation C `memcpy` directly from MoonBit's UTF-16LE string payload.
 pub fn to_wide_cstr(s : String) -> Bytes {
@@ -227,12 +240,12 @@ pub fn from_cstr(b : Bytes) -> String {
 }
 
 ///|
-/// Run `f` with a NUL-terminated UTF-16LE `LPCWSTR` address, keeping the
-/// underlying `Bytes` buffer alive until `f` returns (even if `f` raises).
+/// Run `f` with a zero-copy NUL-terminated UTF-16LE `LPCWSTR` address pointing
+/// directly at `s`'s UTF-16 payload, keeping `s` alive until `f` returns (even
+/// if `f` raises).
 pub fn[T] with_wide_cstr(s : String, f : (UInt64) -> T raise?) -> T raise? {
-  let buf = to_wide_cstr(s)
-  defer keep_alive(buf)
-  f(wide_cstr_ptr(buf))
+  defer keep_alive_string(s)
+  f(string_wide_ptr(s))
 }
 
 ///|

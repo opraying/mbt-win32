@@ -66,6 +66,7 @@ static size_t wv2_wstrlen(const uint16_t *s) {
   return n;
 }
 
+#ifdef _WIN32
 static uint16_t *wv2_mbt_to_wstr(moonbit_string_t s, int empty_as_null) {
   if (s == NULL) {
     return empty_as_null ? NULL : (uint16_t *)calloc(1, sizeof(uint16_t));
@@ -84,6 +85,7 @@ static uint16_t *wv2_mbt_to_wstr(moonbit_string_t s, int empty_as_null) {
   buf[n] = 0;
   return buf;
 }
+#endif
 
 static moonbit_string_t wv2_wstr_to_mbt(const uint16_t *s) {
   if (s == NULL) {
@@ -181,7 +183,12 @@ static BOOL CALLBACK wv2_advapi_init_cb(
     ok = ok && wv2_sym(mod, "RegOpenKeyExW", &g_advapi.reg_open, sizeof(g_advapi.reg_open));
     ok = ok && wv2_sym(mod, "RegQueryValueExW", &g_advapi.reg_query, sizeof(g_advapi.reg_query));
     ok = ok && wv2_sym(mod, "RegCloseKey", &g_advapi.reg_close, sizeof(g_advapi.reg_close));
-    g_advapi.ready = ok ? 1 : 0;
+    if (!ok) {
+      memset(&g_advapi, 0, sizeof(g_advapi));
+      FreeLibrary(mod);
+    } else {
+      g_advapi.ready = 1;
+    }
   }
   return TRUE;
 }
@@ -359,6 +366,66 @@ static HMODULE wv2_try_load_loader(void) {
   }
   return LoadLibraryW(L"WebView2Loader.dll");
 }
+
+static INIT_ONCE g_wv2_loader_once = INIT_ONCE_STATIC_INIT;
+static pfn_CreateCoreWebView2EnvWithOptions g_wv2_loader_fn = NULL;
+
+static BOOL CALLBACK wv2_loader_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE loader = wv2_try_load_loader();
+  if (loader != NULL) {
+    pfn_CreateCoreWebView2EnvWithOptions fn = NULL;
+    if (wv2_sym(loader, "CreateCoreWebView2EnvironmentWithOptions", &fn, sizeof(fn))) {
+      g_wv2_loader_fn = fn;
+    } else {
+      FreeLibrary(loader);
+    }
+  }
+  return TRUE;
+}
+
+static pfn_CreateCoreWebView2EnvWithOptions wv2_get_loader_fn(void) {
+  InitOnceExecuteOnce(&g_wv2_loader_once, wv2_loader_init_cb, NULL, NULL);
+  return g_wv2_loader_fn;
+}
+
+static INIT_ONCE g_wv2_evergreen_once = INIT_ONCE_STATIC_INIT;
+static pfn_CreateWebViewEnvInternal g_wv2_evergreen_fn = NULL;
+static int g_wv2_evergreen_is_fixed = 0;
+
+static BOOL CALLBACK wv2_evergreen_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  WCHAR folder[MAX_PATH * 2];
+  WCHAR dll[MAX_PATH * 2];
+  int is_fixed = 0;
+  if (wv2_discover_folder_and_dll(folder, MAX_PATH * 2, dll, MAX_PATH * 2, &is_fixed)) {
+    HMODULE mod = LoadLibraryW(dll);
+    if (mod != NULL) {
+      pfn_CreateWebViewEnvInternal fn = NULL;
+      if (wv2_sym(mod, "CreateWebViewEnvironmentWithOptionsInternal", &fn, sizeof(fn))) {
+        g_wv2_evergreen_fn = fn;
+        g_wv2_evergreen_is_fixed = is_fixed;
+      } else {
+        FreeLibrary(mod);
+      }
+    }
+  }
+  return TRUE;
+}
+
+static pfn_CreateWebViewEnvInternal wv2_get_evergreen_fn(int *out_is_fixed) {
+  InitOnceExecuteOnce(&g_wv2_evergreen_once, wv2_evergreen_init_cb, NULL, NULL);
+  if (out_is_fixed != NULL) {
+    *out_is_fixed = g_wv2_evergreen_is_fixed;
+  }
+  return g_wv2_evergreen_fn;
+}
 #endif
 
 MOONBIT_FFI_EXPORT
@@ -383,13 +450,8 @@ int32_t win32_wv2_is_available(void) {
   if (wv2_discover_folder_and_dll(folder, MAX_PATH * 2, dll, MAX_PATH * 2, &is_fixed)) {
     return 1;
   }
-  HMODULE loader = wv2_try_load_loader();
-  if (loader != NULL) {
-    FARPROC p = GetProcAddress(loader, "CreateCoreWebView2EnvironmentWithOptions");
-    FreeLibrary(loader);
-    if (p != NULL) {
-      return 1;
-    }
+  if (wv2_get_loader_fn() != NULL) {
+    return 1;
   }
 #endif
   return 0;
@@ -406,48 +468,53 @@ int32_t win32_wv2_create_environment(
 #ifdef _WIN32
   uint16_t *bf = wv2_mbt_to_wstr(browser_folder, 1);
   uint16_t *udf = wv2_mbt_to_wstr(user_data_folder, 1);
-  WCHAR folder[MAX_PATH * 2];
-  WCHAR dll[MAX_PATH * 2];
+  pfn_CreateWebViewEnvInternal make_fn = NULL;
   int is_fixed = 0;
-  int have_client = 0;
 
   if (bf != NULL) {
-    have_client = wv2_resolve_client_dll((const WCHAR *)bf, dll, MAX_PATH * 2);
-    is_fixed = 1;
+    WCHAR dll[MAX_PATH * 2];
+    if (wv2_resolve_client_dll((const WCHAR *)bf, dll, MAX_PATH * 2)) {
+      is_fixed = 1;
+      HMODULE mod = GetModuleHandleW(dll);
+      int newly_loaded = 0;
+      if (mod == NULL) {
+        mod = LoadLibraryW(dll);
+        newly_loaded = (mod != NULL);
+      }
+      if (mod != NULL) {
+        if (!wv2_sym(mod, "CreateWebViewEnvironmentWithOptionsInternal", &make_fn, sizeof(make_fn))) {
+          make_fn = NULL;
+          if (newly_loaded) {
+            FreeLibrary(mod);
+          }
+        }
+      }
+    }
   } else {
-    have_client = wv2_discover_folder_and_dll(
-        folder, MAX_PATH * 2, dll, MAX_PATH * 2, &is_fixed);
+    make_fn = wv2_get_evergreen_fn(&is_fixed);
   }
 
-  if (have_client) {
-    HMODULE mod = LoadLibraryW(dll);
-    pfn_CreateWebViewEnvInternal make_fn = NULL;
-    if (mod != NULL &&
-        wv2_sym(mod, "CreateWebViewEnvironmentWithOptionsInternal", &make_fn, sizeof(make_fn))) {
-      int32_t tok = win32_gil_release();
-      HRESULT hr = make_fn(
-          TRUE, is_fixed ? 1 : 0, (const WCHAR *)udf, NULL,
-          (void *)(uintptr_t)handler_raw);
-      win32_gil_restore(tok);
-      free(bf);
-      free(udf);
-      return (int32_t)hr;
-    }
+  if (make_fn != NULL) {
+    int32_t tok = win32_gil_release();
+    HRESULT hr = make_fn(
+        TRUE, is_fixed ? 1 : 0, (const WCHAR *)udf, NULL,
+        (void *)(uintptr_t)handler_raw);
+    win32_gil_restore(tok);
+    free(bf);
+    free(udf);
+    return (int32_t)hr;
   }
 
-  HMODULE loader = wv2_try_load_loader();
-  if (loader != NULL) {
-    pfn_CreateCoreWebView2EnvWithOptions loader_fn = NULL;
-    if (wv2_sym(loader, "CreateCoreWebView2EnvironmentWithOptions", &loader_fn, sizeof(loader_fn))) {
-      int32_t tok = win32_gil_release();
-      HRESULT hr = loader_fn(
-          (const WCHAR *)bf, (const WCHAR *)udf, NULL,
-          (void *)(uintptr_t)handler_raw);
-      win32_gil_restore(tok);
-      free(bf);
-      free(udf);
-      return (int32_t)hr;
-    }
+  pfn_CreateCoreWebView2EnvWithOptions loader_fn = wv2_get_loader_fn();
+  if (loader_fn != NULL) {
+    int32_t tok = win32_gil_release();
+    HRESULT hr = loader_fn(
+        (const WCHAR *)bf, (const WCHAR *)udf, NULL,
+        (void *)(uintptr_t)handler_raw);
+    win32_gil_restore(tok);
+    free(bf);
+    free(udf);
+    return (int32_t)hr;
   }
 
   free(bf);
@@ -650,17 +717,20 @@ int32_t win32_wv2_com_call_wstr(
   if (obj_raw == 0) {
     return WV2_HR_E_POINTER;
   }
-  uint16_t *wstr = wv2_mbt_to_wstr(s, 0);
-  if (wstr == NULL) {
-    return WV2_HR_E_FAIL;
-  }
+  static const uint16_t k_empty_wstr[1] = {0};
+  const uint16_t *wstr = s != NULL ? (const uint16_t *)s : k_empty_wstr;
   wv2_fn_ptr fn;
   void *slot_fn = wv2_slot(obj_raw, slot);
   memcpy(&fn, &slot_fn, sizeof(fn));
+  if (s != NULL) {
+    moonbit_incref(s);
+  }
   int32_t tok = win32_gil_release();
-  int32_t hr = fn((void *)(uintptr_t)obj_raw, wstr);
+  int32_t hr = fn((void *)(uintptr_t)obj_raw, (void *)wstr);
   win32_gil_restore(tok);
-  free(wstr);
+  if (s != NULL) {
+    moonbit_decref(s);
+  }
   return hr;
 }
 
@@ -670,17 +740,20 @@ int32_t win32_wv2_com_call_wstr_handler(
   if (obj_raw == 0) {
     return WV2_HR_E_POINTER;
   }
-  uint16_t *wstr = wv2_mbt_to_wstr(s, 0);
-  if (wstr == NULL) {
-    return WV2_HR_E_FAIL;
-  }
+  static const uint16_t k_empty_wstr[1] = {0};
+  const uint16_t *wstr = s != NULL ? (const uint16_t *)s : k_empty_wstr;
   wv2_fn_ptr_ptr fn;
   void *slot_fn = wv2_slot(obj_raw, slot);
   memcpy(&fn, &slot_fn, sizeof(fn));
+  if (s != NULL) {
+    moonbit_incref(s);
+  }
   int32_t tok = win32_gil_release();
-  int32_t hr = fn((void *)(uintptr_t)obj_raw, wstr, (void *)(uintptr_t)handler_raw);
+  int32_t hr = fn((void *)(uintptr_t)obj_raw, (void *)wstr, (void *)(uintptr_t)handler_raw);
   win32_gil_restore(tok);
-  free(wstr);
+  if (s != NULL) {
+    moonbit_decref(s);
+  }
   return hr;
 }
 

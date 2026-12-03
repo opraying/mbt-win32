@@ -171,33 +171,22 @@ static inline uint64_t dw_read_u64_le(const uint8_t *p) {
 }
 
 MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_one(
-    uint64_t factory_raw, uint64_t format_raw, moonbit_bytes_t utf16_bytes,
+    uint64_t factory_raw, uint64_t format_raw, moonbit_string_t text,
     uint32_t utf16_len, float max_w, float max_h, moonbit_bytes_t out_16b) {
   if (factory_raw == 0 || format_raw == 0 || out_16b == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
-  uint16_t empty_wstr[1] = {0};
-  uint16_t stack_wstr[256];
-  uint16_t *dyn_wstr = NULL;
+  static const uint16_t empty_wstr[1] = {0};
   const uint16_t *wstr = empty_wstr;
   if (utf16_len > 0u) {
-    if (utf16_bytes == NULL) {
+    if (text == NULL) {
       return (int32_t)0x80070057u;
     }
-    size_t nbytes = (size_t)utf16_len * 2u;
-    if (utf16_len <= 255u) {
-      memcpy(stack_wstr, utf16_bytes, nbytes);
-      stack_wstr[utf16_len] = 0;
-      wstr = stack_wstr;
-    } else {
-      dyn_wstr = (uint16_t *)malloc(nbytes + 2u);
-      if (dyn_wstr == NULL) {
-        return (int32_t)0x8007000Eu;
-      }
-      memcpy(dyn_wstr, utf16_bytes, nbytes);
-      dyn_wstr[utf16_len] = 0;
-      wstr = dyn_wstr;
+    uint32_t actual = (uint32_t)Moonbit_array_length(text);
+    if (utf16_len > actual) {
+      utf16_len = actual;
     }
+    wstr = (const uint16_t *)text;
   }
 
   void *factory = (void *)(uintptr_t)factory_raw;
@@ -205,15 +194,18 @@ MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_one(
   dw_measure_out_t out;
   memset(&out, 0, sizeof(out));
 
+  if (text != NULL) {
+    moonbit_incref(text);
+  }
   int32_t tok = win32_gil_release();
   int32_t hr = dw_measure_item(
       factory, fvtbl, (void *)(uintptr_t)format_raw, wstr, utf16_len, max_w,
       max_h, &out);
   win32_gil_restore(tok);
-
-  if (dyn_wstr != NULL) {
-    free(dyn_wstr);
+  if (text != NULL) {
+    moonbit_decref(text);
   }
+
   if (hr >= 0) {
     memcpy(out_16b, &out, sizeof(out));
   }

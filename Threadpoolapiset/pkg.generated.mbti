@@ -110,6 +110,7 @@ pub fn try_wait_for_threadpool_work_callbacks(UInt64, Int32) -> Unit
 pub struct ThreadpoolTimer {
   slot : UInt64
   ptr : @ref.Ref[UInt64]
+  // private fields
 }
 pub fn ThreadpoolTimer::close(Self) -> Unit
 pub fn ThreadpoolTimer::new(() -> Unit, UInt32, UInt32) -> Self raise @Win32Runtime.Win32Failure
@@ -118,11 +119,14 @@ pub fn ThreadpoolTimer::reset(Self, UInt32, UInt32) -> Unit raise @Win32Runtime.
 pub struct ThreadpoolWork {
   slot : UInt64
   ptr : @ref.Ref[UInt64]
+  // private fields
 }
 pub fn ThreadpoolWork::close(Self) -> Unit
 pub fn ThreadpoolWork::new(() -> Unit) -> Self raise @Win32Runtime.Win32Failure
 pub fn ThreadpoolWork::submit(Self) -> Unit raise @Win32Runtime.Win32Failure
 pub fn ThreadpoolWork::wait(Self, cancel_pending? : Bool) -> Unit
+
+type TpHandle
 
 // Type aliases
 pub type ThreadpoolCallback = () -> Unit

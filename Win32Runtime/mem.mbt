@@ -82,6 +82,17 @@ pub fn keep_alive_fixed(b : FixedArray[Byte]) -> Unit {
 }
 
 ///|
+#borrow(s)
+extern "C" fn win32_keep_alive_string_ffi(s : String) -> Unit = "win32_keep_alive_string"
+
+///|
+/// Prevent the compiler from dropping `s` before this point.
+/// Guard raw borrows from `string_wide_ptr(s)` with `defer keep_alive_string(s)`.
+pub fn keep_alive_string(s : String) -> Unit {
+  win32_keep_alive_string_ffi(s)
+}
+
+///|
 /// Raw payload address of a mutable `FixedArray[Byte]` buffer.
 /// Caller must keep `b` alive across the Win32 call.
 pub fn fixed_bytes_ptr(b : FixedArray[Byte]) -> UInt64 {

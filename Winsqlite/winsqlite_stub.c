@@ -135,6 +135,7 @@ static void sqlite_load_impl(void) {
   ok = ok && sqlite_sym(mod, "sqlite3_errmsg", &g_sqlite.errmsg, sizeof(g_sqlite.errmsg));
   if (!ok) {
     memset(&g_sqlite, 0, sizeof(g_sqlite));
+    FreeLibrary(mod);
     g_sqlite_ready = 0;
   } else {
     g_sqlite_ready = 1;
@@ -206,6 +207,7 @@ static void sqlite_load_impl(void) {
   ok = ok && sqlite_sym(mod, "sqlite3_errmsg", &g_sqlite.errmsg, sizeof(g_sqlite.errmsg));
   if (!ok) {
     memset(&g_sqlite, 0, sizeof(g_sqlite));
+    dlclose(mod);
     g_sqlite_ready = 0;
   } else {
     g_sqlite_ready = 1;

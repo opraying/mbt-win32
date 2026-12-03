@@ -68,7 +68,7 @@ pub fn PseudoConsole::create(
 ) -> PseudoConsole raise @Win32Runtime.Win32Failure {
   let out_hr = FixedArray::make(4, b'\x00')
   let handle = win32_conpty_create_ffi(cols, rows, out_hr)
-  let hr = @Win32Runtime.read_i32_le(Bytes::from_array(out_hr), 0)
+  let hr = @Win32Runtime.read_i32_le_fixed(out_hr, 0)
   @Win32Runtime.check_hresult(hr)
   { handle, }
 }
@@ -117,7 +117,7 @@ pub fn PseudoConsole::write(
     err_buf,
   )
   if n < 0 {
-    let err = @Win32Runtime.read_u32_le(Bytes::from_array(err_buf), 0)
+    let err = @Win32Runtime.read_u32_le_fixed(err_buf, 0)
     @Win32Runtime.raise_win32_error(err)
   }
   n
@@ -134,7 +134,7 @@ pub fn PseudoConsole::read(
   defer @Win32Runtime.keep_alive_fixed(buf)
   let n = win32_conpty_read_ffi(self.handle, buf, buf.length(), err_buf)
   if n < 0 {
-    let err = @Win32Runtime.read_u32_le(Bytes::from_array(err_buf), 0)
+    let err = @Win32Runtime.read_u32_le_fixed(err_buf, 0)
     @Win32Runtime.raise_win32_error(err)
   }
   n

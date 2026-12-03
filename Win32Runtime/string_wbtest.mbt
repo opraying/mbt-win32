@@ -105,3 +105,31 @@ test "from_wide_bytes_view and from_wide_fixed_slice zero-copy decoding" {
   assert_eq(from_wide_fixed_slice(fixed, 7), "xxHello")
   assert_eq(from_wide_fixed_slice(fixed, 0), "")
 }
+
+///|
+test "string_wide_ptr and with_wide_cstr are zero-copy NUL-terminated UTF-16LE" {
+  let sb = StringBuilder()
+  sb.write_string("dyn_")
+  sb.write_string("中文🚀")
+  let samples = [
+    "",
+    "abc",
+    "C:\\Windows\\notepad.exe",
+    "日本語✓",
+    sb.to_string(),
+  ]
+  for s in samples {
+    defer keep_alive_string(s)
+    let p = string_wide_ptr(s)
+    assert_true(!ptr_is_null(p))
+    // Must be NUL-terminated at offset s.length() * 2 bytes
+    assert_eq(ptr_read_u16(p + (s.length() * 2).to_uint64()), (0 : UInt16))
+    assert_eq(ptr_read_wide_cstr(p), s)
+    // with_wide_cstr must pass the exact same underlying UTF-16 address (0 copies)
+    let got = with_wide_cstr(s, addr => {
+      assert_eq(addr, p)
+      ptr_read_wide_cstr(addr)
+    })
+    assert_eq(got, s)
+  }
+}

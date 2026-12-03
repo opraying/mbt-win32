@@ -65,9 +65,15 @@ test "typed: BOOL without SetLastError is Bool; with an [Out] it is an Option" {
   ])
   let o = emit_typed_wrapper(lookup, "get_thing", "get_thing_sys", false).unwrap()
   assert_true(o.contains("pub fn get_thing() -> UInt32? {"))
+  assert_true(o.contains("let value_out = FixedArray::make(8, b'\\x00')"))
   assert_true(
     o.contains(
-      "if ok { Some(@Win32Runtime.read_u32_le(value_out, 0)) } else { None }",
+      "extern \"C\" fn get_thing_out_ffi(p_value : FixedArray[Byte]) -> Int32 = \"GetThing\"",
+    ),
+  )
+  assert_true(
+    o.contains(
+      "if ok { Some(@Win32Runtime.read_u32_le_fixed(value_out, 0)) } else { None }",
     ),
   )
   assert_true(o.contains("  None\n}"))
@@ -93,9 +99,11 @@ test "typed: [Out] handle, optional string and flags get idiomatic shapes" {
   )
   assert_true(out.contains("@Win32Runtime.wide_cstr_ptr_opt(sub_key_w)"))
   assert_true(
-    out.contains("@Win32Runtime.check_win32_error(reg_open_key_ex_w("),
+    out.contains("@Win32Runtime.check_win32_error(reg_open_key_ex_out_ffi("),
   )
-  assert_true(out.contains("@Win32Runtime.read_u64_le(phk_result_out, 0)"))
+  assert_true(
+    out.contains("@Win32Runtime.read_u64_le_fixed(phk_result_out, 0)"),
+  )
 }
 
 ///|

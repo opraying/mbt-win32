@@ -142,16 +142,26 @@ int32_t win32_conpty_write(
     win32_conpty_write_u32((uint8_t *)out_err_4b, ERROR_INVALID_HANDLE);
     return -1;
   }
-  if (len <= 0) {
+  if (data == NULL || len <= 0) {
     win32_conpty_write_u32((uint8_t *)out_err_4b, 0u);
     return 0;
   }
+  int32_t total = (int32_t)Moonbit_array_length(data);
+  if (off < 0 || off >= total) {
+    win32_conpty_write_u32((uint8_t *)out_err_4b, ERROR_INVALID_PARAMETER);
+    return -1;
+  }
+  if (len > total - off) {
+    len = total - off;
+  }
   HANDLE h = st->in_write;
   DWORD written = 0;
+  moonbit_incref(data);
   int32_t tok = win32_gil_release();
   BOOL ok = WriteFile(h, (const uint8_t *)data + off, (DWORD)len, &written, NULL);
   DWORD err = ok ? 0u : GetLastError();
   win32_gil_restore(tok);
+  moonbit_decref(data);
   if (!ok) {
     win32_conpty_write_u32((uint8_t *)out_err_4b, err);
     return -1;
@@ -171,16 +181,26 @@ int32_t win32_conpty_read(
     win32_conpty_write_u32((uint8_t *)out_err_4b, ERROR_INVALID_HANDLE);
     return -1;
   }
+  if (buf == NULL || cap <= 0) {
+    win32_conpty_write_u32((uint8_t *)out_err_4b, 0u);
+    return 0;
+  }
+  int32_t total = (int32_t)Moonbit_array_length(buf);
+  if (cap > total) {
+    cap = total;
+  }
   if (cap <= 0) {
     win32_conpty_write_u32((uint8_t *)out_err_4b, 0u);
     return 0;
   }
   HANDLE h = st->out_read;
   DWORD nread = 0;
+  moonbit_incref(buf);
   int32_t tok = win32_gil_release();
   BOOL ok = ReadFile(h, (uint8_t *)buf, (DWORD)cap, &nread, NULL);
   DWORD err = ok ? 0u : GetLastError();
   win32_gil_restore(tok);
+  moonbit_decref(buf);
   if (!ok) {
     if (err == ERROR_BROKEN_PIPE) {
       win32_conpty_write_u32((uint8_t *)out_err_4b, 0u);
