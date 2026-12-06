@@ -30,7 +30,7 @@
 pub type ThreadProc = () -> UInt32
 
 ///|
-let thread_slots : Map[UInt64, ThreadProc] = Map([])
+let thread_slots : Ref[Map[UInt64, ThreadProc]?] = { val: None, }
 
 ///|
 let thread_next_id : Ref[UInt64] = { val: 1UL, }
@@ -80,15 +80,19 @@ extern "C" fn win32_is_realtime_thread_ffi() -> Int32 = "win32_is_realtime_threa
 ///|
 /// Runs on the worker thread with the GIL held.
 fn thread_dispatch(slot_id : UInt64) -> UInt32 {
-  match thread_slots.get(slot_id) {
+  match thread_slots.val {
     None => 0U
-    Some(f) => {
-      thread_slots.remove(slot_id)
-      thread_running.val += 1
-      let res = f()
-      thread_running.val -= 1
-      res
-    }
+    Some(m) =>
+      match m.get(slot_id) {
+        None => 0U
+        Some(f) => {
+          m.remove(slot_id)
+          thread_running.val += 1
+          let res = f()
+          thread_running.val -= 1
+          res
+        }
+      }
   }
 }
 
@@ -109,11 +113,19 @@ pub fn spawn_thread(f : ThreadProc) -> OwnedHandle raise Win32Failure {
   ensure_thread_bound()
   let id = thread_next_id.val
   thread_next_id.val = id + 1UL
-  thread_slots[id] = f
+  let m = match thread_slots.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[UInt64, ThreadProc] = Map([])
+      thread_slots.val = Some(created)
+      created
+    }
+  }
+  m[id] = f
   let raw = win32_thread_spawn(id)
   if raw == 0UL {
     let err = get_last_error()
-    thread_slots.remove(id)
+    m.remove(id)
     raise Win32ErrorCode(err)
   }
   win32_handle_wrap_ffi(raw)
@@ -155,7 +167,11 @@ pub fn join_thread(h : OwnedHandle) -> UInt32 raise Win32Failure {
 ///|
 /// Spawned closures not yet started plus closures currently running.
 pub fn live_threads() -> Int32 {
-  thread_slots.length() + thread_running.val
+  let queued = match thread_slots.val {
+    Some(m) => m.length()
+    None => 0
+  }
+  queued + thread_running.val
 }
 
 ///|

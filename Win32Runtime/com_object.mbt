@@ -86,7 +86,19 @@ pub(all) struct ComInterfaceSpec {
 }
 
 ///|
-let comobj_slots : Map[UInt64, Array[ComMethod]] = Map([])
+let comobj_slots : Ref[Map[UInt64, Array[ComMethod]]?] = { val: None, }
+
+///|
+fn get_or_init_comobj_slots() -> Map[UInt64, Array[ComMethod]] {
+  match comobj_slots.val {
+    Some(m) => m
+    None => {
+      let m : Map[UInt64, Array[ComMethod]] = Map([])
+      comobj_slots.val = Some(m)
+      m
+    }
+  }
+}
 
 ///|
 let comobj_next : Ref[UInt64] = { val: 1UL, }
@@ -111,11 +123,12 @@ fn ensure_comobj_bound() -> Unit {
 ///|
 /// Runs with the GIL held (from a native thunk).
 fn comobj_dispatch(slot : UInt64, index : Int32, args_ptr : UInt64) -> Int32 {
+  guard comobj_slots.val is Some(slots) else { return E_NOTIMPL }
   if index < 0 {
-    comobj_slots.remove(slot)
+    slots.remove(slot)
     return 0
   }
-  guard comobj_slots.get(slot) is Some(methods) && index < methods.length() else {
+  guard slots.get(slot) is Some(methods) && index < methods.length() else {
     return E_NOTIMPL
   }
   let args = FixedArray::makei(12, i => {
@@ -199,7 +212,7 @@ pub fn ComObject::new(
     raise_hresult(0x80070057) // E_INVALIDARG
   }
   comobj_next.val = slot + 1UL
-  comobj_slots[slot] = methods.to_owned()
+  get_or_init_comobj_slots()[slot] = methods.to_owned()
   { com, slot, closed: { val: false, }, }
 }
 
@@ -262,7 +275,7 @@ pub fn ComObject::new_multi(
     raise_hresult(0x80070057) // E_INVALIDARG
   }
   comobj_next.val = slot + 1UL
-  comobj_slots[slot] = all_methods
+  get_or_init_comobj_slots()[slot] = all_methods
   { com, slot, closed: { val: false, }, }
 }
 
@@ -310,7 +323,10 @@ pub fn ComObject::close(self : ComObject) -> Unit {
   if !self.closed.val {
     self.closed.val = true
     comobj_detach_ffi(self.com.raw())
-    comobj_slots.remove(self.slot)
+    match comobj_slots.val {
+      Some(m) => m.remove(self.slot)
+      None => ()
+    }
     ignore(self.com.release())
   }
 }
@@ -363,7 +379,10 @@ pub fn live_com_objects() -> Int64 {
 ///|
 /// `ComObject`s not yet closed (leak checks).
 pub fn live_com_object_handlers() -> Int32 {
-  comobj_slots.length()
+  match comobj_slots.val {
+    Some(m) => m.length()
+    None => 0
+  }
 }
 
 ///|

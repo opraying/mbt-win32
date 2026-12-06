@@ -19,7 +19,7 @@ pub type WndProc = (UInt64, UInt32, UInt64, UInt64) -> Int64
 pub const WNDPROC_DEFAULT : Int64 = -9223372036854775808L
 
 ///|
-let wndproc_handlers : Map[UInt64, WndProc] = Map([])
+let wndproc_handlers : Ref[Map[UInt64, WndProc]?] = { val: None, }
 
 ///|
 let default_wndproc : Ref[WndProc?] = { val: None, }
@@ -44,13 +44,17 @@ pub fn win32_mbt_wndproc_dispatch(
   wparam : UInt64,
   lparam : UInt64,
 ) -> Int64 {
-  match wndproc_handlers.get(hwnd) {
-    Some(handler) => handler(hwnd, msg, wparam, lparam)
-    None =>
-      match default_wndproc.val {
-        Some(handler) => handler(hwnd, msg, wparam, lparam)
-        None => WNDPROC_DEFAULT
+  match wndproc_handlers.val {
+    Some(m) =>
+      match m.get(hwnd) {
+        Some(handler) => return handler(hwnd, msg, wparam, lparam)
+        None => ()
       }
+    None => ()
+  }
+  match default_wndproc.val {
+    Some(handler) => handler(hwnd, msg, wparam, lparam)
+    None => WNDPROC_DEFAULT
   }
 }
 
@@ -65,13 +69,6 @@ fn ensure_wndproc_bound() -> Unit {
 }
 
 ///|
-fn init {
-  ensure_wndproc_bound()
-  ensure_subclassproc_bound()
-  ensure_timer_bound()
-}
-
-///|
 /// `SUBCLASSPROC` callback type: `(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data) -> LRESULT`.
 /// Return `SUBCLASSPROC_DEFAULT` (`WNDPROC_DEFAULT`) to delegate to `DefSubclassProc`.
 pub type SubclassProc = (UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int64
@@ -80,7 +77,9 @@ pub type SubclassProc = (UInt64, UInt32, UInt64, UInt64, UInt64, UInt64) -> Int6
 pub const SUBCLASSPROC_DEFAULT : Int64 = -9223372036854775808L
 
 ///|
-let subclassproc_handlers : Map[(UInt64, UInt64), SubclassProc] = Map([])
+let subclassproc_handlers : Ref[Map[(UInt64, UInt64), SubclassProc]?] = {
+  val: None,
+}
 
 ///|
 let default_subclassproc : Ref[SubclassProc?] = { val: None, }
@@ -105,15 +104,19 @@ pub fn win32_mbt_subclassproc_dispatch(
   u_id_subclass : UInt64,
   dw_ref_data : UInt64,
 ) -> Int64 {
-  match subclassproc_handlers.get((hwnd, u_id_subclass)) {
+  match subclassproc_handlers.val {
+    Some(m) =>
+      match m.get((hwnd, u_id_subclass)) {
+        Some(handler) =>
+          return handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
+        None => ()
+      }
+    None => ()
+  }
+  match default_subclassproc.val {
     Some(handler) =>
       handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
-    None =>
-      match default_subclassproc.val {
-        Some(handler) =>
-          handler(hwnd, msg, wparam, lparam, u_id_subclass, dw_ref_data)
-        None => SUBCLASSPROC_DEFAULT
-      }
+    None => SUBCLASSPROC_DEFAULT
   }
 }
 
@@ -142,13 +145,24 @@ pub fn register_subclassproc(
   handler : SubclassProc,
 ) -> Unit {
   ensure_subclassproc_bound()
-  subclassproc_handlers[(hwnd, u_id_subclass)] = handler
+  let m = match subclassproc_handlers.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[(UInt64, UInt64), SubclassProc] = Map([])
+      subclassproc_handlers.val = Some(created)
+      created
+    }
+  }
+  m[(hwnd, u_id_subclass)] = handler
 }
 
 ///|
 /// Unregister a `SUBCLASSPROC` handler keyed by `(hwnd, u_id_subclass)`.
 pub fn unregister_subclassproc(hwnd : UInt64, u_id_subclass : UInt64) -> Unit {
-  subclassproc_handlers.remove((hwnd, u_id_subclass))
+  match subclassproc_handlers.val {
+    Some(m) => m.remove((hwnd, u_id_subclass))
+    None => ()
+  }
 }
 
 ///|
@@ -168,20 +182,34 @@ pub fn subclassproc_addr() -> UInt64 {
 ///|
 /// Number of currently registered `SUBCLASSPROC` handlers (leak checks).
 pub fn registered_subclassproc_count() -> Int32 {
-  subclassproc_handlers.length()
+  match subclassproc_handlers.val {
+    Some(m) => m.length()
+    None => 0
+  }
 }
 
 ///|
 /// Register a per-HWND window procedure handler.
 pub fn register_wndproc(hwnd : UInt64, handler : WndProc) -> Unit {
   ensure_wndproc_bound()
-  wndproc_handlers[hwnd] = handler
+  let m = match wndproc_handlers.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[UInt64, WndProc] = Map([])
+      wndproc_handlers.val = Some(created)
+      created
+    }
+  }
+  m[hwnd] = handler
 }
 
 ///|
 /// Unregister a per-HWND window procedure handler.
 pub fn unregister_wndproc(hwnd : UInt64) -> Unit {
-  wndproc_handlers.remove(hwnd)
+  match wndproc_handlers.val {
+    Some(m) => m.remove(hwnd)
+    None => ()
+  }
 }
 
 ///|
@@ -204,7 +232,10 @@ pub fn wndproc_addr() -> UInt64 {
 ///|
 /// Number of currently registered per-HWND handlers (useful for leak checks).
 pub fn registered_wndproc_count() -> Int32 {
-  wndproc_handlers.length()
+  match wndproc_handlers.val {
+    Some(m) => m.length()
+    None => 0
+  }
 }
 
 ///|
@@ -303,7 +334,7 @@ priv struct TimerEntry {
 }
 
 ///|
-let timer_entries : Map[UInt64, TimerEntry] = Map([])
+let timer_entries : Ref[Map[UInt64, TimerEntry]?] = { val: None, }
 
 ///|
 let timer_bound : Ref[Bool] = { val: false, }
@@ -319,19 +350,23 @@ extern "C" fn win32_timer_kill_ffi(timer_id : UInt64) -> Int32 = "win32_timer_ki
 
 ///|
 fn timer_dispatch(timer_id : UInt64) -> Unit {
-  match timer_entries.get(timer_id) {
+  match timer_entries.val {
     None => ()
-    Some(entry) => {
-      if !entry.active {
-        return
+    Some(m) =>
+      match m.get(timer_id) {
+        None => ()
+        Some(entry) => {
+          if !entry.active {
+            return
+          }
+          if entry.once {
+            entry.active = false
+            m.remove(timer_id)
+            ignore(win32_timer_kill_ffi(timer_id))
+          }
+          (entry.f)()
+        }
       }
-      if entry.once {
-        entry.active = false
-        timer_entries.remove(timer_id)
-        ignore(win32_timer_kill_ffi(timer_id))
-      }
-      (entry.f)()
-    }
   }
 }
 
@@ -346,7 +381,10 @@ fn ensure_timer_bound() -> Unit {
 ///|
 /// Number of currently active `on_timeout` timers (useful for leak checks).
 pub fn registered_timer_count() -> Int32 {
-  timer_entries.length()
+  match timer_entries.val {
+    Some(m) => m.length()
+    None => 0
+  }
 }
 
 ///|
@@ -367,12 +405,20 @@ pub fn on_timeout(
     return Subscription::empty()
   }
   let entry : TimerEntry = { f, once, active: true, }
-  timer_entries[timer_id] = entry
+  let m = match timer_entries.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[UInt64, TimerEntry] = Map([])
+      timer_entries.val = Some(created)
+      created
+    }
+  }
+  m[timer_id] = entry
   Subscription::with_active(
     fn() {
       if entry.active {
         entry.active = false
-        timer_entries.remove(timer_id)
+        m.remove(timer_id)
         ignore(win32_timer_kill_ffi(timer_id))
       }
     },

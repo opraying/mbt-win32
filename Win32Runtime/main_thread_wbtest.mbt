@@ -59,8 +59,12 @@ test "on_timeout one-shot, repeat, and idempotent cancel" {
   assert_true(sub.is_active())
   assert_eq(registered_timer_count(), before + 1)
   let mut once_id = 0UL
-  for id, _ in timer_entries {
-    once_id = id
+  match timer_entries.val {
+    Some(m) =>
+      for id, _ in m {
+        once_id = id
+      }
+    None => ()
   }
   assert_true(once_id != 0UL)
   win32_test_invoke_timer(once_id)
@@ -77,8 +81,12 @@ test "on_timeout one-shot, repeat, and idempotent cancel" {
   assert_true(rep.is_active())
   assert_eq(registered_timer_count(), before + 1)
   let mut rep_id = 0UL
-  for id, _ in timer_entries {
-    rep_id = id
+  match timer_entries.val {
+    Some(m) =>
+      for id, _ in m {
+        rep_id = id
+      }
+    None => ()
   }
   win32_test_invoke_timer(rep_id)
   win32_test_invoke_timer(rep_id)

@@ -48,7 +48,7 @@ extern "C" fn winrt_live_delegates_ffi() -> Int64 = "win32_winrt_live_delegates"
 pub type DelegateHandler = (UInt64, UInt64) -> Int32
 
 ///|
-let ev_slots : Map[UInt64, DelegateHandler] = Map([])
+let ev_slots : Ref[Map[UInt64, DelegateHandler]?] = { val: None, }
 
 ///|
 let ev_next_id : Ref[UInt64] = { val: 1UL, }
@@ -59,8 +59,12 @@ let ev_bound : Ref[Bool] = { val: false, }
 ///|
 /// Runs with the GIL held (from the native `Invoke`).
 fn ev_dispatch(slot : UInt64, a : UInt64, b : UInt64) -> Int32 {
-  match ev_slots.get(slot) {
-    Some(f) => f(a, b)
+  match ev_slots.val {
+    Some(m) =>
+      match m.get(slot) {
+        Some(f) => f(a, b)
+        None => 0
+      }
     None => 0
   }
 }
@@ -73,14 +77,25 @@ fn ev_register(f : DelegateHandler) -> UInt64 {
   }
   let id = ev_next_id.val
   ev_next_id.val = id + 1UL
-  ev_slots[id] = f
+  let m = match ev_slots.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[UInt64, DelegateHandler] = Map([])
+      ev_slots.val = Some(created)
+      created
+    }
+  }
+  m[id] = f
   id
 }
 
 ///|
 /// Registered delegate closures not yet closed (0 = no leaks).
 pub fn live_winrt_delegate_handlers() -> Int32 {
-  ev_slots.length()
+  match ev_slots.val {
+    Some(m) => m.length()
+    None => 0
+  }
 }
 
 ///|
@@ -125,7 +140,10 @@ pub fn WinRtDelegate::new(
   let slot = ev_register(handler)
   let raw = winrt_ev_new_ffi(iid.to_bytes(), slot)
   guard ComPtr::from_raw(raw) is Some(com) else {
-    ev_slots.remove(slot)
+    match ev_slots.val {
+      Some(m) => m.remove(slot)
+      None => ()
+    }
     raise_win32_error(get_last_error())
   }
   { com, slot, closed: { val: false, }, }
@@ -147,7 +165,10 @@ pub fn WinRtDelegate::close(self : WinRtDelegate) -> Unit {
   if !self.closed.val {
     self.closed.val = true
     winrt_ev_detach_ffi(self.com.raw())
-    ev_slots.remove(self.slot)
+    match ev_slots.val {
+      Some(m) => m.remove(self.slot)
+      None => ()
+    }
     ignore(self.com.release())
   }
 }

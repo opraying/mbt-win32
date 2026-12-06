@@ -68,7 +68,7 @@ pub fn require_os_build(
 }
 
 ///|
-let contract_cache : Map[String, Bool] = Map([])
+let contract_cache : Ref[Map[String, Bool]?] = { val: None, }
 
 ///|
 /// Hot cache for generated guards: their `contract` argument is the same
@@ -95,7 +95,11 @@ pub fn api_contract_present(contract : String, major : Int32) -> Bool {
     }
   }
   let key = "\{contract}#\{major}"
-  match contract_cache.get(key) {
+  let cached = match contract_cache.val {
+    Some(m) => m.get(key)
+    None => None
+  }
+  match cached {
     Some(v) => {
       if contract_memo.length() < 64 {
         contract_memo.push({ contract, major, present: v, })
@@ -105,7 +109,15 @@ pub fn api_contract_present(contract : String, major : Int32) -> Bool {
     None => {
       let r = win32_api_contract_present_ffi(contract, major)
       if r == 0 || r == 1 {
-        contract_cache.set(key, r == 1)
+        let m = match contract_cache.val {
+          Some(existing) => existing
+          None => {
+            let created : Map[String, Bool] = Map([])
+            contract_cache.val = Some(created)
+            created
+          }
+        }
+        m.set(key, r == 1)
         if contract_memo.length() < 64 {
           contract_memo.push({ contract, major, present: r == 1, })
         }

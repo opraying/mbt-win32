@@ -292,7 +292,7 @@ pub const WINRT_SIG_GUID : String = "g16"
 pub const WINRT_SIG_OBJECT : String = "cinterface(IInspectable)"
 
 ///|
-let signature_iid_cache : Map[String, Guid] = Map([])
+let signature_iid_cache : Ref[Map[String, Guid]?] = { val: None, }
 
 ///|
 /// IID of the parameterized instance described by `signature` (UUIDv5 over the
@@ -300,11 +300,19 @@ let signature_iid_cache : Map[String, Guid] = Map([])
 /// SHA-1 costs ~4.5 µs; generated async wrappers ask for the same
 /// parameterized handler IIDs on every call); `Guid` is immutable.
 pub fn winrt_signature_iid(signature : String) -> Guid {
-  match signature_iid_cache.get(signature) {
+  let m = match signature_iid_cache.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[String, Guid] = Map([])
+      signature_iid_cache.val = Some(created)
+      created
+    }
+  }
+  match m.get(signature) {
     Some(g) => g
     None => {
       let g = winrt_signature_iid_uncached(signature)
-      signature_iid_cache.set(signature, g)
+      m.set(signature, g)
       g
     }
   }
@@ -334,8 +342,9 @@ fn winrt_signature_iid_uncached(signature : String) -> Guid {
 ///|
 /// IID of `generic<args...>`, e.g.
 /// `winrt_parameterized_iid(IAsyncOperation\`1, [WINRT_SIG_STRING])`.
-let parameterized_iid_cache : Map[UInt32, Array[(Guid, Array[String], Guid)]] = Map([],
-)
+let parameterized_iid_cache : Ref[
+  Map[UInt32, Array[(Guid, Array[String], Guid)]]?,
+] = { val: None, }
 
 ///|
 pub fn winrt_parameterized_iid(
@@ -345,11 +354,19 @@ pub fn winrt_parameterized_iid(
   // Memoized without building the signature string (formatting the generic
   // GUID dominates once the SHA-1 is cached): bucket by `data1`, compare
   // the GUID and the argument signatures.
-  let bucket = match parameterized_iid_cache.get(generic_iid.data1) {
+  let cache = match parameterized_iid_cache.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[UInt32, Array[(Guid, Array[String], Guid)]] = Map([])
+      parameterized_iid_cache.val = Some(created)
+      created
+    }
+  }
+  let bucket = match cache.get(generic_iid.data1) {
     Some(b) => b
     None => {
       let b = []
-      parameterized_iid_cache.set(generic_iid.data1, b)
+      cache.set(generic_iid.data1, b)
       b
     }
   }

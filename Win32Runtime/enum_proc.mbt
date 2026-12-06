@@ -24,7 +24,7 @@ priv struct EnumSlot {
 }
 
 ///|
-let enum_slots : Map[UInt64, EnumSlot] = Map([])
+let enum_slots : Ref[Map[UInt64, EnumSlot]?] = { val: None, }
 
 ///|
 let enum_next_id : Ref[UInt64] = { val: 1UL, }
@@ -42,25 +42,29 @@ extern "C" fn win32_enum_proc_trampoline_addr() -> UInt64 = "win32_enum_proc_tra
 
 ///|
 fn enum_proc_dispatch(hwnd : UInt64, slot_id : UInt64) -> Int32 {
-  match enum_slots.get(slot_id) {
+  match enum_slots.val {
     None => 0
-    Some(slot) => {
-      if slot.stopped {
-        return 0
-      }
-      let keep_going = (slot.f)(hwnd) catch {
-        e => {
-          slot.failure = Some(e)
-          false
+    Some(m) =>
+      match m.get(slot_id) {
+        None => 0
+        Some(slot) => {
+          if slot.stopped {
+            return 0
+          }
+          let keep_going = (slot.f)(hwnd) catch {
+            e => {
+              slot.failure = Some(e)
+              false
+            }
+          }
+          if keep_going {
+            1
+          } else {
+            slot.stopped = true
+            0
+          }
         }
       }
-      if keep_going {
-        1
-      } else {
-        slot.stopped = true
-        0
-      }
-    }
   }
 }
 
@@ -100,8 +104,16 @@ pub fn with_enum_proc(
   let id = enum_next_id.val
   enum_next_id.val = id + 1UL
   let slot = { f, stopped: false, failure: None, }
-  enum_slots[id] = slot
-  defer enum_slots.remove(id)
+  let m = match enum_slots.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[UInt64, EnumSlot] = Map([])
+      enum_slots.val = Some(created)
+      created
+    }
+  }
+  m[id] = slot
+  defer m.remove(id)
   let ok = call(addr, id)
   let err = if ok == 0 { get_last_error() } else { 0U }
   if slot.failure is Some(e) {
@@ -119,5 +131,8 @@ pub fn with_enum_proc(
 ///|
 /// Number of currently registered enumeration slots (leak checks).
 pub fn registered_enum_proc_count() -> Int32 {
-  enum_slots.length()
+  match enum_slots.val {
+    Some(m) => m.length()
+    None => 0
+  }
 }
