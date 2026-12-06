@@ -48,6 +48,8 @@ fi
 # Pass 1: classify compile vs link and whether compiling MoonBit's runtime C files.
 is_compile=0
 is_runtime_c=0
+has_sanitize=0
+has_debug=0
 for arg in "$@"; do
   case "${arg}" in
     -c|-E|-M|-MM)
@@ -55,6 +57,12 @@ for arg in "$@"; do
       ;;
     */lib/runtime/*.c)
       is_runtime_c=1
+      ;;
+    -fsanitize=*)
+      has_sanitize=1
+      ;;
+    -g|-g1|-g2|-g3|-ggdb|-gdwarf*)
+      has_debug=1
       ;;
   esac
 done
@@ -155,6 +163,9 @@ if [[ -z "${ZIG_BIN}" || ! -x "${ZIG_BIN}" ]]; then
 fi
 
 zig_flags=()
+if [[ "${has_sanitize}" -eq 0 ]]; then
+  zig_flags+=("-fno-sanitize=undefined")
+fi
 if [[ "${is_compile}" -eq 1 ]]; then
   zig_flags+=("-ffunction-sections" "-fdata-sections")
 fi
@@ -186,6 +197,9 @@ if [[ "${is_compile}" -eq 0 ]]; then
     "-luuid"
     "-ldbghelp"
   )
+  if [[ "${has_debug}" -eq 0 ]]; then
+    link_flags+=("-Wl,-s")
+  fi
   if [[ "${WIN32_SUBSYSTEM:-}" == "windows" ]]; then
     link_flags+=("-Wl,--subsystem,windows")
   fi
