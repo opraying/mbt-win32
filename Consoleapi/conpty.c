@@ -72,7 +72,6 @@ static void win32_conpty_finalize(void *obj_p) {
   win32_conpty_close_handles((win32_conpty_t *)obj_p, 0);
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_conpty_create(int32_t cols, int32_t rows, moonbit_bytes_t out_hr_4b) {
   win32_conpty_t *st = (win32_conpty_t *)moonbit_make_external_object(
       win32_conpty_finalize, (uint32_t)sizeof(win32_conpty_t));
@@ -130,7 +129,6 @@ void *win32_conpty_create(int32_t cols, int32_t rows, moonbit_bytes_t out_hr_4b)
   return st;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_conpty_write(
     void *obj_p,
     moonbit_bytes_t data,
@@ -170,7 +168,6 @@ int32_t win32_conpty_write(
   return (int32_t)written;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_conpty_read(
     void *obj_p,
     moonbit_bytes_t buf,
@@ -213,7 +210,6 @@ int32_t win32_conpty_read(
   return (int32_t)nread;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_conpty_resize(void *obj_p, int32_t cols, int32_t rows) {
   win32_conpty_t *st = (win32_conpty_t *)obj_p;
   if (st == NULL || st->closed || st->hpc == NULL) {
@@ -231,7 +227,6 @@ int32_t win32_conpty_resize(void *obj_p, int32_t cols, int32_t rows) {
   return (int32_t)hr;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_conpty_hpcon(void *obj_p) {
   win32_conpty_t *st = (win32_conpty_t *)obj_p;
   if (st == NULL || st->closed || st->hpc == NULL) {
@@ -240,7 +235,6 @@ int64_t win32_conpty_hpcon(void *obj_p) {
   return (int64_t)(intptr_t)st->hpc;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_conpty_close(void *obj_p) {
   win32_conpty_close_handles((win32_conpty_t *)obj_p, 1);
 }
@@ -255,7 +249,6 @@ static void win32_conpty_finalize(void *obj_p) {
   (void)obj_p;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_conpty_create(int32_t cols, int32_t rows, moonbit_bytes_t out_hr_4b) {
   (void)cols;
   (void)rows;
@@ -269,7 +262,6 @@ void *win32_conpty_create(int32_t cols, int32_t rows, moonbit_bytes_t out_hr_4b)
   return st;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_conpty_write(
     void *obj_p,
     moonbit_bytes_t data,
@@ -287,7 +279,6 @@ int32_t win32_conpty_write(
   return -1;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_conpty_read(
     void *obj_p,
     moonbit_bytes_t buf,
@@ -303,7 +294,6 @@ int32_t win32_conpty_read(
   return -1;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_conpty_resize(void *obj_p, int32_t cols, int32_t rows) {
   (void)obj_p;
   (void)cols;
@@ -311,13 +301,11 @@ int32_t win32_conpty_resize(void *obj_p, int32_t cols, int32_t rows) {
   return (int32_t)0x80070032u;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_conpty_hpcon(void *obj_p) {
   (void)obj_p;
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_conpty_close(void *obj_p) {
   win32_conpty_t *st = (win32_conpty_t *)obj_p;
   if (st != NULL) {

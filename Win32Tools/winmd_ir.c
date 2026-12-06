@@ -121,7 +121,6 @@ static char *read_file(const char *path, size_t *n_out) {
 
 /* ---------- FS exports ---------- */
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_read_utf8_file(moonbit_string_t path) {
   char *fname = mbt_string_to_utf8(path, NULL);
   size_t n = 0;
@@ -136,7 +135,6 @@ moonbit_string_t win32_read_utf8_file(moonbit_string_t path) {
   return result;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_write_utf8_file(moonbit_string_t path, moonbit_string_t contents) {
   char *fname = mbt_string_to_utf8(path, NULL);
   size_t n = 0;
@@ -159,7 +157,6 @@ int32_t win32_write_utf8_file(moonbit_string_t path, moonbit_string_t contents) 
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_mkdir_p(moonbit_string_t path) {
   char *fname = mbt_string_to_utf8(path, NULL);
   char *buf, *p;
@@ -186,7 +183,6 @@ int32_t win32_mkdir_p(moonbit_string_t path) {
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_symlink_or_copy(moonbit_string_t link_path, moonbit_string_t target_rel) {
   char *lp = mbt_string_to_utf8(link_path, NULL);
   char *tp = mbt_string_to_utf8(target_rel, NULL);
@@ -230,7 +226,6 @@ int32_t win32_symlink_or_copy(moonbit_string_t link_path, moonbit_string_t targe
   return rc;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_file_exists(moonbit_string_t path) {
   char *fname = mbt_string_to_utf8(path, NULL);
   struct stat st;
@@ -255,7 +250,6 @@ static int skip_dir(const char *name) {
 }
 #endif
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_list_translation_configs(void) {
 #ifdef _WIN32
   /* Minimal: return Sysinfoapi if present. Expand later with FindFirstFile. */
@@ -4084,7 +4078,6 @@ static char *extract_winmd_wir(const char *path, char **filt, int nf,
   return b.data;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
                                    moonbit_string_t filter_csv,
                                    moonbit_string_t const_csv,
@@ -4135,7 +4128,6 @@ moonbit_bytes_t win32_winmd_ir_wir(moonbit_string_t path,
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
                                      moonbit_string_t filter_csv,
                                      moonbit_string_t const_csv,
@@ -4183,7 +4175,6 @@ moonbit_string_t win32_winmd_ir_json(moonbit_string_t path,
 
 /* "Name\tDLL\tplatform\n" for every P/Invoke MethodDef (ImplMap DLL) that
  * carries [SupportedOSPlatform]; sorted by name (check-min-os.sh). */
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_winmd_os_table(moonbit_string_t path) {
   char *p = mbt_string_to_utf8(path, NULL);
   WinmdCache *wc;
@@ -4243,7 +4234,6 @@ static DocsTsv *docs_tsv_get(const char *path) {
 }
 
 /* 1 when the docs table exists and is non-empty. */
-MOONBIT_FFI_EXPORT
 int32_t win32_docs_available(moonbit_string_t path) {
   char *p = mbt_string_to_utf8(path, NULL);
   DocsTsv *d;
@@ -4267,7 +4257,6 @@ static int docs_cmp_line(const char *ln, size_t rem, const char *kz, size_t klen
 }
 
 /* The rest of the line after "key\t" ("" when absent). */
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_docs_lookup(moonbit_string_t path, moonbit_string_t key) {
   char *p = mbt_string_to_utf8(path, NULL);
   char *kz = mbt_string_to_utf8(key, NULL);
@@ -4305,7 +4294,6 @@ moonbit_string_t win32_docs_lookup(moonbit_string_t path, moonbit_string_t key) 
   return out ? out : utf8_to_mbt_string("", 0);
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_read_bytes_file(moonbit_string_t path) {
   char *fname = mbt_string_to_utf8(path, NULL);
   size_t n = 0;
@@ -4321,7 +4309,6 @@ moonbit_bytes_t win32_read_bytes_file(moonbit_string_t path) {
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_file_fingerprint(moonbit_string_t path) {
   char *fname = mbt_string_to_utf8(path, NULL);
   struct stat st;
@@ -4339,7 +4326,6 @@ moonbit_string_t win32_file_fingerprint(moonbit_string_t path) {
   return utf8_to_mbt_string(buf, (size_t)n);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_write_bytes_file(moonbit_string_t path, moonbit_bytes_t contents) {
   char *fname = mbt_string_to_utf8(path, NULL);
   FILE *f;

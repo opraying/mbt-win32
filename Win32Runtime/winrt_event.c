@@ -165,7 +165,6 @@ static const void *const k_ev_vtbl[4] = {
     (const void *)ev_invoke,
 };
 
-MOONBIT_FFI_EXPORT
 void win32_winrt_ev_bind_dispatch(winrt_ev_dispatch_fn fn) {
   g_ev_dispatch = fn;
 }
@@ -174,7 +173,6 @@ void win32_winrt_ev_bind_dispatch(winrt_ev_dispatch_fn fn) {
  * dispatching Invoke to MoonBit slot `slot`; 0 on allocation failure
  * (GetLastError = ERROR_NOT_ENOUGH_MEMORY on Windows). Registers a GIL source
  * (released by win32_winrt_ev_detach or the final Release). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_winrt_ev_new(moonbit_bytes_t iid16, uint64_t slot) {
   winrt_ev_delegate *d = (winrt_ev_delegate *)calloc(1, sizeof(winrt_ev_delegate));
   if (d == NULL) {
@@ -194,7 +192,6 @@ uint64_t win32_winrt_ev_new(moonbit_bytes_t iid16, uint64_t slot) {
 
 /* Detach the delegate from MoonBit (EventDelegate::close, GIL held): later
  * Invokes are no-ops and its GIL source is released. Idempotent. */
-MOONBIT_FFI_EXPORT
 void win32_winrt_ev_detach(uint64_t raw) {
   winrt_ev_delegate *d = (winrt_ev_delegate *)(uintptr_t)raw;
   if (d == NULL) {
@@ -206,7 +203,6 @@ void win32_winrt_ev_detach(uint64_t raw) {
 }
 
 /* IUnknown::AddRef on any COM pointer (used to adopt borrowed Invoke args). */
-MOONBIT_FFI_EXPORT
 uint32_t win32_winrt_ev_addref(uint64_t raw) {
   void *p = (void *)(uintptr_t)raw;
   if (p == NULL) {
@@ -219,7 +215,6 @@ uint32_t win32_winrt_ev_addref(uint64_t raw) {
 
 /* Current reference count of a delegate created by win32_winrt_ev_new
  * (tests). */
-MOONBIT_FFI_EXPORT
 int32_t win32_winrt_ev_refs(uint64_t raw) {
   winrt_ev_delegate *d = (winrt_ev_delegate *)(uintptr_t)raw;
   if (d == NULL) {
@@ -228,7 +223,6 @@ int32_t win32_winrt_ev_refs(uint64_t raw) {
   return (int32_t)ev_atomic_load(&d->refs);
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_winrt_live_delegates(void) {
   return (int64_t)ev_atomic_load(&g_live_delegates);
 }

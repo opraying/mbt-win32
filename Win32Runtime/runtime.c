@@ -200,7 +200,6 @@ static volatile int64_t g_gil_sources = 0;
 
 static volatile int32_t g_abort_on_rt_gil = -1; /* -1 unset, 0 off, 1 on */
 
-MOONBIT_FFI_EXPORT
 int32_t win32_is_realtime_thread(void) {
 #ifdef _WIN32
   int prio = GetThreadPriority(GetCurrentThread());
@@ -250,7 +249,6 @@ static void gil_maybe_drop(void) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_gil_enter(void) {
   gil_check_rt_guard();
   if (GIL_HELD()) {
@@ -262,7 +260,6 @@ int32_t win32_gil_enter(void) {
   return 1;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_gil_exit(int32_t acquired) {
   (void)acquired; /* the lock is dropped when the thread stops holding it */
   if (g_gil_depth > 0) {
@@ -275,7 +272,6 @@ void win32_gil_exit(int32_t acquired) {
 }
 
 /* Token: (depth << 1) | base, 0 when the thread did not hold the GIL. */
-MOONBIT_FFI_EXPORT
 int32_t win32_gil_release(void) {
   win32_gil_tls_t *t = &g_win32_tls;
   if (t->depth <= 0 && t->base == 0) {
@@ -288,7 +284,6 @@ int32_t win32_gil_release(void) {
   return token;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_gil_leaf_release(void) {
   win32_gil_tls_t *t = &g_win32_tls;
   if (t->depth <= 0 && t->base == 0) {
@@ -304,7 +299,6 @@ int32_t win32_gil_leaf_release(void) {
   return token;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_gil_restore(int32_t token) {
   if (token <= 0) {
     return;
@@ -334,7 +328,6 @@ void win32_gil_restore(int32_t token) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_gil_callback_enter(void) {
   int32_t acquired = win32_gil_enter();
   if (acquired) {
@@ -343,7 +336,6 @@ int32_t win32_gil_callback_enter(void) {
   return acquired;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_gil_callback_exit(int32_t acquired) {
   if (acquired && g_gil_foreign > 0) {
     g_gil_foreign -= 1;
@@ -351,7 +343,6 @@ void win32_gil_callback_exit(int32_t acquired) {
   win32_gil_exit(acquired);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_gil_source_acquire(void) {
   if (g_gil_foreign == 0 && !g_gil_base) {
     if (!GIL_HELD()) {
@@ -362,7 +353,6 @@ void win32_gil_source_acquire(void) {
   atomic_inc_i64(&g_gil_sources);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_gil_source_release(void) {
   if (atomic_dec_i64(&g_gil_sources) < 0) {
     atomic_inc_i64(&g_gil_sources); /* unbalanced release: clamp at 0 */
@@ -370,23 +360,19 @@ void win32_gil_source_release(void) {
   gil_maybe_drop();
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_gil_sources(void) {
   return atomic_load_i64(&g_gil_sources);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_gil_adopted(void) {
   return g_gil_base ? 1 : 0;
 }
 
 /* Legacy (Wave 6-9): permanent adoption = a source that is never released. */
-MOONBIT_FFI_EXPORT
 void win32_gil_adopt(void) {
   win32_gil_source_acquire();
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_gil_held(void) {
   return GIL_HELD() ? 1 : 0;
 }
@@ -458,7 +444,6 @@ static int32_t gil_run_probe(void *(*fn)(void *)) {
 
 /* 1 if no thread holds the GIL (probed from a fresh OS thread). Call while
  * the current thread does NOT hold it, or expect 0. */
-MOONBIT_FFI_EXPORT
 int32_t win32_test_gil_free_elsewhere(void) {
   return gil_run_probe(gil_probe_free_thread);
 }
@@ -471,7 +456,6 @@ int32_t win32_test_gil_free_elsewhere(void) {
 #endif
 #endif
 
-MOONBIT_FFI_EXPORT
 int64_t win32_test_now_ns(void) {
 #ifdef _WIN32
   LARGE_INTEGER freq, cnt;
@@ -485,7 +469,6 @@ int64_t win32_test_now_ns(void) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_process_rss_kb(void) {
 #ifdef _WIN32
   typedef struct {
@@ -581,7 +564,6 @@ static void *gil_stress_worker(void *param) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_test_gil_stress(int32_t nthreads, int32_t iters) {
   if (nthreads <= 0 || nthreads > 32 || iters <= 0) return -1;
   gil_stress_ctx_t ctx = {0, iters, 0};
@@ -687,7 +669,6 @@ static void *gil_restore_race_worker(void *param) {
  * enters win32_gil_callback_enter and drops g_gil_sources to 0 while still
  * inside the callback. Main then calls win32_gil_restore(tok) and checks that
  * the worker has already exited (in_callback == 0). Returns 1 on pass. */
-MOONBIT_FFI_EXPORT
 int32_t win32_test_gil_restore_race(void) {
   gil_restore_race_ctx_t ctx = {0, 0, 0};
   win32_gil_source_acquire();
@@ -729,7 +710,6 @@ int32_t win32_test_gil_restore_race(void) {
  * called while no thread owns the GIL, else it blocks until released).
  * Returns bits: 1 acquired, 2 held inside, 4 foreign-flagged, 8 adopted by a
  * source created inside (expected 0), 16 still held after exit (expected 0). */
-MOONBIT_FFI_EXPORT
 int32_t win32_test_gil_foreign_callback(void) {
   return gil_run_probe(gil_probe_callback_thread);
 }
@@ -740,33 +720,27 @@ int32_t win32_test_gil_foreign_callback(void) {
 
 static volatile uint64_t g_keep_alive_sink = 0;
 
-MOONBIT_FFI_EXPORT
 void win32_keep_alive(moonbit_bytes_t b) {
   g_keep_alive_sink = (uint64_t)(uintptr_t)b;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_keep_alive_string(moonbit_string_t s) {
   g_keep_alive_sink = (uint64_t)(uintptr_t)s;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_keep_alive_com(void *obj) {
   g_keep_alive_sink = (uint64_t)(uintptr_t)obj;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_fixed_bytes_ptr(moonbit_bytes_t b) {
   return (uint64_t)(uintptr_t)b;
 }
 
-MOONBIT_FFI_EXPORT
 uint32_t win32_ptr_read_u8(uint64_t addr) {
   if (addr == 0) return 0;
   return (uint32_t)(*(const uint8_t *)(uintptr_t)addr);
 }
 
-MOONBIT_FFI_EXPORT
 uint32_t win32_ptr_read_u16(uint64_t addr) {
   if (addr == 0) return 0;
   uint16_t v = 0;
@@ -774,7 +748,6 @@ uint32_t win32_ptr_read_u16(uint64_t addr) {
   return (uint32_t)v;
 }
 
-MOONBIT_FFI_EXPORT
 uint32_t win32_ptr_read_u32(uint64_t addr) {
   if (addr == 0) return 0;
   uint32_t v = 0;
@@ -782,7 +755,6 @@ uint32_t win32_ptr_read_u32(uint64_t addr) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_ptr_read_u64(uint64_t addr) {
   if (addr == 0) return 0;
   uint64_t v = 0;
@@ -790,44 +762,37 @@ uint64_t win32_ptr_read_u64(uint64_t addr) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_ptr_write_u8(uint64_t addr, uint32_t v) {
   if (addr == 0) return;
   *(uint8_t *)(uintptr_t)addr = (uint8_t)v;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_ptr_write_u16(uint64_t addr, uint32_t v) {
   if (addr == 0) return;
   uint16_t x = (uint16_t)v;
   memcpy((void *)(uintptr_t)addr, &x, sizeof(x));
 }
 
-MOONBIT_FFI_EXPORT
 void win32_ptr_write_u32(uint64_t addr, uint32_t v) {
   if (addr == 0) return;
   memcpy((void *)(uintptr_t)addr, &v, sizeof(v));
 }
 
-MOONBIT_FFI_EXPORT
 void win32_ptr_write_u64(uint64_t addr, uint64_t v) {
   if (addr == 0) return;
   memcpy((void *)(uintptr_t)addr, &v, sizeof(v));
 }
 
-MOONBIT_FFI_EXPORT
 void win32_ptr_copy_to_bytes(uint64_t src, moonbit_bytes_t dst, int32_t len) {
   if (src == 0 || dst == NULL || len <= 0) return;
   memcpy(dst, (const void *)(uintptr_t)src, (size_t)len);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_ptr_copy_from_bytes(uint64_t dst, moonbit_bytes_t src, int32_t len) {
   if (dst == 0 || src == NULL || len <= 0) return;
   memcpy((void *)(uintptr_t)dst, src, (size_t)len);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_ptr_cstr_len(uint64_t addr, int32_t max_len) {
   if (addr == 0 || max_len <= 0) return 0;
   const uint8_t *p = (const uint8_t *)(uintptr_t)addr;
@@ -838,7 +803,6 @@ int32_t win32_ptr_cstr_len(uint64_t addr, int32_t max_len) {
   return i;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_ptr_wcstr_len(uint64_t addr, int32_t max_units) {
   if (addr == 0 || max_units <= 0) return 0;
   const uint8_t *p = (const uint8_t *)(uintptr_t)addr;
@@ -984,7 +948,6 @@ static void win32_handle_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_handle_wrap_kind(uint64_t raw_handle, int32_t kind) {
   win32_owned_handle_t *oh = (win32_owned_handle_t *)moonbit_make_external_object(
       win32_handle_finalize, sizeof(win32_owned_handle_t));
@@ -1000,32 +963,27 @@ void *win32_handle_wrap_kind(uint64_t raw_handle, int32_t kind) {
   return oh;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_handle_wrap(uint64_t raw_handle) {
   return win32_handle_wrap_kind(raw_handle, WIN32_HANDLE_KERNEL);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_handle_kind(void *obj) {
   if (obj == NULL) return WIN32_HANDLE_KERNEL;
   return ((win32_owned_handle_t *)obj)->kind;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_handle_raw(void *obj) {
   if (obj == NULL) return 0;
   win32_owned_handle_t *oh = (win32_owned_handle_t *)obj;
   return oh->closed ? 0 : oh->handle;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_handle_is_valid(void *obj) {
   if (obj == NULL) return 0;
   win32_owned_handle_t *oh = (win32_owned_handle_t *)obj;
   return (!oh->closed && !handle_is_invalid_raw(oh->handle)) ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_handle_close_flags(void *obj, uint32_t flags) {
   if (obj == NULL) return 1;
   win32_owned_handle_t *oh = (win32_owned_handle_t *)obj;
@@ -1038,12 +996,10 @@ int32_t win32_handle_close_flags(void *obj, uint32_t flags) {
   return close_raw_handle_kind(h, oh->kind, flags);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_handle_close(void *obj) {
   return win32_handle_close_flags(obj, 0);
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_handle_take(void *obj) {
   if (obj == NULL) return 0;
   win32_owned_handle_t *oh = (win32_owned_handle_t *)obj;
@@ -1057,13 +1013,11 @@ uint64_t win32_handle_take(void *obj) {
   return h;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_live_handles_kind(int32_t kind) {
   if (!handle_kind_ok(kind)) return 0;
   return atomic_load_i64(&g_live_handles_by_kind[kind]);
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_live_handles(void) {
   return atomic_load_i64(&g_live_handles);
 }
@@ -1123,7 +1077,6 @@ static void win32_com_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_com_wrap(uint64_t raw_ptr) {
   win32_com_ptr_t *cp = (win32_com_ptr_t *)moonbit_make_external_object(
       win32_com_finalize, sizeof(win32_com_ptr_t));
@@ -1134,21 +1087,18 @@ void *win32_com_wrap(uint64_t raw_ptr) {
   return cp;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_raw(void *obj) {
   if (obj == NULL) return 0;
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
   return (uint64_t)(uintptr_t)cp->ptr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_is_null(void *obj) {
   if (obj == NULL) return 1;
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
   return cp->ptr == NULL ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_com_clone(void *obj) {
   if (obj == NULL) return win32_com_wrap(0);
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
@@ -1157,7 +1107,6 @@ void *win32_com_clone(void *obj) {
   return win32_com_wrap((uint64_t)(uintptr_t)cp->ptr);
 }
 
-MOONBIT_FFI_EXPORT
 uint32_t win32_com_release(void *obj) {
   if (obj == NULL) return 0;
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
@@ -1168,7 +1117,6 @@ uint32_t win32_com_release(void *obj) {
   return com_invoke_release(raw);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_query_interface_bytes(void *obj, moonbit_bytes_t iid16, moonbit_bytes_t out8) {
   if (obj == NULL || iid16 == NULL || out8 == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
@@ -1206,12 +1154,10 @@ int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_last_com_hr(void) {
   return g_win32_tls.last_com_hr;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_query_interface_raw(void *obj, moonbit_bytes_t iid16) {
   if (obj == NULL || iid16 == NULL) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
@@ -1236,7 +1182,6 @@ uint64_t win32_com_query_interface_raw(void *obj, moonbit_bytes_t iid16) {
   return (uint64_t)(uintptr_t)out;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_out_slot_alloc(void) {
   win32_gil_tls_t *t = &g_win32_tls;
   if (t->out_sp >= 0 && t->out_sp < 16) {
@@ -1248,7 +1193,6 @@ uint64_t win32_com_out_slot_alloc(void) {
   return (uint64_t)(uintptr_t)heap_slot;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_com_out_slot_free(uint64_t addr) {
   if (addr == 0) return;
   win32_gil_tls_t *t = &g_win32_tls;
@@ -1264,7 +1208,6 @@ void win32_com_out_slot_free(uint64_t addr) {
   free((void *)p);
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_out_slot_read_u64(uint64_t addr) {
   if (addr == 0) return 0;
   uint64_t v = 0;
@@ -1272,7 +1215,6 @@ uint64_t win32_com_out_slot_read_u64(uint64_t addr) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 double win32_com_out_slot_read_f64(uint64_t addr) {
   if (addr == 0) return 0.0;
   double v = 0.0;
@@ -1280,7 +1222,6 @@ double win32_com_out_slot_read_f64(uint64_t addr) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 float win32_com_out_slot_read_f32(uint64_t addr) {
   if (addr == 0) return 0.0f;
   float v = 0.0f;
@@ -1288,12 +1229,10 @@ float win32_com_out_slot_read_f32(uint64_t addr) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_live_com_ptrs(void) {
   return atomic_load_i64(&g_live_com_ptrs);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_co_initialize_ex(uint32_t dw_co_init) {
 #ifdef _WIN32
   int32_t tok = win32_gil_release();
@@ -1306,7 +1245,6 @@ int32_t win32_co_initialize_ex(uint32_t dw_co_init) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 void win32_co_uninitialize(void) {
 #ifdef _WIN32
   int32_t tok = win32_gil_release();
@@ -1315,7 +1253,6 @@ void win32_co_uninitialize(void) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_co_create_instance(
     const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16, uint64_t *out_ptr) {
   if (out_ptr != NULL) {
@@ -1343,7 +1280,6 @@ int32_t win32_co_create_instance(
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_co_create_instance_raw(
     const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16) {
   uint64_t out = 0;
@@ -1356,7 +1292,6 @@ uint64_t win32_co_create_instance_raw(
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_call_out_ptr_0(void *obj, int32_t slot) {
   if (obj == NULL || slot < 0) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
@@ -1381,7 +1316,6 @@ uint64_t win32_com_call_out_ptr_0(void *obj, int32_t slot) {
   return (uint64_t)(uintptr_t)out;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_call_out_ptr_1(void *obj, int32_t slot, uint64_t a0) {
   if (obj == NULL || slot < 0) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
@@ -1406,7 +1340,6 @@ uint64_t win32_com_call_out_ptr_1(void *obj, int32_t slot, uint64_t a0) {
   return (uint64_t)(uintptr_t)out;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_com_call_out_ptr_2(void *obj, int32_t slot, uint64_t a0, uint64_t a1) {
   if (obj == NULL || slot < 0) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
@@ -1437,7 +1370,6 @@ uint64_t win32_com_call_out_ptr_2(void *obj, int32_t slot, uint64_t a0, uint64_t
   if (cp_->ptr == NULL) return (int32_t)0x80004003u;                           \
   void **vtbl_ = com_vtable(cp_->ptr);
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_0(void *obj, int32_t slot) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn0 fn = (com_fn0)vtbl_[slot];
@@ -1447,7 +1379,6 @@ int32_t win32_com_call_0(void *obj, int32_t slot) {
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_1(void *obj, int32_t slot, uint64_t a0) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn1 fn = (com_fn1)vtbl_[slot];
@@ -1457,7 +1388,6 @@ int32_t win32_com_call_1(void *obj, int32_t slot, uint64_t a0) {
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_2(void *obj, int32_t slot, uint64_t a0, uint64_t a1) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn2 fn = (com_fn2)vtbl_[slot];
@@ -1467,7 +1397,6 @@ int32_t win32_com_call_2(void *obj, int32_t slot, uint64_t a0, uint64_t a1) {
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_3(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn3 fn = (com_fn3)vtbl_[slot];
@@ -1477,7 +1406,6 @@ int32_t win32_com_call_3(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_4(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn4 fn = (com_fn4)vtbl_[slot];
@@ -1487,7 +1415,6 @@ int32_t win32_com_call_4(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_5(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn5 fn = (com_fn5)vtbl_[slot];
@@ -1497,7 +1424,6 @@ int32_t win32_com_call_5(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_6(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn6 fn = (com_fn6)vtbl_[slot];
@@ -1512,7 +1438,6 @@ int32_t win32_com_call_6(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
  * slot's low bytes, so raw uint64_t bits are ABI-correct for every integer /
  * pointer argument. */
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_7(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1523,7 +1448,6 @@ int32_t win32_com_call_7(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_8(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, uint64_t a7) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1534,7 +1458,6 @@ int32_t win32_com_call_8(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_9(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1545,7 +1468,6 @@ int32_t win32_com_call_9(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_10(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1556,7 +1478,6 @@ int32_t win32_com_call_10(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uin
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_11(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9, uint64_t a10) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1567,7 +1488,6 @@ int32_t win32_com_call_11(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uin
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_com_call_12(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9, uint64_t a10, uint64_t a11) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1657,21 +1577,18 @@ static double win32_bits_to_double(uint64_t v) {
   win32_gil_restore(tok_);                                                       \
   return r_;
 
-MOONBIT_FFI_EXPORT
 int64_t win32_com_callf_i64(void *obj, int32_t slot, uint64_t a0, uint64_t a1,
                             uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5,
                             int32_t fp_mask) {
   WIN32_COMF_BODY(int64_t, (int64_t)(int32_t)0x80004003u)
 }
 
-MOONBIT_FFI_EXPORT
 float win32_com_callf_f32(void *obj, int32_t slot, uint64_t a0, uint64_t a1,
                           uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5,
                           int32_t fp_mask) {
   WIN32_COMF_BODY(float, 0.0f)
 }
 
-MOONBIT_FFI_EXPORT
 double win32_com_callf_f64(void *obj, int32_t slot, uint64_t a0, uint64_t a1,
                            uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5,
                            int32_t fp_mask) {
@@ -1750,17 +1667,14 @@ double win32_com_callf_f64(void *obj, int32_t slot, uint64_t a0, uint64_t a1,
       uint64_t a4, uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8, \
       uint64_t a9, uint64_t a10, uint64_t a11, int32_t fp_mask
 
-MOONBIT_FFI_EXPORT
 int64_t win32_com_callf12_i64(WIN32_COMF12_PARAMS) {
   WIN32_COMF12_BODY(int64_t, (int64_t)(int32_t)0x80004003u)
 }
 
-MOONBIT_FFI_EXPORT
 float win32_com_callf12_f32(WIN32_COMF12_PARAMS) {
   WIN32_COMF12_BODY(float, 0.0f)
 }
 
-MOONBIT_FFI_EXPORT
 double win32_com_callf12_f64(WIN32_COMF12_PARAMS) {
   WIN32_COMF12_BODY(double, 0.0)
 }
@@ -1922,7 +1836,6 @@ static void *g_mock_vtbl[13] = {
     (void *)mock_hfa,
 };
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_test_create_dummy_handle(void) {
 #ifdef _WIN32
   HANDLE h = CreateEventW(NULL, TRUE, FALSE, NULL);
@@ -1937,7 +1850,6 @@ uint64_t win32_test_create_dummy_handle(void) {
  * store (CertOpenStore(CERT_STORE_PROV_MEMORY)); both closers dereference the
  * handle, so tests must never hand them a made-up value. Elsewhere: a fixed
  * sentinel per family (closing is a no-op there). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_test_create_kind_handle(int32_t kind) {
 #ifdef _WIN32
   typedef void *(WINAPI *winhttp_open_fn)(const wchar_t *, DWORD, const wchar_t *,
@@ -1972,7 +1884,6 @@ uint64_t win32_test_create_kind_handle(int32_t kind) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_test_mock_com_new(int32_t tag) {
   mock_com_t *m = (mock_com_t *)malloc(sizeof(mock_com_t));
   if (m == NULL) return 0;
@@ -1983,14 +1894,12 @@ uint64_t win32_test_mock_com_new(int32_t tag) {
   return (uint64_t)(uintptr_t)m;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_test_mock_com_refcount(uint64_t raw_ptr) {
   if (raw_ptr == 0) return 0;
   mock_com_t *m = (mock_com_t *)(uintptr_t)raw_ptr;
   return m->refcount;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_test_mock_com_live(void) {
   return atomic_load_i64(&g_mock_com_live);
 }
@@ -2001,7 +1910,6 @@ int64_t win32_test_mock_com_live(void) {
 
 static win32_wndproc_dispatch_fn g_wndproc_dispatch = NULL;
 
-MOONBIT_FFI_EXPORT
 void win32_wndproc_bind_dispatch(win32_wndproc_dispatch_fn fn) {
   g_wndproc_dispatch = fn;
 }
@@ -2026,7 +1934,6 @@ static LRESULT call_def_window_proc_w(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 LRESULT CALLBACK win32_wndproc_trampoline(
     HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
   win32_wndproc_dispatch_fn dispatch = g_wndproc_dispatch;
@@ -2045,7 +1952,6 @@ LRESULT CALLBACK win32_wndproc_trampoline(
   return call_def_window_proc_w(hwnd, msg, wparam, lparam);
 }
 #else
-MOONBIT_FFI_EXPORT
 int64_t win32_wndproc_trampoline(
     uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam) {
   win32_wndproc_dispatch_fn dispatch = g_wndproc_dispatch;
@@ -2061,12 +1967,10 @@ int64_t win32_wndproc_trampoline(
 }
 #endif
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_wndproc_trampoline_addr(void) {
   return (uint64_t)(uintptr_t)&win32_wndproc_trampoline;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_test_invoke_wndproc(
     uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam) {
 #ifdef _WIN32
@@ -2080,7 +1984,6 @@ int64_t win32_test_invoke_wndproc(
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_is_arm64(void) {
 #if defined(_M_ARM64) || defined(__aarch64__)
   return 1;
@@ -2095,7 +1998,6 @@ int32_t win32_is_arm64(void) {
 
 static win32_subclassproc_dispatch_fn g_subclassproc_dispatch = NULL;
 
-MOONBIT_FFI_EXPORT
 void win32_subclassproc_bind_dispatch(win32_subclassproc_dispatch_fn fn) {
   g_subclassproc_dispatch = fn;
 }
@@ -2123,7 +2025,6 @@ static LRESULT call_def_subclass_proc(
   return call_def_window_proc_w(hwnd, msg, wparam, lparam);
 }
 
-MOONBIT_FFI_EXPORT
 LRESULT CALLBACK win32_subclassproc_trampoline(
     HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam,
     UINT_PTR uIdSubclass, DWORD_PTR dwRefData) {
@@ -2145,7 +2046,6 @@ LRESULT CALLBACK win32_subclassproc_trampoline(
   return call_def_subclass_proc(hwnd, msg, wparam, lparam);
 }
 #else
-MOONBIT_FFI_EXPORT
 int64_t win32_subclassproc_trampoline(
     uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
     uint64_t u_id_subclass, uint64_t dw_ref_data) {
@@ -2162,12 +2062,10 @@ int64_t win32_subclassproc_trampoline(
 }
 #endif
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_subclassproc_trampoline_addr(void) {
   return (uint64_t)(uintptr_t)&win32_subclassproc_trampoline;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_test_invoke_subclassproc(
     uint64_t hwnd, uint32_t msg, uint64_t wparam, uint64_t lparam,
     uint64_t u_id_subclass, uint64_t dw_ref_data) {
@@ -2196,13 +2094,11 @@ int64_t win32_test_invoke_subclassproc(
 
 static win32_enum_proc_dispatch_fn g_enum_proc_dispatch = NULL;
 
-MOONBIT_FFI_EXPORT
 void win32_enum_proc_bind_dispatch(win32_enum_proc_dispatch_fn fn) {
   g_enum_proc_dispatch = fn;
 }
 
 #ifdef _WIN32
-MOONBIT_FFI_EXPORT
 BOOL CALLBACK win32_enum_proc_trampoline(HWND hwnd, LPARAM lparam) {
   win32_enum_proc_dispatch_fn dispatch = g_enum_proc_dispatch;
   if (dispatch == NULL) {
@@ -2214,7 +2110,6 @@ BOOL CALLBACK win32_enum_proc_trampoline(HWND hwnd, LPARAM lparam) {
   return res != 0 ? TRUE : FALSE;
 }
 #else
-MOONBIT_FFI_EXPORT
 int32_t win32_enum_proc_trampoline(uint64_t hwnd, uint64_t lparam) {
   win32_enum_proc_dispatch_fn dispatch = g_enum_proc_dispatch;
   if (dispatch == NULL) {
@@ -2227,7 +2122,6 @@ int32_t win32_enum_proc_trampoline(uint64_t hwnd, uint64_t lparam) {
 }
 #endif
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_enum_proc_trampoline_addr(void) {
   return (uint64_t)(uintptr_t)&win32_enum_proc_trampoline;
 }
@@ -2235,7 +2129,6 @@ uint64_t win32_enum_proc_trampoline_addr(void) {
 /* Host/unit-test stand-in for EnumWindows: calls the WNDENUMPROC at
  * proc_addr for hwnd = base+1 .. base+count until it returns FALSE.
  * Returns 1 when enumeration completed, 0 when stopped by the callback. */
-MOONBIT_FFI_EXPORT
 int32_t win32_test_enum_mock(
     uint64_t proc_addr, uint64_t lparam, uint64_t base, int32_t count) {
 #ifdef _WIN32
@@ -2277,7 +2170,6 @@ int32_t win32_test_enum_mock(
 
 static win32_thread_dispatch_fn g_thread_dispatch = NULL;
 
-MOONBIT_FFI_EXPORT
 void win32_thread_bind_dispatch(win32_thread_dispatch_fn fn) {
   g_thread_dispatch = fn;
 }
@@ -2300,7 +2192,6 @@ static DWORD WINAPI win32_thread_trampoline(LPVOID param) {
   return (DWORD)thread_run_dispatch((uint64_t)(uintptr_t)param);
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_thread_spawn(uint64_t slot) {
   win32_gil_source_acquire();
   HANDLE h = CreateThread(
@@ -2313,7 +2204,6 @@ uint64_t win32_thread_spawn(uint64_t slot) {
   return (uint64_t)(uintptr_t)h;
 }
 
-MOONBIT_FFI_EXPORT
 uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
   int32_t tok = win32_gil_release();
   DWORD r = WaitForSingleObject((HANDLE)(uintptr_t)h, (DWORD)timeout_ms);
@@ -2323,7 +2213,6 @@ uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
   return (uint32_t)r;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_thread_exit_code(uint64_t h, uint32_t *out_code) {
   DWORD code = 0;
   BOOL ok = GetExitCodeThread((HANDLE)(uintptr_t)h, &code);
@@ -2347,7 +2236,6 @@ static void *win32_thread_trampoline(void *param) {
   return NULL;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_thread_spawn(uint64_t slot) {
   win32_host_thread_t *t =
       (win32_host_thread_t *)calloc(1, sizeof(win32_host_thread_t));
@@ -2363,7 +2251,6 @@ uint64_t win32_thread_spawn(uint64_t slot) {
   return (uint64_t)(uintptr_t)t;
 }
 
-MOONBIT_FFI_EXPORT
 uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
   (void)timeout_ms; /* host mock: always waits until the thread ends */
   win32_host_thread_t *t = (win32_host_thread_t *)(uintptr_t)h;
@@ -2377,7 +2264,6 @@ uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
   return 0; /* WAIT_OBJECT_0 */
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_thread_exit_code(uint64_t h, uint32_t *out_code) {
   win32_host_thread_t *t = (win32_host_thread_t *)(uintptr_t)h;
   if (t == NULL) return 0;
@@ -2519,7 +2405,6 @@ static void win32_hstring_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_hstring_create_from_utf16(
     moonbit_bytes_t utf16_bytes, int32_t code_units, moonbit_bytes_t out8) {
   if (out8 == NULL) {
@@ -2543,7 +2428,6 @@ int32_t win32_hstring_create_from_utf16(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_hstring_from_raw(uint64_t raw_hstr) {
   win32_hstring_t *hs = (win32_hstring_t *)moonbit_make_external_object(
       win32_hstring_finalize, sizeof(win32_hstring_t));
@@ -2554,7 +2438,6 @@ void *win32_hstring_from_raw(uint64_t raw_hstr) {
   return hs;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_hstring_delete(void *obj) {
   if (obj == NULL) return;
   win32_hstring_t *hs = (win32_hstring_t *)obj;
@@ -2566,14 +2449,12 @@ void win32_hstring_delete(void *obj) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_hstring_raw_ptr(void *obj) {
   if (obj == NULL) return 0;
   win32_hstring_t *hs = (win32_hstring_t *)obj;
   return (uint64_t)(uintptr_t)hs->raw;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_hstring_get_utf16_len(void *obj) {
   if (obj == NULL) return 0;
   win32_hstring_t *hs = (win32_hstring_t *)obj;
@@ -2583,7 +2464,6 @@ int32_t win32_hstring_get_utf16_len(void *obj) {
   return (int32_t)len;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_hstring_copy_utf16(
     void *obj, moonbit_bytes_t dst, int32_t max_units) {
   if (obj == NULL || dst == NULL || max_units <= 0) return 0;
@@ -2599,7 +2479,6 @@ int32_t win32_hstring_copy_utf16(
 
 static GIL_TLS int32_t g_hstring_last_hr = 0;
 
-MOONBIT_FFI_EXPORT
 void *win32_hstring_from_string(moonbit_string_t s) {
   int32_t len = s ? (int32_t)Moonbit_array_length(s) : 0;
   if (len <= 0) {
@@ -2615,7 +2494,6 @@ void *win32_hstring_from_string(moonbit_string_t s) {
   return win32_hstring_from_raw((uint64_t)(uintptr_t)raw);
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_hstring_from_string_slice(
     moonbit_string_t s, int32_t offset, int32_t len) {
   if (s == NULL || offset < 0 || len <= 0) {
@@ -2643,12 +2521,10 @@ void *win32_hstring_from_string_slice(
   return win32_hstring_from_raw((uint64_t)(uintptr_t)raw);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_hstring_last_hr(void) {
   return g_hstring_last_hr;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_hstring_to_string(void *obj) {
   if (obj == NULL) return moonbit_make_string_raw(0);
   win32_hstring_t *hs = (win32_hstring_t *)obj;
@@ -2663,7 +2539,6 @@ moonbit_string_t win32_hstring_to_string(void *obj) {
 
 /* Decode a borrowed raw HSTRING (e.g. an argument of a MoonBit-implemented
  * COM method) without taking ownership. */
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_hstring_raw_to_string(uint64_t raw) {
   uint32_t len = 0;
   const uint16_t *buf = raw == 0 ? NULL : hstring_raw_buffer((void *)(uintptr_t)raw, &len);
@@ -2678,7 +2553,6 @@ moonbit_string_t win32_hstring_raw_to_string(uint64_t raw) {
 /* New raw HSTRING owned by the caller (not counted by live_hstrings): the
  * result of a MoonBit-implemented COM method, freed by its COM caller. 0 for
  * "" (the empty HSTRING) or on failure (win32_hstring_last_hr). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_hstring_raw_from_string(moonbit_string_t s) {
   int32_t len = Moonbit_array_length(s);
   void *raw = NULL;
@@ -2712,7 +2586,6 @@ int32_t win32_hstring_create_utf16_raw(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_live_hstrings(void) {
   return (int32_t)atomic_load_i64(&g_live_hstrings);
 }
@@ -2722,7 +2595,6 @@ int32_t win32_live_hstrings(void) {
  * (MoonBit String is natively UTF-16LE, so BMP + surrogate pairs copy 1:1)
  * ============================================================================ */
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_string_to_wide_cstr(moonbit_string_t s) {
   int32_t n = s ? (int32_t)Moonbit_array_length(s) : 0;
   int32_t byte_len = (n + 1) * 2;
@@ -2735,7 +2607,6 @@ moonbit_bytes_t win32_string_to_wide_cstr(moonbit_string_t s) {
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_wide_slice_to_string(
     moonbit_bytes_t b, int32_t code_units) {
   if (b == NULL || code_units <= 0) {
@@ -2751,7 +2622,6 @@ moonbit_string_t win32_wide_slice_to_string(
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_wide_bytes_slice_to_string(
     moonbit_bytes_t b, int32_t offset, int32_t byte_len) {
   if (b == NULL || offset < 0 || byte_len < 2) {
@@ -2774,7 +2644,6 @@ moonbit_string_t win32_wide_bytes_slice_to_string(
 
 /* System message text for a Win32 error / HRESULT (FormatMessageW, trailing
  * whitespace trimmed); empty when unknown or on non-Windows hosts. */
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_format_message(uint32_t code) {
 #ifdef _WIN32
   WCHAR buf[512];
@@ -2800,7 +2669,6 @@ moonbit_string_t win32_format_message(uint32_t code) {
 }
 
 /* NUL-terminated UTF-16LE Bytes -> String (scan + single memcpy). */
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_wide_cstr_to_string(moonbit_bytes_t b) {
   if (b == NULL) {
     return moonbit_make_string_raw(0);
@@ -2818,7 +2686,6 @@ moonbit_string_t win32_wide_cstr_to_string(moonbit_bytes_t b) {
 }
 
 /* Raw LPCWSTR -> String without an intermediate Bytes copy. */
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_ptr_read_wide_string(uint64_t addr, int32_t units) {
   if (addr == 0 || units <= 0) {
     return moonbit_make_string_raw(0);
@@ -2836,7 +2703,6 @@ moonbit_string_t win32_ptr_read_wide_string(uint64_t addr, int32_t units) {
 typedef BOOL(WINAPI *win32_get_message_w_fn)(LPMSG, HWND, UINT, UINT);
 static win32_get_message_w_fn g_get_message_w = NULL;
 
-MOONBIT_FFI_EXPORT
 int32_t win32_get_message_w_nogil(
     uint8_t *msg, uint64_t hwnd, uint32_t filter_min, uint32_t filter_max) {
   win32_get_message_w_fn fn = g_get_message_w;
@@ -2863,7 +2729,6 @@ int32_t win32_get_message_w_nogil(
   return (int32_t)res;
 }
 #else
-MOONBIT_FFI_EXPORT
 int32_t win32_get_message_w_nogil(
     uint8_t *msg, uint64_t hwnd, uint32_t filter_min, uint32_t filter_max) {
   (void)msg;
@@ -2881,17 +2746,14 @@ int32_t win32_get_message_w_nogil(
 #ifdef _WIN32
 static volatile LONG64 g_main_tid = 0;
 
-MOONBIT_FFI_EXPORT
 void win32_init_main_thread(void) {
   InterlockedCompareExchange64(&g_main_tid, (LONG64)GetCurrentThreadId(), 0);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_mark_main_thread(void) {
   InterlockedExchange64(&g_main_tid, (LONG64)GetCurrentThreadId());
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_is_main_thread(void) {
   LONG64 main_tid = InterlockedCompareExchange64(&g_main_tid, 0, 0);
   if (main_tid == 0) {
@@ -2904,7 +2766,6 @@ static pthread_mutex_t g_main_tid_mu = PTHREAD_MUTEX_INITIALIZER;
 static int g_has_main_tid = 0;
 static pthread_t g_main_tid;
 
-MOONBIT_FFI_EXPORT
 void win32_init_main_thread(void) {
   pthread_mutex_lock(&g_main_tid_mu);
   if (!g_has_main_tid) {
@@ -2914,7 +2775,6 @@ void win32_init_main_thread(void) {
   pthread_mutex_unlock(&g_main_tid_mu);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_mark_main_thread(void) {
   pthread_mutex_lock(&g_main_tid_mu);
   g_main_tid = pthread_self();
@@ -2922,7 +2782,6 @@ void win32_mark_main_thread(void) {
   pthread_mutex_unlock(&g_main_tid_mu);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_is_main_thread(void) {
   pthread_mutex_lock(&g_main_tid_mu);
   int32_t ok = (g_has_main_tid && pthread_equal(g_main_tid, pthread_self())) ? 1 : 0;
@@ -2937,7 +2796,6 @@ int32_t win32_is_main_thread(void) {
 
 static win32_timer_dispatch_fn g_timer_dispatch = NULL;
 
-MOONBIT_FFI_EXPORT
 void win32_timer_bind_dispatch(win32_timer_dispatch_fn fn) {
   g_timer_dispatch = fn;
 }
@@ -2979,7 +2837,6 @@ static VOID CALLBACK win32_timer_proc_trampoline(
   }
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_timer_set(uint32_t elapse_ms) {
   ensure_timer_procs();
   if (g_set_timer == NULL) {
@@ -2990,7 +2847,6 @@ uint64_t win32_timer_set(uint32_t elapse_ms) {
       NULL, 0, (UINT)elapse_ms, win32_timer_proc_trampoline);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_timer_kill(uint64_t timer_id) {
   if (timer_id == 0) {
     return 1;
@@ -3005,20 +2861,17 @@ int32_t win32_timer_kill(uint64_t timer_id) {
 #else
 static volatile int64_t g_host_timer_seq = 0x10000;
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_timer_set(uint32_t elapse_ms) {
   (void)elapse_ms;
   return (uint64_t)atomic_inc_i64(&g_host_timer_seq);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_timer_kill(uint64_t timer_id) {
   (void)timer_id;
   return 1;
 }
 #endif
 
-MOONBIT_FFI_EXPORT
 void win32_test_invoke_timer(uint64_t timer_id) {
   win32_timer_dispatch_fn dispatch = g_timer_dispatch;
   if (dispatch != NULL) {
@@ -3032,7 +2885,6 @@ void win32_test_invoke_timer(uint64_t timer_id) {
  * Locale & system dark mode helpers (NSH system.rs)
  * ============================================================================ */
 
-MOONBIT_FFI_EXPORT
 int32_t win32_user_default_locale_name(uint16_t *buf, int32_t buf_units) {
 #ifdef _WIN32
   if (buf == NULL || buf_units <= 0) {
@@ -3047,7 +2899,6 @@ int32_t win32_user_default_locale_name(uint16_t *buf, int32_t buf_units) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_system_is_dark_mode(void) {
 #ifdef _WIN32
   DWORD val = 1;
@@ -3074,7 +2925,6 @@ typedef BOOL(WINAPI *win32_system_parameters_info_w_fn)(UINT, UINT, PVOID, UINT)
 static win32_system_parameters_info_w_fn g_system_parameters_info_w = NULL;
 #endif
 
-MOONBIT_FFI_EXPORT
 int32_t win32_is_reduce_motion_enabled(void) {
 #ifdef _WIN32
   win32_system_parameters_info_w_fn fn = g_system_parameters_info_w;
@@ -3336,7 +3186,6 @@ static void win32_waker_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_waker_create(void *box, win32_waker_invoke_fn invoke) {
   win32_waker_obj_t *obj = (win32_waker_obj_t *)moonbit_make_external_object(
       win32_waker_finalize, sizeof(win32_waker_obj_t));
@@ -3369,7 +3218,6 @@ void *win32_waker_create(void *box, win32_waker_invoke_fn invoke) {
   return obj;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_waker_wake(void *obj_p) {
   if (obj_p == NULL) {
     return;
@@ -3389,7 +3237,6 @@ void win32_waker_wake(void *obj_p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_waker_is_active(void *obj_p) {
   if (obj_p == NULL) {
     return 0;
@@ -3398,7 +3245,6 @@ int32_t win32_waker_is_active(void *obj_p) {
   return (st != NULL && atomic_load_i32(&st->active) != 0) ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_waker_close(void *obj_p) {
   if (obj_p == NULL) {
     return;
@@ -3409,7 +3255,6 @@ void win32_waker_close(void *obj_p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_waker_drain_pending(void) {
   int32_t dispatched = 0;
   while (1) {
@@ -3446,12 +3291,10 @@ int32_t win32_waker_drain_pending(void) {
   return dispatched;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_runtime_instance_id(void) {
   return (uint64_t)(uintptr_t)(const void *)&win32_gil_enter;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_exit_process(int32_t code) {
 #ifdef _WIN32
   ExitProcess((UINT)code);

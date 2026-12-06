@@ -30,7 +30,7 @@ static win32_dwm_set_window_attribute_fn win32_dwm_set_attr_fn(void) {
   return fn;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_set_immersive_dark_mode(
+int32_t win32_winuser_set_immersive_dark_mode(
     uint64_t hwnd, int32_t enabled) {
   if (hwnd == 0) {
     return 0;
@@ -48,7 +48,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_set_immersive_dark_mode(
   return SUCCEEDED(hr) ? 1 : 0;
 }
 #else
-MOONBIT_FFI_EXPORT int32_t win32_winuser_set_immersive_dark_mode(
+int32_t win32_winuser_set_immersive_dark_mode(
     uint64_t hwnd, int32_t enabled) {
   (void)hwnd;
   (void)enabled;

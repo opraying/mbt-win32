@@ -51,7 +51,6 @@ typedef struct {
   int32_t closed;
 } win32_tp_box_t;
 
-MOONBIT_FFI_EXPORT
 void win32_tp_bind_dispatch(win32_tp_dispatch_fn fn) {
   g_tp_dispatch = fn;
 }
@@ -122,7 +121,6 @@ static win32_tp_box_t *tp_box_alloc(uint64_t slot, int32_t kind) {
   return box;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_tp_box_raw(void *obj) {
   win32_tp_box_t *box = (win32_tp_box_t *)obj;
   if (box == NULL || box->closed) {
@@ -150,7 +148,6 @@ static VOID CALLBACK tp_timer_cb(
   g_tp_cb_depth--;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_tp_work_create(uint64_t slot) {
   win32_tp_box_t *box = tp_box_alloc(slot, 1);
   win32_gil_source_acquire();
@@ -166,7 +163,6 @@ void *win32_tp_work_create(uint64_t slot) {
   return box;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_work_submit(void *obj) {
   win32_tp_box_t *box = (win32_tp_box_t *)obj;
   if (box != NULL && !box->closed && box->tp_obj != NULL) {
@@ -174,7 +170,6 @@ void win32_tp_work_submit(void *obj) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_work_wait(void *obj, int32_t cancel_pending) {
   win32_tp_box_t *box = (win32_tp_box_t *)obj;
   if (box == NULL || box->closed || box->tp_obj == NULL || g_tp_cb_depth != 0) {
@@ -186,12 +181,10 @@ void win32_tp_work_wait(void *obj, int32_t cancel_pending) {
   win32_gil_restore(tok);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_work_close(void *obj) {
   tp_box_cleanup((win32_tp_box_t *)obj, 0, 0);
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_tp_timer_create(uint64_t slot) {
   win32_tp_box_t *box = tp_box_alloc(slot, 2);
   win32_gil_source_acquire();
@@ -208,7 +201,6 @@ void *win32_tp_timer_create(uint64_t slot) {
 }
 
 // due_ms is relative (negative FILETIME in 100 ns units); period_ms 0 = one-shot.
-MOONBIT_FFI_EXPORT
 void win32_tp_timer_set(void *obj, uint32_t due_ms, uint32_t period_ms) {
   win32_tp_box_t *box = (win32_tp_box_t *)obj;
   if (box == NULL || box->closed || box->tp_obj == NULL) {
@@ -223,45 +215,37 @@ void win32_tp_timer_set(void *obj, uint32_t due_ms, uint32_t period_ms) {
 }
 
 // Cancel, wait (GIL released, unless on a callback thread), then close.
-MOONBIT_FFI_EXPORT
 void win32_tp_timer_shutdown(void *obj) {
   tp_box_cleanup((win32_tp_box_t *)obj, 1, 0);
 }
 #else
 // POSIX host: no thread pool; creation fails (callers raise).
-MOONBIT_FFI_EXPORT
 void *win32_tp_work_create(uint64_t slot) {
   (void)tp_run_dispatch;
   return tp_box_alloc(slot, 1);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_work_submit(void *obj) { (void)obj; }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_work_wait(void *obj, int32_t cancel_pending) {
   (void)obj;
   (void)cancel_pending;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_work_close(void *obj) {
   tp_box_cleanup((win32_tp_box_t *)obj, 0, 0);
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_tp_timer_create(uint64_t slot) {
   return tp_box_alloc(slot, 2);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_timer_set(void *obj, uint32_t due_ms, uint32_t period_ms) {
   (void)obj;
   (void)due_ms;
   (void)period_ms;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_tp_timer_shutdown(void *obj) {
   tp_box_cleanup((win32_tp_box_t *)obj, 1, 0);
 }

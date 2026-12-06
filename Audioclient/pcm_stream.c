@@ -999,7 +999,7 @@ static pcm_stream_t *pcm_alloc_stream(
   return s;
 }
 
-MOONBIT_FFI_EXPORT void *win32_pcm_open_mock(
+void *win32_pcm_open_mock(
     uint32_t sample_rate, uint32_t channels, uint32_t ring_frames) {
   if (sample_rate == 0u || channels == 0u || channels > 8u || ring_frames == 0u) {
     return NULL;
@@ -1011,7 +1011,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_open_mock(
   return s;
 }
 
-MOONBIT_FFI_EXPORT void *win32_pcm_open(
+void *win32_pcm_open(
     uint32_t sample_rate, uint32_t channels, uint32_t buffer_ms,
     uint32_t ring_frames, moonbit_bytes_t out_hr_4b) {
   int32_t hr = 0;
@@ -1092,7 +1092,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_open(
 #endif
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_push_f32(
+int32_t win32_pcm_push_f32(
     void *obj, const float *samples, int32_t frame_offset, int32_t frame_count) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL || samples == NULL || frame_offset < 0 || frame_count < 0) {
@@ -1112,7 +1112,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_push_f32(
   return (int32_t)wrote;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_push_f32_bytes(
+int32_t win32_pcm_push_f32_bytes(
     void *obj, moonbit_bytes_t buf, int32_t byte_len) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL || buf == NULL || byte_len < 0) {
@@ -1155,7 +1155,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_push_f32_bytes(
   return (int32_t)total_wrote;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_start(void *obj) {
+int32_t win32_pcm_start(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return (int32_t)0x80004003u;
@@ -1177,7 +1177,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_start(void *obj) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_suspend(void *obj) {
+int32_t win32_pcm_suspend(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return (int32_t)0x80004003u;
@@ -1199,7 +1199,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_suspend(void *obj) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_resume(void *obj) {
+int32_t win32_pcm_resume(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return (int32_t)0x80004003u;
@@ -1221,11 +1221,11 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_resume(void *obj) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT void win32_pcm_close(void *obj) {
+void win32_pcm_close(void *obj) {
   pcm_stream_close_internal((pcm_stream_t *)obj);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_state(void *obj) {
+int32_t win32_pcm_state(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return PCM_STATE_CLOSED;
@@ -1236,7 +1236,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_state(void *obj) {
   return st;
 }
 
-MOONBIT_FFI_EXPORT void win32_pcm_clear_buffer(void *obj) {
+void win32_pcm_clear_buffer(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return;
@@ -1248,7 +1248,7 @@ MOONBIT_FFI_EXPORT void win32_pcm_clear_buffer(void *obj) {
   pcm_unlock(s);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_query_clock(
+int32_t win32_pcm_query_clock(
     void *obj, moonbit_bytes_t out_64b) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL || out_64b == NULL) {
@@ -1271,7 +1271,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_query_clock(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_drain_mock_bytes(
+int32_t win32_pcm_drain_mock_bytes(
     void *obj, int32_t max_frames, moonbit_bytes_t out_buf) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL || !s->is_mock || max_frames < 0) {
@@ -1311,19 +1311,19 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_drain_mock_bytes(
   return (int32_t)total;
 }
 
-MOONBIT_FFI_EXPORT int64_t win32_pcm_live_streams(void) {
+int64_t win32_pcm_live_streams(void) {
   return pcm_load_live();
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_is_null(void *obj) {
+int32_t win32_pcm_is_null(void *obj) {
   return obj == NULL ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT void *win32_pcm_assume_stream(void *obj) {
+void *win32_pcm_assume_stream(void *obj) {
   return obj;
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_pcm_ring_frames(void *obj) {
+uint32_t win32_pcm_ring_frames(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return 0u;
@@ -1335,7 +1335,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_pcm_ring_frames(void *obj) {
  * PcmInputStream FFI (WASAPI eCapture + cross-platform mock)
  * ============================================================================ */
 
-MOONBIT_FFI_EXPORT void *win32_pcm_input_open_mock(
+void *win32_pcm_input_open_mock(
     uint32_t sample_rate, uint32_t channels, uint32_t ring_frames) {
   if (sample_rate == 0u || channels == 0u || channels > 8u || ring_frames == 0u) {
     return NULL;
@@ -1348,7 +1348,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_input_open_mock(
   return s;
 }
 
-MOONBIT_FFI_EXPORT void *win32_pcm_input_open(
+void *win32_pcm_input_open(
     uint32_t sample_rate, uint32_t channels, uint32_t buffer_ms,
     uint32_t ring_frames, moonbit_bytes_t out_hr_4b) {
   int32_t hr = 0;
@@ -1430,7 +1430,7 @@ MOONBIT_FFI_EXPORT void *win32_pcm_input_open(
 #endif
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_input_inject_mock_f32(
+int32_t win32_pcm_input_inject_mock_f32(
     void *obj, const float *samples, int32_t frame_offset, int32_t frame_count) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL || samples == NULL || frame_offset < 0 || frame_count < 0) {
@@ -1450,7 +1450,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_input_inject_mock_f32(
   return (int32_t)wrote;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_pcm_input_pull_f32(
+int32_t win32_pcm_input_pull_f32(
     void *obj, float *out_samples, int32_t frame_offset, int32_t frame_count) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL || out_samples == NULL || frame_offset < 0 || frame_count < 0) {
@@ -1472,7 +1472,7 @@ MOONBIT_FFI_EXPORT int32_t win32_pcm_input_pull_f32(
   return (int32_t)got;
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_pcm_input_available_frames(void *obj) {
+uint32_t win32_pcm_input_available_frames(void *obj) {
   pcm_stream_t *s = (pcm_stream_t *)obj;
   if (s == NULL) {
     return 0u;
@@ -1680,7 +1680,7 @@ typedef int32_t(WIN32_COM_CALL *mf_buf_lock_fn)(void *, uint8_t **, uint32_t *, 
 typedef int32_t(WIN32_COM_CALL *mf_buf_unlock_fn)(void *);
 #endif
 
-MOONBIT_FFI_EXPORT float *win32_pcm_decode_audio_bytes(
+float *win32_pcm_decode_audio_bytes(
     moonbit_bytes_t data, int32_t offset, int32_t len, int32_t *out_meta) {
   if (out_meta != NULL) {
     out_meta[0] = (int32_t)0x80070057u; /* E_INVALIDARG */

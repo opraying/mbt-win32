@@ -7,7 +7,6 @@
 #ifdef _WIN32
 #include <windows.h>
 
-MOONBIT_FFI_EXPORT
 int64_t win32_now_us(void) {
   static LARGE_INTEGER freq = {0};
   LARGE_INTEGER c;
@@ -21,7 +20,6 @@ int64_t win32_now_us(void) {
 #else
 #include <time.h>
 
-MOONBIT_FFI_EXPORT
 int64_t win32_now_us(void) {
   struct timespec ts;
   if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) return 0;

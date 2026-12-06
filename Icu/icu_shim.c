@@ -102,12 +102,10 @@ static void *volatile s_ucol_open = NULL;
 static void *volatile s_ucol_strcoll = NULL;
 static void *volatile s_ucol_close = NULL;
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_available(void) {
   return icu_resolve(&s_ubrk_open, "ubrk_open") != NULL ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_icu_ubrk_open(
     int32_t type, const uint8_t *locale_cstr, uint64_t text_ptr,
     int32_t text_len, int32_t *out_ec) {
@@ -123,32 +121,27 @@ uint64_t win32_icu_ubrk_open(
   return (uint64_t)(uintptr_t)bi;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_ubrk_first(uint64_t bi) {
   icu_ubrk_first_fn fn = (icu_ubrk_first_fn)icu_resolve(&s_ubrk_first, "ubrk_first");
   return (fn != NULL && bi != 0) ? fn((void *)(uintptr_t)bi) : -1;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_ubrk_next(uint64_t bi) {
   icu_ubrk_next_fn fn = (icu_ubrk_next_fn)icu_resolve(&s_ubrk_next, "ubrk_next");
   return (fn != NULL && bi != 0) ? fn((void *)(uintptr_t)bi) : -1;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_ubrk_current(uint64_t bi) {
   icu_ubrk_current_fn fn = (icu_ubrk_current_fn)icu_resolve(&s_ubrk_current, "ubrk_current");
   return (fn != NULL && bi != 0) ? fn((const void *)(uintptr_t)bi) : -1;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_ubrk_get_rule_status(uint64_t bi) {
   icu_ubrk_get_rule_status_fn fn = (icu_ubrk_get_rule_status_fn)icu_resolve(
       &s_ubrk_get_rule_status, "ubrk_getRuleStatus");
   return (fn != NULL && bi != 0) ? fn((void *)(uintptr_t)bi) : 0;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_ubrk_close(uint64_t bi) {
   icu_ubrk_close_fn fn = (icu_ubrk_close_fn)icu_resolve(&s_ubrk_close, "ubrk_close");
   if (fn != NULL && bi != 0) {
@@ -156,7 +149,6 @@ void win32_icu_ubrk_close(uint64_t bi) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_icu_unumf_open_skel(
     moonbit_string_t skel, const uint8_t *locale_cstr, int32_t *out_ec) {
   icu_unumf_open_skel_fn fn = (icu_unumf_open_skel_fn)icu_resolve(
@@ -172,7 +164,6 @@ uint64_t win32_icu_unumf_open_skel(
   return (uint64_t)(uintptr_t)fmt;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_icu_unumf_open_result(int32_t *out_ec) {
   icu_unumf_open_result_fn fn = (icu_unumf_open_result_fn)icu_resolve(
       &s_unumf_open_result, "unumf_openResult");
@@ -186,7 +177,6 @@ uint64_t win32_icu_unumf_open_result(int32_t *out_ec) {
   return (uint64_t)(uintptr_t)res;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_unumf_format_double(
     uint64_t fmt, double value, uint64_t res, int32_t *out_ec) {
   icu_unumf_format_double_fn fn = (icu_unumf_format_double_fn)icu_resolve(
@@ -200,7 +190,6 @@ void win32_icu_unumf_format_double(
   if (out_ec) *out_ec = ec;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_unumf_format_int(
     uint64_t fmt, int64_t value, uint64_t res, int32_t *out_ec) {
   icu_unumf_format_int_fn fn = (icu_unumf_format_int_fn)icu_resolve(
@@ -214,7 +203,6 @@ void win32_icu_unumf_format_int(
   if (out_ec) *out_ec = ec;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_unumf_result_to_string(
     uint64_t res, uint8_t *buf, int32_t cap_units, int32_t *out_ec) {
   icu_unumf_result_to_string_fn fn = (icu_unumf_result_to_string_fn)icu_resolve(
@@ -229,7 +217,6 @@ int32_t win32_icu_unumf_result_to_string(
   return n;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_unumf_close_result(uint64_t res) {
   icu_unumf_close_result_fn fn = (icu_unumf_close_result_fn)icu_resolve(
       &s_unumf_close_result, "unumf_closeResult");
@@ -238,7 +225,6 @@ void win32_icu_unumf_close_result(uint64_t res) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_unumf_close(uint64_t fmt) {
   icu_unumf_close_fn fn = (icu_unumf_close_fn)icu_resolve(
       &s_unumf_close, "unumf_close");
@@ -247,7 +233,6 @@ void win32_icu_unumf_close(uint64_t fmt) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_icu_udat_open(
     int32_t time_style, int32_t date_style, const uint8_t *locale_cstr,
     moonbit_string_t tz, moonbit_string_t pattern, int32_t *out_ec) {
@@ -267,7 +252,6 @@ uint64_t win32_icu_udat_open(
   return (uint64_t)(uintptr_t)fmt;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_udat_format(
     uint64_t fmt, double date_ms, uint8_t *buf, int32_t cap_units,
     int32_t *out_ec) {
@@ -284,7 +268,6 @@ int32_t win32_icu_udat_format(
   return n;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_udat_close(uint64_t fmt) {
   icu_udat_close_fn fn = (icu_udat_close_fn)icu_resolve(
       &s_udat_close, "udat_close");
@@ -293,7 +276,6 @@ void win32_icu_udat_close(uint64_t fmt) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_icu_uplrules_open_type(
     const uint8_t *locale_cstr, int32_t plural_type, int32_t *out_ec) {
   icu_uplrules_open_type_fn fn = (icu_uplrules_open_type_fn)icu_resolve(
@@ -308,7 +290,6 @@ uint64_t win32_icu_uplrules_open_type(
   return (uint64_t)(uintptr_t)r;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_uplrules_select(
     uint64_t rules, double num, uint8_t *buf, int32_t cap_units,
     int32_t *out_ec) {
@@ -325,7 +306,6 @@ int32_t win32_icu_uplrules_select(
   return n;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_uplrules_close(uint64_t rules) {
   icu_uplrules_close_fn fn = (icu_uplrules_close_fn)icu_resolve(
       &s_uplrules_close, "uplrules_close");
@@ -334,7 +314,6 @@ void win32_icu_uplrules_close(uint64_t rules) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_icu_ucol_open(const uint8_t *locale_cstr, int32_t *out_ec) {
   icu_ucol_open_fn fn = (icu_ucol_open_fn)icu_resolve(&s_ucol_open, "ucol_open");
   if (fn == NULL) {
@@ -347,7 +326,6 @@ uint64_t win32_icu_ucol_open(const uint8_t *locale_cstr, int32_t *out_ec) {
   return (uint64_t)(uintptr_t)coll;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_icu_ucol_strcoll(
     uint64_t coll, moonbit_string_t a, moonbit_string_t b) {
   icu_ucol_strcoll_fn fn = (icu_ucol_strcoll_fn)icu_resolve(
@@ -361,7 +339,6 @@ int32_t win32_icu_ucol_strcoll(
             (const uint16_t *)a, alen, (const uint16_t *)b, blen);
 }
 
-MOONBIT_FFI_EXPORT
 void win32_icu_ucol_close(uint64_t coll) {
   icu_ucol_close_fn fn = (icu_ucol_close_fn)icu_resolve(&s_ucol_close, "ucol_close");
   if (fn != NULL && coll != 0) {
@@ -373,91 +350,91 @@ void win32_icu_ucol_close(uint64_t coll) {
 
 #define ICU_UNAVAILABLE (-999)
 
-MOONBIT_FFI_EXPORT int32_t win32_icu_available(void) { return 0; }
-MOONBIT_FFI_EXPORT uint64_t win32_icu_ubrk_open(
+int32_t win32_icu_available(void) { return 0; }
+uint64_t win32_icu_ubrk_open(
     int32_t type, const uint8_t *locale_cstr, uint64_t text_ptr,
     int32_t text_len, int32_t *out_ec) {
   (void)type; (void)locale_cstr; (void)text_ptr; (void)text_len;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT int32_t win32_icu_ubrk_first(uint64_t bi) { (void)bi; return -1; }
-MOONBIT_FFI_EXPORT int32_t win32_icu_ubrk_next(uint64_t bi) { (void)bi; return -1; }
-MOONBIT_FFI_EXPORT int32_t win32_icu_ubrk_current(uint64_t bi) { (void)bi; return -1; }
-MOONBIT_FFI_EXPORT int32_t win32_icu_ubrk_get_rule_status(uint64_t bi) { (void)bi; return 0; }
-MOONBIT_FFI_EXPORT void win32_icu_ubrk_close(uint64_t bi) { (void)bi; }
+int32_t win32_icu_ubrk_first(uint64_t bi) { (void)bi; return -1; }
+int32_t win32_icu_ubrk_next(uint64_t bi) { (void)bi; return -1; }
+int32_t win32_icu_ubrk_current(uint64_t bi) { (void)bi; return -1; }
+int32_t win32_icu_ubrk_get_rule_status(uint64_t bi) { (void)bi; return 0; }
+void win32_icu_ubrk_close(uint64_t bi) { (void)bi; }
 
-MOONBIT_FFI_EXPORT uint64_t win32_icu_unumf_open_skel(
+uint64_t win32_icu_unumf_open_skel(
     moonbit_string_t skel, const uint8_t *locale_cstr, int32_t *out_ec) {
   (void)skel; (void)locale_cstr;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT uint64_t win32_icu_unumf_open_result(int32_t *out_ec) {
+uint64_t win32_icu_unumf_open_result(int32_t *out_ec) {
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT void win32_icu_unumf_format_double(
+void win32_icu_unumf_format_double(
     uint64_t fmt, double value, uint64_t res, int32_t *out_ec) {
   (void)fmt; (void)value; (void)res;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
 }
-MOONBIT_FFI_EXPORT void win32_icu_unumf_format_int(
+void win32_icu_unumf_format_int(
     uint64_t fmt, int64_t value, uint64_t res, int32_t *out_ec) {
   (void)fmt; (void)value; (void)res;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
 }
-MOONBIT_FFI_EXPORT int32_t win32_icu_unumf_result_to_string(
+int32_t win32_icu_unumf_result_to_string(
     uint64_t res, uint8_t *buf, int32_t cap_units, int32_t *out_ec) {
   (void)res; (void)buf; (void)cap_units;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT void win32_icu_unumf_close_result(uint64_t res) { (void)res; }
-MOONBIT_FFI_EXPORT void win32_icu_unumf_close(uint64_t fmt) { (void)fmt; }
+void win32_icu_unumf_close_result(uint64_t res) { (void)res; }
+void win32_icu_unumf_close(uint64_t fmt) { (void)fmt; }
 
-MOONBIT_FFI_EXPORT uint64_t win32_icu_udat_open(
+uint64_t win32_icu_udat_open(
     int32_t time_style, int32_t date_style, const uint8_t *locale_cstr,
     moonbit_string_t tz, moonbit_string_t pattern, int32_t *out_ec) {
   (void)time_style; (void)date_style; (void)locale_cstr; (void)tz; (void)pattern;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT int32_t win32_icu_udat_format(
+int32_t win32_icu_udat_format(
     uint64_t fmt, double date_ms, uint8_t *buf, int32_t cap_units,
     int32_t *out_ec) {
   (void)fmt; (void)date_ms; (void)buf; (void)cap_units;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT void win32_icu_udat_close(uint64_t fmt) { (void)fmt; }
+void win32_icu_udat_close(uint64_t fmt) { (void)fmt; }
 
-MOONBIT_FFI_EXPORT uint64_t win32_icu_uplrules_open_type(
+uint64_t win32_icu_uplrules_open_type(
     const uint8_t *locale_cstr, int32_t plural_type, int32_t *out_ec) {
   (void)locale_cstr; (void)plural_type;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT int32_t win32_icu_uplrules_select(
+int32_t win32_icu_uplrules_select(
     uint64_t rules, double num, uint8_t *buf, int32_t cap_units,
     int32_t *out_ec) {
   (void)rules; (void)num; (void)buf; (void)cap_units;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT void win32_icu_uplrules_close(uint64_t rules) { (void)rules; }
+void win32_icu_uplrules_close(uint64_t rules) { (void)rules; }
 
-MOONBIT_FFI_EXPORT uint64_t win32_icu_ucol_open(
+uint64_t win32_icu_ucol_open(
     const uint8_t *locale_cstr, int32_t *out_ec) {
   (void)locale_cstr;
   if (out_ec) *out_ec = ICU_UNAVAILABLE;
   return 0;
 }
-MOONBIT_FFI_EXPORT int32_t win32_icu_ucol_strcoll(
+int32_t win32_icu_ucol_strcoll(
     uint64_t coll, moonbit_string_t a, moonbit_string_t b) {
   (void)coll; (void)a; (void)b;
   return 0;
 }
-MOONBIT_FFI_EXPORT void win32_icu_ucol_close(uint64_t coll) { (void)coll; }
+void win32_icu_ucol_close(uint64_t coll) { (void)coll; }
 
 #endif

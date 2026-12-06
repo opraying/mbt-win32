@@ -31,12 +31,12 @@
 
 static volatile int32_t g_os_build = 0;
 
-MOONBIT_FFI_EXPORT int32_t win32_min_os_build(void) { return WIN32_MIN_OS_BUILD; }
+int32_t win32_min_os_build(void) { return WIN32_MIN_OS_BUILD; }
 
 #ifdef _WIN32
 typedef LONG (WINAPI *win32_rtl_get_version_fn)(OSVERSIONINFOW *);
 
-MOONBIT_FFI_EXPORT int32_t win32_os_build(void) {
+int32_t win32_os_build(void) {
   int32_t b = g_os_build;
   if (b == 0) {
     OSVERSIONINFOW vi;
@@ -57,7 +57,7 @@ MOONBIT_FFI_EXPORT int32_t win32_os_build(void) {
 
 /* Resolve `name` from `dll` (System32 only, no DLL planting) into *slot once.
  * Returns the export or NULL. Racing first calls resolve the same address. */
-MOONBIT_FFI_EXPORT void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *name) {
+void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *name) {
   void *p = *slot;
   if (p == NULL) {
     HMODULE h = GetModuleHandleW(dll);
@@ -71,7 +71,7 @@ MOONBIT_FFI_EXPORT void *win32_lazy_resolve(void *volatile *slot, const wchar_t 
 
 /* 1 when `dll` (System32) exports `name` (ASCII), else 0. Uncached; the
  * generated lazy bindings cache through win32_lazy_resolve instead. */
-MOONBIT_FFI_EXPORT int32_t win32_export_available(moonbit_string_t dll, moonbit_string_t name) {
+int32_t win32_export_available(moonbit_string_t dll, moonbit_string_t name) {
   int32_t dn = (int32_t)Moonbit_array_length(dll);
   int32_t nn = (int32_t)Moonbit_array_length(name);
   wchar_t wdll_stack[260];
@@ -124,7 +124,7 @@ static const IID WIN32_IID_IApiInformationStatics = {
     0x997439FE, 0xF681, 0x4A11, {0xB4, 0x16, 0xC1, 0x3A, 0x47, 0xE8, 0xBA, 0x36}};
 
 /* 1 present, 0 absent, negative HRESULT-ish failure (no WinRT, no ApiInformation). */
-MOONBIT_FFI_EXPORT int32_t win32_api_contract_present(moonbit_string_t name, int32_t major) {
+int32_t win32_api_contract_present(moonbit_string_t name, int32_t major) {
   static win32_ro_get_af_fn ro_get_af = NULL;
   static win32_create_string_fn create_string = NULL;
   static win32_delete_string_fn delete_string = NULL;
@@ -180,20 +180,20 @@ MOONBIT_FFI_EXPORT int32_t win32_api_contract_present(moonbit_string_t name, int
   return present ? 1 : 0;
 }
 #else
-MOONBIT_FFI_EXPORT int32_t win32_os_build(void) { return WIN32_HOST_OS_BUILD; }
+int32_t win32_os_build(void) { return WIN32_HOST_OS_BUILD; }
 
-MOONBIT_FFI_EXPORT void *win32_lazy_resolve(void *volatile *slot, const void *dll, const char *name) {
+void *win32_lazy_resolve(void *volatile *slot, const void *dll, const char *name) {
   (void)slot; (void)dll; (void)name;
   return NULL;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_export_available(moonbit_string_t dll, moonbit_string_t name) {
+int32_t win32_export_available(moonbit_string_t dll, moonbit_string_t name) {
   (void)dll; (void)name;
   return 0;
 }
 
 /* Host: every contract is "present" (guards never raise in host unit tests). */
-MOONBIT_FFI_EXPORT int32_t win32_api_contract_present(moonbit_string_t name, int32_t major) {
+int32_t win32_api_contract_present(moonbit_string_t name, int32_t major) {
   (void)name; (void)major;
   return 1;
 }

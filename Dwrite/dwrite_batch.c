@@ -170,7 +170,7 @@ static inline uint64_t dw_read_u64_le(const uint8_t *p) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_one(
+int32_t win32_dwrite_measure_one(
     uint64_t factory_raw, uint64_t format_raw, moonbit_string_t text,
     uint32_t utf16_len, float max_w, float max_h, moonbit_bytes_t out_16b) {
   if (factory_raw == 0 || format_raw == 0 || out_16b == NULL) {
@@ -285,7 +285,7 @@ static int32_t dw_measure_batch_internal(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_batch(
+int32_t win32_dwrite_measure_batch(
     uint64_t factory_raw, moonbit_bytes_t req_buf, int32_t req_len,
     moonbit_bytes_t out_buf, int32_t out_cap) {
   if (factory_raw == 0) {
@@ -515,7 +515,7 @@ static int32_t dw_measure_batch_parallel_internal(
   return (int32_t)dw_atomic_load(&ctx.first_hr);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_dwrite_measure_batch_parallel(
+int32_t win32_dwrite_measure_batch_parallel(
     uint64_t factory_raw, moonbit_bytes_t req_buf, int32_t req_len,
     moonbit_bytes_t out_buf, int32_t out_cap, int32_t max_threads) {
   if (factory_raw == 0) {
@@ -629,7 +629,7 @@ static void dw_init_mock_vtbls(void *fvtbl[20]) {
   fvtbl[18] = (void *)mock_dw_create_layout;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_dwrite_batch_self_test(
+int32_t win32_dwrite_batch_self_test(
     moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
     int32_t out_cap) {
   void *fvtbl[20];
@@ -654,7 +654,7 @@ MOONBIT_FFI_EXPORT int32_t win32_dwrite_batch_self_test(
   return (int32_t)created;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_dwrite_batch_parallel_self_test(
+int32_t win32_dwrite_batch_parallel_self_test(
     moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
     int32_t out_cap, int32_t max_threads, int32_t fail_on_len) {
   void *fvtbl[20];

@@ -1178,7 +1178,6 @@ static char *winrt_json(const char *path, const char *ns, char *types_csv) {
   return o.data;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_winrt_ir_json(moonbit_string_t path, moonbit_string_t ns,
                                      moonbit_string_t types_csv) {
   char *p = rt_from_mbt(path), *n = rt_from_mbt(ns), *t = rt_from_mbt(types_csv);

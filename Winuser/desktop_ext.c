@@ -55,7 +55,7 @@ static BOOL CALLBACK win32_enum_monitors_cb(
   return TRUE;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_enum_display_monitors(
+int32_t win32_winuser_enum_display_monitors(
     moonbit_bytes_t out_handles, int32_t max_count) {
   enum_mon_ctx_t ctx;
   ctx.out = (max_count > 0 && out_handles != NULL) ? (uint8_t *)out_handles : NULL;
@@ -68,7 +68,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_enum_display_monitors(
   return ctx.total;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_get_monitor_info_ex(
+int32_t win32_winuser_get_monitor_info_ex(
     uint64_t hmonitor, moonbit_bytes_t out_meta_36b,
     moonbit_bytes_t out_name_64b) {
   if (hmonitor == 0 || out_meta_36b == NULL || out_name_64b == NULL) {
@@ -95,7 +95,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_get_monitor_info_ex(
   return 1;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_get_dpi_for_monitor(
+int32_t win32_winuser_get_dpi_for_monitor(
     uint64_t hmonitor, int32_t dpi_type, moonbit_bytes_t out_dpi_8b) {
   uint32_t fallback[2] = {96u, 96u};
   if (out_dpi_8b != NULL) {
@@ -119,7 +119,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_get_dpi_for_monitor(
   return 1;
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_point(
+uint64_t win32_winuser_monitor_from_point(
     int32_t x, int32_t y, uint32_t flags) {
   POINT pt;
   pt.x = (LONG)x;
@@ -127,7 +127,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_point(
   return (uint64_t)(uintptr_t)MonitorFromPoint(pt, (DWORD)flags);
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_rect(
+uint64_t win32_winuser_monitor_from_rect(
     int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t flags) {
   RECT rc;
   rc.left = (LONG)left;
@@ -139,14 +139,14 @@ MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_rect(
 
 #else
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_enum_display_monitors(
+int32_t win32_winuser_enum_display_monitors(
     moonbit_bytes_t out_handles, int32_t max_count) {
   (void)out_handles;
   (void)max_count;
   return 0;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_get_monitor_info_ex(
+int32_t win32_winuser_get_monitor_info_ex(
     uint64_t hmonitor, moonbit_bytes_t out_meta_36b,
     moonbit_bytes_t out_name_64b) {
   (void)hmonitor;
@@ -155,7 +155,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_get_monitor_info_ex(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_get_dpi_for_monitor(
+int32_t win32_winuser_get_dpi_for_monitor(
     uint64_t hmonitor, int32_t dpi_type, moonbit_bytes_t out_dpi_8b) {
   (void)hmonitor;
   (void)dpi_type;
@@ -166,7 +166,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_get_dpi_for_monitor(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_point(
+uint64_t win32_winuser_monitor_from_point(
     int32_t x, int32_t y, uint32_t flags) {
   (void)x;
   (void)y;
@@ -174,7 +174,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_point(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_winuser_monitor_from_rect(
+uint64_t win32_winuser_monitor_from_rect(
     int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t flags) {
   (void)left;
   (void)top;

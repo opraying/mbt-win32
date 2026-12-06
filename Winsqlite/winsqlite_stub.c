@@ -298,12 +298,10 @@ static void win32_sqlite_stmt_finalize_gc(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_available(void) {
   return sqlite_ensure_loaded();
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_sqlite_libversion(void) {
   if (!sqlite_ensure_loaded()) {
     return moonbit_make_bytes_raw(0);
@@ -311,7 +309,6 @@ moonbit_bytes_t win32_sqlite_libversion(void) {
   return cstr_to_moonbit_bytes(g_sqlite.libversion());
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_sqlite_db_wrap(uint64_t raw_db) {
   win32_sqlite_db_t *d = (win32_sqlite_db_t *)moonbit_make_external_object(
       win32_sqlite_db_finalize_gc, sizeof(win32_sqlite_db_t));
@@ -320,7 +317,6 @@ void *win32_sqlite_db_wrap(uint64_t raw_db) {
   return d;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_open_raw(
     moonbit_bytes_t path_cstr,
     int32_t flags,
@@ -358,7 +354,6 @@ int32_t win32_sqlite_open_raw(
   return WIN32_SQLITE_OK;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_close(void *db_obj) {
   if (db_obj == NULL) {
     return WIN32_SQLITE_OK;
@@ -378,7 +373,6 @@ int32_t win32_sqlite_close(void *db_obj) {
   return (int32_t)g_sqlite.close_v2(db);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_is_closed(void *db_obj) {
   if (db_obj == NULL) {
     return 1;
@@ -387,7 +381,6 @@ int32_t win32_sqlite_is_closed(void *db_obj) {
   return (d->closed || d->db == NULL) ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_sqlite_errmsg(void *db_obj) {
   if (!sqlite_ensure_loaded()) {
 #ifdef _WIN32
@@ -406,7 +399,6 @@ moonbit_bytes_t win32_sqlite_errmsg(void *db_obj) {
   return cstr_to_moonbit_bytes(g_sqlite.errmsg(d->db));
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_exec(void *db_obj, moonbit_bytes_t sql_cstr) {
   if (!sqlite_ensure_loaded()) {
     return WIN32_SQLITE_UNAVAILABLE;
@@ -422,7 +414,6 @@ int32_t win32_sqlite_exec(void *db_obj, moonbit_bytes_t sql_cstr) {
   return (int32_t)g_sqlite.exec(d->db, sql, NULL, NULL, NULL);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_changes(void *db_obj) {
   if (!sqlite_ensure_loaded() || db_obj == NULL) {
     return 0;
@@ -434,7 +425,6 @@ int32_t win32_sqlite_changes(void *db_obj) {
   return (int32_t)g_sqlite.changes(d->db);
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_sqlite_last_insert_rowid(void *db_obj) {
   if (!sqlite_ensure_loaded() || db_obj == NULL) {
     return 0;
@@ -446,7 +436,6 @@ int64_t win32_sqlite_last_insert_rowid(void *db_obj) {
   return (int64_t)g_sqlite.last_insert_rowid(d->db);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_prepare(
     void *db_obj,
     moonbit_bytes_t sql_bytes,
@@ -476,7 +465,6 @@ int32_t win32_sqlite_prepare(
   return (int32_t)rc;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_sqlite_stmt_wrap(uint64_t raw_stmt) {
   win32_sqlite_stmt_t *s = (win32_sqlite_stmt_t *)moonbit_make_external_object(
       win32_sqlite_stmt_finalize_gc, sizeof(win32_sqlite_stmt_t));
@@ -485,7 +473,6 @@ void *win32_sqlite_stmt_wrap(uint64_t raw_stmt) {
   return s;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_stmt_finalize(void *stmt_obj) {
   if (stmt_obj == NULL) {
     return WIN32_SQLITE_OK;
@@ -505,7 +492,6 @@ int32_t win32_sqlite_stmt_finalize(void *stmt_obj) {
   return (int32_t)g_sqlite.finalize(stmt);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_stmt_reset(void *stmt_obj) {
   if (!sqlite_ensure_loaded()) {
     return WIN32_SQLITE_UNAVAILABLE;
@@ -520,7 +506,6 @@ int32_t win32_sqlite_stmt_reset(void *stmt_obj) {
   return (int32_t)g_sqlite.reset(s->stmt);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_stmt_step(void *stmt_obj) {
   if (!sqlite_ensure_loaded()) {
     return WIN32_SQLITE_UNAVAILABLE;
@@ -535,7 +520,6 @@ int32_t win32_sqlite_stmt_step(void *stmt_obj) {
   return (int32_t)g_sqlite.step(s->stmt);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_bind_null(void *stmt_obj, int32_t index) {
   if (!sqlite_ensure_loaded()) {
     return WIN32_SQLITE_UNAVAILABLE;
@@ -550,7 +534,6 @@ int32_t win32_sqlite_bind_null(void *stmt_obj, int32_t index) {
   return (int32_t)g_sqlite.bind_null(s->stmt, (int)index);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_bind_int64(void *stmt_obj, int32_t index, int64_t value) {
   if (!sqlite_ensure_loaded()) {
     return WIN32_SQLITE_UNAVAILABLE;
@@ -565,7 +548,6 @@ int32_t win32_sqlite_bind_int64(void *stmt_obj, int32_t index, int64_t value) {
   return (int32_t)g_sqlite.bind_int64(s->stmt, (int)index, value);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_bind_double(void *stmt_obj, int32_t index, double value) {
   if (!sqlite_ensure_loaded()) {
     return WIN32_SQLITE_UNAVAILABLE;
@@ -580,7 +562,6 @@ int32_t win32_sqlite_bind_double(void *stmt_obj, int32_t index, double value) {
   return (int32_t)g_sqlite.bind_double(s->stmt, (int)index, value);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_bind_text(
     void *stmt_obj, int32_t index, moonbit_bytes_t text_bytes, int32_t len) {
   if (!sqlite_ensure_loaded()) {
@@ -598,7 +579,6 @@ int32_t win32_sqlite_bind_text(
       s->stmt, (int)index, ptr, (int)len, sqlite_transient_destructor());
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_bind_blob(
     void *stmt_obj, int32_t index, moonbit_bytes_t blob_bytes, int32_t len) {
   if (!sqlite_ensure_loaded()) {
@@ -616,7 +596,6 @@ int32_t win32_sqlite_bind_blob(
       s->stmt, (int)index, ptr, (int)len, sqlite_transient_destructor());
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_column_count(void *stmt_obj) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return 0;
@@ -628,7 +607,6 @@ int32_t win32_sqlite_column_count(void *stmt_obj) {
   return (int32_t)g_sqlite.column_count(s->stmt);
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_sqlite_column_name(void *stmt_obj, int32_t col) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return moonbit_make_bytes_raw(0);
@@ -640,7 +618,6 @@ moonbit_bytes_t win32_sqlite_column_name(void *stmt_obj, int32_t col) {
   return cstr_to_moonbit_bytes(g_sqlite.column_name(s->stmt, (int)col));
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_sqlite_column_type(void *stmt_obj, int32_t col) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return WIN32_SQLITE_NULL;
@@ -652,7 +629,6 @@ int32_t win32_sqlite_column_type(void *stmt_obj, int32_t col) {
   return (int32_t)g_sqlite.column_type(s->stmt, (int)col);
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_sqlite_column_int64(void *stmt_obj, int32_t col) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return 0;
@@ -664,7 +640,6 @@ int64_t win32_sqlite_column_int64(void *stmt_obj, int32_t col) {
   return (int64_t)g_sqlite.column_int64(s->stmt, (int)col);
 }
 
-MOONBIT_FFI_EXPORT
 double win32_sqlite_column_double(void *stmt_obj, int32_t col) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return 0.0;
@@ -676,7 +651,6 @@ double win32_sqlite_column_double(void *stmt_obj, int32_t col) {
   return g_sqlite.column_double(s->stmt, (int)col);
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_sqlite_column_text(void *stmt_obj, int32_t col) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return moonbit_make_bytes_raw(0);
@@ -695,7 +669,6 @@ moonbit_bytes_t win32_sqlite_column_text(void *stmt_obj, int32_t col) {
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_bytes_t win32_sqlite_column_blob(void *stmt_obj, int32_t col) {
   if (!sqlite_ensure_loaded() || stmt_obj == NULL) {
     return moonbit_make_bytes_raw(0);

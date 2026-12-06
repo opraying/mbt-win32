@@ -794,13 +794,13 @@ pub fn emit_lazy_c(
       "typedef \{cret} (__stdcall *\{sym}_fn)(\{decl_params});\n",
     )
     buf.write_string("static void *volatile \{sym}_slot;\n")
-    buf.write_string("MOONBIT_FFI_EXPORT int32_t \{sym}_ready(void) {\n")
+    buf.write_string("int32_t \{sym}_ready(void) {\n")
     buf.write_string("  void *p = \{sym}_slot;\n")
     buf.write_string(
       "  if (p == NULL) return win32_lazy_resolve(&\{sym}_slot, L\"\{m.dll}\", \"\{m.name}\") != NULL;\n",
     )
     buf.write_string("  return p != (void *)(uintptr_t)1;\n}\n")
-    buf.write_string("MOONBIT_FFI_EXPORT \{cret} \{sym}(\{def_params}) {\n")
+    buf.write_string("\{cret} \{sym}(\{def_params}) {\n")
     let call = "((\{sym}_fn)\{sym}_slot)(\{call_args})"
     if nogil_set.contains(m.name) {
       buf.write_string("  int32_t tok = win32_gil_release();\n")
@@ -907,7 +907,7 @@ pub fn emit_nogil_c(
     buf.write_string(
       "__declspec(dllimport) \{cret} __stdcall \{m.name}(\{decl_params});\n",
     )
-    buf.write_string("MOONBIT_FFI_EXPORT \{cret} \{sym}(\{def_params}) {\n")
+    buf.write_string("\{cret} \{sym}(\{def_params}) {\n")
     buf.write_string("  int32_t tok = win32_gil_release();\n")
     if cret == "void" {
       buf.write_string("  \{m.name}(\{call_args});\n")

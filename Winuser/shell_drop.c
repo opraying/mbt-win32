@@ -28,7 +28,7 @@ static HMODULE win32_shell32_mod(void) {
   return mod;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_accept_files(
+int32_t win32_winuser_drag_accept_files(
     uint64_t hwnd, int32_t accept) {
   static win32_drag_accept_files_fn fn = NULL;
   if (fn == NULL) {
@@ -45,7 +45,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_accept_files(
   return 1;
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_count(uint64_t hdrop) {
+uint32_t win32_winuser_drag_query_count(uint64_t hdrop) {
   static win32_drag_query_file_w_fn fn = NULL;
   if (fn == NULL) {
     HMODULE m = win32_shell32_mod();
@@ -60,7 +60,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_count(uint64_t hdrop) {
   return (uint32_t)fn((HANDLE)(uintptr_t)hdrop, 0xFFFFFFFFu, NULL, 0u);
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_len(
+uint32_t win32_winuser_drag_query_file_len(
     uint64_t hdrop, uint32_t index) {
   static win32_drag_query_file_w_fn fn = NULL;
   if (fn == NULL) {
@@ -76,7 +76,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_len(
   return (uint32_t)fn((HANDLE)(uintptr_t)hdrop, (UINT)index, NULL, 0u);
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_copy(
+uint32_t win32_winuser_drag_query_file_copy(
     uint64_t hdrop, uint32_t index, moonbit_bytes_t buf, uint32_t cch) {
   static win32_drag_query_file_w_fn fn = NULL;
   if (fn == NULL) {
@@ -93,7 +93,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_copy(
       (HANDLE)(uintptr_t)hdrop, (UINT)index, (LPWSTR)(void *)buf, (UINT)cch);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_query_point(
+int32_t win32_winuser_drag_query_point(
     uint64_t hdrop, moonbit_bytes_t out_xy) {
   static win32_drag_query_point_fn fn = NULL;
   POINT pt;
@@ -121,7 +121,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_query_point(
   return inside ? 1 : 0;
 }
 
-MOONBIT_FFI_EXPORT void win32_winuser_drag_finish(uint64_t hdrop) {
+void win32_winuser_drag_finish(uint64_t hdrop) {
   static win32_drag_finish_fn fn = NULL;
   if (fn == NULL) {
     HMODULE m = win32_shell32_mod();
@@ -134,26 +134,26 @@ MOONBIT_FFI_EXPORT void win32_winuser_drag_finish(uint64_t hdrop) {
   }
 }
 #else
-MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_accept_files(
+int32_t win32_winuser_drag_accept_files(
     uint64_t hwnd, int32_t accept) {
   (void)hwnd;
   (void)accept;
   return 0;
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_count(uint64_t hdrop) {
+uint32_t win32_winuser_drag_query_count(uint64_t hdrop) {
   (void)hdrop;
   return 0u;
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_len(
+uint32_t win32_winuser_drag_query_file_len(
     uint64_t hdrop, uint32_t index) {
   (void)hdrop;
   (void)index;
   return 0u;
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_copy(
+uint32_t win32_winuser_drag_query_file_copy(
     uint64_t hdrop, uint32_t index, moonbit_bytes_t buf, uint32_t cch) {
   (void)hdrop;
   (void)index;
@@ -162,7 +162,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_winuser_drag_query_file_copy(
   return 0u;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_query_point(
+int32_t win32_winuser_drag_query_point(
     uint64_t hdrop, moonbit_bytes_t out_xy) {
   (void)hdrop;
   if (out_xy != NULL) {
@@ -174,7 +174,7 @@ MOONBIT_FFI_EXPORT int32_t win32_winuser_drag_query_point(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT void win32_winuser_drag_finish(uint64_t hdrop) {
+void win32_winuser_drag_finish(uint64_t hdrop) {
   (void)hdrop;
 }
 #endif

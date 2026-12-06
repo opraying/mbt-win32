@@ -96,12 +96,10 @@ test "emit_nogil_c mirrors the extern ABI and preserves GetLastError" {
   )
   assert_true(
     c.contains(
-      "MOONBIT_FFI_EXPORT uint32_t win32_nogil_T_WaitForSingleObject(uint64_t a0, uint32_t a1) {",
+      "uint32_t win32_nogil_T_WaitForSingleObject(uint64_t a0, uint32_t a1) {",
     ),
   )
-  assert_true(
-    c.contains("MOONBIT_FFI_EXPORT void win32_nogil_T_Sleep(uint32_t a0) {"),
-  )
+  assert_true(c.contains("void win32_nogil_T_Sleep(uint32_t a0) {"))
   assert_true(c.contains("  Sleep(a0);\n"))
   // Release → call → save error → restore → SetLastError, in that order.
   let seq = [

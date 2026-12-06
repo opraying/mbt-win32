@@ -156,7 +156,7 @@ static int32_t d2d1_cmd_payload_len(uint8_t op) {
   }
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d2d1_batch_validate(
+int32_t win32_d2d1_batch_validate(
     moonbit_bytes_t buf, int32_t len) {
   if (len < 0) {
     return -2;
@@ -615,7 +615,7 @@ done:
   return hr < 0 ? -4 : executed;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d2d1_batch_execute(
+int32_t win32_d2d1_batch_execute(
     uint64_t target_raw, moonbit_bytes_t buf, int32_t len,
     uint64_t shared_brush_raw, moonbit_bytes_t out_hr_4b) {
   int32_t valid = win32_d2d1_batch_validate(buf, len);
@@ -841,7 +841,7 @@ static void WIN32_COM_CALL mock_rt_clear(void *self, const d2d_color_f_t *c) {
   rt->last_clear = *c;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d2d1_batch_self_test(
+int32_t win32_d2d1_batch_self_test(
     moonbit_bytes_t buf, int32_t len, moonbit_bytes_t out_stats_16b) {
   void *vtbl[50];
   memset(vtbl, 0, sizeof(vtbl));

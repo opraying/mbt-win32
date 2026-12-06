@@ -17,7 +17,6 @@
 int32_t win32_gil_release(void);
 void win32_gil_restore(int32_t token);
 
-MOONBIT_FFI_EXPORT
 void win32_synch_sleep(uint32_t ms) {
   int32_t tok = win32_gil_release();
   struct timespec ts;

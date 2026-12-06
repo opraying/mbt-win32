@@ -535,7 +535,6 @@ static void co_init_iface_vtbl(co_iface_t *iface) {
   iface->vtbl = iface->vtbl_storage;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_comobj_bind_dispatch(comobj_dispatch_fn fn) { g_comobj_dispatch = fn; }
 
 static comobj_root *co_alloc_root(int32_t n_ifaces, moonbit_string_t name, uint64_t slot) {
@@ -565,7 +564,6 @@ static comobj_root *co_alloc_root(int32_t n_ifaces, moonbit_string_t name, uint6
 }
 
 /* Single-interface convenience ctor (+1), now supporting up to 12 args + fp_masks. */
-MOONBIT_FFI_EXPORT
 uint64_t win32_comobj_new(moonbit_bytes_t iids16, int32_t n_iids, int32_t n_methods,
                           int32_t inspectable, moonbit_string_t name, uint64_t slot,
                           moonbit_bytes_t fp_masks_bytes) {
@@ -605,7 +603,6 @@ uint64_t win32_comobj_new(moonbit_bytes_t iids16, int32_t n_iids, int32_t n_meth
  * `iid_counts[k]` is # of IIDs for iface k; `iids16` is flat packed 16-byte IIDs.
  * `method_counts[k]` is # of methods; `inspectables[k]` is 0/1;
  * `fp_masks16` is flat packed uint16 fp_masks (sum(method_counts) * 2 bytes). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_comobj_new_multi(
     int32_t n_ifaces, moonbit_bytes_t iid_counts_bytes, moonbit_bytes_t iids16,
     moonbit_bytes_t method_counts_bytes, moonbit_bytes_t inspectables_bytes,
@@ -672,7 +669,6 @@ uint64_t win32_comobj_new_multi(
 }
 
 /* Return interface tear-off pointer `index` (borrowed; does NOT AddRef). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_comobj_iface_ptr(uint64_t raw, int32_t index) {
   co_iface_t *iface0 = (co_iface_t *)(uintptr_t)raw;
   if (iface0 == NULL || iface0->root == NULL) return 0;
@@ -683,7 +679,6 @@ uint64_t win32_comobj_iface_ptr(uint64_t raw, int32_t index) {
 
 /* Detach from MoonBit (ComObject::close): methods then fail with RO_E_CLOSED
  * and the GIL source is released. Idempotent. */
-MOONBIT_FFI_EXPORT
 void win32_comobj_detach(uint64_t raw) {
   co_iface_t *iface0 = (co_iface_t *)(uintptr_t)raw;
   if (iface0 != NULL && iface0->root != NULL && co_xchg(&iface0->root->detached, 1) == 0) {
@@ -693,7 +688,6 @@ void win32_comobj_detach(uint64_t raw) {
 
 /* ComObject::into_com: MoonBit gives up its handle; the closures stay
  * registered until the final Release, which unregisters them. */
-MOONBIT_FFI_EXPORT
 void win32_comobj_hand_over(uint64_t raw) {
   co_iface_t *iface0 = (co_iface_t *)(uintptr_t)raw;
   if (iface0 != NULL && iface0->root != NULL) {
@@ -701,11 +695,9 @@ void win32_comobj_hand_over(uint64_t raw) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_comobj_refs(uint64_t raw) {
   co_iface_t *iface0 = (co_iface_t *)(uintptr_t)raw;
   return (iface0 == NULL || iface0->root == NULL) ? 0 : (int32_t)co_load(&iface0->root->refs);
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_live_comobjs(void) { return (int64_t)co_load(&g_live_comobjs); }

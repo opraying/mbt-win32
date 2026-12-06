@@ -187,7 +187,6 @@ static void waker_release(winrt_waker *w) {
 
 /* New waker (+1) with a fresh pipe; *read_fd receives the read end (owned by
  * the caller). 0 on failure. */
-MOONBIT_FFI_EXPORT
 uint64_t win32_winrt_waker_new(moonbit_bytes_t read_fd_out8) {
   winrt_waker *w = (winrt_waker *)calloc(1, sizeof(winrt_waker));
   if (w == NULL) {
@@ -222,7 +221,6 @@ uint64_t win32_winrt_waker_new(moonbit_bytes_t read_fd_out8) {
 
 /* Descriptor bits as moonbitlang/core/async's `@types.Fd` (`HANDLE` pointer on
  * Windows; `int32_t` fd on POSIX `v0.10.22+`). Win32Async only. */
-MOONBIT_FFI_EXPORT
 #ifdef _WIN32
 void *win32_async_fd_from_bits(uint64_t bits) { return (void *)(uintptr_t)bits; }
 #else
@@ -230,11 +228,9 @@ int32_t win32_async_fd_from_bits(uint64_t bits) { return (int32_t)bits; }
 #endif
 
 /* Close a raw descriptor (a read end never handed to @raw_fd). */
-MOONBIT_FFI_EXPORT
 void win32_winrt_close_fd_bits(uint64_t fd) { close_fd_bits(fd); }
 
 /* Reader consumed the byte: allow the next signal to write. */
-MOONBIT_FFI_EXPORT
 void win32_winrt_waker_rearm(uint64_t raw) {
   winrt_waker *w = (winrt_waker *)(uintptr_t)raw;
   if (w != NULL) {
@@ -243,14 +239,12 @@ void win32_winrt_waker_rearm(uint64_t raw) {
 }
 
 /* Signal the waker directly (used by W6 dispatch_main wakeup). */
-MOONBIT_FFI_EXPORT
 void win32_winrt_waker_signal(uint64_t raw) {
   waker_signal((winrt_waker *)(uintptr_t)raw);
 }
 
 /* Close the write end (the reader sees EOF; later signals are dropped) and
  * drop the caller's reference. */
-MOONBIT_FFI_EXPORT
 void win32_winrt_waker_close(uint64_t raw) {
   winrt_waker *w = (winrt_waker *)(uintptr_t)raw;
   if (w == NULL) {
@@ -265,7 +259,6 @@ void win32_winrt_waker_close(uint64_t raw) {
   waker_release(w);
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_winrt_live_wakers(void) {
   return (int64_t)atomic_load(&g_live_wakers);
 }
@@ -341,7 +334,6 @@ static const void *const k_handler_vtbl[4] = {
 
 /* New handler (+1 reference) answering QueryInterface for iid16; 0 on
  * failure (GetLastError holds the reason on Windows). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_winrt_handler_new(moonbit_bytes_t iid16) {
   winrt_handler *h = (winrt_handler *)calloc(1, sizeof(winrt_handler));
   if (h == NULL) {
@@ -366,7 +358,6 @@ uint64_t win32_winrt_handler_new(moonbit_bytes_t iid16) {
 }
 
 /* Status recorded by Invoke, or -1 if not yet invoked. */
-MOONBIT_FFI_EXPORT
 int32_t win32_winrt_handler_status(uint64_t raw) {
   winrt_handler *h = (winrt_handler *)(uintptr_t)raw;
   if (h == NULL) {
@@ -377,7 +368,6 @@ int32_t win32_winrt_handler_status(uint64_t raw) {
 
 /* Wait (GIL released) for Invoke. Returns the AsyncStatus passed to Invoke,
  * -1 on timeout, -2 if the wait itself failed. */
-MOONBIT_FFI_EXPORT
 int32_t win32_winrt_handler_wait(uint64_t raw, uint32_t timeout_ms) {
   winrt_handler *h = (winrt_handler *)(uintptr_t)raw;
   if (h == NULL) {
@@ -403,7 +393,6 @@ int32_t win32_winrt_handler_wait(uint64_t raw, uint32_t timeout_ms) {
 
 /* Attach a waker (the handler takes a reference). Signals at once when the
  * completion already ran. Returns 0 if the handler already has one. */
-MOONBIT_FFI_EXPORT
 int32_t win32_winrt_handler_set_waker(uint64_t raw, uint64_t waker) {
   winrt_handler *h = (winrt_handler *)(uintptr_t)raw;
   winrt_waker *w = (winrt_waker *)(uintptr_t)waker;
@@ -428,7 +417,6 @@ int32_t win32_winrt_handler_set_waker(uint64_t raw, uint64_t waker) {
 }
 
 /* New progress handler (+1): Invoke(op, P) records P (integer, <= 8 bytes). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_winrt_progress_handler_new(moonbit_bytes_t iid16) {
   uint64_t raw = win32_winrt_handler_new(iid16);
   if (raw != 0) {
@@ -438,14 +426,12 @@ uint64_t win32_winrt_progress_handler_new(moonbit_bytes_t iid16) {
 }
 
 /* Progress reports seen so far (a counter; 0 = none yet). */
-MOONBIT_FFI_EXPORT
 int32_t win32_winrt_progress_seq(uint64_t raw) {
   winrt_handler *h = (winrt_handler *)(uintptr_t)raw;
   return h == NULL ? 0 : (int32_t)atomic_load(&h->progress_seq);
 }
 
 /* Latest progress value (raw 64-bit register contents). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_winrt_progress_value(uint64_t raw) {
   winrt_handler *h = (winrt_handler *)(uintptr_t)raw;
   if (h == NULL) {
@@ -458,12 +444,10 @@ uint64_t win32_winrt_progress_value(uint64_t raw) {
 #endif
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_winrt_live_handlers(void) {
   return (int64_t)atomic_load(&g_live_handlers);
 }
 /* Sleep with the GIL released (AsyncOperation::wait_poll). */
-MOONBIT_FFI_EXPORT
 void win32_winrt_sleep_gil_released(uint32_t ms) {
   int32_t tok = win32_gil_release();
 #ifdef _WIN32
@@ -675,7 +659,6 @@ static const void *const k_fake_info_vtbl[11] = {
 
 /* New fake operation (+1) in `status` (0 Started, 1 Completed, 3 Error;
  * | 0x100 for the IAsyncAction shape, | 0x200 for the WithProgress shape). */
-MOONBIT_FFI_EXPORT
 uint64_t win32_test_fake_async_new(int32_t status, int32_t error, uint64_t result) {
   int32_t is_action = (status & 0x100) != 0;
   int32_t with_progress = (status & 0x200) != 0;
@@ -765,7 +748,6 @@ static void *fake_done_thread(void *p) {
 static int32_t fake_complete_impl(uint64_t raw, int32_t status, int32_t error, uint64_t result,
                                   uint32_t delay_ms, uint32_t progress_count);
 
-MOONBIT_FFI_EXPORT
 int32_t win32_test_fake_async_complete(uint64_t raw, int32_t status, int32_t error,
                                        uint64_t result, uint32_t delay_ms) {
   return fake_complete_impl(raw, status, error, result, delay_ms, 0);
@@ -773,7 +755,6 @@ int32_t win32_test_fake_async_complete(uint64_t raw, int32_t status, int32_t err
 
 /* Like win32_test_fake_async_complete, first reporting progress 10, 20, ...
  * (`count` reports, `delay_ms` apart) on the completing thread. */
-MOONBIT_FFI_EXPORT
 int32_t win32_test_fake_async_progress_complete(uint64_t raw, uint32_t count, int32_t status,
                                                 int32_t error, uint64_t result,
                                                 uint32_t delay_ms) {
@@ -819,7 +800,6 @@ static int32_t fake_complete_impl(uint64_t raw, int32_t status, int32_t error, u
   return 1;
 }
 
-MOONBIT_FFI_EXPORT
 int64_t win32_test_fake_async_live(void) {
   return (int64_t)atomic_load(&g_live_fake_async);
 }

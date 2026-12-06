@@ -316,7 +316,6 @@ static void win32_bstr_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_bstr_from_raw(uint64_t raw) {
   win32_bstr_t *b = (win32_bstr_t *)moonbit_make_external_object(
       win32_bstr_finalize, sizeof(win32_bstr_t));
@@ -325,14 +324,12 @@ void *win32_bstr_from_raw(uint64_t raw) {
   return b;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_bstr_from_string(moonbit_string_t s) {
   int32_t len = s ? (int32_t)Moonbit_array_length(s) : 0;
   uint16_t *raw = win_sys_alloc_len((const uint16_t *)s, (uint32_t)len);
   return win32_bstr_from_raw((uint64_t)(uintptr_t)raw);
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_bstr_from_string_slice(
     moonbit_string_t s, int32_t offset, int32_t len) {
   int32_t total = s ? (int32_t)Moonbit_array_length(s) : 0;
@@ -346,7 +343,6 @@ void *win32_bstr_from_string_slice(
   return win32_bstr_from_raw((uint64_t)(uintptr_t)raw);
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_bstr_to_string(void *obj) {
   win32_bstr_t *b = (win32_bstr_t *)obj;
   if (!b || !b->raw) return moonbit_make_string_raw(0);
@@ -357,20 +353,17 @@ moonbit_string_t win32_bstr_to_string(void *obj) {
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_bstr_len(void *obj) {
   win32_bstr_t *b = (win32_bstr_t *)obj;
   if (!b || !b->raw) return 0;
   return (int32_t)win_sys_len(b->raw);
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_bstr_raw_ptr(void *obj) {
   win32_bstr_t *b = (win32_bstr_t *)obj;
   return b ? (uint64_t)(uintptr_t)b->raw : 0;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_bstr_into_raw(void *obj) {
   win32_bstr_t *b = (win32_bstr_t *)obj;
   if (!b || !b->raw) return 0;
@@ -380,10 +373,8 @@ uint64_t win32_bstr_into_raw(void *obj) {
   return raw;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_bstr_free(void *obj) { win32_bstr_finalize(obj); }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_live_bstrs(void) { return (int32_t)ole_load(&g_live_bstrs); }
 
 /* ----------------------------------------------------------------------------
@@ -412,7 +403,6 @@ static void win32_propvariant_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_variant_new(void) {
   win32_variant_t *v = (win32_variant_t *)moonbit_make_external_object(
       win32_variant_finalize, sizeof(win32_variant_t));
@@ -422,7 +412,6 @@ void *win32_variant_new(void) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_variant_clear(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (v && v->alive) {
@@ -430,16 +419,13 @@ void win32_variant_clear(void *obj) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void win32_variant_drop(void *obj) { win32_variant_finalize(obj); }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_variant_ptr(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   return v ? (uint64_t)(uintptr_t)v->data : 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_variant_get_vt(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return 0;
@@ -448,7 +434,6 @@ int32_t win32_variant_get_vt(void *obj) {
   return (int32_t)vt;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_variant_set_u64(void *obj, int32_t vt, uint64_t val) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return;
@@ -458,7 +443,6 @@ void win32_variant_set_u64(void *obj, int32_t vt, uint64_t val) {
   memcpy(v->data + 8, &val, 8);
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_variant_get_u64(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return 0;
@@ -467,7 +451,6 @@ uint64_t win32_variant_get_u64(void *obj) {
   return val;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_variant_set_bstr(void *obj, moonbit_string_t s) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return (int32_t)0x80004003u;
@@ -482,7 +465,6 @@ int32_t win32_variant_set_bstr(void *obj, moonbit_string_t s) {
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_variant_get_string(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return moonbit_make_string_raw(0);
@@ -510,10 +492,8 @@ moonbit_string_t win32_variant_get_string(void *obj) {
   return moonbit_make_string_raw(0);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_live_variants(void) { return (int32_t)ole_load(&g_live_variants); }
 
-MOONBIT_FFI_EXPORT
 void *win32_propvariant_new(void) {
   win32_variant_t *v = (win32_variant_t *)moonbit_make_external_object(
       win32_propvariant_finalize, sizeof(win32_variant_t));
@@ -523,7 +503,6 @@ void *win32_propvariant_new(void) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_propvariant_clear(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (v && v->alive) {
@@ -531,10 +510,8 @@ void win32_propvariant_clear(void *obj) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void win32_propvariant_drop(void *obj) { win32_propvariant_finalize(obj); }
 
-MOONBIT_FFI_EXPORT
 void win32_propvariant_set_u64(void *obj, int32_t vt, uint64_t val) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return;
@@ -544,7 +521,6 @@ void win32_propvariant_set_u64(void *obj, int32_t vt, uint64_t val) {
   memcpy(v->data + 8, &val, 8);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_propvariant_set_lpwstr(void *obj, moonbit_string_t s) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return (int32_t)0x80004003u;
@@ -561,7 +537,6 @@ int32_t win32_propvariant_set_lpwstr(void *obj, moonbit_string_t s) {
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_propvariant_set_bstr(void *obj, moonbit_string_t s) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (!v) return (int32_t)0x80004003u;
@@ -576,7 +551,6 @@ int32_t win32_propvariant_set_bstr(void *obj, moonbit_string_t s) {
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_live_propvariants(void) {
   return (int32_t)ole_load(&g_live_propvariants);
 }
@@ -598,7 +572,6 @@ static void win32_safearray_finalize(void *p) {
   }
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_safearray_from_raw(uint64_t raw) {
   win32_safearray_t *s = (win32_safearray_t *)moonbit_make_external_object(
       win32_safearray_finalize, sizeof(win32_safearray_t));
@@ -607,13 +580,11 @@ void *win32_safearray_from_raw(uint64_t raw) {
   return s;
 }
 
-MOONBIT_FFI_EXPORT
 void *win32_safearray_create_vector(int32_t vt, int32_t len) {
   void *psa = win_sa_create_vector((uint16_t)vt, 0, (uint32_t)(len < 0 ? 0 : len));
   return win32_safearray_from_raw((uint64_t)(uintptr_t)psa);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_safearray_len(void *obj) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return 0;
@@ -623,7 +594,6 @@ int32_t win32_safearray_len(void *obj) {
   return ub >= lb ? (ub - lb + 1) : 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_safearray_vartype(void *obj) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return 0;
@@ -632,13 +602,11 @@ int32_t win32_safearray_vartype(void *obj) {
   return (int32_t)vt;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_safearray_raw_ptr(void *obj) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   return s ? (uint64_t)(uintptr_t)s->psa : 0;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_safearray_into_raw(void *obj) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return 0;
@@ -648,10 +616,8 @@ uint64_t win32_safearray_into_raw(void *obj) {
   return raw;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_safearray_destroy(void *obj) { win32_safearray_finalize(obj); }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_safearray_set_i32(void *obj, int32_t idx, int32_t val) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return (int32_t)0x80004003u;
@@ -662,7 +628,6 @@ int32_t win32_safearray_set_i32(void *obj, int32_t idx, int32_t val) {
   return win_sa_unaccess(s->psa);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_safearray_get_i32(void *obj, int32_t idx) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return 0;
@@ -673,7 +638,6 @@ int32_t win32_safearray_get_i32(void *obj, int32_t idx) {
   return v;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_safearray_set_bstr(void *obj, int32_t idx, moonbit_string_t str) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return (int32_t)0x80004003u;
@@ -692,7 +656,6 @@ int32_t win32_safearray_set_bstr(void *obj, int32_t idx, moonbit_string_t str) {
   return win_sa_unaccess(s->psa);
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_safearray_get_bstr(void *obj, int32_t idx) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return moonbit_make_string_raw(0);
@@ -706,7 +669,6 @@ moonbit_string_t win32_safearray_get_bstr(void *obj, int32_t idx) {
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_live_safearrays(void) {
   return (int32_t)ole_load(&g_live_safearrays);
 }

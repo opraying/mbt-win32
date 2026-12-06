@@ -167,11 +167,11 @@ static int32_t d3d12_ensure_loaded(void) {
   return g_d3d12_ready;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_available(void) {
+int32_t win32_d3d12_available(void) {
   return d3d12_ensure_loaded();
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_create_device(
+int32_t win32_d3d12_create_device(
     uint64_t adapter_raw, int32_t min_feature_level, moonbit_bytes_t iid16,
     moonbit_bytes_t out_ptr8) {
   if (!d3d12_ensure_loaded()) {
@@ -191,7 +191,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_create_device(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_get_debug_interface(
+int32_t win32_d3d12_get_debug_interface(
     moonbit_bytes_t iid16, moonbit_bytes_t out_ptr8) {
   if (!d3d12_ensure_loaded()) {
     return D3D12_HR_E_NOTIMPL;
@@ -208,7 +208,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_get_debug_interface(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_serialize_root_signature(
+int32_t win32_d3d12_serialize_root_signature(
     moonbit_bytes_t desc_40b, int32_t version, moonbit_bytes_t out_blob8,
     moonbit_bytes_t out_err_blob8) {
   if (!d3d12_ensure_loaded()) {
@@ -269,7 +269,7 @@ typedef void(WIN32_D3D12_CALL *d3d12_clear_rtv_fn)(
 typedef void *(WIN32_D3D12_CALL *d3d12_blob_ptr_fn)(void *blob);
 typedef size_t(WIN32_D3D12_CALL *d3d12_blob_size_fn)(void *blob);
 
-MOONBIT_FFI_EXPORT uint32_t win32_d3d12_device_get_node_count(uint64_t dev_raw) {
+uint32_t win32_d3d12_device_get_node_count(uint64_t dev_raw) {
   if (dev_raw == 0) {
     return 0u;
   }
@@ -278,7 +278,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_d3d12_device_get_node_count(uint64_t dev_raw) 
   return ((d3d12_get_uint_0_fn)vtbl[7])(dev);
 }
 
-MOONBIT_FFI_EXPORT uint32_t win32_d3d12_device_get_desc_increment(
+uint32_t win32_d3d12_device_get_desc_increment(
     uint64_t dev_raw, int32_t heap_type) {
   if (dev_raw == 0) {
     return 0u;
@@ -288,7 +288,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_d3d12_device_get_desc_increment(
   return ((d3d12_get_uint_1_fn)vtbl[15])(dev, heap_type);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_device_get_adapter_luid(
+int32_t win32_d3d12_device_get_adapter_luid(
     uint64_t dev_raw, moonbit_bytes_t out_8b) {
   if (dev_raw == 0 || out_8b == NULL) {
     return D3D12_HR_E_POINTER;
@@ -302,7 +302,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_device_get_adapter_luid(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_device_create_committed_resource(
+int32_t win32_d3d12_device_create_committed_resource(
     uint64_t dev_raw, moonbit_bytes_t heap_props_20b, uint32_t heap_flags,
     moonbit_bytes_t res_desc_56b, uint32_t initial_state,
     uint64_t clear_value_ptr, moonbit_bytes_t iid16, moonbit_bytes_t out_ptr8) {
@@ -327,7 +327,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_device_create_committed_resource(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_debug_enable(uint64_t dbg_raw) {
+void win32_d3d12_debug_enable(uint64_t dbg_raw) {
   if (dbg_raw == 0) {
     return;
   }
@@ -336,7 +336,7 @@ MOONBIT_FFI_EXPORT void win32_d3d12_debug_enable(uint64_t dbg_raw) {
   ((d3d12_void_0_fn)vtbl[3])(dbg);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_command_queue_get_desc(
+int32_t win32_d3d12_command_queue_get_desc(
     uint64_t queue_raw, moonbit_bytes_t out_16b) {
   if (queue_raw == 0 || out_16b == NULL) {
     return D3D12_HR_E_POINTER;
@@ -350,7 +350,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_command_queue_get_desc(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_command_queue_execute(
+void win32_d3d12_command_queue_execute(
     uint64_t queue_raw, moonbit_bytes_t cmdlists_u64_buf, uint32_t count) {
   if (queue_raw == 0 || count == 0u || cmdlists_u64_buf == NULL) {
     return;
@@ -378,7 +378,7 @@ MOONBIT_FFI_EXPORT void win32_d3d12_command_queue_execute(
   }
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_cmdlist_get_type(uint64_t cmd_raw) {
+int32_t win32_d3d12_cmdlist_get_type(uint64_t cmd_raw) {
   if (cmd_raw == 0) {
     return 0;
   }
@@ -387,7 +387,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_cmdlist_get_type(uint64_t cmd_raw) {
   return ((d3d12_get_i32_0_fn)vtbl[8])(cmd);
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_cmdlist_copy_buffer_region(
+void win32_d3d12_cmdlist_copy_buffer_region(
     uint64_t cmd_raw, uint64_t dst_raw, uint64_t dst_off, uint64_t src_raw,
     uint64_t src_off, uint64_t num_bytes) {
   if (cmd_raw == 0) {
@@ -400,7 +400,7 @@ MOONBIT_FFI_EXPORT void win32_d3d12_cmdlist_copy_buffer_region(
       src_off, num_bytes);
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_cmdlist_resource_barrier_transition(
+void win32_d3d12_cmdlist_resource_barrier_transition(
     uint64_t cmd_raw, uint64_t res_raw, uint32_t subresource,
     uint32_t state_before, uint32_t state_after, uint32_t flags) {
   if (cmd_raw == 0 || res_raw == 0) {
@@ -419,7 +419,7 @@ MOONBIT_FFI_EXPORT void win32_d3d12_cmdlist_resource_barrier_transition(
   ((d3d12_resource_barrier_fn)vtbl[26])(cmd, 1u, &b);
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_cmdlist_clear_rtv(
+void win32_d3d12_cmdlist_clear_rtv(
     uint64_t cmd_raw, uint64_t rtv_cpu_ptr, float r, float g, float b, float a) {
   if (cmd_raw == 0) {
     return;
@@ -430,7 +430,7 @@ MOONBIT_FFI_EXPORT void win32_d3d12_cmdlist_clear_rtv(
   ((d3d12_clear_rtv_fn)vtbl[48])(cmd, (uintptr_t)rtv_cpu_ptr, rgba, 0u, NULL);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_descriptor_heap_get_desc(
+int32_t win32_d3d12_descriptor_heap_get_desc(
     uint64_t heap_raw, moonbit_bytes_t out_16b) {
   if (heap_raw == 0 || out_16b == NULL) {
     return D3D12_HR_E_POINTER;
@@ -444,7 +444,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_descriptor_heap_get_desc(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_d3d12_descriptor_heap_get_cpu_start(
+uint64_t win32_d3d12_descriptor_heap_get_cpu_start(
     uint64_t heap_raw) {
   if (heap_raw == 0) {
     return 0;
@@ -457,7 +457,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_d3d12_descriptor_heap_get_cpu_start(
   return (uint64_t)h.ptr;
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_d3d12_descriptor_heap_get_gpu_start(
+uint64_t win32_d3d12_descriptor_heap_get_gpu_start(
     uint64_t heap_raw) {
   if (heap_raw == 0) {
     return 0;
@@ -470,7 +470,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_d3d12_descriptor_heap_get_gpu_start(
   return h.ptr;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_resource_get_desc(
+int32_t win32_d3d12_resource_get_desc(
     uint64_t res_raw, moonbit_bytes_t out_56b) {
   if (res_raw == 0 || out_56b == NULL) {
     return D3D12_HR_E_POINTER;
@@ -484,7 +484,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_resource_get_desc(
   return 0;
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_d3d12_resource_get_gpu_va(uint64_t res_raw) {
+uint64_t win32_d3d12_resource_get_gpu_va(uint64_t res_raw) {
   if (res_raw == 0) {
     return 0;
   }
@@ -493,7 +493,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_d3d12_resource_get_gpu_va(uint64_t res_raw) {
   return ((d3d12_get_u64_0_fn)vtbl[11])(res);
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_d3d12_fence_get_completed_value(
+uint64_t win32_d3d12_fence_get_completed_value(
     uint64_t fence_raw) {
   if (fence_raw == 0) {
     return 0;
@@ -503,7 +503,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_d3d12_fence_get_completed_value(
   return ((d3d12_get_u64_0_fn)vtbl[8])(fence);
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_d3d12_blob_get_pointer(uint64_t blob_raw) {
+uint64_t win32_d3d12_blob_get_pointer(uint64_t blob_raw) {
   if (blob_raw == 0) {
     return 0;
   }
@@ -512,7 +512,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_d3d12_blob_get_pointer(uint64_t blob_raw) {
   return (uint64_t)(uintptr_t)((d3d12_blob_ptr_fn)vtbl[3])(blob);
 }
 
-MOONBIT_FFI_EXPORT uint64_t win32_d3d12_blob_get_size(uint64_t blob_raw) {
+uint64_t win32_d3d12_blob_get_size(uint64_t blob_raw) {
   if (blob_raw == 0) {
     return 0;
   }
@@ -521,7 +521,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_d3d12_blob_get_size(uint64_t blob_raw) {
   return (uint64_t)((d3d12_blob_size_fn)vtbl[4])(blob);
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_blob_copy_bytes(
+int32_t win32_d3d12_blob_copy_bytes(
     uint64_t blob_raw, moonbit_bytes_t out_buf, int32_t cap) {
   if (blob_raw == 0 || out_buf == NULL || cap < 0) {
     return D3D12_HR_E_INVALIDARG;
@@ -539,7 +539,7 @@ MOONBIT_FFI_EXPORT int32_t win32_d3d12_blob_copy_bytes(
   return (int32_t)sz;
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_memcpy_to_mapped(
+void win32_d3d12_memcpy_to_mapped(
     uint64_t mapped_ptr, moonbit_bytes_t src, int32_t len) {
   if (mapped_ptr == 0 || src == NULL || len <= 0) {
     return;
@@ -547,7 +547,7 @@ MOONBIT_FFI_EXPORT void win32_d3d12_memcpy_to_mapped(
   memcpy((void *)(uintptr_t)mapped_ptr, src, (size_t)len);
 }
 
-MOONBIT_FFI_EXPORT void win32_d3d12_memcpy_from_mapped(
+void win32_d3d12_memcpy_from_mapped(
     uint64_t mapped_ptr, moonbit_bytes_t dst, int32_t len) {
   if (mapped_ptr == 0 || dst == NULL || len <= 0) {
     return;
@@ -739,7 +739,7 @@ static size_t WIN32_D3D12_CALL mock12_blob_size(void *self) {
   return 4u;
 }
 
-MOONBIT_FFI_EXPORT int32_t win32_d3d12_mock_lifecycle_self_test(void) {
+int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   int32_t live = 0;
 
   void *dev_vtbl[44];

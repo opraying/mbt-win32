@@ -428,7 +428,6 @@ static pfn_CreateWebViewEnvInternal wv2_get_evergreen_fn(int *out_is_fixed) {
 }
 #endif
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_wv2_discover_runtime_folder(void) {
 #ifdef _WIN32
   WCHAR folder[MAX_PATH * 2];
@@ -441,7 +440,6 @@ moonbit_string_t win32_wv2_discover_runtime_folder(void) {
   return moonbit_make_string_raw(0);
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_is_available(void) {
 #ifdef _WIN32
   WCHAR folder[MAX_PATH * 2];
@@ -457,7 +455,6 @@ int32_t win32_wv2_is_available(void) {
   return 0;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_create_environment(
     moonbit_string_t browser_folder,
     moonbit_string_t user_data_folder,
@@ -544,7 +541,6 @@ static void *wv2_slot(uint64_t raw, int32_t slot) {
   return vtbl[slot];
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_env_create_controller(
     uint64_t env_raw, uint64_t parent_hwnd, uint64_t handler_raw) {
   if (env_raw == 0 || handler_raw == 0) {
@@ -562,7 +558,6 @@ int32_t win32_wv2_env_create_controller(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_controller_put_bounds(
     uint64_t ctl_raw, int32_t left, int32_t top, int32_t right, int32_t bottom) {
   if (ctl_raw == 0) {
@@ -582,7 +577,6 @@ int32_t win32_wv2_controller_put_bounds(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_controller_get_bounds(
     uint64_t ctl_raw, moonbit_bytes_t out_rect16) {
   if (ctl_raw == 0 || out_rect16 == NULL) {
@@ -600,7 +594,6 @@ int32_t win32_wv2_controller_get_bounds(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_controller_put_zoom_factor(uint64_t ctl_raw, double zoom) {
   if (ctl_raw == 0) {
     return WV2_HR_E_POINTER;
@@ -614,7 +607,6 @@ int32_t win32_wv2_controller_put_zoom_factor(uint64_t ctl_raw, double zoom) {
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_controller_get_zoom_factor(
     uint64_t ctl_raw, moonbit_bytes_t out_f64_8) {
   if (ctl_raw == 0 || out_f64_8 == NULL) {
@@ -631,7 +623,6 @@ int32_t win32_wv2_controller_get_zoom_factor(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_call0(uint64_t obj_raw, int32_t slot) {
   if (obj_raw == 0) {
     return WV2_HR_E_POINTER;
@@ -645,7 +636,6 @@ int32_t win32_wv2_com_call0(uint64_t obj_raw, int32_t slot) {
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_put_i32(uint64_t obj_raw, int32_t slot, int32_t val) {
   if (obj_raw == 0) {
     return WV2_HR_E_POINTER;
@@ -659,7 +649,6 @@ int32_t win32_wv2_com_put_i32(uint64_t obj_raw, int32_t slot, int32_t val) {
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_get_i32(
     uint64_t obj_raw, int32_t slot, moonbit_bytes_t out_i32_4) {
   if (obj_raw == 0 || out_i32_4 == NULL) {
@@ -676,7 +665,6 @@ int32_t win32_wv2_com_get_i32(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_get_u64(
     uint64_t obj_raw, int32_t slot, moonbit_bytes_t out_u64_8) {
   if (obj_raw == 0 || out_u64_8 == NULL) {
@@ -693,7 +681,6 @@ int32_t win32_wv2_com_get_u64(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_get_ptr(
     uint64_t obj_raw, int32_t slot, moonbit_bytes_t out_ptr8) {
   if (obj_raw == 0 || out_ptr8 == NULL) {
@@ -711,7 +698,6 @@ int32_t win32_wv2_com_get_ptr(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_call_wstr(
     uint64_t obj_raw, int32_t slot, moonbit_string_t s) {
   if (obj_raw == 0) {
@@ -734,7 +720,6 @@ int32_t win32_wv2_com_call_wstr(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_call_wstr_handler(
     uint64_t obj_raw, int32_t slot, moonbit_string_t s, uint64_t handler_raw) {
   if (obj_raw == 0) {
@@ -757,7 +742,6 @@ int32_t win32_wv2_com_call_wstr_handler(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 moonbit_string_t win32_wv2_com_get_wstr(
     uint64_t obj_raw, int32_t slot, moonbit_bytes_t out_hr4) {
   if (obj_raw == 0 || out_hr4 == NULL) {
@@ -782,7 +766,6 @@ moonbit_string_t win32_wv2_com_get_wstr(
   return out;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_add_event(
     uint64_t obj_raw, int32_t slot, uint64_t handler_raw, moonbit_bytes_t out_tok8) {
   if (obj_raw == 0 || handler_raw == 0 || out_tok8 == NULL) {
@@ -799,7 +782,6 @@ int32_t win32_wv2_com_add_event(
   return hr;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_com_remove_event(
     uint64_t obj_raw, int32_t slot, int64_t event_tok) {
   if (obj_raw == 0) {
@@ -1209,7 +1191,6 @@ static int32_t WIN32_WV2_CALL mock_env_browser_ver(void *self, uint16_t **out) {
   return WV2_HR_S_OK;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_wv2_mock_state_new(void) {
   wv2_mock_state_t *st = (wv2_mock_state_t *)calloc(1, sizeof(wv2_mock_state_t));
   st->zoom = 1.0;
@@ -1218,7 +1199,6 @@ uint64_t win32_wv2_mock_state_new(void) {
   return (uint64_t)(uintptr_t)st;
 }
 
-MOONBIT_FFI_EXPORT
 uint64_t win32_wv2_mock_env_new(uint64_t state_raw) {
   wv2_mock_state_t *st = (wv2_mock_state_t *)(uintptr_t)state_raw;
   wv2_mock_obj_t *env = mock_wv2_alloc(0, 8, st);
@@ -1227,19 +1207,16 @@ uint64_t win32_wv2_mock_env_new(uint64_t state_raw) {
   return (uint64_t)(uintptr_t)env;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_mock_state_live(uint64_t state_raw) {
   wv2_mock_state_t *st = (wv2_mock_state_t *)(uintptr_t)state_raw;
   return st ? st->live : -1;
 }
 
-MOONBIT_FFI_EXPORT
 int32_t win32_wv2_mock_state_closed(uint64_t state_raw) {
   wv2_mock_state_t *st = (wv2_mock_state_t *)(uintptr_t)state_raw;
   return st ? st->closed : -1;
 }
 
-MOONBIT_FFI_EXPORT
 void win32_wv2_mock_state_free(uint64_t state_raw) {
   wv2_mock_state_t *st = (wv2_mock_state_t *)(uintptr_t)state_raw;
   if (st == NULL) return;
