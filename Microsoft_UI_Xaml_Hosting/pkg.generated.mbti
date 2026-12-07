@@ -1,0 +1,137 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Microsoft_UI_Xaml_Hosting"
+
+import {
+  "opraying/win32/Microsoft_UI_Content",
+  "opraying/win32/Microsoft_UI_Dispatching",
+  "opraying/win32/Microsoft_UI_Xaml",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const DESKTOP_WINDOW_XAML_SOURCE_CLASS : String = "Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSource"
+
+pub const DESKTOP_WINDOW_XAML_SOURCE_SIG : String = "rc(Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSource;{553af92c-1381-51d6-bee0-f34beb042ea8})"
+
+pub const WINDOWS_XAML_MANAGER_CLASS : String = "Microsoft.UI.Xaml.Hosting.WindowsXamlManager"
+
+pub const WINDOWS_XAML_MANAGER_SIG : String = "rc(Microsoft.UI.Xaml.Hosting.WindowsXamlManager;{85a2e562-7e8f-5333-a104-a3e672a2ffee})"
+
+pub const WINRT_NAMESPACE : String = "Microsoft.UI.Xaml.Hosting"
+
+pub fn desktop_window_xaml_source_default_iid() -> @Win32Runtime.Guid
+
+pub fn desktop_window_xaml_source_new() -> IDesktopWindowXamlSource raise @Win32Runtime.Win32Failure
+
+pub fn init_xaml_islands() -> (@Win32Runtime.WinAppRuntimeDep, @Microsoft_UI_Dispatching.IDispatcherQueueController, IWindowsXamlManager) raise @Win32Runtime.Win32Failure
+
+pub fn windows_xaml_manager_default_iid() -> @Win32Runtime.Guid
+
+pub fn windows_xaml_manager_statics() -> IWindowsXamlManagerStatics raise @Win32Runtime.Win32Failure
+
+pub fn windows_xaml_manager_statics2() -> IWindowsXamlManagerStatics2 raise @Win32Runtime.Win32Failure
+
+pub fn windows_xaml_manager_statics2_available() -> Bool
+
+pub fn windows_xaml_manager_statics_available() -> Bool
+
+// Errors
+
+// Types and methods
+pub struct IDesktopWindowXamlSource(@Win32Runtime.ComPtr)
+pub fn IDesktopWindowXamlSource::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDesktopWindowXamlSource::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDesktopWindowXamlSource::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopWindowXamlSource::cast_as(Self) -> T?
+#deprecated
+pub fn IDesktopWindowXamlSource::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDesktopWindowXamlSource::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDesktopWindowXamlSource::content(Self) -> @Microsoft_UI_Xaml.IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopWindowXamlSource::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopWindowXamlSource::has_focus(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::iid() -> @Win32Runtime.Guid
+pub fn IDesktopWindowXamlSource::initialize(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::navigate_focus(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopWindowXamlSource::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::query_available() -> Bool
+pub fn IDesktopWindowXamlSource::release(Self) -> Unit
+pub fn IDesktopWindowXamlSource::set_content(Self, @Microsoft_UI_Xaml.IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::set_system_backdrop(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::site_bridge(Self) -> @Microsoft_UI_Content.IDesktopSiteBridge raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::system_backdrop(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IDesktopWindowXamlSource::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDesktopWindowXamlSource
+pub impl @Win32Runtime.ComInterface for IDesktopWindowXamlSource
+pub impl @Win32Runtime.IsComInterface for IDesktopWindowXamlSource
+
+pub struct IWindowsXamlManager(@Win32Runtime.ComPtr)
+pub fn IWindowsXamlManager::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IWindowsXamlManager::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IWindowsXamlManager::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IWindowsXamlManager::cast_as(Self) -> T?
+#deprecated
+pub fn IWindowsXamlManager::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindowsXamlManager::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindowsXamlManager::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowsXamlManager::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowsXamlManager::iid() -> @Win32Runtime.Guid
+pub fn IWindowsXamlManager::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowsXamlManager::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindowsXamlManager::query_available() -> Bool
+pub fn IWindowsXamlManager::release(Self) -> Unit
+pub fn IWindowsXamlManager::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IWindowsXamlManager
+pub impl @Win32Runtime.ComInterface for IWindowsXamlManager
+pub impl @Win32Runtime.IsComInterface for IWindowsXamlManager
+
+pub struct IWindowsXamlManagerStatics(@Win32Runtime.ComPtr)
+pub fn IWindowsXamlManagerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IWindowsXamlManagerStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IWindowsXamlManagerStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IWindowsXamlManagerStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IWindowsXamlManagerStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindowsXamlManagerStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindowsXamlManagerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowsXamlManagerStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowsXamlManagerStatics::iid() -> @Win32Runtime.Guid
+pub fn IWindowsXamlManagerStatics::initialize_for_current_thread(Self) -> IWindowsXamlManager raise @Win32Runtime.Win32Failure
+pub fn IWindowsXamlManagerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowsXamlManagerStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindowsXamlManagerStatics::query_available() -> Bool
+pub fn IWindowsXamlManagerStatics::release(Self) -> Unit
+pub fn IWindowsXamlManagerStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IWindowsXamlManagerStatics
+pub impl @Win32Runtime.ComInterface for IWindowsXamlManagerStatics
+pub impl @Win32Runtime.IsComInterface for IWindowsXamlManagerStatics
+
+pub struct IWindowsXamlManagerStatics2(@Win32Runtime.ComPtr)
+pub fn IWindowsXamlManagerStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IWindowsXamlManagerStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IWindowsXamlManagerStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IWindowsXamlManagerStatics2::cast_as(Self) -> T?
+#deprecated
+pub fn IWindowsXamlManagerStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindowsXamlManagerStatics2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindowsXamlManagerStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowsXamlManagerStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowsXamlManagerStatics2::get_for_current_thread(Self) -> IWindowsXamlManager raise @Win32Runtime.Win32Failure
+pub fn IWindowsXamlManagerStatics2::iid() -> @Win32Runtime.Guid
+pub fn IWindowsXamlManagerStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowsXamlManagerStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindowsXamlManagerStatics2::query_available() -> Bool
+pub fn IWindowsXamlManagerStatics2::release(Self) -> Unit
+pub fn IWindowsXamlManagerStatics2::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IWindowsXamlManagerStatics2
+pub impl @Win32Runtime.ComInterface for IWindowsXamlManagerStatics2
+pub impl @Win32Runtime.IsComInterface for IWindowsXamlManagerStatics2
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,1651 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Microsoft_UI_Xaml_Controls"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Microsoft_UI_Xaml",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const BACKGROUND_SIZING_INNER_BORDER_EDGE : Int32 = 0
+
+pub const BACKGROUND_SIZING_OUTER_BORDER_EDGE : Int32 = 1
+
+pub const BORDER_CLASS : String = "Microsoft.UI.Xaml.Controls.Border"
+
+pub const BORDER_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Border;{1ca13b47-ff5c-5abc-a411-a177df9482a9})"
+
+pub const BUTTON_CLASS : String = "Microsoft.UI.Xaml.Controls.Button"
+
+pub const BUTTON_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Button;{216c183d-d07a-5aa5-b8a4-0300a2683e87})"
+
+pub const CANDIDATE_WINDOW_ALIGNMENT_BOTTOM_EDGE : Int32 = 1
+
+pub const CANDIDATE_WINDOW_ALIGNMENT_DEFAULT : Int32 = 0
+
+pub const CANVAS_CLASS : String = "Microsoft.UI.Xaml.Controls.Canvas"
+
+pub const CANVAS_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Canvas;{457ba139-1146-51d2-807e-d9d65c927060})"
+
+pub const CHARACTER_CASING_LOWER : Int32 = 1
+
+pub const CHARACTER_CASING_NORMAL : Int32 = 0
+
+pub const CHARACTER_CASING_UPPER : Int32 = 2
+
+pub const CHECK_BOX_CLASS : String = "Microsoft.UI.Xaml.Controls.CheckBox"
+
+pub const CHECK_BOX_SIG : String = "rc(Microsoft.UI.Xaml.Controls.CheckBox;{c5830000-4c9d-5fdd-9346-674c71cd80c5})"
+
+pub const CONTENT_CONTROL_CLASS : String = "Microsoft.UI.Xaml.Controls.ContentControl"
+
+pub const CONTENT_CONTROL_SIG : String = "rc(Microsoft.UI.Xaml.Controls.ContentControl;{07e81761-11b2-52ae-8f8b-4d53d2b5900a})"
+
+pub const CONTROL_CLASS : String = "Microsoft.UI.Xaml.Controls.Control"
+
+pub const CONTROL_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Control;{857d6e8a-d45a-5c69-a99c-bf6a5c54fb38})"
+
+pub const GRID_CLASS : String = "Microsoft.UI.Xaml.Controls.Grid"
+
+pub const GRID_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Grid;{c4496219-9014-58a1-b4ad-c5044913a5bb})"
+
+pub const ORIENTATION_HORIZONTAL : Int32 = 1
+
+pub const ORIENTATION_VERTICAL : Int32 = 0
+
+pub const PANEL_CLASS : String = "Microsoft.UI.Xaml.Controls.Panel"
+
+pub const PANEL_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Panel;{27a1b418-56f3-525e-b883-cefed905eed3})"
+
+pub const PROGRESS_BAR_CLASS : String = "Microsoft.UI.Xaml.Controls.ProgressBar"
+
+pub const PROGRESS_BAR_SIG : String = "rc(Microsoft.UI.Xaml.Controls.ProgressBar;{87555c8c-0aaf-52c1-8390-0db17f40438e})"
+
+pub const RADIO_BUTTON_CLASS : String = "Microsoft.UI.Xaml.Controls.RadioButton"
+
+pub const RADIO_BUTTON_SIG : String = "rc(Microsoft.UI.Xaml.Controls.RadioButton;{38f30cee-e75a-5ba1-ae64-4474a3abeac7})"
+
+pub const REQUIRES_POINTER_NEVER : Int32 = 0
+
+pub const REQUIRES_POINTER_WHEN_ENGAGED : Int32 = 1
+
+pub const REQUIRES_POINTER_WHEN_FOCUSED : Int32 = 2
+
+pub const SCROLL_BAR_VISIBILITY_AUTO : Int32 = 1
+
+pub const SCROLL_BAR_VISIBILITY_DISABLED : Int32 = 0
+
+pub const SCROLL_BAR_VISIBILITY_HIDDEN : Int32 = 2
+
+pub const SCROLL_BAR_VISIBILITY_VISIBLE : Int32 = 3
+
+pub const SCROLL_MODE_AUTO : Int32 = 2
+
+pub const SCROLL_MODE_DISABLED : Int32 = 0
+
+pub const SCROLL_MODE_ENABLED : Int32 = 1
+
+pub const SCROLL_VIEWER_CLASS : String = "Microsoft.UI.Xaml.Controls.ScrollViewer"
+
+pub const SCROLL_VIEWER_SIG : String = "rc(Microsoft.UI.Xaml.Controls.ScrollViewer;{1dc28c2e-996c-5394-89c3-4dc656b4ad46})"
+
+pub const SLIDER_CLASS : String = "Microsoft.UI.Xaml.Controls.Slider"
+
+pub const SLIDER_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Slider;{f7418ecf-7c35-5216-8bf1-d82d47cce5df})"
+
+pub const SNAP_POINTS_TYPE_MANDATORY : Int32 = 2
+
+pub const SNAP_POINTS_TYPE_MANDATORY_SINGLE : Int32 = 4
+
+pub const SNAP_POINTS_TYPE_NONE : Int32 = 0
+
+pub const SNAP_POINTS_TYPE_OPTIONAL : Int32 = 1
+
+pub const SNAP_POINTS_TYPE_OPTIONAL_SINGLE : Int32 = 3
+
+pub const STACK_PANEL_CLASS : String = "Microsoft.UI.Xaml.Controls.StackPanel"
+
+pub const STACK_PANEL_SIG : String = "rc(Microsoft.UI.Xaml.Controls.StackPanel;{493ab00b-3a6a-5e4a-9452-407cd5197406})"
+
+pub const TEXT_BLOCK_CLASS : String = "Microsoft.UI.Xaml.Controls.TextBlock"
+
+pub const TEXT_BLOCK_SIG : String = "rc(Microsoft.UI.Xaml.Controls.TextBlock;{1ac8d84f-392c-5c7e-83f5-a53e3bf0abb0})"
+
+pub const TEXT_BOX_CLASS : String = "Microsoft.UI.Xaml.Controls.TextBox"
+
+pub const TEXT_BOX_SIG : String = "rc(Microsoft.UI.Xaml.Controls.TextBox;{873af7c2-ab89-5d76-8dbe-3d6325669df5})"
+
+pub const TOGGLE_SWITCH_CLASS : String = "Microsoft.UI.Xaml.Controls.ToggleSwitch"
+
+pub const TOGGLE_SWITCH_SIG : String = "rc(Microsoft.UI.Xaml.Controls.ToggleSwitch;{1b17eeb1-74bf-5a83-8161-a86f0fdcdf24})"
+
+pub const WINRT_NAMESPACE : String = "Microsoft.UI.Xaml.Controls"
+
+pub const XAML_CONTROLS_RESOURCES_CLASS : String = "Microsoft.UI.Xaml.Controls.XamlControlsResources"
+
+pub const XAML_CONTROLS_RESOURCES_SIG : String = "rc(Microsoft.UI.Xaml.Controls.XamlControlsResources;{918ca043-f42c-5805-861b-62d6d1d0c162})"
+
+pub const ZOOM_MODE_DISABLED : Int32 = 0
+
+pub const ZOOM_MODE_ENABLED : Int32 = 1
+
+pub fn border_default_iid() -> @Win32Runtime.Guid
+
+pub fn border_new() -> IBorder raise @Win32Runtime.Win32Failure
+
+pub fn border_statics() -> IBorderStatics raise @Win32Runtime.Win32Failure
+
+pub fn button_default_iid() -> @Win32Runtime.Guid
+
+pub fn button_statics() -> IButtonStatics raise @Win32Runtime.Win32Failure
+
+pub fn canvas_default_iid() -> @Win32Runtime.Guid
+
+pub fn canvas_statics() -> ICanvasStatics raise @Win32Runtime.Win32Failure
+
+pub fn check_box_default_iid() -> @Win32Runtime.Guid
+
+pub fn content_control_default_iid() -> @Win32Runtime.Guid
+
+pub fn content_control_statics() -> IContentControlStatics raise @Win32Runtime.Win32Failure
+
+pub fn control_default_iid() -> @Win32Runtime.Guid
+
+pub fn control_statics() -> IControlStatics raise @Win32Runtime.Win32Failure
+
+pub fn grid_default_iid() -> @Win32Runtime.Guid
+
+pub fn grid_statics() -> IGridStatics raise @Win32Runtime.Win32Failure
+
+pub fn panel_default_iid() -> @Win32Runtime.Guid
+
+pub fn panel_statics() -> IPanelStatics raise @Win32Runtime.Win32Failure
+
+pub fn progress_bar_default_iid() -> @Win32Runtime.Guid
+
+pub fn progress_bar_statics() -> IProgressBarStatics raise @Win32Runtime.Win32Failure
+
+pub fn radio_button_default_iid() -> @Win32Runtime.Guid
+
+pub fn radio_button_statics() -> IRadioButtonStatics raise @Win32Runtime.Win32Failure
+
+pub fn scroll_viewer_default_iid() -> @Win32Runtime.Guid
+
+pub fn scroll_viewer_new() -> IScrollViewer raise @Win32Runtime.Win32Failure
+
+pub fn scroll_viewer_statics() -> IScrollViewerStatics raise @Win32Runtime.Win32Failure
+
+pub fn slider_default_iid() -> @Win32Runtime.Guid
+
+pub fn slider_statics() -> ISliderStatics raise @Win32Runtime.Win32Failure
+
+pub fn stack_panel_default_iid() -> @Win32Runtime.Guid
+
+pub fn stack_panel_statics() -> IStackPanelStatics raise @Win32Runtime.Win32Failure
+
+pub fn text_block_default_iid() -> @Win32Runtime.Guid
+
+pub fn text_block_new() -> ITextBlock raise @Win32Runtime.Win32Failure
+
+pub fn text_block_statics() -> ITextBlockStatics raise @Win32Runtime.Win32Failure
+
+pub fn text_box_default_iid() -> @Win32Runtime.Guid
+
+pub fn text_box_statics() -> ITextBoxStatics raise @Win32Runtime.Win32Failure
+
+pub fn toggle_switch_default_iid() -> @Win32Runtime.Guid
+
+pub fn toggle_switch_new() -> IToggleSwitch raise @Win32Runtime.Win32Failure
+
+pub fn toggle_switch_statics() -> IToggleSwitchStatics raise @Win32Runtime.Win32Failure
+
+pub fn xaml_controls_resources_default_iid() -> @Win32Runtime.Guid
+
+pub fn xaml_controls_resources_new() -> IXamlControlsResources raise @Win32Runtime.Win32Failure
+
+pub fn xaml_controls_resources_statics() -> IXamlControlsResourcesStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum BackgroundSizing {
+  InnerBorderEdge
+  OuterBorderEdge
+  Unrecognized(Int32)
+}
+pub fn BackgroundSizing::equal(Self, Self) -> Bool
+pub fn BackgroundSizing::from_int(Int32) -> Self
+pub fn BackgroundSizing::hash(Self) -> Int32
+pub fn BackgroundSizing::hash_combine(Self, Hasher) -> Unit
+pub fn BackgroundSizing::name(Self) -> String
+pub fn BackgroundSizing::not_equal(Self, Self) -> Bool
+pub fn BackgroundSizing::output(Self, &Logger) -> Unit
+pub fn BackgroundSizing::to_int(Self) -> Int32
+pub fn BackgroundSizing::to_repr(Self) -> @debug.Repr
+pub fn BackgroundSizing::to_string(Self) -> String
+pub impl Show for BackgroundSizing
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum CandidateWindowAlignment {
+  Default
+  BottomEdge
+  Unrecognized(Int32)
+}
+pub fn CandidateWindowAlignment::equal(Self, Self) -> Bool
+pub fn CandidateWindowAlignment::from_int(Int32) -> Self
+pub fn CandidateWindowAlignment::hash(Self) -> Int32
+pub fn CandidateWindowAlignment::hash_combine(Self, Hasher) -> Unit
+pub fn CandidateWindowAlignment::name(Self) -> String
+pub fn CandidateWindowAlignment::not_equal(Self, Self) -> Bool
+pub fn CandidateWindowAlignment::output(Self, &Logger) -> Unit
+pub fn CandidateWindowAlignment::to_int(Self) -> Int32
+pub fn CandidateWindowAlignment::to_repr(Self) -> @debug.Repr
+pub fn CandidateWindowAlignment::to_string(Self) -> String
+pub impl Show for CandidateWindowAlignment
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum CharacterCasing {
+  Normal
+  Lower
+  Upper
+  Unrecognized(Int32)
+}
+pub fn CharacterCasing::equal(Self, Self) -> Bool
+pub fn CharacterCasing::from_int(Int32) -> Self
+pub fn CharacterCasing::hash(Self) -> Int32
+pub fn CharacterCasing::hash_combine(Self, Hasher) -> Unit
+pub fn CharacterCasing::name(Self) -> String
+pub fn CharacterCasing::not_equal(Self, Self) -> Bool
+pub fn CharacterCasing::output(Self, &Logger) -> Unit
+pub fn CharacterCasing::to_int(Self) -> Int32
+pub fn CharacterCasing::to_repr(Self) -> @debug.Repr
+pub fn CharacterCasing::to_string(Self) -> String
+pub impl Show for CharacterCasing
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct CornerRadius {
+  top_left : Double
+  top_right : Double
+  bottom_right : Double
+  bottom_left : Double
+}
+pub fn CornerRadius::equal(Self, Self) -> Bool
+pub fn CornerRadius::hash(Self) -> Int32
+pub fn CornerRadius::hash_combine(Self, Hasher) -> Unit
+pub fn CornerRadius::not_equal(Self, Self) -> Bool
+pub fn CornerRadius::to_repr(Self) -> @debug.Repr
+
+pub struct IBorder(@Win32Runtime.ComPtr)
+pub fn IBorder::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IBorder::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IBorder::background(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorder::background_sizing(Self) -> BackgroundSizing raise @Win32Runtime.Win32Failure
+pub fn IBorder::background_transition(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorder::border_brush(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorder::border_thickness(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IBorder::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IBorder::cast_as(Self) -> T?
+pub fn IBorder::child(Self) -> @Microsoft_UI_Xaml.IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IBorder::child_transitions(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IBorder::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IBorder::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IBorder::corner_radius(Self) -> CornerRadius raise @Win32Runtime.Win32Failure
+pub fn IBorder::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IBorder::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IBorder::iid() -> @Win32Runtime.Guid
+pub fn IBorder::padding(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IBorder::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IBorder::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IBorder::release(Self) -> Unit
+pub fn IBorder::set_background(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_background_sizing(Self, BackgroundSizing) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_background_transition(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_border_brush(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_border_thickness(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_child(Self, @Microsoft_UI_Xaml.IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_child_transitions(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_corner_radius(Self, CornerRadius) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::set_padding(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBorder::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IBorder
+pub impl @Win32Runtime.ComInterface for IBorder
+pub impl @Win32Runtime.IsComInterface for IBorder
+
+pub struct IBorderStatics(@Win32Runtime.ComPtr)
+pub fn IBorderStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IBorderStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IBorderStatics::background_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorderStatics::background_sizing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorderStatics::border_brush_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorderStatics::border_thickness_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IBorderStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IBorderStatics::cast_as(Self) -> T?
+pub fn IBorderStatics::child_transitions_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IBorderStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IBorderStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IBorderStatics::corner_radius_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorderStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IBorderStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IBorderStatics::iid() -> @Win32Runtime.Guid
+pub fn IBorderStatics::padding_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBorderStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IBorderStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IBorderStatics::release(Self) -> Unit
+pub fn IBorderStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IBorderStatics
+pub impl @Win32Runtime.ComInterface for IBorderStatics
+pub impl @Win32Runtime.IsComInterface for IBorderStatics
+
+pub struct IButton(@Win32Runtime.ComPtr)
+pub fn IButton::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IButton::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IButton::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IButton::cast_as(Self) -> T?
+#deprecated
+pub fn IButton::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IButton::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IButton::flyout(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButton::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IButton::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IButton::iid() -> @Win32Runtime.Guid
+pub fn IButton::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IButton::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IButton::release(Self) -> Unit
+pub fn IButton::set_flyout(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IButton::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IButton
+pub impl @Win32Runtime.ComInterface for IButton
+pub impl @Win32Runtime.IsComInterface for IButton
+
+pub struct IButtonStatics(@Win32Runtime.ComPtr)
+pub fn IButtonStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IButtonStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IButtonStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IButtonStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IButtonStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IButtonStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IButtonStatics::flyout_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IButtonStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IButtonStatics::iid() -> @Win32Runtime.Guid
+pub fn IButtonStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IButtonStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IButtonStatics::release(Self) -> Unit
+pub fn IButtonStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IButtonStatics
+pub impl @Win32Runtime.ComInterface for IButtonStatics
+pub impl @Win32Runtime.IsComInterface for IButtonStatics
+
+pub struct ICanvas(@Win32Runtime.ComPtr)
+pub fn ICanvas::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ICanvas::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ICanvas::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ICanvas::cast_as(Self) -> T?
+#deprecated
+pub fn ICanvas::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ICanvas::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ICanvas::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ICanvas::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ICanvas::iid() -> @Win32Runtime.Guid
+pub fn ICanvas::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ICanvas::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ICanvas::release(Self) -> Unit
+pub fn ICanvas::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for ICanvas
+pub impl @Win32Runtime.ComInterface for ICanvas
+pub impl @Win32Runtime.IsComInterface for ICanvas
+
+pub struct ICanvasStatics(@Win32Runtime.ComPtr)
+pub fn ICanvasStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ICanvasStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ICanvasStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ICanvasStatics::cast_as(Self) -> T?
+#deprecated
+pub fn ICanvasStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ICanvasStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ICanvasStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ICanvasStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ICanvasStatics::get_left(Self, @Microsoft_UI_Xaml.IUIElement) -> Double raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::get_top(Self, @Microsoft_UI_Xaml.IUIElement) -> Double raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::get_z_index(Self, @Microsoft_UI_Xaml.IUIElement) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::iid() -> @Win32Runtime.Guid
+pub fn ICanvasStatics::left_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ICanvasStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::release(Self) -> Unit
+pub fn ICanvasStatics::set_left(Self, @Microsoft_UI_Xaml.IUIElement, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::set_top(Self, @Microsoft_UI_Xaml.IUIElement, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::set_z_index(Self, @Microsoft_UI_Xaml.IUIElement, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn ICanvasStatics::top_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ICanvasStatics::z_index_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ICanvasStatics
+pub impl @Win32Runtime.ComInterface for ICanvasStatics
+pub impl @Win32Runtime.IsComInterface for ICanvasStatics
+
+pub struct ICheckBox(@Win32Runtime.ComPtr)
+pub fn ICheckBox::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ICheckBox::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ICheckBox::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ICheckBox::cast_as(Self) -> T?
+#deprecated
+pub fn ICheckBox::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ICheckBox::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ICheckBox::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ICheckBox::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ICheckBox::iid() -> @Win32Runtime.Guid
+pub fn ICheckBox::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ICheckBox::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ICheckBox::release(Self) -> Unit
+pub fn ICheckBox::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for ICheckBox
+pub impl @Win32Runtime.ComInterface for ICheckBox
+pub impl @Win32Runtime.IsComInterface for ICheckBox
+
+pub struct IContentControl(@Win32Runtime.ComPtr)
+pub fn IContentControl::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IContentControl::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IContentControl::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IContentControl::cast_as(Self) -> T?
+#deprecated
+pub fn IContentControl::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IContentControl::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IContentControl::content(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControl::content_template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControl::content_template_root(Self) -> @Microsoft_UI_Xaml.IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IContentControl::content_template_selector(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControl::content_transitions(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControl::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IContentControl::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IContentControl::iid() -> @Win32Runtime.Guid
+pub fn IContentControl::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IContentControl::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IContentControl::release(Self) -> Unit
+pub fn IContentControl::set_content(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IContentControl::set_content_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IContentControl::set_content_template_selector(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IContentControl::set_content_transitions(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IContentControl::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IContentControl
+pub impl @Win32Runtime.ComInterface for IContentControl
+pub impl @Win32Runtime.IsComInterface for IContentControl
+
+pub struct IContentControlStatics(@Win32Runtime.ComPtr)
+pub fn IContentControlStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IContentControlStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IContentControlStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IContentControlStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IContentControlStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IContentControlStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IContentControlStatics::content_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControlStatics::content_template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControlStatics::content_template_selector_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControlStatics::content_transitions_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IContentControlStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IContentControlStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IContentControlStatics::iid() -> @Win32Runtime.Guid
+pub fn IContentControlStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IContentControlStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IContentControlStatics::release(Self) -> Unit
+pub fn IContentControlStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IContentControlStatics
+pub impl @Win32Runtime.ComInterface for IContentControlStatics
+pub impl @Win32Runtime.IsComInterface for IContentControlStatics
+
+pub struct IControl(@Win32Runtime.ComPtr)
+pub fn IControl::apply_template(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControl::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IControl::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IControl::background(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControl::background_sizing(Self) -> BackgroundSizing raise @Win32Runtime.Win32Failure
+pub fn IControl::border_brush(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControl::border_thickness(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IControl::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IControl::cast_as(Self) -> T?
+pub fn IControl::character_spacing(Self) -> Int32 raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IControl::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IControl::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IControl::corner_radius(Self) -> CornerRadius raise @Win32Runtime.Win32Failure
+pub fn IControl::element_sound_mode(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IControl::font_family(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControl::font_size(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IControl::foreground(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControl::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IControl::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IControl::horizontal_content_alignment(Self) -> @Microsoft_UI_Xaml.HorizontalAlignment raise @Win32Runtime.Win32Failure
+pub fn IControl::iid() -> @Win32Runtime.Guid
+pub fn IControl::is_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControl::is_focus_engaged(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControl::is_focus_engagement_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControl::is_text_scale_factor_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControl::padding(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IControl::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IControl::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IControl::release(Self) -> Unit
+pub fn IControl::remove_focus_engagement(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::requires_pointer(Self) -> RequiresPointer raise @Win32Runtime.Win32Failure
+pub fn IControl::set_background(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_background_sizing(Self, BackgroundSizing) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_border_brush(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_border_thickness(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_character_spacing(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_corner_radius(Self, CornerRadius) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_element_sound_mode(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_font_family(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_font_size(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_foreground(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_horizontal_content_alignment(Self, @Microsoft_UI_Xaml.HorizontalAlignment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_is_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_is_focus_engaged(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_is_focus_engagement_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_is_text_scale_factor_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_padding(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_requires_pointer(Self, RequiresPointer) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_tab_navigation(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::set_vertical_content_alignment(Self, @Microsoft_UI_Xaml.VerticalAlignment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControl::tab_navigation(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IControl::tap(Self, (Self) -> Unit) -> Self
+pub fn IControl::template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControl::vertical_content_alignment(Self) -> @Microsoft_UI_Xaml.VerticalAlignment raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IControl
+pub impl @Win32Runtime.ComInterface for IControl
+pub impl @Win32Runtime.IsComInterface for IControl
+
+pub struct IControlStatics(@Win32Runtime.ComPtr)
+pub fn IControlStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IControlStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IControlStatics::background_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::background_sizing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::border_brush_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::border_thickness_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IControlStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IControlStatics::cast_as(Self) -> T?
+pub fn IControlStatics::character_spacing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IControlStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IControlStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IControlStatics::corner_radius_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::default_style_key_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::default_style_resource_uri_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::element_sound_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::font_family_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::font_size_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::font_stretch_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::font_style_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::font_weight_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::foreground_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IControlStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IControlStatics::get_is_template_focus_target(Self, @Microsoft_UI_Xaml.IFrameworkElement) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::get_is_template_key_tip_target(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::horizontal_content_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::iid() -> @Win32Runtime.Guid
+pub fn IControlStatics::is_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::is_focus_engaged_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::is_focus_engagement_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::is_template_focus_target_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::is_template_key_tip_target_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::is_text_scale_factor_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::padding_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IControlStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::release(Self) -> Unit
+pub fn IControlStatics::requires_pointer_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::set_is_template_focus_target(Self, @Microsoft_UI_Xaml.IFrameworkElement, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::set_is_template_key_tip_target(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::tab_navigation_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IControlStatics::template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IControlStatics::vertical_content_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IControlStatics
+pub impl @Win32Runtime.ComInterface for IControlStatics
+pub impl @Win32Runtime.IsComInterface for IControlStatics
+
+pub struct IGrid(@Win32Runtime.ComPtr)
+pub fn IGrid::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IGrid::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IGrid::background_sizing(Self) -> BackgroundSizing raise @Win32Runtime.Win32Failure
+pub fn IGrid::border_brush(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGrid::border_thickness(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IGrid::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IGrid::cast_as(Self) -> T?
+pub fn IGrid::column_definitions(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGrid::column_spacing(Self) -> Double raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IGrid::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IGrid::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IGrid::corner_radius(Self) -> CornerRadius raise @Win32Runtime.Win32Failure
+pub fn IGrid::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IGrid::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IGrid::iid() -> @Win32Runtime.Guid
+pub fn IGrid::padding(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IGrid::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IGrid::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IGrid::release(Self) -> Unit
+pub fn IGrid::row_definitions(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGrid::row_spacing(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_background_sizing(Self, BackgroundSizing) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_border_brush(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_border_thickness(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_column_spacing(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_corner_radius(Self, CornerRadius) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_padding(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::set_row_spacing(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGrid::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IGrid
+pub impl @Win32Runtime.ComInterface for IGrid
+pub impl @Win32Runtime.IsComInterface for IGrid
+
+pub struct IGridStatics(@Win32Runtime.ComPtr)
+pub fn IGridStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IGridStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IGridStatics::background_sizing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::border_brush_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::border_thickness_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IGridStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IGridStatics::cast_as(Self) -> T?
+pub fn IGridStatics::column_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::column_spacing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::column_span_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IGridStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IGridStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IGridStatics::corner_radius_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IGridStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IGridStatics::get_column(Self, @Microsoft_UI_Xaml.IFrameworkElement) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::get_column_span(Self, @Microsoft_UI_Xaml.IFrameworkElement) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::get_row(Self, @Microsoft_UI_Xaml.IFrameworkElement) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::get_row_span(Self, @Microsoft_UI_Xaml.IFrameworkElement) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::iid() -> @Win32Runtime.Guid
+pub fn IGridStatics::padding_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IGridStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::release(Self) -> Unit
+pub fn IGridStatics::row_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::row_spacing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::row_span_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::set_column(Self, @Microsoft_UI_Xaml.IFrameworkElement, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::set_column_span(Self, @Microsoft_UI_Xaml.IFrameworkElement, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::set_row(Self, @Microsoft_UI_Xaml.IFrameworkElement, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::set_row_span(Self, @Microsoft_UI_Xaml.IFrameworkElement, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IGridStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IGridStatics
+pub impl @Win32Runtime.ComInterface for IGridStatics
+pub impl @Win32Runtime.IsComInterface for IGridStatics
+
+pub struct IPanel(@Win32Runtime.ComPtr)
+pub fn IPanel::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IPanel::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IPanel::background(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IPanel::background_transition(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IPanel::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IPanel::cast_as(Self) -> T?
+pub fn IPanel::children(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IPanel::children_transitions(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IPanel::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IPanel::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IPanel::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IPanel::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IPanel::iid() -> @Win32Runtime.Guid
+pub fn IPanel::is_items_host(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IPanel::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IPanel::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IPanel::release(Self) -> Unit
+pub fn IPanel::set_background(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPanel::set_background_transition(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPanel::set_children_transitions(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IPanel::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IPanel
+pub impl @Win32Runtime.ComInterface for IPanel
+pub impl @Win32Runtime.IsComInterface for IPanel
+
+pub struct IPanelStatics(@Win32Runtime.ComPtr)
+pub fn IPanelStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IPanelStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IPanelStatics::background_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IPanelStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IPanelStatics::cast_as(Self) -> T?
+pub fn IPanelStatics::children_transitions_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IPanelStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IPanelStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IPanelStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IPanelStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IPanelStatics::iid() -> @Win32Runtime.Guid
+pub fn IPanelStatics::is_items_host_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IPanelStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IPanelStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IPanelStatics::release(Self) -> Unit
+pub fn IPanelStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IPanelStatics
+pub impl @Win32Runtime.ComInterface for IPanelStatics
+pub impl @Win32Runtime.IsComInterface for IPanelStatics
+
+pub struct IProgressBar(@Win32Runtime.ComPtr)
+pub fn IProgressBar::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IProgressBar::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IProgressBar::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IProgressBar::cast_as(Self) -> T?
+#deprecated
+pub fn IProgressBar::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IProgressBar::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IProgressBar::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IProgressBar::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IProgressBar::iid() -> @Win32Runtime.Guid
+pub fn IProgressBar::is_indeterminate(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IProgressBar::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::release(Self) -> Unit
+pub fn IProgressBar::set_is_indeterminate(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::set_show_error(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::set_show_paused(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::show_error(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::show_paused(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IProgressBar::tap(Self, (Self) -> Unit) -> Self
+pub fn IProgressBar::template_settings(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IProgressBar
+pub impl @Win32Runtime.ComInterface for IProgressBar
+pub impl @Win32Runtime.IsComInterface for IProgressBar
+
+pub struct IProgressBarStatics(@Win32Runtime.ComPtr)
+pub fn IProgressBarStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IProgressBarStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IProgressBarStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IProgressBarStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IProgressBarStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IProgressBarStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IProgressBarStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IProgressBarStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IProgressBarStatics::iid() -> @Win32Runtime.Guid
+pub fn IProgressBarStatics::is_indeterminate_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IProgressBarStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IProgressBarStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IProgressBarStatics::release(Self) -> Unit
+pub fn IProgressBarStatics::show_error_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IProgressBarStatics::show_paused_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IProgressBarStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IProgressBarStatics
+pub impl @Win32Runtime.ComInterface for IProgressBarStatics
+pub impl @Win32Runtime.IsComInterface for IProgressBarStatics
+
+pub struct IRadioButton(@Win32Runtime.ComPtr)
+pub fn IRadioButton::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IRadioButton::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IRadioButton::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IRadioButton::cast_as(Self) -> T?
+#deprecated
+pub fn IRadioButton::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRadioButton::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRadioButton::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IRadioButton::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRadioButton::group_name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IRadioButton::iid() -> @Win32Runtime.Guid
+pub fn IRadioButton::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRadioButton::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IRadioButton::release(Self) -> Unit
+pub fn IRadioButton::set_group_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRadioButton::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IRadioButton
+pub impl @Win32Runtime.ComInterface for IRadioButton
+pub impl @Win32Runtime.IsComInterface for IRadioButton
+
+pub struct IRadioButtonStatics(@Win32Runtime.ComPtr)
+pub fn IRadioButtonStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IRadioButtonStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IRadioButtonStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IRadioButtonStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IRadioButtonStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRadioButtonStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRadioButtonStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IRadioButtonStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRadioButtonStatics::group_name_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IRadioButtonStatics::iid() -> @Win32Runtime.Guid
+pub fn IRadioButtonStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRadioButtonStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IRadioButtonStatics::release(Self) -> Unit
+pub fn IRadioButtonStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IRadioButtonStatics
+pub impl @Win32Runtime.ComInterface for IRadioButtonStatics
+pub impl @Win32Runtime.IsComInterface for IRadioButtonStatics
+
+pub struct IScrollViewer(@Win32Runtime.ComPtr)
+pub fn IScrollViewer::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IScrollViewer::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IScrollViewer::bring_into_view_on_focus_change(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::can_content_render_outside_bounds(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IScrollViewer::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IScrollViewer::cast_as(Self) -> T?
+pub fn IScrollViewer::change_view(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr, disable_animation? : Bool) -> Bool raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IScrollViewer::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IScrollViewer::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IScrollViewer::computed_horizontal_scroll_bar_visibility(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::computed_vertical_scroll_bar_visibility(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::extent_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::extent_width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IScrollViewer::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IScrollViewer::horizontal_anchor_ratio(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::horizontal_offset(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::horizontal_scroll_bar_visibility(Self) -> ScrollBarVisibility raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::horizontal_scroll_mode(Self) -> ScrollMode raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::horizontal_snap_points_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::horizontal_snap_points_type(Self) -> SnapPointsType raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::iid() -> @Win32Runtime.Guid
+pub fn IScrollViewer::invalidate_scroll_info(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_deferred_scrolling_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_horizontal_rail_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_horizontal_scroll_chaining_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_scroll_inertia_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_vertical_rail_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_vertical_scroll_chaining_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_zoom_chaining_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::is_zoom_inertia_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::left_header(Self) -> @Microsoft_UI_Xaml.IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::max_zoom_factor(Self) -> Float raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::min_zoom_factor(Self) -> Float raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IScrollViewer::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::reduce_viewport_for_core_input_view_occlusions(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::release(Self) -> Unit
+pub fn IScrollViewer::scroll_to_horizontal_offset(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::scroll_to_vertical_offset(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::scrollable_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::scrollable_width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_bring_into_view_on_focus_change(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_can_content_render_outside_bounds(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_horizontal_anchor_ratio(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_horizontal_scroll_bar_visibility(Self, ScrollBarVisibility) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_horizontal_scroll_mode(Self, ScrollMode) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_horizontal_snap_points_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_horizontal_snap_points_type(Self, SnapPointsType) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_deferred_scrolling_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_horizontal_rail_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_horizontal_scroll_chaining_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_scroll_inertia_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_vertical_rail_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_vertical_scroll_chaining_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_zoom_chaining_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_is_zoom_inertia_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_left_header(Self, @Microsoft_UI_Xaml.IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_max_zoom_factor(Self, Float) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_min_zoom_factor(Self, Float) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_reduce_viewport_for_core_input_view_occlusions(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_top_header(Self, @Microsoft_UI_Xaml.IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_top_left_header(Self, @Microsoft_UI_Xaml.IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_vertical_anchor_ratio(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_vertical_scroll_bar_visibility(Self, ScrollBarVisibility) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_vertical_scroll_mode(Self, ScrollMode) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_vertical_snap_points_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_vertical_snap_points_type(Self, SnapPointsType) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_zoom_mode(Self, ZoomMode) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::set_zoom_snap_points_type(Self, SnapPointsType) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::tap(Self, (Self) -> Unit) -> Self
+pub fn IScrollViewer::top_header(Self) -> @Microsoft_UI_Xaml.IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::top_left_header(Self) -> @Microsoft_UI_Xaml.IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::vertical_anchor_ratio(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::vertical_offset(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::vertical_scroll_bar_visibility(Self) -> ScrollBarVisibility raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::vertical_scroll_mode(Self) -> ScrollMode raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::vertical_snap_points_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::vertical_snap_points_type(Self) -> SnapPointsType raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::viewport_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::viewport_width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::zoom_factor(Self) -> Float raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::zoom_mode(Self) -> ZoomMode raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::zoom_snap_points(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::zoom_snap_points_type(Self) -> SnapPointsType raise @Win32Runtime.Win32Failure
+pub fn IScrollViewer::zoom_to_factor(Self, Float) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IScrollViewer
+pub impl @Win32Runtime.ComInterface for IScrollViewer
+pub impl @Win32Runtime.IsComInterface for IScrollViewer
+
+pub struct IScrollViewerStatics(@Win32Runtime.ComPtr)
+pub fn IScrollViewerStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IScrollViewerStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IScrollViewerStatics::bring_into_view_on_focus_change_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::can_content_render_outside_bounds_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IScrollViewerStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IScrollViewerStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IScrollViewerStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IScrollViewerStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IScrollViewerStatics::computed_horizontal_scroll_bar_visibility_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::computed_vertical_scroll_bar_visibility_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::extent_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::extent_width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IScrollViewerStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IScrollViewerStatics::get_bring_into_view_on_focus_change(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_can_content_render_outside_bounds(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_horizontal_scroll_bar_visibility(Self, @Win32Runtime.ComPtr) -> ScrollBarVisibility raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_horizontal_scroll_mode(Self, @Win32Runtime.ComPtr) -> ScrollMode raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_deferred_scrolling_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_horizontal_rail_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_horizontal_scroll_chaining_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_scroll_inertia_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_vertical_rail_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_vertical_scroll_chaining_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_zoom_chaining_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_is_zoom_inertia_enabled(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_vertical_scroll_bar_visibility(Self, @Win32Runtime.ComPtr) -> ScrollBarVisibility raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_vertical_scroll_mode(Self, @Win32Runtime.ComPtr) -> ScrollMode raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::get_zoom_mode(Self, @Win32Runtime.ComPtr) -> ZoomMode raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::horizontal_anchor_ratio_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::horizontal_offset_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::horizontal_scroll_bar_visibility_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::horizontal_scroll_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::horizontal_snap_points_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::horizontal_snap_points_type_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::iid() -> @Win32Runtime.Guid
+pub fn IScrollViewerStatics::is_deferred_scrolling_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_horizontal_rail_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_horizontal_scroll_chaining_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_scroll_inertia_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_vertical_rail_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_vertical_scroll_chaining_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_zoom_chaining_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::is_zoom_inertia_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::left_header_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::max_zoom_factor_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::min_zoom_factor_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IScrollViewerStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::reduce_viewport_for_core_input_view_occlusions_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::release(Self) -> Unit
+pub fn IScrollViewerStatics::scrollable_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::scrollable_width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_bring_into_view_on_focus_change(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_can_content_render_outside_bounds(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_horizontal_scroll_bar_visibility(Self, @Win32Runtime.ComPtr, ScrollBarVisibility) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_horizontal_scroll_mode(Self, @Win32Runtime.ComPtr, ScrollMode) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_deferred_scrolling_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_horizontal_rail_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_horizontal_scroll_chaining_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_scroll_inertia_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_vertical_rail_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_vertical_scroll_chaining_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_zoom_chaining_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_is_zoom_inertia_enabled(Self, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_vertical_scroll_bar_visibility(Self, @Win32Runtime.ComPtr, ScrollBarVisibility) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_vertical_scroll_mode(Self, @Win32Runtime.ComPtr, ScrollMode) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::set_zoom_mode(Self, @Win32Runtime.ComPtr, ZoomMode) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IScrollViewerStatics::top_header_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::top_left_header_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::vertical_anchor_ratio_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::vertical_offset_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::vertical_scroll_bar_visibility_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::vertical_scroll_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::vertical_snap_points_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::vertical_snap_points_type_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::viewport_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::viewport_width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::zoom_factor_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::zoom_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::zoom_snap_points_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IScrollViewerStatics::zoom_snap_points_type_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IScrollViewerStatics
+pub impl @Win32Runtime.ComInterface for IScrollViewerStatics
+pub impl @Win32Runtime.IsComInterface for IScrollViewerStatics
+
+pub struct ISlider(@Win32Runtime.ComPtr)
+pub fn ISlider::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ISlider::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ISlider::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ISlider::cast_as(Self) -> T?
+#deprecated
+pub fn ISlider::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISlider::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISlider::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ISlider::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISlider::header(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISlider::header_template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISlider::iid() -> @Win32Runtime.Guid
+pub fn ISlider::intermediate_value(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn ISlider::is_direction_reversed(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ISlider::is_thumb_tool_tip_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ISlider::orientation(Self) -> Orientation raise @Win32Runtime.Win32Failure
+pub fn ISlider::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISlider::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ISlider::release(Self) -> Unit
+pub fn ISlider::set_header(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_header_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_intermediate_value(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_is_direction_reversed(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_is_thumb_tool_tip_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_orientation(Self, Orientation) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_snaps_to(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_step_frequency(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_thumb_tool_tip_value_converter(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_tick_frequency(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::set_tick_placement(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ISlider::snaps_to(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ISlider::step_frequency(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn ISlider::tap(Self, (Self) -> Unit) -> Self
+pub fn ISlider::thumb_tool_tip_value_converter(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISlider::tick_frequency(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn ISlider::tick_placement(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ISlider
+pub impl @Win32Runtime.ComInterface for ISlider
+pub impl @Win32Runtime.IsComInterface for ISlider
+
+pub struct ISliderStatics(@Win32Runtime.ComPtr)
+pub fn ISliderStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ISliderStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ISliderStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ISliderStatics::cast_as(Self) -> T?
+#deprecated
+pub fn ISliderStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISliderStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISliderStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ISliderStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISliderStatics::header_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::header_template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::iid() -> @Win32Runtime.Guid
+pub fn ISliderStatics::intermediate_value_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::is_direction_reversed_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::is_thumb_tool_tip_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::orientation_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISliderStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::release(Self) -> Unit
+pub fn ISliderStatics::snaps_to_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::step_frequency_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn ISliderStatics::thumb_tool_tip_value_converter_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::tick_frequency_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ISliderStatics::tick_placement_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ISliderStatics
+pub impl @Win32Runtime.ComInterface for ISliderStatics
+pub impl @Win32Runtime.IsComInterface for ISliderStatics
+
+pub struct IStackPanel(@Win32Runtime.ComPtr)
+pub fn IStackPanel::are_scroll_snap_points_regular(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStackPanel::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IStackPanel::background_sizing(Self) -> BackgroundSizing raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::border_brush(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::border_thickness(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IStackPanel::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStackPanel::cast_as(Self) -> T?
+#deprecated
+pub fn IStackPanel::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IStackPanel::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IStackPanel::corner_radius(Self) -> CornerRadius raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStackPanel::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IStackPanel::iid() -> @Win32Runtime.Guid
+pub fn IStackPanel::orientation(Self) -> Orientation raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::padding(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStackPanel::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::release(Self) -> Unit
+pub fn IStackPanel::set_are_scroll_snap_points_regular(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_background_sizing(Self, BackgroundSizing) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_border_brush(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_border_thickness(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_corner_radius(Self, CornerRadius) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_orientation(Self, Orientation) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_padding(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::set_spacing(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::spacing(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IStackPanel::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IStackPanel
+pub impl @Win32Runtime.ComInterface for IStackPanel
+pub impl @Win32Runtime.IsComInterface for IStackPanel
+
+pub struct IStackPanelStatics(@Win32Runtime.ComPtr)
+pub fn IStackPanelStatics::are_scroll_snap_points_regular_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IStackPanelStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IStackPanelStatics::background_sizing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::border_brush_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::border_thickness_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IStackPanelStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IStackPanelStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IStackPanelStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IStackPanelStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IStackPanelStatics::corner_radius_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IStackPanelStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IStackPanelStatics::iid() -> @Win32Runtime.Guid
+pub fn IStackPanelStatics::orientation_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::padding_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IStackPanelStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::release(Self) -> Unit
+pub fn IStackPanelStatics::spacing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IStackPanelStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IStackPanelStatics
+pub impl @Win32Runtime.ComInterface for IStackPanelStatics
+pub impl @Win32Runtime.IsComInterface for IStackPanelStatics
+
+pub struct ITextBlock(@Win32Runtime.ComPtr)
+pub fn ITextBlock::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBlock::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBlock::baseline_offset(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] ITextBlock::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ITextBlock::cast_as(Self) -> T?
+pub fn ITextBlock::character_spacing(Self) -> Int32 raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ITextBlock::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ITextBlock::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ITextBlock::content_end(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::content_start(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::copy_selection_to_clipboard(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::font_family(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::font_size(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::foreground(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBlock::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBlock::horizontal_text_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::iid() -> @Win32Runtime.Guid
+pub fn ITextBlock::inlines(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::is_color_font_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::is_text_scale_factor_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::is_text_selection_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::is_text_trimmed(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::line_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::line_stacking_strategy(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::max_lines(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::optical_margin_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::padding(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ITextBlock::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::release(Self) -> Unit
+pub fn ITextBlock::select(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::select_all(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::selected_text(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::selection_end(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::selection_flyout(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::selection_highlight_color(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::selection_start(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_character_spacing(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_font_family(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_font_size(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_foreground(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_horizontal_text_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_is_color_font_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_is_text_scale_factor_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_is_text_selection_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_line_height(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_line_stacking_strategy(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_max_lines(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_optical_margin_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_padding(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_selection_flyout(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_selection_highlight_color(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_text_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_text_line_bounds(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_text_reading_order(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_text_trimming(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::set_text_wrapping(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::tap(Self, (Self) -> Unit) -> Self
+pub fn ITextBlock::text(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::text_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::text_highlighters(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::text_line_bounds(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::text_reading_order(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::text_trimming(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBlock::text_wrapping(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ITextBlock
+pub impl @Win32Runtime.ComInterface for ITextBlock
+pub impl @Win32Runtime.IsComInterface for ITextBlock
+
+pub struct ITextBlockStatics(@Win32Runtime.ComPtr)
+pub fn ITextBlockStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBlockStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ITextBlockStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ITextBlockStatics::cast_as(Self) -> T?
+pub fn ITextBlockStatics::character_spacing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ITextBlockStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ITextBlockStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ITextBlockStatics::font_family_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::font_size_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::font_stretch_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::font_style_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::font_weight_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::foreground_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBlockStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBlockStatics::horizontal_text_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::iid() -> @Win32Runtime.Guid
+pub fn ITextBlockStatics::is_color_font_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::is_text_scale_factor_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::is_text_selection_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::is_text_trimmed_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::line_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::line_stacking_strategy_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::max_lines_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::optical_margin_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::padding_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ITextBlockStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::release(Self) -> Unit
+pub fn ITextBlockStatics::selected_text_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::selection_flyout_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::selection_highlight_color_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn ITextBlockStatics::text_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::text_decorations_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::text_line_bounds_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::text_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::text_reading_order_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::text_trimming_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBlockStatics::text_wrapping_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ITextBlockStatics
+pub impl @Win32Runtime.ComInterface for ITextBlockStatics
+pub impl @Win32Runtime.IsComInterface for ITextBlockStatics
+
+pub struct ITextBox(@Win32Runtime.ComPtr)
+pub fn ITextBox::accepts_return(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBox::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBox::can_paste_clipboard_content(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::can_redo(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::can_undo(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] ITextBox::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ITextBox::cast_as(Self) -> T?
+pub fn ITextBox::character_casing(Self) -> CharacterCasing raise @Win32Runtime.Win32Failure
+pub fn ITextBox::clear_undo_redo_history(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ITextBox::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ITextBox::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ITextBox::copy_selection_to_clipboard(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::cut_selection_to_clipboard(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::description(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::desired_candidate_window_alignment(Self) -> CandidateWindowAlignment raise @Win32Runtime.Win32Failure
+pub fn ITextBox::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBox::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBox::get_linguistic_alternatives_async(Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn ITextBox::header(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::header_template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::horizontal_text_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::iid() -> @Win32Runtime.Guid
+pub fn ITextBox::input_scope(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::is_color_font_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::is_read_only(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::is_spell_check_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::is_text_prediction_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::max_length(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::paste_from_clipboard(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::placeholder_foreground(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::placeholder_text(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ITextBox::prevent_keyboard_display_on_programmatic_focus(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn ITextBox::proofing_menu_flyout(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ITextBox::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ITextBox::redo(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::release(Self) -> Unit
+pub fn ITextBox::select(Self, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::select_all(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::selected_text(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ITextBox::selection_flyout(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::selection_highlight_color(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::selection_highlight_color_when_not_focused(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBox::selection_length(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::selection_start(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_accepts_return(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_character_casing(Self, CharacterCasing) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_description(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_desired_candidate_window_alignment(Self, CandidateWindowAlignment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_header(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_header_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_horizontal_text_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_input_scope(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_is_color_font_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_is_read_only(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_is_spell_check_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_is_text_prediction_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_max_length(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_placeholder_foreground(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_placeholder_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_prevent_keyboard_display_on_programmatic_focus(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_selected_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_selection_flyout(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_selection_highlight_color(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_selection_highlight_color_when_not_focused(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_selection_length(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_selection_start(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_text_alignment(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_text_reading_order(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::set_text_wrapping(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn ITextBox::tap(Self, (Self) -> Unit) -> Self
+pub fn ITextBox::text(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ITextBox::text_alignment(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::text_reading_order(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::text_wrapping(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn ITextBox::undo(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ITextBox
+pub impl @Win32Runtime.ComInterface for ITextBox
+pub impl @Win32Runtime.IsComInterface for ITextBox
+
+pub struct ITextBoxStatics(@Win32Runtime.ComPtr)
+pub fn ITextBoxStatics::accepts_return_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBoxStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn ITextBoxStatics::can_paste_clipboard_content_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::can_redo_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::can_undo_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] ITextBoxStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ITextBoxStatics::cast_as(Self) -> T?
+pub fn ITextBoxStatics::character_casing_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ITextBoxStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ITextBoxStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ITextBoxStatics::description_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::desired_candidate_window_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBoxStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ITextBoxStatics::header_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::header_template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::horizontal_text_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::iid() -> @Win32Runtime.Guid
+pub fn ITextBoxStatics::input_scope_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::is_color_font_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::is_read_only_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::is_spell_check_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::is_text_prediction_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::max_length_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::placeholder_foreground_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::placeholder_text_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::prevent_keyboard_display_on_programmatic_focus_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::proofing_menu_flyout_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ITextBoxStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::release(Self) -> Unit
+pub fn ITextBoxStatics::selection_flyout_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::selection_highlight_color_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::selection_highlight_color_when_not_focused_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn ITextBoxStatics::text_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::text_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::text_reading_order_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn ITextBoxStatics::text_wrapping_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for ITextBoxStatics
+pub impl @Win32Runtime.ComInterface for ITextBoxStatics
+pub impl @Win32Runtime.IsComInterface for ITextBoxStatics
+
+pub struct IToggleSwitch(@Win32Runtime.ComPtr)
+pub fn IToggleSwitch::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToggleSwitch::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToggleSwitch::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IToggleSwitch::cast_as(Self) -> T?
+#deprecated
+pub fn IToggleSwitch::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToggleSwitch::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IToggleSwitch::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleSwitch::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleSwitch::header(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::header_template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::iid() -> @Win32Runtime.Guid
+pub fn IToggleSwitch::is_on(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::off_content(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::off_content_template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::on_content(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::on_content_template(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IToggleSwitch::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::release(Self) -> Unit
+pub fn IToggleSwitch::set_header(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::set_header_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::set_is_on(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::set_off_content(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::set_off_content_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::set_on_content(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::set_on_content_template(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitch::tap(Self, (Self) -> Unit) -> Self
+pub fn IToggleSwitch::template_settings(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IToggleSwitch
+pub impl @Win32Runtime.ComInterface for IToggleSwitch
+pub impl @Win32Runtime.IsComInterface for IToggleSwitch
+
+pub struct IToggleSwitchStatics(@Win32Runtime.ComPtr)
+pub fn IToggleSwitchStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToggleSwitchStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToggleSwitchStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IToggleSwitchStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IToggleSwitchStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToggleSwitchStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IToggleSwitchStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleSwitchStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleSwitchStatics::header_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::header_template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::iid() -> @Win32Runtime.Guid
+pub fn IToggleSwitchStatics::is_on_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::off_content_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::off_content_template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::on_content_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::on_content_template_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IToggleSwitchStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IToggleSwitchStatics::release(Self) -> Unit
+pub fn IToggleSwitchStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IToggleSwitchStatics
+pub impl @Win32Runtime.ComInterface for IToggleSwitchStatics
+pub impl @Win32Runtime.IsComInterface for IToggleSwitchStatics
+
+pub struct IXamlControlsResources(@Win32Runtime.ComPtr)
+pub fn IXamlControlsResources::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IXamlControlsResources::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IXamlControlsResources::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IXamlControlsResources::cast_as(Self) -> T?
+#deprecated
+pub fn IXamlControlsResources::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IXamlControlsResources::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IXamlControlsResources::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IXamlControlsResources::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXamlControlsResources::iid() -> @Win32Runtime.Guid
+pub fn IXamlControlsResources::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXamlControlsResources::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXamlControlsResources::release(Self) -> Unit
+pub fn IXamlControlsResources::set_use_compact_resources(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXamlControlsResources::tap(Self, (Self) -> Unit) -> Self
+pub fn IXamlControlsResources::use_compact_resources(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IXamlControlsResources
+pub impl @Win32Runtime.ComInterface for IXamlControlsResources
+pub impl @Win32Runtime.IsComInterface for IXamlControlsResources
+
+pub struct IXamlControlsResourcesStatics(@Win32Runtime.ComPtr)
+pub fn IXamlControlsResourcesStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IXamlControlsResourcesStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IXamlControlsResourcesStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IXamlControlsResourcesStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IXamlControlsResourcesStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IXamlControlsResourcesStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IXamlControlsResourcesStatics::ensure_reveal_lights(Self, @Microsoft_UI_Xaml.IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IXamlControlsResourcesStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IXamlControlsResourcesStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IXamlControlsResourcesStatics::iid() -> @Win32Runtime.Guid
+pub fn IXamlControlsResourcesStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IXamlControlsResourcesStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IXamlControlsResourcesStatics::release(Self) -> Unit
+pub fn IXamlControlsResourcesStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IXamlControlsResourcesStatics::use_compact_resources_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IXamlControlsResourcesStatics
+pub impl @Win32Runtime.ComInterface for IXamlControlsResourcesStatics
+pub impl @Win32Runtime.IsComInterface for IXamlControlsResourcesStatics
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Orientation {
+  Vertical
+  Horizontal
+  Unrecognized(Int32)
+}
+pub fn Orientation::equal(Self, Self) -> Bool
+pub fn Orientation::from_int(Int32) -> Self
+pub fn Orientation::hash(Self) -> Int32
+pub fn Orientation::hash_combine(Self, Hasher) -> Unit
+pub fn Orientation::name(Self) -> String
+pub fn Orientation::not_equal(Self, Self) -> Bool
+pub fn Orientation::output(Self, &Logger) -> Unit
+pub fn Orientation::to_int(Self) -> Int32
+pub fn Orientation::to_repr(Self) -> @debug.Repr
+pub fn Orientation::to_string(Self) -> String
+pub impl Show for Orientation
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum RequiresPointer {
+  Never
+  WhenEngaged
+  WhenFocused
+  Unrecognized(Int32)
+}
+pub fn RequiresPointer::equal(Self, Self) -> Bool
+pub fn RequiresPointer::from_int(Int32) -> Self
+pub fn RequiresPointer::hash(Self) -> Int32
+pub fn RequiresPointer::hash_combine(Self, Hasher) -> Unit
+pub fn RequiresPointer::name(Self) -> String
+pub fn RequiresPointer::not_equal(Self, Self) -> Bool
+pub fn RequiresPointer::output(Self, &Logger) -> Unit
+pub fn RequiresPointer::to_int(Self) -> Int32
+pub fn RequiresPointer::to_repr(Self) -> @debug.Repr
+pub fn RequiresPointer::to_string(Self) -> String
+pub impl Show for RequiresPointer
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ScrollBarVisibility {
+  Disabled
+  Auto
+  Hidden
+  Visible
+  Unrecognized(Int32)
+}
+pub fn ScrollBarVisibility::equal(Self, Self) -> Bool
+pub fn ScrollBarVisibility::from_int(Int32) -> Self
+pub fn ScrollBarVisibility::hash(Self) -> Int32
+pub fn ScrollBarVisibility::hash_combine(Self, Hasher) -> Unit
+pub fn ScrollBarVisibility::name(Self) -> String
+pub fn ScrollBarVisibility::not_equal(Self, Self) -> Bool
+pub fn ScrollBarVisibility::output(Self, &Logger) -> Unit
+pub fn ScrollBarVisibility::to_int(Self) -> Int32
+pub fn ScrollBarVisibility::to_repr(Self) -> @debug.Repr
+pub fn ScrollBarVisibility::to_string(Self) -> String
+pub impl Show for ScrollBarVisibility
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ScrollMode {
+  Disabled
+  Enabled
+  Auto
+  Unrecognized(Int32)
+}
+pub fn ScrollMode::equal(Self, Self) -> Bool
+pub fn ScrollMode::from_int(Int32) -> Self
+pub fn ScrollMode::hash(Self) -> Int32
+pub fn ScrollMode::hash_combine(Self, Hasher) -> Unit
+pub fn ScrollMode::name(Self) -> String
+pub fn ScrollMode::not_equal(Self, Self) -> Bool
+pub fn ScrollMode::output(Self, &Logger) -> Unit
+pub fn ScrollMode::to_int(Self) -> Int32
+pub fn ScrollMode::to_repr(Self) -> @debug.Repr
+pub fn ScrollMode::to_string(Self) -> String
+pub impl Show for ScrollMode
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum SnapPointsType {
+  None
+  Optional
+  Mandatory
+  OptionalSingle
+  MandatorySingle
+  Unrecognized(Int32)
+}
+pub fn SnapPointsType::equal(Self, Self) -> Bool
+pub fn SnapPointsType::from_int(Int32) -> Self
+pub fn SnapPointsType::hash(Self) -> Int32
+pub fn SnapPointsType::hash_combine(Self, Hasher) -> Unit
+pub fn SnapPointsType::name(Self) -> String
+pub fn SnapPointsType::not_equal(Self, Self) -> Bool
+pub fn SnapPointsType::output(Self, &Logger) -> Unit
+pub fn SnapPointsType::to_int(Self) -> Int32
+pub fn SnapPointsType::to_repr(Self) -> @debug.Repr
+pub fn SnapPointsType::to_string(Self) -> String
+pub impl Show for SnapPointsType
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Thickness {
+  left : Double
+  top : Double
+  right : Double
+  bottom : Double
+}
+pub fn Thickness::equal(Self, Self) -> Bool
+pub fn Thickness::hash(Self) -> Int32
+pub fn Thickness::hash_combine(Self, Hasher) -> Unit
+pub fn Thickness::not_equal(Self, Self) -> Bool
+pub fn Thickness::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ZoomMode {
+  Disabled
+  Enabled
+  Unrecognized(Int32)
+}
+pub fn ZoomMode::equal(Self, Self) -> Bool
+pub fn ZoomMode::from_int(Int32) -> Self
+pub fn ZoomMode::hash(Self) -> Int32
+pub fn ZoomMode::hash_combine(Self, Hasher) -> Unit
+pub fn ZoomMode::name(Self) -> String
+pub fn ZoomMode::not_equal(Self, Self) -> Bool
+pub fn ZoomMode::output(Self, &Logger) -> Unit
+pub fn ZoomMode::to_int(Self) -> Int32
+pub fn ZoomMode::to_repr(Self) -> @debug.Repr
+pub fn ZoomMode::to_string(Self) -> String
+pub impl Show for ZoomMode
+
+// Type aliases
+
+// Traits

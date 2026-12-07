@@ -1,0 +1,194 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Microsoft_UI_Xaml_Controls_Primitives"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const BUTTON_BASE_CLASS : String = "Microsoft.UI.Xaml.Controls.Primitives.ButtonBase"
+
+pub const BUTTON_BASE_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Primitives.ButtonBase;{65714269-2473-5327-a652-0ea6bce7f403})"
+
+pub const RANGE_BASE_CLASS : String = "Microsoft.UI.Xaml.Controls.Primitives.RangeBase"
+
+pub const RANGE_BASE_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Primitives.RangeBase;{540d6d61-8fac-5d5c-b5b0-e172a7dde103})"
+
+pub const TOGGLE_BUTTON_CLASS : String = "Microsoft.UI.Xaml.Controls.Primitives.ToggleButton"
+
+pub const TOGGLE_BUTTON_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Primitives.ToggleButton;{686fbaa4-c866-568b-8f75-481d8d545291})"
+
+pub const WINRT_NAMESPACE : String = "Microsoft.UI.Xaml.Controls.Primitives"
+
+pub fn button_base_default_iid() -> @Win32Runtime.Guid
+
+pub fn button_base_statics() -> IButtonBaseStatics raise @Win32Runtime.Win32Failure
+
+pub fn range_base_default_iid() -> @Win32Runtime.Guid
+
+pub fn range_base_statics() -> IRangeBaseStatics raise @Win32Runtime.Win32Failure
+
+pub fn toggle_button_default_iid() -> @Win32Runtime.Guid
+
+pub fn toggle_button_statics() -> IToggleButtonStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IButtonBase(@Win32Runtime.ComPtr)
+pub fn IButtonBase::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IButtonBase::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IButtonBase::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IButtonBase::cast_as(Self) -> T?
+pub fn IButtonBase::click_mode(Self) -> Int32 raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IButtonBase::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IButtonBase::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IButtonBase::command(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::command_parameter(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IButtonBase::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IButtonBase::iid() -> @Win32Runtime.Guid
+pub fn IButtonBase::is_pointer_over(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::is_pressed(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IButtonBase::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::release(Self) -> Unit
+pub fn IButtonBase::set_click_mode(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::set_command(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::set_command_parameter(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IButtonBase::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IButtonBase
+pub impl @Win32Runtime.ComInterface for IButtonBase
+pub impl @Win32Runtime.IsComInterface for IButtonBase
+
+pub struct IButtonBaseStatics(@Win32Runtime.ComPtr)
+pub fn IButtonBaseStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IButtonBaseStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IButtonBaseStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IButtonBaseStatics::cast_as(Self) -> T?
+pub fn IButtonBaseStatics::click_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IButtonBaseStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IButtonBaseStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IButtonBaseStatics::command_parameter_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonBaseStatics::command_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonBaseStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IButtonBaseStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IButtonBaseStatics::iid() -> @Win32Runtime.Guid
+pub fn IButtonBaseStatics::is_pointer_over_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonBaseStatics::is_pressed_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IButtonBaseStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IButtonBaseStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IButtonBaseStatics::release(Self) -> Unit
+pub fn IButtonBaseStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IButtonBaseStatics
+pub impl @Win32Runtime.ComInterface for IButtonBaseStatics
+pub impl @Win32Runtime.IsComInterface for IButtonBaseStatics
+
+pub struct IRangeBase(@Win32Runtime.ComPtr)
+pub fn IRangeBase::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IRangeBase::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IRangeBase::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IRangeBase::cast_as(Self) -> T?
+#deprecated
+pub fn IRangeBase::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRangeBase::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRangeBase::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IRangeBase::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRangeBase::iid() -> @Win32Runtime.Guid
+pub fn IRangeBase::large_change(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::maximum(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::minimum(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRangeBase::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::release(Self) -> Unit
+pub fn IRangeBase::set_large_change(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::set_maximum(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::set_minimum(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::set_small_change(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::set_value(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::small_change(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IRangeBase::tap(Self, (Self) -> Unit) -> Self
+pub fn IRangeBase::value(Self) -> Double raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IRangeBase
+pub impl @Win32Runtime.ComInterface for IRangeBase
+pub impl @Win32Runtime.IsComInterface for IRangeBase
+
+pub struct IRangeBaseStatics(@Win32Runtime.ComPtr)
+pub fn IRangeBaseStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IRangeBaseStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IRangeBaseStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IRangeBaseStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IRangeBaseStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IRangeBaseStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IRangeBaseStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IRangeBaseStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IRangeBaseStatics::iid() -> @Win32Runtime.Guid
+pub fn IRangeBaseStatics::large_change_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IRangeBaseStatics::maximum_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IRangeBaseStatics::minimum_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IRangeBaseStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IRangeBaseStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IRangeBaseStatics::release(Self) -> Unit
+pub fn IRangeBaseStatics::small_change_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IRangeBaseStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IRangeBaseStatics::value_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IRangeBaseStatics
+pub impl @Win32Runtime.ComInterface for IRangeBaseStatics
+pub impl @Win32Runtime.IsComInterface for IRangeBaseStatics
+
+pub struct IToggleButton(@Win32Runtime.ComPtr)
+pub fn IToggleButton::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToggleButton::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToggleButton::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IToggleButton::cast_as(Self) -> T?
+#deprecated
+pub fn IToggleButton::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToggleButton::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IToggleButton::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleButton::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleButton::iid() -> @Win32Runtime.Guid
+pub fn IToggleButton::is_checked(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleButton::is_three_state(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IToggleButton::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IToggleButton::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IToggleButton::release(Self) -> Unit
+pub fn IToggleButton::set_is_checked(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleButton::set_is_three_state(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IToggleButton::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IToggleButton
+pub impl @Win32Runtime.ComInterface for IToggleButton
+pub impl @Win32Runtime.IsComInterface for IToggleButton
+
+pub struct IToggleButtonStatics(@Win32Runtime.ComPtr)
+pub fn IToggleButtonStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IToggleButtonStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IToggleButtonStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IToggleButtonStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IToggleButtonStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IToggleButtonStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IToggleButtonStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleButtonStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IToggleButtonStatics::iid() -> @Win32Runtime.Guid
+pub fn IToggleButtonStatics::is_checked_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleButtonStatics::is_three_state_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IToggleButtonStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IToggleButtonStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IToggleButtonStatics::release(Self) -> Unit
+pub fn IToggleButtonStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IToggleButtonStatics
+pub impl @Win32Runtime.ComInterface for IToggleButtonStatics
+pub impl @Win32Runtime.IsComInterface for IToggleButtonStatics
+
+// Type aliases
+
+// Traits

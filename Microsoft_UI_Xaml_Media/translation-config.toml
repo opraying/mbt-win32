@@ -1,0 +1,20 @@
+# WinUI 3 WinRT projection: Microsoft.UI.Xaml.Media
+# Metadata: _cache/winui3/Microsoft.UI.Xaml.winmd (scripts/fetch-winui-winmd.sh).
+[unit]
+framework = "Microsoft_UI_Xaml_Media"
+winmd = "_cache/winui3/Microsoft.UI.Xaml.winmd"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Microsoft.UI.Xaml.Media"
+deps = ["Microsoft_UI_Xaml"]
+types = [
+  "Brush",
+  "IBrush",
+  "SolidColorBrush",
+  "ISolidColorBrush",
+  "ISolidColorBrushFactory",
+  "FontFamily",
+  "IFontFamily",
+  "IFontFamilyFactory",
+]

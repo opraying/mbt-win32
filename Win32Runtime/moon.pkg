@@ -2,6 +2,7 @@
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/async",
   "moonbitlang/core/async/raw_fd",
   "moonbitlang/core/async/types",
@@ -25,6 +26,7 @@ options(
     "com_object.c",
     "availability.c",
     "ole_types.c",
+    "winapp_runtime.c",
   ],
   link: { "native": { "stub-cc-flags": "-O2 -DNDEBUG" } },
 )

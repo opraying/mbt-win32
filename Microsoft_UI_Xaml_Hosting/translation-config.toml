@@ -1,0 +1,17 @@
+# WinUI 3 WinRT projection: Microsoft.UI.Xaml.Hosting
+# Metadata: _cache/winui3/Microsoft.UI.Xaml.winmd (scripts/fetch-winui-winmd.sh).
+[unit]
+framework = "Microsoft_UI_Xaml_Hosting"
+winmd = "_cache/winui3/Microsoft.UI.Xaml.winmd"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Microsoft.UI.Xaml.Hosting"
+deps = ["Microsoft_UI_Xaml", "Microsoft_UI_Content"]
+types = [
+  "WindowsXamlManager",
+  "IWindowsXamlManager",
+  "IWindowsXamlManagerStatics",
+  "DesktopWindowXamlSource",
+  "IDesktopWindowXamlSource",
+]

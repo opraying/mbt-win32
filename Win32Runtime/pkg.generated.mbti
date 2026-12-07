@@ -171,6 +171,8 @@ pub fn cstr_ptr(Bytes) -> UInt64
 
 pub fn cstr_ptr_opt(Bytes?) -> UInt64
 
+pub let default_winapp_runtime_families : ReadOnlyArray[(String, UInt16)]
+
 pub fn dispatch_main(() -> Unit) -> Unit
 
 pub fn drain_deferred_releases() -> Unit
@@ -1074,6 +1076,16 @@ pub fn Variant::from_u32(UInt32) -> Self
 pub fn Variant::from_u64(UInt64) -> Self
 pub fn Variant::raw_ptr(Self) -> UInt64
 pub fn Variant::vt(Self) -> Int32
+
+pub struct WinAppRuntimeDep {
+  mut raw : UInt64
+  full_name : String
+}
+pub fn WinAppRuntimeDep::attach(String, min_major? : UInt16) -> Self raise Win32Failure
+pub fn WinAppRuntimeDep::attach_default() -> Self raise Win32Failure
+pub fn WinAppRuntimeDep::close(Self) -> Unit
+pub fn WinAppRuntimeDep::is_attached(Self) -> Bool
+pub fn WinAppRuntimeDep::package_full_name(Self) -> String
 
 pub struct WinRtDelegate {
   // private fields

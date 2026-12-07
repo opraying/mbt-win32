@@ -1,0 +1,217 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Microsoft_UI_Xaml_Media"
+
+import {
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const BRUSH_CLASS : String = "Microsoft.UI.Xaml.Media.Brush"
+
+pub const BRUSH_SIG : String = "rc(Microsoft.UI.Xaml.Media.Brush;{2de3cb83-1329-5679-88f8-c822bc5442cb})"
+
+pub const FONT_FAMILY_CLASS : String = "Microsoft.UI.Xaml.Media.FontFamily"
+
+pub const FONT_FAMILY_SIG : String = "rc(Microsoft.UI.Xaml.Media.FontFamily;{18fa5bc1-7294-527c-bb02-b213e0b3a2a3})"
+
+pub const SOLID_COLOR_BRUSH_CLASS : String = "Microsoft.UI.Xaml.Media.SolidColorBrush"
+
+pub const SOLID_COLOR_BRUSH_SIG : String = "rc(Microsoft.UI.Xaml.Media.SolidColorBrush;{b3865c31-37c8-55c1-8a72-d41c67642e2a})"
+
+pub const WINRT_NAMESPACE : String = "Microsoft.UI.Xaml.Media"
+
+pub fn brush_default_iid() -> @Win32Runtime.Guid
+
+pub fn brush_statics() -> IBrushStatics raise @Win32Runtime.Win32Failure
+
+pub fn font_family_default_iid() -> @Win32Runtime.Guid
+
+pub fn font_family_statics() -> IFontFamilyStatics raise @Win32Runtime.Win32Failure
+
+pub fn solid_color_brush_default_iid() -> @Win32Runtime.Guid
+
+pub fn solid_color_brush_factory() -> ISolidColorBrushFactory raise @Win32Runtime.Win32Failure
+
+pub fn solid_color_brush_new() -> ISolidColorBrush raise @Win32Runtime.Win32Failure
+
+pub fn solid_color_brush_statics() -> ISolidColorBrushStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+pub struct IBrush(@Win32Runtime.ComPtr)
+pub fn IBrush::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IBrush::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IBrush::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IBrush::cast_as(Self) -> T?
+#deprecated
+pub fn IBrush::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IBrush::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IBrush::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IBrush::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IBrush::iid() -> @Win32Runtime.Guid
+pub fn IBrush::opacity(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IBrush::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IBrush::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IBrush::relative_transform(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBrush::release(Self) -> Unit
+pub fn IBrush::set_opacity(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBrush::set_relative_transform(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBrush::set_transform(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IBrush::tap(Self, (Self) -> Unit) -> Self
+pub fn IBrush::transform(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IBrush
+pub impl @Win32Runtime.ComInterface for IBrush
+pub impl @Win32Runtime.IsComInterface for IBrush
+
+pub struct IBrushStatics(@Win32Runtime.ComPtr)
+pub fn IBrushStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IBrushStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IBrushStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IBrushStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IBrushStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IBrushStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IBrushStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IBrushStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IBrushStatics::iid() -> @Win32Runtime.Guid
+pub fn IBrushStatics::opacity_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBrushStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IBrushStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IBrushStatics::relative_transform_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IBrushStatics::release(Self) -> Unit
+pub fn IBrushStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IBrushStatics::transform_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IBrushStatics
+pub impl @Win32Runtime.ComInterface for IBrushStatics
+pub impl @Win32Runtime.IsComInterface for IBrushStatics
+
+pub struct IFontFamily(@Win32Runtime.ComPtr)
+pub fn IFontFamily::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IFontFamily::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IFontFamily::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IFontFamily::cast_as(Self) -> T?
+#deprecated
+pub fn IFontFamily::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFontFamily::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFontFamily::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IFontFamily::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFontFamily::iid() -> @Win32Runtime.Guid
+pub fn IFontFamily::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFontFamily::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFontFamily::release(Self) -> Unit
+pub fn IFontFamily::source(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IFontFamily::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IFontFamily
+pub impl @Win32Runtime.ComInterface for IFontFamily
+pub impl @Win32Runtime.IsComInterface for IFontFamily
+
+pub struct IFontFamilyFactory(@Win32Runtime.ComPtr)
+pub fn IFontFamilyFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IFontFamilyFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IFontFamilyFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IFontFamilyFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IFontFamilyFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFontFamilyFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFontFamilyFactory::create_instance_with_name(Self, String, @Win32Runtime.ComPtr) -> (@Win32Runtime.ComPtr?, IFontFamily) raise @Win32Runtime.Win32Failure
+pub fn IFontFamilyFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IFontFamilyFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFontFamilyFactory::iid() -> @Win32Runtime.Guid
+pub fn IFontFamilyFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFontFamilyFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFontFamilyFactory::release(Self) -> Unit
+pub fn IFontFamilyFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IFontFamilyFactory
+pub impl @Win32Runtime.ComInterface for IFontFamilyFactory
+pub impl @Win32Runtime.IsComInterface for IFontFamilyFactory
+
+pub struct IFontFamilyStatics(@Win32Runtime.ComPtr)
+pub fn IFontFamilyStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IFontFamilyStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IFontFamilyStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IFontFamilyStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IFontFamilyStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFontFamilyStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFontFamilyStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IFontFamilyStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFontFamilyStatics::iid() -> @Win32Runtime.Guid
+pub fn IFontFamilyStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFontFamilyStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFontFamilyStatics::release(Self) -> Unit
+pub fn IFontFamilyStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IFontFamilyStatics::xaml_auto_font_family(Self) -> IFontFamily? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFontFamilyStatics
+pub impl @Win32Runtime.ComInterface for IFontFamilyStatics
+pub impl @Win32Runtime.IsComInterface for IFontFamilyStatics
+
+pub struct ISolidColorBrush(@Win32Runtime.ComPtr)
+pub fn ISolidColorBrush::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ISolidColorBrush::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ISolidColorBrush::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ISolidColorBrush::cast_as(Self) -> T?
+#deprecated
+pub fn ISolidColorBrush::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISolidColorBrush::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISolidColorBrush::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ISolidColorBrush::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISolidColorBrush::iid() -> @Win32Runtime.Guid
+pub fn ISolidColorBrush::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISolidColorBrush::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ISolidColorBrush::release(Self) -> Unit
+pub fn ISolidColorBrush::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for ISolidColorBrush
+pub impl @Win32Runtime.ComInterface for ISolidColorBrush
+pub impl @Win32Runtime.IsComInterface for ISolidColorBrush
+
+pub struct ISolidColorBrushFactory(@Win32Runtime.ComPtr)
+pub fn ISolidColorBrushFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ISolidColorBrushFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ISolidColorBrushFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ISolidColorBrushFactory::cast_as(Self) -> T?
+#deprecated
+pub fn ISolidColorBrushFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISolidColorBrushFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISolidColorBrushFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ISolidColorBrushFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISolidColorBrushFactory::iid() -> @Win32Runtime.Guid
+pub fn ISolidColorBrushFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISolidColorBrushFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ISolidColorBrushFactory::release(Self) -> Unit
+pub fn ISolidColorBrushFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for ISolidColorBrushFactory
+pub impl @Win32Runtime.ComInterface for ISolidColorBrushFactory
+pub impl @Win32Runtime.IsComInterface for ISolidColorBrushFactory
+
+pub struct ISolidColorBrushStatics(@Win32Runtime.ComPtr)
+pub fn ISolidColorBrushStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ISolidColorBrushStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ISolidColorBrushStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ISolidColorBrushStatics::cast_as(Self) -> T?
+pub fn ISolidColorBrushStatics::color_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn ISolidColorBrushStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ISolidColorBrushStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ISolidColorBrushStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ISolidColorBrushStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ISolidColorBrushStatics::iid() -> @Win32Runtime.Guid
+pub fn ISolidColorBrushStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ISolidColorBrushStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ISolidColorBrushStatics::release(Self) -> Unit
+pub fn ISolidColorBrushStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for ISolidColorBrushStatics
+pub impl @Win32Runtime.ComInterface for ISolidColorBrushStatics
+pub impl @Win32Runtime.IsComInterface for ISolidColorBrushStatics
+
+// Type aliases
+
+// Traits

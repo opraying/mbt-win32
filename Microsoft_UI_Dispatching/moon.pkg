@@ -1,0 +1,9 @@
+// WinUI 3 projection of Microsoft.UI.Dispatching.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Roapi",
+}
+
+supported_targets = "native"

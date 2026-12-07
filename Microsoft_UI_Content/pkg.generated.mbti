@@ -1,0 +1,178 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Microsoft_UI_Content"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const CONTENT_SIZE_POLICY_NONE : Int32 = 0
+
+pub const CONTENT_SIZE_POLICY_RESIZE_CONTENT_TO_PARENT_WINDOW : Int32 = 1
+
+pub const CONTENT_SIZE_POLICY_RESIZE_PARENT_WINDOW_TO_CONTENT : Int32 = 2
+
+pub const DESKTOP_CHILD_SITE_BRIDGE_CLASS : String = "Microsoft.UI.Content.DesktopChildSiteBridge"
+
+pub const DESKTOP_CHILD_SITE_BRIDGE_SIG : String = "rc(Microsoft.UI.Content.DesktopChildSiteBridge;{b2f2ff7b-1825-51b0-b80b-7599889c569f})"
+
+pub const DESKTOP_SITE_BRIDGE_CLASS : String = "Microsoft.UI.Content.DesktopSiteBridge"
+
+pub const DESKTOP_SITE_BRIDGE_SIG : String = "rc(Microsoft.UI.Content.DesktopSiteBridge;{f0ae8750-905c-50a2-8a12-4545c6245bb4})"
+
+pub const WINRT_NAMESPACE : String = "Microsoft.UI.Content"
+
+pub fn desktop_child_site_bridge_default_iid() -> @Win32Runtime.Guid
+
+pub fn desktop_child_site_bridge_statics() -> IDesktopChildSiteBridgeStatics raise @Win32Runtime.Win32Failure
+
+pub fn desktop_child_site_bridge_statics2() -> IDesktopChildSiteBridgeStatics2 raise @Win32Runtime.Win32Failure
+
+pub fn desktop_site_bridge_default_iid() -> @Win32Runtime.Guid
+
+pub fn desktop_site_bridge_statics() -> IDesktopSiteBridgeStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ContentSizePolicy {
+  None
+  ResizeContentToParentWindow
+  ResizeParentWindowToContent
+  Unrecognized(Int32)
+}
+pub fn ContentSizePolicy::equal(Self, Self) -> Bool
+pub fn ContentSizePolicy::from_int(Int32) -> Self
+pub fn ContentSizePolicy::hash(Self) -> Int32
+pub fn ContentSizePolicy::hash_combine(Self, Hasher) -> Unit
+pub fn ContentSizePolicy::name(Self) -> String
+pub fn ContentSizePolicy::not_equal(Self, Self) -> Bool
+pub fn ContentSizePolicy::output(Self, &Logger) -> Unit
+pub fn ContentSizePolicy::to_int(Self) -> Int32
+pub fn ContentSizePolicy::to_repr(Self) -> @debug.Repr
+pub fn ContentSizePolicy::to_string(Self) -> String
+pub impl Show for ContentSizePolicy
+
+pub struct IDesktopChildSiteBridge(@Win32Runtime.ComPtr)
+pub fn IDesktopChildSiteBridge::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDesktopChildSiteBridge::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDesktopChildSiteBridge::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopChildSiteBridge::cast_as(Self) -> T?
+#deprecated
+pub fn IDesktopChildSiteBridge::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDesktopChildSiteBridge::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDesktopChildSiteBridge::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopChildSiteBridge::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopChildSiteBridge::iid() -> @Win32Runtime.Guid
+pub fn IDesktopChildSiteBridge::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopChildSiteBridge::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridge::release(Self) -> Unit
+pub fn IDesktopChildSiteBridge::resize_policy(Self) -> ContentSizePolicy raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridge::set_resize_policy(Self, ContentSizePolicy) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridge::site_view(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridge::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDesktopChildSiteBridge
+pub impl @Win32Runtime.ComInterface for IDesktopChildSiteBridge
+pub impl @Win32Runtime.IsComInterface for IDesktopChildSiteBridge
+
+pub struct IDesktopChildSiteBridgeStatics(@Win32Runtime.ComPtr)
+pub fn IDesktopChildSiteBridgeStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDesktopChildSiteBridgeStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDesktopChildSiteBridgeStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopChildSiteBridgeStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IDesktopChildSiteBridgeStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDesktopChildSiteBridgeStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDesktopChildSiteBridgeStatics::create(Self, @Win32Runtime.ComPtr, UInt64) -> IDesktopChildSiteBridge raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridgeStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopChildSiteBridgeStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopChildSiteBridgeStatics::iid() -> @Win32Runtime.Guid
+pub fn IDesktopChildSiteBridgeStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopChildSiteBridgeStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridgeStatics::release(Self) -> Unit
+pub fn IDesktopChildSiteBridgeStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDesktopChildSiteBridgeStatics
+pub impl @Win32Runtime.ComInterface for IDesktopChildSiteBridgeStatics
+pub impl @Win32Runtime.IsComInterface for IDesktopChildSiteBridgeStatics
+
+pub struct IDesktopChildSiteBridgeStatics2(@Win32Runtime.ComPtr)
+pub fn IDesktopChildSiteBridgeStatics2::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDesktopChildSiteBridgeStatics2::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDesktopChildSiteBridgeStatics2::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopChildSiteBridgeStatics2::cast_as(Self) -> T?
+#deprecated
+pub fn IDesktopChildSiteBridgeStatics2::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDesktopChildSiteBridgeStatics2::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDesktopChildSiteBridgeStatics2::create_with_dispatcher_queue(Self, @Win32Runtime.ComPtr, UInt64) -> IDesktopChildSiteBridge raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridgeStatics2::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopChildSiteBridgeStatics2::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopChildSiteBridgeStatics2::iid() -> @Win32Runtime.Guid
+pub fn IDesktopChildSiteBridgeStatics2::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopChildSiteBridgeStatics2::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDesktopChildSiteBridgeStatics2::release(Self) -> Unit
+pub fn IDesktopChildSiteBridgeStatics2::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDesktopChildSiteBridgeStatics2
+pub impl @Win32Runtime.ComInterface for IDesktopChildSiteBridgeStatics2
+pub impl @Win32Runtime.IsComInterface for IDesktopChildSiteBridgeStatics2
+
+pub struct IDesktopSiteBridge(@Win32Runtime.ComPtr)
+pub fn IDesktopSiteBridge::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDesktopSiteBridge::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDesktopSiteBridge::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopSiteBridge::cast_as(Self) -> T?
+#deprecated
+pub fn IDesktopSiteBridge::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDesktopSiteBridge::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDesktopSiteBridge::connect(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::disable(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::enable(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopSiteBridge::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopSiteBridge::hide(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::iid() -> @Win32Runtime.Guid
+pub fn IDesktopSiteBridge::is_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::is_visible(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::move_and_resize(Self, Int32, Int32, Int32, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::move_in_z_order_at_bottom(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::move_in_z_order_at_top(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::move_in_z_order_below(Self, UInt64) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopSiteBridge::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::release(Self) -> Unit
+pub fn IDesktopSiteBridge::show(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridge::tap(Self, (Self) -> Unit) -> Self
+pub fn IDesktopSiteBridge::window_id(Self) -> UInt64 raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IDesktopSiteBridge
+pub impl @Win32Runtime.ComInterface for IDesktopSiteBridge
+pub impl @Win32Runtime.IsComInterface for IDesktopSiteBridge
+
+pub struct IDesktopSiteBridgeStatics(@Win32Runtime.ComPtr)
+pub fn IDesktopSiteBridgeStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IDesktopSiteBridgeStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IDesktopSiteBridgeStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopSiteBridgeStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IDesktopSiteBridgeStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IDesktopSiteBridgeStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IDesktopSiteBridgeStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopSiteBridgeStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IDesktopSiteBridgeStatics::iid() -> @Win32Runtime.Guid
+pub fn IDesktopSiteBridgeStatics::is_supported(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridgeStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IDesktopSiteBridgeStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IDesktopSiteBridgeStatics::release(Self) -> Unit
+pub fn IDesktopSiteBridgeStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IDesktopSiteBridgeStatics
+pub impl @Win32Runtime.ComInterface for IDesktopSiteBridgeStatics
+pub impl @Win32Runtime.IsComInterface for IDesktopSiteBridgeStatics
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,931 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/win32/Microsoft_UI_Xaml"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+}
+
+// Values
+pub const APPLICATION_CLASS : String = "Microsoft.UI.Xaml.Application"
+
+pub const APPLICATION_HIGH_CONTRAST_ADJUSTMENT_AUTO : UInt32 = 4294967295
+
+pub const APPLICATION_HIGH_CONTRAST_ADJUSTMENT_NONE : UInt32 = 0
+
+pub const APPLICATION_SIG : String = "rc(Microsoft.UI.Xaml.Application;{06a8f4e7-1146-55af-820d-ebd55643b021})"
+
+pub const APPLICATION_THEME_DARK : Int32 = 1
+
+pub const APPLICATION_THEME_LIGHT : Int32 = 0
+
+pub const ELEMENT_HIGH_CONTRAST_ADJUSTMENT_APPLICATION : UInt32 = 2147483648
+
+pub const ELEMENT_HIGH_CONTRAST_ADJUSTMENT_AUTO : UInt32 = 4294967295
+
+pub const ELEMENT_HIGH_CONTRAST_ADJUSTMENT_NONE : UInt32 = 0
+
+pub const ELEMENT_THEME_DARK : Int32 = 2
+
+pub const ELEMENT_THEME_DEFAULT : Int32 = 0
+
+pub const ELEMENT_THEME_LIGHT : Int32 = 1
+
+pub const FLOW_DIRECTION_LEFT_TO_RIGHT : Int32 = 0
+
+pub const FLOW_DIRECTION_RIGHT_TO_LEFT : Int32 = 1
+
+pub const FOCUS_STATE_KEYBOARD : Int32 = 2
+
+pub const FOCUS_STATE_POINTER : Int32 = 1
+
+pub const FOCUS_STATE_PROGRAMMATIC : Int32 = 3
+
+pub const FOCUS_STATE_UNFOCUSED : Int32 = 0
+
+pub const FOCUS_VISUAL_KIND_DOTTED_LINE : Int32 = 0
+
+pub const FOCUS_VISUAL_KIND_HIGH_VISIBILITY : Int32 = 1
+
+pub const FOCUS_VISUAL_KIND_REVEAL : Int32 = 2
+
+pub const FRAMEWORK_ELEMENT_CLASS : String = "Microsoft.UI.Xaml.FrameworkElement"
+
+pub const FRAMEWORK_ELEMENT_SIG : String = "rc(Microsoft.UI.Xaml.FrameworkElement;{fe08f13d-dc6a-5495-ad44-c2d8d21863b0})"
+
+pub const HORIZONTAL_ALIGNMENT_CENTER : Int32 = 1
+
+pub const HORIZONTAL_ALIGNMENT_LEFT : Int32 = 0
+
+pub const HORIZONTAL_ALIGNMENT_RIGHT : Int32 = 2
+
+pub const HORIZONTAL_ALIGNMENT_STRETCH : Int32 = 3
+
+pub const LAUNCH_ACTIVATED_EVENT_ARGS_CLASS : String = "Microsoft.UI.Xaml.LaunchActivatedEventArgs"
+
+pub const LAUNCH_ACTIVATED_EVENT_ARGS_SIG : String = "rc(Microsoft.UI.Xaml.LaunchActivatedEventArgs;{d505cea9-1bcb-5b29-a8be-944e00f06f78})"
+
+pub const RESOURCE_DICTIONARY_CLASS : String = "Microsoft.UI.Xaml.ResourceDictionary"
+
+pub const RESOURCE_DICTIONARY_SIG : String = "rc(Microsoft.UI.Xaml.ResourceDictionary;{1b690975-a710-5783-a6e1-15836f6186c2})"
+
+pub const UI_ELEMENT_CLASS : String = "Microsoft.UI.Xaml.UIElement"
+
+pub const UI_ELEMENT_SIG : String = "rc(Microsoft.UI.Xaml.UIElement;{c3c01020-320c-5cf6-9d24-d396bbfa4d8b})"
+
+pub const VERTICAL_ALIGNMENT_BOTTOM : Int32 = 2
+
+pub const VERTICAL_ALIGNMENT_CENTER : Int32 = 1
+
+pub const VERTICAL_ALIGNMENT_STRETCH : Int32 = 3
+
+pub const VERTICAL_ALIGNMENT_TOP : Int32 = 0
+
+pub const VISIBILITY_COLLAPSED : Int32 = 1
+
+pub const VISIBILITY_VISIBLE : Int32 = 0
+
+pub const WINDOW_CLASS : String = "Microsoft.UI.Xaml.Window"
+
+pub const WINDOW_SIG : String = "rc(Microsoft.UI.Xaml.Window;{61f0ec79-5d52-56b5-86fb-40fa4af288b0})"
+
+pub const WINRT_NAMESPACE : String = "Microsoft.UI.Xaml"
+
+pub fn application_default_iid() -> @Win32Runtime.Guid
+
+pub fn application_statics() -> IApplicationStatics raise @Win32Runtime.Win32Failure
+
+pub fn ensure_island_application() -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn framework_element_default_iid() -> @Win32Runtime.Guid
+
+pub fn framework_element_statics() -> IFrameworkElementStatics raise @Win32Runtime.Win32Failure
+
+pub fn ivector_append(@Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ivector_clear(@Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ivector_index_of(@Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> UInt32? raise @Win32Runtime.Win32Failure
+
+pub fn ivector_insert_at(@Win32Runtime.ComPtr, UInt32, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ivector_remove_at(@Win32Runtime.ComPtr, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn launch_activated_event_args_default_iid() -> @Win32Runtime.Guid
+
+pub fn merge_island_resources() -> Unit
+
+pub fn resource_dictionary_default_iid() -> @Win32Runtime.Guid
+
+pub fn run_application((IApplication) -> Unit) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn ui_element_default_iid() -> @Win32Runtime.Guid
+
+pub fn ui_element_statics() -> IUIElementStatics raise @Win32Runtime.Win32Failure
+
+pub fn window_default_iid() -> @Win32Runtime.Guid
+
+pub fn window_statics() -> IWindowStatics raise @Win32Runtime.Win32Failure
+
+// Errors
+
+// Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct ApplicationHighContrastAdjustment(UInt32)
+pub fn ApplicationHighContrastAdjustment::auto() -> Self
+pub fn ApplicationHighContrastAdjustment::bits(Self) -> UInt32
+pub fn ApplicationHighContrastAdjustment::contains(Self, Self) -> Bool
+pub fn ApplicationHighContrastAdjustment::equal(Self, Self) -> Bool
+pub fn ApplicationHighContrastAdjustment::from_bits(UInt32) -> Self
+pub fn ApplicationHighContrastAdjustment::hash(Self) -> Int32
+pub fn ApplicationHighContrastAdjustment::hash_combine(Self, Hasher) -> Unit
+pub fn ApplicationHighContrastAdjustment::is_empty(Self) -> Bool
+pub fn ApplicationHighContrastAdjustment::land(Self, Self) -> Self
+pub fn ApplicationHighContrastAdjustment::lor(Self, Self) -> Self
+pub fn ApplicationHighContrastAdjustment::lxor(Self, Self) -> Self
+pub fn ApplicationHighContrastAdjustment::none() -> Self
+pub fn ApplicationHighContrastAdjustment::not_equal(Self, Self) -> Bool
+pub fn ApplicationHighContrastAdjustment::output(Self, &Logger) -> Unit
+pub fn ApplicationHighContrastAdjustment::to_repr(Self) -> @debug.Repr
+pub fn ApplicationHighContrastAdjustment::to_string(Self) -> String
+pub fn ApplicationHighContrastAdjustment::without(Self, Self) -> Self
+pub impl BitAnd for ApplicationHighContrastAdjustment
+pub impl BitOr for ApplicationHighContrastAdjustment
+pub impl BitXOr for ApplicationHighContrastAdjustment
+pub impl Show for ApplicationHighContrastAdjustment
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ApplicationTheme {
+  Light
+  Dark
+  Unrecognized(Int32)
+}
+pub fn ApplicationTheme::equal(Self, Self) -> Bool
+pub fn ApplicationTheme::from_int(Int32) -> Self
+pub fn ApplicationTheme::hash(Self) -> Int32
+pub fn ApplicationTheme::hash_combine(Self, Hasher) -> Unit
+pub fn ApplicationTheme::name(Self) -> String
+pub fn ApplicationTheme::not_equal(Self, Self) -> Bool
+pub fn ApplicationTheme::output(Self, &Logger) -> Unit
+pub fn ApplicationTheme::to_int(Self) -> Int32
+pub fn ApplicationTheme::to_repr(Self) -> @debug.Repr
+pub fn ApplicationTheme::to_string(Self) -> String
+pub impl Show for ApplicationTheme
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct ElementHighContrastAdjustment(UInt32)
+pub fn ElementHighContrastAdjustment::application() -> Self
+pub fn ElementHighContrastAdjustment::auto() -> Self
+pub fn ElementHighContrastAdjustment::bits(Self) -> UInt32
+pub fn ElementHighContrastAdjustment::contains(Self, Self) -> Bool
+pub fn ElementHighContrastAdjustment::equal(Self, Self) -> Bool
+pub fn ElementHighContrastAdjustment::from_bits(UInt32) -> Self
+pub fn ElementHighContrastAdjustment::hash(Self) -> Int32
+pub fn ElementHighContrastAdjustment::hash_combine(Self, Hasher) -> Unit
+pub fn ElementHighContrastAdjustment::is_empty(Self) -> Bool
+pub fn ElementHighContrastAdjustment::land(Self, Self) -> Self
+pub fn ElementHighContrastAdjustment::lor(Self, Self) -> Self
+pub fn ElementHighContrastAdjustment::lxor(Self, Self) -> Self
+pub fn ElementHighContrastAdjustment::none() -> Self
+pub fn ElementHighContrastAdjustment::not_equal(Self, Self) -> Bool
+pub fn ElementHighContrastAdjustment::output(Self, &Logger) -> Unit
+pub fn ElementHighContrastAdjustment::to_repr(Self) -> @debug.Repr
+pub fn ElementHighContrastAdjustment::to_string(Self) -> String
+pub fn ElementHighContrastAdjustment::without(Self, Self) -> Self
+pub impl BitAnd for ElementHighContrastAdjustment
+pub impl BitOr for ElementHighContrastAdjustment
+pub impl BitXOr for ElementHighContrastAdjustment
+pub impl Show for ElementHighContrastAdjustment
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum ElementTheme {
+  Default
+  Light
+  Dark
+  Unrecognized(Int32)
+}
+pub fn ElementTheme::equal(Self, Self) -> Bool
+pub fn ElementTheme::from_int(Int32) -> Self
+pub fn ElementTheme::hash(Self) -> Int32
+pub fn ElementTheme::hash_combine(Self, Hasher) -> Unit
+pub fn ElementTheme::name(Self) -> String
+pub fn ElementTheme::not_equal(Self, Self) -> Bool
+pub fn ElementTheme::output(Self, &Logger) -> Unit
+pub fn ElementTheme::to_int(Self) -> Int32
+pub fn ElementTheme::to_repr(Self) -> @debug.Repr
+pub fn ElementTheme::to_string(Self) -> String
+pub impl Show for ElementTheme
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum FlowDirection {
+  LeftToRight
+  RightToLeft
+  Unrecognized(Int32)
+}
+pub fn FlowDirection::equal(Self, Self) -> Bool
+pub fn FlowDirection::from_int(Int32) -> Self
+pub fn FlowDirection::hash(Self) -> Int32
+pub fn FlowDirection::hash_combine(Self, Hasher) -> Unit
+pub fn FlowDirection::name(Self) -> String
+pub fn FlowDirection::not_equal(Self, Self) -> Bool
+pub fn FlowDirection::output(Self, &Logger) -> Unit
+pub fn FlowDirection::to_int(Self) -> Int32
+pub fn FlowDirection::to_repr(Self) -> @debug.Repr
+pub fn FlowDirection::to_string(Self) -> String
+pub impl Show for FlowDirection
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum FocusState {
+  Unfocused
+  Pointer
+  Keyboard
+  Programmatic
+  Unrecognized(Int32)
+}
+pub fn FocusState::equal(Self, Self) -> Bool
+pub fn FocusState::from_int(Int32) -> Self
+pub fn FocusState::hash(Self) -> Int32
+pub fn FocusState::hash_combine(Self, Hasher) -> Unit
+pub fn FocusState::name(Self) -> String
+pub fn FocusState::not_equal(Self, Self) -> Bool
+pub fn FocusState::output(Self, &Logger) -> Unit
+pub fn FocusState::to_int(Self) -> Int32
+pub fn FocusState::to_repr(Self) -> @debug.Repr
+pub fn FocusState::to_string(Self) -> String
+pub impl Show for FocusState
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum FocusVisualKind {
+  DottedLine
+  HighVisibility
+  Reveal
+  Unrecognized(Int32)
+}
+pub fn FocusVisualKind::equal(Self, Self) -> Bool
+pub fn FocusVisualKind::from_int(Int32) -> Self
+pub fn FocusVisualKind::hash(Self) -> Int32
+pub fn FocusVisualKind::hash_combine(Self, Hasher) -> Unit
+pub fn FocusVisualKind::name(Self) -> String
+pub fn FocusVisualKind::not_equal(Self, Self) -> Bool
+pub fn FocusVisualKind::output(Self, &Logger) -> Unit
+pub fn FocusVisualKind::to_int(Self) -> Int32
+pub fn FocusVisualKind::to_repr(Self) -> @debug.Repr
+pub fn FocusVisualKind::to_string(Self) -> String
+pub impl Show for FocusVisualKind
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum HorizontalAlignment {
+  Left
+  Center
+  Right
+  Stretch
+  Unrecognized(Int32)
+}
+pub fn HorizontalAlignment::equal(Self, Self) -> Bool
+pub fn HorizontalAlignment::from_int(Int32) -> Self
+pub fn HorizontalAlignment::hash(Self) -> Int32
+pub fn HorizontalAlignment::hash_combine(Self, Hasher) -> Unit
+pub fn HorizontalAlignment::name(Self) -> String
+pub fn HorizontalAlignment::not_equal(Self, Self) -> Bool
+pub fn HorizontalAlignment::output(Self, &Logger) -> Unit
+pub fn HorizontalAlignment::to_int(Self) -> Int32
+pub fn HorizontalAlignment::to_repr(Self) -> @debug.Repr
+pub fn HorizontalAlignment::to_string(Self) -> String
+pub impl Show for HorizontalAlignment
+
+pub struct IApplication(@Win32Runtime.ComPtr)
+pub fn IApplication::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IApplication::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IApplication::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IApplication::cast_as(Self) -> T?
+#deprecated
+pub fn IApplication::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IApplication::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IApplication::debug_settings(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IApplication::exit(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplication::focus_visual_kind(Self) -> FocusVisualKind raise @Win32Runtime.Win32Failure
+pub fn IApplication::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IApplication::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IApplication::high_contrast_adjustment(Self) -> ApplicationHighContrastAdjustment raise @Win32Runtime.Win32Failure
+pub fn IApplication::iid() -> @Win32Runtime.Guid
+pub fn IApplication::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IApplication::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IApplication::release(Self) -> Unit
+pub fn IApplication::requested_theme(Self) -> ApplicationTheme raise @Win32Runtime.Win32Failure
+pub fn IApplication::resources(Self) -> IResourceDictionary? raise @Win32Runtime.Win32Failure
+pub fn IApplication::set_focus_visual_kind(Self, FocusVisualKind) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplication::set_high_contrast_adjustment(Self, ApplicationHighContrastAdjustment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplication::set_requested_theme(Self, ApplicationTheme) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplication::set_resources(Self, IResourceDictionary) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplication::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IApplication
+pub impl @Win32Runtime.ComInterface for IApplication
+pub impl @Win32Runtime.IsComInterface for IApplication
+
+pub struct IApplicationFactory(@Win32Runtime.ComPtr)
+pub fn IApplicationFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IApplicationFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IApplicationFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IApplicationFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IApplicationFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IApplicationFactory::create_instance(Self, @Win32Runtime.ComPtr) -> (@Win32Runtime.ComPtr?, IApplication) raise @Win32Runtime.Win32Failure
+pub fn IApplicationFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IApplicationFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IApplicationFactory::iid() -> @Win32Runtime.Guid
+pub fn IApplicationFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IApplicationFactory::release(Self) -> Unit
+pub fn IApplicationFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IApplicationFactory
+pub impl @Win32Runtime.ComInterface for IApplicationFactory
+pub impl @Win32Runtime.IsComInterface for IApplicationFactory
+
+pub struct IApplicationOverrides(@Win32Runtime.ComPtr)
+pub fn IApplicationOverrides::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IApplicationOverrides::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IApplicationOverrides::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationOverrides::cast_as(Self) -> T?
+#deprecated
+pub fn IApplicationOverrides::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IApplicationOverrides::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IApplicationOverrides::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IApplicationOverrides::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IApplicationOverrides::iid() -> @Win32Runtime.Guid
+pub fn IApplicationOverrides::implement(IApplicationOverridesImpl) -> @Win32Runtime.ComObject raise @Win32Runtime.Win32Failure
+pub fn IApplicationOverrides::on_launched(Self, ILaunchActivatedEventArgs) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplicationOverrides::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationOverrides::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IApplicationOverrides::release(Self) -> Unit
+pub fn IApplicationOverrides::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IApplicationOverrides
+pub impl @Win32Runtime.ComInterface for IApplicationOverrides
+pub impl @Win32Runtime.IsComInterface for IApplicationOverrides
+
+pub(all) struct IApplicationOverridesImpl {
+  on_launched : (ILaunchActivatedEventArgs) -> Unit raise @Win32Runtime.Win32Failure
+}
+
+pub struct IApplicationStatics(@Win32Runtime.ComPtr)
+pub fn IApplicationStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IApplicationStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IApplicationStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IApplicationStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IApplicationStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IApplicationStatics::current(Self) -> IApplication? raise @Win32Runtime.Win32Failure
+pub fn IApplicationStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IApplicationStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IApplicationStatics::iid() -> @Win32Runtime.Guid
+pub fn IApplicationStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IApplicationStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IApplicationStatics::release(Self) -> Unit
+pub fn IApplicationStatics::start(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IApplicationStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IApplicationStatics
+pub impl @Win32Runtime.ComInterface for IApplicationStatics
+pub impl @Win32Runtime.IsComInterface for IApplicationStatics
+
+pub struct IFrameworkElement(@Win32Runtime.ComPtr)
+pub fn IFrameworkElement::actual_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::actual_theme(Self) -> ElementTheme raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::actual_width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::allow_focus_on_interaction(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::allow_focus_when_disabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IFrameworkElement::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IFrameworkElement::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IFrameworkElement::cast_as(Self) -> T?
+#deprecated
+pub fn IFrameworkElement::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFrameworkElement::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFrameworkElement::data_context(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::find_name(Self, String) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::flow_direction(Self) -> FlowDirection raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::focus_visual_margin(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::focus_visual_primary_brush(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::focus_visual_primary_thickness(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::focus_visual_secondary_brush(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::focus_visual_secondary_thickness(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IFrameworkElement::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFrameworkElement::get_binding_expression(Self, @Win32Runtime.ComPtr) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::horizontal_alignment(Self) -> HorizontalAlignment raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::iid() -> @Win32Runtime.Guid
+pub fn IFrameworkElement::is_loaded(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::language(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::margin(Self) -> Thickness raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::max_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::max_width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::min_height(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::min_width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::name(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::parent(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFrameworkElement::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::release(Self) -> Unit
+pub fn IFrameworkElement::requested_theme(Self) -> ElementTheme raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::resources(Self) -> IResourceDictionary? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_allow_focus_on_interaction(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_allow_focus_when_disabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_binding(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_data_context(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_flow_direction(Self, FlowDirection) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_focus_visual_margin(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_focus_visual_primary_brush(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_focus_visual_primary_thickness(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_focus_visual_secondary_brush(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_focus_visual_secondary_thickness(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_height(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_horizontal_alignment(Self, HorizontalAlignment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_language(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_margin(Self, Thickness) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_max_height(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_max_width(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_min_height(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_min_width(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_name(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_requested_theme(Self, ElementTheme) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_resources(Self, IResourceDictionary) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_style(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_tag(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_vertical_alignment(Self, VerticalAlignment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::set_width(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::style(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::tag(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::tap(Self, (Self) -> Unit) -> Self
+pub fn IFrameworkElement::triggers(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::vertical_alignment(Self) -> VerticalAlignment raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElement::width(Self) -> Double raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFrameworkElement
+pub impl @Win32Runtime.ComInterface for IFrameworkElement
+pub impl @Win32Runtime.IsComInterface for IFrameworkElement
+
+pub struct IFrameworkElementStatics(@Win32Runtime.ComPtr)
+pub fn IFrameworkElementStatics::actual_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::actual_theme_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::actual_width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::allow_focus_on_interaction_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::allow_focus_when_disabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IFrameworkElementStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IFrameworkElementStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IFrameworkElementStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IFrameworkElementStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IFrameworkElementStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IFrameworkElementStatics::data_context_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::defer_tree(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::flow_direction_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::focus_visual_margin_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::focus_visual_primary_brush_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::focus_visual_primary_thickness_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::focus_visual_secondary_brush_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::focus_visual_secondary_thickness_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IFrameworkElementStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IFrameworkElementStatics::height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::horizontal_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::iid() -> @Win32Runtime.Guid
+pub fn IFrameworkElementStatics::language_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::margin_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::max_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::max_width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::min_height_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::min_width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::name_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IFrameworkElementStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::release(Self) -> Unit
+pub fn IFrameworkElementStatics::requested_theme_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::style_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::tag_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IFrameworkElementStatics::vertical_alignment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IFrameworkElementStatics::width_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IFrameworkElementStatics
+pub impl @Win32Runtime.ComInterface for IFrameworkElementStatics
+pub impl @Win32Runtime.IsComInterface for IFrameworkElementStatics
+
+pub struct ILaunchActivatedEventArgs(@Win32Runtime.ComPtr)
+pub fn ILaunchActivatedEventArgs::arguments(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn ILaunchActivatedEventArgs::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn ILaunchActivatedEventArgs::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] ILaunchActivatedEventArgs::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] ILaunchActivatedEventArgs::cast_as(Self) -> T?
+#deprecated
+pub fn ILaunchActivatedEventArgs::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn ILaunchActivatedEventArgs::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn ILaunchActivatedEventArgs::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn ILaunchActivatedEventArgs::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn ILaunchActivatedEventArgs::iid() -> @Win32Runtime.Guid
+pub fn ILaunchActivatedEventArgs::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] ILaunchActivatedEventArgs::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn ILaunchActivatedEventArgs::release(Self) -> Unit
+pub fn ILaunchActivatedEventArgs::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for ILaunchActivatedEventArgs
+pub impl @Win32Runtime.ComInterface for ILaunchActivatedEventArgs
+pub impl @Win32Runtime.IsComInterface for ILaunchActivatedEventArgs
+
+pub struct IResourceDictionary(@Win32Runtime.ComPtr)
+pub fn IResourceDictionary::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IResourceDictionary::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IResourceDictionary::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IResourceDictionary::cast_as(Self) -> T?
+#deprecated
+pub fn IResourceDictionary::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IResourceDictionary::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IResourceDictionary::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IResourceDictionary::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IResourceDictionary::iid() -> @Win32Runtime.Guid
+pub fn IResourceDictionary::merged_dictionaries(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IResourceDictionary::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IResourceDictionary::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IResourceDictionary::release(Self) -> Unit
+pub fn IResourceDictionary::tap(Self, (Self) -> Unit) -> Self
+pub fn IResourceDictionary::theme_dictionaries(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IResourceDictionary
+pub impl @Win32Runtime.ComInterface for IResourceDictionary
+pub impl @Win32Runtime.IsComInterface for IResourceDictionary
+
+pub struct IUIElement(@Win32Runtime.ComPtr)
+pub fn IUIElement::access_key(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IUIElement::access_key_scope_owner(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::add_handler(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::allow_drop(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IUIElement::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IUIElement::cache_mode(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::can_be_scroll_anchor(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::can_drag(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::cancel_direct_manipulations(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::capture_pointer(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IUIElement::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IUIElement::cast_as(Self) -> T?
+pub fn IUIElement::clip(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IUIElement::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUIElement::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IUIElement::composite_mode(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::context_flyout(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::exit_display_mode_on_access_key_invoked(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::focus(Self, FocusState) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::focus_state(Self) -> FocusState raise @Win32Runtime.Win32Failure
+pub fn IUIElement::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IUIElement::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IUIElement::high_contrast_adjustment(Self) -> ElementHighContrastAdjustment raise @Win32Runtime.Win32Failure
+pub fn IUIElement::iid() -> @Win32Runtime.Guid
+pub fn IUIElement::invalidate_arrange(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::invalidate_measure(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_access_key_scope(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_double_tap_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_hit_test_visible(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_holding_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_right_tap_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_tab_stop(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::is_tap_enabled(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::key_tip_horizontal_offset(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IUIElement::key_tip_placement_mode(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::key_tip_target(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::key_tip_vertical_offset(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IUIElement::keyboard_accelerator_placement_mode(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::keyboard_accelerator_placement_target(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::keyboard_accelerators(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::lights(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::manipulation_mode(Self) -> UInt32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::opacity(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IUIElement::opacity_transition(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::pointer_captures(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::projection(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIElement::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IUIElement::rasterization_scale(Self) -> Double raise @Win32Runtime.Win32Failure
+pub fn IUIElement::release(Self) -> Unit
+pub fn IUIElement::release_pointer_capture(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::release_pointer_captures(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::remove_handler(Self, @Win32Runtime.ComPtr, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::render_transform(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::rotation(Self) -> Float raise @Win32Runtime.Win32Failure
+pub fn IUIElement::rotation_transition(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::scale_transition(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_access_key(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_access_key_scope_owner(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_allow_drop(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_cache_mode(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_can_be_scroll_anchor(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_can_drag(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_clip(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_composite_mode(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_context_flyout(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_exit_display_mode_on_access_key_invoked(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_high_contrast_adjustment(Self, ElementHighContrastAdjustment) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_access_key_scope(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_double_tap_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_hit_test_visible(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_holding_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_right_tap_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_tab_stop(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_is_tap_enabled(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_key_tip_horizontal_offset(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_key_tip_placement_mode(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_key_tip_target(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_key_tip_vertical_offset(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_keyboard_accelerator_placement_mode(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_keyboard_accelerator_placement_target(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_manipulation_mode(Self, UInt32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_opacity(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_opacity_transition(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_projection(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_rasterization_scale(Self, Double) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_render_transform(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_rotation(Self, Float) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_rotation_transition(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_scale_transition(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_shadow(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_tab_focus_navigation(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_tab_index(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_transform3_d(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_transitions(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_translation_transition(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_use_layout_rounding(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_use_system_focus_visuals(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_visibility(Self, Visibility) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xaml_root(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_down(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_down_navigation_strategy(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_keyboard_navigation(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_left(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_left_navigation_strategy(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_right(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_right_navigation_strategy(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_up(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::set_xy_focus_up_navigation_strategy(Self, Int32) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::shadow(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::start_bring_into_view(Self, options? : @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::tab_focus_navigation(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::tab_index(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::tap(Self, (Self) -> Unit) -> Self
+pub fn IUIElement::transform3_d(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::transform_to_visual(Self, Self) -> @Win32Runtime.ComPtr raise @Win32Runtime.Win32Failure
+pub fn IUIElement::transitions(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::translation_transition(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::try_invoke_keyboard_accelerator(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::update_layout(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElement::use_layout_rounding(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::use_system_focus_visuals(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElement::visibility(Self) -> Visibility raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xaml_root(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_down(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_down_navigation_strategy(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_keyboard_navigation(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_left(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_left_navigation_strategy(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_right(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_right_navigation_strategy(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_up(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElement::xy_focus_up_navigation_strategy(Self) -> Int32 raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IUIElement
+pub impl @Win32Runtime.ComInterface for IUIElement
+pub impl @Win32Runtime.IsComInterface for IUIElement
+
+pub struct IUIElementStatics(@Win32Runtime.ComPtr)
+pub fn IUIElementStatics::access_key_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::access_key_scope_owner_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::allow_drop_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IUIElementStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn IUIElementStatics::bring_into_view_requested_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::cache_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::can_be_scroll_anchor_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::can_drag_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.AsComPtr] IUIElementStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IUIElementStatics::cast_as(Self) -> T?
+pub fn IUIElementStatics::character_received_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::clip_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IUIElementStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IUIElementStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IUIElementStatics::composite_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::context_flyout_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::context_requested_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::double_tapped_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::drag_enter_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::drag_leave_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::drag_over_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::drop_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::exit_display_mode_on_access_key_invoked_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::focus_state_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IUIElementStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IUIElementStatics::getting_focus_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::high_contrast_adjustment_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::holding_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::iid() -> @Win32Runtime.Guid
+pub fn IUIElementStatics::is_access_key_scope_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::is_double_tap_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::is_hit_test_visible_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::is_holding_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::is_right_tap_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::is_tab_stop_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::is_tap_enabled_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::key_down_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::key_tip_horizontal_offset_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::key_tip_placement_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::key_tip_target_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::key_tip_vertical_offset_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::key_up_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::keyboard_accelerator_placement_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::keyboard_accelerator_placement_target_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::lights_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::losing_focus_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::manipulation_completed_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::manipulation_delta_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::manipulation_inertia_starting_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::manipulation_mode_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::manipulation_started_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::manipulation_starting_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::no_focus_candidate_found_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::opacity_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_canceled_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_capture_lost_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_captures_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_entered_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_exited_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_moved_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_pressed_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_released_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::pointer_wheel_changed_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::preview_key_down_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::preview_key_up_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::projection_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IUIElementStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::register_as_scroll_port(Self, IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::release(Self) -> Unit
+pub fn IUIElementStatics::render_transform_origin_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::render_transform_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::right_tapped_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::shadow_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::tab_focus_navigation_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::tab_index_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IUIElementStatics::tapped_event(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::transform3_d_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::transitions_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::try_start_direct_manipulation(Self, @Win32Runtime.ComPtr) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::use_layout_rounding_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::use_system_focus_visuals_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::visibility_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_down_navigation_strategy_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_down_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_keyboard_navigation_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_left_navigation_strategy_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_left_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_right_navigation_strategy_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_right_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_up_navigation_strategy_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IUIElementStatics::xy_focus_up_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IUIElementStatics
+pub impl @Win32Runtime.ComInterface for IUIElementStatics
+pub impl @Win32Runtime.IsComInterface for IUIElementStatics
+
+pub struct IWindow(@Win32Runtime.ComPtr)
+pub fn IWindow::activate(Self) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWindow::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IWindow::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IWindow::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IWindow::cast_as(Self) -> T?
+pub fn IWindow::close(Self) -> Unit raise @Win32Runtime.Win32Failure
+#deprecated
+pub fn IWindow::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindow::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindow::content(Self) -> IUIElement? raise @Win32Runtime.Win32Failure
+pub fn IWindow::extends_content_into_title_bar(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub fn IWindow::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IWindow::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindow::hwnd(Self) -> UInt64
+pub fn IWindow::iid() -> @Win32Runtime.Guid
+pub fn IWindow::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindow::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindow::release(Self) -> Unit
+pub fn IWindow::set_content(Self, IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWindow::set_extends_content_into_title_bar(Self, Bool) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWindow::set_title(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWindow::set_title_bar(Self, IUIElement) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IWindow::tap(Self, (Self) -> Unit) -> Self
+pub fn IWindow::title(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IWindow::visible(Self) -> Bool raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IWindow
+pub impl @Win32Runtime.ComInterface for IWindow
+pub impl @Win32Runtime.IsComInterface for IWindow
+
+pub struct IWindowFactory(@Win32Runtime.ComPtr)
+pub fn IWindowFactory::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IWindowFactory::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IWindowFactory::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IWindowFactory::cast_as(Self) -> T?
+#deprecated
+pub fn IWindowFactory::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindowFactory::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindowFactory::create_instance(Self, @Win32Runtime.ComPtr) -> (@Win32Runtime.ComPtr?, IWindow) raise @Win32Runtime.Win32Failure
+pub fn IWindowFactory::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowFactory::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowFactory::iid() -> @Win32Runtime.Guid
+pub fn IWindowFactory::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowFactory::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindowFactory::release(Self) -> Unit
+pub fn IWindowFactory::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IWindowFactory
+pub impl @Win32Runtime.ComInterface for IWindowFactory
+pub impl @Win32Runtime.IsComInterface for IWindowFactory
+
+pub struct IWindowStatics(@Win32Runtime.ComPtr)
+pub fn IWindowStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IWindowStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IWindowStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IWindowStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IWindowStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IWindowStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IWindowStatics::current(Self) -> IWindow? raise @Win32Runtime.Win32Failure
+pub fn IWindowStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IWindowStatics::iid() -> @Win32Runtime.Guid
+pub fn IWindowStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IWindowStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IWindowStatics::release(Self) -> Unit
+pub fn IWindowStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IWindowStatics
+pub impl @Win32Runtime.ComInterface for IWindowStatics
+pub impl @Win32Runtime.IsComInterface for IWindowStatics
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct Thickness {
+  left : Double
+  top : Double
+  right : Double
+  bottom : Double
+}
+pub fn Thickness::equal(Self, Self) -> Bool
+pub fn Thickness::hash(Self) -> Int32
+pub fn Thickness::hash_combine(Self, Hasher) -> Unit
+pub fn Thickness::not_equal(Self, Self) -> Bool
+pub fn Thickness::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum VerticalAlignment {
+  Top
+  Center
+  Bottom
+  Stretch
+  Unrecognized(Int32)
+}
+pub fn VerticalAlignment::equal(Self, Self) -> Bool
+pub fn VerticalAlignment::from_int(Int32) -> Self
+pub fn VerticalAlignment::hash(Self) -> Int32
+pub fn VerticalAlignment::hash_combine(Self, Hasher) -> Unit
+pub fn VerticalAlignment::name(Self) -> String
+pub fn VerticalAlignment::not_equal(Self, Self) -> Bool
+pub fn VerticalAlignment::output(Self, &Logger) -> Unit
+pub fn VerticalAlignment::to_int(Self) -> Int32
+pub fn VerticalAlignment::to_repr(Self) -> @debug.Repr
+pub fn VerticalAlignment::to_string(Self) -> String
+pub impl Show for VerticalAlignment
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Visibility {
+  Visible
+  Collapsed
+  Unrecognized(Int32)
+}
+pub fn Visibility::equal(Self, Self) -> Bool
+pub fn Visibility::from_int(Int32) -> Self
+pub fn Visibility::hash(Self) -> Int32
+pub fn Visibility::hash_combine(Self, Hasher) -> Unit
+pub fn Visibility::name(Self) -> String
+pub fn Visibility::not_equal(Self, Self) -> Bool
+pub fn Visibility::output(Self, &Logger) -> Unit
+pub fn Visibility::to_int(Self) -> Int32
+pub fn Visibility::to_repr(Self) -> @debug.Repr
+pub fn Visibility::to_string(Self) -> String
+pub impl Show for Visibility
+
+// Type aliases
+
+// Traits

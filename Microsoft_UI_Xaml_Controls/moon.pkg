@@ -1,0 +1,10 @@
+// WinUI 3 projection of Microsoft.UI.Xaml.Controls.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/win32/Win32Runtime",
+  "opraying/win32/Roapi",
+  "opraying/win32/Microsoft_UI_Xaml",
+}
+
+supported_targets = "native"

@@ -1,0 +1,16 @@
+# WinUI 3 WinRT projection: Microsoft.UI.Content
+# Metadata: _cache/winui3/Microsoft.UI.winmd (scripts/fetch-winui-winmd.sh).
+[unit]
+framework = "Microsoft_UI_Content"
+winmd = "_cache/winui3/Microsoft.UI.winmd"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Microsoft.UI.Content"
+types = [
+  "DesktopChildSiteBridge",
+  "IDesktopChildSiteBridge",
+  "DesktopSiteBridge",
+  "IDesktopSiteBridge",
+  "ContentSizePolicy",
+]

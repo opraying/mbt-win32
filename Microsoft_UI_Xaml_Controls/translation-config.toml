@@ -1,0 +1,48 @@
+# WinUI 3 WinRT projection: Microsoft.UI.Xaml.Controls
+# Metadata: _cache/winui3/Microsoft.UI.Xaml.winmd (scripts/fetch-winui-winmd.sh).
+[unit]
+framework = "Microsoft_UI_Xaml_Controls"
+winmd = "_cache/winui3/Microsoft.UI.Xaml.winmd"
+stub = "winrt.generated"
+
+[winrt]
+namespace = "Microsoft.UI.Xaml.Controls"
+deps = ["Microsoft_UI_Xaml"]
+types = [
+  "Panel",
+  "IPanel",
+  "Canvas",
+  "ICanvas",
+  "ICanvasStatics",
+  "StackPanel",
+  "IStackPanel",
+  "Grid",
+  "IGrid",
+  "Border",
+  "IBorder",
+  "Control",
+  "IControl",
+  "ContentControl",
+  "IContentControl",
+  "TextBlock",
+  "ITextBlock",
+  "Button",
+  "IButton",
+  "ToggleSwitch",
+  "IToggleSwitch",
+  "CheckBox",
+  "ICheckBox",
+  "RadioButton",
+  "IRadioButton",
+  "TextBox",
+  "ITextBox",
+  "Slider",
+  "ISlider",
+  "ProgressBar",
+  "IProgressBar",
+  "ScrollViewer",
+  "IScrollViewer",
+  "XamlControlsResources",
+  "IXamlControlsResources",
+  "Orientation",
+]
