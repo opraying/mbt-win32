@@ -390,8 +390,21 @@ extern "C" fn tp_timer_set_ffi(
 extern "C" fn tp_timer_shutdown_ffi(h : TpHandle) -> Unit = "win32_tp_timer_shutdown"
 
 ///|
-/// Runs on a pool thread with the GIL held (`op == 0`: run callback, `op < 0`:
-/// unregister slot during Perceus finalization).
+extern "C" fn tp_pop_dropped_slot_ffi() -> UInt64 = "win32_tp_pop_dropped_slot"
+
+///|
+fn tp_drain_dropped_slots() -> Unit {
+  while true {
+    let slot = tp_pop_dropped_slot_ffi()
+    if slot == 0UL {
+      break
+    }
+    tp_slots.remove(slot)
+  }
+}
+
+///|
+/// Runs on a pool thread with the GIL held (`op == 0`: run callback).
 fn tp_dispatch(slot : UInt64, op : Int32) -> Unit {
   if op < 0 {
     tp_slots.remove(slot)
@@ -405,6 +418,7 @@ fn tp_dispatch(slot : UInt64, op : Int32) -> Unit {
 
 ///|
 fn tp_register(f : ThreadpoolCallback) -> UInt64 {
+  tp_drain_dropped_slots()
   if !tp_bound.val {
     tp_bound.val = true
     tp_bind_dispatch_ffi(fn(slot, op) { tp_dispatch(slot, op) })
@@ -418,6 +432,7 @@ fn tp_register(f : ThreadpoolCallback) -> UInt64 {
 ///|
 /// Registered work/timer closures not yet closed (0 = no leaks).
 pub fn live_threadpool_callbacks() -> Int32 {
+  tp_drain_dropped_slots()
   tp_slots.length()
 }
 

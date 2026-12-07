@@ -139,6 +139,7 @@ pub fn wait_handle(
   h : OwnedHandle,
   timeout_ms : UInt32,
 ) -> UInt32 raise Win32Failure {
+  defer keep_alive_handle(h)
   let r = win32_wait_handle(h.raw(), timeout_ms)
   if r == 0xFFFFFFFFU {
     raise Win32ErrorCode(get_last_error())
@@ -149,6 +150,7 @@ pub fn wait_handle(
 ///|
 /// \`GetExitCodeThread\` (\`259\` = \`STILL_ACTIVE\` while running).
 pub fn thread_exit_code(h : OwnedHandle) -> UInt32 raise Win32Failure {
+  defer keep_alive_handle(h)
   let out : FixedArray[UInt32] = FixedArray::make(1, 0U)
   if win32_thread_exit_code(h.raw(), out) == 0 {
     raise Win32ErrorCode(get_last_error())
@@ -392,8 +394,29 @@ extern "C" fn win32_waker_wake_ffi(w : MainLoopWaker) -> Unit = "win32_waker_wak
 extern "C" fn win32_waker_is_active_ffi(w : MainLoopWaker) -> Int32 = "win32_waker_is_active"
 
 ///|
+extern "C" fn win32_drain_deferred_releases_ffi() -> Unit = "win32_drain_deferred_releases"
+
+///|
+/// Drain all deferred COM/OLE/GIL-source releases queued by Perceus finalizers
+/// on the current OS thread. Safe to call at any non-finalizer point; preserves
+/// `GetLastError()`.
+pub fn drain_deferred_releases() -> Unit {
+  win32_drain_deferred_releases_ffi()
+}
+
+///|
 #borrow(w)
 extern "C" fn win32_waker_close_ffi(w : MainLoopWaker) -> Unit = "win32_waker_close"
+
+///|
+#borrow(w)
+extern "C" fn win32_waker_retain_raw_ffi(w : MainLoopWaker) -> UInt64 = "win32_waker_retain_raw"
+
+///|
+extern "C" fn win32_waker_wake_raw_ffi(raw_state : UInt64) -> Unit = "win32_waker_wake_raw"
+
+///|
+extern "C" fn win32_waker_release_raw_ffi(raw_state : UInt64) -> Unit = "win32_waker_release_raw"
 
 ///|
 /// Create an active `MainLoopWaker` that runs `on_wake` on the main loop when
@@ -408,6 +431,27 @@ pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
 /// Never acquires the MoonBit GIL or allocates on the MoonBit heap.
 pub fn MainLoopWaker::wake(self : MainLoopWaker) -> Unit {
   win32_waker_wake_ffi(self)
+}
+
+///|
+/// Retain a refcounted raw C waker handle (`0UL` if closed) that foreign OS
+/// threads can wake with `waker_wake_raw` without touching MoonBit heap state.
+/// Pair every non-zero return value with `waker_release_raw`.
+pub fn MainLoopWaker::retain_raw(self : MainLoopWaker) -> UInt64 {
+  win32_waker_retain_raw_ffi(self)
+}
+
+///|
+/// Wake a retained raw handle returned by `MainLoopWaker::retain_raw`.
+/// Safe from any OS thread without holding the MoonBit GIL.
+pub fn waker_wake_raw(raw_state : UInt64) -> Unit {
+  win32_waker_wake_raw_ffi(raw_state)
+}
+
+///|
+/// Release a retained raw handle returned by `MainLoopWaker::retain_raw`.
+pub fn waker_release_raw(raw_state : UInt64) -> Unit {
+  win32_waker_release_raw_ffi(raw_state)
 }
 
 ///|

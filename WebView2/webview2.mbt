@@ -442,12 +442,12 @@ pub fn create_environment(
     ],
   )
   let handler = obj.into_com()
+  defer ignore(handler.release())
   let hr = win32_wv2_create_environment_ffi(
     browser_executable_folder,
     user_data_folder,
     handler.raw(),
   )
-  ignore(handler.release())
   @Win32Runtime.check_hresult(hr)
 }
 

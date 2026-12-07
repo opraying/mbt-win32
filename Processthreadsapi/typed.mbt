@@ -457,6 +457,7 @@ pub fn open_process_token_owned(
 pub fn process_priority_class(
   process : @Win32Runtime.OwnedHandle,
 ) -> UInt32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(process)
   let cls = get_priority_class(process.raw())
   if cls == 0U {
     @Win32Runtime.raise_win32_error(@Win32Runtime.get_last_error())
@@ -480,6 +481,7 @@ pub fn set_process_priority_class(
   process : @Win32Runtime.OwnedHandle,
   priority_class : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(process)
   @Win32Runtime.check_win32_bool(
     set_priority_class(process.raw(), priority_class),
   )

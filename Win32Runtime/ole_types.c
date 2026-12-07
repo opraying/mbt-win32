@@ -6,7 +6,7 @@
 // Off Windows, provides faithful in-memory mock implementations with exact
 // Win64/ARM64 struct sizes and leak counters for host unit tests.
 
-#include "win32_target.generated.h"
+#include "runtime.h"
 #include <moonbit.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -66,97 +66,106 @@ typedef int32_t(WINAPI *sa_unaccess_fn)(void *);
 typedef int32_t(WINAPI *sa_get_bound_fn)(void *, uint32_t, int32_t *);
 typedef int32_t(WINAPI *sa_get_vt_fn)(void *, uint16_t *);
 
-static HMODULE oleaut32_mod(void) {
-  static HMODULE m = NULL;
-  if (m == NULL) m = LoadLibraryW(L"oleaut32.dll");
-  return m;
+static INIT_ONCE g_ole_api_once = INIT_ONCE_STATIC_INIT;
+static sys_alloc_len_fn g_sys_alloc_len = NULL;
+static sys_free_fn g_sys_free = NULL;
+static sys_len_fn g_sys_len = NULL;
+static variant_clear_fn g_variant_clear = NULL;
+static propvariant_clear_fn g_propvariant_clear = NULL;
+static cotask_alloc_fn g_cotask_alloc = NULL;
+static sa_create_vec_fn g_sa_create_vec = NULL;
+static sa_destroy_fn g_sa_destroy = NULL;
+static sa_access_fn g_sa_access = NULL;
+static sa_unaccess_fn g_sa_unaccess = NULL;
+static sa_get_bound_fn g_sa_get_lbound = NULL;
+static sa_get_bound_fn g_sa_get_ubound = NULL;
+static sa_get_vt_fn g_sa_get_vt = NULL;
+
+static BOOL CALLBACK ole_api_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE m_oleaut = LoadLibraryExW(L"oleaut32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  if (m_oleaut != NULL) {
+    g_sys_alloc_len = (sys_alloc_len_fn)(void *)GetProcAddress(m_oleaut, "SysAllocStringLen");
+    g_sys_free = (sys_free_fn)(void *)GetProcAddress(m_oleaut, "SysFreeString");
+    g_sys_len = (sys_len_fn)(void *)GetProcAddress(m_oleaut, "SysStringLen");
+    g_variant_clear = (variant_clear_fn)(void *)GetProcAddress(m_oleaut, "VariantClear");
+    g_sa_create_vec = (sa_create_vec_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayCreateVector");
+    g_sa_destroy = (sa_destroy_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayDestroy");
+    g_sa_access = (sa_access_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayAccessData");
+    g_sa_unaccess = (sa_unaccess_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayUnaccessData");
+    g_sa_get_lbound = (sa_get_bound_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayGetLBound");
+    g_sa_get_ubound = (sa_get_bound_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayGetUBound");
+    g_sa_get_vt = (sa_get_vt_fn)(void *)GetProcAddress(m_oleaut, "SafeArrayGetVartype");
+  }
+  HMODULE m_ole32 = LoadLibraryExW(L"ole32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  if (m_ole32 != NULL) {
+    g_propvariant_clear =
+        (propvariant_clear_fn)(void *)GetProcAddress(m_ole32, "PropVariantClear");
+    g_cotask_alloc = (cotask_alloc_fn)(void *)GetProcAddress(m_ole32, "CoTaskMemAlloc");
+  }
+  return TRUE;
 }
-static HMODULE ole32_mod(void) {
-  static HMODULE m = NULL;
-  if (m == NULL) m = LoadLibraryW(L"ole32.dll");
-  return m;
+
+static void ole_ensure_api(void) {
+  InitOnceExecuteOnce(&g_ole_api_once, ole_api_init_cb, NULL, NULL);
 }
 
 static uint16_t *win_sys_alloc_len(const uint16_t *s, uint32_t n) {
-  static sys_alloc_len_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sys_alloc_len_fn)(void *)GetProcAddress(oleaut32_mod(), "SysAllocStringLen");
-  return fn ? fn(s, n) : NULL;
+  ole_ensure_api();
+  return g_sys_alloc_len ? g_sys_alloc_len(s, n) : NULL;
 }
 static void win_sys_free(uint16_t *b) {
-  static sys_free_fn fn = NULL;
   if (!b) return;
-  if (!fn && oleaut32_mod())
-    fn = (sys_free_fn)(void *)GetProcAddress(oleaut32_mod(), "SysFreeString");
-  if (fn) fn(b);
+  ole_ensure_api();
+  if (g_sys_free) g_sys_free(b);
 }
 static uint32_t win_sys_len(uint16_t *b) {
-  static sys_len_fn fn = NULL;
   if (!b) return 0;
-  if (!fn && oleaut32_mod())
-    fn = (sys_len_fn)(void *)GetProcAddress(oleaut32_mod(), "SysStringLen");
-  return fn ? fn(b) : 0;
+  ole_ensure_api();
+  return g_sys_len ? g_sys_len(b) : 0;
 }
 static int32_t win_variant_clear(void *v) {
-  static variant_clear_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (variant_clear_fn)(void *)GetProcAddress(oleaut32_mod(), "VariantClear");
-  return fn ? fn(v) : 0;
+  ole_ensure_api();
+  return g_variant_clear ? g_variant_clear(v) : 0;
 }
 static int32_t win_propvariant_clear(void *v) {
-  static propvariant_clear_fn fn = NULL;
-  if (!fn && ole32_mod())
-    fn = (propvariant_clear_fn)(void *)GetProcAddress(ole32_mod(), "PropVariantClear");
-  return fn ? fn(v) : 0;
+  ole_ensure_api();
+  return g_propvariant_clear ? g_propvariant_clear(v) : 0;
 }
 static void *win_cotask_alloc(size_t n) {
-  static cotask_alloc_fn fn = NULL;
-  if (!fn && ole32_mod())
-    fn = (cotask_alloc_fn)(void *)GetProcAddress(ole32_mod(), "CoTaskMemAlloc");
-  return fn ? fn(n) : NULL;
+  ole_ensure_api();
+  return g_cotask_alloc ? g_cotask_alloc(n) : NULL;
 }
 static void *win_sa_create_vector(uint16_t vt, int32_t lbound, uint32_t count) {
-  static sa_create_vec_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sa_create_vec_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayCreateVector");
-  return fn ? fn(vt, lbound, count) : NULL;
+  ole_ensure_api();
+  return g_sa_create_vec ? g_sa_create_vec(vt, lbound, count) : NULL;
 }
 static int32_t win_sa_destroy(void *psa) {
-  static sa_destroy_fn fn = NULL;
   if (!psa) return 0;
-  if (!fn && oleaut32_mod())
-    fn = (sa_destroy_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayDestroy");
-  return fn ? fn(psa) : 0;
+  ole_ensure_api();
+  return g_sa_destroy ? g_sa_destroy(psa) : 0;
 }
 static int32_t win_sa_access(void *psa, void **pdata) {
-  static sa_access_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sa_access_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayAccessData");
-  return fn ? fn(psa, pdata) : (int32_t)0x80004001u;
+  ole_ensure_api();
+  return g_sa_access ? g_sa_access(psa, pdata) : (int32_t)0x80004001u;
 }
 static int32_t win_sa_unaccess(void *psa) {
-  static sa_unaccess_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sa_unaccess_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayUnaccessData");
-  return fn ? fn(psa) : (int32_t)0x80004001u;
+  ole_ensure_api();
+  return g_sa_unaccess ? g_sa_unaccess(psa) : (int32_t)0x80004001u;
 }
 static int32_t win_sa_get_lbound(void *psa, uint32_t dim, int32_t *out) {
-  static sa_get_bound_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sa_get_bound_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayGetLBound");
-  return fn ? fn(psa, dim, out) : (int32_t)0x80004001u;
+  ole_ensure_api();
+  return g_sa_get_lbound ? g_sa_get_lbound(psa, dim, out) : (int32_t)0x80004001u;
 }
 static int32_t win_sa_get_ubound(void *psa, uint32_t dim, int32_t *out) {
-  static sa_get_bound_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sa_get_bound_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayGetUBound");
-  return fn ? fn(psa, dim, out) : (int32_t)0x80004001u;
+  ole_ensure_api();
+  return g_sa_get_ubound ? g_sa_get_ubound(psa, dim, out) : (int32_t)0x80004001u;
 }
 static int32_t win_sa_get_vartype(void *psa, uint16_t *out) {
-  static sa_get_vt_fn fn = NULL;
-  if (!fn && oleaut32_mod())
-    fn = (sa_get_vt_fn)(void *)GetProcAddress(oleaut32_mod(), "SafeArrayGetVartype");
-  return fn ? fn(psa, out) : (int32_t)0x80004001u;
+  ole_ensure_api();
+  return g_sa_get_vt ? g_sa_get_vt(psa, out) : (int32_t)0x80004001u;
 }
 #else
 /* Host mock BSTR: [uint32_t byte_len][uint16_t data[n + 1]] */
@@ -222,6 +231,15 @@ static int32_t win_sa_destroy(void *psa) {
     uint16_t **arr = (uint16_t **)sa->pvData;
     for (uint32_t i = 0; i < sa->cElements; i++) {
       if (arr[i]) win_sys_free(arr[i]);
+    }
+  } else if ((sa->vt == 9 || sa->vt == 13) && sa->pvData) { /* VT_DISPATCH / VT_UNKNOWN */
+    void **arr = (void **)sa->pvData;
+    typedef uint32_t (*rel_fn)(void *);
+    for (uint32_t i = 0; i < sa->cElements; i++) {
+      if (arr[i]) {
+        void **vtbl = *(void ***)arr[i];
+        ((rel_fn)vtbl[2])(arr[i]);
+      }
     }
   }
   free(sa->pvData);
@@ -383,14 +401,82 @@ int32_t win32_live_bstrs(void) { return (int32_t)ole_load(&g_live_bstrs); }
 typedef struct {
   uint8_t data[24];
   int32_t alive;
+  int32_t _pad; /* Keep sizeof % 8 == 0 for moonbit_make_external_object trailing finalize ptr. */
 } win32_variant_t;
+_Static_assert(sizeof(win32_variant_t) % 8 == 0, "win32_variant_t must be 8-byte aligned");
+
+static int ole_variant_may_hold_com(const uint8_t data[24]) {
+  uint16_t vt = 0;
+  memcpy(&vt, data, 2);
+  uint16_t base = (uint16_t)(vt & 0x0FFFu);
+  return base == 9u /* VT_DISPATCH */ ||
+         base == 13u /* VT_UNKNOWN */ ||
+         base == 12u /* VT_VARIANT */ ||
+         (vt & 0x2000u) != 0u /* VT_ARRAY */ ||
+         (vt & 0x1000u) != 0u /* VT_VECTOR */ ||
+         (vt & 0x4000u) != 0u /* VT_BYREF */;
+}
+
+static void ole_defer_variant_clear_cb(void *ctx) {
+  if (ctx == NULL) return;
+  (void)win_variant_clear(ctx);
+  free(ctx);
+}
+
+static void ole_defer_propvariant_clear_cb(void *ctx) {
+  if (ctx == NULL) return;
+  (void)win_propvariant_clear(ctx);
+  free(ctx);
+}
+
+static void ole_defer_sa_destroy_cb(void *psa) {
+  if (psa == NULL) return;
+  (void)win_sa_destroy(psa);
+}
+
+static void ole_clear_variant_explicit(uint8_t data[24]) {
+  uint8_t tmp[24];
+  memcpy(tmp, data, 24);
+  memset(data, 0, 24);
+  if (ole_variant_may_hold_com(tmp)) {
+    int32_t tok = win32_gil_release();
+    (void)win_variant_clear(tmp);
+    win32_gil_restore(tok);
+  } else {
+    (void)win_variant_clear(tmp);
+  }
+}
+
+static void ole_clear_propvariant_explicit(uint8_t data[24]) {
+  uint8_t tmp[24];
+  memcpy(tmp, data, 24);
+  memset(data, 0, 24);
+  if (ole_variant_may_hold_com(tmp)) {
+    int32_t tok = win32_gil_release();
+    (void)win_propvariant_clear(tmp);
+    win32_gil_restore(tok);
+  } else {
+    (void)win_propvariant_clear(tmp);
+  }
+}
 
 static void win32_variant_finalize(void *p) {
   win32_variant_t *v = (win32_variant_t *)p;
   if (v && v->alive) {
     v->alive = 0;
     ole_dec(&g_live_variants);
-    (void)win_variant_clear(v->data);
+    if (ole_variant_may_hold_com(v->data)) {
+      uint8_t *copy = (uint8_t *)malloc(24);
+      if (copy != NULL) {
+        memcpy(copy, v->data, 24);
+        memset(v->data, 0, 24);
+        win32_defer_same_thread(copy, ole_defer_variant_clear_cb);
+      } else {
+        memset(v->data, 0, 24);
+      }
+    } else {
+      (void)win_variant_clear(v->data);
+    }
   }
 }
 
@@ -399,7 +485,18 @@ static void win32_propvariant_finalize(void *p) {
   if (v && v->alive) {
     v->alive = 0;
     ole_dec(&g_live_propvariants);
-    (void)win_propvariant_clear(v->data);
+    if (ole_variant_may_hold_com(v->data)) {
+      uint8_t *copy = (uint8_t *)malloc(24);
+      if (copy != NULL) {
+        memcpy(copy, v->data, 24);
+        memset(v->data, 0, 24);
+        win32_defer_same_thread(copy, ole_defer_propvariant_clear_cb);
+      } else {
+        memset(v->data, 0, 24);
+      }
+    } else {
+      (void)win_propvariant_clear(v->data);
+    }
   }
 }
 
@@ -415,20 +512,29 @@ void *win32_variant_new(void) {
 void win32_variant_clear(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (v && v->alive) {
-    (void)win_variant_clear(v->data);
+    ole_clear_variant_explicit(v->data);
   }
+  win32_drain_deferred_releases();
 }
 
-void win32_variant_drop(void *obj) { win32_variant_finalize(obj); }
+void win32_variant_drop(void *obj) {
+  win32_variant_t *v = (win32_variant_t *)obj;
+  if (v && v->alive) {
+    v->alive = 0;
+    ole_dec(&g_live_variants);
+    ole_clear_variant_explicit(v->data);
+  }
+  win32_drain_deferred_releases();
+}
 
 uint64_t win32_variant_ptr(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  return v ? (uint64_t)(uintptr_t)v->data : 0;
+  return (v && v->alive) ? (uint64_t)(uintptr_t)v->data : 0;
 }
 
 int32_t win32_variant_get_vt(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return 0;
+  if (!v || !v->alive) return 0;
   uint16_t vt = 0;
   memcpy(&vt, v->data, 2);
   return (int32_t)vt;
@@ -436,8 +542,8 @@ int32_t win32_variant_get_vt(void *obj) {
 
 void win32_variant_set_u64(void *obj, int32_t vt, uint64_t val) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return;
-  (void)win_variant_clear(v->data);
+  if (!v || !v->alive) return;
+  ole_clear_variant_explicit(v->data);
   uint16_t vt16 = (uint16_t)vt;
   memcpy(v->data, &vt16, 2);
   memcpy(v->data + 8, &val, 8);
@@ -445,7 +551,7 @@ void win32_variant_set_u64(void *obj, int32_t vt, uint64_t val) {
 
 uint64_t win32_variant_get_u64(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return 0;
+  if (!v || !v->alive) return 0;
   uint64_t val = 0;
   memcpy(&val, v->data + 8, 8);
   return val;
@@ -453,11 +559,11 @@ uint64_t win32_variant_get_u64(void *obj) {
 
 int32_t win32_variant_set_bstr(void *obj, moonbit_string_t s) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return (int32_t)0x80004003u;
+  if (!v || !v->alive) return (int32_t)0x80004003u;
   int32_t len = s ? (int32_t)Moonbit_array_length(s) : 0;
   uint16_t *b = win_sys_alloc_len((const uint16_t *)s, (uint32_t)len);
   if (!b) return (int32_t)0x8007000Eu;
-  (void)win_variant_clear(v->data);
+  ole_clear_variant_explicit(v->data);
   uint16_t vt = 8; /* VT_BSTR */
   uint64_t ptr = (uint64_t)(uintptr_t)b;
   memcpy(v->data, &vt, 2);
@@ -467,7 +573,7 @@ int32_t win32_variant_set_bstr(void *obj, moonbit_string_t s) {
 
 moonbit_string_t win32_variant_get_string(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return moonbit_make_string_raw(0);
+  if (!v || !v->alive) return moonbit_make_string_raw(0);
   uint16_t vt = 0;
   uint64_t ptr = 0;
   memcpy(&vt, v->data, 2);
@@ -492,7 +598,10 @@ moonbit_string_t win32_variant_get_string(void *obj) {
   return moonbit_make_string_raw(0);
 }
 
-int32_t win32_live_variants(void) { return (int32_t)ole_load(&g_live_variants); }
+int32_t win32_live_variants(void) {
+  win32_drain_deferred_releases();
+  return (int32_t)ole_load(&g_live_variants);
+}
 
 void *win32_propvariant_new(void) {
   win32_variant_t *v = (win32_variant_t *)moonbit_make_external_object(
@@ -506,16 +615,25 @@ void *win32_propvariant_new(void) {
 void win32_propvariant_clear(void *obj) {
   win32_variant_t *v = (win32_variant_t *)obj;
   if (v && v->alive) {
-    (void)win_propvariant_clear(v->data);
+    ole_clear_propvariant_explicit(v->data);
   }
+  win32_drain_deferred_releases();
 }
 
-void win32_propvariant_drop(void *obj) { win32_propvariant_finalize(obj); }
+void win32_propvariant_drop(void *obj) {
+  win32_variant_t *v = (win32_variant_t *)obj;
+  if (v && v->alive) {
+    v->alive = 0;
+    ole_dec(&g_live_propvariants);
+    ole_clear_propvariant_explicit(v->data);
+  }
+  win32_drain_deferred_releases();
+}
 
 void win32_propvariant_set_u64(void *obj, int32_t vt, uint64_t val) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return;
-  (void)win_propvariant_clear(v->data);
+  if (!v || !v->alive) return;
+  ole_clear_propvariant_explicit(v->data);
   uint16_t vt16 = (uint16_t)vt;
   memcpy(v->data, &vt16, 2);
   memcpy(v->data + 8, &val, 8);
@@ -523,13 +641,13 @@ void win32_propvariant_set_u64(void *obj, int32_t vt, uint64_t val) {
 
 int32_t win32_propvariant_set_lpwstr(void *obj, moonbit_string_t s) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return (int32_t)0x80004003u;
+  if (!v || !v->alive) return (int32_t)0x80004003u;
   int32_t len = s ? (int32_t)Moonbit_array_length(s) : 0;
   uint16_t *w = (uint16_t *)win_cotask_alloc(((size_t)len + 1u) * 2u);
   if (!w) return (int32_t)0x8007000Eu;
   if (len > 0) memcpy(w, s, (size_t)len * 2u);
   w[len] = 0;
-  (void)win_propvariant_clear(v->data);
+  ole_clear_propvariant_explicit(v->data);
   uint16_t vt = 31; /* VT_LPWSTR */
   uint64_t ptr = (uint64_t)(uintptr_t)w;
   memcpy(v->data, &vt, 2);
@@ -539,11 +657,11 @@ int32_t win32_propvariant_set_lpwstr(void *obj, moonbit_string_t s) {
 
 int32_t win32_propvariant_set_bstr(void *obj, moonbit_string_t s) {
   win32_variant_t *v = (win32_variant_t *)obj;
-  if (!v) return (int32_t)0x80004003u;
+  if (!v || !v->alive) return (int32_t)0x80004003u;
   int32_t len = s ? (int32_t)Moonbit_array_length(s) : 0;
   uint16_t *b = win_sys_alloc_len((const uint16_t *)s, (uint32_t)len);
   if (!b) return (int32_t)0x8007000Eu;
-  (void)win_propvariant_clear(v->data);
+  ole_clear_propvariant_explicit(v->data);
   uint16_t vt = 8; /* VT_BSTR */
   uint64_t ptr = (uint64_t)(uintptr_t)b;
   memcpy(v->data, &vt, 2);
@@ -552,6 +670,7 @@ int32_t win32_propvariant_set_bstr(void *obj, moonbit_string_t s) {
 }
 
 int32_t win32_live_propvariants(void) {
+  win32_drain_deferred_releases();
   return (int32_t)ole_load(&g_live_propvariants);
 }
 
@@ -568,7 +687,9 @@ static void win32_safearray_finalize(void *p) {
     void *psa = s->psa;
     s->psa = NULL;
     ole_dec(&g_live_safearrays);
-    (void)win_sa_destroy(psa);
+    /* Defer SafeArrayDestroy to same thread outside Perceus decref (elements
+     * may hold VT_UNKNOWN / VT_DISPATCH / VT_VARIANT COM pointers). */
+    win32_defer_same_thread(psa, ole_defer_sa_destroy_cb);
   }
 }
 
@@ -581,7 +702,10 @@ void *win32_safearray_from_raw(uint64_t raw) {
 }
 
 void *win32_safearray_create_vector(int32_t vt, int32_t len) {
-  void *psa = win_sa_create_vector((uint16_t)vt, 0, (uint32_t)(len < 0 ? 0 : len));
+  if (len < 0 || len > (INT32_MAX / 16)) {
+    return win32_safearray_from_raw(0);
+  }
+  void *psa = win_sa_create_vector((uint16_t)vt, 0, (uint32_t)len);
   return win32_safearray_from_raw((uint64_t)(uintptr_t)psa);
 }
 
@@ -616,11 +740,42 @@ uint64_t win32_safearray_into_raw(void *obj) {
   return raw;
 }
 
-void win32_safearray_destroy(void *obj) { win32_safearray_finalize(obj); }
+void win32_safearray_destroy(void *obj) {
+  win32_safearray_t *s = (win32_safearray_t *)obj;
+  if (s && s->psa != NULL) {
+    void *psa = s->psa;
+    s->psa = NULL;
+    ole_dec(&g_live_safearrays);
+    int32_t tok = win32_gil_release();
+    (void)win_sa_destroy(psa);
+    win32_gil_restore(tok);
+  }
+  win32_drain_deferred_releases();
+}
+
+static int sa_index_valid(void *psa, int32_t idx) {
+  if (psa == NULL || idx < 0) return 0;
+  int32_t lb = 0, ub = -1;
+  if (win_sa_get_lbound(psa, 1, &lb) < 0) return 0;
+  if (win_sa_get_ubound(psa, 1, &ub) < 0) return 0;
+  if (ub < lb) return 0;
+  int64_t len = (int64_t)ub - (int64_t)lb + 1;
+  return (int64_t)idx < len;
+}
+
+static int sa_is_i32_vt(uint16_t vt) {
+  return vt == 3u /* VT_I4 */ || vt == 19u /* VT_UI4 */ ||
+         vt == 22u /* VT_INT */ || vt == 23u /* VT_UINT */;
+}
 
 int32_t win32_safearray_set_i32(void *obj, int32_t idx, int32_t val) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return (int32_t)0x80004003u;
+  uint16_t vt = 0;
+  if (win_sa_get_vartype(s->psa, &vt) < 0 || !sa_is_i32_vt(vt) ||
+      !sa_index_valid(s->psa, idx)) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   void *pdata = NULL;
   int32_t hr = win_sa_access(s->psa, &pdata);
   if (hr < 0) return hr;
@@ -631,6 +786,11 @@ int32_t win32_safearray_set_i32(void *obj, int32_t idx, int32_t val) {
 int32_t win32_safearray_get_i32(void *obj, int32_t idx) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return 0;
+  uint16_t vt = 0;
+  if (win_sa_get_vartype(s->psa, &vt) < 0 || !sa_is_i32_vt(vt) ||
+      !sa_index_valid(s->psa, idx)) {
+    return 0;
+  }
   void *pdata = NULL;
   if (win_sa_access(s->psa, &pdata) < 0) return 0;
   int32_t v = ((int32_t *)pdata)[idx];
@@ -641,6 +801,11 @@ int32_t win32_safearray_get_i32(void *obj, int32_t idx) {
 int32_t win32_safearray_set_bstr(void *obj, int32_t idx, moonbit_string_t str) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return (int32_t)0x80004003u;
+  uint16_t vt = 0;
+  if (win_sa_get_vartype(s->psa, &vt) < 0 || vt != 8u /* VT_BSTR */ ||
+      !sa_index_valid(s->psa, idx)) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   int32_t len = str ? (int32_t)Moonbit_array_length(str) : 0;
   uint16_t *b = win_sys_alloc_len((const uint16_t *)str, (uint32_t)len);
   if (!b) return (int32_t)0x8007000Eu;
@@ -659,6 +824,11 @@ int32_t win32_safearray_set_bstr(void *obj, int32_t idx, moonbit_string_t str) {
 moonbit_string_t win32_safearray_get_bstr(void *obj, int32_t idx) {
   win32_safearray_t *s = (win32_safearray_t *)obj;
   if (!s || !s->psa) return moonbit_make_string_raw(0);
+  uint16_t vt = 0;
+  if (win_sa_get_vartype(s->psa, &vt) < 0 || vt != 8u /* VT_BSTR */ ||
+      !sa_index_valid(s->psa, idx)) {
+    return moonbit_make_string_raw(0);
+  }
   void *pdata = NULL;
   if (win_sa_access(s->psa, &pdata) < 0) return moonbit_make_string_raw(0);
   uint16_t *b = ((uint16_t **)pdata)[idx];
@@ -670,5 +840,6 @@ moonbit_string_t win32_safearray_get_bstr(void *obj, int32_t idx) {
 }
 
 int32_t win32_live_safearrays(void) {
+  win32_drain_deferred_releases();
   return (int32_t)ole_load(&g_live_safearrays);
 }

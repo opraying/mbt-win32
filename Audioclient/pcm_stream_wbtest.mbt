@@ -181,3 +181,119 @@ test "Audioclient decode_audio_bytes WAV PCM16 and invalid bytes error" {
   }
   assert_true(failed2)
 }
+
+///|
+extern "C" fn test_pcm_bg_wait_idle_ffi() -> Unit = "win32_bg_dispose_wait_idle"
+
+///|
+test "Audioclient hardening: concurrent control-vs-close, OOB FFI guards, and GC drop" {
+  let before = live_pcm_streams()
+  let stream = PcmOutputStream::open_mock(
+    sample_rate=48000U,
+    channels=2U,
+    ring_frames=16U,
+  )
+  stream.start()
+
+  // OOB / short-buffer guards on C FFI
+  let small_samples = FixedArray::make(4, (0.25 : Float)) // 2 stereo frames
+  assert_eq(win32_pcm_push_f32_ffi(stream.handle, small_samples, -1, 1), -1)
+  assert_eq(win32_pcm_push_f32_ffi(stream.handle, small_samples, 0, -2), -1)
+  assert_eq(win32_pcm_push_f32_ffi(stream.handle, small_samples, 2, 4), -1)
+  assert_eq(win32_pcm_push_f32_ffi(stream.handle, small_samples, 0, 100), -1)
+  assert_eq(win32_pcm_push_f32_ffi(stream.handle, small_samples, 0, 2), 2)
+  assert_eq(
+    win32_pcm_push_f32_bytes_ffi(stream.handle, b"\x00\x00\x00\x00", 64),
+    0,
+  )
+  let short_clk = FixedArray::make(16, b'\x00')
+  assert_eq(
+    win32_pcm_query_clock_ffi(stream.handle, short_clk),
+    0x80070057U.reinterpret_as_int(),
+  )
+  let short_drain = FixedArray::make(4, b'\x00')
+  assert_eq(win32_pcm_drain_mock_bytes_ffi(stream.handle, 8, short_drain), 0)
+
+  let mic = PcmInputStream::open_mock(
+    sample_rate=48000U,
+    channels=2U,
+    ring_frames=16U,
+  )
+  mic.start()
+  assert_eq(
+    win32_pcm_input_inject_mock_f32_ffi(mic.handle, small_samples, -1, 1),
+    -1,
+  )
+  assert_eq(
+    win32_pcm_input_inject_mock_f32_ffi(mic.handle, small_samples, 0, 100),
+    -1,
+  )
+  assert_eq(
+    win32_pcm_input_inject_mock_f32_ffi(mic.handle, small_samples, 0, 2),
+    2,
+  )
+  let dst = FixedArray::make(4, (0.0 : Float))
+  assert_eq(win32_pcm_input_pull_f32_ffi(mic.handle, dst, -1, 1), -1)
+  assert_eq(win32_pcm_input_pull_f32_ffi(mic.handle, dst, 0, 100), -1)
+  assert_eq(win32_pcm_input_pull_f32_ffi(mic.handle, dst, 0, 2), 2)
+  mic.close()
+
+  // Concurrent start/suspend/resume/push/drain racing against close() under GIL threads
+  @Win32Runtime.with_threads(fn() raise {
+    let workers : Array[@Win32Runtime.OwnedHandle] = []
+    for tid in 0..<4 {
+      workers.push(
+        @Win32Runtime.spawn_thread(fn() {
+          let buf = FixedArray::make(8, (0.5 : Float))
+          for _ in 0..<50 {
+            if tid == 0 {
+              ignore(stream.push_f32_samples(buf)) catch {
+                _ => ()
+              }
+            } else if tid == 1 {
+              ignore(stream.drain_mock_f32_bytes(4))
+            } else if tid == 2 {
+              ignore(stream.clock()) catch {
+                _ => ()
+              }
+              stream.clear_buffer()
+            } else {
+              stream.suspend() catch {
+                _ => ()
+              }
+              stream.resume_stream() catch {
+                _ => ()
+              }
+            }
+          }
+          1U
+        }),
+      )
+    }
+    @Win32Runtime.sleep_gil_released(1U)
+    stream.close()
+    for w in workers {
+      assert_eq(@Win32Runtime.join_thread(w), 1U)
+      assert_true(w.close() is Ok(_))
+    }
+  })
+
+  // Dropped unclosed mock streams are reaped asynchronously without deadlock or leak
+  let drop_streams = fn() raise {
+    let o = PcmOutputStream::open_mock(
+      sample_rate=48000U,
+      channels=2U,
+      ring_frames=8U,
+    )
+    o.start()
+    let m = PcmInputStream::open_mock(
+      sample_rate=48000U,
+      channels=2U,
+      ring_frames=8U,
+    )
+    m.start()
+  }
+  drop_streams()
+  test_pcm_bg_wait_idle_ffi()
+  assert_eq(live_pcm_streams(), before)
+}

@@ -305,3 +305,37 @@ test "D2d1 Stage 3 matrix, bitflags, and bitmap properties" {
     144.0,
   )
 }
+
+///|
+test "D2d1 hardening: OOB len and short output buffer rejection" {
+  let tiny = b"\x01\x00\x00"
+  // len > Moonbit_array_length(buf) must return -2 without OOB read
+  assert_eq(win32_d2d1_batch_validate_ffi(tiny, 64), -2)
+  assert_eq(win32_d2d1_batch_validate_ffi(tiny, -1), -2)
+
+  // Short out_stats_16b (< 16B) and OOB len in self_test must return -2
+  let short_stats = FixedArray::make(8, b'\x00')
+  let valid_empty = Bytes::make(0, b'\x00')
+  assert_eq(win32_d2d1_batch_self_test_ffi(valid_empty, 0, short_stats), -2)
+  assert_eq(
+    win32_d2d1_batch_self_test_ffi(tiny, 64, FixedArray::make(16, b'\x00')),
+    -2,
+  )
+
+  // Short out_hr_4b (< 4B) in batch_execute must return -2 without OOB write
+  let short_hr = FixedArray::make(2, b'\x00')
+  assert_eq(
+    win32_d2d1_batch_execute_ffi(0UL, valid_empty, 0, 0UL, short_hr),
+    -2,
+  )
+  assert_eq(
+    win32_d2d1_batch_execute_ffi(
+      0UL,
+      tiny,
+      64,
+      0UL,
+      FixedArray::make(4, b'\x00'),
+    ),
+    -2,
+  )
+}

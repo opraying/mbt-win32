@@ -244,3 +244,64 @@ test "Dwrite IsComInterface + create_factory_as" {
   assert_eq(IDWriteFactory5::iid(), iid_id_write_factory5())
   check_dwrite_create_factory_as()
 }
+
+///|
+test "Dwrite hardening: OOB req_len and out_cap rejected with E_INVALIDARG" {
+  let e_invalidarg = 0x80070057U.reinterpret_as_int()
+  let batch = TextMeasureBatch::new()
+  batch.push_raw(0x1234UL, "Test", max_width=100.0, max_height=50.0)
+  let req = batch.to_bytes()
+  let out = FixedArray::make(16, b'\x00')
+
+  // req_len > req.length()
+  assert_eq(
+    win32_dwrite_batch_self_test_ffi(req, req.length() + 100, out, out.length()),
+    e_invalidarg,
+  )
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      req,
+      req.length() + 100,
+      out,
+      out.length(),
+      2,
+      -1,
+    ),
+    e_invalidarg,
+  )
+
+  // out_cap > out.length()
+  assert_eq(
+    win32_dwrite_batch_self_test_ffi(req, req.length(), out, 1024),
+    e_invalidarg,
+  )
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      req,
+      req.length(),
+      out,
+      1024,
+      2,
+      -1,
+    ),
+    e_invalidarg,
+  )
+
+  // Negative out_cap / short out_buf
+  assert_eq(
+    win32_dwrite_batch_self_test_ffi(req, req.length(), out, -1),
+    e_invalidarg,
+  )
+  let short_out = FixedArray::make(8, b'\x00')
+  assert_eq(
+    win32_dwrite_batch_parallel_self_test_ffi(
+      req,
+      req.length(),
+      short_out,
+      short_out.length(),
+      2,
+      -1,
+    ),
+    e_invalidarg,
+  )
+}

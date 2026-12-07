@@ -28,6 +28,9 @@ extern "C" fn winrt_ev_bind_dispatch_ffi(
 ) -> Unit = "win32_winrt_ev_bind_dispatch"
 
 ///|
+extern "C" fn winrt_ev_bind_cleanup_ffi(cb : FuncRef[(UInt64) -> Unit]) -> Unit = "win32_winrt_ev_bind_cleanup"
+
+///|
 extern "C" fn winrt_ev_detach_ffi(raw : UInt64) -> Unit = "win32_winrt_ev_detach"
 
 ///|
@@ -70,10 +73,19 @@ fn ev_dispatch(slot : UInt64, a : UInt64, b : UInt64) -> Int32 {
 }
 
 ///|
+fn ev_cleanup(slot : UInt64) -> Unit {
+  match ev_slots.val {
+    Some(m) => m.remove(slot)
+    None => ()
+  }
+}
+
+///|
 fn ev_register(f : DelegateHandler) -> UInt64 {
   if !ev_bound.val {
     ev_bound.val = true
     winrt_ev_bind_dispatch_ffi(fn(slot, a, b) { ev_dispatch(slot, a, b) })
+    winrt_ev_bind_cleanup_ffi(fn(slot) { ev_cleanup(slot) })
   }
   let id = ev_next_id.val
   ev_next_id.val = id + 1UL
@@ -92,6 +104,7 @@ fn ev_register(f : DelegateHandler) -> UInt64 {
 ///|
 /// Registered delegate closures not yet closed (0 = no leaks).
 pub fn live_winrt_delegate_handlers() -> Int32 {
+  drain_deferred_releases()
   match ev_slots.val {
     Some(m) => m.length()
     None => 0
@@ -163,6 +176,7 @@ pub fn WinRtDelegate::com(self : WinRtDelegate) -> ComPtr {
 /// from inside the delegate's own closure.
 pub fn WinRtDelegate::close(self : WinRtDelegate) -> Unit {
   if !self.closed.val {
+    defer keep_alive_com(self.com)
     self.closed.val = true
     winrt_ev_detach_ffi(self.com.raw())
     match ev_slots.val {
@@ -185,6 +199,7 @@ pub fn WinRtDelegate::ref_count(self : WinRtDelegate) -> Int32 {
   if self.closed.val {
     0
   } else {
+    defer keep_alive_com(self.com)
     winrt_ev_refs_ffi(self.com.raw())
   }
 }

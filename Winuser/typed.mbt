@@ -1433,13 +1433,24 @@ const TK_HWND_MESSAGE : UInt64 = 0xFFFF_FFFF_FFFF_FFFDUL
 const TK_WM_APP_DISPATCH_MAIN : UInt32 = 0xC14EU
 
 ///|
+let tk_class_seq : Ref[UInt64] = { val: 0UL, }
+
+///|
+fn tk_unique_class_name(prefix : String) -> String {
+  tk_class_seq.val = tk_class_seq.val + 1UL
+  let inst = @Win32Runtime.runtime_instance_id().to_string(radix=16)
+  let seq = tk_class_seq.val.to_string(radix=16)
+  "\{prefix}_\{inst}_\{seq}"
+}
+
+///|
 #cfg(platform="windows")
 fn[T] tk_with_main_dispatcher(
   f : () -> T raise @Win32Runtime.Win32Failure,
 ) -> T raise @Win32Runtime.Win32Failure {
   @Win32Runtime.mark_main_thread()
   let h_instance = tk_module_handle()
-  let cname = "MbtWin32MainDispatchClass_\{@Win32Runtime.runtime_instance_id().to_string(radix=16)}"
+  let cname = tk_unique_class_name("MbtWin32MainDispatchClass")
   let name_w = @Win32Runtime.to_wide_cstr(cname)
   defer @Win32Runtime.keep_alive(name_w)
   let wc_arr = FixedArray::make(SIZEOF_WNDCLASSEXW, b'\x00')
@@ -3485,7 +3496,7 @@ pub fn run_app(
   on_message? : @Win32Runtime.WndProc,
   rect? : @Win32Runtime.Rect,
 ) -> Unit raise @Win32Runtime.Win32Failure {
-  let cls_name = "MbtWin32AppClass"
+  let cls_name = tk_unique_class_name("MbtWin32AppClass")
   let proc : @Win32Runtime.WndProc = fn(h, msg, wp, lp) {
     let res = match on_message {
       Some(cb) => cb(h, msg, wp, lp)

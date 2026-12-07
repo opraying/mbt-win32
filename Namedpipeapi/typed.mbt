@@ -206,6 +206,7 @@ pub fn pipe_write(
   h : @Win32Runtime.OwnedHandle,
   data : Bytes,
 ) -> Int32 raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(h)
   @Fileapi.write_handle(h.raw(), data)
 }
 
@@ -215,6 +216,7 @@ pub fn pipe_read(
   h : @Win32Runtime.OwnedHandle,
   max : Int32,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(h)
   @Fileapi.read_handle(h.raw(), max)
 }
 
@@ -223,5 +225,6 @@ pub fn pipe_read(
 pub fn pipe_read_to_end(
   h : @Win32Runtime.OwnedHandle,
 ) -> Bytes raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(h)
   @Fileapi.read_handle_to_end(h.raw())
 }

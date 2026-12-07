@@ -156,7 +156,11 @@ extern "C" fn win32_sqlite_prepare_ffi(
 ) -> Int32 = "win32_sqlite_prepare"
 
 ///|
-extern "C" fn win32_sqlite_stmt_wrap_ffi(raw_stmt : UInt64) -> StmtHandle = "win32_sqlite_stmt_wrap"
+#borrow(db)
+extern "C" fn win32_sqlite_stmt_wrap_ffi(
+  raw_stmt : UInt64,
+  db : DbHandle,
+) -> StmtHandle = "win32_sqlite_stmt_wrap"
 
 ///|
 #borrow(stmt)
@@ -384,7 +388,7 @@ pub fn Database::prepare(
   if out_stmt[0] == 0UL {
     raise SqliteError(code=SQLITE_MISUSE, message="empty SQL statement")
   }
-  { raw: win32_sqlite_stmt_wrap_ffi(out_stmt[0]), db: self, }
+  { raw: win32_sqlite_stmt_wrap_ffi(out_stmt[0], self.raw), db: self, }
 }
 
 ///|

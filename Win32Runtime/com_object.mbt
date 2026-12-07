@@ -286,6 +286,7 @@ pub fn ComObject::interface_ptr(self : ComObject, index : Int32) -> ComPtr? {
   if self.closed.val {
     return None
   }
+  defer keep_alive_com(self.com)
   let raw = comobj_iface_ptr_ffi(self.com.raw(), index)
   if raw == 0UL {
     return None
@@ -321,6 +322,7 @@ pub fn ComObject::com(self : ComObject) -> ComPtr {
 /// safe inside one of its own methods.
 pub fn ComObject::close(self : ComObject) -> Unit {
   if !self.closed.val {
+    defer keep_alive_com(self.com)
     self.closed.val = true
     comobj_detach_ffi(self.com.raw())
     match comobj_slots.val {
@@ -358,6 +360,7 @@ pub fn ComObject::ref_count(self : ComObject) -> Int32 {
   if self.closed.val {
     0
   } else {
+    defer keep_alive_com(self.com)
     comobj_refs_ffi(self.com.raw())
   }
 }
@@ -379,6 +382,7 @@ pub fn live_com_objects() -> Int64 {
 ///|
 /// `ComObject`s not yet closed (leak checks).
 pub fn live_com_object_handlers() -> Int32 {
+  drain_deferred_releases()
   match comobj_slots.val {
     Some(m) => m.length()
     None => 0

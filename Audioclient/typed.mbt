@@ -347,6 +347,7 @@ pub fn IAudioClient::bind_event(
   self : IAudioClient,
   event : @Win32Runtime.OwnedHandle,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(event)
   @Win32Runtime.check_hresult(self.set_event_handle(event.raw()))
 }
 

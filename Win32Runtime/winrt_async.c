@@ -44,6 +44,7 @@
 // Defined in runtime.c (same package).
 int32_t win32_gil_release(void);
 void win32_gil_restore(int32_t token);
+void win32_drain_deferred_releases(void);
 
 #define WINRT_S_OK ((int32_t)0)
 #define WINRT_E_NOINTERFACE ((int32_t)0x80004002u)
@@ -188,6 +189,9 @@ static void waker_release(winrt_waker *w) {
 /* New waker (+1) with a fresh pipe; *read_fd receives the read end (owned by
  * the caller). 0 on failure. */
 uint64_t win32_winrt_waker_new(moonbit_bytes_t read_fd_out8) {
+  if (read_fd_out8 == NULL || Moonbit_array_length(read_fd_out8) < 8) {
+    return 0;
+  }
   winrt_waker *w = (winrt_waker *)calloc(1, sizeof(winrt_waker));
   if (w == NULL) {
     return 0;
@@ -208,6 +212,7 @@ uint64_t win32_winrt_waker_new(moonbit_bytes_t read_fd_out8) {
     return 0;
   }
   fcntl(fds[0], F_SETFL, fcntl(fds[0], F_GETFL) | O_NONBLOCK);
+  fcntl(fds[1], F_SETFL, fcntl(fds[1], F_GETFL) | O_NONBLOCK);
   fcntl(fds[0], F_SETFD, FD_CLOEXEC);
   fcntl(fds[1], F_SETFD, FD_CLOEXEC);
   rfd = (uint64_t)fds[0];
@@ -217,6 +222,83 @@ uint64_t win32_winrt_waker_new(moonbit_bytes_t read_fd_out8) {
   w->refs = 1;
   atomic_inc(&g_live_wakers);
   return (uint64_t)(uintptr_t)w;
+}
+
+/* External-object wrapper for AsyncWaker so dropping an unclosed AsyncWaker
+ * closes its pipe write end and releases its reference via Perceus GC. */
+typedef struct {
+  winrt_waker *waker;
+} win32_winrt_waker_obj_t;
+
+static void waker_close_inner(winrt_waker *w) {
+  if (w == NULL) {
+    return;
+  }
+  waker_lock(w);
+  if (!atomic_load(&w->closed)) {
+    atomic_store(&w->closed, 1);
+    close_fd_bits(w->wfd);
+  }
+  waker_unlock(w);
+  waker_release(w);
+}
+
+static void win32_winrt_waker_obj_finalize(void *p) {
+  if (p == NULL) return;
+  win32_winrt_waker_obj_t *obj = (win32_winrt_waker_obj_t *)p;
+  winrt_waker *w = obj->waker;
+  obj->waker = NULL;
+  if (w != NULL) {
+    waker_close_inner(w);
+  }
+}
+
+void *win32_winrt_waker_obj_new(moonbit_bytes_t read_fd_out8) {
+  win32_winrt_waker_obj_t *obj =
+      (win32_winrt_waker_obj_t *)moonbit_make_external_object(
+          win32_winrt_waker_obj_finalize, sizeof(win32_winrt_waker_obj_t));
+  obj->waker = (winrt_waker *)(uintptr_t)win32_winrt_waker_new(read_fd_out8);
+  return obj;
+}
+
+int32_t win32_winrt_waker_obj_is_valid(void *obj_p) {
+  if (obj_p == NULL) return 0;
+  return ((win32_winrt_waker_obj_t *)obj_p)->waker != NULL ? 1 : 0;
+}
+
+void win32_winrt_waker_obj_rearm(void *obj_p) {
+  if (obj_p == NULL) return;
+  winrt_waker *w = ((win32_winrt_waker_obj_t *)obj_p)->waker;
+  if (w != NULL) {
+    atomic_store(&w->pending, 0);
+  }
+}
+
+void win32_winrt_waker_obj_signal(void *obj_p) {
+  if (obj_p == NULL) return;
+  winrt_waker *w = ((win32_winrt_waker_obj_t *)obj_p)->waker;
+  if (w != NULL) {
+    waker_signal(w);
+  }
+}
+
+void win32_winrt_waker_obj_close(void *obj_p) {
+  if (obj_p == NULL) return;
+  win32_winrt_waker_obj_t *obj = (win32_winrt_waker_obj_t *)obj_p;
+  winrt_waker *w = obj->waker;
+  obj->waker = NULL;
+  if (w != NULL) {
+    waker_close_inner(w);
+  }
+}
+
+int32_t win32_winrt_handler_set_waker(uint64_t raw, uint64_t waker);
+
+int32_t win32_winrt_handler_set_waker_obj(uint64_t raw, void *obj_p) {
+  if (obj_p == NULL) return 0;
+  winrt_waker *w = ((win32_winrt_waker_obj_t *)obj_p)->waker;
+  if (w == NULL) return 0;
+  return win32_winrt_handler_set_waker(raw, (uint64_t)(uintptr_t)w);
 }
 
 /* Descriptor bits as moonbitlang/core/async's `@types.Fd` (`HANDLE` pointer on
@@ -335,6 +417,12 @@ static const void *const k_handler_vtbl[4] = {
 /* New handler (+1 reference) answering QueryInterface for iid16; 0 on
  * failure (GetLastError holds the reason on Windows). */
 uint64_t win32_winrt_handler_new(moonbit_bytes_t iid16) {
+  if (iid16 == NULL || Moonbit_array_length(iid16) < 16) {
+#ifdef _WIN32
+    SetLastError(ERROR_INVALID_PARAMETER);
+#endif
+    return 0;
+  }
   winrt_handler *h = (winrt_handler *)calloc(1, sizeof(winrt_handler));
   if (h == NULL) {
 #ifdef _WIN32
@@ -373,22 +461,33 @@ int32_t win32_winrt_handler_wait(uint64_t raw, uint32_t timeout_ms) {
   if (h == NULL) {
     return -2;
   }
+  handler_addref(h);
 #ifdef _WIN32
+  HANDLE ev = h->event;
   int32_t tok = win32_gil_release();
-  DWORD r = WaitForSingleObject(h->event, (DWORD)timeout_ms);
+  DWORD r = WaitForSingleObject(ev, (DWORD)timeout_ms);
   DWORD err = GetLastError();
   win32_gil_restore(tok);
-  SetLastError(err);
   if (r == WAIT_TIMEOUT) {
+    handler_release(h);
+    SetLastError(err);
     return -1;
   }
   if (r != WAIT_OBJECT_0) {
+    handler_release(h);
+    SetLastError(err);
     return -2;
   }
+  int32_t st = (int32_t)atomic_load(&h->status);
+  handler_release(h);
+  SetLastError(err);
+  return st;
 #else
   (void)timeout_ms;
+  int32_t st = (int32_t)atomic_load(&h->status);
+  handler_release(h);
+  return st;
 #endif
-  return (int32_t)atomic_load(&h->status);
 }
 
 /* Attach a waker (the handler takes a reference). Signals at once when the
@@ -445,6 +544,7 @@ uint64_t win32_winrt_progress_value(uint64_t raw) {
 }
 
 int64_t win32_winrt_live_handlers(void) {
+  win32_drain_deferred_releases();
   return (int64_t)atomic_load(&g_live_handlers);
 }
 /* Sleep with the GIL released (AsyncOperation::wait_poll). */
@@ -469,9 +569,24 @@ void win32_winrt_sleep_gil_released(uint32_t ms) {
  * released, like real WinRT operations.
  * ---------------------------------------------------------------------- */
 
+#ifdef _WIN32
+typedef CRITICAL_SECTION fake_mutex_t;
+static inline void fake_mu_init(fake_mutex_t *m) { InitializeCriticalSection(m); }
+static inline void fake_mu_destroy(fake_mutex_t *m) { DeleteCriticalSection(m); }
+static inline void fake_mu_lock(fake_mutex_t *m) { EnterCriticalSection(m); }
+static inline void fake_mu_unlock(fake_mutex_t *m) { LeaveCriticalSection(m); }
+#else
+typedef pthread_mutex_t fake_mutex_t;
+static inline void fake_mu_init(fake_mutex_t *m) { pthread_mutex_init(m, NULL); }
+static inline void fake_mu_destroy(fake_mutex_t *m) { pthread_mutex_destroy(m); }
+static inline void fake_mu_lock(fake_mutex_t *m) { pthread_mutex_lock(m); }
+static inline void fake_mu_unlock(fake_mutex_t *m) { pthread_mutex_unlock(m); }
+#endif
+
 typedef struct fake_async {
   const void *const *vtbl_op;
   const void *const *vtbl_info;
+  fake_mutex_t mu;
   volatile long refs;
   volatile long status;
   volatile long error;
@@ -496,24 +611,22 @@ static uint32_t WINRT_CALL fake_addref(void *self) {
   return (uint32_t)atomic_inc(&((fake_async *)self)->refs);
 }
 
-static void fake_release_handler(fake_async *f) {
-  void *h = f->handler;
-  f->handler = NULL;
-  if (h != NULL) {
-    typedef uint32_t(WINRT_CALL * rel_fn)(void *);
-    ((rel_fn)(*(void ***)h)[2])(h);
-  }
-}
-
 static uint32_t WINRT_CALL fake_release(void *self) {
   fake_async *f = (fake_async *)self;
   long n = atomic_dec(&f->refs);
   if (n == 0) {
-    fake_release_handler(f);
-    if (f->progress_handler != NULL) {
-      typedef uint32_t(WINRT_CALL * rel_fn)(void *);
-      ((rel_fn)(*(void ***)f->progress_handler)[2])(f->progress_handler);
+    void *h = f->handler;
+    void *ph = f->progress_handler;
+    f->handler = NULL;
+    f->progress_handler = NULL;
+    typedef uint32_t(WINRT_CALL * rel_fn)(void *);
+    if (h != NULL) {
+      ((rel_fn)(*(void ***)h)[2])(h);
     }
+    if (ph != NULL) {
+      ((rel_fn)(*(void ***)ph)[2])(ph);
+    }
+    fake_mu_destroy(&f->mu);
     free(f);
     atomic_dec(&g_live_fake_async);
   }
@@ -542,27 +655,29 @@ static int32_t WINRT_CALL fake_stub(void *self) {
 
 /* Fire the stored handler once if the operation is terminal. */
 static void fake_fire(fake_async *f) {
-  if (f->handler == NULL || atomic_load(&f->status) == 0) {
-    return;
+  void *h = NULL;
+  int32_t st = 0;
+  fake_mu_lock(&f->mu);
+  if (f->handler != NULL && f->status != 0 && f->fired == 0) {
+    f->fired = 1;
+    h = f->handler;
+    f->handler = NULL;
+    st = (int32_t)f->status;
   }
-#ifdef _WIN32
-  if (InterlockedExchange(&f->fired, 1) != 0) {
-    return;
+  fake_mu_unlock(&f->mu);
+  if (h != NULL) {
+    typedef int32_t(WINRT_CALL * invoke_fn)(void *, void *, int32_t);
+    typedef uint32_t(WINRT_CALL * rel_fn)(void *);
+    ((invoke_fn)(*(void ***)h)[3])(h, f, st);
+    ((rel_fn)(*(void ***)h)[2])(h);
   }
-#else
-  if (__atomic_exchange_n(&f->fired, 1, __ATOMIC_SEQ_CST) != 0) {
-    return;
-  }
-#endif
-  void *h = f->handler;
-  typedef int32_t(WINRT_CALL * invoke_fn)(void *, void *, int32_t);
-  ((invoke_fn)(*(void ***)h)[3])(h, f, (int32_t)atomic_load(&f->status));
-  fake_release_handler(f);
 }
 
 static int32_t WINRT_CALL fake_put_completed(void *self, void *handler) {
   fake_async *f = (fake_async *)self;
-  if (f->handler != NULL || atomic_load(&f->fired)) {
+  fake_mu_lock(&f->mu);
+  if (f->handler != NULL || f->fired != 0) {
+    fake_mu_unlock(&f->mu);
     return (int32_t)0x80000018u; /* E_ILLEGAL_DELEGATE_ASSIGNMENT */
   }
   if (handler != NULL) {
@@ -570,21 +685,26 @@ static int32_t WINRT_CALL fake_put_completed(void *self, void *handler) {
     ((addref_fn)(*(void ***)handler)[1])(handler);
   }
   f->handler = handler;
+  fake_mu_unlock(&f->mu);
   fake_fire(f);
   return WINRT_S_OK;
 }
 
 static int32_t WINRT_CALL fake_get_results(void *self, uint64_t *out) {
   fake_async *f = (fake_async *)self;
-  long st = atomic_load(&f->status);
+  fake_mu_lock(&f->mu);
+  long st = f->status;
+  uint64_t res = f->result;
+  int32_t err = (int32_t)f->error;
+  fake_mu_unlock(&f->mu);
   if (st == 1) {
     if (!f->is_action && out != NULL) {
-      *out = f->result;
+      *out = res;
     }
     return WINRT_S_OK;
   }
   if (st == 3) {
-    return (int32_t)atomic_load(&f->error);
+    return err;
   }
   return (int32_t)0x8000000Eu; /* E_ILLEGAL_METHOD_CALL */
 }
@@ -600,22 +720,29 @@ static int32_t WINRT_CALL finfo_id(void *self, uint32_t *out) {
   return WINRT_S_OK;
 }
 static int32_t WINRT_CALL finfo_status(void *self, int32_t *out) {
-  *out = (int32_t)atomic_load(&fake_from_info(self)->status);
+  fake_async *f = fake_from_info(self);
+  fake_mu_lock(&f->mu);
+  *out = (int32_t)f->status;
+  fake_mu_unlock(&f->mu);
   return WINRT_S_OK;
 }
 static int32_t WINRT_CALL finfo_error(void *self, int32_t *out) {
-  *out = (int32_t)atomic_load(&fake_from_info(self)->error);
+  fake_async *f = fake_from_info(self);
+  fake_mu_lock(&f->mu);
+  *out = (int32_t)f->error;
+  fake_mu_unlock(&f->mu);
   return WINRT_S_OK;
 }
 static int32_t WINRT_CALL finfo_cancel(void *self) {
   fake_async *f = fake_from_info(self);
-#ifdef _WIN32
-  if (InterlockedCompareExchange(&f->status, 2, 0) == 0) {
-#else
-  long expected = 0;
-  if (__atomic_compare_exchange_n(&f->status, &expected, 2, 0, __ATOMIC_SEQ_CST,
-                                  __ATOMIC_SEQ_CST)) {
-#endif
+  int changed = 0;
+  fake_mu_lock(&f->mu);
+  if (f->status == 0) {
+    f->status = 2;
+    changed = 1;
+  }
+  fake_mu_unlock(&f->mu);
+  if (changed) {
     fake_fire(f);
   }
   return WINRT_S_OK;
@@ -633,8 +760,10 @@ static int32_t WINRT_CALL fake_put_progress(void *self, void *handler) {
   if (handler != NULL) {
     ((ref_fn)(*(void ***)handler)[1])(handler);
   }
+  fake_mu_lock(&f->mu);
   void *old = f->progress_handler;
   f->progress_handler = handler;
+  fake_mu_unlock(&f->mu);
   if (old != NULL) {
     ((ref_fn)(*(void ***)old)[2])(old);
   }
@@ -669,6 +798,7 @@ uint64_t win32_test_fake_async_new(int32_t status, int32_t error, uint64_t resul
   }
   f->vtbl_op = with_progress ? k_fake_op_progress_vtbl : k_fake_op_vtbl;
   f->vtbl_info = k_fake_info_vtbl;
+  fake_mu_init(&f->mu);
   f->refs = 1;
   f->status = status;
   f->error = error;
@@ -700,26 +830,33 @@ static void fake_sleep_ms(uint32_t ms) {
 
 static void fake_complete_now(fake_done *d) {
   fake_async *f = d->f;
+  typedef uint32_t(WINRT_CALL * ref_fn)(void *);
   for (uint32_t i = 1; i <= d->progress_count; i++) {
+    fake_mu_lock(&f->mu);
     void *ph = f->progress_handler;
+    if (ph != NULL) {
+      ((ref_fn)(*(void ***)ph)[1])(ph);
+    }
+    fake_mu_unlock(&f->mu);
     if (ph != NULL) {
       typedef int32_t(WINRT_CALL * pinvoke_fn)(void *, void *, uint64_t);
       ((pinvoke_fn)(*(void ***)ph)[3])(ph, f, (uint64_t)i * 10u);
+      ((ref_fn)(*(void ***)ph)[2])(ph);
     }
     if (d->delay_ms != 0) {
       fake_sleep_ms(d->delay_ms);
     }
   }
-  f->result = d->result;
-  atomic_store(&f->error, d->error);
-#ifdef _WIN32
-  long prev = InterlockedCompareExchange(&f->status, d->status, 0);
-#else
-  long prev = 0;
-  __atomic_compare_exchange_n(&f->status, &prev, d->status, 0, __ATOMIC_SEQ_CST,
-                              __ATOMIC_SEQ_CST);
-#endif
-  if (prev == 0) {
+  int should_fire = 0;
+  fake_mu_lock(&f->mu);
+  if (f->status == 0) {
+    f->result = d->result;
+    f->error = d->error;
+    f->status = d->status;
+    should_fire = 1;
+  }
+  fake_mu_unlock(&f->mu);
+  if (should_fire) {
     fake_fire(f);
   }
   fake_release(f);

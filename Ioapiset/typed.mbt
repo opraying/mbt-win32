@@ -418,6 +418,7 @@ pub fn IoCompletionPort::associate(
   handle : UInt64,
   key : UInt64,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(self.handle)
   let r = create_io_completion_port_sys(handle, self.handle.raw(), key, 0U)
   if r == 0UL {
     iocp_fail(@Win32Runtime.get_last_error())
@@ -448,6 +449,7 @@ pub fn IoCompletionPort::post(
   key : UInt64,
   overlapped_ptr : UInt64,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(self.handle)
   @Win32Runtime.check_win32_bool(
     post_queued_completion_status_sys(
       self.handle.raw(),
@@ -482,6 +484,7 @@ pub fn IoCompletionPort::get(
   self : IoCompletionPort,
   timeout_ms : UInt32,
 ) -> CompletionPacket? raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(self.handle)
   let n = Bytes::make(4, b'\x00')
   let key = Bytes::make(8, b'\x00')
   let ov = Bytes::make(8, b'\x00')

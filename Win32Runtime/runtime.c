@@ -48,6 +48,19 @@ static int64_t atomic_load_i64(volatile int64_t *p) {
 #endif
 }
 
+static int64_t atomic_cas_i64(
+    volatile int64_t *p, int64_t expected, int64_t desired) {
+#ifdef _WIN32
+  return (int64_t)InterlockedCompareExchange64(
+      (volatile LONG64 *)p, (LONG64)desired, (LONG64)expected);
+#else
+  int64_t exp = expected;
+  __atomic_compare_exchange_n(
+      p, &exp, desired, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+  return exp;
+#endif
+}
+
 static int32_t atomic_load_i32(volatile int32_t *p) {
 #ifdef _WIN32
   return (int32_t)InterlockedCompareExchange((volatile LONG *)p, 0, 0);
@@ -183,20 +196,450 @@ static void gil_unlock(void) {
  * noticed when the home thread returns from its GIL-releasing wait.
  */
 typedef struct {
+  win32_defer_fn fn;
+  void *ctx;
+} win32_defer_entry_t;
+
+#define WIN32_DEFER_INLINE_CAP 64
+
+typedef struct {
+  win32_defer_entry_t inline_buf[WIN32_DEFER_INLINE_CAP];
+  win32_defer_entry_t *heap_buf;
+  size_t len;
+  size_t cap;
+  int32_t draining;
+  int32_t in_exit;
+} win32_defer_queue_t;
+
+typedef struct {
   int32_t depth;
   int32_t base;
   int32_t foreign;
   int32_t out_sp;
   int32_t last_com_hr;
   uint64_t out_slots[16];
+  win32_defer_queue_t *defer_q;
 } win32_gil_tls_t;
-static GIL_TLS win32_gil_tls_t g_win32_tls = {0, 0, 0, 0, 0, {0}};
+static GIL_TLS win32_gil_tls_t g_win32_tls = {0, 0, 0, 0, 0, {0}, NULL};
 #define g_gil_depth (g_win32_tls.depth)
 #define g_gil_base (g_win32_tls.base)
 #define g_gil_foreign (g_win32_tls.foreign)
 static volatile int64_t g_gil_sources = 0;
 
 #define GIL_HELD() (g_gil_depth > 0 || g_gil_base != 0)
+
+static void win32_drain_deferred_releases_unlocked(void);
+
+#ifdef _WIN32
+static INIT_ONCE g_defer_fls_once = INIT_ONCE_STATIC_INIT;
+static DWORD g_defer_fls_idx = FLS_OUT_OF_INDEXES;
+
+static VOID WINAPI win32_defer_fls_dtor(PVOID p) {
+  win32_defer_queue_t *q = (win32_defer_queue_t *)p;
+  if (q == NULL) return;
+  q->in_exit = 1;
+  if (!q->draining) {
+    q->draining = 1;
+    while (q->len > 0) {
+      size_t idx = --q->len;
+      win32_defer_entry_t e = (idx < WIN32_DEFER_INLINE_CAP)
+                                  ? q->inline_buf[idx]
+                                  : q->heap_buf[idx - WIN32_DEFER_INLINE_CAP];
+      if (e.fn != NULL) {
+        e.fn(e.ctx);
+      }
+    }
+    q->draining = 0;
+  }
+  if (g_win32_tls.defer_q == q) {
+    g_win32_tls.defer_q = NULL;
+  }
+  free(q->heap_buf);
+  free(q);
+}
+
+static BOOL CALLBACK win32_defer_fls_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  g_defer_fls_idx = FlsAlloc(win32_defer_fls_dtor);
+  return TRUE;
+}
+#else
+static pthread_once_t g_defer_key_once = PTHREAD_ONCE_INIT;
+static pthread_key_t g_defer_key;
+static int g_defer_key_ready = 0;
+
+static void win32_defer_pthread_dtor(void *p) {
+  win32_defer_queue_t *q = (win32_defer_queue_t *)p;
+  if (q == NULL) return;
+  q->in_exit = 1;
+  if (!q->draining) {
+    q->draining = 1;
+    while (q->len > 0) {
+      size_t idx = --q->len;
+      win32_defer_entry_t e = (idx < WIN32_DEFER_INLINE_CAP)
+                                  ? q->inline_buf[idx]
+                                  : q->heap_buf[idx - WIN32_DEFER_INLINE_CAP];
+      if (e.fn != NULL) {
+        e.fn(e.ctx);
+      }
+    }
+    q->draining = 0;
+  }
+  if (g_win32_tls.defer_q == q) {
+    g_win32_tls.defer_q = NULL;
+  }
+  free(q->heap_buf);
+  free(q);
+}
+
+static void win32_defer_key_init(void) {
+  if (pthread_key_create(&g_defer_key, win32_defer_pthread_dtor) == 0) {
+    g_defer_key_ready = 1;
+  }
+}
+#endif
+
+static win32_defer_queue_t *win32_defer_get_queue(void) {
+  win32_defer_queue_t *q = g_win32_tls.defer_q;
+  if (q != NULL) {
+    return q;
+  }
+  q = (win32_defer_queue_t *)calloc(1, sizeof(win32_defer_queue_t));
+  if (q == NULL) {
+    return NULL;
+  }
+  g_win32_tls.defer_q = q;
+#ifdef _WIN32
+  InitOnceExecuteOnce(&g_defer_fls_once, win32_defer_fls_init_cb, NULL, NULL);
+  if (g_defer_fls_idx != FLS_OUT_OF_INDEXES) {
+    FlsSetValue(g_defer_fls_idx, q);
+  }
+#else
+  pthread_once(&g_defer_key_once, win32_defer_key_init);
+  if (g_defer_key_ready) {
+    pthread_setspecific(g_defer_key, q);
+  }
+#endif
+  return q;
+}
+
+static size_t win32_defer_queue_len(void) {
+  win32_defer_queue_t *q = g_win32_tls.defer_q;
+  return q != NULL ? q->len : 0;
+}
+
+void win32_defer_same_thread(void *ctx, win32_defer_fn fn) {
+  if (fn == NULL) return;
+  win32_defer_queue_t *q = win32_defer_get_queue();
+  if (q == NULL) {
+    return;
+  }
+  if (q->len < WIN32_DEFER_INLINE_CAP) {
+    q->inline_buf[q->len].fn = fn;
+    q->inline_buf[q->len].ctx = ctx;
+    q->len += 1;
+    return;
+  }
+  size_t heap_idx = q->len - WIN32_DEFER_INLINE_CAP;
+  if (heap_idx >= q->cap) {
+    size_t new_cap = q->cap == 0 ? 64 : q->cap * 2;
+    win32_defer_entry_t *nb = (win32_defer_entry_t *)realloc(
+        q->heap_buf, new_cap * sizeof(win32_defer_entry_t));
+    if (nb == NULL) {
+      return;
+    }
+    q->heap_buf = nb;
+    q->cap = new_cap;
+  }
+  q->heap_buf[heap_idx].fn = fn;
+  q->heap_buf[heap_idx].ctx = ctx;
+  q->len += 1;
+}
+
+static void win32_defer_com_release_cb(void *raw_com) {
+  if (raw_com == NULL) return;
+  typedef uint32_t(WIN32_COM_CALL * rel_fn)(void *);
+  void **vtbl = *(void ***)raw_com;
+  rel_fn fn = (rel_fn)vtbl[2];
+  (void)fn(raw_com);
+}
+
+void win32_defer_com_release(void *raw_com) {
+  if (raw_com == NULL) return;
+  win32_defer_same_thread(raw_com, win32_defer_com_release_cb);
+}
+
+static void win32_defer_gil_source_release_cb(void *unused) {
+  (void)unused;
+  win32_gil_source_release();
+}
+
+void win32_defer_gil_source_release(void) {
+  win32_defer_same_thread(NULL, win32_defer_gil_source_release_cb);
+}
+
+static void win32_drain_deferred_releases_unlocked(void) {
+  win32_defer_queue_t *q = g_win32_tls.defer_q;
+  if (q == NULL || q->len == 0 || q->draining) {
+    return;
+  }
+#ifdef _WIN32
+  DWORD saved_err = GetLastError();
+#endif
+  q->draining = 1;
+  while (q->len > 0) {
+    size_t idx = --q->len;
+    win32_defer_entry_t e = (idx < WIN32_DEFER_INLINE_CAP)
+                                ? q->inline_buf[idx]
+                                : q->heap_buf[idx - WIN32_DEFER_INLINE_CAP];
+    if (e.fn != NULL) {
+      e.fn(e.ctx);
+    }
+  }
+  q->draining = 0;
+#ifdef _WIN32
+  SetLastError(saved_err);
+#endif
+}
+
+void win32_drain_deferred_releases(void) {
+  win32_defer_queue_t *q = g_win32_tls.defer_q;
+  if (q == NULL || q->len == 0 || q->draining) {
+    return;
+  }
+#ifdef _WIN32
+  DWORD saved_err = GetLastError();
+#endif
+  int32_t tok = 0;
+  if (GIL_HELD()) {
+    tok = (g_gil_depth << 1) | (g_gil_base ? 1 : 0);
+    g_gil_depth = 0;
+    g_gil_base = 0;
+    gil_unlock();
+  }
+  q->draining = 1;
+  while (q->len > 0) {
+    size_t idx = --q->len;
+    win32_defer_entry_t e = (idx < WIN32_DEFER_INLINE_CAP)
+                                ? q->inline_buf[idx]
+                                : q->heap_buf[idx - WIN32_DEFER_INLINE_CAP];
+    if (e.fn != NULL) {
+      e.fn(e.ctx);
+    }
+  }
+  q->draining = 0;
+  if (tok > 0) {
+    win32_gil_restore(tok);
+  }
+#ifdef _WIN32
+  SetLastError(saved_err);
+#endif
+}
+
+/* ============================================================================
+ * Reusable background dispose worker (never acquires the MoonBit GIL)
+ * ============================================================================ */
+
+typedef struct win32_bg_task {
+  win32_bg_dispose_fn fn;
+  void *ctx;
+  struct win32_bg_task *next;
+} win32_bg_task_t;
+
+static win32_bg_task_t *g_bg_head = NULL;
+static win32_bg_task_t *g_bg_tail = NULL;
+static int64_t g_bg_pending = 0;
+static int32_t g_bg_started = 0;
+
+#ifdef _WIN32
+static INIT_ONCE g_bg_once = INIT_ONCE_STATIC_INIT;
+static CRITICAL_SECTION g_bg_cs;
+static CONDITION_VARIABLE g_bg_cv;
+static CONDITION_VARIABLE g_bg_idle_cv;
+
+static BOOL CALLBACK win32_bg_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  InitializeCriticalSection(&g_bg_cs);
+  InitializeConditionVariable(&g_bg_cv);
+  InitializeConditionVariable(&g_bg_idle_cv);
+  return TRUE;
+}
+
+static DWORD WINAPI win32_bg_worker_thread(LPVOID param) {
+  (void)param;
+  for (;;) {
+    EnterCriticalSection(&g_bg_cs);
+    while (g_bg_head == NULL) {
+      SleepConditionVariableCS(&g_bg_cv, &g_bg_cs, INFINITE);
+    }
+    win32_bg_task_t *task = g_bg_head;
+    g_bg_head = task->next;
+    if (g_bg_head == NULL) {
+      g_bg_tail = NULL;
+    }
+    LeaveCriticalSection(&g_bg_cs);
+
+    if (task->fn != NULL) {
+      task->fn(task->ctx);
+    }
+    free(task);
+
+    EnterCriticalSection(&g_bg_cs);
+    g_bg_pending -= 1;
+    if (g_bg_pending == 0) {
+      WakeAllConditionVariable(&g_bg_idle_cv);
+    }
+    LeaveCriticalSection(&g_bg_cs);
+  }
+  return 0;
+}
+
+static void win32_bg_ensure_started_locked(void) {
+  if (!g_bg_started) {
+    HANDLE h = CreateThread(NULL, 0, win32_bg_worker_thread, NULL, 0, NULL);
+    if (h != NULL) {
+      CloseHandle(h);
+      g_bg_started = 1;
+    }
+  }
+}
+
+void win32_bg_dispose_init(void) {
+  InitOnceExecuteOnce(&g_bg_once, win32_bg_init_cb, NULL, NULL);
+  EnterCriticalSection(&g_bg_cs);
+  win32_bg_ensure_started_locked();
+  LeaveCriticalSection(&g_bg_cs);
+}
+
+void win32_bg_dispose_submit(void *ctx, win32_bg_dispose_fn fn) {
+  if (fn == NULL) return;
+  win32_bg_task_t *task = (win32_bg_task_t *)malloc(sizeof(win32_bg_task_t));
+  if (task == NULL) return;
+  task->fn = fn;
+  task->ctx = ctx;
+  task->next = NULL;
+  InitOnceExecuteOnce(&g_bg_once, win32_bg_init_cb, NULL, NULL);
+  EnterCriticalSection(&g_bg_cs);
+  win32_bg_ensure_started_locked();
+  if (!g_bg_started) {
+    LeaveCriticalSection(&g_bg_cs);
+    free(task);
+    return;
+  }
+  if (g_bg_tail != NULL) {
+    g_bg_tail->next = task;
+  } else {
+    g_bg_head = task;
+  }
+  g_bg_tail = task;
+  g_bg_pending += 1;
+  WakeConditionVariable(&g_bg_cv);
+  LeaveCriticalSection(&g_bg_cs);
+}
+
+void win32_bg_dispose_wait_idle(void) {
+  InitOnceExecuteOnce(&g_bg_once, win32_bg_init_cb, NULL, NULL);
+  int32_t tok = win32_gil_release();
+  EnterCriticalSection(&g_bg_cs);
+  while (g_bg_pending > 0) {
+    SleepConditionVariableCS(&g_bg_idle_cv, &g_bg_cs, INFINITE);
+  }
+  LeaveCriticalSection(&g_bg_cs);
+  win32_gil_restore(tok);
+}
+#else
+static pthread_mutex_t g_bg_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t g_bg_cv = PTHREAD_COND_INITIALIZER;
+static pthread_cond_t g_bg_idle_cv = PTHREAD_COND_INITIALIZER;
+
+static void *win32_bg_worker_thread(void *param) {
+  (void)param;
+  for (;;) {
+    pthread_mutex_lock(&g_bg_mu);
+    while (g_bg_head == NULL) {
+      pthread_cond_wait(&g_bg_cv, &g_bg_mu);
+    }
+    win32_bg_task_t *task = g_bg_head;
+    g_bg_head = task->next;
+    if (g_bg_head == NULL) {
+      g_bg_tail = NULL;
+    }
+    pthread_mutex_unlock(&g_bg_mu);
+
+    if (task->fn != NULL) {
+      task->fn(task->ctx);
+    }
+    free(task);
+
+    pthread_mutex_lock(&g_bg_mu);
+    g_bg_pending -= 1;
+    if (g_bg_pending == 0) {
+      pthread_cond_broadcast(&g_bg_idle_cv);
+    }
+    pthread_mutex_unlock(&g_bg_mu);
+  }
+  return NULL;
+}
+
+static void win32_bg_ensure_started_locked(void) {
+  if (!g_bg_started) {
+    pthread_attr_t attr;
+    pthread_t th;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    if (pthread_create(&th, &attr, win32_bg_worker_thread, NULL) == 0) {
+      g_bg_started = 1;
+    }
+    pthread_attr_destroy(&attr);
+  }
+}
+
+void win32_bg_dispose_init(void) {
+  pthread_mutex_lock(&g_bg_mu);
+  win32_bg_ensure_started_locked();
+  pthread_mutex_unlock(&g_bg_mu);
+}
+
+void win32_bg_dispose_submit(void *ctx, win32_bg_dispose_fn fn) {
+  if (fn == NULL) return;
+  win32_bg_task_t *task = (win32_bg_task_t *)malloc(sizeof(win32_bg_task_t));
+  if (task == NULL) return;
+  task->fn = fn;
+  task->ctx = ctx;
+  task->next = NULL;
+  pthread_mutex_lock(&g_bg_mu);
+  win32_bg_ensure_started_locked();
+  if (!g_bg_started) {
+    pthread_mutex_unlock(&g_bg_mu);
+    free(task);
+    return;
+  }
+  if (g_bg_tail != NULL) {
+    g_bg_tail->next = task;
+  } else {
+    g_bg_head = task;
+  }
+  g_bg_tail = task;
+  g_bg_pending += 1;
+  pthread_cond_signal(&g_bg_cv);
+  pthread_mutex_unlock(&g_bg_mu);
+}
+
+void win32_bg_dispose_wait_idle(void) {
+  int32_t tok = win32_gil_release();
+  pthread_mutex_lock(&g_bg_mu);
+  while (g_bg_pending > 0) {
+    pthread_cond_wait(&g_bg_idle_cv, &g_bg_mu);
+  }
+  pthread_mutex_unlock(&g_bg_mu);
+  win32_gil_restore(tok);
+}
+#endif
 
 static volatile int32_t g_abort_on_rt_gil = -1; /* -1 unset, 0 off, 1 on */
 
@@ -269,33 +712,42 @@ void win32_gil_exit(int32_t acquired) {
     }
   }
   gil_maybe_drop();
+  if (!GIL_HELD()) {
+    win32_drain_deferred_releases_unlocked();
+  }
 }
 
 /* Token: (depth << 1) | base, 0 when the thread did not hold the GIL. */
 int32_t win32_gil_release(void) {
   win32_gil_tls_t *t = &g_win32_tls;
-  if (t->depth <= 0 && t->base == 0) {
-    return 0;
+  int32_t token = 0;
+  if (t->depth > 0 || t->base != 0) {
+    token = (t->depth << 1) | (t->base ? 1 : 0);
+    t->depth = 0;
+    t->base = 0;
+    gil_unlock();
   }
-  int32_t token = (t->depth << 1) | (t->base ? 1 : 0);
-  t->depth = 0;
-  t->base = 0;
-  gil_unlock();
+  win32_drain_deferred_releases_unlocked();
   return token;
 }
 
 int32_t win32_gil_leaf_release(void) {
   win32_gil_tls_t *t = &g_win32_tls;
   if (t->depth <= 0 && t->base == 0) {
+    if (win32_defer_queue_len() >= WIN32_DEFER_INLINE_CAP) {
+      win32_drain_deferred_releases_unlocked();
+    }
     return 0;
   }
-  if (atomic_load_i32(&g_gil_waiters) == 0) {
+  if (atomic_load_i32(&g_gil_waiters) == 0 &&
+      win32_defer_queue_len() < WIN32_DEFER_INLINE_CAP) {
     return 0;
   }
   int32_t token = (t->depth << 1) | (t->base ? 1 : 0);
   t->depth = 0;
   t->base = 0;
   gil_unlock();
+  win32_drain_deferred_releases_unlocked();
   return token;
 }
 
@@ -321,6 +773,9 @@ void win32_gil_restore(int32_t token) {
     t->base = 1;
   }
   gil_maybe_drop();
+  if (!GIL_HELD()) {
+    win32_drain_deferred_releases_unlocked();
+  }
 #ifdef _WIN32
   if (need_lock || maybe_drop) {
     SetLastError(saved_err);
@@ -361,10 +816,12 @@ void win32_gil_source_release(void) {
 }
 
 int64_t win32_gil_sources(void) {
+  win32_drain_deferred_releases();
   return atomic_load_i64(&g_gil_sources);
 }
 
 int32_t win32_gil_adopted(void) {
+  win32_drain_deferred_releases();
   return g_gil_base ? 1 : 0;
 }
 
@@ -374,6 +831,7 @@ void win32_gil_adopt(void) {
 }
 
 int32_t win32_gil_held(void) {
+  win32_drain_deferred_releases();
   return GIL_HELD() ? 1 : 0;
 }
 
@@ -785,11 +1243,17 @@ void win32_ptr_write_u64(uint64_t addr, uint64_t v) {
 
 void win32_ptr_copy_to_bytes(uint64_t src, moonbit_bytes_t dst, int32_t len) {
   if (src == 0 || dst == NULL || len <= 0) return;
+  int32_t avail = (int32_t)Moonbit_array_length(dst);
+  if (len > avail) len = avail;
+  if (len <= 0) return;
   memcpy(dst, (const void *)(uintptr_t)src, (size_t)len);
 }
 
 void win32_ptr_copy_from_bytes(uint64_t dst, moonbit_bytes_t src, int32_t len) {
   if (dst == 0 || src == NULL || len <= 0) return;
+  int32_t avail = (int32_t)Moonbit_array_length(src);
+  if (len > avail) len = avail;
+  if (len <= 0) return;
   memcpy((void *)(uintptr_t)dst, src, (size_t)len);
 }
 
@@ -870,7 +1334,7 @@ static BOOL CALLBACK winhttp_close_init_cb(PINIT_ONCE once, PVOID param, PVOID *
   (void)once;
   (void)param;
   (void)ctx;
-  HMODULE mod = LoadLibraryW(L"winhttp.dll");
+  HMODULE mod = LoadLibraryExW(L"winhttp.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
   if (mod != NULL) {
     g_winhttp_close_handle =
         (win32_close_handle1_fn)GetProcAddress(mod, "WinHttpCloseHandle");
@@ -882,7 +1346,7 @@ static BOOL CALLBACK cert_close_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx
   (void)once;
   (void)param;
   (void)ctx;
-  HMODULE mod = LoadLibraryW(L"crypt32.dll");
+  HMODULE mod = LoadLibraryExW(L"crypt32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
   if (mod != NULL) {
     g_cert_close_store = (win32_close_handle2_fn)GetProcAddress(mod, "CertCloseStore");
   }
@@ -890,17 +1354,14 @@ static BOOL CALLBACK cert_close_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx
 }
 #endif
 
-/* Close `h` with the family's close function. `flags` is passed to closers
- * that take one (CertCloseStore); others ignore it. Returns a Win32 BOOL with
- * GetLastError() preserved across the GIL restore. */
-static int32_t close_raw_handle_kind(uint64_t h, int32_t kind, uint32_t flags) {
+/* Close `h` directly without touching the GIL (for background dispose worker
+ * and non-blocking KERNEL CloseHandle inside finalizer). */
+static int32_t close_raw_handle_kind_direct(uint64_t h, int32_t kind, uint32_t flags) {
   if (handle_is_invalid_raw(h)) {
     return 1;
   }
 #ifdef _WIN32
   BOOL ok = FALSE;
-  DWORD err = 0;
-  int32_t tok = win32_gil_leaf_release();
   switch (kind) {
   case WIN32_HANDLE_WINHTTP:
     InitOnceExecuteOnce(&g_winhttp_close_once, winhttp_close_init_cb, NULL, NULL);
@@ -922,9 +1383,6 @@ static int32_t close_raw_handle_kind(uint64_t h, int32_t kind, uint32_t flags) {
     ok = CloseHandle((HANDLE)(uintptr_t)h);
     break;
   }
-  err = GetLastError();
-  win32_gil_restore(tok);
-  SetLastError(err);
   return ok ? 1 : 0;
 #else
   (void)h;
@@ -934,24 +1392,74 @@ static int32_t close_raw_handle_kind(uint64_t h, int32_t kind, uint32_t flags) {
 #endif
 }
 
+/* Close `h` explicitly from MoonBit with leaf GIL release and GetLastError()
+ * preserved across GIL restore. */
+static int32_t close_raw_handle_kind(uint64_t h, int32_t kind, uint32_t flags) {
+  if (handle_is_invalid_raw(h)) {
+    return 1;
+  }
+#ifdef _WIN32
+  int32_t tok = win32_gil_leaf_release();
+  int32_t ok = close_raw_handle_kind_direct(h, kind, flags);
+  DWORD err = GetLastError();
+  win32_gil_restore(tok);
+  SetLastError(err);
+  return ok;
+#else
+  (void)h;
+  (void)kind;
+  (void)flags;
+  return 1;
+#endif
+}
+
+typedef struct {
+  uint64_t handle;
+  int32_t kind;
+} win32_bg_handle_close_t;
+
+static void win32_bg_close_handle_cb(void *ctx) {
+  win32_bg_handle_close_t *t = (win32_bg_handle_close_t *)ctx;
+  if (t == NULL) return;
+  (void)close_raw_handle_kind_direct(t->handle, t->kind, 0);
+  free(t);
+}
+
 static void win32_handle_finalize(void *p) {
   if (p == NULL) return;
   win32_owned_handle_t *oh = (win32_owned_handle_t *)p;
   if (!oh->closed) {
     oh->closed = 1;
     uint64_t h = oh->handle;
+    int32_t kind = oh->kind;
     oh->handle = 0;
     if (!handle_is_invalid_raw(h)) {
-      live_handle_dec(oh->kind);
-      (void)close_raw_handle_kind(h, oh->kind, 0);
+      live_handle_dec(kind);
+      if (kind == WIN32_HANDLE_KERNEL) {
+        /* Fast non-blocking kernel CloseHandle: no GIL release in finalizer. */
+        (void)close_raw_handle_kind_direct(h, kind, 0);
+      } else {
+        /* WinHTTP / CertStore close may block: offload to background dispose worker. */
+        win32_bg_handle_close_t *t =
+            (win32_bg_handle_close_t *)malloc(sizeof(win32_bg_handle_close_t));
+        if (t != NULL) {
+          t->handle = h;
+          t->kind = kind;
+          win32_bg_dispose_submit(t, win32_bg_close_handle_cb);
+        }
+      }
     }
   }
 }
 
 void *win32_handle_wrap_kind(uint64_t raw_handle, int32_t kind) {
+  int32_t safe_kind = handle_kind_ok(kind) ? kind : WIN32_HANDLE_KERNEL;
+  if (safe_kind != WIN32_HANDLE_KERNEL && !handle_is_invalid_raw(raw_handle)) {
+    win32_bg_dispose_init();
+  }
   win32_owned_handle_t *oh = (win32_owned_handle_t *)moonbit_make_external_object(
       win32_handle_finalize, sizeof(win32_owned_handle_t));
-  oh->kind = handle_kind_ok(kind) ? kind : WIN32_HANDLE_KERNEL;
+  oh->kind = safe_kind;
   if (handle_is_invalid_raw(raw_handle)) {
     oh->handle = 0;
     oh->closed = 1;
@@ -1073,11 +1581,15 @@ static void win32_com_finalize(void *p) {
     void *raw = cp->ptr;
     cp->ptr = NULL;
     atomic_dec_i64(&g_live_com_ptrs);
-    (void)com_invoke_release(raw);
+    /* Defer IUnknown::Release to the same thread outside Perceus decref. */
+    win32_defer_com_release(raw);
   }
 }
 
 void *win32_com_wrap(uint64_t raw_ptr) {
+  if (win32_defer_queue_len() >= WIN32_DEFER_INLINE_CAP) {
+    win32_drain_deferred_releases();
+  }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)moonbit_make_external_object(
       win32_com_finalize, sizeof(win32_com_ptr_t));
   cp->ptr = (void *)(uintptr_t)raw_ptr;
@@ -1102,34 +1614,46 @@ int32_t win32_com_is_null(void *obj) {
 void *win32_com_clone(void *obj) {
   if (obj == NULL) return win32_com_wrap(0);
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) return win32_com_wrap(0);
-  (void)com_invoke_addref(cp->ptr);
-  return win32_com_wrap((uint64_t)(uintptr_t)cp->ptr);
+  void *raw = cp->ptr;
+  if (raw == NULL) return win32_com_wrap(0);
+  (void)com_invoke_addref(raw);
+  return win32_com_wrap((uint64_t)(uintptr_t)raw);
 }
 
 uint32_t win32_com_release(void *obj) {
   if (obj == NULL) return 0;
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) return 0;
+  if (cp->ptr == NULL) {
+    win32_drain_deferred_releases();
+    return 0;
+  }
   void *raw = cp->ptr;
   cp->ptr = NULL;
   atomic_dec_i64(&g_live_com_ptrs);
-  return com_invoke_release(raw);
+  uint32_t rc = com_invoke_release(raw);
+  win32_drain_deferred_releases();
+  return rc;
 }
 
 int32_t win32_com_query_interface_bytes(void *obj, moonbit_bytes_t iid16, moonbit_bytes_t out8) {
   if (obj == NULL || iid16 == NULL || out8 == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
+  if (Moonbit_array_length(iid16) < 16 || Moonbit_array_length(out8) < 8) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) {
+  void *raw = cp->ptr;
+  if (raw == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
-  void **vtbl = com_vtable(cp->ptr);
+  uint8_t iid_copy[16];
+  memcpy(iid_copy, iid16, 16);
+  void **vtbl = com_vtable(raw);
   com_qi_fn fn = (com_qi_fn)vtbl[0];
   void *out = NULL;
   int32_t tok = win32_gil_leaf_release();
-  int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
+  int32_t hr = fn(raw, (const void *)iid_copy, &out);
   win32_gil_restore(tok);
   uint64_t out_u64 = (uint64_t)(uintptr_t)out;
   memcpy(out8, &out_u64, sizeof(out_u64));
@@ -1140,15 +1664,22 @@ int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out
   if (obj == NULL || iid16 == NULL || out_ptr == NULL) {
     return (int32_t)0x80004003u;
   }
+  if (Moonbit_array_length((moonbit_bytes_t)iid16) < 16 ||
+      Moonbit_array_length(out_ptr) < 1) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) {
+  void *raw = cp->ptr;
+  if (raw == NULL) {
     return (int32_t)0x80004003u;
   }
-  void **vtbl = com_vtable(cp->ptr);
+  uint8_t iid_copy[16];
+  memcpy(iid_copy, iid16, 16);
+  void **vtbl = com_vtable(raw);
   com_qi_fn fn = (com_qi_fn)vtbl[0];
   void *out = NULL;
   int32_t tok = win32_gil_leaf_release();
-  int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
+  int32_t hr = fn(raw, (const void *)iid_copy, &out);
   win32_gil_restore(tok);
   *out_ptr = (uint64_t)(uintptr_t)out;
   return hr;
@@ -1163,16 +1694,23 @@ uint64_t win32_com_query_interface_raw(void *obj, moonbit_bytes_t iid16) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
     return 0;
   }
+  if (Moonbit_array_length(iid16) < 16) {
+    g_win32_tls.last_com_hr = (int32_t)0x80070057u; /* E_INVALIDARG */
+    return 0;
+  }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) {
+  void *raw = cp->ptr;
+  if (raw == NULL) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
     return 0;
   }
-  void **vtbl = com_vtable(cp->ptr);
+  uint8_t iid_copy[16];
+  memcpy(iid_copy, iid16, 16);
+  void **vtbl = com_vtable(raw);
   com_qi_fn fn = (com_qi_fn)vtbl[0];
   void *out = NULL;
   int32_t tok = win32_gil_leaf_release();
-  int32_t hr = fn(cp->ptr, (const void *)iid16, &out);
+  int32_t hr = fn(raw, (const void *)iid_copy, &out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
     g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
@@ -1230,6 +1768,7 @@ float win32_com_out_slot_read_f32(uint64_t addr) {
 }
 
 int64_t win32_live_com_ptrs(void) {
+  win32_drain_deferred_releases();
   return atomic_load_i64(&g_live_com_ptrs);
 }
 
@@ -1253,7 +1792,7 @@ void win32_co_uninitialize(void) {
 #endif
 }
 
-int32_t win32_co_create_instance(
+static int32_t win32_co_create_instance_impl(
     const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16, uint64_t *out_ptr) {
   if (out_ptr != NULL) {
     uint64_t zero = 0;
@@ -1280,10 +1819,32 @@ int32_t win32_co_create_instance(
 #endif
 }
 
+int32_t win32_co_create_instance(
+    const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16, uint64_t *out_ptr) {
+  if (clsid16 == NULL || iid16 == NULL || out_ptr == NULL) {
+    return (int32_t)0x80004003u; /* E_POINTER */
+  }
+  if (Moonbit_array_length((moonbit_bytes_t)clsid16) < 16 ||
+      Moonbit_array_length((moonbit_bytes_t)iid16) < 16 ||
+      Moonbit_array_length(out_ptr) < 1) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
+  return win32_co_create_instance_impl(clsid16, clsctx, iid16, out_ptr);
+}
+
 uint64_t win32_co_create_instance_raw(
-    const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16) {
+    moonbit_bytes_t clsid16, uint32_t clsctx, moonbit_bytes_t iid16) {
+  if (clsid16 == NULL || iid16 == NULL) {
+    g_win32_tls.last_com_hr = (int32_t)0x80004003u;
+    return 0;
+  }
+  if (Moonbit_array_length(clsid16) < 16 || Moonbit_array_length(iid16) < 16) {
+    g_win32_tls.last_com_hr = (int32_t)0x80070057u;
+    return 0;
+  }
   uint64_t out = 0;
-  int32_t hr = win32_co_create_instance(clsid16, clsctx, iid16, &out);
+  int32_t hr = win32_co_create_instance_impl(
+      (const uint8_t *)clsid16, clsctx, (const uint8_t *)iid16, &out);
   if (hr < 0 || out == 0) {
     g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
     return 0;
@@ -1298,15 +1859,16 @@ uint64_t win32_com_call_out_ptr_0(void *obj, int32_t slot) {
     return 0;
   }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) {
+  void *raw = cp->ptr;
+  if (raw == NULL) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
     return 0;
   }
-  void **vtbl = com_vtable(cp->ptr);
+  void **vtbl = com_vtable(raw);
   com_fn1 fn = (com_fn1)vtbl[slot];
   void *out = NULL;
   int32_t tok = win32_gil_leaf_release();
-  int32_t hr = fn(cp->ptr, (uint64_t)(uintptr_t)&out);
+  int32_t hr = fn(raw, (uint64_t)(uintptr_t)&out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
     g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
@@ -1322,15 +1884,16 @@ uint64_t win32_com_call_out_ptr_1(void *obj, int32_t slot, uint64_t a0) {
     return 0;
   }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) {
+  void *raw = cp->ptr;
+  if (raw == NULL) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
     return 0;
   }
-  void **vtbl = com_vtable(cp->ptr);
+  void **vtbl = com_vtable(raw);
   com_fn2 fn = (com_fn2)vtbl[slot];
   void *out = NULL;
   int32_t tok = win32_gil_leaf_release();
-  int32_t hr = fn(cp->ptr, a0, (uint64_t)(uintptr_t)&out);
+  int32_t hr = fn(raw, a0, (uint64_t)(uintptr_t)&out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
     g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
@@ -1346,15 +1909,16 @@ uint64_t win32_com_call_out_ptr_2(void *obj, int32_t slot, uint64_t a0, uint64_t
     return 0;
   }
   win32_com_ptr_t *cp = (win32_com_ptr_t *)obj;
-  if (cp->ptr == NULL) {
+  void *raw = cp->ptr;
+  if (raw == NULL) {
     g_win32_tls.last_com_hr = (int32_t)0x80004003u;
     return 0;
   }
-  void **vtbl = com_vtable(cp->ptr);
+  void **vtbl = com_vtable(raw);
   com_fn3 fn = (com_fn3)vtbl[slot];
   void *out = NULL;
   int32_t tok = win32_gil_leaf_release();
-  int32_t hr = fn(cp->ptr, a0, a1, (uint64_t)(uintptr_t)&out);
+  int32_t hr = fn(raw, a0, a1, (uint64_t)(uintptr_t)&out);
   win32_gil_restore(tok);
   if (hr < 0 || out == NULL) {
     g_win32_tls.last_com_hr = hr < 0 ? hr : (int32_t)0x80004003u;
@@ -1367,14 +1931,15 @@ uint64_t win32_com_call_out_ptr_2(void *obj, int32_t slot, uint64_t a0, uint64_t
 #define COM_TRAMPOLINE_PREAMBLE(obj, slot)                                     \
   if ((obj) == NULL || (slot) < 0) return (int32_t)0x80004003u;                \
   win32_com_ptr_t *cp_ = (win32_com_ptr_t *)(obj);                             \
-  if (cp_->ptr == NULL) return (int32_t)0x80004003u;                           \
-  void **vtbl_ = com_vtable(cp_->ptr);
+  void *raw_ = cp_->ptr;                                                       \
+  if (raw_ == NULL) return (int32_t)0x80004003u;                               \
+  void **vtbl_ = com_vtable(raw_);
 
 int32_t win32_com_call_0(void *obj, int32_t slot) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn0 fn = (com_fn0)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr);
+  int32_t hr = fn(raw_);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1383,7 +1948,7 @@ int32_t win32_com_call_1(void *obj, int32_t slot, uint64_t a0) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn1 fn = (com_fn1)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0);
+  int32_t hr = fn(raw_, a0);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1392,7 +1957,7 @@ int32_t win32_com_call_2(void *obj, int32_t slot, uint64_t a0, uint64_t a1) {
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn2 fn = (com_fn2)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1);
+  int32_t hr = fn(raw_, a0, a1);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1401,7 +1966,7 @@ int32_t win32_com_call_3(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn3 fn = (com_fn3)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2);
+  int32_t hr = fn(raw_, a0, a1, a2);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1410,7 +1975,7 @@ int32_t win32_com_call_4(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn4 fn = (com_fn4)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3);
+  int32_t hr = fn(raw_, a0, a1, a2, a3);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1419,7 +1984,7 @@ int32_t win32_com_call_5(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn5 fn = (com_fn5)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1428,7 +1993,7 @@ int32_t win32_com_call_6(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   COM_TRAMPOLINE_PREAMBLE(obj, slot);
   com_fn6 fn = (com_fn6)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1443,7 +2008,7 @@ int32_t win32_com_call_7(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   fn_t fn = (fn_t)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5, a6);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5, a6);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1453,7 +2018,7 @@ int32_t win32_com_call_8(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   fn_t fn = (fn_t)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5, a6, a7);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5, a6, a7);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1463,7 +2028,7 @@ int32_t win32_com_call_9(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uint
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   fn_t fn = (fn_t)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5, a6, a7, a8);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5, a6, a7, a8);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1473,7 +2038,7 @@ int32_t win32_com_call_10(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uin
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   fn_t fn = (fn_t)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1483,7 +2048,7 @@ int32_t win32_com_call_11(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uin
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   fn_t fn = (fn_t)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1493,7 +2058,7 @@ int32_t win32_com_call_12(void *obj, int32_t slot, uint64_t a0, uint64_t a1, uin
   typedef int32_t(WIN32_COM_CALL * fn_t)(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
   fn_t fn = (fn_t)vtbl_[slot];
   int32_t tok = win32_gil_release();
-  int32_t hr = fn(cp_->ptr, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+  int32_t hr = fn(raw_, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
   win32_gil_restore(tok);
   return hr;
 }
@@ -1565,15 +2130,17 @@ static double win32_bits_to_double(uint64_t v) {
 #define WIN32_COMF_BODY(RT, err)                                                 \
   if (obj == NULL || slot < 0) return (err);                                     \
   win32_com_ptr_t *cp_ = (win32_com_ptr_t *)obj;                                 \
-  if (cp_->ptr == NULL) return (err);                                            \
-  void **vtbl_ = com_vtable(cp_->ptr);                                           \
+  void *raw_ = cp_->ptr;                                                         \
+  if (raw_ == NULL) return (err);                                                \
+  void **vtbl_ = com_vtable(raw_);                                               \
+  void *fn_ = vtbl_[slot];                                                       \
   uint64_t a_[6] = {a0, a1, a2, a3, a4, a5};                                     \
   double d_[6];                                                                  \
   int k_;                                                                        \
   for (k_ = 0; k_ < 6; k_++) d_[k_] = win32_bits_to_double(a_[k_]);              \
   RT r_;                                                                         \
   int32_t tok_ = win32_gil_release();                                            \
-  WIN32_COMF_DISPATCH(RT, vtbl_[slot], cp_->ptr, a_, d_, fp_mask, r_);           \
+  WIN32_COMF_DISPATCH(RT, fn_, raw_, a_, d_, fp_mask, r_);                       \
   win32_gil_restore(tok_);                                                       \
   return r_;
 
@@ -1650,15 +2217,17 @@ double win32_com_callf_f64(void *obj, int32_t slot, uint64_t a0, uint64_t a1,
 #define WIN32_COMF12_BODY(RT, err) \
   if (obj == NULL || slot < 0) return (err); \
   win32_com_ptr_t *cp_ = (win32_com_ptr_t *)obj; \
-  if (cp_->ptr == NULL) return (err); \
-  void **vtbl_ = com_vtable(cp_->ptr); \
+  void *raw_ = cp_->ptr; \
+  if (raw_ == NULL) return (err); \
+  void **vtbl_ = com_vtable(raw_); \
+  void *fn_ = vtbl_[slot]; \
   uint64_t a_[12] = {a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}; \
   double d_[12]; \
   int k_; \
   for (k_ = 0; k_ < 12; k_++) d_[k_] = win32_bits_to_double(a_[k_]); \
   RT r_; \
   int32_t tok_ = win32_gil_release(); \
-  WIN32_COMF12_DISPATCH(RT, vtbl_[slot], cp_->ptr, a_, d_, fp_mask, r_); \
+  WIN32_COMF12_DISPATCH(RT, fn_, raw_, a_, d_, fp_mask, r_); \
   win32_gil_restore(tok_); \
   return r_;
 
@@ -1859,14 +2428,14 @@ uint64_t win32_test_create_kind_handle(int32_t kind) {
   HMODULE mod = NULL;
   switch (kind) {
   case WIN32_HANDLE_WINHTTP: {
-    mod = LoadLibraryW(L"winhttp.dll");
+    mod = LoadLibraryExW(L"winhttp.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
     winhttp_open_fn open =
         mod ? (winhttp_open_fn)(void *)GetProcAddress(mod, "WinHttpOpen") : NULL;
     /* WINHTTP_ACCESS_TYPE_NO_PROXY = 1 */
     return open ? (uint64_t)(uintptr_t)open(L"mbt-win32-test", 1, NULL, NULL, 0) : 0;
   }
   case WIN32_HANDLE_CERT_STORE: {
-    mod = LoadLibraryW(L"crypt32.dll");
+    mod = LoadLibraryExW(L"crypt32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
     cert_open_store_fn open =
         mod ? (cert_open_store_fn)(void *)GetProcAddress(mod, "CertOpenStore") : NULL;
     /* CERT_STORE_PROV_MEMORY = 2 */
@@ -1901,8 +2470,88 @@ int32_t win32_test_mock_com_refcount(uint64_t raw_ptr) {
 }
 
 int64_t win32_test_mock_com_live(void) {
+  win32_drain_deferred_releases();
   return atomic_load_i64(&g_mock_com_live);
 }
+
+/* ============================================================================
+ * Thread-safe lazy user32.dll & comctl32.dll lookup (InitOnceExecuteOnce)
+ * ============================================================================ */
+
+#ifdef _WIN32
+typedef LRESULT(CALLBACK *win32_def_wndproc_w_fn)(HWND, UINT, WPARAM, LPARAM);
+typedef LRESULT(CALLBACK *win32_def_subclass_proc_fn)(HWND, UINT, WPARAM, LPARAM);
+typedef BOOL(WINAPI *win32_get_message_w_fn)(LPMSG, HWND, UINT, UINT);
+typedef UINT_PTR(WINAPI *win32_set_timer_fn)(HWND, UINT_PTR, UINT, TIMERPROC);
+typedef BOOL(WINAPI *win32_kill_timer_fn)(HWND, UINT_PTR);
+typedef BOOL(WINAPI *win32_system_parameters_info_w_fn)(UINT, UINT, PVOID, UINT);
+typedef ATOM(WINAPI *win32_register_class_ex_w_fn)(const WNDCLASSEXW *);
+typedef HWND(WINAPI *win32_create_window_ex_w_fn)(
+    DWORD, LPCWSTR, LPCWSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
+typedef BOOL(WINAPI *win32_post_message_w_fn)(HWND, UINT, WPARAM, LPARAM);
+
+static INIT_ONCE g_user32_once = INIT_ONCE_STATIC_INIT;
+static win32_def_wndproc_w_fn g_def_wndproc_w = NULL;
+static win32_get_message_w_fn g_get_message_w = NULL;
+static win32_set_timer_fn g_set_timer = NULL;
+static win32_kill_timer_fn g_kill_timer = NULL;
+static win32_system_parameters_info_w_fn g_system_parameters_info_w = NULL;
+static win32_register_class_ex_w_fn g_register_class_ex_w = NULL;
+static win32_create_window_ex_w_fn g_create_window_ex_w = NULL;
+static void *volatile g_waker_post_message_w = NULL;
+
+static BOOL CALLBACK user32_api_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
+  if (h_user32 == NULL) {
+    h_user32 = LoadLibraryExW(L"user32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  }
+  if (h_user32 != NULL) {
+    g_def_wndproc_w = (win32_def_wndproc_w_fn)(void *)GetProcAddress(h_user32, "DefWindowProcW");
+    g_get_message_w = (win32_get_message_w_fn)(void *)GetProcAddress(h_user32, "GetMessageW");
+    g_set_timer = (win32_set_timer_fn)(void *)GetProcAddress(h_user32, "SetTimer");
+    g_kill_timer = (win32_kill_timer_fn)(void *)GetProcAddress(h_user32, "KillTimer");
+    g_system_parameters_info_w =
+        (win32_system_parameters_info_w_fn)(void *)GetProcAddress(h_user32, "SystemParametersInfoW");
+    g_register_class_ex_w =
+        (win32_register_class_ex_w_fn)(void *)GetProcAddress(h_user32, "RegisterClassExW");
+    g_create_window_ex_w =
+        (win32_create_window_ex_w_fn)(void *)GetProcAddress(h_user32, "CreateWindowExW");
+    (void)atomic_exchange_ptr(
+        &g_waker_post_message_w,
+        (void *)GetProcAddress(h_user32, "PostMessageW"));
+  }
+  return TRUE;
+}
+
+static void user32_ensure_api(void) {
+  InitOnceExecuteOnce(&g_user32_once, user32_api_init_cb, NULL, NULL);
+}
+
+static INIT_ONCE g_comctl32_once = INIT_ONCE_STATIC_INIT;
+static win32_def_subclass_proc_fn g_def_subclass_proc = NULL;
+
+static BOOL CALLBACK comctl32_api_init_cb(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE h_comctl = GetModuleHandleW(L"comctl32.dll");
+  if (h_comctl == NULL) {
+    h_comctl = LoadLibraryExW(L"comctl32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  }
+  if (h_comctl != NULL) {
+    g_def_subclass_proc =
+        (win32_def_subclass_proc_fn)(void *)GetProcAddress(h_comctl, "DefSubclassProc");
+  }
+  return TRUE;
+}
+
+static void comctl32_ensure_api(void) {
+  InitOnceExecuteOnce(&g_comctl32_once, comctl32_api_init_cb, NULL, NULL);
+}
+#endif
 
 /* ============================================================================
  * WNDPROC callback trampoline
@@ -1915,21 +2564,11 @@ void win32_wndproc_bind_dispatch(win32_wndproc_dispatch_fn fn) {
 }
 
 #ifdef _WIN32
-typedef LRESULT(CALLBACK *win32_def_wndproc_w_fn)(HWND, UINT, WPARAM, LPARAM);
-static win32_def_wndproc_w_fn g_def_wndproc_w = NULL;
-
 static LRESULT call_def_window_proc_w(
     HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
-  win32_def_wndproc_w_fn fn = g_def_wndproc_w;
-  if (fn == NULL) {
-    HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
-    if (h_user32 != NULL) {
-      fn = (win32_def_wndproc_w_fn)GetProcAddress(h_user32, "DefWindowProcW");
-      g_def_wndproc_w = fn;
-    }
-  }
-  if (fn != NULL) {
-    return fn(hwnd, msg, wparam, lparam);
+  user32_ensure_api();
+  if (g_def_wndproc_w != NULL) {
+    return g_def_wndproc_w(hwnd, msg, wparam, lparam);
   }
   return 0;
 }
@@ -2003,24 +2642,11 @@ void win32_subclassproc_bind_dispatch(win32_subclassproc_dispatch_fn fn) {
 }
 
 #ifdef _WIN32
-typedef LRESULT(CALLBACK *win32_def_subclass_proc_fn)(HWND, UINT, WPARAM, LPARAM);
-static win32_def_subclass_proc_fn g_def_subclass_proc = NULL;
-
 static LRESULT call_def_subclass_proc(
     HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
-  win32_def_subclass_proc_fn fn = g_def_subclass_proc;
-  if (fn == NULL) {
-    HMODULE h_comctl = GetModuleHandleW(L"comctl32.dll");
-    if (h_comctl == NULL) {
-      h_comctl = LoadLibraryW(L"comctl32.dll");
-    }
-    if (h_comctl != NULL) {
-      fn = (win32_def_subclass_proc_fn)GetProcAddress(h_comctl, "DefSubclassProc");
-      g_def_subclass_proc = fn;
-    }
-  }
-  if (fn != NULL) {
-    return fn(hwnd, msg, wparam, lparam);
+  comctl32_ensure_api();
+  if (g_def_subclass_proc != NULL) {
+    return g_def_subclass_proc(hwnd, msg, wparam, lparam);
   }
   return call_def_window_proc_w(hwnd, msg, wparam, lparam);
 }
@@ -2214,6 +2840,10 @@ uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
 }
 
 int32_t win32_thread_exit_code(uint64_t h, uint32_t *out_code) {
+  if (out_code == NULL || Moonbit_array_length(out_code) < 1) {
+    SetLastError(ERROR_INVALID_PARAMETER);
+    return 0;
+  }
   DWORD code = 0;
   BOOL ok = GetExitCodeThread((HANDLE)(uintptr_t)h, &code);
   *out_code = (uint32_t)code;
@@ -2266,7 +2896,7 @@ uint32_t win32_wait_handle(uint64_t h, uint32_t timeout_ms) {
 
 int32_t win32_thread_exit_code(uint64_t h, uint32_t *out_code) {
   win32_host_thread_t *t = (win32_host_thread_t *)(uintptr_t)h;
-  if (t == NULL) return 0;
+  if (t == NULL || out_code == NULL || Moonbit_array_length(out_code) < 1) return 0;
   *out_code = t->joined ? t->exit_code : 259;
   return 1;
 }
@@ -2296,9 +2926,10 @@ static BOOL CALLBACK hstring_api_init_cb(PINIT_ONCE once, PVOID param, PVOID *ct
   (void)once;
   (void)param;
   (void)ctx;
-  HMODULE mod = LoadLibraryW(L"api-ms-win-core-winrt-string-l1-1-0.dll");
+  HMODULE mod = LoadLibraryExW(
+      L"api-ms-win-core-winrt-string-l1-1-0.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
   if (mod == NULL) {
-    mod = LoadLibraryW(L"combase.dll");
+    mod = LoadLibraryExW(L"combase.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
   }
   if (mod != NULL) {
     g_windows_create_string = (win32_windows_create_string_fn)GetProcAddress(
@@ -2324,19 +2955,18 @@ static int32_t hstring_create_raw(const uint16_t *src, uint32_t len, void **out)
   if (g_windows_create_string == NULL) {
     return (int32_t)0x80004001u; /* E_NOTIMPL */
   }
-  int32_t tok = win32_gil_leaf_release();
-  int32_t hr = g_windows_create_string(src, len, out);
-  win32_gil_restore(tok);
-  return hr;
+  /* WindowsCreateString is a pure non-blocking allocation+copy: never release
+   * the GIL here (avoids GC hazard on borrowed moonbit_string_t / bytes). */
+  return g_windows_create_string(src, len, out);
 }
 
 static void hstring_delete_raw(void *raw) {
   if (raw == NULL) return;
   hstring_ensure_api();
   if (g_windows_delete_string == NULL) return;
-  int32_t tok = win32_gil_leaf_release();
+  /* WindowsDeleteString is a fast atomic refcount decrement + HeapFree:
+   * never release the GIL inside a Perceus finalizer. */
   (void)g_windows_delete_string(raw);
-  win32_gil_restore(tok);
 }
 
 static const uint16_t *hstring_raw_buffer(void *raw, uint32_t *out_len) {
@@ -2410,6 +3040,9 @@ int32_t win32_hstring_create_from_utf16(
   if (out8 == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
+  if (Moonbit_array_length(out8) < 8) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   uint64_t zero = 0;
   memcpy(out8, &zero, sizeof(zero));
   if (code_units <= 0) {
@@ -2417,6 +3050,9 @@ int32_t win32_hstring_create_from_utf16(
   }
   if (utf16_bytes == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
+  }
+  if ((size_t)code_units > (size_t)Moonbit_array_length(utf16_bytes) / 2u) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
   }
   void *raw = NULL;
   int32_t hr = hstring_create_raw(
@@ -2467,6 +3103,9 @@ int32_t win32_hstring_get_utf16_len(void *obj) {
 int32_t win32_hstring_copy_utf16(
     void *obj, moonbit_bytes_t dst, int32_t max_units) {
   if (obj == NULL || dst == NULL || max_units <= 0) return 0;
+  int32_t dst_units = (int32_t)(Moonbit_array_length(dst) / 2u);
+  if (dst_units <= 0) return 0;
+  if (max_units > dst_units) max_units = dst_units;
   win32_hstring_t *hs = (win32_hstring_t *)obj;
   if (hs->raw == NULL) return 0;
   uint32_t len = 0;
@@ -2700,41 +3339,44 @@ moonbit_string_t win32_ptr_read_wide_string(uint64_t addr, int32_t units) {
  * ============================================================================ */
 
 #ifdef _WIN32
-typedef BOOL(WINAPI *win32_get_message_w_fn)(LPMSG, HWND, UINT, UINT);
-static win32_get_message_w_fn g_get_message_w = NULL;
+static void win32_ensure_waker_hwnd(void);
 
 int32_t win32_get_message_w_nogil(
-    uint8_t *msg, uint64_t hwnd, uint32_t filter_min, uint32_t filter_max) {
-  win32_get_message_w_fn fn = g_get_message_w;
-  if (fn == NULL) {
-    HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
-    if (h_user32 == NULL) {
-      h_user32 = LoadLibraryW(L"user32.dll");
-    }
-    if (h_user32 != NULL) {
-      fn = (win32_get_message_w_fn)GetProcAddress(h_user32, "GetMessageW");
-      g_get_message_w = fn;
-    }
+    moonbit_bytes_t msg, uint64_t hwnd, uint32_t filter_min, uint32_t filter_max) {
+  if (msg == NULL || (size_t)Moonbit_array_length(msg) < sizeof(MSG)) {
+    SetLastError(ERROR_INSUFFICIENT_BUFFER);
+    return -1;
   }
-  if (fn == NULL) {
+  win32_drain_deferred_releases();
+  win32_ensure_waker_hwnd();
+  user32_ensure_api();
+  if (g_get_message_w == NULL) {
     SetLastError(ERROR_PROC_NOT_FOUND);
     return -1;
   }
+  MSG tmp;
+  memset(&tmp, 0, sizeof(tmp));
   int32_t tok = win32_gil_release();
-  BOOL res = fn((LPMSG)msg, (HWND)(uintptr_t)hwnd, (UINT)filter_min,
-                (UINT)filter_max);
+  BOOL res = g_get_message_w(&tmp, (HWND)(uintptr_t)hwnd, (UINT)filter_min,
+                             (UINT)filter_max);
   DWORD err = GetLastError();
   win32_gil_restore(tok);
+  if (res >= 0) {
+    memcpy(msg, &tmp, sizeof(tmp));
+  }
   SetLastError(err);
   return (int32_t)res;
 }
 #else
 int32_t win32_get_message_w_nogil(
-    uint8_t *msg, uint64_t hwnd, uint32_t filter_min, uint32_t filter_max) {
-  (void)msg;
+    moonbit_bytes_t msg, uint64_t hwnd, uint32_t filter_min, uint32_t filter_max) {
   (void)hwnd;
   (void)filter_min;
   (void)filter_max;
+  if (msg == NULL || (size_t)Moonbit_array_length(msg) < 48u) {
+    return -1;
+  }
+  win32_drain_deferred_releases();
   return 0; /* host: behave as if WM_QUIT was received */
 }
 #endif
@@ -2745,6 +3387,7 @@ int32_t win32_get_message_w_nogil(
 
 #ifdef _WIN32
 static volatile LONG64 g_main_tid = 0;
+static volatile int64_t g_waker_next_id = 0;
 
 void win32_init_main_thread(void) {
   InterlockedCompareExchange64(&g_main_tid, (LONG64)GetCurrentThreadId(), 0);
@@ -2752,6 +3395,9 @@ void win32_init_main_thread(void) {
 
 void win32_mark_main_thread(void) {
   InterlockedExchange64(&g_main_tid, (LONG64)GetCurrentThreadId());
+  if (atomic_load_i64(&g_waker_next_id) > 0) {
+    win32_ensure_waker_hwnd();
+  }
 }
 
 int32_t win32_is_main_thread(void) {
@@ -2762,6 +3408,7 @@ int32_t win32_is_main_thread(void) {
   return main_tid == (LONG64)GetCurrentThreadId() ? 1 : 0;
 }
 #else
+static volatile int64_t g_waker_next_id = 0;
 static pthread_mutex_t g_main_tid_mu = PTHREAD_MUTEX_INITIALIZER;
 static int g_has_main_tid = 0;
 static pthread_t g_main_tid;
@@ -2801,29 +3448,6 @@ void win32_timer_bind_dispatch(win32_timer_dispatch_fn fn) {
 }
 
 #ifdef _WIN32
-typedef UINT_PTR(WINAPI *win32_set_timer_fn)(HWND, UINT_PTR, UINT, TIMERPROC);
-typedef BOOL(WINAPI *win32_kill_timer_fn)(HWND, UINT_PTR);
-static win32_set_timer_fn g_set_timer = NULL;
-static win32_kill_timer_fn g_kill_timer = NULL;
-
-static void ensure_timer_procs(void) {
-  if (g_set_timer != NULL && g_kill_timer != NULL) {
-    return;
-  }
-  HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
-  if (h_user32 == NULL) {
-    h_user32 = LoadLibraryW(L"user32.dll");
-  }
-  if (h_user32 != NULL) {
-    if (g_set_timer == NULL) {
-      g_set_timer = (win32_set_timer_fn)GetProcAddress(h_user32, "SetTimer");
-    }
-    if (g_kill_timer == NULL) {
-      g_kill_timer = (win32_kill_timer_fn)GetProcAddress(h_user32, "KillTimer");
-    }
-  }
-}
-
 static VOID CALLBACK win32_timer_proc_trampoline(
     HWND hwnd, UINT msg, UINT_PTR id_event, DWORD dw_time) {
   (void)hwnd;
@@ -2838,7 +3462,7 @@ static VOID CALLBACK win32_timer_proc_trampoline(
 }
 
 uint64_t win32_timer_set(uint32_t elapse_ms) {
-  ensure_timer_procs();
+  user32_ensure_api();
   if (g_set_timer == NULL) {
     SetLastError(ERROR_PROC_NOT_FOUND);
     return 0;
@@ -2851,7 +3475,7 @@ int32_t win32_timer_kill(uint64_t timer_id) {
   if (timer_id == 0) {
     return 1;
   }
-  ensure_timer_procs();
+  user32_ensure_api();
   if (g_kill_timer == NULL) {
     SetLastError(ERROR_PROC_NOT_FOUND);
     return 0;
@@ -2891,6 +3515,14 @@ int32_t win32_user_default_locale_name(uint16_t *buf, int32_t buf_units) {
     SetLastError(ERROR_INVALID_PARAMETER);
     return 0;
   }
+  int32_t max_units = (int32_t)(Moonbit_array_length((moonbit_bytes_t)buf) / 2u);
+  if (max_units <= 0) {
+    SetLastError(ERROR_INVALID_PARAMETER);
+    return 0;
+  }
+  if (buf_units > max_units) {
+    buf_units = max_units;
+  }
   return (int32_t)GetUserDefaultLocaleName((LPWSTR)buf, (int)buf_units);
 #else
   (void)buf;
@@ -2920,28 +3552,12 @@ int32_t win32_system_is_dark_mode(void) {
 #endif
 }
 
-#ifdef _WIN32
-typedef BOOL(WINAPI *win32_system_parameters_info_w_fn)(UINT, UINT, PVOID, UINT);
-static win32_system_parameters_info_w_fn g_system_parameters_info_w = NULL;
-#endif
-
 int32_t win32_is_reduce_motion_enabled(void) {
 #ifdef _WIN32
-  win32_system_parameters_info_w_fn fn = g_system_parameters_info_w;
-  if (fn == NULL) {
-    HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
-    if (h_user32 == NULL) {
-      h_user32 = LoadLibraryW(L"user32.dll");
-    }
-    if (h_user32 != NULL) {
-      fn = (win32_system_parameters_info_w_fn)GetProcAddress(
-          h_user32, "SystemParametersInfoW");
-      g_system_parameters_info_w = fn;
-    }
-  }
-  if (fn != NULL) {
+  user32_ensure_api();
+  if (g_system_parameters_info_w != NULL) {
     BOOL anim = TRUE;
-    if (fn(0x1042u /* SPI_GETCLIENTAREAANIMATION */, 0u, &anim, 0u)) {
+    if (g_system_parameters_info_w(0x1042u /* SPI_GETCLIENTAREAANIMATION */, 0u, &anim, 0u)) {
       return anim == FALSE ? 1 : 0;
     }
   }
@@ -2972,19 +3588,13 @@ typedef struct {
   win32_waker_state_t *state;
 } win32_waker_obj_t;
 
-static volatile int64_t g_waker_next_id = 0;
 static win32_waker_state_t *g_waker_list = NULL;
 
 #ifdef _WIN32
 static INIT_ONCE g_waker_mu_once = INIT_ONCE_STATIC_INIT;
 static CRITICAL_SECTION g_waker_cs;
 static void *volatile g_waker_hwnd = NULL;
-
-typedef ATOM(WINAPI *win32_register_class_ex_w_fn)(const WNDCLASSEXW *);
-typedef HWND(WINAPI *win32_create_window_ex_w_fn)(
-    DWORD, LPCWSTR, LPCWSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
-typedef BOOL(WINAPI *win32_post_message_w_fn)(HWND, UINT, WPARAM, LPARAM);
-static win32_post_message_w_fn g_waker_post_message_w = NULL;
+static volatile LONG64 g_waker_hwnd_tid = 0;
 
 static BOOL CALLBACK win32_waker_mu_init_cb(
     PINIT_ONCE once, PVOID param, PVOID *ctx) {
@@ -3015,8 +3625,15 @@ static void win32_waker_unlock(void) {
 }
 #endif
 
-static void win32_waker_state_retain(win32_waker_state_t *st) {
-  atomic_inc_i64(&st->refcount);
+static int win32_waker_state_try_retain(win32_waker_state_t *st) {
+  if (st == NULL) return 0;
+  int64_t r = atomic_load_i64(&st->refcount);
+  while (r > 0) {
+    int64_t prev = atomic_cas_i64(&st->refcount, r, r + 1);
+    if (prev == r) return 1;
+    r = prev;
+  }
+  return 0;
 }
 
 static void win32_waker_state_release(win32_waker_state_t *st) {
@@ -3051,8 +3668,9 @@ static void win32_waker_dispatch_id(uint64_t waker_id) {
   win32_waker_state_t *cur = g_waker_list;
   while (cur != NULL) {
     if (cur->waker_id == waker_id) {
-      found = cur;
-      win32_waker_state_retain(found);
+      if (win32_waker_state_try_retain(cur)) {
+        found = cur;
+      }
       break;
     }
     cur = cur->next;
@@ -3096,26 +3714,16 @@ static LRESULT CALLBACK win32_waker_wndproc(
 }
 
 static void win32_ensure_waker_hwnd(void) {
+  user32_ensure_api();
   if (atomic_load_ptr(&g_waker_hwnd) != NULL) {
     return;
   }
-  HMODULE h_user32 = GetModuleHandleW(L"user32.dll");
-  if (h_user32 == NULL) {
-    h_user32 = LoadLibraryW(L"user32.dll");
-  }
-  if (h_user32 == NULL) {
+  /* Bind the hidden message-only HWND exclusively to the UI/main thread
+   * so transient worker threads never own the waker window queue. */
+  if (!win32_is_main_thread()) {
     return;
   }
-  win32_register_class_ex_w_fn reg_cls =
-      (win32_register_class_ex_w_fn)GetProcAddress(h_user32, "RegisterClassExW");
-  win32_create_window_ex_w_fn create_win =
-      (win32_create_window_ex_w_fn)GetProcAddress(h_user32, "CreateWindowExW");
-  win32_post_message_w_fn post_msg =
-      (win32_post_message_w_fn)GetProcAddress(h_user32, "PostMessageW");
-  if (post_msg != NULL) {
-    g_waker_post_message_w = post_msg;
-  }
-  if (reg_cls == NULL || create_win == NULL) {
+  if (g_register_class_ex_w == NULL || g_create_window_ex_w == NULL) {
     return;
   }
   win32_waker_lock();
@@ -3129,10 +3737,11 @@ static void win32_ensure_waker_hwnd(void) {
     wc.lpfnWndProc = win32_waker_wndproc;
     wc.hInstance = h_inst;
     wc.lpszClassName = cls_name;
-    (void)reg_cls(&wc);
-    HWND hwnd = create_win(
+    (void)g_register_class_ex_w(&wc);
+    HWND hwnd = g_create_window_ex_w(
         0, cls_name, L"", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, h_inst, NULL);
     if (hwnd != NULL) {
+      InterlockedExchange64(&g_waker_hwnd_tid, (LONG64)GetCurrentThreadId());
       (void)atomic_exchange_ptr(&g_waker_hwnd, (void *)hwnd);
     }
   }
@@ -3140,12 +3749,32 @@ static void win32_ensure_waker_hwnd(void) {
 }
 #endif
 
-static void win32_waker_close_state(win32_waker_state_t *st) {
-  if (st == NULL) {
+static void win32_waker_wake_state(win32_waker_state_t *st) {
+  if (st == NULL || atomic_load_i32(&st->active) == 0) {
     return;
   }
+  if (atomic_cas_i32(&st->pending, 0, 1) == 0) {
+#ifdef _WIN32
+    HWND hwnd = (HWND)atomic_load_ptr(&g_waker_hwnd);
+    win32_post_message_w_fn pm =
+        (win32_post_message_w_fn)atomic_load_ptr(&g_waker_post_message_w);
+    if (hwnd != NULL && pm != NULL) {
+      if (!pm(hwnd, WIN32_WM_APP_WAKER, (WPARAM)st->waker_id, 0)) {
+        /* PostMessageW failed (queue full / destroyed HWND): clear pending so
+         * subsequent wakes are not permanently coalesced out. */
+        atomic_store_i32(&st->pending, 0);
+      }
+    }
+#endif
+  }
+}
+
+static int win32_waker_deactivate_state(win32_waker_state_t *st) {
+  if (st == NULL) {
+    return 0;
+  }
   if (atomic_exchange_i32(&st->active, 0) == 0) {
-    return;
+    return 0;
   }
   atomic_store_i32(&st->pending, 0);
   int removed = 0;
@@ -3165,12 +3794,11 @@ static void win32_waker_close_state(win32_waker_state_t *st) {
   if (b != NULL) {
     moonbit_decref(b);
   }
-  if (atomic_cas_i32(&st->source_released, 0, 1) == 0) {
-    win32_gil_source_release();
-  }
+  int need_gil_release = (atomic_cas_i32(&st->source_released, 0, 1) == 0);
   if (removed) {
     win32_waker_state_release(st);
   }
+  return need_gil_release;
 }
 
 static void win32_waker_finalize(void *p) {
@@ -3178,10 +3806,15 @@ static void win32_waker_finalize(void *p) {
     return;
   }
   win32_waker_obj_t *obj = (win32_waker_obj_t *)p;
+  win32_waker_lock();
   win32_waker_state_t *st = obj->state;
   obj->state = NULL;
+  win32_waker_unlock();
   if (st != NULL) {
-    win32_waker_close_state(st);
+    if (win32_waker_deactivate_state(st)) {
+      /* Never unlock the GIL synchronously inside a Perceus finalizer. */
+      win32_defer_gil_source_release();
+    }
     win32_waker_state_release(st);
   }
 }
@@ -3213,27 +3846,50 @@ void *win32_waker_create(void *box, win32_waker_invoke_fn invoke) {
   win32_waker_lock();
   st->next = g_waker_list;
   g_waker_list = st;
-  win32_waker_unlock();
   obj->state = st;
+  win32_waker_unlock();
   return obj;
+}
+
+uint64_t win32_waker_retain_raw(void *obj_p) {
+  if (obj_p == NULL) {
+    return 0;
+  }
+  win32_waker_state_t *st = NULL;
+  win32_waker_lock();
+  win32_waker_state_t *cur = ((win32_waker_obj_t *)obj_p)->state;
+  if (cur != NULL && atomic_load_i32(&cur->active) != 0 &&
+      win32_waker_state_try_retain(cur)) {
+    st = cur;
+  }
+  win32_waker_unlock();
+  return (uint64_t)(uintptr_t)st;
+}
+
+void win32_waker_wake_raw(uint64_t raw_state) {
+  win32_waker_state_t *st = (win32_waker_state_t *)(uintptr_t)raw_state;
+  win32_waker_wake_state(st);
+}
+
+void win32_waker_release_raw(uint64_t raw_state) {
+  win32_waker_state_t *st = (win32_waker_state_t *)(uintptr_t)raw_state;
+  win32_waker_state_release(st);
 }
 
 void win32_waker_wake(void *obj_p) {
   if (obj_p == NULL) {
     return;
   }
-  win32_waker_state_t *st = ((win32_waker_obj_t *)obj_p)->state;
-  if (st == NULL || atomic_load_i32(&st->active) == 0) {
-    return;
+  win32_waker_state_t *st = NULL;
+  win32_waker_lock();
+  win32_waker_state_t *cur = ((win32_waker_obj_t *)obj_p)->state;
+  if (cur != NULL && win32_waker_state_try_retain(cur)) {
+    st = cur;
   }
-  if (atomic_cas_i32(&st->pending, 0, 1) == 0) {
-#ifdef _WIN32
-    HWND hwnd = (HWND)atomic_load_ptr(&g_waker_hwnd);
-    win32_post_message_w_fn pm = g_waker_post_message_w;
-    if (hwnd != NULL && pm != NULL) {
-      pm(hwnd, WIN32_WM_APP_WAKER, (WPARAM)st->waker_id, 0);
-    }
-#endif
+  win32_waker_unlock();
+  if (st != NULL) {
+    win32_waker_wake_state(st);
+    win32_waker_state_release(st);
   }
 }
 
@@ -3241,21 +3897,35 @@ int32_t win32_waker_is_active(void *obj_p) {
   if (obj_p == NULL) {
     return 0;
   }
+  win32_waker_lock();
   win32_waker_state_t *st = ((win32_waker_obj_t *)obj_p)->state;
-  return (st != NULL && atomic_load_i32(&st->active) != 0) ? 1 : 0;
+  int32_t active = (st != NULL && atomic_load_i32(&st->active) != 0) ? 1 : 0;
+  win32_waker_unlock();
+  return active;
 }
 
 void win32_waker_close(void *obj_p) {
   if (obj_p == NULL) {
     return;
   }
-  win32_waker_state_t *st = ((win32_waker_obj_t *)obj_p)->state;
+  win32_waker_obj_t *obj = (win32_waker_obj_t *)obj_p;
+  win32_waker_lock();
+  win32_waker_state_t *st = obj->state;
+  obj->state = NULL;
+  win32_waker_unlock();
   if (st != NULL) {
-    win32_waker_close_state(st);
+    if (win32_waker_deactivate_state(st)) {
+      win32_gil_source_release();
+    }
+    win32_waker_state_release(st);
   }
 }
 
 int32_t win32_waker_drain_pending(void) {
+  win32_drain_deferred_releases();
+#ifdef _WIN32
+  win32_ensure_waker_hwnd();
+#endif
   int32_t dispatched = 0;
   while (1) {
     win32_waker_state_t *batch[64];
@@ -3264,8 +3934,8 @@ int32_t win32_waker_drain_pending(void) {
     win32_waker_state_t *cur = g_waker_list;
     while (cur != NULL && n < 64) {
       if (atomic_load_i32(&cur->active) != 0 &&
-          atomic_load_i32(&cur->pending) != 0) {
-        win32_waker_state_retain(cur);
+          atomic_load_i32(&cur->pending) != 0 &&
+          win32_waker_state_try_retain(cur)) {
         batch[n++] = cur;
       }
       cur = cur->next;

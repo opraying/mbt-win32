@@ -5,6 +5,7 @@
  */
 #include <moonbit.h>
 #include <stdint.h>
+#include <string.h>
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -15,19 +16,30 @@
 typedef HRESULT(WINAPI *win32_dwm_set_window_attribute_fn)(
     HWND, DWORD, LPCVOID, DWORD);
 
-static win32_dwm_set_window_attribute_fn win32_dwm_set_attr_fn(void) {
-  static win32_dwm_set_window_attribute_fn fn = NULL;
-  if (fn == NULL) {
-    HMODULE mod = GetModuleHandleW(L"dwmapi.dll");
-    if (mod == NULL) {
-      mod = LoadLibraryExW(L"dwmapi.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
-    }
-    if (mod != NULL) {
-      fn = (win32_dwm_set_window_attribute_fn)(void *)GetProcAddress(
-          mod, "DwmSetWindowAttribute");
+static INIT_ONCE g_dwm_attr_once = INIT_ONCE_STATIC_INIT;
+static win32_dwm_set_window_attribute_fn g_dwm_set_attr_fn = NULL;
+
+static BOOL CALLBACK win32_dwm_attr_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE mod = GetModuleHandleW(L"dwmapi.dll");
+  if (mod == NULL) {
+    mod = LoadLibraryExW(L"dwmapi.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  }
+  if (mod != NULL) {
+    FARPROC p = GetProcAddress(mod, "DwmSetWindowAttribute");
+    if (p != NULL) {
+      memcpy(&g_dwm_set_attr_fn, &p, sizeof(g_dwm_set_attr_fn));
     }
   }
-  return fn;
+  return TRUE;
+}
+
+static win32_dwm_set_window_attribute_fn win32_dwm_set_attr_fn(void) {
+  InitOnceExecuteOnce(&g_dwm_attr_once, win32_dwm_attr_init_cb, NULL, NULL);
+  return g_dwm_set_attr_fn;
 }
 
 int32_t win32_winuser_set_immersive_dark_mode(

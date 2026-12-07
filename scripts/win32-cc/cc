@@ -163,7 +163,7 @@ if [[ -z "${ZIG_BIN}" || ! -x "${ZIG_BIN}" ]]; then
 fi
 
 zig_flags=()
-if [[ "${has_sanitize}" -eq 0 ]]; then
+if [[ "${has_sanitize}" -eq 0 && -z "${WIN32_SANITIZE:-}" ]]; then
   zig_flags+=("-fno-sanitize=undefined")
 fi
 if [[ "${is_compile}" -eq 1 ]]; then

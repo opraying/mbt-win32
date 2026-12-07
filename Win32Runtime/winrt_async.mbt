@@ -41,26 +41,39 @@ extern "C" fn winrt_progress_seq_ffi(raw : UInt64) -> Int32 = "win32_winrt_progr
 extern "C" fn winrt_progress_value_ffi(raw : UInt64) -> UInt64 = "win32_winrt_progress_value"
 
 ///|
-extern "C" fn winrt_handler_set_waker_ffi(
+type AsyncWakerHandle
+
+///|
+#borrow(waker)
+extern "C" fn winrt_handler_set_waker_obj_ffi(
   raw : UInt64,
-  waker : UInt64,
-) -> Int32 = "win32_winrt_handler_set_waker"
+  waker : AsyncWakerHandle,
+) -> Int32 = "win32_winrt_handler_set_waker_obj"
 
 ///|
 #borrow(read_fd_out8)
-extern "C" fn winrt_waker_new_ffi(read_fd_out8 : FixedArray[Byte]) -> UInt64 = "win32_winrt_waker_new"
+extern "C" fn winrt_waker_obj_new_ffi(
+  read_fd_out8 : FixedArray[Byte],
+) -> AsyncWakerHandle = "win32_winrt_waker_obj_new"
+
+///|
+#borrow(w)
+extern "C" fn winrt_waker_obj_is_valid_ffi(w : AsyncWakerHandle) -> Int32 = "win32_winrt_waker_obj_is_valid"
 
 ///|
 extern "C" fn winrt_close_fd_bits_ffi(fd : UInt64) -> Unit = "win32_winrt_close_fd_bits"
 
 ///|
-extern "C" fn winrt_waker_rearm_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_rearm"
+#borrow(w)
+extern "C" fn winrt_waker_obj_rearm_ffi(w : AsyncWakerHandle) -> Unit = "win32_winrt_waker_obj_rearm"
 
 ///|
-extern "C" fn winrt_waker_signal_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_signal"
+#borrow(w)
+extern "C" fn winrt_waker_obj_signal_ffi(w : AsyncWakerHandle) -> Unit = "win32_winrt_waker_obj_signal"
 
 ///|
-extern "C" fn winrt_waker_close_ffi(raw : UInt64) -> Unit = "win32_winrt_waker_close"
+#borrow(w)
+extern "C" fn winrt_waker_obj_close_ffi(w : AsyncWakerHandle) -> Unit = "win32_winrt_waker_obj_close"
 
 ///|
 extern "C" fn winrt_live_wakers_ffi() -> Int64 = "win32_winrt_live_wakers"
@@ -363,8 +376,8 @@ pub fn[T] AsyncOperation::wait(
     Some(h) => h
     None => self.attach_completion()
   }
+  defer keep_alive_com(h)
   let r = winrt_async_handler_wait_ffi(h.raw(), timeout_ms)
-  keep_alive_com(h)
   if r == -2 {
     raise_win32_error(get_last_error())
   }
@@ -386,6 +399,7 @@ fn[T] AsyncOperation::attach_completion(
     raise_win32_error(get_last_error())
   }
   errdefer ignore(h.release())
+  defer keep_alive_com(h)
   check_hresult(self.ptr.call1(self.completed_slot, h.raw()))
   self.completion.val = Some(h)
   h
@@ -422,10 +436,10 @@ pub fn[T] AsyncOperation::attach_waker(
     Some(h) => h
     None => self.attach_completion()
   }
-  if winrt_handler_set_waker_ffi(h.raw(), waker.raw) == 0 {
+  defer keep_alive_com(h)
+  if winrt_handler_set_waker_obj_ffi(h.raw(), waker.handle) == 0 {
     raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
   }
-  keep_alive_com(h)
 }
 
 ///|
@@ -489,6 +503,7 @@ pub fn[T] AsyncOperation::on_completed(
     d.close()
     self.callback.val = None
   }
+  defer keep_alive_com(d.com())
   check_hresult(self.ptr.call1(self.completed_slot, d.com().raw()))
 }
 
@@ -525,7 +540,7 @@ pub fn live_winrt_async_handlers() -> Int64 {
 /// write end (a blocked reader sees EOF; late signals are dropped). Built by
 /// `@Win32Async`; exposed so other bridges can reuse it.
 pub struct AsyncWaker {
-  priv raw : UInt64
+  priv handle : AsyncWakerHandle
   priv closed : Ref[Bool]
 }
 
@@ -535,11 +550,11 @@ pub struct AsyncWaker {
 /// `@raw_fd.RawFdStream` or close it with `close_fd_bits`.
 pub fn AsyncWaker::new() -> (AsyncWaker, UInt64) raise Win32Failure {
   let out = FixedArray::make(8, b'\x00')
-  let raw = winrt_waker_new_ffi(out)
-  if raw == 0UL {
+  let handle = winrt_waker_obj_new_ffi(out)
+  if winrt_waker_obj_is_valid_ffi(handle) == 0 {
     raise_win32_error(get_last_error())
   }
-  ({ raw, closed: { val: false, }, }, read_u64_le_fixed(out, 0))
+  ({ handle, closed: { val: false, }, }, read_u64_le_fixed(out, 0))
 }
 
 ///|
@@ -552,7 +567,7 @@ pub fn close_fd_bits(fd : UInt64) -> Unit {
 /// The reader consumed the wake byte: let the next signal write again.
 pub fn AsyncWaker::rearm(self : AsyncWaker) -> Unit {
   if !self.closed.val {
-    winrt_waker_rearm_ffi(self.raw)
+    winrt_waker_obj_rearm_ffi(self.handle)
   }
 }
 
@@ -560,7 +575,7 @@ pub fn AsyncWaker::rearm(self : AsyncWaker) -> Unit {
 /// Signal the waker (safe to call when closed: becomes a no-op).
 pub fn AsyncWaker::signal(self : AsyncWaker) -> Unit {
   if !self.closed.val {
-    winrt_waker_signal_ffi(self.raw)
+    winrt_waker_obj_signal_ffi(self.handle)
   }
 }
 
@@ -570,7 +585,7 @@ pub fn AsyncWaker::signal(self : AsyncWaker) -> Unit {
 pub fn AsyncWaker::close(self : AsyncWaker) -> Unit {
   if !self.closed.val {
     self.closed.val = true
-    winrt_waker_close_ffi(self.raw)
+    winrt_waker_obj_close_ffi(self.handle)
   }
 }
 
@@ -738,6 +753,7 @@ pub fn[T, P] AsyncOperationWithProgress::on_progress(
     d.close()
     self.progress.val = None
   }
+  defer keep_alive_com(d.com())
   check_hresult(self.op.as_com().call1(6, d.com().raw()))
 }
 
@@ -756,7 +772,8 @@ pub fn[T, P] AsyncOperationWithProgress::attach_progress_waker(
     raise_win32_error(get_last_error())
   }
   errdefer ignore(h.release())
-  if winrt_handler_set_waker_ffi(raw, waker.raw) == 0 {
+  defer keep_alive_com(h)
+  if winrt_handler_set_waker_obj_ffi(raw, waker.handle) == 0 {
     raise_hresult(E_ILLEGAL_DELEGATE_ASSIGNMENT)
   }
   check_hresult(self.op.as_com().call1(6, raw))
@@ -800,6 +817,7 @@ pub struct AsyncProgressProbe[P] {
 /// The latest report if one arrived since the previous `poll` (reports in
 /// between are coalesced), else `None`.
 pub fn[P] AsyncProgressProbe::poll(self : AsyncProgressProbe[P]) -> P? {
+  defer keep_alive_com(self.h)
   let seq = winrt_progress_seq_ffi(self.h.raw())
   if seq == self.seen.val {
     None

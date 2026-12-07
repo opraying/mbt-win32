@@ -40,6 +40,30 @@ void win32_gil_restore(int32_t token);
 int32_t win32_gil_enter(void);
 void win32_gil_exit(int32_t acquired);
 
+/*
+ * Same-thread deferred release queue for Perceus GC finalizers:
+ * Finalizers must never release the GIL or invoke arbitrary COM IUnknown::Release
+ * synchronously (which can re-enter MoonBit or violate STA thread affinity).
+ * Enqueued items are drained on the SAME thread at safe points (win32_gil_release,
+ * explicit release/clear/drain, GetMessageW, thread exit).
+ */
+typedef void (*win32_defer_fn)(void *ctx);
+void win32_defer_com_release(void *raw_com);
+void win32_defer_same_thread(void *ctx, win32_defer_fn fn);
+void win32_defer_gil_source_release(void);
+void win32_drain_deferred_releases(void);
+
+/*
+ * Reusable background dispose worker for blocking, thread-agnostic OS teardown
+ * triggered from GC finalizers (WinHTTP/CertStore handles, WASAPI threads,
+ * threadpool Wait/Close, ConPTY ClosePseudoConsole, SQLite close/finalize).
+ * Never acquires the MoonBit GIL.
+ */
+typedef void (*win32_bg_dispose_fn)(void *ctx);
+void win32_bg_dispose_init(void);
+void win32_bg_dispose_submit(void *ctx, win32_bg_dispose_fn fn);
+void win32_bg_dispose_wait_idle(void);
+
 #define WIN32_GIL_LEAF_ENTER(tok) int32_t tok = win32_gil_leaf_release()
 #define WIN32_GIL_LEAF_EXIT(tok) win32_gil_restore(tok)
 
@@ -224,6 +248,9 @@ void *win32_waker_create(void *box, win32_waker_invoke_fn invoke);
 void win32_waker_wake(void *obj);
 int32_t win32_waker_is_active(void *obj);
 void win32_waker_close(void *obj);
+uint64_t win32_waker_retain_raw(void *obj);
+void win32_waker_wake_raw(uint64_t raw_state);
+void win32_waker_release_raw(uint64_t raw_state);
 int32_t win32_waker_drain_pending(void);
 uint64_t win32_runtime_instance_id(void);
 

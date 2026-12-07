@@ -189,3 +189,17 @@ test "WebView2 mock COM lifecycle, callbacks, ComInterface/IsComInterface, and z
   assert_eq(@Win32Runtime.live_com_ptrs(), base_com_ptrs)
   assert_eq(@Win32Runtime.live_com_objects(), base_com_objs)
 }
+
+///|
+test "WebView2 hardening: short output buffers rejected with E_INVALIDARG" {
+  let e_invalidarg = 0x80070057U.reinterpret_as_int()
+  let short2 = FixedArray::make(2, b'\x00')
+  let short4 = FixedArray::make(4, b'\x00')
+  assert_eq(win32_wv2_controller_get_bounds_ffi(1UL, short4), e_invalidarg)
+  assert_eq(win32_wv2_controller_get_zoom_factor_ffi(1UL, short4), e_invalidarg)
+  assert_eq(win32_wv2_com_get_i32_ffi(1UL, 3, short2), e_invalidarg)
+  assert_eq(win32_wv2_com_get_u64_ffi(1UL, 9, short4), e_invalidarg)
+  assert_eq(win32_wv2_com_get_ptr_ffi(1UL, 3, short4), e_invalidarg)
+  assert_eq(win32_wv2_com_get_wstr_ffi(1UL, 5, short2), "")
+  assert_eq(win32_wv2_com_add_event_ffi(1UL, 7, 1UL, short4), e_invalidarg)
+}

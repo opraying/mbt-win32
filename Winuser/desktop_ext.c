@@ -18,22 +18,31 @@
 typedef HRESULT(WINAPI *win32_get_dpi_for_monitor_fn)(
     HMONITOR hmonitor, int dpi_type, UINT *dpi_x, UINT *dpi_y);
 
-static win32_get_dpi_for_monitor_fn win32_resolve_get_dpi_for_monitor(void) {
-  static win32_get_dpi_for_monitor_fn fn = NULL;
-  static int32_t tried = 0;
-  if (!tried) {
-    HMODULE mod = GetModuleHandleW(L"shcore.dll");
-    if (mod == NULL) {
-      mod = LoadLibraryExW(
-          L"shcore.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
-    }
-    if (mod != NULL) {
-      fn = (win32_get_dpi_for_monitor_fn)(void *)GetProcAddress(
-          mod, "GetDpiForMonitor");
-    }
-    tried = 1;
+static INIT_ONCE g_shcore_dpi_once = INIT_ONCE_STATIC_INIT;
+static win32_get_dpi_for_monitor_fn g_shcore_get_dpi_for_monitor = NULL;
+
+static BOOL CALLBACK win32_shcore_dpi_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE mod = GetModuleHandleW(L"shcore.dll");
+  if (mod == NULL) {
+    mod = LoadLibraryExW(
+        L"shcore.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
   }
-  return fn;
+  if (mod != NULL) {
+    FARPROC p = GetProcAddress(mod, "GetDpiForMonitor");
+    if (p != NULL) {
+      memcpy(&g_shcore_get_dpi_for_monitor, &p, sizeof(g_shcore_get_dpi_for_monitor));
+    }
+  }
+  return TRUE;
+}
+
+static win32_get_dpi_for_monitor_fn win32_resolve_get_dpi_for_monitor(void) {
+  InitOnceExecuteOnce(&g_shcore_dpi_once, win32_shcore_dpi_init_cb, NULL, NULL);
+  return g_shcore_get_dpi_for_monitor;
 }
 
 typedef struct {
@@ -58,8 +67,13 @@ static BOOL CALLBACK win32_enum_monitors_cb(
 int32_t win32_winuser_enum_display_monitors(
     moonbit_bytes_t out_handles, int32_t max_count) {
   enum_mon_ctx_t ctx;
-  ctx.out = (max_count > 0 && out_handles != NULL) ? (uint8_t *)out_handles : NULL;
-  ctx.max_count = max_count;
+  int32_t eff_max = 0;
+  if (max_count > 0 && out_handles != NULL) {
+    int32_t cap = (int32_t)(Moonbit_array_length(out_handles) / 8u);
+    eff_max = (max_count < cap) ? max_count : cap;
+  }
+  ctx.out = (eff_max > 0) ? (uint8_t *)out_handles : NULL;
+  ctx.max_count = eff_max;
   ctx.total = 0;
   if (!EnumDisplayMonitors(
           NULL, NULL, win32_enum_monitors_cb, (LPARAM)(uintptr_t)&ctx)) {
@@ -71,7 +85,9 @@ int32_t win32_winuser_enum_display_monitors(
 int32_t win32_winuser_get_monitor_info_ex(
     uint64_t hmonitor, moonbit_bytes_t out_meta_36b,
     moonbit_bytes_t out_name_64b) {
-  if (hmonitor == 0 || out_meta_36b == NULL || out_name_64b == NULL) {
+  if (hmonitor == 0 || out_meta_36b == NULL || out_name_64b == NULL ||
+      Moonbit_array_length(out_meta_36b) < 36 ||
+      Moonbit_array_length(out_name_64b) < 64) {
     return 0;
   }
   MONITORINFOEXW mi;
@@ -97,11 +113,12 @@ int32_t win32_winuser_get_monitor_info_ex(
 
 int32_t win32_winuser_get_dpi_for_monitor(
     uint64_t hmonitor, int32_t dpi_type, moonbit_bytes_t out_dpi_8b) {
-  uint32_t fallback[2] = {96u, 96u};
-  if (out_dpi_8b != NULL) {
-    memcpy(out_dpi_8b, fallback, sizeof(fallback));
+  if (out_dpi_8b == NULL || Moonbit_array_length(out_dpi_8b) < 8) {
+    return 0;
   }
-  if (hmonitor == 0 || out_dpi_8b == NULL) {
+  uint32_t fallback[2] = {96u, 96u};
+  memcpy(out_dpi_8b, fallback, sizeof(fallback));
+  if (hmonitor == 0) {
     return 0;
   }
   win32_get_dpi_for_monitor_fn fn = win32_resolve_get_dpi_for_monitor();
@@ -159,7 +176,7 @@ int32_t win32_winuser_get_dpi_for_monitor(
     uint64_t hmonitor, int32_t dpi_type, moonbit_bytes_t out_dpi_8b) {
   (void)hmonitor;
   (void)dpi_type;
-  if (out_dpi_8b != NULL) {
+  if (out_dpi_8b != NULL && Moonbit_array_length(out_dpi_8b) >= 8) {
     uint32_t dpis[2] = {96u, 96u};
     memcpy(out_dpi_8b, dpis, sizeof(dpis));
   }

@@ -37,7 +37,7 @@ int32_t win32_min_os_build(void) { return WIN32_MIN_OS_BUILD; }
 typedef LONG (WINAPI *win32_rtl_get_version_fn)(OSVERSIONINFOW *);
 
 int32_t win32_os_build(void) {
-  int32_t b = g_os_build;
+  int32_t b = (int32_t)InterlockedCompareExchange((volatile LONG *)&g_os_build, 0, 0);
   if (b == 0) {
     OSVERSIONINFOW vi;
     HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
@@ -47,7 +47,7 @@ int32_t win32_os_build(void) {
     vi.dwOSVersionInfoSize = sizeof vi;
     if (fn != NULL && fn(&vi) == 0) b = (int32_t)vi.dwBuildNumber;
     if (b <= 0) b = 1;
-    g_os_build = b;
+    InterlockedExchange((volatile LONG *)&g_os_build, (LONG)b);
   }
   return b;
 }
@@ -58,7 +58,7 @@ int32_t win32_os_build(void) {
 /* Resolve `name` from `dll` (System32 only, no DLL planting) into *slot once.
  * Returns the export or NULL. Racing first calls resolve the same address. */
 void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *name) {
-  void *p = *slot;
+  void *p = InterlockedCompareExchangePointer((PVOID volatile *)slot, NULL, NULL);
   if (p == NULL) {
     HMODULE h = GetModuleHandleW(dll);
     if (h == NULL) h = LoadLibraryExW(dll, NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
@@ -72,6 +72,7 @@ void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *n
 /* 1 when `dll` (System32) exports `name` (ASCII), else 0. Uncached; the
  * generated lazy bindings cache through win32_lazy_resolve instead. */
 int32_t win32_export_available(moonbit_string_t dll, moonbit_string_t name) {
+  if (dll == NULL || name == NULL) return 0;
   int32_t dn = (int32_t)Moonbit_array_length(dll);
   int32_t nn = (int32_t)Moonbit_array_length(name);
   wchar_t wdll_stack[260];
@@ -123,59 +124,80 @@ typedef void (WINAPI *win32_ro_uninit_fn)(void);
 static const IID WIN32_IID_IApiInformationStatics = {
     0x997439FE, 0xF681, 0x4A11, {0xB4, 0x16, 0xC1, 0x3A, 0x47, 0xE8, 0xBA, 0x36}};
 
+static INIT_ONCE g_winrt_contract_once = INIT_ONCE_STATIC_INIT;
+static win32_ro_get_af_fn g_contract_ro_get_af = NULL;
+static win32_create_string_fn g_contract_create_string = NULL;
+static win32_delete_string_fn g_contract_delete_string = NULL;
+static win32_ro_init_fn g_contract_ro_init = NULL;
+static win32_ro_uninit_fn g_contract_ro_uninit = NULL;
+
+static BOOL CALLBACK winrt_contract_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE combase = LoadLibraryExW(L"combase.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  if (combase == NULL) return TRUE;
+  win32_create_string_fn cs =
+      (win32_create_string_fn)(void *)GetProcAddress(combase, "WindowsCreateString");
+  win32_delete_string_fn ds =
+      (win32_delete_string_fn)(void *)GetProcAddress(combase, "WindowsDeleteString");
+  win32_ro_init_fn ri =
+      (win32_ro_init_fn)(void *)GetProcAddress(combase, "RoInitialize");
+  win32_ro_uninit_fn ru =
+      (win32_ro_uninit_fn)(void *)GetProcAddress(combase, "RoUninitialize");
+  win32_ro_get_af_fn af =
+      (win32_ro_get_af_fn)(void *)GetProcAddress(combase, "RoGetActivationFactory");
+  if (cs != NULL && ds != NULL && af != NULL && ri != NULL && ru != NULL) {
+    g_contract_create_string = cs;
+    g_contract_delete_string = ds;
+    g_contract_ro_init = ri;
+    g_contract_ro_uninit = ru;
+    g_contract_ro_get_af = af;
+  }
+  return TRUE;
+}
+
 /* 1 present, 0 absent, negative HRESULT-ish failure (no WinRT, no ApiInformation). */
 int32_t win32_api_contract_present(moonbit_string_t name, int32_t major) {
-  static win32_ro_get_af_fn ro_get_af = NULL;
-  static win32_create_string_fn create_string = NULL;
-  static win32_delete_string_fn delete_string = NULL;
-  static win32_ro_init_fn ro_init = NULL;
-  static win32_ro_uninit_fn ro_uninit = NULL;
   void *cls = NULL, *hname = NULL, *statics = NULL;
   int uninit = 0;
   unsigned char present = 0;
   HRESULT hr;
+  if (name == NULL) return -1;
   int32_t n = (int32_t)Moonbit_array_length(name);
-  if (ro_get_af == NULL) {
-    HMODULE combase = LoadLibraryExW(L"combase.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
-    if (combase == NULL) return -1;
-    create_string = (win32_create_string_fn)(void *)GetProcAddress(combase, "WindowsCreateString");
-    delete_string = (win32_delete_string_fn)(void *)GetProcAddress(combase, "WindowsDeleteString");
-    ro_init = (win32_ro_init_fn)(void *)GetProcAddress(combase, "RoInitialize");
-    ro_uninit = (win32_ro_uninit_fn)(void *)GetProcAddress(combase, "RoUninitialize");
-    ro_get_af = (win32_ro_get_af_fn)(void *)GetProcAddress(combase, "RoGetActivationFactory");
-    if (create_string == NULL || delete_string == NULL || ro_get_af == NULL || ro_init == NULL ||
-        ro_uninit == NULL) {
-      ro_get_af = NULL;
-      return -1;
-    }
+  InitOnceExecuteOnce(&g_winrt_contract_once, winrt_contract_init_cb, NULL, NULL);
+  if (g_contract_ro_get_af == NULL) {
+    return -1;
   }
   {
     static const wchar_t cls_name[] = L"Windows.Foundation.Metadata.ApiInformation";
-    hr = create_string(cls_name, (UINT32)(sizeof cls_name / sizeof cls_name[0] - 1), &cls);
+    hr = g_contract_create_string(
+        cls_name, (UINT32)(sizeof cls_name / sizeof cls_name[0] - 1), &cls);
     if (FAILED(hr)) return (int32_t)hr;
   }
-  hr = ro_get_af(cls, &WIN32_IID_IApiInformationStatics, &statics);
+  hr = g_contract_ro_get_af(cls, &WIN32_IID_IApiInformationStatics, &statics);
   if (hr == (HRESULT)0x800401F0L /* CO_E_NOTINITIALIZED */) {
     /* Called before RoInitialize: join the MTA just for this query. */
-    HRESULT ihr = ro_init(1 /* RO_INIT_MULTITHREADED */);
+    HRESULT ihr = g_contract_ro_init(1 /* RO_INIT_MULTITHREADED */);
     if (SUCCEEDED(ihr)) {
       uninit = 1;
-      hr = ro_get_af(cls, &WIN32_IID_IApiInformationStatics, &statics);
+      hr = g_contract_ro_get_af(cls, &WIN32_IID_IApiInformationStatics, &statics);
     }
   }
-  delete_string(cls);
+  g_contract_delete_string(cls);
   if (FAILED(hr) || statics == NULL) {
-    if (uninit) ro_uninit();
+    if (uninit) g_contract_ro_uninit();
     return FAILED(hr) ? (int32_t)hr : -1;
   }
-  hr = create_string((const wchar_t *)name, (UINT32)n, &hname);
+  hr = g_contract_create_string((const wchar_t *)name, (UINT32)n, &hname);
   if (SUCCEEDED(hr)) {
     void **vtbl = *(void ***)statics;
     hr = ((win32_contract_present_fn)vtbl[14])(statics, hname, (UINT16)major, &present);
-    delete_string(hname);
+    g_contract_delete_string(hname);
   }
   ((win32_release_fn)(*(void ***)statics)[2])(statics);
-  if (uninit) ro_uninit();
+  if (uninit) g_contract_ro_uninit();
   if (FAILED(hr)) return (int32_t)hr;
   return present ? 1 : 0;
 }

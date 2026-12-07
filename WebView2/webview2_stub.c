@@ -250,6 +250,9 @@ static int wv2_resolve_client_dll(const WCHAR *folder, WCHAR *dll_out, size_t ca
 
 static int wv2_reg_read_str(HKEY root, const WCHAR *subkey, REGSAM extra_sam,
                             const WCHAR *value_name, WCHAR *out, DWORD out_chars) {
+  if (out == NULL || out_chars == 0) {
+    return 0;
+  }
   InitOnceExecuteOnce(&g_advapi_once, wv2_advapi_init_cb, NULL, NULL);
   if (!g_advapi.ready) {
     return 0;
@@ -265,7 +268,11 @@ static int wv2_reg_read_str(HKEY root, const WCHAR *subkey, REGSAM extra_sam,
   if (rc != ERROR_SUCCESS || (typ != REG_SZ && typ != REG_EXPAND_SZ) || sz < sizeof(WCHAR)) {
     return 0;
   }
-  out[out_chars - 1] = 0;
+  DWORD n_chars = sz / (DWORD)sizeof(WCHAR);
+  if (n_chars >= out_chars) {
+    n_chars = out_chars - 1;
+  }
+  out[n_chars] = 0;
   return out[0] != 0;
 }
 
@@ -359,12 +366,16 @@ static HMODULE wv2_try_load_loader(void) {
     if (slash != NULL && (size_t)(slash - exe_dir) + 20 < MAX_PATH * 2) {
       wcscpy(slash + 1, L"WebView2Loader.dll");
       if (wv2_file_exists(exe_dir)) {
-        HMODULE m = LoadLibraryW(exe_dir);
+        HMODULE m = LoadLibraryExW(
+            exe_dir, NULL,
+            LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
         if (m != NULL) return m;
       }
     }
   }
-  return LoadLibraryW(L"WebView2Loader.dll");
+  return LoadLibraryExW(
+      L"WebView2Loader.dll", NULL,
+      LOAD_LIBRARY_SEARCH_APPLICATION_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
 }
 
 static INIT_ONCE g_wv2_loader_once = INIT_ONCE_STATIC_INIT;
@@ -405,7 +416,9 @@ static BOOL CALLBACK wv2_evergreen_init_cb(
   WCHAR dll[MAX_PATH * 2];
   int is_fixed = 0;
   if (wv2_discover_folder_and_dll(folder, MAX_PATH * 2, dll, MAX_PATH * 2, &is_fixed)) {
-    HMODULE mod = LoadLibraryW(dll);
+    HMODULE mod = LoadLibraryExW(
+        dll, NULL,
+        LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
     if (mod != NULL) {
       pfn_CreateWebViewEnvInternal fn = NULL;
       if (wv2_sym(mod, "CreateWebViewEnvironmentWithOptionsInternal", &fn, sizeof(fn))) {
@@ -475,7 +488,9 @@ int32_t win32_wv2_create_environment(
       HMODULE mod = GetModuleHandleW(dll);
       int newly_loaded = 0;
       if (mod == NULL) {
-        mod = LoadLibraryW(dll);
+        mod = LoadLibraryExW(
+            dll, NULL,
+            LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
         newly_loaded = (mod != NULL);
       }
       if (mod != NULL) {
@@ -582,6 +597,9 @@ int32_t win32_wv2_controller_get_bounds(
   if (ctl_raw == 0 || out_rect16 == NULL) {
     return WV2_HR_E_POINTER;
   }
+  if (Moonbit_array_length(out_rect16) < (int32_t)sizeof(wv2_rect_t)) {
+    return WV2_HR_E_INVALIDARG;
+  }
   wv2_rect_t r;
   memset(&r, 0, sizeof(r));
   wv2_fn_ptr fn;
@@ -611,6 +629,9 @@ int32_t win32_wv2_controller_get_zoom_factor(
     uint64_t ctl_raw, moonbit_bytes_t out_f64_8) {
   if (ctl_raw == 0 || out_f64_8 == NULL) {
     return WV2_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_f64_8) < 8) {
+    return WV2_HR_E_INVALIDARG;
   }
   double z = 1.0;
   wv2_fn_ptr fn;
@@ -654,6 +675,9 @@ int32_t win32_wv2_com_get_i32(
   if (obj_raw == 0 || out_i32_4 == NULL) {
     return WV2_HR_E_POINTER;
   }
+  if (Moonbit_array_length(out_i32_4) < 4) {
+    return WV2_HR_E_INVALIDARG;
+  }
   int32_t val = 0;
   wv2_fn_ptr fn;
   void *slot_fn = wv2_slot(obj_raw, slot);
@@ -670,6 +694,9 @@ int32_t win32_wv2_com_get_u64(
   if (obj_raw == 0 || out_u64_8 == NULL) {
     return WV2_HR_E_POINTER;
   }
+  if (Moonbit_array_length(out_u64_8) < 8) {
+    return WV2_HR_E_INVALIDARG;
+  }
   uint64_t val = 0;
   wv2_fn_ptr fn;
   void *slot_fn = wv2_slot(obj_raw, slot);
@@ -685,6 +712,9 @@ int32_t win32_wv2_com_get_ptr(
     uint64_t obj_raw, int32_t slot, moonbit_bytes_t out_ptr8) {
   if (obj_raw == 0 || out_ptr8 == NULL) {
     return WV2_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_ptr8) < 8) {
+    return WV2_HR_E_INVALIDARG;
   }
   void *ptr = NULL;
   wv2_fn_ptr fn;
@@ -746,7 +776,12 @@ moonbit_string_t win32_wv2_com_get_wstr(
     uint64_t obj_raw, int32_t slot, moonbit_bytes_t out_hr4) {
   if (obj_raw == 0 || out_hr4 == NULL) {
     int32_t hr = WV2_HR_E_POINTER;
-    if (out_hr4 != NULL) memcpy(out_hr4, &hr, sizeof(hr));
+    if (out_hr4 != NULL && Moonbit_array_length(out_hr4) >= 4) {
+      memcpy(out_hr4, &hr, sizeof(hr));
+    }
+    return moonbit_make_string_raw(0);
+  }
+  if (Moonbit_array_length(out_hr4) < 4) {
     return moonbit_make_string_raw(0);
   }
   uint16_t *wstr = NULL;
@@ -770,6 +805,9 @@ int32_t win32_wv2_com_add_event(
     uint64_t obj_raw, int32_t slot, uint64_t handler_raw, moonbit_bytes_t out_tok8) {
   if (obj_raw == 0 || handler_raw == 0 || out_tok8 == NULL) {
     return WV2_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_tok8) < 8) {
+    return WV2_HR_E_INVALIDARG;
   }
   int64_t event_tok = 0;
   wv2_fn_ptr_ptr fn;

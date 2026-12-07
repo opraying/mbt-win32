@@ -5,7 +5,7 @@
 
 name = "opraying/win32"
 
-version = "0.1.9"
+version = "0.1.10"
 
 readme = "README.md"
 

@@ -7,7 +7,7 @@
 
 ///|
 /// Bump when emitter output shape changes without an IR schema bump.
-pub const EMIT_SCHEMA : String = "32"
+pub const EMIT_SCHEMA : String = "33"
 
 ///|
 let emit_stamp_skips : Array[Int32] = [0]

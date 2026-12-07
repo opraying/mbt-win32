@@ -108,7 +108,7 @@ static inline uint64_t read_u64_le(const uint8_t *p) {
 }
 
 static inline void write_i32_out(moonbit_bytes_t out_hr_4b, int32_t hr) {
-  if (out_hr_4b != NULL) {
+  if (out_hr_4b != NULL && Moonbit_array_length(out_hr_4b) >= 4) {
     memcpy(out_hr_4b, &hr, sizeof(hr));
   }
 }
@@ -164,7 +164,7 @@ int32_t win32_d2d1_batch_validate(
   if (len == 0) {
     return 0;
   }
-  if (buf == NULL) {
+  if (buf == NULL || len > (int32_t)Moonbit_array_length(buf)) {
     return -2;
   }
   const uint8_t *p = (const uint8_t *)buf;
@@ -272,10 +272,19 @@ static int32_t d2d1_replay_internal(
   int32_t off = 0;
   int32_t hr = 0;
 
+#define D2D1_NEED(n)                                                           \
+  do {                                                                         \
+    if (len - off < (n)) {                                                     \
+      hr = (int32_t)0x80070057u;                                               \
+      goto done;                                                               \
+    }                                                                          \
+  } while (0)
+
   while (off < len) {
     uint8_t op = p[off++];
     switch (op) {
     case D2D1_BATCH_CMD_CLEAR: {
+      D2D1_NEED(16);
       d2d_color_f_t c = {
           read_f32_le(p + off),
           read_f32_le(p + off + 4),
@@ -287,6 +296,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_SET_TRANSFORM: {
+      D2D1_NEED(24);
       d2d_matrix_3x2_f_t m = {
           read_f32_le(p + off),
           read_f32_le(p + off + 4),
@@ -305,6 +315,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_PUSH_CLIP: {
+      D2D1_NEED(20);
       d2d_rect_f_t r = {
           read_f32_le(p + off),
           read_f32_le(p + off + 4),
@@ -321,6 +332,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_FILL_RECT: {
+      D2D1_NEED(32);
       d2d_rect_f_t r = {
           read_f32_le(p + off),
           read_f32_le(p + off + 4),
@@ -344,6 +356,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_STROKE_RECT: {
+      D2D1_NEED(36);
       d2d_rect_f_t r = {
           read_f32_le(p + off),
           read_f32_le(p + off + 4),
@@ -368,6 +381,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_FILL_ROUNDED_RECT: {
+      D2D1_NEED(40);
       d2d_rounded_rect_t rr = {
           {
               read_f32_le(p + off),
@@ -395,6 +409,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_STROKE_ROUNDED_RECT: {
+      D2D1_NEED(44);
       d2d_rounded_rect_t rr = {
           {
               read_f32_le(p + off),
@@ -423,6 +438,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_FILL_ELLIPSE: {
+      D2D1_NEED(32);
       d2d_ellipse_t el = {
           {read_f32_le(p + off), read_f32_le(p + off + 4)},
           read_f32_le(p + off + 8),
@@ -445,6 +461,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_STROKE_ELLIPSE: {
+      D2D1_NEED(36);
       d2d_ellipse_t el = {
           {read_f32_le(p + off), read_f32_le(p + off + 4)},
           read_f32_le(p + off + 8),
@@ -468,6 +485,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_DRAW_LINE: {
+      D2D1_NEED(36);
       d2d_point_2f_t p0 = {read_f32_le(p + off), read_f32_le(p + off + 4)};
       d2d_point_2f_t p1 = {read_f32_le(p + off + 8), read_f32_le(p + off + 12)};
       d2d_color_f_t c = {
@@ -488,6 +506,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_DRAW_BITMAP: {
+      D2D1_NEED(48);
       uint64_t bmp = read_u64_le(p + off);
       d2d_rect_f_t dst = {
           read_f32_le(p + off + 8),
@@ -513,6 +532,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_DRAW_TEXT_LAYOUT: {
+      D2D1_NEED(36);
       uint64_t layout = read_u64_le(p + off);
       d2d_point_2f_t origin = {
           read_f32_le(p + off + 8),
@@ -539,6 +559,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_PUSH_OPACITY_LAYER: {
+      D2D1_NEED(20);
       d2d_layer_params_t params;
       memset(&params, 0, sizeof(params));
       params.content_bounds.left = read_f32_le(p + off);
@@ -557,6 +578,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_FILL_GEOMETRY: {
+      D2D1_NEED(24);
       uint64_t geom = read_u64_le(p + off);
       d2d_color_f_t c = {
           read_f32_le(p + off + 8),
@@ -578,6 +600,7 @@ static int32_t d2d1_replay_internal(
       break;
     }
     case D2D1_BATCH_CMD_STROKE_GEOMETRY: {
+      D2D1_NEED(28);
       uint64_t geom = read_u64_le(p + off);
       d2d_color_f_t c = {
           read_f32_le(p + off + 8),
@@ -606,6 +629,8 @@ static int32_t d2d1_replay_internal(
     executed += 1;
   }
 
+#undef D2D1_NEED
+
 done:
   if (owns_brush && brush != NULL) {
     void **bvtbl = *(void ***)brush;
@@ -618,6 +643,9 @@ done:
 int32_t win32_d2d1_batch_execute(
     uint64_t target_raw, moonbit_bytes_t buf, int32_t len,
     uint64_t shared_brush_raw, moonbit_bytes_t out_hr_4b) {
+  if (out_hr_4b != NULL && Moonbit_array_length(out_hr_4b) < 4) {
+    return -2;
+  }
   int32_t valid = win32_d2d1_batch_validate(buf, len);
   if (valid < 0) {
     write_i32_out(out_hr_4b, (int32_t)0x80070057u); /* E_INVALIDARG */
@@ -632,11 +660,13 @@ int32_t win32_d2d1_batch_execute(
     return 0;
   }
   int32_t hr = 0;
+  moonbit_incref(buf);
   int32_t tok = win32_gil_leaf_release();
   int32_t executed = d2d1_replay_internal(
       (void *)(uintptr_t)target_raw, (const uint8_t *)buf, len,
       (void *)(uintptr_t)shared_brush_raw, &hr);
   win32_gil_restore(tok);
+  moonbit_decref(buf);
   write_i32_out(out_hr_4b, hr);
   return executed;
 }
@@ -864,6 +894,10 @@ int32_t win32_d2d1_batch_self_test(
   vtbl[46] = (void *)mock_rt_pop_clip;
   vtbl[47] = (void *)mock_rt_clear;
 
+  if (out_stats_16b != NULL && Moonbit_array_length(out_stats_16b) < 16) {
+    return -2;
+  }
+
   int32_t valid = win32_d2d1_batch_validate(buf, len);
   if (valid < 0) {
     return valid;
@@ -879,7 +913,7 @@ int32_t win32_d2d1_batch_self_test(
       d2d1_replay_internal(&rt, (const uint8_t *)buf, len, NULL, &hr);
   g_mock_rt = NULL;
 
-  if (out_stats_16b != NULL) {
+  if (out_stats_16b != NULL && Moonbit_array_length(out_stats_16b) >= 16) {
     int32_t stats[4] = {
         rt.dispatched, rt.set_color_calls, rt.created_brushes,
         rt.released_brushes};

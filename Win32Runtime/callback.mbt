@@ -248,12 +248,21 @@ extern "C" fn win32_get_message_w_nogil(
 ) -> Int32 = "win32_get_message_w_nogil"
 
 ///|
+#borrow(msg)
+extern "C" fn win32_get_message_w_nogil_fixed(
+  msg : FixedArray[Byte],
+  hwnd : UInt64,
+  filter_min : UInt32,
+  filter_max : UInt32,
+) -> Int32 = "win32_get_message_w_nogil"
+
+///|
 /// `GetMessageW` that releases the MoonBit GIL while blocked, so worker
 /// threads (`spawn_thread`) and cross-thread `SendMessage` callbacks can run
 /// while a message loop waits. `msg` must be a writable `MSG` buffer
 /// (48 bytes on x64). Returns `GetMessageW`'s `BOOL`: `> 0` message,
 /// `0` `WM_QUIT`, `-1` error (see `get_last_error`). On non-Windows hosts
-/// it returns `0` immediately.
+/// it returns `0` immediately (or `-1` if `msg.length() < 48`).
 pub fn get_message_nogil(
   msg : Bytes,
   hwnd : UInt64,
@@ -261,6 +270,18 @@ pub fn get_message_nogil(
   filter_max : UInt32,
 ) -> Int32 {
   win32_get_message_w_nogil(msg, hwnd, filter_min, filter_max)
+}
+
+///|
+/// Mutable `FixedArray[Byte]` variant of `get_message_nogil` (avoids mutating
+/// an immutable `Bytes` buffer). Requires `msg.length() >= 48`.
+pub fn get_message_nogil_fixed(
+  msg : FixedArray[Byte],
+  hwnd : UInt64,
+  filter_min : UInt32,
+  filter_max : UInt32,
+) -> Int32 {
+  win32_get_message_w_nogil_fixed(msg, hwnd, filter_min, filter_max)
 }
 
 ///|

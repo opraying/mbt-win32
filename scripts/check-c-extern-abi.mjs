@@ -10,6 +10,11 @@
 //   6. `#borrow(...)` / `#owned(...)` consistency on GC-managed parameters (`Bytes`, `String`,
 //      `FixedArray`, non-`#external` RC handle types, non-`#valtype` structs), plus `#borrow`
 //      unguarded-`moonbit_decref` UAF and unused-`#owned` leak checks
+//   7. C finalizers passed to `moonbit_make_external_object` MUST NOT call GIL-release or
+//      GIL-source-release functions (directly or transitively)
+//   8. Bare `LoadLibraryW` / `LoadLibraryA` calls in C stubs (must use `LoadLibraryExW` with
+//      explicit `LOAD_LIBRARY_SEARCH_*` flags)
+//   9. Unprotected `.raw()` handle borrows in non-test `.mbt` functions without `keep_alive*`
 //
 // Usage:
 //   node scripts/check-c-extern-abi.mjs [--report] [--json] [<repo-dir> ...]
@@ -262,19 +267,55 @@ function stripCCommentsAndStrings(src) {
  * Build the set of C functions that allocate/return `moonbit_make_external_object` (directly or via static helpers)
  * and detect C functions that call `moonbit_decref` on parameters.
  */
-function analyzeCFiles(cFiles) {
-  const funcBodies = new Map() // name -> { body, decrefsParam }
+function analyzeCFiles(cFiles, repoRoot) {
+  const funcBodies = new Map() // name -> { body, file, line, hasDecref, cParamNames, unguardedDecrefParams, referencedParams, directCalls }
   const directMakers = new Set()
   const reverseCalls = new Map() // callee -> Set<caller>
+  const registeredFinalizers = new Map() // fnName -> { file, line }
+  const bareLoadLibraryCalls = [] // { file, line, sym }
 
   const sigRe = /^[A-Za-z_][A-Za-z0-9_* \t]*?\b([A-Za-z_][A-Za-z0-9_]*)[ \t]*\(([^;{}]*)\)[ \t]*\{/gm
+  const finalizerRe = /\bmoonbit_make_external_object\s*\(\s*(?:&|\([^)]*\)\s*)*([A-Za-z_][A-Za-z0-9_]*)\s*,/g
+  const bareLoadLibRe = /\b(LoadLibrary[WA])\s*\(/g
+
+  const lineAt = (src, idx) => {
+    let ln = 1
+    for (let k = 0; k < idx; k++) {
+      if (src.charCodeAt(k) === 10) ln++
+    }
+    return ln
+  }
 
   for (const cf of cFiles) {
     const raw = readFileSync(cf, "utf8")
-    if (!raw.includes("moonbit_make_external_object") && !raw.includes("moonbit_decref") && !raw.includes("return")) {
-      continue
-    }
+    const relC = toPosix(relative(repoRoot, cf))
     const clean = stripCCommentsAndStrings(raw)
+
+    // Rule 8: detect bare LoadLibraryW / LoadLibraryA calls (outside comments/strings).
+    if (clean.includes("LoadLibraryW") || clean.includes("LoadLibraryA")) {
+      bareLoadLibRe.lastIndex = 0
+      let lm
+      while ((lm = bareLoadLibRe.exec(clean))) {
+        bareLoadLibraryCalls.push({
+          file: relC,
+          line: lineAt(clean, lm.index),
+          sym: lm[1],
+        })
+      }
+    }
+
+    // Rule 7: collect all Perceus finalizers registered with moonbit_make_external_object.
+    if (clean.includes("moonbit_make_external_object")) {
+      finalizerRe.lastIndex = 0
+      let fm
+      while ((fm = finalizerRe.exec(clean))) {
+        const finName = fm[1]
+        if (finName !== "NULL" && finName !== "0") {
+          registeredFinalizers.set(finName, { file: relC, line: lineAt(clean, fm.index) })
+        }
+      }
+    }
+
     sigRe.lastIndex = 0
     let m
     while ((m = sigRe.exec(clean))) {
@@ -315,12 +356,24 @@ function analyzeCFiles(cFiles) {
           unguardedDecrefParams.add(pName)
         }
       }
+      const directCalls = new Set()
+      const dcRe = /\b([A-Za-z_][A-Za-z0-9_]*)\s*\(/g
+      let dcm
+      while ((dcm = dcRe.exec(body))) {
+        const cn = dcm[1]
+        if (cn !== "if" && cn !== "while" && cn !== "for" && cn !== "switch" && cn !== "sizeof" && cn !== "return") {
+          directCalls.add(cn)
+        }
+      }
       funcBodies.set(fnName, {
         body,
+        file: relC,
+        line: lineAt(clean, m.index),
         hasDecref: body.includes("moonbit_decref"),
         cParamNames,
         unguardedDecrefParams,
         referencedParams,
+        directCalls,
       })
       if (body.includes("moonbit_make_external_object")) {
         directMakers.add(fnName)
@@ -328,8 +381,45 @@ function analyzeCFiles(cFiles) {
     }
   }
 
+  // Rule 7: BFS forward from every registered finalizer to catch direct or transitive GIL release.
+  const FORBIDDEN_FINALIZER_CALLS = new Set([
+    "win32_gil_release",
+    "win32_gil_leaf_release",
+    "win32_gil_source_release",
+  ])
+  const finalizerGilViolations = []
+  for (const [finName, reg] of registeredFinalizers.entries()) {
+    const visited = new Set([finName])
+    const q = [{ fn: finName, chain: [finName] }]
+    let hit = null
+    while (q.length > 0 && !hit) {
+      const cur = q.shift()
+      const info = funcBodies.get(cur.fn)
+      if (!info) continue
+      for (const callee of info.directCalls) {
+        if (FORBIDDEN_FINALIZER_CALLS.has(callee)) {
+          hit = { callee, chain: [...cur.chain, callee] }
+          break
+        }
+        if (!visited.has(callee) && funcBodies.has(callee)) {
+          visited.add(callee)
+          q.push({ fn: callee, chain: [...cur.chain, callee] })
+        }
+      }
+    }
+    if (hit) {
+      const fInfo = funcBodies.get(finName)
+      finalizerGilViolations.push({
+        file: fInfo ? fInfo.file : reg.file,
+        line: fInfo ? fInfo.line : reg.line,
+        fn: finName,
+        callee: hit.callee,
+        chain: hit.chain.join(" -> "),
+      })
+    }
+  }
+
   // Build reverse call graph in O(total C size) for functions that return or assign a callee's result.
-  const callRe = /\b([A-Za-z_][A-Za-z0-9_]*)\s*\(/g
   const retCallRe = /\breturn[ \t]+(?:\([^)]*\)[ \t]*)?([A-Za-z_][A-Za-z0-9_]*)[ \t]*\(/g
   const assignCallRe = /=[ \t]*(?:\([^)]*\)[ \t]*)?([A-Za-z_][A-Za-z0-9_]*)[ \t]*\(/g
   for (const [caller, info] of funcBodies.entries()) {
@@ -350,7 +440,6 @@ function analyzeCFiles(cFiles) {
       assignCallRe.lastIndex = 0
       while ((cm = assignCallRe.exec(body))) addEdge(cm[1])
     }
-    void callRe
   }
 
   // BFS backward from direct `moonbit_make_external_object` allocators.
@@ -368,7 +457,7 @@ function analyzeCFiles(cFiles) {
     }
   }
 
-  return { makers, funcBodies }
+  return { makers, funcBodies, finalizerGilViolations, bareLoadLibraryCalls }
 }
 
 /**
@@ -460,12 +549,13 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
     const isGen = rel.endsWith(".generated.mbt")
     const hasExtern = raw.includes("extern")
     const hasKeepAlive = raw.includes("keep_alive")
+    const hasRawBorrow = !isGen && !rel.endsWith("_wbtest.mbt") && raw.includes(".raw()")
     const hasTypeDecl =
       raw.includes("type ") || raw.includes("suberror ") || raw.includes("enum ") || raw.includes("struct ")
 
     if (hasTypeDecl) {
-      const typeSrc = !isGen && (hasExtern || hasKeepAlive) ? maskMbtCommentsAndStrings(raw) : raw
-      if (hasExtern || hasKeepAlive) {
+      const typeSrc = !isGen && (hasExtern || hasKeepAlive || hasRawBorrow) ? maskMbtCommentsAndStrings(raw) : raw
+      if (hasExtern || hasKeepAlive || hasRawBorrow) {
         fileCache.set(f, { raw, masked: typeSrc, rel, pkgShort })
       }
 
@@ -579,7 +669,7 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
           }
         }
       }
-    } else if (hasExtern || hasKeepAlive) {
+    } else if (hasExtern || hasKeepAlive || hasRawBorrow) {
       const masked = isGen ? raw : maskMbtCommentsAndStrings(raw)
       fileCache.set(f, { raw, masked, rel, pkgShort })
     }
@@ -985,6 +1075,165 @@ function scanKeepAliveHazards(masked, rel) {
   return hazards
 }
 
+/**
+ * Rule 9: Detect `.raw()` handle borrows passed into calls in non-test, non-generated
+ * MoonBit functions without `keep_alive*` protection in the same function.
+ */
+function scanUnprotectedRawBorrows(masked, rel) {
+  if (
+    !masked.includes(".raw()") ||
+    rel.endsWith(".generated.mbt") ||
+    rel.endsWith("_wbtest.mbt") ||
+    rel.startsWith("examples/") ||
+    rel.startsWith("Win32Tools/")
+  ) {
+    return []
+  }
+  const findings = []
+  const fnRe = /(?:^|\n)[ \t]*(?:(?:priv|pub(?:\([^)]*\))?)[ \t]+)?(?:async[ \t]+)?fn(?:\[[^\]]*\])?[ \t]+([A-Za-z0-9_:]+)\s*\(/g
+  let lastIdx = 0
+  let lastLine = 1
+  let m
+  while ((m = fnRe.exec(masked))) {
+    const fnName = m[1]
+    const shortName = fnName.includes("::") ? fnName.slice(fnName.lastIndexOf("::") + 2) : fnName
+    if (
+      shortName === "raw" ||
+      shortName === "is_null" ||
+      shortName === "is_valid" ||
+      shortName === "equal" ||
+      shortName === "output" ||
+      shortName === "to_string" ||
+      shortName === "to_repr" ||
+      shortName === "hash" ||
+      shortName === "hash_combine"
+    ) {
+      continue
+    }
+    let i = m.index + m[0].length
+    let pDepth = 1
+    while (i < masked.length && pDepth > 0) {
+      if (masked[i] === "(") pDepth++
+      else if (masked[i] === ")") pDepth--
+      i++
+    }
+    let bodyStart = -1
+    let bDepth = 0
+    for (; i < masked.length; i++) {
+      const ch = masked[i]
+      if (ch === "(" || ch === "[") bDepth++
+      else if (ch === ")" || ch === "]") bDepth--
+      else if (bDepth === 0 && ch === "{") {
+        bodyStart = i + 1
+        break
+      } else if (bDepth === 0 && ch === "=") {
+        break
+      }
+    }
+    if (bodyStart < 0) continue
+    let depth = 1
+    let bodyEnd = bodyStart
+    while (bodyEnd < masked.length && depth > 0) {
+      if (masked[bodyEnd] === "{") depth++
+      else if (masked[bodyEnd] === "}") depth--
+      bodyEnd++
+    }
+    if (depth !== 0) continue
+    const body = masked.slice(bodyStart, bodyEnd - 1)
+    if (!body.includes(".raw()")) continue
+    if (body.includes("keep_alive")) continue
+
+    for (let k = lastIdx; k < bodyStart; k++) {
+      if (masked.charCodeAt(k) === 10) lastLine++
+    }
+    lastIdx = bodyStart
+    const bodyStartLine = lastLine
+
+    // Check if `.raw()` is passed to a call or saved to a variable used in a call
+    // (ignoring pure comparisons like `x.raw() == 0UL`, `x.raw() != 0UL`, bare returns,
+    // match-arm bare returns `Some(x) => x.raw()`, owners kept alive by `defer owner.close/release`,
+    // owners explicitly returned/released after the call, or RAII `with_*(..., fn(owner) { ... })` params).
+    const lines = body.split("\n")
+    const isOwnerKeptAlive = (owner, atLineIdx) => {
+      const escOwner = owner.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+      const root = owner.split(".")[0]
+      const escRoot = root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+      // 1. `defer` / `errdefer` closing or releasing the owner anywhere in the function body.
+      if (new RegExp(`\\b(?:defer|errdefer)\\b[\\s\\S]{0,120}\\b${escOwner}\\.(?:close|close_quiet|release|destroy)\\s*\\(`).test(body)) {
+        return true
+      }
+      // 2. Owner is a closure param of a `with_*` RAII combinator (which keeps it alive across the closure).
+      if (new RegExp(`\\bwith_[a-z0-9_]+\\s*\\([^\\n]*\\bfn\\s*\\(\\s*${escRoot}\\b`).test(body)) {
+        return true
+      }
+      // 3. Owner is explicitly closed/released or returned AFTER the `.raw()` call line.
+      const afterLines = lines.slice(atLineIdx + 1)
+      for (const al of afterLines) {
+        const at = al.trim()
+        if (new RegExp(`\\b${escOwner}\\.(?:release|close|close_quiet)\\s*\\(`).test(at)) return true
+        if (new RegExp(`^(?:return\\s+)?${escOwner}\\s*$`).test(at)) return true
+      }
+      return false
+    }
+
+    let borrowLine = -1
+    let borrowExpr = ""
+    const rawVars = []
+    for (let li = 0; li < lines.length; li++) {
+      const trimmed = lines[li].trim()
+      if (!trimmed || !trimmed.includes(".raw()")) continue
+      // Pure null/equality checks are safe.
+      if (/^[A-Za-z0-9_.]+\.raw\(\)\s*(?:==|!=)\s*/.test(trimmed)) continue
+      if (/^(?:if|while)\s+[A-Za-z0-9_.]+\.raw\(\)\s*(?:==|!=)\s*/.test(trimmed)) continue
+      // Bare return or match-arm return of `.raw()` without passing into a call.
+      if (/^(?:return\s+)?[A-Za-z0-9_.]+\.raw\(\)\s*$/.test(trimmed)) continue
+      if (/=>\s*[A-Za-z0-9_.]+\.raw\(\)\s*$/.test(trimmed)) continue
+      // Binding `let r = x.raw()`: check whether `r` is subsequently passed to a call (not just returned/compared).
+      const letM = /^let\s+([A-Za-z0-9_]+)\s*=\s*([A-Za-z0-9_.]+)\.raw\(\)\s*$/.exec(trimmed)
+      if (letM) {
+        if (!isOwnerKeptAlive(letM[2], li)) {
+          rawVars.push({ varName: letM[1], expr: `${letM[2]}.raw()`, line: bodyStartLine + li, li })
+        }
+        continue
+      }
+      // Direct `.raw()` inside a call argument (ignore `ignore(...)`, `to_string`, `println`).
+      const rawM = /([A-Za-z0-9_.]+)\.raw\(\)/.exec(trimmed)
+      if (rawM) {
+        const before = trimmed.slice(0, rawM.index)
+        if (/\b(?:ignore|println|to_string|abort)\s*\($/.test(before.trim())) continue
+        if (isOwnerKeptAlive(rawM[1], li)) continue
+        borrowLine = bodyStartLine + li
+        borrowExpr = `${rawM[1]}.raw()`
+        break
+      }
+    }
+    if (borrowLine < 0 && rawVars.length > 0) {
+      for (const rv of rawVars) {
+        const after = lines.slice(rv.li + 1).join("\n")
+        const esc = rv.varName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        // Passed into any function call `( ..., rv, ... )`
+        if (new RegExp(`\\([^)]*\\b${esc}\\b`).test(after)) {
+          borrowLine = rv.line
+          borrowExpr = rv.expr
+          break
+        }
+      }
+    }
+    if (borrowLine >= 0) {
+      findings.push({
+        file: rel,
+        line: borrowLine,
+        fn: fnName,
+        slot: "raw_borrow",
+        type: borrowExpr,
+        code: "unprotected_raw_borrow",
+        reason: `\`${borrowExpr}\` is passed to a call in \`${fnName}\` without \`defer keep_alive*(...)\` (Perceus RC may finalize the owner while the raw pointer is in use).`,
+      })
+    }
+  }
+  return findings
+}
+
 function scanRepo(repoRoot) {
   const { mbtFiles, cFiles } = collectRepoFiles(repoRoot)
   const cDirs = new Set()
@@ -994,7 +1243,7 @@ function scanRepo(repoRoot) {
     if (dir) cDirs.add(dir)
   }
   const moonPkgStubCache = new Map()
-  const { makers, funcBodies } = analyzeCFiles(cFiles)
+  const { makers, funcBodies, finalizerGilViolations, bareLoadLibraryCalls } = analyzeCFiles(cFiles, repoRoot)
   const meta = collectMbtTypeMetadata(mbtFiles, repoRoot)
 
   const typeClassCache = new Map()
@@ -1018,6 +1267,32 @@ function scanRepo(repoRoot) {
 
   let totalExterns = 0
   const violations = []
+
+  // Rule 7: Finalizers MUST NOT release the MoonBit GIL or GIL source synchronously.
+  for (const fv of finalizerGilViolations) {
+    violations.push({
+      file: fv.file,
+      line: fv.line,
+      fn: fv.fn,
+      slot: "finalizer",
+      type: fv.callee,
+      code: "finalizer_gil_release",
+      reason: `Perceus finalizer \`${fv.fn}\` reaches \`${fv.callee}\` (${fv.chain}); releasing the GIL inside a GC finalizer causes re-entrancy / deadlock / UAF.`,
+    })
+  }
+
+  // Rule 8: C stubs MUST NOT call bare LoadLibraryW/LoadLibraryA (DLL search hijacking).
+  for (const lv of bareLoadLibraryCalls) {
+    violations.push({
+      file: lv.file,
+      line: lv.line,
+      fn: lv.sym,
+      slot: "c_call",
+      type: lv.sym,
+      code: "bare_load_library_in_c",
+      reason: `Bare \`${lv.sym}\` call in C stub; use \`LoadLibraryExW(..., NULL, LOAD_LIBRARY_SEARCH_SYSTEM32)\` (or explicit \`LOAD_LIBRARY_SEARCH_*\` flags).`,
+    })
+  }
 
   for (const f of mbtFiles) {
     const entry = meta.fileCache.get(f)
@@ -1162,6 +1437,11 @@ function scanRepo(repoRoot) {
     // Rule 5: Early-`raise` `keep_alive` UAF hazard
     for (const h of scanKeepAliveHazards(masked, rel)) {
       violations.push(h)
+    }
+
+    // Rule 9: Unprotected `.raw()` handle borrow without `keep_alive*`
+    for (const r of scanUnprotectedRawBorrows(masked, rel)) {
+      violations.push(r)
     }
   }
 

@@ -47,14 +47,17 @@ int32_t win32_gil_callback_enter(void);
 void win32_gil_callback_exit(int32_t acquired);
 void win32_gil_source_acquire(void);
 void win32_gil_source_release(void);
+void win32_drain_deferred_releases(void);
 
 #define WINRT_EV_S_OK ((int32_t)0)
 #define WINRT_EV_E_NOINTERFACE ((int32_t)0x80004002u)
 #define WINRT_EV_E_POINTER ((int32_t)0x80004003u)
 
 typedef int32_t (*winrt_ev_dispatch_fn)(uint64_t slot, uint64_t a, uint64_t b);
+typedef void (*winrt_ev_cleanup_fn)(uint64_t slot);
 
 static winrt_ev_dispatch_fn g_ev_dispatch = NULL;
+static winrt_ev_cleanup_fn g_ev_cleanup = NULL;
 
 typedef struct winrt_ev_delegate {
   const void *const *vtbl;
@@ -114,6 +117,12 @@ static uint32_t WINRT_EV_CALL ev_release(void *self) {
   long n = ev_atomic_dec(&d->refs);
   if (n == 0) {
     if (ev_atomic_xchg(&d->detached, 1) == 0) {
+      winrt_ev_cleanup_fn cleanup = g_ev_cleanup;
+      if (cleanup != NULL) {
+        int32_t acquired = win32_gil_callback_enter();
+        cleanup(d->slot);
+        win32_gil_callback_exit(acquired);
+      }
       win32_gil_source_release();
     }
     free(d);
@@ -169,11 +178,21 @@ void win32_winrt_ev_bind_dispatch(winrt_ev_dispatch_fn fn) {
   g_ev_dispatch = fn;
 }
 
+void win32_winrt_ev_bind_cleanup(winrt_ev_cleanup_fn fn) {
+  g_ev_cleanup = fn;
+}
+
 /* New delegate (+1 reference) answering QueryInterface for iid16 and
  * dispatching Invoke to MoonBit slot `slot`; 0 on allocation failure
  * (GetLastError = ERROR_NOT_ENOUGH_MEMORY on Windows). Registers a GIL source
  * (released by win32_winrt_ev_detach or the final Release). */
 uint64_t win32_winrt_ev_new(moonbit_bytes_t iid16, uint64_t slot) {
+  if (iid16 == NULL || Moonbit_array_length(iid16) < 16) {
+#ifdef _WIN32
+    SetLastError(ERROR_INVALID_PARAMETER);
+#endif
+    return 0;
+  }
   winrt_ev_delegate *d = (winrt_ev_delegate *)calloc(1, sizeof(winrt_ev_delegate));
   if (d == NULL) {
 #ifdef _WIN32
@@ -224,5 +243,6 @@ int32_t win32_winrt_ev_refs(uint64_t raw) {
 }
 
 int64_t win32_winrt_live_delegates(void) {
+  win32_drain_deferred_releases();
   return (int64_t)ev_atomic_load(&g_live_delegates);
 }

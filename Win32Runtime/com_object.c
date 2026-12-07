@@ -40,6 +40,7 @@ int32_t win32_gil_callback_enter(void);
 void win32_gil_callback_exit(int32_t acquired);
 void win32_gil_source_acquire(void);
 void win32_gil_source_release(void);
+void win32_drain_deferred_releases(void);
 int32_t win32_hstring_create_utf16_raw(const uint16_t *buf, uint32_t len, uint64_t *out);
 
 #define COMOBJ_S_OK ((int32_t)0)
@@ -196,15 +197,28 @@ static int32_t COMOBJ_CALL co_qi(void *self, const uint8_t *iid, void **out) {
   return COMOBJ_E_NOINTERFACE;
 }
 
+#ifdef _WIN32
+typedef void *(WINAPI * co_task_alloc_fn)(SIZE_T);
+static INIT_ONCE g_co_task_alloc_once = INIT_ONCE_STATIC_INIT;
+static co_task_alloc_fn g_co_task_alloc_fn = NULL;
+
+static BOOL CALLBACK co_task_alloc_init_cb(
+    PINIT_ONCE once, PVOID param, PVOID *ctx) {
+  (void)once;
+  (void)param;
+  (void)ctx;
+  HMODULE ole = LoadLibraryExW(L"ole32.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+  if (ole != NULL) {
+    g_co_task_alloc_fn = (co_task_alloc_fn)(void *)GetProcAddress(ole, "CoTaskMemAlloc");
+  }
+  return TRUE;
+}
+#endif
+
 static void *co_task_alloc(size_t n) {
 #ifdef _WIN32
-  typedef void *(WINAPI * alloc_fn)(SIZE_T);
-  static alloc_fn fn = NULL;
-  if (fn == NULL) {
-    HMODULE ole = LoadLibraryW(L"ole32.dll");
-    fn = ole == NULL ? NULL : (alloc_fn)(void *)GetProcAddress(ole, "CoTaskMemAlloc");
-  }
-  return fn == NULL ? NULL : fn(n);
+  InitOnceExecuteOnce(&g_co_task_alloc_once, co_task_alloc_init_cb, NULL, NULL);
+  return g_co_task_alloc_fn == NULL ? NULL : g_co_task_alloc_fn(n);
 #else
   return malloc(n);
 #endif
@@ -572,6 +586,9 @@ uint64_t win32_comobj_new(moonbit_bytes_t iids16, int32_t n_iids, int32_t n_meth
       base + n_methods > 3 + COMOBJ_MAX_SLOTS) {
     return 0;
   }
+  if (n_iids > 0 && (iids16 == NULL || (int32_t)Moonbit_array_length(iids16) < n_iids * 16)) {
+    return 0;
+  }
   comobj_root *o = co_alloc_root(1, name, slot);
   if (o == NULL) return 0;
   co_iface_t *iface = &o->ifaces[0];
@@ -700,4 +717,7 @@ int32_t win32_comobj_refs(uint64_t raw) {
   return (iface0 == NULL || iface0->root == NULL) ? 0 : (int32_t)co_load(&iface0->root->refs);
 }
 
-int64_t win32_live_comobjs(void) { return (int64_t)co_load(&g_live_comobjs); }
+int64_t win32_live_comobjs(void) {
+  win32_drain_deferred_releases();
+  return (int64_t)co_load(&g_live_comobjs);
+}

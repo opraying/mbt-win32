@@ -12,7 +12,7 @@ pub const ARCH_X86 : Int32 = 1
 
 pub const DEFAULT_MIN_BUILD : Int32 = 17763
 
-pub const EMIT_SCHEMA : String = "32"
+pub const EMIT_SCHEMA : String = "33"
 
 pub const IR_CACHE_SCHEMA : String = "wir13"
 
@@ -321,6 +321,8 @@ pub struct MethodIr {
   ret_flags : Int32
   params : Array[ParamIr]
 }
+
+type NogilBytesPlan
 
 pub struct ParamIr {
   name : String

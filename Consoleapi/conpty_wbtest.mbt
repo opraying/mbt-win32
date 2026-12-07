@@ -28,6 +28,19 @@ test "Consoleapi ConPTY and console text wrappers raise ERROR_NOT_SUPPORTED on h
     e => e.code()
   }
   assert_eq(rd_err, 50U)
+
+  // Boundary guards: short out_hr_4b / out_err_4b (< 4B) and OOB offset/len
+  let short_hr = FixedArray::make(2, b'\x00')
+  let pty_h = win32_conpty_create_ffi(80, 24, short_hr)
+  assert_eq(win32_conpty_hpcon_ffi(pty_h), 0L)
+  let short_err = FixedArray::make(2, b'\x00')
+  assert_eq(win32_conpty_write_ffi(pty_h, b"abc", -1, 2, short_err), -1)
+  assert_eq(win32_conpty_write_ffi(pty_h, b"abc", 0, 100, short_err), -1)
+  let rd_buf = FixedArray::make(4, b'\x00')
+  assert_eq(win32_conpty_read_ffi(pty_h, rd_buf, -1, short_err), -1)
+  assert_eq(win32_conpty_read_ffi(pty_h, rd_buf, 100, short_err), -1)
+  win32_conpty_close_ffi(pty_h)
+  win32_conpty_close_ffi(pty_h)
 }
 
 ///|

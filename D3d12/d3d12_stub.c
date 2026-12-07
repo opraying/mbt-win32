@@ -180,11 +180,15 @@ int32_t win32_d3d12_create_device(
   if (iid16 == NULL || out_ptr8 == NULL) {
     return D3D12_HR_E_POINTER;
   }
+  if (Moonbit_array_length(iid16) < 16 || Moonbit_array_length(out_ptr8) < 8) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  uint8_t iid_copy[16];
+  memcpy(iid_copy, iid16, 16);
   void *dev = NULL;
   int32_t tok = win32_gil_release();
   int32_t hr = g_d3d12.create_device(
-      (void *)(uintptr_t)adapter_raw, min_feature_level,
-      (const uint8_t *)iid16, &dev);
+      (void *)(uintptr_t)adapter_raw, min_feature_level, iid_copy, &dev);
   win32_gil_restore(tok);
   uint64_t raw = (uint64_t)(uintptr_t)dev;
   memcpy(out_ptr8, &raw, 8);
@@ -199,9 +203,14 @@ int32_t win32_d3d12_get_debug_interface(
   if (iid16 == NULL || out_ptr8 == NULL) {
     return D3D12_HR_E_POINTER;
   }
+  if (Moonbit_array_length(iid16) < 16 || Moonbit_array_length(out_ptr8) < 8) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  uint8_t iid_copy[16];
+  memcpy(iid_copy, iid16, 16);
   void *dbg = NULL;
   int32_t tok = win32_gil_release();
-  int32_t hr = g_d3d12.get_debug_interface((const uint8_t *)iid16, &dbg);
+  int32_t hr = g_d3d12.get_debug_interface(iid_copy, &dbg);
   win32_gil_restore(tok);
   uint64_t raw = (uint64_t)(uintptr_t)dbg;
   memcpy(out_ptr8, &raw, 8);
@@ -216,6 +225,11 @@ int32_t win32_d3d12_serialize_root_signature(
   }
   if (desc_40b == NULL || out_blob8 == NULL || out_err_blob8 == NULL) {
     return D3D12_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(desc_40b) < (int32_t)sizeof(d3d12_root_signature_desc_t) ||
+      Moonbit_array_length(out_blob8) < 8 ||
+      Moonbit_array_length(out_err_blob8) < 8) {
+    return D3D12_HR_E_INVALIDARG;
   }
   d3d12_root_signature_desc_t desc;
   memcpy(&desc, desc_40b, sizeof(desc));
@@ -288,8 +302,8 @@ uint32_t win32_d3d12_device_get_desc_increment(
   return ((d3d12_get_uint_1_fn)vtbl[15])(dev, heap_type);
 }
 
-int32_t win32_d3d12_device_get_adapter_luid(
-    uint64_t dev_raw, moonbit_bytes_t out_8b) {
+static int32_t d3d12_device_get_adapter_luid_impl(
+    uint64_t dev_raw, uint8_t *out_8b) {
   if (dev_raw == 0 || out_8b == NULL) {
     return D3D12_HR_E_POINTER;
   }
@@ -302,6 +316,46 @@ int32_t win32_d3d12_device_get_adapter_luid(
   return 0;
 }
 
+int32_t win32_d3d12_device_get_adapter_luid(
+    uint64_t dev_raw, moonbit_bytes_t out_8b) {
+  if (dev_raw == 0 || out_8b == NULL) {
+    return D3D12_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_8b) < (int32_t)sizeof(d3d12_luid_t)) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  return d3d12_device_get_adapter_luid_impl(dev_raw, (uint8_t *)out_8b);
+}
+
+static int32_t d3d12_device_create_committed_resource_impl(
+    uint64_t dev_raw, const uint8_t *heap_props_20b, uint32_t heap_flags,
+    const uint8_t *res_desc_56b, uint32_t initial_state,
+    uint64_t clear_value_ptr, const uint8_t *iid16, uint8_t *out_ptr8) {
+  if (dev_raw == 0 || heap_props_20b == NULL || res_desc_56b == NULL ||
+      iid16 == NULL || out_ptr8 == NULL) {
+    return D3D12_HR_E_POINTER;
+  }
+  d3d12_heap_properties_t hp;
+  d3d12_resource_desc_t rd;
+  uint8_t iid_copy[16];
+  memcpy(&hp, heap_props_20b, sizeof(hp));
+  memcpy(&rd, res_desc_56b, sizeof(rd));
+  memcpy(iid_copy, iid16, 16);
+  void *dev = (void *)(uintptr_t)dev_raw;
+  void **vtbl = *(void ***)dev;
+  d3d12_create_committed_resource_fn fn =
+      (d3d12_create_committed_resource_fn)vtbl[27];
+  void *res = NULL;
+  int32_t tok = win32_gil_release();
+  int32_t hr = fn(
+      dev, &hp, heap_flags, &rd, initial_state,
+      (const void *)(uintptr_t)clear_value_ptr, iid_copy, &res);
+  win32_gil_restore(tok);
+  uint64_t raw = (uint64_t)(uintptr_t)res;
+  memcpy(out_ptr8, &raw, 8);
+  return hr;
+}
+
 int32_t win32_d3d12_device_create_committed_resource(
     uint64_t dev_raw, moonbit_bytes_t heap_props_20b, uint32_t heap_flags,
     moonbit_bytes_t res_desc_56b, uint32_t initial_state,
@@ -310,21 +364,16 @@ int32_t win32_d3d12_device_create_committed_resource(
       iid16 == NULL || out_ptr8 == NULL) {
     return D3D12_HR_E_POINTER;
   }
-  d3d12_heap_properties_t hp;
-  d3d12_resource_desc_t rd;
-  memcpy(&hp, heap_props_20b, sizeof(hp));
-  memcpy(&rd, res_desc_56b, sizeof(rd));
-  void *dev = (void *)(uintptr_t)dev_raw;
-  void **vtbl = *(void ***)dev;
-  void *res = NULL;
-  int32_t tok = win32_gil_release();
-  int32_t hr = ((d3d12_create_committed_resource_fn)vtbl[27])(
-      dev, &hp, heap_flags, &rd, initial_state,
-      (const void *)(uintptr_t)clear_value_ptr, (const uint8_t *)iid16, &res);
-  win32_gil_restore(tok);
-  uint64_t raw = (uint64_t)(uintptr_t)res;
-  memcpy(out_ptr8, &raw, 8);
-  return hr;
+  if (Moonbit_array_length(heap_props_20b) < (int32_t)sizeof(d3d12_heap_properties_t) ||
+      Moonbit_array_length(res_desc_56b) < (int32_t)sizeof(d3d12_resource_desc_t) ||
+      Moonbit_array_length(iid16) < 16 ||
+      Moonbit_array_length(out_ptr8) < 8) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  return d3d12_device_create_committed_resource_impl(
+      dev_raw, (const uint8_t *)heap_props_20b, heap_flags,
+      (const uint8_t *)res_desc_56b, initial_state, clear_value_ptr,
+      (const uint8_t *)iid16, (uint8_t *)out_ptr8);
 }
 
 void win32_d3d12_debug_enable(uint64_t dbg_raw) {
@@ -336,8 +385,8 @@ void win32_d3d12_debug_enable(uint64_t dbg_raw) {
   ((d3d12_void_0_fn)vtbl[3])(dbg);
 }
 
-int32_t win32_d3d12_command_queue_get_desc(
-    uint64_t queue_raw, moonbit_bytes_t out_16b) {
+static int32_t d3d12_command_queue_get_desc_impl(
+    uint64_t queue_raw, uint8_t *out_16b) {
   if (queue_raw == 0 || out_16b == NULL) {
     return D3D12_HR_E_POINTER;
   }
@@ -350,8 +399,19 @@ int32_t win32_d3d12_command_queue_get_desc(
   return 0;
 }
 
-void win32_d3d12_command_queue_execute(
-    uint64_t queue_raw, moonbit_bytes_t cmdlists_u64_buf, uint32_t count) {
+int32_t win32_d3d12_command_queue_get_desc(
+    uint64_t queue_raw, moonbit_bytes_t out_16b) {
+  if (queue_raw == 0 || out_16b == NULL) {
+    return D3D12_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_16b) < (int32_t)sizeof(d3d12_command_queue_desc_t)) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  return d3d12_command_queue_get_desc_impl(queue_raw, (uint8_t *)out_16b);
+}
+
+static void d3d12_command_queue_execute_impl(
+    uint64_t queue_raw, const uint8_t *cmdlists_u64_buf, uint32_t count) {
   if (queue_raw == 0 || count == 0u || cmdlists_u64_buf == NULL) {
     return;
   }
@@ -365,17 +425,30 @@ void win32_d3d12_command_queue_execute(
   }
   for (uint32_t i = 0; i < count; i++) {
     uint64_t v = 0;
-    memcpy(&v, (const uint8_t *)cmdlists_u64_buf + (size_t)i * 8u, 8);
+    memcpy(&v, cmdlists_u64_buf + (size_t)i * 8u, 8);
     ptrs[i] = (void *)(uintptr_t)v;
   }
   void *queue = (void *)(uintptr_t)queue_raw;
   void **vtbl = *(void ***)queue;
+  d3d12_exec_cmdlists_fn fn = (d3d12_exec_cmdlists_fn)vtbl[10];
   int32_t tok = win32_gil_release();
-  ((d3d12_exec_cmdlists_fn)vtbl[10])(queue, count, ptrs);
+  fn(queue, count, ptrs);
   win32_gil_restore(tok);
   if (ptrs != stack_ptrs) {
     free(ptrs);
   }
+}
+
+void win32_d3d12_command_queue_execute(
+    uint64_t queue_raw, moonbit_bytes_t cmdlists_u64_buf, uint32_t count) {
+  if (queue_raw == 0 || count == 0u || cmdlists_u64_buf == NULL) {
+    return;
+  }
+  if ((uint64_t)count * 8u > (uint64_t)Moonbit_array_length(cmdlists_u64_buf)) {
+    return;
+  }
+  d3d12_command_queue_execute_impl(
+      queue_raw, (const uint8_t *)cmdlists_u64_buf, count);
 }
 
 int32_t win32_d3d12_cmdlist_get_type(uint64_t cmd_raw) {
@@ -430,8 +503,8 @@ void win32_d3d12_cmdlist_clear_rtv(
   ((d3d12_clear_rtv_fn)vtbl[48])(cmd, (uintptr_t)rtv_cpu_ptr, rgba, 0u, NULL);
 }
 
-int32_t win32_d3d12_descriptor_heap_get_desc(
-    uint64_t heap_raw, moonbit_bytes_t out_16b) {
+static int32_t d3d12_descriptor_heap_get_desc_impl(
+    uint64_t heap_raw, uint8_t *out_16b) {
   if (heap_raw == 0 || out_16b == NULL) {
     return D3D12_HR_E_POINTER;
   }
@@ -442,6 +515,17 @@ int32_t win32_d3d12_descriptor_heap_get_desc(
   ((d3d12_heap_get_desc_fn)vtbl[8])(heap, &desc);
   memcpy(out_16b, &desc, sizeof(desc));
   return 0;
+}
+
+int32_t win32_d3d12_descriptor_heap_get_desc(
+    uint64_t heap_raw, moonbit_bytes_t out_16b) {
+  if (heap_raw == 0 || out_16b == NULL) {
+    return D3D12_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_16b) < (int32_t)sizeof(d3d12_descriptor_heap_desc_t)) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  return d3d12_descriptor_heap_get_desc_impl(heap_raw, (uint8_t *)out_16b);
 }
 
 uint64_t win32_d3d12_descriptor_heap_get_cpu_start(
@@ -470,8 +554,8 @@ uint64_t win32_d3d12_descriptor_heap_get_gpu_start(
   return h.ptr;
 }
 
-int32_t win32_d3d12_resource_get_desc(
-    uint64_t res_raw, moonbit_bytes_t out_56b) {
+static int32_t d3d12_resource_get_desc_impl(
+    uint64_t res_raw, uint8_t *out_56b) {
   if (res_raw == 0 || out_56b == NULL) {
     return D3D12_HR_E_POINTER;
   }
@@ -482,6 +566,17 @@ int32_t win32_d3d12_resource_get_desc(
   ((d3d12_res_get_desc_fn)vtbl[10])(res, &desc);
   memcpy(out_56b, &desc, sizeof(desc));
   return 0;
+}
+
+int32_t win32_d3d12_resource_get_desc(
+    uint64_t res_raw, moonbit_bytes_t out_56b) {
+  if (res_raw == 0 || out_56b == NULL) {
+    return D3D12_HR_E_POINTER;
+  }
+  if (Moonbit_array_length(out_56b) < (int32_t)sizeof(d3d12_resource_desc_t)) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  return d3d12_resource_get_desc_impl(res_raw, (uint8_t *)out_56b);
 }
 
 uint64_t win32_d3d12_resource_get_gpu_va(uint64_t res_raw) {
@@ -521,8 +616,8 @@ uint64_t win32_d3d12_blob_get_size(uint64_t blob_raw) {
   return (uint64_t)((d3d12_blob_size_fn)vtbl[4])(blob);
 }
 
-int32_t win32_d3d12_blob_copy_bytes(
-    uint64_t blob_raw, moonbit_bytes_t out_buf, int32_t cap) {
+static int32_t d3d12_blob_copy_bytes_impl(
+    uint64_t blob_raw, uint8_t *out_buf, int32_t cap) {
   if (blob_raw == 0 || out_buf == NULL || cap < 0) {
     return D3D12_HR_E_INVALIDARG;
   }
@@ -539,9 +634,19 @@ int32_t win32_d3d12_blob_copy_bytes(
   return (int32_t)sz;
 }
 
+int32_t win32_d3d12_blob_copy_bytes(
+    uint64_t blob_raw, moonbit_bytes_t out_buf, int32_t cap) {
+  if (blob_raw == 0 || out_buf == NULL || cap < 0 ||
+      cap > (int32_t)Moonbit_array_length(out_buf)) {
+    return D3D12_HR_E_INVALIDARG;
+  }
+  return d3d12_blob_copy_bytes_impl(blob_raw, (uint8_t *)out_buf, cap);
+}
+
 void win32_d3d12_memcpy_to_mapped(
     uint64_t mapped_ptr, moonbit_bytes_t src, int32_t len) {
-  if (mapped_ptr == 0 || src == NULL || len <= 0) {
+  if (mapped_ptr == 0 || src == NULL || len <= 0 ||
+      len > (int32_t)Moonbit_array_length(src)) {
     return;
   }
   memcpy((void *)(uintptr_t)mapped_ptr, src, (size_t)len);
@@ -549,7 +654,8 @@ void win32_d3d12_memcpy_to_mapped(
 
 void win32_d3d12_memcpy_from_mapped(
     uint64_t mapped_ptr, moonbit_bytes_t dst, int32_t len) {
-  if (mapped_ptr == 0 || dst == NULL || len <= 0) {
+  if (mapped_ptr == 0 || dst == NULL || len <= 0 ||
+      len > (int32_t)Moonbit_array_length(dst)) {
     return;
   }
   memcpy(dst, (const void *)(uintptr_t)mapped_ptr, (size_t)len);
@@ -763,8 +869,8 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   }
   uint8_t luid_buf[8];
   memset(luid_buf, 0, sizeof(luid_buf));
-  if (win32_d3d12_device_get_adapter_luid(
-          (uint64_t)(uintptr_t)dev, (moonbit_bytes_t)luid_buf) != 0) {
+  if (d3d12_device_get_adapter_luid_impl(
+          (uint64_t)(uintptr_t)dev, luid_buf) != 0) {
     mock12_release(dev);
     return -2;
   }
@@ -791,10 +897,9 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   uint8_t out8[8];
   memset(iid16, 0, 16);
   memset(out8, 0, 8);
-  if (win32_d3d12_device_create_committed_resource(
-          (uint64_t)(uintptr_t)dev, (moonbit_bytes_t)&hp, 0u,
-          (moonbit_bytes_t)&rd, 1u, 0ULL, (moonbit_bytes_t)iid16,
-          (moonbit_bytes_t)out8) != 0) {
+  if (d3d12_device_create_committed_resource_impl(
+          (uint64_t)(uintptr_t)dev, (const uint8_t *)&hp, 0u,
+          (const uint8_t *)&rd, 1u, 0ULL, iid16, out8) != 0) {
     mock12_release(dev);
     return -4;
   }
@@ -810,7 +915,7 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
     return -5;
   }
   uint8_t rdesc_buf[56];
-  win32_d3d12_resource_get_desc(res_raw, (moonbit_bytes_t)rdesc_buf);
+  d3d12_resource_get_desc_impl(res_raw, rdesc_buf);
   d3d12_resource_desc_t rd_back;
   memcpy(&rd_back, rdesc_buf, sizeof(rd_back));
   if (rd_back.width != 512u || rd_back.dimension != 1) {
@@ -829,8 +934,7 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   q->live_counter = &live;
   live += 1;
   uint8_t qdesc_buf[16];
-  win32_d3d12_command_queue_get_desc(
-      (uint64_t)(uintptr_t)q, (moonbit_bytes_t)qdesc_buf);
+  d3d12_command_queue_get_desc_impl((uint64_t)(uintptr_t)q, qdesc_buf);
   d3d12_command_queue_desc_t qd;
   memcpy(&qd, qdesc_buf, 16);
   if (qd.type != 2 || qd.priority != 100) {
@@ -854,8 +958,7 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   uint64_t cmd_raw = (uint64_t)(uintptr_t)cmd;
   uint8_t cmd_arr[8];
   memcpy(cmd_arr, &cmd_raw, 8);
-  win32_d3d12_command_queue_execute(
-      (uint64_t)(uintptr_t)q, (moonbit_bytes_t)cmd_arr, 1u);
+  d3d12_command_queue_execute_impl((uint64_t)(uintptr_t)q, cmd_arr, 1u);
   win32_d3d12_cmdlist_copy_buffer_region(cmd_raw, res_raw, 0u, res_raw, 16u, 64u);
   win32_d3d12_cmdlist_resource_barrier_transition(cmd_raw, res_raw, 0u, 0u, 8u, 0u);
   win32_d3d12_cmdlist_clear_rtv(cmd_raw, 0x1000ULL, 0.5f, 0.25f, 0.1f, 1.0f);
@@ -881,7 +984,7 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   live += 1;
   uint64_t heap_raw = (uint64_t)(uintptr_t)heap;
   uint8_t hdesc_buf[16];
-  win32_d3d12_descriptor_heap_get_desc(heap_raw, (moonbit_bytes_t)hdesc_buf);
+  d3d12_descriptor_heap_get_desc_impl(heap_raw, hdesc_buf);
   if (win32_d3d12_descriptor_heap_get_cpu_start(heap_raw) != 0x10203040ULL ||
       win32_d3d12_descriptor_heap_get_gpu_start(heap_raw) != 0xAABBCCDD00112233ULL) {
     mock12_release(heap);
@@ -945,8 +1048,8 @@ int32_t win32_d3d12_mock_lifecycle_self_test(void) {
   blob->blob_data[3] = 0x00u;
   live += 1;
   uint8_t blob_copy[4];
-  int32_t bsz = win32_d3d12_blob_copy_bytes(
-      (uint64_t)(uintptr_t)blob, (moonbit_bytes_t)blob_copy, 4);
+  int32_t bsz = d3d12_blob_copy_bytes_impl(
+      (uint64_t)(uintptr_t)blob, blob_copy, 4);
   if (bsz != 4 || blob_copy[0] != 0x44u || blob_copy[2] != 0x12u ||
       win32_d3d12_blob_get_size((uint64_t)(uintptr_t)blob) != 4ULL ||
       win32_d3d12_blob_get_pointer((uint64_t)(uintptr_t)blob) == 0ULL) {

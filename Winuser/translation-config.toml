@@ -171,9 +171,15 @@ GET_GUI_RESOURCES_FLAGS = true
 [nogil]
 # Blocking APIs: the Sys extern binds a generated trampoline that releases the
 # MoonBit GIL around the call (generated/Winuser/nogil.generated.c; TRANSLATOR.md).
+DispatchMessageW = true
 GetMessageW = true
+MessageBoxA = true
+MessageBoxW = true
 MsgWaitForMultipleObjects = true
 MsgWaitForMultipleObjectsEx = true
+SendMessageW = true
+TrackPopupMenu = true
+TrackPopupMenuEx = true
 WaitMessage = true
 
 [link]

@@ -126,3 +126,26 @@ test "D3d12 Wave 22 IIDs, struct codecs, availability, and mock COM ABI lifecycl
   // Mock C COM ABI test covers hidden-RetVal struct returns and 0 leaks.
   assert_eq(win32_d3d12_mock_lifecycle_self_test_ffi(), 1)
 }
+
+///|
+test "D3d12 hardening: short buffer arguments rejected without OOB access" {
+  let e_invalidarg = 0x80070057U.reinterpret_as_int()
+  let short4 = FixedArray::make(4, b'\x00')
+  let short4_b = Bytes::make(4, b'\x00')
+  assert_eq(win32_d3d12_device_get_adapter_luid_ffi(1UL, short4), e_invalidarg)
+  assert_eq(win32_d3d12_command_queue_get_desc_ffi(1UL, short4), e_invalidarg)
+  assert_eq(win32_d3d12_descriptor_heap_get_desc_ffi(1UL, short4), e_invalidarg)
+  assert_eq(win32_d3d12_resource_get_desc_ffi(1UL, short4), e_invalidarg)
+  assert_eq(
+    win32_d3d12_device_create_committed_resource_ffi(
+      1UL, short4_b, 0U, short4_b, 0U, 0UL, short4_b, short4,
+    ),
+    e_invalidarg,
+  )
+  assert_eq(win32_d3d12_blob_copy_bytes_ffi(1UL, short4, 64), e_invalidarg)
+  assert_eq(win32_d3d12_blob_copy_bytes_ffi(1UL, short4, -1), e_invalidarg)
+  // count * 8 > cmdlists_u64_buf.length() must safely no-op
+  win32_d3d12_command_queue_execute_ffi(1UL, short4_b, 4U)
+  win32_d3d12_memcpy_to_mapped_ffi(1UL, short4_b, 64)
+  win32_d3d12_memcpy_from_mapped_ffi(1UL, short4, 64)
+}

@@ -118,6 +118,12 @@ test "emit_nogil_c mirrors the extern ABI and preserves GetLastError" {
       None => abort("out of order / missing: " + needle)
     }
   }
+  assert_true(
+    c.contains("if (a0 == NULL || (size_t)Moonbit_array_length(a0) < 48u)"),
+  )
+  assert_true(c.contains("uint8_t tmp_0[48];"))
+  assert_true(c.contains("int32_t r = GetMessageW(tmp_0, a1, a2, a3);"))
+  assert_true(c.contains("memcpy(a0, tmp_0, 48u);"))
   assert_false(c.contains("SetEvent"))
   // Host builds compile an empty unit.
   assert_true(

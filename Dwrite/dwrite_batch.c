@@ -176,6 +176,9 @@ int32_t win32_dwrite_measure_one(
   if (factory_raw == 0 || format_raw == 0 || out_16b == NULL) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
+  if (Moonbit_array_length(out_16b) < 16) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   static const uint16_t empty_wstr[1] = {0};
   const uint16_t *wstr = empty_wstr;
   if (utf16_len > 0u) {
@@ -291,14 +294,51 @@ int32_t win32_dwrite_measure_batch(
   if (factory_raw == 0) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
-  if (req_buf == NULL || req_len < 4 || out_cap < 0) {
+  if (req_buf == NULL || req_len < 4 || out_cap < 0 ||
+      req_len > (int32_t)Moonbit_array_length(req_buf)) {
     return (int32_t)0x80070057u;
   }
+  if (out_cap > 0 &&
+      (out_buf == NULL || out_cap > (int32_t)Moonbit_array_length(out_buf))) {
+    return (int32_t)0x80070057u;
+  }
+  uint32_t count = dw_read_u32_le((const uint8_t *)req_buf);
+  if ((uint64_t)count * 16u > (uint64_t)out_cap ||
+      (count > 0u && out_buf == NULL)) {
+    return (int32_t)0x80070057u;
+  }
+  if (count == 0u) {
+    return 0;
+  }
+
+  size_t need = (size_t)count * 16u;
+  uint8_t stack_out[512];
+  uint8_t *heap_out = NULL;
+  uint8_t *tmp_out = stack_out;
+  if (need > sizeof(stack_out)) {
+    heap_out = (uint8_t *)calloc(1, need);
+    if (heap_out == NULL) {
+      return (int32_t)0x8007000Eu; /* E_OUTOFMEMORY */
+    }
+    tmp_out = heap_out;
+  } else {
+    memset(stack_out, 0, need);
+  }
+
+  moonbit_incref(req_buf);
   int32_t tok = win32_gil_release();
   int32_t hr = dw_measure_batch_internal(
       (void *)(uintptr_t)factory_raw, (const uint8_t *)req_buf, req_len,
-      (uint8_t *)out_buf, out_cap);
+      tmp_out, (int32_t)need);
   win32_gil_restore(tok);
+  moonbit_decref(req_buf);
+
+  if (hr >= 0) {
+    memcpy(out_buf, tmp_out, need);
+  }
+  if (heap_out != NULL) {
+    free(heap_out);
+  }
   return hr;
 }
 
@@ -521,14 +561,51 @@ int32_t win32_dwrite_measure_batch_parallel(
   if (factory_raw == 0) {
     return (int32_t)0x80004003u; /* E_POINTER */
   }
-  if (req_buf == NULL || req_len < 4 || out_cap < 0) {
+  if (req_buf == NULL || req_len < 4 || out_cap < 0 ||
+      req_len > (int32_t)Moonbit_array_length(req_buf)) {
     return (int32_t)0x80070057u;
   }
+  if (out_cap > 0 &&
+      (out_buf == NULL || out_cap > (int32_t)Moonbit_array_length(out_buf))) {
+    return (int32_t)0x80070057u;
+  }
+  uint32_t count = dw_read_u32_le((const uint8_t *)req_buf);
+  if ((uint64_t)count * 16u > (uint64_t)out_cap ||
+      (count > 0u && out_buf == NULL)) {
+    return (int32_t)0x80070057u;
+  }
+  if (count == 0u) {
+    return 0;
+  }
+
+  size_t need = (size_t)count * 16u;
+  uint8_t stack_out[512];
+  uint8_t *heap_out = NULL;
+  uint8_t *tmp_out = stack_out;
+  if (need > sizeof(stack_out)) {
+    heap_out = (uint8_t *)calloc(1, need);
+    if (heap_out == NULL) {
+      return (int32_t)0x8007000Eu; /* E_OUTOFMEMORY */
+    }
+    tmp_out = heap_out;
+  } else {
+    memset(stack_out, 0, need);
+  }
+
+  moonbit_incref(req_buf);
   int32_t tok = win32_gil_release();
   int32_t hr = dw_measure_batch_parallel_internal(
       (void *)(uintptr_t)factory_raw, (const uint8_t *)req_buf, req_len,
-      (uint8_t *)out_buf, out_cap, max_threads);
+      tmp_out, (int32_t)need, max_threads);
   win32_gil_restore(tok);
+  moonbit_decref(req_buf);
+
+  if (hr >= 0) {
+    memcpy(out_buf, tmp_out, need);
+  }
+  if (heap_out != NULL) {
+    free(heap_out);
+  }
   return hr;
 }
 
@@ -632,6 +709,14 @@ static void dw_init_mock_vtbls(void *fvtbl[20]) {
 int32_t win32_dwrite_batch_self_test(
     moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
     int32_t out_cap) {
+  if (req_buf == NULL || req_len < 4 || out_cap < 0 ||
+      req_len > (int32_t)Moonbit_array_length(req_buf)) {
+    return (int32_t)0x80070057u;
+  }
+  if (out_cap > 0 &&
+      (out_buf == NULL || out_cap > (int32_t)Moonbit_array_length(out_buf))) {
+    return (int32_t)0x80070057u;
+  }
   void *fvtbl[20];
   dw_init_mock_vtbls(fvtbl);
 
@@ -657,6 +742,37 @@ int32_t win32_dwrite_batch_self_test(
 int32_t win32_dwrite_batch_parallel_self_test(
     moonbit_bytes_t req_buf, int32_t req_len, moonbit_bytes_t out_buf,
     int32_t out_cap, int32_t max_threads, int32_t fail_on_len) {
+  if (req_buf == NULL || req_len < 4 || out_cap < 0 ||
+      req_len > (int32_t)Moonbit_array_length(req_buf)) {
+    return (int32_t)0x80070057u;
+  }
+  if (out_cap > 0 &&
+      (out_buf == NULL || out_cap > (int32_t)Moonbit_array_length(out_buf))) {
+    return (int32_t)0x80070057u;
+  }
+  uint32_t count = dw_read_u32_le((const uint8_t *)req_buf);
+  if ((uint64_t)count * 16u > (uint64_t)out_cap ||
+      (count > 0u && out_buf == NULL)) {
+    return (int32_t)0x80070057u;
+  }
+  if (count == 0u) {
+    return 0;
+  }
+
+  size_t need = (size_t)count * 16u;
+  uint8_t stack_out[512];
+  uint8_t *heap_out = NULL;
+  uint8_t *tmp_out = stack_out;
+  if (need > sizeof(stack_out)) {
+    heap_out = (uint8_t *)calloc(1, need);
+    if (heap_out == NULL) {
+      return (int32_t)0x8007000Eu;
+    }
+    tmp_out = heap_out;
+  } else {
+    memset(stack_out, 0, need);
+  }
+
   void *fvtbl[20];
   dw_init_mock_vtbls(fvtbl);
 
@@ -666,11 +782,20 @@ int32_t win32_dwrite_batch_parallel_self_test(
   fac.released = 0;
   fac.fail_on_len = fail_on_len;
 
+  moonbit_incref(req_buf);
   int32_t tok = win32_gil_release();
   int32_t hr = dw_measure_batch_parallel_internal(
-      &fac, (const uint8_t *)req_buf, req_len, (uint8_t *)out_buf, out_cap,
+      &fac, (const uint8_t *)req_buf, req_len, tmp_out, (int32_t)need,
       max_threads);
   win32_gil_restore(tok);
+  moonbit_decref(req_buf);
+
+  if (hr >= 0) {
+    memcpy(out_buf, tmp_out, need);
+  }
+  if (heap_out != NULL) {
+    free(heap_out);
+  }
 
   long created = dw_atomic_load(&fac.created);
   long released = dw_atomic_load(&fac.released);

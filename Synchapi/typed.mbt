@@ -99,6 +99,7 @@ pub fn wait_one(
   h : @Win32Runtime.OwnedHandle,
   timeout_ms : UInt32,
 ) -> WaitResult raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(h)
   decode_wait(wait_for_single_object(h.raw(), timeout_ms), 1)
 }
 
@@ -126,6 +127,9 @@ fn wait_many(
   }
   // HANDLE[n] as LE bytes; borrowed (pinned) across the GIL-released wait.
   let fa : FixedArray[Byte] = FixedArray::make(n * 8, b'\x00')
+  defer (for h in handles {
+    @Win32Runtime.keep_alive_handle(h)
+  })
   for i, h in handles {
     @Win32Runtime.write_u64_le(fa, i * 8, h.raw())
   }
@@ -235,6 +239,7 @@ pub fn Event::new(
 /// `SetEvent`.
 #cfg(platform="windows")
 pub fn Event::set(self : Event) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(self.handle)
   @Win32Runtime.check_win32_bool(set_event_sys(self.handle.raw()))
 }
 
@@ -249,6 +254,7 @@ pub fn Event::set(self : Event) -> Unit raise @Win32Runtime.Win32Failure {
 /// `ResetEvent`.
 #cfg(platform="windows")
 pub fn Event::reset(self : Event) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_handle(self.handle)
   @Win32Runtime.check_win32_bool(reset_event_sys(self.handle.raw()))
 }
 
@@ -470,5 +476,6 @@ pub fn wait_owned(
   h : @Win32Runtime.OwnedHandle,
   milliseconds : UInt32,
 ) -> UInt32 {
+  defer @Win32Runtime.keep_alive_handle(h)
   wait(h.raw(), milliseconds)
 }

@@ -27,8 +27,8 @@ Commands:
   check     — Run ONE `moon check --deny-warn --warn-list -29 --target native`
               (whole module when no Pkg given, or named Pkg ... in one process).
   check-abi — Run C extern ABI linter (`node scripts/check-c-extern-abi.mjs`).
-  test      — Run host unit tests (default: Win32Tools Win32Runtime Winsock2
-              WinRT Winhttp Win32Async).
+  test      — Run host unit tests across all default host-tested packages
+              (or named Pkg ...).
   build/run — moon build/run --target native (on Windows: use vcvars64 first).
   cross-build — Cross-compile a Windows PE32+ executable on macOS via zig cc.
   pack      — Stage consumer SDK tarball under _release/ via scripts/pack-sdk.sh.
@@ -39,7 +39,7 @@ USAGE
 }
 
 CHECK_FLAGS=(--deny-warn --warn-list -29)
-DEFAULT_TEST_PKGS=(Win32Tools Win32Runtime Winsock2 WinRT Winhttp Win32Async Winsqlite Dwmapi D2d1 Dwrite Winuser Shellapi Audioclient D3d12 Windows_Storage_Streams)
+DEFAULT_TEST_PKGS=(Win32Tools Win32Runtime Winsock2 WinRT Winhttp Win32Async Winsqlite Dwmapi D2d1 Dwrite Winuser Shellapi Audioclient D3d12 Windows_Storage_Streams Threadpoolapiset Synchapi Consoleapi WebView2 Icu Bcrypt Combaseapi Commdlg DirectComposition Dpapi Dxgi Fileapi Libloaderapi Ole Processthreadsapi Shobjidl_core Sysinfoapi Wincodec Wincred Windows_Storage Winnls Winreg)
 
 strip_pkg_prefix() {
   local p="$1"

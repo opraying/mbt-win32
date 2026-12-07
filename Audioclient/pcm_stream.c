@@ -1,14 +1,20 @@
 /*
- * Native float32 interleaved PCM output stream for WASAPI shared-mode render
- * (plus deterministic software/mock ring buffer mode for host/unit testing).
+ * Native float32 interleaved PCM output/input stream for WASAPI shared-mode
+ * render/capture (plus deterministic software/mock ring buffer mode for host
+ * unit testing).
  *
- * - On Windows (_WIN32): spawns a dedicated render thread that resolves
- *   ole32.dll (CoInitializeEx / CoUninitialize / CoCreateInstance) and
- *   avrt.dll (AvSetMmThreadCharacteristicsW / AvRevertMmThreadCharacteristics)
- *   lazily via LoadLibraryExW(..., LOAD_LIBRARY_SEARCH_SYSTEM32), initializes
- *   WASAPI IAudioClient in shared event-driven mode with AUTOCONVERTPCM +
- *   SRC_DEFAULT_QUALITY, and pumps interleaved float32 samples from an
- *   internal lock-protected ring buffer.
+ * Concurrency & real-time safety architecture:
+ * - Thin MoonBit GC handle (`pcm_stream_handle_t`) wraps a heap-allocated,
+ *   atomically refcounted `pcm_stream_inner_t` so in-flight control calls,
+ *   the WASAPI RT thread, and background GC disposal never UAF.
+ * - Lock-free SPSC atomic ring buffer (monotonic 64-bit `write_idx` / `read_idx`)
+ *   and atomic clock/state snapshots: the MMCSS "Pro Audio" RT audio thread
+ *   NEVER acquires any mutex or CRITICAL_SECTION.
+ * - Control-plane mutex (`ctrl_mu`) serializes `start`/`suspend`/`resume`/`close`
+ *   (always acquired AFTER `win32_gil_release()`); `pcm_send_ctrl_win` waits on
+ *   `{ctrl_done_ev, stop_ev}` so concurrent `close()` wakes waiters cleanly.
+ * - Perceus GC finalizer NEVER releases the GIL or waits on the audio thread:
+ *   real streams offload teardown to `win32_bg_dispose_submit()`.
  * - Zero new static .lib dependencies; strict C11 (/std:c11 MSVC, -std=c11 Clang).
  */
 #include <moonbit.h>
@@ -19,6 +25,9 @@
 
 extern int32_t win32_gil_release(void);
 extern void win32_gil_restore(int32_t token);
+typedef void (*win32_bg_dispose_fn)(void *ctx);
+extern void win32_bg_dispose_init(void);
+extern void win32_bg_dispose_submit(void *ctx, win32_bg_dispose_fn fn);
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -71,6 +80,84 @@ static int64_t pcm_load_live(void) {
 #endif
 }
 
+static int32_t pcm_atomic_inc_i32(volatile int32_t *p) {
+#ifdef _WIN32
+  return (int32_t)InterlockedIncrement((volatile LONG *)p);
+#else
+  return __atomic_add_fetch(p, 1, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static int32_t pcm_atomic_dec_i32(volatile int32_t *p) {
+#ifdef _WIN32
+  return (int32_t)InterlockedDecrement((volatile LONG *)p);
+#else
+  return __atomic_sub_fetch(p, 1, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static int32_t pcm_atomic_load_i32(volatile int32_t *p) {
+#ifdef _WIN32
+  return (int32_t)InterlockedCompareExchange((volatile LONG *)p, 0, 0);
+#else
+  return __atomic_load_n(p, __ATOMIC_ACQUIRE);
+#endif
+}
+
+static void pcm_atomic_store_i32(volatile int32_t *p, int32_t v) {
+#ifdef _WIN32
+  InterlockedExchange((volatile LONG *)p, (LONG)v);
+#else
+  __atomic_store_n(p, v, __ATOMIC_RELEASE);
+#endif
+}
+
+static int32_t pcm_atomic_xchg_i32(volatile int32_t *p, int32_t v) {
+#ifdef _WIN32
+  return (int32_t)InterlockedExchange((volatile LONG *)p, (LONG)v);
+#else
+  return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST);
+#endif
+}
+
+static uint32_t pcm_atomic_load_u32(volatile uint32_t *p) {
+#ifdef _WIN32
+  return (uint32_t)InterlockedCompareExchange((volatile LONG *)p, 0, 0);
+#else
+  return __atomic_load_n(p, __ATOMIC_ACQUIRE);
+#endif
+}
+
+#ifdef _WIN32
+static void pcm_atomic_store_u32(volatile uint32_t *p, uint32_t v) {
+  InterlockedExchange((volatile LONG *)p, (LONG)v);
+}
+#endif
+
+static uint64_t pcm_atomic_load_u64(volatile uint64_t *p) {
+#ifdef _WIN32
+  return (uint64_t)InterlockedCompareExchange64((volatile LONG64 *)p, 0, 0);
+#else
+  return __atomic_load_n(p, __ATOMIC_ACQUIRE);
+#endif
+}
+
+static void pcm_atomic_store_u64(volatile uint64_t *p, uint64_t v) {
+#ifdef _WIN32
+  InterlockedExchange64((volatile LONG64 *)p, (LONG64)v);
+#else
+  __atomic_store_n(p, v, __ATOMIC_RELEASE);
+#endif
+}
+
+static void pcm_atomic_add_u64(volatile uint64_t *p, uint64_t delta) {
+#ifdef _WIN32
+  InterlockedExchangeAdd64((volatile LONG64 *)p, (LONG64)delta);
+#else
+  __atomic_add_fetch(p, delta, __ATOMIC_RELAXED);
+#endif
+}
+
 typedef struct {
   uint64_t frames_written;
   uint64_t frames_played;
@@ -85,158 +172,206 @@ typedef struct {
 } pcm_clock_snapshot_t;
 
 typedef struct {
+  volatile int32_t refs;
   uint32_t sample_rate;
   uint32_t channels;
   uint32_t buffer_ms;
   uint32_t ring_frames;
-  uint32_t device_buffer_frames;
+  volatile uint32_t device_buffer_frames;
   int32_t is_mock;
   int32_t is_capture;
-  int32_t state;
-  int32_t closed;
-  int32_t counted_live;
+  volatile int32_t state;
+  volatile int32_t closed;
+  volatile int32_t counted_live;
 
+  /* Lock-free SPSC ring buffer: write_idx is producer-owned, read_idx is
+   * consumer-owned; flush_to lets clear_buffer request an RT-safe skip. */
   float *ring;
-  uint32_t read_pos;
-  uint32_t write_pos;
-  uint32_t queued_frames;
+  volatile uint64_t read_idx;
+  volatile uint64_t write_idx;
+  volatile uint64_t flush_to;
 
-  uint64_t frames_written;
-  uint64_t frames_played;
-  uint64_t clock_position;
-  uint64_t clock_frequency;
-  uint64_t qpc_position;
-  uint64_t underruns;
+  /* Atomic telemetry/clock counters (RT audio thread never locks). */
+  volatile uint64_t frames_written;
+  volatile uint64_t frames_played;
+  volatile uint64_t clock_position;
+  volatile uint64_t clock_frequency;
+  volatile uint64_t qpc_position;
+  volatile uint64_t underruns;
 
 #ifdef _WIN32
-  CRITICAL_SECTION mu;
+  /* Control-plane mutex: ONLY acquired by control calls & close (never RT thread). */
+  CRITICAL_SECTION ctrl_mu;
   HANDLE thread;
   HANDLE init_done_ev;
   HANDLE stop_ev;
   HANDLE ctrl_ev;
   HANDLE ctrl_done_ev;
   HANDLE buffer_ev;
-  int32_t init_hr;
-  int32_t pending_cmd;
-  int32_t ctrl_hr;
+  volatile int32_t init_hr;
+  volatile int32_t pending_cmd;
+  volatile int32_t ctrl_hr;
 #else
-  pthread_mutex_t mu;
+  pthread_mutex_t ctrl_mu;
 #endif
-} pcm_stream_t;
+} pcm_stream_inner_t;
 
-static void pcm_lock(pcm_stream_t *s) {
+typedef struct {
+  pcm_stream_inner_t *inner;
+} pcm_stream_handle_t;
+
+static void pcm_ctrl_lock(pcm_stream_inner_t *s) {
 #ifdef _WIN32
-  EnterCriticalSection(&s->mu);
+  EnterCriticalSection(&s->ctrl_mu);
 #else
-  pthread_mutex_lock(&s->mu);
+  pthread_mutex_lock(&s->ctrl_mu);
 #endif
 }
 
-static void pcm_unlock(pcm_stream_t *s) {
+static void pcm_ctrl_unlock(pcm_stream_inner_t *s) {
 #ifdef _WIN32
-  LeaveCriticalSection(&s->mu);
+  LeaveCriticalSection(&s->ctrl_mu);
 #else
-  pthread_mutex_unlock(&s->mu);
+  pthread_mutex_unlock(&s->ctrl_mu);
 #endif
 }
 
-static uint32_t ring_write_locked(
-    pcm_stream_t *s, const float *src, uint32_t frames) {
+static void pcm_inner_retain(pcm_stream_inner_t *s) {
+  if (s != NULL) {
+    pcm_atomic_inc_i32(&s->refs);
+  }
+}
+
+static void pcm_inner_release(pcm_stream_inner_t *s) {
+  if (s == NULL) {
+    return;
+  }
+  if (pcm_atomic_dec_i32(&s->refs) == 0) {
+#ifdef _WIN32
+    if (s->thread != NULL) {
+      CloseHandle(s->thread);
+      s->thread = NULL;
+    }
+    if (s->init_done_ev != NULL) CloseHandle(s->init_done_ev);
+    if (s->stop_ev != NULL) CloseHandle(s->stop_ev);
+    if (s->ctrl_ev != NULL) CloseHandle(s->ctrl_ev);
+    if (s->ctrl_done_ev != NULL) CloseHandle(s->ctrl_done_ev);
+    if (s->buffer_ev != NULL) CloseHandle(s->buffer_ev);
+    DeleteCriticalSection(&s->ctrl_mu);
+#else
+    pthread_mutex_destroy(&s->ctrl_mu);
+#endif
+    free(s->ring);
+    free(s);
+  }
+}
+
+static pcm_stream_inner_t *pcm_handle_inner(void *obj) {
+  if (obj == NULL) return NULL;
+  return ((pcm_stream_handle_t *)obj)->inner;
+}
+
+static uint32_t ring_queued_frames(pcm_stream_inner_t *s) {
+  uint64_t w = pcm_atomic_load_u64(&s->write_idx);
+  uint64_t r = pcm_atomic_load_u64(&s->read_idx);
+  uint64_t ft = pcm_atomic_load_u64(&s->flush_to);
+  if (ft > r) {
+    r = ft;
+  }
+  if (w <= r) {
+    return 0u;
+  }
+  uint64_t diff = w - r;
+  return diff > s->ring_frames ? s->ring_frames : (uint32_t)diff;
+}
+
+/* Lock-free SPSC producer write (output push on MoonBit thread). */
+static uint32_t ring_write_spsc(
+    pcm_stream_inner_t *s, const float *src, uint32_t frames) {
   if (frames == 0u || s->ring == NULL) {
     return 0u;
   }
-  uint32_t free_frames = s->ring_frames - s->queued_frames;
+  uint64_t w = pcm_atomic_load_u64(&s->write_idx);
+  uint64_t r = pcm_atomic_load_u64(&s->read_idx);
+  uint64_t used = (w >= r) ? (w - r) : (uint64_t)s->ring_frames;
+  if (used >= s->ring_frames) {
+    return 0u;
+  }
+  uint32_t free_frames = s->ring_frames - (uint32_t)used;
   uint32_t take = frames < free_frames ? frames : free_frames;
   if (take == 0u) {
     return 0u;
   }
   uint32_t ch = s->channels;
-  uint32_t first = s->ring_frames - s->write_pos;
+  uint32_t write_pos = (uint32_t)(w % (uint64_t)s->ring_frames);
+  uint32_t first = s->ring_frames - write_pos;
   if (take <= first) {
     memcpy(
-        s->ring + (size_t)s->write_pos * ch, src,
+        s->ring + (size_t)write_pos * ch, src,
         (size_t)take * ch * sizeof(float));
-    s->write_pos = (s->write_pos + take) % s->ring_frames;
   } else {
     memcpy(
-        s->ring + (size_t)s->write_pos * ch, src,
+        s->ring + (size_t)write_pos * ch, src,
         (size_t)first * ch * sizeof(float));
     uint32_t rem = take - first;
     memcpy(
         s->ring, src + (size_t)first * ch, (size_t)rem * ch * sizeof(float));
-    s->write_pos = rem;
   }
-  s->queued_frames += take;
-  s->frames_written += take;
+  pcm_atomic_store_u64(&s->write_idx, w + (uint64_t)take);
+  pcm_atomic_add_u64(&s->frames_written, (uint64_t)take);
   return take;
 }
 
-static uint32_t ring_read_locked(
-    pcm_stream_t *s, float *dst, uint32_t max_frames) {
-  if (max_frames == 0u || s->ring == NULL || s->queued_frames == 0u) {
+/* Lock-free SPSC consumer read (RT WASAPI render thread or capture pull). */
+static uint32_t ring_read_spsc(
+    pcm_stream_inner_t *s, float *dst, uint32_t max_frames) {
+  if (max_frames == 0u || s->ring == NULL) {
     return 0u;
   }
-  uint32_t take = max_frames < s->queued_frames ? max_frames : s->queued_frames;
+  uint64_t r = pcm_atomic_load_u64(&s->read_idx);
+  uint64_t ft = pcm_atomic_load_u64(&s->flush_to);
+  if (ft > r) {
+    r = ft;
+    pcm_atomic_store_u64(&s->read_idx, r);
+  }
+  uint64_t w = pcm_atomic_load_u64(&s->write_idx);
+  if (w <= r) {
+    return 0u;
+  }
+  uint64_t avail64 = w - r;
+  uint32_t avail = avail64 > s->ring_frames ? s->ring_frames : (uint32_t)avail64;
+  uint32_t take = max_frames < avail ? max_frames : avail;
   uint32_t ch = s->channels;
-  uint32_t first = s->ring_frames - s->read_pos;
+  uint32_t read_pos = (uint32_t)(r % (uint64_t)s->ring_frames);
+  uint32_t first = s->ring_frames - read_pos;
   if (take <= first) {
     memcpy(
-        dst, s->ring + (size_t)s->read_pos * ch,
+        dst, s->ring + (size_t)read_pos * ch,
         (size_t)take * ch * sizeof(float));
-    s->read_pos = (s->read_pos + take) % s->ring_frames;
   } else {
     memcpy(
-        dst, s->ring + (size_t)s->read_pos * ch,
+        dst, s->ring + (size_t)read_pos * ch,
         (size_t)first * ch * sizeof(float));
     uint32_t rem = take - first;
     memcpy(
         dst + (size_t)first * ch, s->ring, (size_t)rem * ch * sizeof(float));
-    s->read_pos = rem;
   }
-  s->queued_frames -= take;
+  pcm_atomic_store_u64(&s->read_idx, r + (uint64_t)take);
   return take;
 }
 
-static uint32_t ring_write_capture_locked(
-    pcm_stream_t *s, const float *src, uint32_t frames) {
+/* Lock-free SPSC producer write for capture (drops excess frames on overflow
+ * without mutating consumer read_idx, preserving SPSC race-freedom). */
+static uint32_t ring_write_capture_spsc(
+    pcm_stream_inner_t *s, const float *src, uint32_t frames) {
   if (frames == 0u || s->ring == NULL) {
     return 0u;
   }
-  uint32_t ch = s->channels;
-  if (frames >= s->ring_frames) {
-    uint32_t skip = frames - s->ring_frames;
-    s->underruns += (uint64_t)(s->queued_frames + skip);
-    memcpy(s->ring, src + (size_t)skip * ch,
-           (size_t)s->ring_frames * ch * sizeof(float));
-    s->read_pos = 0u;
-    s->write_pos = 0u;
-    s->queued_frames = s->ring_frames;
-    s->frames_written += frames;
-    return frames;
+  uint32_t wrote = ring_write_spsc(s, src, frames);
+  if (wrote < frames) {
+    pcm_atomic_add_u64(&s->underruns, (uint64_t)(frames - wrote));
   }
-  uint32_t free_frames = s->ring_frames - s->queued_frames;
-  if (frames > free_frames) {
-    uint32_t drop = frames - free_frames;
-    s->read_pos = (s->read_pos + drop) % s->ring_frames;
-    s->queued_frames -= drop;
-    s->underruns += (uint64_t)drop;
-  }
-  uint32_t first = s->ring_frames - s->write_pos;
-  if (frames <= first) {
-    memcpy(s->ring + (size_t)s->write_pos * ch, src,
-           (size_t)frames * ch * sizeof(float));
-    s->write_pos = (s->write_pos + frames) % s->ring_frames;
-  } else {
-    memcpy(s->ring + (size_t)s->write_pos * ch, src,
-           (size_t)first * ch * sizeof(float));
-    uint32_t rem = frames - first;
-    memcpy(s->ring, src + (size_t)first * ch,
-           (size_t)rem * ch * sizeof(float));
-    s->write_pos = rem;
-  }
-  s->queued_frames += frames;
-  s->frames_written += frames;
-  return frames;
+  return wrote;
 }
 
 #ifdef _WIN32
@@ -393,7 +528,7 @@ static uint32_t default_channel_mask(uint32_t ch) {
 }
 
 static int32_t wasapi_pump_period(
-    pcm_stream_t *s, void *client, void *render, void *clock_obj,
+    pcm_stream_inner_t *s, void *client, void *render, void *clock_obj,
     uint32_t dev_frames) {
   void **ac_vt = *(void ***)client;
   void **rc_vt = *(void ***)render;
@@ -409,13 +544,11 @@ static int32_t wasapi_pump_period(
     if (hr < 0) {
       return hr;
     }
-    uint32_t read_frames = 0;
+    uint32_t read_frames = ring_read_spsc(s, (float *)(void *)dst, avail);
     uint32_t flags = 0;
-    pcm_lock(s);
-    read_frames = ring_read_locked(s, (float *)(void *)dst, avail);
     if (read_frames == 0u) {
       flags = 2u; /* AUDCLNT_BUFFERFLAGS_SILENT */
-      s->underruns += 1u;
+      pcm_atomic_add_u64(&s->underruns, 1u);
     } else {
       if (read_frames < avail) {
         size_t rem_bytes = (size_t)(avail - read_frames) * s->channels * sizeof(float);
@@ -423,9 +556,8 @@ static int32_t wasapi_pump_period(
             dst + (size_t)read_frames * s->channels * sizeof(float), 0,
             rem_bytes);
       }
-      s->frames_played += read_frames;
+      pcm_atomic_add_u64(&s->frames_played, (uint64_t)read_frames);
     }
-    pcm_unlock(s);
     hr = ((arc_release_buffer_fn)rc_vt[4])(render, avail, flags);
     if (hr < 0) {
       return hr;
@@ -436,29 +568,29 @@ static int32_t wasapi_pump_period(
     uint64_t pos = 0;
     uint64_t qpc = 0;
     if (((aclk_get_pos_fn)clk_vt[4])(clock_obj, &pos, &qpc) >= 0) {
-      pcm_lock(s);
-      s->clock_position = pos;
-      s->qpc_position = qpc;
-      pcm_unlock(s);
+      pcm_atomic_store_u64(&s->clock_position, pos);
+      pcm_atomic_store_u64(&s->qpc_position, qpc);
     }
   }
   return 0;
 }
 
 static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
-  pcm_stream_t *s = (pcm_stream_t *)param;
+  pcm_stream_inner_t *s = (pcm_stream_inner_t *)param;
   pcm_ensure_win_apis();
   if (g_pcm_win.co_init_ex == NULL || g_pcm_win.co_create == NULL) {
-    s->init_hr = (int32_t)0x80004005u; /* E_FAIL */
+    pcm_atomic_store_i32(&s->init_hr, (int32_t)0x80004005u); /* E_FAIL */
     SetEvent(s->init_done_ev);
+    pcm_inner_release(s);
     return 1u;
   }
 
   HRESULT co_hr = g_pcm_win.co_init_ex(NULL, 0x0u /* COINIT_MULTITHREADED */);
   int should_co_uninit = (co_hr == S_OK || co_hr == S_FALSE);
   if (FAILED(co_hr) && co_hr != (HRESULT)0x80010106L /* RPC_E_CHANGED_MODE */) {
-    s->init_hr = (int32_t)co_hr;
+    pcm_atomic_store_i32(&s->init_hr, (int32_t)co_hr);
     SetEvent(s->init_done_ev);
+    pcm_inner_release(s);
     return 1u;
   }
 
@@ -560,17 +692,15 @@ static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
     }
   }
 
-  pcm_lock(s);
-  s->device_buffer_frames = dev_frames;
-  s->clock_frequency = clk_freq;
-  pcm_unlock(s);
+  pcm_atomic_store_u32(&s->device_buffer_frames, dev_frames);
+  pcm_atomic_store_u64(&s->clock_frequency, clk_freq);
 
   if (g_pcm_win.avrt_set != NULL) {
     DWORD task_idx = 0;
     avrt_handle = g_pcm_win.avrt_set(L"Pro Audio", &task_idx);
   }
 
-  s->init_hr = 0;
+  pcm_atomic_store_i32(&s->init_hr, 0);
   SetEvent(s->init_done_ev);
 
   HANDLE wait_handles[3] = {s->stop_ev, s->ctrl_ev, s->buffer_ev};
@@ -580,11 +710,8 @@ static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
       break;
     }
     if (w == WAIT_OBJECT_0 + 1u) {
-      pcm_lock(s);
-      int32_t cmd = s->pending_cmd;
-      s->pending_cmd = PCM_CMD_NONE;
-      int32_t cur_state = s->state;
-      pcm_unlock(s);
+      int32_t cmd = pcm_atomic_xchg_i32(&s->pending_cmd, PCM_CMD_NONE);
+      int32_t cur_state = pcm_atomic_load_i32(&s->state);
 
       int32_t cmd_hr = 0;
       if (cmd == PCM_CMD_START || cmd == PCM_CMD_RESUME) {
@@ -594,9 +721,7 @@ static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
           if (cmd_hr >= 0) {
             cmd_hr = ((ac_start_stop_fn)ac_vt[10])(client);
             if (cmd_hr >= 0) {
-              pcm_lock(s);
-              s->state = PCM_STATE_RUNNING;
-              pcm_unlock(s);
+              pcm_atomic_store_i32(&s->state, PCM_STATE_RUNNING);
             }
           }
         }
@@ -604,27 +729,21 @@ static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
         if (cur_state == PCM_STATE_RUNNING) {
           cmd_hr = ((ac_start_stop_fn)ac_vt[11])(client);
           if (cmd_hr >= 0) {
-            pcm_lock(s);
-            s->state = PCM_STATE_SUSPENDED;
-            pcm_unlock(s);
+            pcm_atomic_store_i32(&s->state, PCM_STATE_SUSPENDED);
           }
         }
       }
-      s->ctrl_hr = cmd_hr;
+      pcm_atomic_store_i32(&s->ctrl_hr, cmd_hr);
       SetEvent(s->ctrl_done_ev);
       continue;
     }
 
-    pcm_lock(s);
-    int32_t running = (s->state == PCM_STATE_RUNNING);
-    pcm_unlock(s);
+    int32_t running = (pcm_atomic_load_i32(&s->state) == PCM_STATE_RUNNING);
     if (running) {
       int32_t phr = wasapi_pump_period(s, client, render, clock_obj, dev_frames);
       if (phr == (int32_t)0x88890004u /* AUDCLNT_E_DEVICE_INVALIDATED */ ||
           phr == (int32_t)0x88890010u /* AUDCLNT_E_SERVICE_NOT_RUNNING */) {
-        pcm_lock(s);
-        s->state = PCM_STATE_SUSPENDED;
-        pcm_unlock(s);
+        pcm_atomic_store_i32(&s->state, PCM_STATE_SUSPENDED);
       } else if (phr < 0) {
         Sleep(5u);
       }
@@ -633,7 +752,7 @@ static DWORD WINAPI pcm_render_thread_proc(LPVOID param) {
   goto cleanup;
 
 init_fail:
-  s->init_hr = hr < 0 ? hr : (int32_t)0x80004005u;
+  pcm_atomic_store_i32(&s->init_hr, hr < 0 ? hr : (int32_t)0x80004005u);
   SetEvent(s->init_done_ev);
 
 cleanup:
@@ -652,30 +771,41 @@ cleanup:
   if (should_co_uninit && g_pcm_win.co_uninit != NULL) {
     g_pcm_win.co_uninit();
   }
+  pcm_inner_release(s);
   return 0u;
 }
 
-static int32_t pcm_send_ctrl_win(pcm_stream_t *s, int32_t cmd) {
-  pcm_lock(s);
-  if (s->closed) {
-    pcm_unlock(s);
-    return (int32_t)0x88890001u; /* AUDCLNT_E_NOT_INITIALIZED */
+static int32_t pcm_send_ctrl_win(pcm_stream_inner_t *s, int32_t cmd) {
+  if (s == NULL) {
+    return (int32_t)0x80004003u;
   }
-  s->pending_cmd = cmd;
-  pcm_unlock(s);
-
-  ResetEvent(s->ctrl_done_ev);
-  SetEvent(s->ctrl_ev);
+  pcm_inner_retain(s);
   int32_t tok = win32_gil_release();
-  DWORD w = WaitForSingleObject(s->ctrl_done_ev, 5000u);
-  win32_gil_restore(tok);
-  if (w != WAIT_OBJECT_0) {
-    return (int32_t)0x800705B4u; /* ERROR_TIMEOUT as HRESULT */
+  pcm_ctrl_lock(s);
+  int32_t hr;
+  if (pcm_atomic_load_i32(&s->closed) || s->thread == NULL) {
+    hr = (int32_t)0x88890001u; /* AUDCLNT_E_NOT_INITIALIZED */
+  } else {
+    pcm_atomic_store_i32(&s->pending_cmd, cmd);
+    ResetEvent(s->ctrl_done_ev);
+    SetEvent(s->ctrl_ev);
+    HANDLE wait_ev[2] = {s->ctrl_done_ev, s->stop_ev};
+    DWORD w = WaitForMultipleObjects(2u, wait_ev, FALSE, 5000u);
+    if (w == WAIT_OBJECT_0) {
+      hr = pcm_atomic_load_i32(&s->ctrl_hr);
+    } else if (w == WAIT_OBJECT_0 + 1u) {
+      hr = (int32_t)0x88890001u; /* woken by concurrent close */
+    } else {
+      hr = (int32_t)0x800705B4u; /* ERROR_TIMEOUT as HRESULT */
+    }
   }
-  return s->ctrl_hr;
+  pcm_ctrl_unlock(s);
+  win32_gil_restore(tok);
+  pcm_inner_release(s);
+  return hr;
 }
 
-static int32_t wasapi_capture_drain(pcm_stream_t *s, void *capture) {
+static int32_t wasapi_capture_drain(pcm_stream_inner_t *s, void *capture) {
   void **cc_vt = *(void ***)capture;
   for (;;) {
     uint32_t pkt_frames = 0;
@@ -700,7 +830,6 @@ static int32_t wasapi_capture_drain(pcm_stream_t *s, void *capture) {
       break;
     }
     if (num_frames > 0u) {
-      pcm_lock(s);
       if ((flags & 2u) != 0u || src_bytes == NULL) {
         float zeros[256];
         memset(zeros, 0, sizeof(zeros));
@@ -708,14 +837,13 @@ static int32_t wasapi_capture_drain(pcm_stream_t *s, void *capture) {
         uint32_t rem = num_frames;
         while (rem > 0u) {
           uint32_t c = rem < max_chunk ? rem : max_chunk;
-          ring_write_capture_locked(s, zeros, c);
+          (void)ring_write_capture_spsc(s, zeros, c);
           rem -= c;
         }
       } else {
-        ring_write_capture_locked(s, (const float *)(const void *)src_bytes,
-                                  num_frames);
+        (void)ring_write_capture_spsc(
+            s, (const float *)(const void *)src_bytes, num_frames);
       }
-      pcm_unlock(s);
     }
     hr = ((acc_release_buffer_fn)cc_vt[4])(capture, num_frames);
     if (hr < 0) {
@@ -726,18 +854,20 @@ static int32_t wasapi_capture_drain(pcm_stream_t *s, void *capture) {
 }
 
 static DWORD WINAPI pcm_capture_thread_proc(LPVOID param) {
-  pcm_stream_t *s = (pcm_stream_t *)param;
+  pcm_stream_inner_t *s = (pcm_stream_inner_t *)param;
   pcm_ensure_win_apis();
   if (g_pcm_win.co_init_ex == NULL || g_pcm_win.co_create == NULL) {
-    s->init_hr = (int32_t)0x80004005u;
+    pcm_atomic_store_i32(&s->init_hr, (int32_t)0x80004005u);
     SetEvent(s->init_done_ev);
+    pcm_inner_release(s);
     return 1u;
   }
   HRESULT co_hr = g_pcm_win.co_init_ex(NULL, 0x0u);
   int should_co_uninit = (co_hr == S_OK || co_hr == S_FALSE);
   if (FAILED(co_hr) && co_hr != (HRESULT)0x80010106L) {
-    s->init_hr = (int32_t)co_hr;
+    pcm_atomic_store_i32(&s->init_hr, (int32_t)co_hr);
     SetEvent(s->init_done_ev);
+    pcm_inner_release(s);
     return 1u;
   }
 
@@ -812,15 +942,13 @@ static DWORD WINAPI pcm_capture_thread_proc(LPVOID param) {
     goto cap_init_fail;
   }
 
-  pcm_lock(s);
-  s->device_buffer_frames = dev_frames;
-  pcm_unlock(s);
+  pcm_atomic_store_u32(&s->device_buffer_frames, dev_frames);
 
   if (g_pcm_win.avrt_set != NULL) {
     DWORD task_idx = 0;
     avrt_handle = g_pcm_win.avrt_set(L"Pro Audio", &task_idx);
   }
-  s->init_hr = 0;
+  pcm_atomic_store_i32(&s->init_hr, 0);
   SetEvent(s->init_done_ev);
 
   HANDLE wait_handles[3] = {s->stop_ev, s->ctrl_ev, s->buffer_ev};
@@ -830,45 +958,34 @@ static DWORD WINAPI pcm_capture_thread_proc(LPVOID param) {
       break;
     }
     if (w == WAIT_OBJECT_0 + 1u) {
-      pcm_lock(s);
-      int32_t cmd = s->pending_cmd;
-      s->pending_cmd = PCM_CMD_NONE;
-      int32_t cur_state = s->state;
-      pcm_unlock(s);
+      int32_t cmd = pcm_atomic_xchg_i32(&s->pending_cmd, PCM_CMD_NONE);
+      int32_t cur_state = pcm_atomic_load_i32(&s->state);
       int32_t cmd_hr = 0;
       if (cmd == PCM_CMD_START || cmd == PCM_CMD_RESUME) {
         if (cur_state != PCM_STATE_RUNNING) {
           cmd_hr = ((ac_start_stop_fn)ac_vt[10])(client);
           if (cmd_hr >= 0) {
-            pcm_lock(s);
-            s->state = PCM_STATE_RUNNING;
-            pcm_unlock(s);
+            pcm_atomic_store_i32(&s->state, PCM_STATE_RUNNING);
           }
         }
       } else if (cmd == PCM_CMD_SUSPEND) {
         if (cur_state == PCM_STATE_RUNNING) {
           cmd_hr = ((ac_start_stop_fn)ac_vt[11])(client);
           if (cmd_hr >= 0) {
-            pcm_lock(s);
-            s->state = PCM_STATE_SUSPENDED;
-            pcm_unlock(s);
+            pcm_atomic_store_i32(&s->state, PCM_STATE_SUSPENDED);
           }
         }
       }
-      s->ctrl_hr = cmd_hr;
+      pcm_atomic_store_i32(&s->ctrl_hr, cmd_hr);
       SetEvent(s->ctrl_done_ev);
       continue;
     }
-    pcm_lock(s);
-    int32_t running = (s->state == PCM_STATE_RUNNING);
-    pcm_unlock(s);
+    int32_t running = (pcm_atomic_load_i32(&s->state) == PCM_STATE_RUNNING);
     if (running) {
       int32_t chr = wasapi_capture_drain(s, capture);
       if (chr == (int32_t)0x88890004u /* AUDCLNT_E_DEVICE_INVALIDATED */ ||
           chr == (int32_t)0x88890010u /* AUDCLNT_E_SERVICE_NOT_RUNNING */) {
-        pcm_lock(s);
-        s->state = PCM_STATE_SUSPENDED;
-        pcm_unlock(s);
+        pcm_atomic_store_i32(&s->state, PCM_STATE_SUSPENDED);
       } else if (chr < 0) {
         Sleep(5u);
       }
@@ -877,7 +994,7 @@ static DWORD WINAPI pcm_capture_thread_proc(LPVOID param) {
   goto cap_cleanup;
 
 cap_init_fail:
-  s->init_hr = hr < 0 ? hr : (int32_t)0x80004005u;
+  pcm_atomic_store_i32(&s->init_hr, hr < 0 ? hr : (int32_t)0x80004005u);
   SetEvent(s->init_done_ev);
 
 cap_cleanup:
@@ -895,86 +1012,95 @@ cap_cleanup:
   if (should_co_uninit && g_pcm_win.co_uninit != NULL) {
     g_pcm_win.co_uninit();
   }
+  pcm_inner_release(s);
   return 0u;
 }
 
 #endif
 
-static void pcm_stream_close_internal(pcm_stream_t *s) {
+#ifdef _WIN32
+static void pcm_join_and_cleanup_unlocked(pcm_stream_inner_t *s) {
+  if (s->stop_ev != NULL) {
+    SetEvent(s->stop_ev);
+  }
+  pcm_ctrl_lock(s);
+  HANDLE th = s->thread;
+  s->thread = NULL;
+  pcm_ctrl_unlock(s);
+  if (th != NULL) {
+    WaitForSingleObject(th, INFINITE);
+    CloseHandle(th);
+  }
+}
+
+static void pcm_bg_dispose_cb(void *ctx) {
+  pcm_stream_inner_t *s = (pcm_stream_inner_t *)ctx;
+  if (s == NULL) return;
+  pcm_join_and_cleanup_unlocked(s);
+  pcm_inner_release(s);
+}
+#endif
+
+static void pcm_stream_close_explicit(pcm_stream_inner_t *s) {
   if (s == NULL) {
     return;
   }
-  pcm_lock(s);
-  if (s->closed) {
-    pcm_unlock(s);
+  pcm_inner_retain(s);
+  if (pcm_atomic_xchg_i32(&s->closed, 1) != 0) {
+    pcm_inner_release(s);
     return;
   }
-  s->closed = 1;
-  s->state = PCM_STATE_CLOSED;
-  pcm_unlock(s);
-
-#ifdef _WIN32
-  if (s->thread != NULL) {
-    if (s->stop_ev != NULL) {
-      SetEvent(s->stop_ev);
-    }
-    int32_t tok = win32_gil_release();
-    WaitForSingleObject(s->thread, INFINITE);
-    win32_gil_restore(tok);
-    CloseHandle(s->thread);
-    s->thread = NULL;
-  }
-  if (s->init_done_ev != NULL) {
-    CloseHandle(s->init_done_ev);
-    s->init_done_ev = NULL;
-  }
-  if (s->stop_ev != NULL) {
-    CloseHandle(s->stop_ev);
-    s->stop_ev = NULL;
-  }
-  if (s->ctrl_ev != NULL) {
-    CloseHandle(s->ctrl_ev);
-    s->ctrl_ev = NULL;
-  }
-  if (s->ctrl_done_ev != NULL) {
-    CloseHandle(s->ctrl_done_ev);
-    s->ctrl_done_ev = NULL;
-  }
-  if (s->buffer_ev != NULL) {
-    CloseHandle(s->buffer_ev);
-    s->buffer_ev = NULL;
-  }
-#endif
-
-  if (s->ring != NULL) {
-    free(s->ring);
-    s->ring = NULL;
-  }
-  if (s->counted_live) {
-    s->counted_live = 0;
+  pcm_atomic_store_i32(&s->state, PCM_STATE_CLOSED);
+  if (pcm_atomic_xchg_i32(&s->counted_live, 0) != 0) {
     pcm_dec_live();
   }
+#ifdef _WIN32
+  if (s->stop_ev != NULL) {
+    SetEvent(s->stop_ev);
+  }
+  if (!s->is_mock) {
+    int32_t tok = win32_gil_release();
+    pcm_join_and_cleanup_unlocked(s);
+    win32_gil_restore(tok);
+  }
+#endif
+  pcm_inner_release(s);
 }
 
 static void pcm_stream_finalize(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
-  pcm_stream_close_internal(s);
+  pcm_stream_handle_t *h = (pcm_stream_handle_t *)obj;
+  if (h == NULL) return;
+  pcm_stream_inner_t *s = h->inner;
+  h->inner = NULL;
+  if (s == NULL) return;
+  if (pcm_atomic_xchg_i32(&s->counted_live, 0) != 0) {
+    pcm_dec_live();
+  }
+  if (pcm_atomic_xchg_i32(&s->closed, 1) == 0) {
+    pcm_atomic_store_i32(&s->state, PCM_STATE_CLOSED);
 #ifdef _WIN32
-  DeleteCriticalSection(&s->mu);
-#else
-  pthread_mutex_destroy(&s->mu);
+    if (s->stop_ev != NULL) {
+      SetEvent(s->stop_ev);
+    }
+    if (!s->is_mock) {
+      /* Offload blocking thread join to background dispose worker (no GIL release). */
+      win32_bg_dispose_submit(s, pcm_bg_dispose_cb);
+      return;
+    }
 #endif
+  }
+  pcm_inner_release(s);
 }
 
-static pcm_stream_t *pcm_alloc_stream(
+static pcm_stream_inner_t *pcm_alloc_inner(
     uint32_t sample_rate, uint32_t channels, uint32_t buffer_ms,
     uint32_t ring_frames, int32_t is_mock) {
-  pcm_stream_t *s = (pcm_stream_t *)moonbit_make_external_object(
-      pcm_stream_finalize, sizeof(pcm_stream_t));
+  pcm_stream_inner_t *s =
+      (pcm_stream_inner_t *)calloc(1, sizeof(pcm_stream_inner_t));
   if (s == NULL) {
     return NULL;
   }
-  memset(s, 0, sizeof(*s));
+  s->refs = 1;
   s->sample_rate = sample_rate;
   s->channels = channels;
   s->buffer_ms = buffer_ms;
@@ -983,32 +1109,49 @@ static pcm_stream_t *pcm_alloc_stream(
   s->state = PCM_STATE_CREATED;
   s->clock_frequency = (uint64_t)sample_rate;
 #ifdef _WIN32
-  InitializeCriticalSection(&s->mu);
+  InitializeCriticalSection(&s->ctrl_mu);
 #else
-  pthread_mutex_init(&s->mu, NULL);
+  pthread_mutex_init(&s->ctrl_mu, NULL);
 #endif
   s->ring = (float *)calloc((size_t)ring_frames * channels, sizeof(float));
   if (s->ring == NULL) {
-    s->closed = 1;
-    s->state = PCM_STATE_CLOSED;
-    moonbit_decref(s);
+    pcm_inner_release(s);
     return NULL;
   }
+  return s;
+}
+
+static void *pcm_wrap_inner(pcm_stream_inner_t *s) {
+  pcm_stream_handle_t *h = (pcm_stream_handle_t *)moonbit_make_external_object(
+      pcm_stream_finalize, sizeof(pcm_stream_handle_t));
+  if (h == NULL) {
+    pcm_inner_release(s);
+    return NULL;
+  }
+  h->inner = s;
   s->counted_live = 1;
   pcm_inc_live();
-  return s;
+  return h;
+}
+
+static void pcm_write_hr(moonbit_bytes_t out_hr_4b, int32_t hr) {
+  if (out_hr_4b != NULL && Moonbit_array_length(out_hr_4b) >= 4) {
+    memcpy(out_hr_4b, &hr, sizeof(hr));
+  }
 }
 
 void *win32_pcm_open_mock(
     uint32_t sample_rate, uint32_t channels, uint32_t ring_frames) {
-  if (sample_rate == 0u || channels == 0u || channels > 8u || ring_frames == 0u) {
+  if (sample_rate == 0u || channels == 0u || channels > 8u ||
+      ring_frames == 0u || ring_frames > 1048576u) {
     return NULL;
   }
-  pcm_stream_t *s = pcm_alloc_stream(sample_rate, channels, 40u, ring_frames, 1);
-  if (s != NULL) {
-    s->device_buffer_frames = ring_frames;
+  pcm_stream_inner_t *s = pcm_alloc_inner(sample_rate, channels, 40u, ring_frames, 1);
+  if (s == NULL) {
+    return NULL;
   }
-  return s;
+  s->device_buffer_frames = ring_frames;
+  return pcm_wrap_inner(s);
 }
 
 void *win32_pcm_open(
@@ -1018,12 +1161,11 @@ void *win32_pcm_open(
   if (sample_rate < 8000u || sample_rate > 384000u || channels == 0u ||
       channels > 8u) {
     hr = (int32_t)0x80070057u; /* E_INVALIDARG */
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
 #ifdef _WIN32
+  win32_bg_dispose_init();
   uint32_t eff_buf_ms = buffer_ms < 10u ? 10u : buffer_ms;
   uint32_t eff_ring = ring_frames;
   if (eff_ring == 0u) {
@@ -1037,13 +1179,11 @@ void *win32_pcm_open(
   } else if (eff_ring > 1048576u) {
     eff_ring = 1048576u;
   }
-  pcm_stream_t *s = pcm_alloc_stream(
+  pcm_stream_inner_t *s = pcm_alloc_inner(
       sample_rate, channels, eff_buf_ms, eff_ring, 0);
   if (s == NULL) {
     hr = (int32_t)0x8007000Eu; /* E_OUTOFMEMORY */
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
   s->init_done_ev = CreateEventW(NULL, TRUE, FALSE, NULL);
@@ -1054,69 +1194,74 @@ void *win32_pcm_open(
   if (s->init_done_ev == NULL || s->stop_ev == NULL || s->ctrl_ev == NULL ||
       s->ctrl_done_ev == NULL || s->buffer_ev == NULL) {
     hr = (int32_t)0x8007000Eu;
-    moonbit_decref(s);
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_inner_release(s);
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
+  pcm_inner_retain(s); /* thread ref */
   s->thread = CreateThread(NULL, 0, pcm_render_thread_proc, s, 0, NULL);
   if (s->thread == NULL) {
     hr = (int32_t)0x8007000Eu;
-    moonbit_decref(s);
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_inner_release(s); /* undo thread ref */
+    pcm_inner_release(s); /* owner ref */
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
   int32_t tok = win32_gil_release();
   WaitForSingleObject(s->init_done_ev, INFINITE);
-  win32_gil_restore(tok);
-  hr = s->init_hr;
-  if (out_hr_4b != NULL) {
-    memcpy(out_hr_4b, &hr, sizeof(hr));
-  }
+  hr = pcm_atomic_load_i32(&s->init_hr);
   if (hr < 0) {
-    moonbit_decref(s);
+    pcm_atomic_store_i32(&s->closed, 1);
+    pcm_join_and_cleanup_unlocked(s);
+  }
+  win32_gil_restore(tok);
+  pcm_write_hr(out_hr_4b, hr);
+  if (hr < 0) {
+    pcm_inner_release(s);
     return NULL;
   }
-  return s;
+  return pcm_wrap_inner(s);
 #else
   (void)buffer_ms;
   (void)ring_frames;
   hr = (int32_t)0x80004001u; /* E_NOTIMPL */
-  if (out_hr_4b != NULL) {
-    memcpy(out_hr_4b, &hr, sizeof(hr));
-  }
+  pcm_write_hr(out_hr_4b, hr);
   return NULL;
 #endif
 }
 
 int32_t win32_pcm_push_f32(
     void *obj, const float *samples, int32_t frame_offset, int32_t frame_count) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL || samples == NULL || frame_offset < 0 || frame_count < 0) {
+    return -1;
+  }
+  size_t total_floats = (size_t)Moonbit_array_length(samples);
+  size_t max_frames = s->channels > 0u ? (total_floats / (size_t)s->channels) : 0u;
+  if ((size_t)frame_offset > max_frames ||
+      (size_t)frame_count > max_frames - (size_t)frame_offset) {
     return -1;
   }
   if (frame_count == 0) {
     return 0;
   }
-  pcm_lock(s);
-  if (s->closed) {
-    pcm_unlock(s);
+  if (pcm_atomic_load_i32(&s->closed)) {
     return -2;
   }
-  uint32_t wrote = ring_write_locked(
+  uint32_t wrote = ring_write_spsc(
       s, samples + (size_t)frame_offset * s->channels, (uint32_t)frame_count);
-  pcm_unlock(s);
   return (int32_t)wrote;
 }
 
 int32_t win32_pcm_push_f32_bytes(
     void *obj, moonbit_bytes_t buf, int32_t byte_len) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL || buf == NULL || byte_len < 0) {
     return -1;
+  }
+  int32_t buf_len = (int32_t)Moonbit_array_length(buf);
+  if (byte_len > buf_len) {
+    byte_len = buf_len;
   }
   uint32_t frame_bytes = s->channels * (uint32_t)sizeof(float);
   if (frame_bytes == 0u) {
@@ -1126,9 +1271,7 @@ int32_t win32_pcm_push_f32_bytes(
   if (frames == 0u) {
     return 0;
   }
-  pcm_lock(s);
-  if (s->closed) {
-    pcm_unlock(s);
+  if (pcm_atomic_load_i32(&s->closed)) {
     return -2;
   }
   /* Copy via small stack chunk so unaligned MoonBit Bytes is always safe. */
@@ -1137,38 +1280,35 @@ int32_t win32_pcm_push_f32_bytes(
   uint32_t total_wrote = 0u;
   const uint8_t *p = (const uint8_t *)buf;
   while (total_wrote < frames) {
-    uint32_t free_frames = s->ring_frames - s->queued_frames;
-    if (free_frames == 0u) {
-      break;
-    }
     uint32_t want = frames - total_wrote;
     if (want > max_chunk_frames) {
       want = max_chunk_frames;
     }
-    if (want > free_frames) {
-      want = free_frames;
-    }
     memcpy(chunk, p + (size_t)total_wrote * frame_bytes, (size_t)want * frame_bytes);
-    total_wrote += ring_write_locked(s, chunk, want);
+    uint32_t wrote = ring_write_spsc(s, chunk, want);
+    total_wrote += wrote;
+    if (wrote < want) {
+      break;
+    }
   }
-  pcm_unlock(s);
   return (int32_t)total_wrote;
 }
 
 int32_t win32_pcm_start(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return (int32_t)0x80004003u;
   }
   if (s->is_mock) {
-    pcm_lock(s);
-    if (s->closed) {
-      pcm_unlock(s);
-      return (int32_t)0x88890001u;
+    pcm_ctrl_lock(s);
+    int32_t hr = 0;
+    if (pcm_atomic_load_i32(&s->closed)) {
+      hr = (int32_t)0x88890001u;
+    } else {
+      pcm_atomic_store_i32(&s->state, PCM_STATE_RUNNING);
     }
-    s->state = PCM_STATE_RUNNING;
-    pcm_unlock(s);
-    return 0;
+    pcm_ctrl_unlock(s);
+    return hr;
   }
 #ifdef _WIN32
   return pcm_send_ctrl_win(s, PCM_CMD_START);
@@ -1178,19 +1318,20 @@ int32_t win32_pcm_start(void *obj) {
 }
 
 int32_t win32_pcm_suspend(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return (int32_t)0x80004003u;
   }
   if (s->is_mock) {
-    pcm_lock(s);
-    if (s->closed) {
-      pcm_unlock(s);
-      return (int32_t)0x88890001u;
+    pcm_ctrl_lock(s);
+    int32_t hr = 0;
+    if (pcm_atomic_load_i32(&s->closed)) {
+      hr = (int32_t)0x88890001u;
+    } else {
+      pcm_atomic_store_i32(&s->state, PCM_STATE_SUSPENDED);
     }
-    s->state = PCM_STATE_SUSPENDED;
-    pcm_unlock(s);
-    return 0;
+    pcm_ctrl_unlock(s);
+    return hr;
   }
 #ifdef _WIN32
   return pcm_send_ctrl_win(s, PCM_CMD_SUSPEND);
@@ -1200,19 +1341,20 @@ int32_t win32_pcm_suspend(void *obj) {
 }
 
 int32_t win32_pcm_resume(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return (int32_t)0x80004003u;
   }
   if (s->is_mock) {
-    pcm_lock(s);
-    if (s->closed) {
-      pcm_unlock(s);
-      return (int32_t)0x88890001u;
+    pcm_ctrl_lock(s);
+    int32_t hr = 0;
+    if (pcm_atomic_load_i32(&s->closed)) {
+      hr = (int32_t)0x88890001u;
+    } else {
+      pcm_atomic_store_i32(&s->state, PCM_STATE_RUNNING);
     }
-    s->state = PCM_STATE_RUNNING;
-    pcm_unlock(s);
-    return 0;
+    pcm_ctrl_unlock(s);
+    return hr;
   }
 #ifdef _WIN32
   return pcm_send_ctrl_win(s, PCM_CMD_RESUME);
@@ -1222,92 +1364,97 @@ int32_t win32_pcm_resume(void *obj) {
 }
 
 void win32_pcm_close(void *obj) {
-  pcm_stream_close_internal((pcm_stream_t *)obj);
+  pcm_stream_close_explicit(pcm_handle_inner(obj));
 }
 
 int32_t win32_pcm_state(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return PCM_STATE_CLOSED;
   }
-  pcm_lock(s);
-  int32_t st = s->state;
-  pcm_unlock(s);
-  return st;
+  return pcm_atomic_load_i32(&s->state);
 }
 
 void win32_pcm_clear_buffer(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return;
   }
-  pcm_lock(s);
-  s->read_pos = 0u;
-  s->write_pos = 0u;
-  s->queued_frames = 0u;
-  pcm_unlock(s);
+  uint64_t w = pcm_atomic_load_u64(&s->write_idx);
+  pcm_atomic_store_u64(&s->flush_to, w);
+  if (s->is_mock || s->is_capture ||
+      pcm_atomic_load_i32(&s->state) != PCM_STATE_RUNNING) {
+    pcm_atomic_store_u64(&s->read_idx, w);
+  }
 }
 
 int32_t win32_pcm_query_clock(
     void *obj, moonbit_bytes_t out_64b) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL || out_64b == NULL) {
     return (int32_t)0x80004003u;
   }
+  if ((size_t)Moonbit_array_length(out_64b) < sizeof(pcm_clock_snapshot_t)) {
+    return (int32_t)0x80070057u; /* E_INVALIDARG */
+  }
   pcm_clock_snapshot_t snap;
-  pcm_lock(s);
-  snap.frames_written = s->frames_written;
-  snap.frames_played = s->frames_played;
-  snap.clock_position = s->clock_position;
-  snap.clock_frequency = s->clock_frequency;
-  snap.qpc_position = s->qpc_position;
-  snap.queued_frames = s->queued_frames;
-  snap.buffer_frames = s->device_buffer_frames;
+  snap.frames_written = pcm_atomic_load_u64(&s->frames_written);
+  snap.frames_played = pcm_atomic_load_u64(&s->frames_played);
+  snap.clock_position = pcm_atomic_load_u64(&s->clock_position);
+  snap.clock_frequency = pcm_atomic_load_u64(&s->clock_frequency);
+  snap.qpc_position = pcm_atomic_load_u64(&s->qpc_position);
+  snap.queued_frames = ring_queued_frames(s);
+  snap.buffer_frames = pcm_atomic_load_u32(&s->device_buffer_frames);
   snap.sample_rate = s->sample_rate;
   snap.channels = s->channels;
-  snap.underruns = s->underruns;
-  pcm_unlock(s);
+  snap.underruns = pcm_atomic_load_u64(&s->underruns);
   memcpy(out_64b, &snap, sizeof(snap));
   return 0;
 }
 
 int32_t win32_pcm_drain_mock_bytes(
     void *obj, int32_t max_frames, moonbit_bytes_t out_buf) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL || !s->is_mock || max_frames < 0) {
     return -1;
   }
   if (max_frames == 0 || out_buf == NULL) {
     return 0;
   }
-  pcm_lock(s);
-  if (s->closed || s->state != PCM_STATE_RUNNING) {
-    pcm_unlock(s);
+  if (pcm_atomic_load_i32(&s->closed) ||
+      pcm_atomic_load_i32(&s->state) != PCM_STATE_RUNNING) {
     return 0;
   }
   uint32_t frame_bytes = s->channels * (uint32_t)sizeof(float);
+  if (frame_bytes == 0u) {
+    return -1;
+  }
+  uint32_t cap_frames = (uint32_t)Moonbit_array_length(out_buf) / frame_bytes;
+  uint32_t limit = (uint32_t)max_frames < cap_frames ? (uint32_t)max_frames : cap_frames;
+  if (limit == 0u) {
+    return 0;
+  }
   float stack[256];
   uint32_t max_chunk = 256u / s->channels;
   uint32_t total = 0u;
   uint8_t *dst = (uint8_t *)out_buf;
-  while (total < (uint32_t)max_frames && s->queued_frames > 0u) {
-    uint32_t want = (uint32_t)max_frames - total;
+  while (total < limit) {
+    uint32_t want = limit - total;
     if (want > max_chunk) {
       want = max_chunk;
     }
-    uint32_t got = ring_read_locked(s, stack, want);
+    uint32_t got = ring_read_spsc(s, stack, want);
     if (got == 0u) {
       break;
     }
     memcpy(dst + (size_t)total * frame_bytes, stack, (size_t)got * frame_bytes);
     total += got;
   }
-  s->frames_played += total;
-  s->clock_position += total;
+  pcm_atomic_add_u64(&s->frames_played, (uint64_t)total);
+  pcm_atomic_add_u64(&s->clock_position, (uint64_t)total);
   if (total == 0u) {
-    s->underruns += 1u;
+    pcm_atomic_add_u64(&s->underruns, 1u);
   }
-  pcm_unlock(s);
   return (int32_t)total;
 }
 
@@ -1324,7 +1471,7 @@ void *win32_pcm_assume_stream(void *obj) {
 }
 
 uint32_t win32_pcm_ring_frames(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return 0u;
   }
@@ -1337,15 +1484,17 @@ uint32_t win32_pcm_ring_frames(void *obj) {
 
 void *win32_pcm_input_open_mock(
     uint32_t sample_rate, uint32_t channels, uint32_t ring_frames) {
-  if (sample_rate == 0u || channels == 0u || channels > 8u || ring_frames == 0u) {
+  if (sample_rate == 0u || channels == 0u || channels > 8u ||
+      ring_frames == 0u || ring_frames > 1048576u) {
     return NULL;
   }
-  pcm_stream_t *s = pcm_alloc_stream(sample_rate, channels, 40u, ring_frames, 1);
-  if (s != NULL) {
-    s->is_capture = 1;
-    s->device_buffer_frames = ring_frames;
+  pcm_stream_inner_t *s = pcm_alloc_inner(sample_rate, channels, 40u, ring_frames, 1);
+  if (s == NULL) {
+    return NULL;
   }
-  return s;
+  s->is_capture = 1;
+  s->device_buffer_frames = ring_frames;
+  return pcm_wrap_inner(s);
 }
 
 void *win32_pcm_input_open(
@@ -1355,12 +1504,11 @@ void *win32_pcm_input_open(
   if (sample_rate < 8000u || sample_rate > 384000u || channels == 0u ||
       channels > 8u) {
     hr = (int32_t)0x80070057u;
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
 #ifdef _WIN32
+  win32_bg_dispose_init();
   uint32_t eff_buf_ms = buffer_ms < 10u ? 10u : buffer_ms;
   uint32_t eff_ring = ring_frames;
   if (eff_ring == 0u) {
@@ -1374,13 +1522,11 @@ void *win32_pcm_input_open(
   } else if (eff_ring > 1048576u) {
     eff_ring = 1048576u;
   }
-  pcm_stream_t *s =
-      pcm_alloc_stream(sample_rate, channels, eff_buf_ms, eff_ring, 0);
+  pcm_stream_inner_t *s =
+      pcm_alloc_inner(sample_rate, channels, eff_buf_ms, eff_ring, 0);
   if (s == NULL) {
     hr = (int32_t)0x8007000Eu;
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
   s->is_capture = 1;
@@ -1392,95 +1538,96 @@ void *win32_pcm_input_open(
   if (s->init_done_ev == NULL || s->stop_ev == NULL || s->ctrl_ev == NULL ||
       s->ctrl_done_ev == NULL || s->buffer_ev == NULL) {
     hr = (int32_t)0x8007000Eu;
-    moonbit_decref(s);
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_inner_release(s);
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
+  pcm_inner_retain(s); /* thread ref */
   s->thread = CreateThread(NULL, 0, pcm_capture_thread_proc, s, 0, NULL);
   if (s->thread == NULL) {
     hr = (int32_t)0x8007000Eu;
-    moonbit_decref(s);
-    if (out_hr_4b != NULL) {
-      memcpy(out_hr_4b, &hr, sizeof(hr));
-    }
+    pcm_inner_release(s); /* undo thread ref */
+    pcm_inner_release(s); /* owner ref */
+    pcm_write_hr(out_hr_4b, hr);
     return NULL;
   }
   int32_t tok = win32_gil_release();
   WaitForSingleObject(s->init_done_ev, INFINITE);
-  win32_gil_restore(tok);
-  hr = s->init_hr;
-  if (out_hr_4b != NULL) {
-    memcpy(out_hr_4b, &hr, sizeof(hr));
-  }
+  hr = pcm_atomic_load_i32(&s->init_hr);
   if (hr < 0) {
-    moonbit_decref(s);
+    pcm_atomic_store_i32(&s->closed, 1);
+    pcm_join_and_cleanup_unlocked(s);
+  }
+  win32_gil_restore(tok);
+  pcm_write_hr(out_hr_4b, hr);
+  if (hr < 0) {
+    pcm_inner_release(s);
     return NULL;
   }
-  return s;
+  return pcm_wrap_inner(s);
 #else
   (void)buffer_ms;
   (void)ring_frames;
   hr = (int32_t)0x80004001u;
-  if (out_hr_4b != NULL) {
-    memcpy(out_hr_4b, &hr, sizeof(hr));
-  }
+  pcm_write_hr(out_hr_4b, hr);
   return NULL;
 #endif
 }
 
 int32_t win32_pcm_input_inject_mock_f32(
     void *obj, const float *samples, int32_t frame_offset, int32_t frame_count) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL || samples == NULL || frame_offset < 0 || frame_count < 0) {
+    return -1;
+  }
+  size_t total_floats = (size_t)Moonbit_array_length(samples);
+  size_t max_frames = s->channels > 0u ? (total_floats / (size_t)s->channels) : 0u;
+  if ((size_t)frame_offset > max_frames ||
+      (size_t)frame_count > max_frames - (size_t)frame_offset) {
     return -1;
   }
   if (frame_count == 0) {
     return 0;
   }
-  pcm_lock(s);
-  if (s->closed) {
-    pcm_unlock(s);
+  if (pcm_atomic_load_i32(&s->closed)) {
     return -2;
   }
-  uint32_t wrote = ring_write_capture_locked(
+  uint32_t wrote = ring_write_capture_spsc(
       s, samples + (size_t)frame_offset * s->channels, (uint32_t)frame_count);
-  pcm_unlock(s);
   return (int32_t)wrote;
 }
 
 int32_t win32_pcm_input_pull_f32(
     void *obj, float *out_samples, int32_t frame_offset, int32_t frame_count) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL || out_samples == NULL || frame_offset < 0 || frame_count < 0) {
+    return -1;
+  }
+  size_t total_floats = (size_t)Moonbit_array_length(out_samples);
+  size_t max_frames = s->channels > 0u ? (total_floats / (size_t)s->channels) : 0u;
+  if ((size_t)frame_offset > max_frames ||
+      (size_t)frame_count > max_frames - (size_t)frame_offset) {
     return -1;
   }
   if (frame_count == 0) {
     return 0;
   }
-  pcm_lock(s);
-  if (s->closed) {
-    pcm_unlock(s);
+  if (pcm_atomic_load_i32(&s->closed)) {
     return -2;
   }
-  uint32_t got = ring_read_locked(
+  uint32_t got = ring_read_spsc(
       s, out_samples + (size_t)frame_offset * s->channels,
       (uint32_t)frame_count);
-  s->frames_played += got;
-  pcm_unlock(s);
+  pcm_atomic_add_u64(&s->frames_played, (uint64_t)got);
   return (int32_t)got;
 }
 
 uint32_t win32_pcm_input_available_frames(void *obj) {
-  pcm_stream_t *s = (pcm_stream_t *)obj;
+  pcm_stream_inner_t *s = pcm_handle_inner(obj);
   if (s == NULL) {
     return 0u;
   }
-  pcm_lock(s);
-  uint32_t q = s->queued_frames;
-  pcm_unlock(s);
-  return q;
+  return ring_queued_frames(s);
 }
 
 /* ============================================================================
@@ -1682,7 +1829,8 @@ typedef int32_t(WIN32_COM_CALL *mf_buf_unlock_fn)(void *);
 
 float *win32_pcm_decode_audio_bytes(
     moonbit_bytes_t data, int32_t offset, int32_t len, int32_t *out_meta) {
-  if (out_meta != NULL) {
+  int meta_ok = (out_meta != NULL && Moonbit_array_length(out_meta) >= 4);
+  if (meta_ok) {
     out_meta[0] = (int32_t)0x80070057u; /* E_INVALIDARG */
     out_meta[1] = 0;
     out_meta[2] = 0;
@@ -1702,7 +1850,7 @@ float *win32_pcm_decode_audio_bytes(
   int wav_rc = win32_try_decode_wav(
       ptr, (size_t)len, &wav_samples, &rate, &ch, &frames);
   if (wav_rc == 1) {
-    if (out_meta != NULL) {
+    if (meta_ok) {
       out_meta[0] = 0;
       out_meta[1] = rate;
       out_meta[2] = ch;
@@ -1718,7 +1866,7 @@ float *win32_pcm_decode_audio_bytes(
   pcm_ensure_win_apis();
   InitOnceExecuteOnce(&g_mf_once, mf_init_cb, NULL, NULL);
   if (!g_mf_apis.ready || g_pcm_win.co_init_ex == NULL) {
-    if (out_meta != NULL) {
+    if (meta_ok) {
       out_meta[0] = (int32_t)0x80004001u; /* E_NOTIMPL */
     }
     return moonbit_make_float_array_raw(0);
@@ -1726,7 +1874,7 @@ float *win32_pcm_decode_audio_bytes(
 
   void *istream = g_mf_apis.sh_create_mem_stream(ptr, (UINT)len);
   if (istream == NULL) {
-    if (out_meta != NULL) {
+    if (meta_ok) {
       out_meta[0] = (int32_t)0x8007000Eu;
     }
     return moonbit_make_float_array_raw(0);
@@ -1904,7 +2052,7 @@ mf_done:
 
   if (hr < 0 || pcm == NULL || pcm_len == 0u || pcm_len > (size_t)INT32_MAX) {
     free(pcm);
-    if (out_meta != NULL) {
+    if (meta_ok) {
       out_meta[0] = hr < 0 ? hr : (int32_t)0x80004005u;
     }
     return moonbit_make_float_array_raw(0);
@@ -1912,7 +2060,7 @@ mf_done:
   float *out = moonbit_make_float_array_raw((int32_t)pcm_len);
   memcpy(out, pcm, pcm_len * sizeof(float));
   free(pcm);
-  if (out_meta != NULL) {
+  if (meta_ok) {
     out_meta[0] = 0;
     out_meta[1] = (int32_t)dec_rate;
     out_meta[2] = (int32_t)dec_ch;
@@ -1920,7 +2068,7 @@ mf_done:
   }
   return out;
 #else
-  if (out_meta != NULL) {
+  if (meta_ok) {
     out_meta[0] = (int32_t)0x80004001u; /* E_NOTIMPL off Windows for non-WAV */
   }
   return moonbit_make_float_array_raw(0);

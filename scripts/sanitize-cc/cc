@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# MOON_CC wrapper: host clang with sanitizers (WIN32_SANITIZE=address|thread).
+set -euo pipefail
+
+san="${WIN32_SANITIZE:-address}"
+cc="${WIN32_HOST_CC:-}"
+if [[ -z "$cc" ]]; then
+  if [[ -x /usr/bin/clang ]]; then
+    cc=/usr/bin/clang
+  else
+    cc="$(command -v clang || command -v cc)"
+  fi
+fi
+
+case "$san" in
+  address|asan)
+    exec "$cc" -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g "$@"
+    ;;
+  thread|tsan)
+    exec "$cc" -fsanitize=thread -fno-omit-frame-pointer -g "$@"
+    ;;
+  *)
+    echo "sanitize-cc/cc: unknown WIN32_SANITIZE=${san} (expected address|thread)" >&2
+    exit 2
+    ;;
+esac
