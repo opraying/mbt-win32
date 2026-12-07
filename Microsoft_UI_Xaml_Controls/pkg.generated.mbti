@@ -50,6 +50,22 @@ pub const GRID_CLASS : String = "Microsoft.UI.Xaml.Controls.Grid"
 
 pub const GRID_SIG : String = "rc(Microsoft.UI.Xaml.Controls.Grid;{c4496219-9014-58a1-b4ad-c5044913a5bb})"
 
+pub const MENU_FLYOUT_CLASS : String = "Microsoft.UI.Xaml.Controls.MenuFlyout"
+
+pub const MENU_FLYOUT_ITEM_BASE_CLASS : String = "Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase"
+
+pub const MENU_FLYOUT_ITEM_BASE_SIG : String = "rc(Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase;{4bee2715-44a1-5f94-86e8-02ddbe3dc6b9})"
+
+pub const MENU_FLYOUT_ITEM_CLASS : String = "Microsoft.UI.Xaml.Controls.MenuFlyoutItem"
+
+pub const MENU_FLYOUT_ITEM_SIG : String = "rc(Microsoft.UI.Xaml.Controls.MenuFlyoutItem;{4252df5a-44f9-5ee8-b1cc-53de9aaa4095})"
+
+pub const MENU_FLYOUT_SEPARATOR_CLASS : String = "Microsoft.UI.Xaml.Controls.MenuFlyoutSeparator"
+
+pub const MENU_FLYOUT_SEPARATOR_SIG : String = "rc(Microsoft.UI.Xaml.Controls.MenuFlyoutSeparator;{3eaf5fd5-935e-5ed7-8d05-f6bafa936d25})"
+
+pub const MENU_FLYOUT_SIG : String = "rc(Microsoft.UI.Xaml.Controls.MenuFlyout;{f4c77c6c-1fa5-5d85-8559-5d02b7d4e5e7})"
+
 pub const ORIENTATION_HORIZONTAL : Int32 = 1
 
 pub const ORIENTATION_VERTICAL : Int32 = 0
@@ -157,6 +173,18 @@ pub fn control_statics() -> IControlStatics raise @Win32Runtime.Win32Failure
 pub fn grid_default_iid() -> @Win32Runtime.Guid
 
 pub fn grid_statics() -> IGridStatics raise @Win32Runtime.Win32Failure
+
+pub fn menu_flyout_default_iid() -> @Win32Runtime.Guid
+
+pub fn menu_flyout_item_base_default_iid() -> @Win32Runtime.Guid
+
+pub fn menu_flyout_item_default_iid() -> @Win32Runtime.Guid
+
+pub fn menu_flyout_item_statics() -> IMenuFlyoutItemStatics raise @Win32Runtime.Win32Failure
+
+pub fn menu_flyout_separator_default_iid() -> @Win32Runtime.Guid
+
+pub fn menu_flyout_statics() -> IMenuFlyoutStatics raise @Win32Runtime.Win32Failure
 
 pub fn panel_default_iid() -> @Win32Runtime.Guid
 
@@ -694,6 +722,146 @@ pub fn IGridStatics::tap(Self, (Self) -> Unit) -> Self
 pub impl @Win32Runtime.AsComPtr for IGridStatics
 pub impl @Win32Runtime.ComInterface for IGridStatics
 pub impl @Win32Runtime.IsComInterface for IGridStatics
+
+pub struct IMenuFlyout(@Win32Runtime.ComPtr)
+pub fn IMenuFlyout::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMenuFlyout::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMenuFlyout::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyout::cast_as(Self) -> T?
+#deprecated
+pub fn IMenuFlyout::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMenuFlyout::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMenuFlyout::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyout::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyout::iid() -> @Win32Runtime.Guid
+pub fn IMenuFlyout::items(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyout::menu_flyout_presenter_style(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyout::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyout::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyout::release(Self) -> Unit
+pub fn IMenuFlyout::set_menu_flyout_presenter_style(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyout::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMenuFlyout
+pub impl @Win32Runtime.ComInterface for IMenuFlyout
+pub impl @Win32Runtime.IsComInterface for IMenuFlyout
+
+pub struct IMenuFlyoutItem(@Win32Runtime.ComPtr)
+pub fn IMenuFlyoutItem::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMenuFlyoutItem::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMenuFlyoutItem::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutItem::cast_as(Self) -> T?
+#deprecated
+pub fn IMenuFlyoutItem::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMenuFlyoutItem::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMenuFlyoutItem::command(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::command_parameter(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutItem::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutItem::icon(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::iid() -> @Win32Runtime.Guid
+pub fn IMenuFlyoutItem::keyboard_accelerator_text_override(Self) -> String raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutItem::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::release(Self) -> Unit
+pub fn IMenuFlyoutItem::set_command(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::set_command_parameter(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::set_icon(Self, @Win32Runtime.ComPtr) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::set_keyboard_accelerator_text_override(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::set_text(Self, String) -> Unit raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::tap(Self, (Self) -> Unit) -> Self
+pub fn IMenuFlyoutItem::template_settings(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItem::text(Self) -> String raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMenuFlyoutItem
+pub impl @Win32Runtime.ComInterface for IMenuFlyoutItem
+pub impl @Win32Runtime.IsComInterface for IMenuFlyoutItem
+
+pub struct IMenuFlyoutItemBase(@Win32Runtime.ComPtr)
+pub fn IMenuFlyoutItemBase::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMenuFlyoutItemBase::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMenuFlyoutItemBase::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutItemBase::cast_as(Self) -> T?
+#deprecated
+pub fn IMenuFlyoutItemBase::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMenuFlyoutItemBase::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMenuFlyoutItemBase::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutItemBase::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutItemBase::iid() -> @Win32Runtime.Guid
+pub fn IMenuFlyoutItemBase::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutItemBase::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItemBase::release(Self) -> Unit
+pub fn IMenuFlyoutItemBase::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMenuFlyoutItemBase
+pub impl @Win32Runtime.ComInterface for IMenuFlyoutItemBase
+pub impl @Win32Runtime.IsComInterface for IMenuFlyoutItemBase
+
+pub struct IMenuFlyoutItemStatics(@Win32Runtime.ComPtr)
+pub fn IMenuFlyoutItemStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMenuFlyoutItemStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMenuFlyoutItemStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutItemStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IMenuFlyoutItemStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMenuFlyoutItemStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMenuFlyoutItemStatics::command_parameter_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItemStatics::command_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItemStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutItemStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutItemStatics::icon_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItemStatics::iid() -> @Win32Runtime.Guid
+pub fn IMenuFlyoutItemStatics::keyboard_accelerator_text_override_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItemStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutItemStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutItemStatics::release(Self) -> Unit
+pub fn IMenuFlyoutItemStatics::tap(Self, (Self) -> Unit) -> Self
+pub fn IMenuFlyoutItemStatics::text_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub impl @Win32Runtime.AsComPtr for IMenuFlyoutItemStatics
+pub impl @Win32Runtime.ComInterface for IMenuFlyoutItemStatics
+pub impl @Win32Runtime.IsComInterface for IMenuFlyoutItemStatics
+
+pub struct IMenuFlyoutSeparator(@Win32Runtime.ComPtr)
+pub fn IMenuFlyoutSeparator::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMenuFlyoutSeparator::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMenuFlyoutSeparator::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutSeparator::cast_as(Self) -> T?
+#deprecated
+pub fn IMenuFlyoutSeparator::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMenuFlyoutSeparator::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMenuFlyoutSeparator::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutSeparator::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutSeparator::iid() -> @Win32Runtime.Guid
+pub fn IMenuFlyoutSeparator::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutSeparator::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutSeparator::release(Self) -> Unit
+pub fn IMenuFlyoutSeparator::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMenuFlyoutSeparator
+pub impl @Win32Runtime.ComInterface for IMenuFlyoutSeparator
+pub impl @Win32Runtime.IsComInterface for IMenuFlyoutSeparator
+
+pub struct IMenuFlyoutStatics(@Win32Runtime.ComPtr)
+pub fn IMenuFlyoutStatics::as_com(Self) -> @Win32Runtime.ComPtr
+pub fn IMenuFlyoutStatics::as_com_ptr(Self) -> @Win32Runtime.ComPtr
+pub fn[T : @Win32Runtime.AsComPtr] IMenuFlyoutStatics::cast(T) -> Self?
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutStatics::cast_as(Self) -> T?
+#deprecated
+pub fn IMenuFlyoutStatics::com_from_ptr(@Win32Runtime.ComPtr) -> Self
+#deprecated
+pub fn IMenuFlyoutStatics::com_iid(Unit) -> @Win32Runtime.Guid
+pub fn IMenuFlyoutStatics::from_com(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutStatics::from_com_ptr(@Win32Runtime.ComPtr) -> Self
+pub fn IMenuFlyoutStatics::iid() -> @Win32Runtime.Guid
+pub fn IMenuFlyoutStatics::menu_flyout_presenter_style_property(Self) -> @Win32Runtime.ComPtr? raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutStatics::query(@Win32Runtime.ComPtr) -> Self raise @Win32Runtime.Win32Failure
+pub fn[T : @Win32Runtime.IsComInterface] IMenuFlyoutStatics::query_as(Self) -> T raise @Win32Runtime.Win32Failure
+pub fn IMenuFlyoutStatics::release(Self) -> Unit
+pub fn IMenuFlyoutStatics::tap(Self, (Self) -> Unit) -> Self
+pub impl @Win32Runtime.AsComPtr for IMenuFlyoutStatics
+pub impl @Win32Runtime.ComInterface for IMenuFlyoutStatics
+pub impl @Win32Runtime.IsComInterface for IMenuFlyoutStatics
 
 pub struct IPanel(@Win32Runtime.ComPtr)
 pub fn IPanel::as_com(Self) -> @Win32Runtime.ComPtr

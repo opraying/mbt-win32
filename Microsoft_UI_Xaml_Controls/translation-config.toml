@@ -44,5 +44,11 @@ types = [
   "IScrollViewer",
   "XamlControlsResources",
   "IXamlControlsResources",
+  "MenuFlyout",
+  "IMenuFlyout",
+  "MenuFlyoutItem",
+  "IMenuFlyoutItem",
+  "MenuFlyoutItemBase",
+  "MenuFlyoutSeparator",
   "Orientation",
 ]
