@@ -119,6 +119,8 @@ pub fn ivector_append(
   vec : @Win32Runtime.ComPtr,
   item : @Win32Runtime.ComPtr,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(vec)
+  defer @Win32Runtime.keep_alive_com(item)
   let hr = c_winui3_ivector_append(vec.raw(), item.raw())
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)
@@ -132,6 +134,8 @@ pub fn ivector_insert_at(
   index : UInt32,
   item : @Win32Runtime.ComPtr,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(vec)
+  defer @Win32Runtime.keep_alive_com(item)
   let hr = c_winui3_ivector_insert_at(vec.raw(), index, item.raw())
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)
@@ -144,6 +148,7 @@ pub fn ivector_remove_at(
   vec : @Win32Runtime.ComPtr,
   index : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(vec)
   let hr = c_winui3_ivector_remove_at(vec.raw(), index)
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)
@@ -156,6 +161,8 @@ pub fn ivector_index_of(
   vec : @Win32Runtime.ComPtr,
   item : @Win32Runtime.ComPtr,
 ) -> UInt32? raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(vec)
+  defer @Win32Runtime.keep_alive_com(item)
   let out_idx : FixedArray[UInt32] = [0U]
   let out_found : FixedArray[Byte] = [b'\x00']
   let hr = c_winui3_ivector_index_of(vec.raw(), item.raw(), out_idx, out_found)
@@ -174,6 +181,7 @@ pub fn ivector_index_of(
 pub fn ivector_clear(
   vec : @Win32Runtime.ComPtr,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  defer @Win32Runtime.keep_alive_com(vec)
   let hr = c_winui3_ivector_clear(vec.raw())
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)

@@ -7,19 +7,58 @@
 /// `opraying/win32/Microsoft_UI_Xaml*` bindings.
 
 ///|
-#borrow(rect_path)
-extern "C" fn c_place_and_record(
+/// `SetWindowPos(hwnd, HWND_TOPMOST, x, y, w, h, SWP_SHOWWINDOW)` +
+/// `UpdateWindow(hwnd)` so automated captures see the window at a fixed rect.
+#cfg(platform="windows")
+fn pin_window(
   hwnd : UInt64,
   x : Int32,
   y : Int32,
   w : Int32,
   h : Int32,
-  rect_path : Bytes,
-  rect_path_len : Int32,
-) -> Unit = "winui3_demo_place_and_record"
+) -> Unit {
+  let hwnd_topmost = 0xFFFFFFFFFFFFFFFFUL // (HWND)-1
+  let swp_showwindow = 0x0040U
+  ignore(
+    @Winuser.set_window_pos(hwnd, hwnd_topmost, x, y, w, h, swp_showwindow),
+  )
+  ignore(@Winuser.update_window(hwnd))
+}
 
 ///|
-extern "C" fn c_schedule_exit(app_raw : UInt64, ms : Int32) -> Unit = "winui3_demo_schedule_exit"
+#cfg(not(platform="windows"))
+fn pin_window(
+  hwnd : UInt64,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
+) -> Unit {
+  ignore(hwnd)
+  ignore(x)
+  ignore(y)
+  ignore(w)
+  ignore(h)
+}
+
+///|
+/// Pin, show and focus the demo window; when `rect_file` is set, write its
+/// `GetWindowRect` there as `left top right bottom` (capture harness input).
+fn place_and_record(hwnd : UInt64, rect_file : String) -> Unit {
+  pin_window(hwnd, 80, 60, 880, 660)
+  ignore(@Winuser.show(hwnd, 5)) // SW_SHOW
+  ignore(@Winuser.set_foreground_window(hwnd))
+  if rect_file != "" {
+    try {
+      let r = @Winuser.window_rect(hwnd)
+      let line = "\{r.left} \{r.top} \{r.right} \{r.bottom}\n"
+      let bytes = Bytes::makei(line.length(), fn(idx) { line[idx].to_byte() })
+      @Fileapi.write_file_bytes(rect_file, bytes)
+    } catch {
+      e => println("winui3_demo: cannot record window rect: \{e}")
+    }
+  }
+}
 
 ///|
 fn append_ui(
@@ -141,21 +180,19 @@ fn main {
       win.activate()
       let hwnd = win.hwnd()
       if hwnd != 0UL {
-        let path_bytes = Bytes::makei(rect_file.length(), fn(idx) {
-          rect_file[idx].to_byte()
-        })
-        c_place_and_record(
-          hwnd,
-          80,
-          60,
-          880,
-          660,
-          path_bytes,
-          path_bytes.length(),
-        )
+        place_and_record(hwnd, rect_file)
       }
       if quit_ms > 0 {
-        c_schedule_exit(app.as_com().raw(), quit_ms)
+        // `SetTimer(NULL, ...)` on this (UI) thread: `Application.Exit()`, then
+        // leave the message loop.
+        ignore(
+          @Win32Runtime.on_timeout(quit_ms, fn() {
+            app.exit() catch {
+              _ => ()
+            }
+            @Winuser.post_quit(0)
+          }),
+        )
       }
       win_holder.val = Some(win)
     } catch {

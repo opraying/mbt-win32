@@ -2,6 +2,8 @@ import {
   "moonbitlang/core/env",
   "opraying/win32/Win32Runtime",
   "opraying/win32/Roapi",
+  "opraying/win32/Winuser",
+  "opraying/win32/Fileapi",
   "opraying/win32/Windows_Foundation",
   "opraying/win32/Microsoft_UI_Xaml",
   "opraying/win32/Microsoft_UI_Xaml_Controls",
@@ -10,7 +12,3 @@ import {
 supported_targets = "native"
 
 pkgtype(kind: "executable")
-
-options(
-  "native-stub": [ "winui3_host.c" ],
-)
