@@ -60,6 +60,13 @@ grep -q "ir-cache hit=${#PKGS[@]} " "$TMP/3.log" || {
 }
 snap warm
 
+# The raw generator output above lands in generated/ in place; restore the
+# canonical moonfmt form (as `win32-build.sh generate` does) so this check
+# does not leave the tracked bindings un-formatted.
+for p in "${PKGS[@]}"; do
+  find "generated/${p}" -name '*.generated.mbt' -exec "${HOME}/.moon/bin/moonfmt" -w {} \;
+done
+
 rc=0
 diff -r "$TMP/nocache" "$TMP/first" >/dev/null || { echo "check-gen-cache: nocache vs first differ" >&2; diff -r "$TMP/nocache" "$TMP/first" | head -20 >&2; rc=1; }
 diff -r "$TMP/nocache" "$TMP/warm" >/dev/null || { echo "check-gen-cache: nocache vs warm differ" >&2; diff -r "$TMP/nocache" "$TMP/warm" | head -20 >&2; rc=1; }

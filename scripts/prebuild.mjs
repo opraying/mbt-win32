@@ -1,4 +1,4 @@
-// Emit per-package link flags for MoonBit prebuild (objc2 scripts/prebuild.py analogue).
+// Emit per-package link flags for MoonBit prebuild (objc2 scripts/prebuild.mjs analogue).
 // Uses Node.js (.mjs) so it works out-of-the-box on Windows without requiring Python.
 import fs from "node:fs";
 import path from "node:path";

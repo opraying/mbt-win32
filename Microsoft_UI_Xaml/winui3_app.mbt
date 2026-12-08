@@ -30,14 +30,14 @@ extern "C" fn c_winui3_ivector_append(
 ///|
 extern "C" fn c_winui3_ivector_insert_at(
   vec_raw : UInt64,
-  index : UInt,
+  index : UInt32,
   item_raw : UInt64,
 ) -> Int32 = "win32_winui3_ivector_insert_at"
 
 ///|
 extern "C" fn c_winui3_ivector_remove_at(
   vec_raw : UInt64,
-  index : UInt,
+  index : UInt32,
 ) -> Int32 = "win32_winui3_ivector_remove_at"
 
 ///|
@@ -45,7 +45,7 @@ extern "C" fn c_winui3_ivector_remove_at(
 extern "C" fn c_winui3_ivector_index_of(
   vec_raw : UInt64,
   item_raw : UInt64,
-  out_idx : FixedArray[UInt],
+  out_idx : FixedArray[UInt32],
   out_found : FixedArray[Byte],
 ) -> Int32 = "win32_winui3_ivector_index_of"
 
@@ -129,7 +129,7 @@ pub fn ivector_append(
 /// Insert an element at `index` in a WinRT `IVector<T>` collection.
 pub fn ivector_insert_at(
   vec : @Win32Runtime.ComPtr,
-  index : UInt,
+  index : UInt32,
   item : @Win32Runtime.ComPtr,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let hr = c_winui3_ivector_insert_at(vec.raw(), index, item.raw())
@@ -142,7 +142,7 @@ pub fn ivector_insert_at(
 /// Remove the element at `index` in a WinRT `IVector<T>` collection.
 pub fn ivector_remove_at(
   vec : @Win32Runtime.ComPtr,
-  index : UInt,
+  index : UInt32,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   let hr = c_winui3_ivector_remove_at(vec.raw(), index)
   if hr < 0 {
@@ -155,15 +155,10 @@ pub fn ivector_remove_at(
 pub fn ivector_index_of(
   vec : @Win32Runtime.ComPtr,
   item : @Win32Runtime.ComPtr,
-) -> UInt? raise @Win32Runtime.Win32Failure {
-  let out_idx : FixedArray[UInt] = [0U]
+) -> UInt32? raise @Win32Runtime.Win32Failure {
+  let out_idx : FixedArray[UInt32] = [0U]
   let out_found : FixedArray[Byte] = [b'\x00']
-  let hr = c_winui3_ivector_index_of(
-    vec.raw(),
-    item.raw(),
-    out_idx,
-    out_found,
-  )
+  let hr = c_winui3_ivector_index_of(vec.raw(), item.raw(), out_idx, out_found)
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)
   }
