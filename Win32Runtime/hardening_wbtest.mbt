@@ -116,6 +116,7 @@ test "hardening: MainLoopWaker cross-thread raw wake vs close and GC drop" {
   let hits : Ref[Int32] = { val: 0, }
   let waker = MainLoopWaker::new(fn() { hits.val += 1 })
   assert_true(waker.is_active())
+  assert_eq(gil_sources(), base_sources) // zero-GIL waker
 
   let raw = waker.retain_raw()
   assert_true(raw != 0UL)
@@ -154,15 +155,49 @@ test "hardening: MainLoopWaker cross-thread raw wake vs close and GC drop" {
   ignore(drain_main_dispatches())
   assert_eq(gil_sources(), base_sources)
 
-  // Dropping an unclosed MainLoopWaker defers gil_source_release cleanly.
+  // Dropping an unclosed MainLoopWaker finalizes cleanly; it never held a
+  // GIL source, so there is nothing to (defer-)release.
   let drop_waker = fn() raise {
     let w2 = MainLoopWaker::new(fn() { () })
     assert_true(w2.is_active())
+    assert_eq(gil_sources(), base_sources)
     w2.wake()
   }
   drop_waker()
+  assert_eq(gil_sources(), base_sources)
   drain_deferred_releases()
   assert_eq(gil_sources(), base_sources)
+}
+
+///|
+extern "C" fn win32_test_call_raw_hook_on_thread_ffi(
+  fn_addr : UInt64,
+  user_data : UInt64,
+  times : Int32,
+) -> Int32 = "win32_test_call_raw_hook_on_thread"
+
+///|
+test "hardening: MainLoopWaker raw C trampoline is zero-GIL from a foreign thread" {
+  drain_deferred_releases()
+  let base_sources = gil_source_count()
+  let hits : Ref[Int32] = { val: 0, }
+  let waker = MainLoopWaker::new(fn() { hits.val += 1 })
+  let fn_addr = MainLoopWaker::wake_raw_fn_addr()
+  assert_true(fn_addr != 0UL)
+  let raw = waker.retain_raw()
+  assert_true(raw != 0UL)
+  assert_eq(gil_source_count(), base_sources)
+  // A plain OS thread (no MoonBit, no GIL) fires the hook 100 times.
+  assert_eq(win32_test_call_raw_hook_on_thread_ffi(fn_addr, raw, 100), 0)
+  assert_eq(gil_source_count(), base_sources)
+  ignore(drain_main_dispatches())
+  assert_true(hits.val <= 1) // coalesced; 0 if no message window (non-Windows)
+  waker.close()
+  // After close the trampoline is a safe no-op until release_raw.
+  assert_eq(win32_test_call_raw_hook_on_thread_ffi(fn_addr, raw, 10), 0)
+  MainLoopWaker::release_raw(raw)
+  assert_eq(drain_main_dispatches(), 0)
+  assert_eq(gil_source_count(), base_sources)
 }
 
 ///|

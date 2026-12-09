@@ -251,6 +251,8 @@ void win32_waker_close(void *obj);
 uint64_t win32_waker_retain_raw(void *obj);
 void win32_waker_wake_raw(uint64_t raw_state);
 void win32_waker_release_raw(uint64_t raw_state);
+void win32_waker_wake_raw_ptr(void *raw_state);
+uint64_t win32_waker_wake_raw_fn_addr(void);
 int32_t win32_waker_drain_pending(void);
 uint64_t win32_runtime_instance_id(void);
 

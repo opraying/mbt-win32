@@ -114,9 +114,12 @@ test "user_default_locale_name and system_is_dark_mode on host" {
 
 ///|
 test "MainLoopWaker coalesces 50 wakes, re-arms, and suppresses after close" {
+  let base_sources = gil_source_count()
   let hits : Ref[Int32] = { val: 0, }
   let waker = MainLoopWaker::new(fn() { hits.val += 1 })
   assert_true(waker.is_active())
+  // Zero-GIL: creating / waking a MainLoopWaker registers no GIL source.
+  assert_eq(gil_source_count(), base_sources)
   for _ in 0..<50 {
     waker.wake()
   }
@@ -139,6 +142,7 @@ test "MainLoopWaker coalesces 50 wakes, re-arms, and suppresses after close" {
   assert_eq(drain_main_dispatches(), 0)
   assert_eq(hits.val, 2)
   waker.close() // idempotent
+  assert_eq(gil_source_count(), base_sources)
 }
 
 ///|

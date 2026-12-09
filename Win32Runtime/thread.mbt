@@ -216,6 +216,13 @@ pub fn gil_sources() -> Int64 {
 }
 
 ///|
+/// Alias of `gil_sources()` matching the mbt-objc2 / mbt-hermes naming
+/// (`gil_sources_count`): live GIL sources; 0 means the lock-free fast path.
+pub fn gil_source_count() -> Int64 {
+  win32_gil_sources_ffi()
+}
+
+///|
 /// Whether the current OS thread has adopted the GIL because a source is
 /// live (the "home" thread outside callbacks). `false` inside a
 /// GIL-releasing call and on worker / pool threads.
@@ -420,7 +427,9 @@ extern "C" fn win32_waker_release_raw_ffi(raw_state : UInt64) -> Unit = "win32_w
 
 ///|
 /// Create an active `MainLoopWaker` that runs `on_wake` on the main loop when
-/// woken. Acquires a GIL source until `close()` or GC finalization.
+/// woken. Zero-GIL: it does not register a GIL source (waking only posts
+/// `WM_APP` to the main-thread message window; `on_wake` runs on the main/UI
+/// loop), so an idle or woken waker keeps `gil_sources() == 0`.
 pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
   let box : WakerBox = { handler: on_wake, }
   win32_waker_create_ffi(box, fn(b) { (b.handler)() })
@@ -451,6 +460,27 @@ pub fn waker_wake_raw(raw_state : UInt64) -> Unit {
 ///|
 /// Release a retained raw handle returned by `MainLoopWaker::retain_raw`.
 pub fn waker_release_raw(raw_state : UInt64) -> Unit {
+  win32_waker_release_raw_ffi(raw_state)
+}
+
+///|
+extern "C" fn win32_waker_wake_raw_fn_addr_ffi() -> UInt64 = "win32_waker_wake_raw_fn_addr"
+
+///|
+/// Address of the pure-C `void win32_waker_wake_raw_ptr(void *raw_state)`
+/// trampoline. Pair it with a handle from `MainLoopWaker::retain_raw` as the
+/// user data of a raw C wakeup hook (e.g. hermes `Runtime::set_wakeup_raw`):
+/// waking never touches the MoonBit heap/RC and needs no GIL source.
+/// Release the handle with `MainLoopWaker::release_raw` once the hook is
+/// uninstalled.
+pub fn MainLoopWaker::wake_raw_fn_addr() -> UInt64 {
+  win32_waker_wake_raw_fn_addr_ffi()
+}
+
+///|
+/// Release a raw handle returned by `MainLoopWaker::retain_raw` (same as
+/// `waker_release_raw`). Safe from any OS thread.
+pub fn MainLoopWaker::release_raw(raw_state : UInt64) -> Unit {
   win32_waker_release_raw_ffi(raw_state)
 }
 

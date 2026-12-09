@@ -3577,7 +3577,6 @@ typedef struct win32_waker_state {
   volatile int64_t refcount;
   volatile int32_t active;
   volatile int32_t pending;
-  volatile int32_t source_released;
   uint64_t waker_id;
   void *volatile box;
   win32_waker_invoke_fn invoke;
@@ -3769,6 +3768,10 @@ static void win32_waker_wake_state(win32_waker_state_t *st) {
   }
 }
 
+/* Returns 1 if this call deactivated the waker. MainLoopWaker is zero-GIL:
+ * it never registers a GIL source (the wake path only posts WM_APP and the
+ * MoonBit `on_wake` runs on the main/UI loop), so there is nothing to release
+ * here besides the boxed handler and the g_waker_list reference. */
 static int win32_waker_deactivate_state(win32_waker_state_t *st) {
   if (st == NULL) {
     return 0;
@@ -3794,11 +3797,10 @@ static int win32_waker_deactivate_state(win32_waker_state_t *st) {
   if (b != NULL) {
     moonbit_decref(b);
   }
-  int need_gil_release = (atomic_cas_i32(&st->source_released, 0, 1) == 0);
   if (removed) {
     win32_waker_state_release(st);
   }
-  return need_gil_release;
+  return 1;
 }
 
 static void win32_waker_finalize(void *p) {
@@ -3811,14 +3813,26 @@ static void win32_waker_finalize(void *p) {
   obj->state = NULL;
   win32_waker_unlock();
   if (st != NULL) {
-    if (win32_waker_deactivate_state(st)) {
-      /* Never unlock the GIL synchronously inside a Perceus finalizer. */
-      win32_defer_gil_source_release();
-    }
+    /* Runs on the MoonBit thread that dropped the last reference: decrefs the
+     * handler box; no GIL source to (defer-)release. */
+    (void)win32_waker_deactivate_state(st);
     win32_waker_state_release(st);
   }
 }
 
+/*
+ * MainLoopWaker is zero-GIL (aligned with mbt-objc2 0.9.1 / mbt-hermes H1):
+ *   - wake / wake_raw / wake_raw_ptr only flip an atomic `pending` flag and
+ *     PostMessageW(WM_APP) to the main-thread message-only HWND; they never
+ *     touch the MoonBit heap or RC, so foreign threads need no GIL.
+ *   - `on_wake` runs on the main/UI loop (waker WNDPROC or
+ *     drain_main_dispatches) under win32_gil_enter, i.e. lock-free while
+ *     g_gil_sources == 0.
+ *   - the handler box is only incref'd/decref'd on MoonBit threads
+ *     (create / close / finalize / dispatch); raw handles from foreign threads
+ *     only drop the C-side atomic refcount (free() of the C state).
+ * So creating a waker does NOT call win32_gil_source_acquire().
+ */
 void *win32_waker_create(void *box, win32_waker_invoke_fn invoke) {
   win32_waker_obj_t *obj = (win32_waker_obj_t *)moonbit_make_external_object(
       win32_waker_finalize, sizeof(win32_waker_obj_t));
@@ -3835,11 +3849,9 @@ void *win32_waker_create(void *box, win32_waker_invoke_fn invoke) {
   st->refcount = 2; /* 1 for MoonBit external obj, 1 for g_waker_list */
   st->active = 1;
   st->pending = 0;
-  st->source_released = 0;
   st->waker_id = (uint64_t)atomic_inc_i64(&g_waker_next_id);
   st->box = box;
   st->invoke = invoke;
-  win32_gil_source_acquire();
 #ifdef _WIN32
   win32_ensure_waker_hwnd();
 #endif
@@ -3874,6 +3886,61 @@ void win32_waker_wake_raw(uint64_t raw_state) {
 void win32_waker_release_raw(uint64_t raw_state) {
   win32_waker_state_t *st = (win32_waker_state_t *)(uintptr_t)raw_state;
   win32_waker_state_release(st);
+}
+
+/* `void (*)(void *)` trampoline matching hermes `mbt_hermes_set_wakeup_raw`
+ * (and similar pure-C wakeup hooks): `raw_state` is a handle retained with
+ * win32_waker_retain_raw. Safe from any OS thread without the MoonBit GIL. */
+void win32_waker_wake_raw_ptr(void *raw_state) {
+  win32_waker_wake_state((win32_waker_state_t *)raw_state);
+}
+
+uint64_t win32_waker_wake_raw_fn_addr(void) {
+  return (uint64_t)(uintptr_t)&win32_waker_wake_raw_ptr;
+}
+
+/* Tests: invoke a raw `void (*)(void *)` wakeup hook `times` times from a
+ * fresh OS thread that never enters MoonBit / the GIL. */
+typedef struct {
+  void (*fn)(void *);
+  void *ud;
+  int32_t times;
+} win32_test_raw_hook_t;
+
+#ifdef _WIN32
+static DWORD WINAPI win32_test_raw_hook_thread(LPVOID p) {
+#else
+static void *win32_test_raw_hook_thread(void *p) {
+#endif
+  win32_test_raw_hook_t *h = (win32_test_raw_hook_t *)p;
+  for (int32_t i = 0; i < h->times; i++) {
+    h->fn(h->ud);
+  }
+#ifdef _WIN32
+  return 0;
+#else
+  return NULL;
+#endif
+}
+
+int32_t win32_test_call_raw_hook_on_thread(
+    uint64_t fn_addr, uint64_t user_data, int32_t times) {
+  if (fn_addr == 0) return -1;
+  win32_test_raw_hook_t h;
+  h.fn = (void (*)(void *))(uintptr_t)fn_addr;
+  h.ud = (void *)(uintptr_t)user_data;
+  h.times = times;
+#ifdef _WIN32
+  HANDLE th = CreateThread(NULL, 0, win32_test_raw_hook_thread, &h, 0, NULL);
+  if (th == NULL) return -1;
+  WaitForSingleObject(th, INFINITE);
+  CloseHandle(th);
+#else
+  pthread_t th;
+  if (pthread_create(&th, NULL, win32_test_raw_hook_thread, &h) != 0) return -1;
+  pthread_join(th, NULL);
+#endif
+  return 0;
 }
 
 void win32_waker_wake(void *obj_p) {
@@ -3914,9 +3981,7 @@ void win32_waker_close(void *obj_p) {
   obj->state = NULL;
   win32_waker_unlock();
   if (st != NULL) {
-    if (win32_waker_deactivate_state(st)) {
-      win32_gil_source_release();
-    }
+    (void)win32_waker_deactivate_state(st);
     win32_waker_state_release(st);
   }
 }
