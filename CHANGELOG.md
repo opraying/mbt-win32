@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.21] - 2026-12-12
+
+_Changes since `b2787804aa0c01973ef630ecb28ec9a91a1ad6da`_
+
+### Bug Fixes
+
+- fix(package): ship only packages and standard docs (#2) (`8c62ff7`)
+
 ## [0.1.20] - 2026-12-12
 
 _Changes since `27e7135a21f0f003761a951f09a23a13f57ff315`_
@@ -19,5 +27,6 @@ All notable changes to this project are documented here. The format is based on 
 ## 0.1.19
 
 - Version currently recorded in `moon.mod`. Earlier changes are in the git history.
+
 
 
