@@ -21,9 +21,9 @@ supported_targets = "native"
 
 description = "Win32 and WinRT bindings for MoonBit, generated from Windows metadata, with a typed layer on top"
 
-// Per-package MSVC link flags from generated/*/link.json (objc2 scripts/prebuild.mjs analogue).
-// Uses Node.js (.mjs) so Windows hosts work without Python.
+// Per-package MSVC link flags from generated/*/link.json (objc2 prebuild analogue).
+// Pure MoonBit (.mbtx) run by moon itself: no Node.js or Python on any host.
 
 options(
-  "--moonbit-unstable-prebuild": "scripts/prebuild.mjs",
+  "--moonbit-unstable-prebuild": "scripts/prebuild.mbtx",
 )

@@ -57,7 +57,7 @@ tar -xzf "${TARBALL}" -C "${TMP}"
 SDK_DIR="${TMP}/${NAME}"
 for required in \
   "${SDK_DIR}/moon.mod" \
-  "${SDK_DIR}/scripts/prebuild.mjs" \
+  "${SDK_DIR}/scripts/prebuild.mbtx" \
   "${SDK_DIR}/generated/Winuser/link.json" \
   "${SDK_DIR}/generated/Combaseapi/link.json" \
   "${SDK_DIR}/Winuser/winuser.generated.mbt" \
@@ -129,14 +129,14 @@ fn run_consumer() -> Unit {
     abort("wndproc_addr() returned 0")
   }
 
-  // Winuser (auto-links user32.lib via prebuild.mjs)
+  // Winuser (auto-links user32.lib via prebuild.mbtx)
   let cx = @Winuser.system_metrics(0)
   let cy = @Winuser.system_metrics(1)
   if cx <= 0 || cy <= 0 {
     abort("GetSystemMetrics failed: \{cx}x\{cy}")
   }
 
-  // Combaseapi (auto-links ole32.lib via prebuild.mjs)
+  // Combaseapi (auto-links ole32.lib via prebuild.mbtx)
   try {
     @Combaseapi.co_init_mta()
     let iid = @Win32Runtime.iid_iunknown()
@@ -185,11 +185,12 @@ fn main {
 }
 EOF
 
-echo "==> 4. Verifying prebuild.mjs resolution from consumer cwd"
+echo "==> 4. Verifying prebuild.mbtx resolution (as moon runs it: cwd=SDK root, MOON_MOD=SDK moon.mod)"
 (
-  cd "${CONSUMER_DIR}"
-  prebuild_out="$(node "${SDK_DIR}/scripts/prebuild.mjs")"
-  echo "prebuild.mjs output: ${prebuild_out}"
+  cd "${SDK_DIR}"
+  prebuild_out="$(MOON_MOD="${SDK_DIR}/moon.mod" WIN32_TARGET=windows moon run --target wasm scripts/prebuild.mbtx 2>/dev/null)"
+  echo "prebuild.mbtx output: ${prebuild_out}"
+  printf '%s' "${prebuild_out}" | grep -q '"opraying/win32/Winuser"'
 )
 
 echo "==> 5. Running moon check --target native ."

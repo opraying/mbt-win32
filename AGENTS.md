@@ -12,14 +12,14 @@ MoonBit bindings to Win32 and WinRT APIs (`opraying/win32`, `native` target). **
 | `Sysinfoapi/`, `Winuser/`, `Fileapi/`, ... | PascalCase packages (one per header/WinRT namespace): `<Pkg>/*.generated.*` symlinks + optional hand-written `typed.mbt` |
 | `generated/` | `opraying/mbt-generated` submodule (branch `win32`); holds `*.generated.{mbt,c,h}` and `link.json` |
 | `windows-target.toml` | Single minimum-OS floor (`min_build`, default 17763) |
-| `scripts/` | `win32-build.sh`, `ci.sh`, `check-tree.sh`, `check-windows-cfg.sh`, `sync-windows-cfg.py`, `check-min-os.sh`, `prebuild.mjs`, `win-remote.sh`, `pack-sdk.sh`, `new-app.sh` |
+| `scripts/` | `win32-build.sh`, `ci.sh`, `check-tree.sh`, `check-windows-cfg.sh`, `sync-windows-cfg.py`, `check-min-os.sh`, `prebuild.mbtx`, `win-remote.sh`, `pack-sdk.sh`, `new-app.sh` |
 | `BUILD.md`, `README.md` | Build, minimum-OS, remote Windows, and packaging cookbook |
 
 ## Invariants
 
 - **Generated bindings & package READMEs**: Stubs and `link.json` live in the `generated/` submodule (`opraying/mbt-generated`, branch `win32`) and are linked as tracked `<Pkg>/*.generated.*` symlinks. Never hand-edit `generated/` or `<Pkg>/README.md`; after regenerating, commit inside `generated/` and bump the submodule pointer. `Win32Tools` must never overwrite hand-written Typed `*.mbt` files.
 - **Sys vs Typed layering**: Libraries consume Sys (`*.generated.mbt`); applications prefer Typed wrappers (`raise Win32Failure`). Prefer metadata-derived `[typed]` entries in `translation-config.toml` over ad-hoc hand-written wrappers; `/* skip */` is a triage list (`Win32Tools/TRANSLATOR.md`).
-- **Link flags & min-OS floor**: Never link DLLs by name in `moon.pkg`; `scripts/prebuild.mjs` emits `.lib` flags from `generated/*/link.json`. No static imports above `windows-target.toml` (`check-min-os.sh` enforces it).
+- **Link flags & min-OS floor**: Never link DLLs by name in `moon.pkg`; `scripts/prebuild.mbtx` emits `.lib` flags from `generated/*/link.json`. No static imports above `windows-target.toml` (`check-min-os.sh` enforces it).
 - **Single-process checking & loop bans**: Always run `./scripts/win32-build.sh check` (one `moon check` process) and `-j 8` wave generation. Never loop `for p in ...; generate "$p"` or `moon check "$p"`, never wrap in `direnv exec`, never `rm -rf _build` / `_cache`, and never run `ci.sh` per file save.
 - **No machine-local paths or credentials**: Keep `WIN32_SSH_HOST`, `WIN32_SSH_PASS`, and machine-local paths out of this repo.
 
