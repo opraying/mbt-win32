@@ -4,7 +4,7 @@
 # Packs the SDK tarball via ./scripts/pack-sdk.sh --dereference, unpacks it
 # into a clean temp workspace alongside a standalone consumer project (moon.work),
 # uploads the workspace to the Windows MSVC host, and verifies that:
-#   - scripts/prebuild.mjs resolves generated/*/link.json from the win32 dep dir
+#   - scripts/prebuild.mbtx resolves generated/*/link.json from the win32 dep dir
 #   - user32.lib (Winuser) and ole32.lib (Combaseapi) auto-link cleanly
 #   - the consumer binary runs and passes real Win32/COM assertions on Windows.
 #
@@ -102,14 +102,14 @@ fn run_consumer() -> Unit {
     abort("wndproc_addr() returned 0")
   }
 
-  // Winuser (auto-links user32.lib via prebuild.mjs)
+  // Winuser (auto-links user32.lib via prebuild.mbtx)
   let cx = @Winuser.system_metrics(0)
   let cy = @Winuser.system_metrics(1)
   if cx <= 0 || cy <= 0 {
     abort("GetSystemMetrics failed: \{cx}x\{cy}")
   }
 
-  // Combaseapi (auto-links ole32.lib via prebuild.mjs)
+  // Combaseapi (auto-links ole32.lib via prebuild.mbtx)
   try {
     @Combaseapi.co_init_mta()
     let iid = @Win32Runtime.iid_iunknown()

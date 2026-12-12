@@ -40,7 +40,7 @@ Most top-level Win32/WinRT namespace directories are generated bindings linked f
 - [Win32Tools/](Win32Tools/) — winmd metadata parser and MoonBit/C stub generator.
 - [Foundation/](Foundation/), [WinRT/](WinRT/), [Win32Async/](Win32Async/), [D3d12/](D3d12/), [WebView2/](WebView2/), and [Winsqlite/](Winsqlite/) — hand-written foundation, WinRT, async, graphics, WebView2, and SQLite packages.
 - Primary typed overlays (non-`*.generated.*` files): [Winuser/](Winuser/), [Audioclient/](Audioclient/), [Consoleapi/](Consoleapi/), [D2d1/](D2d1/), [Dwrite/](Dwrite/), [Shellapi/](Shellapi/).
-- [scripts/](scripts/) — build/Windows-remote/CI entry points ([`win32-build.sh`](scripts/win32-build.sh), [`prebuild.mjs`](scripts/prebuild.mjs), [`win-remote.sh`](scripts/win-remote.sh)).
+- [scripts/](scripts/) — build/Windows-remote/CI entry points ([`win32-build.sh`](scripts/win32-build.sh), [`prebuild.mbtx`](scripts/prebuild.mbtx), [`win-remote.sh`](scripts/win-remote.sh)).
 
 ## License
 

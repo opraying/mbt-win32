@@ -1,0 +1,395 @@
+----
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+/// win32 prebuild (moon.mod: `--moonbit-unstable-prebuild`), pure MoonBit.
+///
+/// Emits per-package MSVC link flags from `generated/*/link.json` (objc2
+/// prebuild analogue). moon compiles and runs this script itself, so neither
+/// Node.js nor Python is needed on any host, Windows included.
+///
+/// stdout carries exactly one JSON object; diagnostics belong on stderr.
+async fn main {
+  let backend = env_or_empty("MOON_BACKEND")
+  let backend = if backend == "" { "native" } else { backend }
+  if backend != "native" && backend != "llvm" {
+    emit({ "WIN32_TARGET": "host" }, [])
+    return
+  }
+  let platform = host_platform()
+  let mbt_target = env_or_empty("MBT_TARGET").to_lower()
+  if mbt_target != "" && !mbt_target.has_prefix("win") {
+    // Cross-compiling for a non-Windows target: no link_configs.
+    emit({ "WIN32_TARGET": "host", "WIN32_HOST": Json::string(platform) }, [])
+    return
+  }
+  let is_win_mbt = mbt_target.has_prefix("win")
+  let win32_target = match env_or_empty("WIN32_TARGET") {
+    "" => if is_win_mbt || platform == "win32" { "windows" } else { "host" }
+    t => t
+  }
+  if win32_target != "windows" {
+    emit(
+      {
+        "WIN32_TARGET": Json::string(win32_target),
+        "WIN32_HOST": Json::string(platform),
+      },
+      [],
+    )
+    return
+  }
+  // Keep default link_configs in foo.lib format so lld-link + xwin / MSVC
+  // consumers match COFF .lib flags; only emit -lfoo when WIN32_LINK_GNU=1.
+  let use_gnu_link = @env.get_env_var("WIN32_LINK_GNU") == Some("1")
+  let format_lib = fn(lib : String) -> String {
+    if !use_gnu_link || lib.has_prefix("-l") {
+      lib
+    } else if lib.to_lower().has_suffix(".lib") {
+      let chars = lib.to_array()
+      "-l" + String::from_array(chars[:chars.length() - 4]).to_lower()
+    } else {
+      lib
+    }
+  }
+  // Resolve this module's root (moon passes MOON_MOD for the module being
+  // prebuilt, also when it is a dependency), so consumers depending on
+  // opraying/win32 still find generated/*/link.json.
+  let root = module_root()
+  let mod_name = match read_text_opt(join(root, "moon.mod")) {
+    Some(text) => find_name_anywhere(text).unwrap_or("opraying/win32")
+    None => "opraying/win32"
+  }
+  let link_configs : Array[Json] = []
+  let runtime_libs = [
+    "ole32.lib", "oleaut32.lib", "user32.lib", "gdi32.lib", "advapi32.lib",
+  ].map(format_lib)
+  link_configs.push({
+    "package": "\{mod_name}/Win32Runtime",
+    "link_flags": Json::string(runtime_libs.join(" ")),
+  })
+  let gen = join(root, "generated")
+  if path_exists(gen) {
+    let names = @fs.readdir(gen, include_hidden=true) catch { _ => [] }
+    let dirs : Array[String] = []
+    for name in names {
+      let kind = @fs.kind(join(gen, name), follow_symlink=false) catch {
+        _ => @fs.FileKind::Unknown
+      }
+      if kind == @fs.FileKind::Directory {
+        dirs.push(name)
+      }
+    }
+    dirs.sort_by(locale_compare)
+    for name in dirs {
+      let link_path = join(join(gen, name), "link.json")
+      if !path_exists(link_path) {
+        continue
+      }
+      guard read_text_opt(link_path) is Some(text) else { continue }
+      let doc = @json.parse(text) catch { _ => continue }
+      guard manifest_flags(doc, format_lib) is Some((pkg, extra)) else {
+        continue
+      }
+      if js_truthy(pkg) && extra.length() > 0 {
+        link_configs.push({ "package": pkg, "link_flags": extra.join(" ") })
+      }
+    }
+  }
+  emit(
+    {
+      "WIN32_TARGET": Json::string(win32_target),
+      "WIN32_HOST": Json::string(
+        if platform == "win32" {
+          "windows"
+        } else {
+          platform
+        },
+      ),
+    },
+    link_configs,
+  )
+}
+
+///|
+/// `(doc.package, msvc_libs minus kernel32.lib, formatted)`, or `None` where
+/// the Node hook threw (non-string lib entry) and skipped the manifest.
+fn manifest_flags(
+  doc : Json,
+  format_lib : (String) -> String,
+) -> (Json, Array[String])? {
+  let (pkg, libs) = match doc {
+    Object(obj) =>
+      (
+        obj.get("package").unwrap_or(Json::null()),
+        match obj.get("msvc_libs") {
+          Some(Array(libs)) => libs
+          _ => []
+        },
+      )
+    // JSON.parse of a non-object: `doc.package` is undefined, libs empty.
+    _ => (Json::null(), [])
+  }
+  let extra = []
+  for lib in libs {
+    guard lib is String(s) else { return None }
+    if s.to_lower() != "kernel32.lib" {
+      extra.push(format_lib(s))
+    }
+  }
+  Some((pkg, extra))
+}
+
+///|
+/// JavaScript truthiness of a parsed JSON value.
+fn js_truthy(v : Json) -> Bool {
+  match v {
+    Null | False => false
+    String(s) => s != ""
+    Number(n, ..) => n != 0.0 && !n.is_nan()
+    _ => true
+  }
+}
+
+///|
+/// Node's `process.platform` for the build host. moon sets MOON_HOST_OS for
+/// prebuild hooks; fall back to `OS` / `uname -s` when run by hand.
+async fn host_platform() -> String {
+  match env_or_empty("MOON_HOST_OS") {
+    "macos" => "darwin"
+    "windows" => "win32"
+    "" => {
+      if @env.get_env_var("OS") == Some("Windows_NT") {
+        return "win32"
+      }
+      let os = @process.run(
+        "uname",
+        ["-s"],
+        stdout=@process.Collect,
+        stderr=@process.Collect,
+      ).stdout_text() catch {
+        _ => ""
+      }
+      match js_trim(os).to_lower() {
+        "" => "linux"
+        s => s
+      }
+    }
+    os => os
+  }
+}
+
+///|
+/// First match of the unanchored `/name\s*=\s*"([^"]+)"/`.
+fn find_name_anywhere(text : String) -> String? {
+  let chars = text.to_array()
+  for i in 0..<chars.length() {
+    if match_name_at(chars, i) is Some(name) {
+      return Some(name)
+    }
+  }
+  None
+}
+
+///|
+/// Primary collation weight approximating ICU root order (what
+/// `String.prototype.localeCompare` uses): whitespace, punctuation, digits,
+/// then letters case-insensitively.
+fn primary_weight(c : Char) -> Int32 {
+  match c {
+    'a'..<='z' => 2000 + (c.to_int() - 'a'.to_int())
+    'A'..<='Z' => 2000 + (c.to_int() - 'A'.to_int())
+    '0'..<='9' => 1000 + (c.to_int() - '0'.to_int())
+    _ =>
+      if is_js_space(c) {
+        10
+      } else {
+        match "_-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$".find(c.to_string()) {
+          Some(i) => 100 + i
+          None => 5000 + c.to_int()
+        }
+      }
+  }
+}
+
+///|
+/// `a.localeCompare(b)` for identifier-like names: primary weights first,
+/// then lowercase before uppercase.
+fn locale_compare(a : String, b : String) -> Int32 {
+  let ca = a.to_array()
+  let cb = b.to_array()
+  let n = if ca.length() < cb.length() { ca.length() } else { cb.length() }
+  for i in 0..<n {
+    let d = primary_weight(ca[i]) - primary_weight(cb[i])
+    if d != 0 {
+      return d
+    }
+  }
+  if ca.length() != cb.length() {
+    return ca.length() - cb.length()
+  }
+  for i in 0..<n {
+    let ua = if ca[i] is ('A'..<='Z') { 1 } else { 0 }
+    let ub = if cb[i] is ('A'..<='Z') { 1 } else { 0 }
+    if ua != ub {
+      return ua - ub
+    }
+  }
+  0
+}
+
+///|
+fn emit(vars : Map[String, Json], link_configs : Array[Json]) -> Unit {
+  let out : Json = {
+    "vars": Json::object(vars),
+    "link_configs": Json::array(link_configs),
+  }
+  println(out.stringify())
+}
+
+///|
+/// JavaScript `\s` / `String.prototype.trim` whitespace (ASCII plus the
+/// Unicode space separators, BOM and line/paragraph separators).
+fn is_js_space(c : Char) -> Bool {
+  match c {
+    ' ' | '\t' | '\n' | '\r' | '\u{0B}' | '\u{0C}' => true
+    '\u{A0}' | '\u{1680}' | '\u{2028}' | '\u{2029}' | '\u{202F}' => true
+    '\u{205F}' | '\u{3000}' | '\u{FEFF}' => true
+    _ => c >= '\u{2000}' && c <= '\u{200A}'
+  }
+}
+
+///|
+fn js_trim(s : String) -> String {
+  let chars = s.to_array()
+  let mut start = 0
+  let mut end = chars.length()
+  while start < end && is_js_space(chars[start]) {
+    start += 1
+  }
+  while end > start && is_js_space(chars[end - 1]) {
+    end -= 1
+  }
+  String::from_array(chars[start:end])
+}
+
+///|
+/// `process.env.NAME || ""`: unset and empty are the same.
+fn env_or_empty(name : String) -> String {
+  @env.get_env_var(name).unwrap_or("")
+}
+
+///|
+/// Matches `name\s*=\s*"([^"]+)"` starting exactly at `i`.
+fn match_name_at(chars : Array[Char], i : Int32) -> String? {
+  let n = chars.length()
+  let kw = ['n', 'a', 'm', 'e']
+  if i + 4 > n {
+    return None
+  }
+  for k in 0..<4 {
+    if chars[i + k] != kw[k] {
+      return None
+    }
+  }
+  let mut j = i + 4
+  while j < n && is_js_space(chars[j]) {
+    j += 1
+  }
+  if j >= n || chars[j] != '=' {
+    return None
+  }
+  j += 1
+  while j < n && is_js_space(chars[j]) {
+    j += 1
+  }
+  if j >= n || chars[j] != '"' {
+    return None
+  }
+  let start = j + 1
+  let mut end = start
+  while end < n && chars[end] != '"' {
+    end += 1
+  }
+  if end >= n || end == start {
+    return None
+  }
+  Some(String::from_array(chars[start:end]))
+}
+
+///|
+async fn path_exists(p : String) -> Bool {
+  @fs.exists(p) catch {
+    _ => false
+  }
+}
+
+///|
+async fn read_text_opt(p : String) -> String? {
+  Some(@fs.read_text(p)) catch {
+    _ => None
+  }
+}
+
+///|
+/// Module root: `dirname(MOON_MOD)` (moon passes the absolute path of the
+/// moon.mod being prebuilt, also for registry deps), else the cwd, which moon
+/// sets to the module root.
+async fn module_root() -> String {
+  let moon_mod = env_or_empty("MOON_MOD")
+  if moon_mod != "" {
+    let dir = dirname(moon_mod)
+    if path_exists(join(dir, "moon.mod")) {
+      return dir
+    }
+  }
+  @env.current_dir().unwrap_or(".")
+}
+
+///|
+fn is_sep(c : Char) -> Bool {
+  c == '/' || (is_windows_host() && c == '\\')
+}
+
+///|
+fn is_windows_host() -> Bool {
+  match @env.get_env_var("MOON_HOST_OS") {
+    Some(os) => os == "windows"
+    None => @env.get_env_var("OS") == Some("Windows_NT")
+  }
+}
+
+///|
+fn dirname(p : String) -> String {
+  let chars = p.to_array()
+  let mut end = chars.length()
+  while end > 1 && is_sep(chars[end - 1]) {
+    end -= 1
+  }
+  while end > 0 && !is_sep(chars[end - 1]) {
+    end -= 1
+  }
+  if end == 0 {
+    return "."
+  }
+  while end > 1 && is_sep(chars[end - 1]) {
+    end -= 1
+  }
+  String::from_array(chars[0:end])
+}
+
+///|
+fn join(a : String, b : String) -> String {
+  if a == "" {
+    b
+  } else if a.has_suffix("/") || (is_windows_host() && a.has_suffix("\\")) {
+    a + b
+  } else {
+    a + "/" + b
+  }
+}

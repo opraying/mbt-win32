@@ -1,7 +1,7 @@
 # Filter for `moon package` / `moon publish`.
 #
 # In this directory `.moonignore` replaces `.gitignore` (they are not merged).
-# Ship `scripts/prebuild.mjs` + generated bindings/native stubs; exclude
+# Ship `scripts/prebuild.mbtx` + generated bindings/native stubs; exclude
 # repo-only tooling, examples, metadata caches, and docs other than `README.md`.
 
 # Build products, caches, and local metadata
@@ -11,7 +11,7 @@
 /spikes/
 /metadata/
 /scripts/*
-!/scripts/prebuild.mjs
+!/scripts/prebuild.mbtx
 /*.md
 !/README.md
 /Win32Tools/
@@ -19,7 +19,7 @@
 **/pkg.generated.mbti
 
 # Generated bindings & C stubs ship via dereferenced `<Pkg>/*.generated.*` symlinks.
-# Keep `generated/*/link.json` (used by `scripts/prebuild.mjs`) and drop the
+# Keep `generated/*/link.json` (used by `scripts/prebuild.mbtx`) and drop the
 # duplicate `generated/*/*.generated.*` sources (must come AFTER `!**/*.generated.*`).
 !**/*.generated.mbt
 !**/*.generated.c
