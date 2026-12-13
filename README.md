@@ -1,47 +1,57 @@
 # opraying/win32
 
-Windows for MoonBit. Generated packages cover Win32 and WinRT. A hand-written runtime supplies handles, COM, wide strings, and a scoped lock. The typed layer adds MoonBit strings and `Win32Failure` on top of the raw calls.
+MoonBit bindings to Win32 and WinRT APIs for `native` targets on Windows. Following the `windows-rs` layering model, `Win32Runtime` provides kernel handles, COM/WinRT lifetime management, wide-string interop, a scoped GIL, and `Win32Failure` error handling, while namespace packages combine generated raw bindings with typed MoonBit wrappers.
 
-Linking a consumer pulls in only the system libraries the imported packages need.
+## Supported Targets & Environment
 
-## Scripts
+- **Target**: `native` (Windows x86_64 and ARM64 via MSVC or `lld-link`, minimum OS floor Windows 10 1809 / build 17763).
+- **Target selection & linking**: Set `MBT_TARGET` (`windows*`) or `WIN32_TARGET=windows` (auto-detected on Windows hosts). Prebuild emits only the `.lib` flags required by imported packages (`ole32.lib`, `oleaut32.lib`, `user32.lib`, `gdi32.lib`, `advapi32.lib` for `Win32Runtime`, plus per-package `.lib` dependencies). Set `WIN32_LINK_GNU=1` to emit `-l<name>` flags for GNU/MinGW linkers.
 
-`./scripts/win32-build.sh` is the entry point: `generate`, `check`, and `test`. `./scripts/ci.sh` is the full gate. `./scripts/new-app.sh` scaffolds an example. Commands and invariants are in `AGENTS.md`.
+## Packages
 
-## Design
+`opraying/win32` ships 468 consumer packages:
 
-Win32 metadata comes from the Windows SDK winmd, in the same split as [windows-rs](https://github.com/microsoft/windows-rs): a generated sys layer and a smaller typed layer. WinRT uses the SDK union metadata. The metadata cache is local to a machine. The generator records which file it read.
+- **Core Runtime & Shared**: `Win32Runtime` (`OwnedHandle`, `ComPtr`, `ComObject`, `Bstr`, `HString`, `Guid`, `Win32Failure`, `AsyncOperation`, `MainThreadMarker`), `Foundation`, `WinRT`, `Win32Async`
+- **Hand-Written Frameworks & Data**: `D3d12`, `WebView2`, `Winsqlite`
+- **System, Windowing & File I/O**: `Winuser`, `Sysinfoapi`, `Synchapi`, `Handleapi`, `Fileapi`, `Errhandlingapi`, `Libloaderapi`, `Consoleapi`, `Shellapi`, `Combaseapi`
+- **Graphics, Audio, Networking & WinRT**: `D2d1`, `Dwrite`, `Dxgi`, `D3d11`, `DirectComposition`, `Dwmapi`, `Audioclient`, `Endpointvolume`, `Winsock2`, `Winhttp`, `Http`, and `Windows_*` WinRT namespace packages (such as `Windows_Storage`)
 
-## Example
+## Usage
 
-`examples/hello` reads the tick count, opens a module, and signals an event. On a non-Windows host it only checks that the packages are linked:
+Add `opraying/win32` to `moon.mod`:
+
+```json
+{
+  "deps": {
+    "opraying/win32": "0.1.21"
+  }
+}
+```
+
+Example using typed Win32 wrappers (guarded by `#cfg(platform="windows")` so non-Windows hosts can still check shared code):
 
 ```moonbit
 #cfg(platform="windows")
 fn smoke() -> Unit {
   println("GetTickCount=\{@Sysinfoapi.tick_ms()}")
-  let ev = @Synchapi.create_event(true, false) catch { e => { println(e); return } }
-  @Synchapi.set_event(ev) catch { e => println(e) }
-  @Handleapi.close_handle(ev) catch { e => println(e) }
+  try {
+    let ev = @Synchapi.create_event(true, false)
+    @Synchapi.set_event(ev)
+    let _ = @Synchapi.wait(ev.raw(), 1000U)
+    @Handleapi.close_handle(ev)
+  } catch {
+    e => println("win32 error: \{e}")
+  }
 }
 ```
 
-`examples/showcase` is a window. `examples/counter` and `examples/habits` are small apps. Run the windowed examples on Windows. `scripts/win-remote.sh` targets a remote machine.
+## Runtime & Platform Notes
 
-## Layers
+- **Sys vs. Typed Layering**: Namespace packages pair raw metadata-derived bindings with typed helpers that accept MoonBit `String`/`Bytes` and raise `@Win32Runtime.Win32Failure`. Prefer typed helpers in applications.
+- **Handles, COM & Strings**: Kernel handles wrap into `OwnedHandle` (close explicitly with `close()` / `close_checked()`). Initialize COM via `@Win32Runtime.co_initialize_apartment()` before using COM/WinRT objects (`ComPtr`, `ComObject`, `Bstr`, `HString`).
+- **Minimum OS Floor**: Default floor is Windows 10 1809 (build 17763). APIs and WinRT contracts introduced above that floor are guarded via `@Win32Runtime.require_os_build` and `@Win32Runtime.require_api_contract`, raising `Win32Failure` on older builds.
+- **Threading & Real-Time Audio**: Use `@Win32Runtime.sleep_gil_released` / `MainThreadMarker` to avoid holding the MoonBit GIL across blocking waits, and never enter the GIL from real-time audio threads (`@Win32Runtime.is_realtime_thread()`).
 
-The runtime is handles, COM initialization, and the lock around calls. Generated packages are one Win32 header or one WinRT namespace each. Typed wrappers in those packages are the functions an application should call.
+## Changelog & License
 
-## Hand-written sources
-
-Most top-level Win32/WinRT namespace directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `win32`). Focus edits on the hand-written core and generator:
-
-- [Win32Runtime/](Win32Runtime/) — handles, COM, wide strings, callbacks, availability guards, and `Win32Failure`.
-- [Win32Tools/](Win32Tools/) — winmd metadata parser and MoonBit/C stub generator.
-- [Foundation/](Foundation/), [WinRT/](WinRT/), [Win32Async/](Win32Async/), [D3d12/](D3d12/), [WebView2/](WebView2/), and [Winsqlite/](Winsqlite/) — hand-written foundation, WinRT, async, graphics, WebView2, and SQLite packages.
-- Primary typed overlays (non-`*.generated.*` files): [Winuser/](Winuser/), [Audioclient/](Audioclient/), [Consoleapi/](Consoleapi/), [D2d1/](D2d1/), [Dwrite/](Dwrite/), [Shellapi/](Shellapi/).
-- [scripts/](scripts/) — build/Windows-remote/CI entry points ([`win32-build.sh`](scripts/win32-build.sh), [`prebuild.mbtx`](scripts/prebuild.mbtx), [`win-remote.sh`](scripts/win-remote.sh)).
-
-## License
-
-Apache-2.0. Copyright the opraying contributors.
+See [CHANGELOG.md](CHANGELOG.md) for release notes and [LICENSE](LICENSE) for license details (Apache-2.0).
