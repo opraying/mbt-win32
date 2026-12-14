@@ -1,5 +1,6 @@
 #include "runtime.h"
 #include <moonbit.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -1789,6 +1790,46 @@ void win32_co_uninitialize(void) {
   int32_t tok = win32_gil_release();
   CoUninitialize();
   win32_gil_restore(tok);
+#endif
+}
+
+/* ============================================================================
+ * Console of a GUI app
+ * ============================================================================ */
+
+#ifdef _WIN32
+static int win32_std_handle_ok(DWORD which) {
+  HANDLE h = GetStdHandle(which);
+  return h != NULL && h != INVALID_HANDLE_VALUE;
+}
+
+static void win32_reopen_conout(DWORD which, FILE *stream) {
+  FILE *f = NULL;
+  freopen_s(&f, "CONOUT$", "w", stream);
+  HANDLE h = CreateFileW(L"CONOUT$", GENERIC_READ | GENERIC_WRITE,
+                         FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
+                         OPEN_EXISTING, 0, NULL);
+  if (h != INVALID_HANDLE_VALUE) SetStdHandle(which, h);
+}
+#endif
+
+/* A console-subsystem build started from Explorer gets a console window of its
+ * own: drop it. A GUI-subsystem build started from a terminal has no stdout:
+ * attach to the terminal's console. Redirected streams are left alone, and a
+ * second call changes nothing. */
+void win32_prepare_gui_console(void) {
+#ifdef _WIN32
+  if (GetConsoleWindow() != NULL) {
+    DWORD pids[2];
+    if (GetConsoleProcessList(pids, 2) == 1) FreeConsole();
+    return;
+  }
+  int out_ok = win32_std_handle_ok(STD_OUTPUT_HANDLE);
+  int err_ok = win32_std_handle_ok(STD_ERROR_HANDLE);
+  if (out_ok && err_ok) return;
+  if (!AttachConsole(ATTACH_PARENT_PROCESS)) return;
+  if (!out_ok) win32_reopen_conout(STD_OUTPUT_HANDLE, stdout);
+  if (!err_ok) win32_reopen_conout(STD_ERROR_HANDLE, stderr);
 #endif
 }
 

@@ -142,6 +142,7 @@ int32_t win32_com_query_interface(void *obj, const uint8_t *iid16, uint64_t *out
 int64_t win32_live_com_ptrs(void);
 int32_t win32_co_initialize_ex(uint32_t dw_co_init);
 void win32_co_uninitialize(void);
+void win32_prepare_gui_console(void);
 int32_t win32_co_create_instance(
     const uint8_t *clsid16, uint32_t clsctx, const uint8_t *iid16, uint64_t *out_ptr);
 

@@ -236,6 +236,22 @@ Scaffold a new example app: `./scripts/new-app.sh my_app`. On Windows + vcvars64
 
 Prefer `raise Win32Failure` (aligned with `CocoaError` / `JniError`) for new Typed wrappers in `@Win32Runtime` and package-local `typed.mbt` files.
 
+## Windowed apps (no console window)
+
+A MoonBit native executable is a console program by default, so Windows opens a console window next to the app. Link windowed apps as GUI programs (`moon.pkg`; `/link` is already in front of these flags):
+
+```moonbit
+options(
+  link: {
+    "native": {
+      "cc-link-flags": "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup",
+    },
+  },
+)
+```
+
+`Microsoft_UI_Xaml.run_application` calls `Win32Runtime.prepare_gui_console`: started from a terminal, a GUI build attaches to it, so `println` still shows there; a console build started from Explorer drops its console window. Call it at the top of `main` when the app prints before `run_application`.
+
 ## Shipping
 
 Published module identity: `opraying/win32` (`https://github.com/opraying/mbt-win32`, Apache-2.0). Pack a consumer tarball with `./scripts/pack-sdk.sh` and verify with `./scripts/test-sdk-consumer.sh`.
