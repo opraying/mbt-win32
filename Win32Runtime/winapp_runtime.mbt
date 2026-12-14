@@ -195,7 +195,12 @@ fn exe_dir() -> String {
 /// 1. packaged process (MSIX with a `PackageDependency`): nothing to do;
 /// 2. self-contained: the runtime next to the exe is loaded and
 ///    `WindowsAppRuntime_EnsureIsLoaded` sets up reg-free activation (works
-///    on Windows 10 1809+ without any installed runtime);
+///    on Windows 10 1809+ without any installed runtime). The exe must embed
+///    the runtime's activatable-class manifest (the `<file>` /
+///    `<activatableClass>` list a self-contained Windows App SDK build
+///    generates, e.g. `mt -manifest <manifest> -outputresource:<exe>;#1`):
+///    without it `Application.Start` fails with `REGDB_E_CLASSNOTREG`
+///    (0x80040154);
 /// 3. framework-dependent: `Microsoft.WindowsAppRuntime.Bootstrap.dll` next
 ///    to the exe initializes the installed runtime (Windows 10 1809+); with
 ///    `prompt_install`, a missing runtime shows the runtime's own install
