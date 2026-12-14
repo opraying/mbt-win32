@@ -29,7 +29,7 @@ test "WinAppRuntime::ensure without a runtime is RequiresWindows off Windows" {
     Ok(rt) => {
       // Windows: packaged, app-local or the installed runtime.
       match rt.mode() {
-        Packaged | SelfContained(_) => ()
+        Packaged | SelfContained(_) | Bootstrapped => ()
         Attached(name) => assert_true(!name.is_empty())
       }
       rt.close()

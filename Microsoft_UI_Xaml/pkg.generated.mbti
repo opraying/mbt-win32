@@ -117,7 +117,7 @@ pub fn merge_island_resources() -> Unit
 
 pub fn resource_dictionary_default_iid() -> @Win32Runtime.Guid
 
-pub fn run_application((IApplication) -> Unit) -> Unit raise @Win32Runtime.Win32Failure
+pub fn run_application((IApplication) -> Unit, prompt_install? : Bool) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn ui_element_default_iid() -> @Win32Runtime.Guid
 

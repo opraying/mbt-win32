@@ -505,6 +505,8 @@ pub fn win32_mbt_subclassproc_dispatch(UInt64, UInt32, UInt64, UInt64, UInt64, U
 
 pub fn win32_mbt_wndproc_dispatch(UInt64, UInt32, UInt64, UInt64) -> Int64
 
+pub let winapp_runtime_release : (UInt32, UInt32)
+
 pub fn winrt_parameterized_iid(Guid, ArrayView[String]) -> Guid
 
 pub fn winrt_sig_delegate(Guid) -> String
@@ -1086,7 +1088,7 @@ pub struct WinAppRuntime {
   // private fields
 }
 pub fn WinAppRuntime::close(Self) -> Unit
-pub fn WinAppRuntime::ensure() -> Self raise Win32Failure
+pub fn WinAppRuntime::ensure(prompt_install? : Bool) -> Self raise Win32Failure
 pub fn WinAppRuntime::mode(Self) -> WinAppRuntimeMode
 
 pub struct WinAppRuntimeDep {
@@ -1103,6 +1105,7 @@ pub fn WinAppRuntimeDep::package_full_name(Self) -> String
 pub(all) enum WinAppRuntimeMode {
   Packaged
   SelfContained(String)
+  Bootstrapped
   Attached(String)
 }
 

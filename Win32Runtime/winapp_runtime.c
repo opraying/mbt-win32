@@ -19,6 +19,7 @@
 #endif
 #include <windows.h>
 #include <appmodel.h>
+#include <wchar.h>
 
 typedef HRESULT (WINAPI *pfn_try_create_pkg_dep)(
     PSID, PCWSTR, PACKAGE_VERSION, PackageDependencyProcessorArchitectures,
@@ -206,6 +207,87 @@ int32_t win32_winapp_load_local(int32_t *out_hr) {
   }
   return 1;
 }
+/* ---- Framework-dependent unpackaged apps: Bootstrap and install prompt ---- */
+
+typedef HRESULT (WINAPI *pfn_mdd_bootstrap_initialize2)(UINT32, PCWSTR, PACKAGE_VERSION, UINT32);
+
+/*
+ * Load Microsoft.WindowsAppRuntime.Bootstrap.dll from the exe's directory and
+ * call MddBootstrapInitialize2 for the given major.minor (0xMMMMmmmm). With
+ * show_ui, a missing runtime shows the runtime's own "install the Windows App
+ * Runtime" dialog. Returns 0 when there is no Bootstrap DLL, 1 when the
+ * runtime is initialized, -1 on failure (*out_hr set).
+ */
+int32_t win32_winapp_bootstrap(uint32_t major_minor, int32_t show_ui, int32_t *out_hr) {
+  wchar_t path[MAX_PATH * 4];
+  DWORD n = GetModuleFileNameW(NULL, path, (DWORD)(sizeof(path) / sizeof(path[0])));
+  *out_hr = 0;
+  if (n == 0 || n >= (DWORD)(sizeof(path) / sizeof(path[0]))) return 0;
+  while (n > 0 && path[n - 1] != L'\\' && path[n - 1] != L'/') n--;
+  static const wchar_t kDll[] = L"Microsoft.WindowsAppRuntime.Bootstrap.dll";
+  size_t dll_len = sizeof(kDll) / sizeof(kDll[0]);
+  if ((size_t)n + dll_len > sizeof(path) / sizeof(path[0])) return 0;
+  memcpy(path + n, kDll, dll_len * sizeof(wchar_t));
+  if (GetFileAttributesW(path) == INVALID_FILE_ATTRIBUTES) return 0;
+  HMODULE mod = LoadLibraryExW(path, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
+  if (!mod) {
+    *out_hr = (int32_t)HRESULT_FROM_WIN32(GetLastError());
+    return -1;
+  }
+  pfn_mdd_bootstrap_initialize2 pInit =
+      (pfn_mdd_bootstrap_initialize2)(void *)GetProcAddress(mod, "MddBootstrapInitialize2");
+  if (!pInit) {
+    *out_hr = (int32_t)HRESULT_FROM_WIN32(ERROR_PROC_NOT_FOUND);
+    return -1;
+  }
+  PACKAGE_VERSION min_version;
+  ZeroMemory(&min_version, sizeof(min_version));
+  /* MddBootstrapInitializeOptions_OnNoMatch_ShowUI = 0x0008 */
+  HRESULT hr = pInit(major_minor, L"", min_version, show_ui ? 0x0008u : 0u);
+  if (FAILED(hr)) {
+    *out_hr = (int32_t)hr;
+    return -1;
+  }
+  return 1;
+}
+
+/*
+ * Ask the user to install the Windows App Runtime (major.minor) and open the
+ * official installer download on "Yes". Returns 1 when the user accepted.
+ */
+int32_t win32_winapp_prompt_install(uint32_t major, uint32_t minor) {
+#if defined(_M_ARM64)
+  const wchar_t *arch = L"arm64";
+#else
+  const wchar_t *arch = L"x64";
+#endif
+  wchar_t url[256];
+  wchar_t text[512];
+  typedef int (WINAPI *pfn_message_box_w)(HWND, LPCWSTR, LPCWSTR, UINT);
+  typedef HINSTANCE (WINAPI *pfn_shell_execute_w)(HWND, LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR, INT);
+  HMODULE user32 = LoadLibraryW(L"user32.dll");
+  pfn_message_box_w pBox = user32
+      ? (pfn_message_box_w)(void *)GetProcAddress(user32, "MessageBoxW")
+      : NULL;
+  if (!pBox) return 0;
+  _snwprintf(url, 255, L"https://aka.ms/windowsappsdk/%u.%u/latest/windowsappruntimeinstall-%ls.exe",
+             major, minor, arch);
+  url[255] = 0;
+  _snwprintf(text, 511,
+            L"This application requires the Windows App Runtime %u.%u.\n\n"
+             L"Download and install it now?",
+             major, minor);
+  text[511] = 0;
+  int answer = pBox(NULL, text, L"Windows App Runtime required",
+                    MB_YESNO | MB_ICONINFORMATION | MB_SETFOREGROUND);
+  if (answer != IDYES) return 0;
+  HMODULE shell32 = LoadLibraryW(L"shell32.dll");
+  pfn_shell_execute_w pExec = shell32
+      ? (pfn_shell_execute_w)(void *)GetProcAddress(shell32, "ShellExecuteW")
+      : NULL;
+  if (pExec) pExec(NULL, L"open", url, NULL, NULL, SW_SHOWNORMAL);
+  return 1;
+}
 #else
 uint64_t win32_winapp_dep_attach(
     const uint8_t *family_utf8,
@@ -237,6 +319,18 @@ int32_t win32_winapp_exe_dir(uint8_t *buf, int32_t cap) {
 
 int32_t win32_winapp_load_local(int32_t *out_hr) {
   *out_hr = 0;
+  return 0;
+}
+int32_t win32_winapp_bootstrap(uint32_t major_minor, int32_t show_ui, int32_t *out_hr) {
+  (void)major_minor;
+  (void)show_ui;
+  *out_hr = 0;
+  return 0;
+}
+
+int32_t win32_winapp_prompt_install(uint32_t major, uint32_t minor) {
+  (void)major;
+  (void)minor;
   return 0;
 }
 #endif

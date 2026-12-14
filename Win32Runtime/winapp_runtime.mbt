@@ -138,6 +138,21 @@ extern "C" fn c_winapp_exe_dir(buf : FixedArray[Byte], cap : Int32) -> Int32 = "
 extern "C" fn c_winapp_load_local(out_hr : FixedArray[Int32]) -> Int32 = "win32_winapp_load_local"
 
 ///|
+#borrow(out_hr)
+extern "C" fn c_winapp_bootstrap(
+  major_minor : UInt32,
+  show_ui : Int32,
+  out_hr : FixedArray[Int32],
+) -> Int32 = "win32_winapp_bootstrap"
+
+///|
+extern "C" fn c_winapp_prompt_install(major : UInt32, minor : UInt32) -> Int32 = "win32_winapp_prompt_install"
+
+///|
+/// The Windows App Runtime release this binding targets (major, minor).
+pub let winapp_runtime_release : (UInt32, UInt32) = (1, 8)
+
+///|
 /// Where the Windows App Runtime of this process comes from.
 #derive(Eq, Debug)
 pub(all) enum WinAppRuntimeMode {
@@ -146,6 +161,9 @@ pub(all) enum WinAppRuntimeMode {
   /// Self-contained: `Microsoft.WindowsAppRuntime.dll` and the rest of the
   /// runtime ship next to the exe (directory given), activated reg-free.
   SelfContained(String)
+  /// Framework-dependent: `Microsoft.WindowsAppRuntime.Bootstrap.dll` next to
+  /// the exe found the installed runtime (Windows 10 1809+).
+  Bootstrapped
   /// The system-installed runtime package attached by dynamic dependency
   /// (package full name).
   Attached(String)
@@ -178,24 +196,43 @@ fn exe_dir() -> String {
 /// 2. self-contained: the runtime next to the exe is loaded and
 ///    `WindowsAppRuntime_EnsureIsLoaded` sets up reg-free activation (works
 ///    on Windows 10 1809+ without any installed runtime);
-/// 3. otherwise the installed runtime is attached (`attach_default`,
-///    Windows 11+).
+/// 3. framework-dependent: `Microsoft.WindowsAppRuntime.Bootstrap.dll` next
+///    to the exe initializes the installed runtime (Windows 10 1809+); with
+///    `prompt_install`, a missing runtime shows the runtime's own install
+///    dialog;
+/// 4. otherwise the installed runtime is attached (`attach_default`,
+///    Windows 11+); with `prompt_install`, failure asks the user to install
+///    the runtime and opens the official installer download.
 ///
-/// A self-contained runtime that fails to load raises instead of falling back
-/// to the system one, so a broken package never runs on a different runtime.
-pub fn WinAppRuntime::ensure() -> WinAppRuntime raise Win32Failure {
+/// A runtime or Bootstrap DLL next to the exe that fails raises instead of
+/// trying the next step, so a broken package never runs on a different
+/// runtime.
+pub fn WinAppRuntime::ensure(
+  prompt_install~ : Bool = false,
+) -> WinAppRuntime raise Win32Failure {
   if c_winapp_is_packaged() == 1 {
     return { mode: Packaged, dep: None, }
   }
   let out_hr : FixedArray[Int32] = [0]
   match c_winapp_load_local(out_hr) {
-    1 => { mode: SelfContained(exe_dir()), dep: None, }
-    0 => {
-      let dep = WinAppRuntimeDep::attach_default()
-      { mode: Attached(dep.package_full_name()), dep: Some(dep), }
-    }
+    1 => return { mode: SelfContained(exe_dir()), dep: None, }
+    0 => ()
     _ => raise Win32Failure::HResultError(out_hr[0])
   }
+  let (major, minor) = winapp_runtime_release
+  let show_ui = if prompt_install { 1 } else { 0 }
+  match c_winapp_bootstrap((major << 16) | minor, show_ui, out_hr) {
+    1 => return { mode: Bootstrapped, dep: None, }
+    0 => ()
+    _ => raise Win32Failure::HResultError(out_hr[0])
+  }
+  let dep = {
+    errdefer (if prompt_install {
+      ignore(c_winapp_prompt_install(major, minor))
+    })
+    WinAppRuntimeDep::attach_default()
+  }
+  { mode: Attached(dep.package_full_name()), dep: Some(dep), }
 }
 
 ///|

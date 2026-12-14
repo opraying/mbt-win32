@@ -90,12 +90,15 @@ pub fn merge_island_resources() -> Unit {
 /// Start a pure-code unpackaged WinUI 3 `Application` on the current thread
 /// with Fluent 2 (`XamlControlsResources`) pre-merged.
 ///
-/// Raises `Win32Failure::RequiresWindows` on non-Windows hosts.
+/// Raises `Win32Failure::RequiresWindows` on non-Windows hosts. Unless
+/// `prompt_install` is false, a machine without a usable Windows App Runtime
+/// asks the user to install it (see `WinAppRuntime::ensure`).
 pub fn run_application(
   on_launched : (IApplication) -> Unit,
+  prompt_install~ : Bool = true,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   @Roapi.ro_init_sta()
-  let runtime = @Win32Runtime.WinAppRuntime::ensure()
+  let runtime = @Win32Runtime.WinAppRuntime::ensure(prompt_install~)
   active_on_launched.val = Some(on_launched)
   let hr = c_winui3_run_app(fn(app_raw) { dispatch_on_launched(app_raw) })
   active_on_launched.val = None
