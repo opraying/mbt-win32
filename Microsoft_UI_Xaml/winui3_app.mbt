@@ -102,11 +102,15 @@ pub fn merge_island_resources() -> Unit {
 ///
 /// Raises `Win32Failure::RequiresWindows` on non-Windows hosts. Unless
 /// `prompt_install` is false, a machine without a usable Windows App Runtime
-/// asks the user to install it (see `WinAppRuntime::ensure`).
+/// asks the user to install it (see `WinAppRuntime::ensure`). Sets up the
+/// console first (`Win32Runtime::prepare_gui_console`). The WinRT apartment
+/// is not torn down on return: `RoUninitialize` would unload the XAML DLLs
+/// out of order and crash the process on its way out.
 pub fn run_application(
   on_launched : (IApplication) -> Unit,
   prompt_install~ : Bool = true,
 ) -> Unit raise @Win32Runtime.Win32Failure {
+  @Win32Runtime.prepare_gui_console()
   @Roapi.ro_init_sta()
   let runtime = @Win32Runtime.WinAppRuntime::ensure(prompt_install~)
   active_runtime_mode.val = Some(runtime.mode())
@@ -115,7 +119,9 @@ pub fn run_application(
   active_on_launched.val = None
   active_runtime_mode.val = None
   runtime.close()
-  @Roapi.ro_uninit()
+  // No RoUninitialize: it frees Microsoft.UI.Xaml.dll before
+  // Microsoft.UI.Xaml.Controls.dll, whose static type metadata then releases
+  // objects whose code is gone (access violation at exit).
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)
   }
