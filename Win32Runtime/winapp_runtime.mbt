@@ -1,6 +1,8 @@
 ///|
-/// Pure-code Windows App Runtime dynamic dependency handle for unpackaged
-/// WinUI 3 (`Microsoft.UI.Xaml.*`) desktop applications.
+/// Windows App Runtime for unpackaged WinUI 3 (`Microsoft.UI.Xaml.*`)
+/// desktop applications: `WinAppRuntime::ensure` picks the packaged,
+/// self-contained or system-installed runtime; `WinAppRuntimeDep` is the
+/// dynamic dependency on an installed runtime package.
 ///
 /// Wraps `kernelbase.dll!TryCreatePackageDependency` + `AddPackageDependency`
 /// so native executables can activate WinUI 3 without MSIX packaging or
@@ -121,5 +123,92 @@ pub fn WinAppRuntimeDep::close(self : WinAppRuntimeDep) -> Unit {
   if self.raw != 0UL {
     c_winapp_dep_close(self.raw)
     self.raw = 0UL
+  }
+}
+
+///|
+extern "C" fn c_winapp_is_packaged() -> Int32 = "win32_winapp_is_packaged"
+
+///|
+#borrow(buf)
+extern "C" fn c_winapp_exe_dir(buf : FixedArray[Byte], cap : Int32) -> Int32 = "win32_winapp_exe_dir"
+
+///|
+#borrow(out_hr)
+extern "C" fn c_winapp_load_local(out_hr : FixedArray[Int32]) -> Int32 = "win32_winapp_load_local"
+
+///|
+/// Where the Windows App Runtime of this process comes from.
+#derive(Eq, Debug)
+pub(all) enum WinAppRuntimeMode {
+  /// The process has package identity (MSIX); the OS resolved the framework.
+  Packaged
+  /// Self-contained: `Microsoft.WindowsAppRuntime.dll` and the rest of the
+  /// runtime ship next to the exe (directory given), activated reg-free.
+  SelfContained(String)
+  /// The system-installed runtime package attached by dynamic dependency
+  /// (package full name).
+  Attached(String)
+}
+
+///|
+/// The Windows App Runtime a WinUI 3 process runs on. Get one with
+/// `WinAppRuntime::ensure` before any `Microsoft.UI.Xaml` call.
+pub struct WinAppRuntime {
+  mode : WinAppRuntimeMode
+  priv dep : WinAppRuntimeDep?
+}
+
+///|
+fn exe_dir() -> String {
+  let buf = FixedArray::make(2048, b'\x00')
+  let n = c_winapp_exe_dir(buf, 2048)
+  if n <= 0 {
+    return ""
+  }
+  @utf8.decode(Bytes::makei(n, fn(i) { buf[i] })) catch {
+    _ => ""
+  }
+}
+
+///|
+/// Make the Windows App Runtime available to this process, in order:
+///
+/// 1. packaged process (MSIX with a `PackageDependency`): nothing to do;
+/// 2. self-contained: the runtime next to the exe is loaded and
+///    `WindowsAppRuntime_EnsureIsLoaded` sets up reg-free activation (works
+///    on Windows 10 1809+ without any installed runtime);
+/// 3. otherwise the installed runtime is attached (`attach_default`,
+///    Windows 11+).
+///
+/// A self-contained runtime that fails to load raises instead of falling back
+/// to the system one, so a broken package never runs on a different runtime.
+pub fn WinAppRuntime::ensure() -> WinAppRuntime raise Win32Failure {
+  if c_winapp_is_packaged() == 1 {
+    return { mode: Packaged, dep: None, }
+  }
+  let out_hr : FixedArray[Int32] = [0]
+  match c_winapp_load_local(out_hr) {
+    1 => { mode: SelfContained(exe_dir()), dep: None, }
+    0 => {
+      let dep = WinAppRuntimeDep::attach_default()
+      { mode: Attached(dep.package_full_name()), dep: Some(dep), }
+    }
+    _ => raise Win32Failure::HResultError(out_hr[0])
+  }
+}
+
+///|
+pub fn WinAppRuntime::mode(self : WinAppRuntime) -> WinAppRuntimeMode {
+  self.mode
+}
+
+///|
+/// Release the dynamic dependency, if one was attached. An app-local or
+/// packaged runtime stays loaded for the life of the process.
+pub fn WinAppRuntime::close(self : WinAppRuntime) -> Unit {
+  match self.dep {
+    Some(dep) => dep.close()
+    None => ()
   }
 }

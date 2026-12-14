@@ -1,5 +1,7 @@
 /*
- * Pure-code Windows App Runtime dynamic dependency loader (Windows 11+).
+ * Windows App Runtime loading for unpackaged WinUI 3 apps: the app-local
+ * (self-contained) runtime next to the exe, package identity detection, and
+ * the system-installed runtime via dynamic dependencies (Windows 11+).
  *
  * Uses kernelbase.dll!TryCreatePackageDependency + AddPackageDependency via
  * GetProcAddress so unpackaged native executables can activate WinUI 3
@@ -140,6 +142,70 @@ void win32_winapp_dep_close(uint64_t handle) {
   if (st->pkg_full_name) HeapFree(GetProcessHeap(), 0, st->pkg_full_name);
   free(st);
 }
+/* ---- App-local (self-contained) runtime and packaged-process detection ---- */
+
+typedef HRESULT (WINAPI *pfn_ensure_is_loaded)(void);
+typedef LONG (WINAPI *pfn_get_current_package_full_name)(UINT32 *, PWSTR);
+
+/* 1 when the process has package identity (MSIX), 0 otherwise. */
+int32_t win32_winapp_is_packaged(void) {
+  HMODULE kb = GetModuleHandleW(L"kernel32.dll");
+  pfn_get_current_package_full_name pGet = kb
+      ? (pfn_get_current_package_full_name)(void *)GetProcAddress(kb, "GetCurrentPackageFullName")
+      : NULL;
+  if (!pGet) return 0;
+  UINT32 len = 0;
+  LONG rc = pGet(&len, NULL);
+  return rc == ERROR_INSUFFICIENT_BUFFER ? 1 : 0;
+}
+
+/* Directory of the running exe (UTF-8, no trailing separator); bytes written. */
+int32_t win32_winapp_exe_dir(uint8_t *buf, int32_t cap) {
+  wchar_t path[MAX_PATH * 4];
+  DWORD n = GetModuleFileNameW(NULL, path, (DWORD)(sizeof(path) / sizeof(path[0])));
+  if (n == 0 || n >= (DWORD)(sizeof(path) / sizeof(path[0]))) return 0;
+  while (n > 0 && path[n - 1] != L'\\' && path[n - 1] != L'/') n--;
+  if (n > 0) n--;
+  path[n] = 0;
+  int w = WideCharToMultiByte(CP_UTF8, 0, path, -1, (char *)buf, cap, NULL, NULL);
+  return w > 0 ? w - 1 : 0;
+}
+
+/*
+ * Load Microsoft.WindowsAppRuntime.dll from the exe's directory and call
+ * WindowsAppRuntime_EnsureIsLoaded (reg-free WinRT activation for the
+ * app-local runtime). Returns 0 when the exe directory has no runtime,
+ * 1 when it is loaded, -1 on failure (*out_hr set).
+ */
+int32_t win32_winapp_load_local(int32_t *out_hr) {
+  wchar_t path[MAX_PATH * 4];
+  DWORD n = GetModuleFileNameW(NULL, path, (DWORD)(sizeof(path) / sizeof(path[0])));
+  *out_hr = 0;
+  if (n == 0 || n >= (DWORD)(sizeof(path) / sizeof(path[0]))) return 0;
+  while (n > 0 && path[n - 1] != L'\\' && path[n - 1] != L'/') n--;
+  static const wchar_t kDll[] = L"Microsoft.WindowsAppRuntime.dll";
+  size_t dll_len = sizeof(kDll) / sizeof(kDll[0]);
+  if ((size_t)n + dll_len > sizeof(path) / sizeof(path[0])) return 0;
+  memcpy(path + n, kDll, dll_len * sizeof(wchar_t));
+  if (GetFileAttributesW(path) == INVALID_FILE_ATTRIBUTES) return 0;
+  HMODULE mod = LoadLibraryExW(path, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
+  if (!mod) {
+    *out_hr = (int32_t)HRESULT_FROM_WIN32(GetLastError());
+    return -1;
+  }
+  pfn_ensure_is_loaded pEnsure =
+      (pfn_ensure_is_loaded)(void *)GetProcAddress(mod, "WindowsAppRuntime_EnsureIsLoaded");
+  if (!pEnsure) {
+    *out_hr = (int32_t)HRESULT_FROM_WIN32(ERROR_PROC_NOT_FOUND);
+    return -1;
+  }
+  HRESULT hr = pEnsure();
+  if (FAILED(hr)) {
+    *out_hr = (int32_t)hr;
+    return -1;
+  }
+  return 1;
+}
 #else
 uint64_t win32_winapp_dep_attach(
     const uint8_t *family_utf8,
@@ -161,4 +227,16 @@ int32_t win32_winapp_dep_full_name(uint64_t handle, uint8_t *buf, int32_t cap) {
 }
 
 void win32_winapp_dep_close(uint64_t handle) { (void)handle; }
+int32_t win32_winapp_is_packaged(void) { return 0; }
+
+int32_t win32_winapp_exe_dir(uint8_t *buf, int32_t cap) {
+  (void)buf;
+  (void)cap;
+  return 0;
+}
+
+int32_t win32_winapp_load_local(int32_t *out_hr) {
+  *out_hr = 0;
+  return 0;
+}
 #endif

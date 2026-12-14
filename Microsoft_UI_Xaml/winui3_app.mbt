@@ -2,7 +2,8 @@
 /// Pure-code WinUI 3 desktop application bootstrap and ergonomics overlay.
 ///
 /// Handles the unpackaged WinUI 3 lifecycle in one call:
-/// `RoInitialize(STA)` -> `WinAppRuntimeDep::attach_default()` ->
+/// `RoInitialize(STA)` -> `WinAppRuntime::ensure()` (packaged, self-contained or
+/// installed runtime) ->
 /// `Application::Start` with COM-aggregated `IApplicationOverrides::OnLaunched`
 /// and `XamlControlsXamlMetaDataProvider` -> automatic `XamlControlsResources`
 /// merge (Windows 11 Fluent 2 control templates) -> MoonBit `on_launched` callback.
@@ -94,11 +95,11 @@ pub fn run_application(
   on_launched : (IApplication) -> Unit,
 ) -> Unit raise @Win32Runtime.Win32Failure {
   @Roapi.ro_init_sta()
-  let dep = @Win32Runtime.WinAppRuntimeDep::attach_default()
+  let runtime = @Win32Runtime.WinAppRuntime::ensure()
   active_on_launched.val = Some(on_launched)
   let hr = c_winui3_run_app(fn(app_raw) { dispatch_on_launched(app_raw) })
   active_on_launched.val = None
-  dep.close()
+  runtime.close()
   @Roapi.ro_uninit()
   if hr < 0 {
     @Win32Runtime.raise_hresult(hr)

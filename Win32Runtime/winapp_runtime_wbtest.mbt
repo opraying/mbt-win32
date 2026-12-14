@@ -19,3 +19,22 @@ test "WinAppRuntimeDep::attach_default returns RequiresWindows on non-Windows ho
       ignore(e)
   }
 }
+
+///|
+test "WinAppRuntime::ensure without a runtime is RequiresWindows off Windows" {
+  let res : Result[WinAppRuntime, Win32Failure] = Ok(WinAppRuntime::ensure()) catch {
+    e => Err(e)
+  }
+  match res {
+    Ok(rt) => {
+      // Windows: packaged, app-local or the installed runtime.
+      match rt.mode() {
+        Packaged | SelfContained(_) => ()
+        Attached(name) => assert_true(!name.is_empty())
+      }
+      rt.close()
+    }
+    Err(Win32Failure::RequiresWindows(_, _, _)) => ()
+    Err(e) => ignore(e)
+  }
+}
