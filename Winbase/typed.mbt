@@ -202,3 +202,48 @@ pub fn local_free_checked(
   ignore(mem)
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }
+
+///|
+/// Replace existing destination file if present (`MOVEFILE_REPLACE_EXISTING`).
+pub const MOVEFILE_REPLACE_EXISTING : UInt32 = 0x00000001U
+
+///|
+/// Allow move across volumes via copy+delete (`MOVEFILE_COPY_ALLOWED`).
+pub const MOVEFILE_COPY_ALLOWED : UInt32 = 0x00000002U
+
+///|
+/// Schedule move on next reboot (`MOVEFILE_DELAY_UNTIL_REBOOT`).
+pub const MOVEFILE_DELAY_UNTIL_REBOOT : UInt32 = 0x00000004U
+
+///|
+/// Flush move to disk before returning (`MOVEFILE_WRITE_THROUGH`).
+pub const MOVEFILE_WRITE_THROUGH : UInt32 = 0x00000008U
+
+///|
+/// Rename or move an existing file or directory (`MoveFileExW`).
+#cfg(platform="windows")
+pub fn move_file_ex(
+  existing : String,
+  new_path : String,
+  flags~ : UInt32 = MOVEFILE_REPLACE_EXISTING,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  let ok = @Win32Runtime.with_wide_cstr(existing, fn(src) {
+    @Win32Runtime.with_wide_cstr(new_path, fn(dst) {
+      move_file_ex_w(src, dst, flags)
+    })
+  })
+  @Win32Runtime.check_win32_bool(ok)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn move_file_ex(
+  existing : String,
+  new_path : String,
+  flags~ : UInt32 = MOVEFILE_REPLACE_EXISTING,
+) -> Unit raise @Win32Runtime.Win32Failure {
+  ignore(existing)
+  ignore(new_path)
+  ignore(flags)
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}

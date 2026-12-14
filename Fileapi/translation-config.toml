@@ -10,6 +10,7 @@ stub = "fileapi.generated"
 AreFileApisANSI = true
 GetFileType = true
 GetFileAttributesA = true
+GetFileAttributesExW = true
 GetFileAttributesW = true
 DeleteFileA = true
 DeleteFileW = true
@@ -58,3 +59,6 @@ GetFileSizeEx = true
 RemoveDirectoryW = true
 SetEndOfFile = true
 SetFilePointerEx = true
+
+[struct_layouts]
+WIN32_FILE_ATTRIBUTE_DATA = true

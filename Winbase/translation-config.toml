@@ -30,6 +30,7 @@ SetThreadExecutionState = true
 LocalFree = true
 GetUserNameW = true
 QueryFullProcessImageNameW = true
+MoveFileExW = true
 # Skipped: callback/COM-heavy and string-buffer APIs (FormatMessage*, RegisterWait*, copy/file helpers).
 
 [link]

@@ -13,6 +13,8 @@ pub const ELEM_SIZE_WIN32_FIND_DATAW_cFileName : Int32 = 2
 
 pub const FILE_ATTRIBUTE_DIRECTORY : UInt32 = 0x00000010
 
+pub const FILE_ATTRIBUTE_REPARSE_POINT : UInt32 = 0x00000400
+
 pub const LEN_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 14
 
 pub const LEN_WIN32_FIND_DATAW_cFileName : Int32 = 260
@@ -36,6 +38,18 @@ pub const OFF_SECURITY_ATTRIBUTES_bInheritHandle : Int32 = 16
 pub const OFF_SECURITY_ATTRIBUTES_lpSecurityDescriptor : Int32 = 8
 
 pub const OFF_SECURITY_ATTRIBUTES_nLength : Int32 = 0
+
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_dwFileAttributes : Int32 = 0
+
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_ftCreationTime : Int32 = 4
+
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_ftLastAccessTime : Int32 = 12
+
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_ftLastWriteTime : Int32 = 20
+
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_nFileSizeHigh : Int32 = 28
+
+pub const OFF_WIN32_FILE_ATTRIBUTE_DATA_nFileSizeLow : Int32 = 32
 
 pub const OFF_WIN32_FIND_DATAW_cAlternateFileName : Int32 = 564
 
@@ -61,6 +75,8 @@ pub const SIZEOF_OVERLAPPED : Int32 = 32
 
 pub const SIZEOF_SECURITY_ATTRIBUTES : Int32 = 24
 
+pub const SIZEOF_WIN32_FILE_ATTRIBUTE_DATA : Int32 = 36
+
 pub const SIZEOF_WIN32_FIND_DATAW : Int32 = 592
 
 pub const WIN32_PACKAGE : String = "Fileapi"
@@ -80,6 +96,8 @@ pub fn create_file_owned(String, UInt32, UInt32, UInt32, UInt32) -> @Win32Runtim
 pub fn delete_file(String) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn disk_free(String) -> DiskSpace raise @Win32Runtime.Win32Failure
+
+pub fn file_attribute_data(String) -> FileAttributeData raise @Win32Runtime.Win32Failure
 
 pub fn file_attributes(String) -> UInt32
 
@@ -180,6 +198,20 @@ pub(all) struct DiskSpace {
   total : UInt64
   total_free : UInt64
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FileAttributeData {
+  attributes : UInt32
+  is_dir : Bool
+  size : UInt64
+  creation_time : UInt64
+  last_access_time : UInt64
+  last_write_time : UInt64
+}
+pub fn FileAttributeData::equal(Self, Self) -> Bool
+pub fn FileAttributeData::last_write_unix_ms(Self) -> Int64
+pub fn FileAttributeData::not_equal(Self, Self) -> Bool
+pub fn FileAttributeData::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

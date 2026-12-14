@@ -6,6 +6,14 @@ import {
 }
 
 // Values
+pub const MOVEFILE_COPY_ALLOWED : UInt32 = 0x00000002
+
+pub const MOVEFILE_DELAY_UNTIL_REBOOT : UInt32 = 0x00000004
+
+pub const MOVEFILE_REPLACE_EXISTING : UInt32 = 0x00000001
+
+pub const MOVEFILE_WRITE_THROUGH : UInt32 = 0x00000008
+
 pub const WIN32_PACKAGE : String = "Winbase"
 
 pub fn add_atom(string? : String) -> UInt16
@@ -27,6 +35,8 @@ pub fn global_find_atom(string? : String) -> UInt16
 pub fn handle_count(UInt32) -> UInt32
 
 pub fn local_free_checked(UInt64) -> Unit raise @Win32Runtime.Win32Failure
+
+pub fn move_file_ex(String, String, flags? : UInt32) -> Unit raise @Win32Runtime.Win32Failure
 
 pub fn pulse_event(@Win32Runtime.OwnedHandle) -> Unit raise @Win32Runtime.Win32Failure
 

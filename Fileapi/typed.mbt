@@ -744,6 +744,10 @@ pub fn disk_free(path : String) -> DiskSpace raise @Win32Runtime.Win32Failure {
 pub const FILE_ATTRIBUTE_DIRECTORY : UInt32 = 0x00000010U
 
 ///|
+/// `FILE_ATTRIBUTE_REPARSE_POINT` (`0x400`).
+pub const FILE_ATTRIBUTE_REPARSE_POINT : UInt32 = 0x00000400U
+
+///|
 /// Entry returned by `read_dir` (`WIN32_FIND_DATAW`).
 #derive(Eq, Debug)
 pub(all) struct DirEntry {
@@ -852,5 +856,104 @@ pub fn read_dir(
   ignore(path)
   ignore(include_dots)
   let _ = decode_win32_find_entry
+  @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
+}
+
+///|
+const FILETIME_UNIX_EPOCH_100NS : UInt64 = 116444736000000000UL
+
+///|
+/// File metadata returned by `file_attribute_data` (`WIN32_FILE_ATTRIBUTE_DATA`).
+#derive(Eq, Debug)
+pub(all) struct FileAttributeData {
+  attributes : UInt32
+  is_dir : Bool
+  size : UInt64
+  creation_time : UInt64
+  last_access_time : UInt64
+  last_write_time : UInt64
+}
+
+///|
+pub extend FileAttributeData with Eq::{equal, not_equal}
+
+///|
+pub extend FileAttributeData with @debug.Debug::{to_repr}
+
+///|
+/// Convert `last_write_time` (Windows FILETIME 100ns ticks since 1601-01-01)
+/// to Unix epoch milliseconds, clamping timestamps at or before 1970-01-01 to `0L`.
+pub fn FileAttributeData::last_write_unix_ms(self : FileAttributeData) -> Int64 {
+  if self.last_write_time <= FILETIME_UNIX_EPOCH_100NS {
+    0L
+  } else {
+    let ms = (self.last_write_time - FILETIME_UNIX_EPOCH_100NS) / 10000UL
+    if ms > 0x7FFFFFFFFFFFFFFFUL {
+      0x7FFFFFFFFFFFFFFFL
+    } else {
+      ms.reinterpret_as_int64()
+    }
+  }
+}
+
+///|
+fn decode_win32_file_attribute_data(buf : Bytes) -> FileAttributeData {
+  let attributes = @Win32Runtime.read_u32_le(
+    buf,
+    OFF_WIN32_FILE_ATTRIBUTE_DATA_dwFileAttributes,
+  )
+  let creation_time = @Win32Runtime.read_u64_le(
+    buf,
+    OFF_WIN32_FILE_ATTRIBUTE_DATA_ftCreationTime,
+  )
+  let last_access_time = @Win32Runtime.read_u64_le(
+    buf,
+    OFF_WIN32_FILE_ATTRIBUTE_DATA_ftLastAccessTime,
+  )
+  let last_write_time = @Win32Runtime.read_u64_le(
+    buf,
+    OFF_WIN32_FILE_ATTRIBUTE_DATA_ftLastWriteTime,
+  )
+  let hi = @Win32Runtime.read_u32_le(
+    buf,
+    OFF_WIN32_FILE_ATTRIBUTE_DATA_nFileSizeHigh,
+  ).to_uint64()
+  let lo = @Win32Runtime.read_u32_le(
+    buf,
+    OFF_WIN32_FILE_ATTRIBUTE_DATA_nFileSizeLow,
+  ).to_uint64()
+  {
+    attributes,
+    is_dir: (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0U,
+    size: (hi << 32) | lo,
+    creation_time,
+    last_access_time,
+    last_write_time,
+  }
+}
+
+///|
+/// Query file attributes, timestamps, and 64-bit size for `path`
+/// (`GetFileAttributesExW` with `GetFileExInfoStandard`).
+#cfg(platform="windows")
+pub fn file_attribute_data(
+  path : String,
+) -> FileAttributeData raise @Win32Runtime.Win32Failure {
+  let buf = Bytes::make(SIZEOF_WIN32_FILE_ATTRIBUTE_DATA, b'\x00')
+  let ok = @Win32Runtime.with_wide_cstr(path, p => {
+    get_file_attributes_ex_w(p, 0, @Win32Runtime.bytes_ptr(buf))
+  })
+  @Win32Runtime.keep_alive(buf)
+  @Win32Runtime.check_win32_bool(ok)
+  decode_win32_file_attribute_data(buf)
+}
+
+///|
+#cfg(not(platform="windows"))
+pub fn file_attribute_data(
+  path : String,
+) -> FileAttributeData raise @Win32Runtime.Win32Failure {
+  ignore(path)
+  let _ = decode_win32_file_attribute_data
   @Win32Runtime.raise_win32_error(50U) // ERROR_NOT_SUPPORTED
 }
