@@ -236,6 +236,18 @@ pub fn WinAppRuntime::ensure(
 }
 
 ///|
+/// A short description for logs and diagnostics: `packaged`,
+/// `self-contained <dir>`, `bootstrap` or `installed <package full name>`.
+pub fn WinAppRuntimeMode::label(self : WinAppRuntimeMode) -> String {
+  match self {
+    Packaged => "packaged"
+    SelfContained(dir) => "self-contained \{dir}"
+    Bootstrapped => "bootstrap"
+    Attached(name) => "installed \{name}"
+  }
+}
+
+///|
 pub fn WinAppRuntime::mode(self : WinAppRuntime) -> WinAppRuntimeMode {
   self.mode
 }

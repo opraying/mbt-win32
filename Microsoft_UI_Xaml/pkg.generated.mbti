@@ -119,6 +119,8 @@ pub fn resource_dictionary_default_iid() -> @Win32Runtime.Guid
 
 pub fn run_application((IApplication) -> Unit, prompt_install? : Bool) -> Unit raise @Win32Runtime.Win32Failure
 
+pub fn runtime_mode() -> @Win32Runtime.WinAppRuntimeMode?
+
 pub fn ui_element_default_iid() -> @Win32Runtime.Guid
 
 pub fn ui_element_statics() -> IUIElementStatics raise @Win32Runtime.Win32Failure

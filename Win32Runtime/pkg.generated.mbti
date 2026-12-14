@@ -1108,6 +1108,7 @@ pub(all) enum WinAppRuntimeMode {
   Bootstrapped
   Attached(String)
 }
+pub fn WinAppRuntimeMode::label(Self) -> String
 
 pub struct WinRtDelegate {
   // private fields

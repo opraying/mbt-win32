@@ -21,6 +21,17 @@ test "WinAppRuntimeDep::attach_default returns RequiresWindows on non-Windows ho
 }
 
 ///|
+test "WinAppRuntimeMode::label" {
+  assert_eq(WinAppRuntimeMode::Packaged.label(), "packaged")
+  assert_eq(SelfContained("C:\\app").label(), "self-contained C:\\app")
+  assert_eq(Bootstrapped.label(), "bootstrap")
+  assert_eq(
+    Attached("Microsoft.WindowsAppRuntime.1.8_x").label(),
+    "installed Microsoft.WindowsAppRuntime.1.8_x",
+  )
+}
+
+///|
 test "WinAppRuntime::ensure without a runtime is RequiresWindows off Windows" {
   let res : Result[WinAppRuntime, Win32Failure] = Ok(WinAppRuntime::ensure()) catch {
     e => Err(e)

@@ -57,6 +57,16 @@ extern "C" fn c_winui3_ivector_clear(vec_raw : UInt64) -> Int32 = "win32_winui3_
 let active_on_launched : Ref[((IApplication) -> Unit)?] = { val: None, }
 
 ///|
+let active_runtime_mode : Ref[@Win32Runtime.WinAppRuntimeMode?] = { val: None, }
+
+///|
+/// Where the running application's Windows App Runtime comes from (set by
+/// `run_application` before `on_launched`; `None` outside it).
+pub fn runtime_mode() -> @Win32Runtime.WinAppRuntimeMode? {
+  active_runtime_mode.val
+}
+
+///|
 fn dispatch_on_launched(app_raw : UInt64) -> Unit {
   match active_on_launched.val {
     Some(cb) =>
@@ -99,9 +109,11 @@ pub fn run_application(
 ) -> Unit raise @Win32Runtime.Win32Failure {
   @Roapi.ro_init_sta()
   let runtime = @Win32Runtime.WinAppRuntime::ensure(prompt_install~)
+  active_runtime_mode.val = Some(runtime.mode())
   active_on_launched.val = Some(on_launched)
   let hr = c_winui3_run_app(fn(app_raw) { dispatch_on_launched(app_raw) })
   active_on_launched.val = None
+  active_runtime_mode.val = None
   runtime.close()
   @Roapi.ro_uninit()
   if hr < 0 {
