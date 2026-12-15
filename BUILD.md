@@ -1,6 +1,6 @@
 # Build & generate
 
-How to regenerate bindings **without rebuilding the world**.  
+How to regenerate bindings **without rebuilding the world**. For end-user Windows / WinUI 3 cross-compilation, self-contained `.zip` / `.msix` packaging, and Authenticode signing, use **`mx`** (`opraying/xtool`: `mx sdk install winappsdk --accept-ms-license`, `mx pack -t windows-x86_64`, `mx sign --win`).
 Translator: `Win32Tools/TRANSLATOR.md`.
 
 ## Sys vs Typed (generate boundary)

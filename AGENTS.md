@@ -57,4 +57,5 @@ MoonBit bindings to Win32 and WinRT APIs (`opraying/win32`, `native` target). **
 
 ## Platform Notes
 
-- **Generate on Mac; link/run on Windows**: There is no cross native target. Host type-checking of `#cfg(platform="windows")` code runs via `scripts/check-windows-cfg.sh` (persistent `_build/win32-cfgswap`). On Windows checkouts, enable `git config core.symlinks true` (with Developer Mode).
+- **Generate on Mac; link/run on Windows**: For repo-internal binding tests, host type-checking of `#cfg(platform="windows")` code runs via `scripts/check-windows-cfg.sh` (persistent `_build/win32-cfgswap`) and remote Windows runs via `scripts/win-remote.sh`. On Windows checkouts, enable `git config core.symlinks true` (with Developer Mode).
+- **App cross-build & WinUI 3 packaging (`mx`)**: End-user Windows / WinUI 3 apps cross-compile and package via **`mx`** (`opraying/xtool`: `mx sdk install winappsdk --accept-ms-license`, `mx sdk install windows --accept-ms-license`, `mx pack -t windows-x86_64|windows-arm64 [-f zip|msix]`, `mx sign --win`, `mx dev`, `mx check`).

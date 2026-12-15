@@ -51,6 +51,7 @@ fn smoke() -> Unit {
 - **Handles, COM & Strings**: Kernel handles wrap into `OwnedHandle` (close explicitly with `close()` / `close_checked()`). Initialize COM via `@Win32Runtime.co_initialize_apartment()` before using COM/WinRT objects (`ComPtr`, `ComObject`, `Bstr`, `HString`).
 - **Minimum OS Floor**: Default floor is Windows 10 1809 (build 17763). APIs and WinRT contracts introduced above that floor are guarded via `@Win32Runtime.require_os_build` and `@Win32Runtime.require_api_contract`, raising `Win32Failure` on older builds.
 - **Threading & Real-Time Audio**: Use `@Win32Runtime.sleep_gil_released` / `MainThreadMarker` to avoid holding the MoonBit GIL across blocking waits, and never enter the GIL from real-time audio threads (`@Win32Runtime.is_realtime_thread()`).
+- **App Cross-Build & WinUI 3 Packaging (`mx`)**: For end-user Windows / WinUI 3 applications (`.zip` self-contained or `framework-bootstrap`, Deflate `.msix` with `PackageDependency`, PE `RT_MANIFEST` embedding, and Authenticode signing), declare `mbt-app.toml` and use **`mx`** (`opraying/xtool`: `mx sdk install winappsdk --accept-ms-license`, `mx pack -t windows-x86_64|windows-arm64 [-f zip|msix]`, `mx sign --win`, `mx check`).
 
 ## Changelog & License
 
