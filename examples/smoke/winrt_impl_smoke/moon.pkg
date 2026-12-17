@@ -13,3 +13,6 @@ import {
 supported_targets = "native"
 
 pkgtype(kind: "executable")
+
+// imports are only referenced by #cfg(platform="windows") code
+warnings = "-unused_package"
